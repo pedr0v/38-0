@@ -110,7 +110,7 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
         const fresh = await inspect(duplicate, userId, deps)
         if (!fresh || fresh.paid.length || fresh.first.id !== duplicate.first.id
           || !(await removeAsaasSubscription(duplicate.id, deps)).removed) return 'failed'
-        await closeRemovedSubscriptionCharges(db, duplicate.id)
+        await closeRemovedSubscriptionCharges(db, duplicate.id, { anonymous: true })
       }
     }
     if (duplicate) result.removeDuplicate++

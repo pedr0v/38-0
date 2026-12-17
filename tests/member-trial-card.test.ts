@@ -242,7 +242,16 @@ function asaasFake() {
   const calls: string[] = []
   const sent: { call: string; body: string }[] = []
   const customers = new Map<string, Row>()
-  const down: { checkoutFilter?: boolean | 'reject'; subscriptions?: boolean; customer?: boolean; subscriptionRead?: boolean; network?: boolean } = {}
+  const down: {
+    checkoutFilter?: boolean | 'reject'
+    /** true: the list answers 503. 'hang': it answers only when its signal aborts. */
+    subscriptions?: boolean | 'hang'
+    customer?: boolean
+    subscriptionRead?: boolean
+    network?: boolean
+  } = {}
+  /** Runs after each page of the subscription list is built, before the next one: a list that changes mid-read. */
+  const listHooks: { afterPage?: (offset: number) => void } = {}
   const reply = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
   const fetchImpl = (async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -252,10 +261,15 @@ function asaasFake() {
     calls.push(call)
     if (request.method === 'POST' || request.method === 'PUT') sent.push({ call, body: await request.clone().text() })
     if (call === 'GET /v3/subscriptions') {
+      if (down.subscriptions === 'hang') {
+        return await new Promise<Response>((_, fail) => request.signal.addEventListener('abort', () => fail(request.signal.reason)))
+      }
       if (down.subscriptions) return reply({}, 503)
       const offset = Number(url.searchParams.get('offset'))
       const rows = [...provider.asaas.subscriptions.values()]
-      return reply({ data: rows.slice(offset, offset + 100), hasMore: rows.length > offset + 100 })
+      const page = { data: rows.slice(offset, offset + 100), hasMore: rows.length > offset + 100, totalCount: rows.length }
+      listHooks.afterPage?.(offset)
+      return reply(page)
     }
     if (down.checkoutFilter && call === 'GET /v3/payments' && url.searchParams.has('checkoutSession')) {
       return down.checkoutFilter === 'reject' ? reply({}, 400) : reply({ data: [], hasMore: false })
@@ -291,7 +305,7 @@ function asaasFake() {
     Object.assign(charge, { customer: CUSTOMER, checkoutSession: checkoutId, dueDate: firstDue })
     return { ...charge }
   }
-  return { ...provider, calls, sent, customers, down, fetchImpl, acceptCard }
+  return { ...provider, calls, sent, customers, down, listHooks, fetchImpl, acceptCard }
 }
 
 type AsaasFake = ReturnType<typeof asaasFake>
@@ -1209,6 +1223,82 @@ describe('the scheduled sweep starts the trials no event started and removes the
     expect(db.profile().asaas_subscription_id).toBe('sub_trial')
   })
 
+  /** A newer trial checkout of the same account that Asaas never completed. */
+  function abandonedCheckout(db: MemoryDb, firstDue: string) {
+    const row = db.attempt('checkout:chk_1')!
+    db.tables.billing_attempts.push({
+      ...row, attempt_key: 'checkout:chk_2', checkout_id: 'chk_2', status: 'started', provider_status: 'CHECKOUT_CREATED',
+      context: { trial: { days: 7, firstDue }, trialSweep: 'pending' }, created_at: later(String(row.created_at), 1),
+    })
+    db.tables.asaas_checkout_sessions.push({ checkout_id: 'chk_2', user_id: userId, created_at: later(String(row.created_at), 1) })
+  }
+
+  it('reads an older paid checkout when the lookup of a newer abandoned one fails', async () => {
+    const logs = quiet()
+    const at = clock()
+    const { db, asaas, firstDue } = await trialSale()
+    Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(Date.now()) })
+    abandonedCheckout(db, firstDue)
+    asaas.down.subscriptions = true
+    at(HOUR)
+    const response = await reconcile(db)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({ paid: true })
+    expect(db.rpcCalls('grant_asaas_payment')).toMatchObject([{ p_user_id: userId, p_payment_id: 'pay_trial' }])
+    expect(db.attempt('checkout:chk_2')!.provider_status).not.toBe('NO_PAYMENT')
+    const logged = JSON.stringify([logs.warn.mock.calls, logs.error.mock.calls])
+    for (const id of ['chk_2', 'chk_1', userId]) expect(logged).not.toContain(id)
+  })
+
+  it('does not answer "not paid" or write NO_PAYMENT when a trial checkout was not read', async () => {
+    quiet()
+    const at = clock()
+    const { db, asaas, firstDue } = await trialSale()
+    abandonedCheckout(db, firstDue)
+    db.tables.billing_attempts = db.tables.billing_attempts.filter(row => row.attempt_key !== 'checkout:chk_1')
+    db.tables.asaas_checkout_sessions = db.tables.asaas_checkout_sessions.filter(row => row.checkout_id !== 'chk_1')
+    db.tables.profiles[0].asaas_checkout_id = null
+    asaas.down.subscriptions = true
+    at(HOUR)
+    const response = await reconcile(db)
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ paid: false, error: 'trial-checkout-unread' })
+    expect(db.attempt('checkout:chk_2')!.provider_status).toBe('CHECKOUT_CREATED')
+  })
+
+  it('moves a row that ran out of time to the back, still pending', async () => {
+    quiet()
+    const at = clock()
+    const { db, asaas } = await trialSale()
+    asaas.down.checkoutFilter = true
+    asaas.down.subscriptions = 'hang'
+    at(3 * HOUR)
+    const before = String(db.attempt('checkout:chk_1')!.updated_at)
+    expect(await sweep(db, { limit: 2, budgetMs: 50 })).toMatchObject({ started: 0, closed: 0 })
+    const row = db.attempt('checkout:chk_1')!
+    expect(row.context).toMatchObject({ trialSweep: 'pending' })
+    expect(String(row.updated_at) > before).toBe(true)
+  })
+
+  it('never reads a list that changed mid-read as "no subscription"', async () => {
+    quiet()
+    const at = clock()
+    const { db, asaas } = await trialSale()
+    asaas.down.checkoutFilter = true
+    const subscriptions = asaas.asaas.subscriptions
+    const own = subscriptions.get('sub_trial')!
+    subscriptions.clear()
+    for (let i = 0; i < 100; i++) asaas.subscription(`sub_other_${i}`, {}, { checkoutSession: 'another' })
+    subscriptions.set('sub_trial', own)
+    for (let i = 100; i < 150; i++) asaas.subscription(`sub_other_${i}`, {}, { checkoutSession: 'another' })
+    // One subscription of the first page goes away after it was read: the second page starts one
+    // row later and skips the checkout's subscription.
+    asaas.listHooks.afterPage = (offset) => { if (offset === 0) subscriptions.delete('sub_other_0') }
+    at(3 * HOUR)
+    expect(await sweep(db)).toMatchObject({ started: 0, closed: 0 })
+    expect(db.attempt('checkout:chk_1')!.context).toMatchObject({ trialSweep: 'pending' })
+  })
+
   it('uses the subscription when Asaas rejects the checkout filter', async () => {
     quiet()
     const at = clock()
@@ -1649,6 +1739,29 @@ describe('admin trial recovery', () => {
     db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-used' }, error: null })
     expect(await recover(db, true)).toMatchObject({ 'needs-decision': 1 })
     expect([db.writes, providerWrites(asaas)]).toEqual([[], []])
+  })
+
+  it('logs no subscription id when the removed charges cannot be closed', async () => {
+    const { db, asaas } = await sale(true)
+    const logs = quiet()
+    const from = db.from
+    db.from = ((table: string) => {
+      const query = from(table)
+      if (table !== 'billing_attempts') return query
+      const eq = query.eq
+      query.eq = (column: string, value: unknown) => {
+        if (column === 'subscription_id') {
+          query.then = (done, fail) => Promise.resolve({ data: null, error: { code: 'XX000' } }).then(done, fail)
+        }
+        return eq(column, value)
+      }
+      return query
+    }) as typeof db.from
+    expect(await recover(db, true)).toMatchObject({ activate: 1, removeDuplicate: 1 })
+    expect(providerWrites(asaas)).toEqual(['DELETE /v3/subscriptions/sub_trial'])
+    const logged = JSON.stringify([logs.log.mock.calls, logs.warn.mock.calls, logs.error.mock.calls])
+    expect(logged).toContain('removed charges not closed')
+    for (const id of ['sub_trial', 'sub_new', 'pay_trial', 'chk_1', userId]) expect(logged).not.toContain(id)
   })
 
   it.each(['missing', 'overdue', 'owner', 'two paid', 'session'])('leaves the entire ambiguous account untouched for %s', async kind => {

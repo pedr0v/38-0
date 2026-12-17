@@ -196,7 +196,11 @@ export async function removeAsaasSubscription(subscriptionId: string, deps: Rail
  * (`asaasAttemptStatus`). Only rows still `started`: a paid or already closed charge keeps its row.
  * Never throws; the count of rows closed.
  */
-export async function closeRemovedSubscriptionCharges(db: BillingDbClient, subscriptionId: string): Promise<number> {
+export async function closeRemovedSubscriptionCharges(
+  db: BillingDbClient,
+  subscriptionId: string,
+  options: { anonymous?: boolean } = {},
+): Promise<number> {
   try {
     const { data, error } = await db.from('billing_attempts')
       .select('attempt_key')
@@ -219,10 +223,14 @@ export async function closeRemovedSubscriptionCharges(db: BillingDbClient, subsc
     }
     return closed
   } catch (error) {
-    console.warn('[member-trial] removed charges not closed', JSON.stringify({
-      subscriptionId,
-      reason: error instanceof Error ? error.message : 'unknown-error',
-    }))
+    // The recovery logs no ids: it writes only aggregate outcomes.
+    if (options.anonymous) console.warn('[member-trial] recovery: removed charges not closed')
+    else {
+      console.warn('[member-trial] removed charges not closed', JSON.stringify({
+        subscriptionId,
+        reason: error instanceof Error ? error.message : 'unknown-error',
+      }))
+    }
     return 0
   }
 }
@@ -504,12 +512,26 @@ async function beforeDeadline<T>(work: Promise<T>, deadline: number | undefined)
 
 // https://docs.asaas.com/reference/listar-assinaturas lists no checkoutSession filter.
 // Reuse pages across the checkouts in one request. A miss needs every page.
+// Pages go by offset. A subscription that is added or removed between two pages shifts the next
+// page, and a row can be skipped or read twice. Every page must carry the same `totalCount`, no id
+// may come twice, and the last page must bring the count of unique ids to `totalCount`. Any other
+// result throws, so a caller can never read a changed list as "no subscription".
 export async function* subscriptionPages(deps: RailDeps) {
+  const seen = new Set<string>()
+  let total: number | undefined
   for (let offset = 0; ; ) {
     const page = await asaasGet({ deps }, `/subscriptions?limit=100&offset=${offset}`)
-    if (!Array.isArray(page?.data) || typeof page.hasMore !== 'boolean' || (page.hasMore && !page.data.length)) {
+    if (!Array.isArray(page?.data) || typeof page.hasMore !== 'boolean' || (page.hasMore && !page.data.length)
+      || !Number.isSafeInteger(page.totalCount) || (total !== undefined && page.totalCount !== total)) {
       throw new Error('incomplete-subscription-list')
     }
+    total = page.totalCount as number
+    for (const row of page.data as Record<string, unknown>[]) {
+      const id = text(record(row).id)
+      if (!id || seen.has(id)) throw new Error('incomplete-subscription-list')
+      seen.add(id)
+    }
+    if (seen.size > total || (!page.hasMore && seen.size !== total)) throw new Error('incomplete-subscription-list')
     yield page.data as Record<string, unknown>[]
     if (!page.hasMore) return
     offset += page.data.length
@@ -521,8 +543,14 @@ export function trialPaymentList(deps: RailDeps, filter: { subscription: string 
     (deps.fetchImpl ?? fetch)(input, { ...init, signal: AbortSignal.timeout(providerTimeLeft(deps)) })) as typeof fetch)
 }
 
-export function trialCheckoutLookup(deps: MemberTrialDeps) {
-  const pages = subscriptionPages(deps)
+/**
+ * Finds the charges of a trial checkout: first by `checkoutSession` on /v3/payments, then through
+ * the subscription that carries the checkout. `scanDeps` bounds the subscription list, which a miss
+ * reads to the end. The direct reads keep the time of `deps`, so a long list never stops the read
+ * of a checkout that Asaas finds by its filter.
+ */
+export function trialCheckoutLookup(deps: MemberTrialDeps, scanDeps: MemberTrialDeps = deps) {
+  const pages = subscriptionPages(scanDeps)
   let failed = false
   const byCheckout = new Map<string, Record<string, unknown>>()
   return async (checkoutId: string, userId: string, trial: TrialContext) => {
@@ -648,8 +676,11 @@ export async function sweepTrialCheckouts(
       if (result === 'started') sweep.started += 1
       else if (result === 'closed') sweep.closed += 1
       else {
-        if (result === 'timeout') break
+        // A row that ran out of time stays pending and goes to the back, so it never holds the
+        // queue. Each run reads the subscription list again from the first page: a list that never
+        // fits in the budget keeps the row pending until it is too late, and recovery handles it.
         await touchTrialRow(db, String(row.attempt_key))
+        if (result === 'timeout') break
       }
     }
 

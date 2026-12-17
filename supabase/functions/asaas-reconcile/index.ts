@@ -87,8 +87,13 @@ Deno.serve(async (req) => {
     const checkoutSessions = await checkoutSessionsForUser(db, user.id)
     if (!checkoutSessions.length) return json({ paid: false, reason: 'no-checkout' })
 
-    const lookup = trialCheckoutLookup({ ...memberTrialDepsFromEnv(), deadline: Date.now() + 15_000 })
+    // Each direct read of a checkout's payments keeps its own provider timeout. Only the subscription
+    // list, which a miss reads to the end, shares one 15 s budget across the checkouts.
+    const trialDeps = memberTrialDepsFromEnv()
+    const lookup = trialCheckoutLookup(trialDeps, { ...trialDeps, deadline: Date.now() + 15_000 })
     let latestStatus: string | null = null
+    // A trial checkout whose lookup failed: the answer cannot say that nothing was paid.
+    let unread = false
     for (const checkoutSession of checkoutSessions) {
       // A promo card plan opens an invoice instead of a hosted checkout (asaas-checkout): it is on
       // record under its subscription, whose payments carry no checkout.
@@ -100,8 +105,23 @@ Deno.serve(async (req) => {
         if (error) console.warn('[asaas-reconcile] trial checkout read failed')
         if (attempt?.user_id === user.id) trialContext = trialOf(attempt.context)
       }
-      const payments = trialContext ? (await lookup(checkoutSession, user.id, trialContext)).payments
-        : await listAsaasPayments(ASAAS_KEY, invoice ? { subscription: checkoutSession } : { checkoutSession })
+      let payments
+      if (trialContext) {
+        try {
+          payments = (await lookup(checkoutSession, user.id, trialContext)).payments
+        } catch (error) {
+          // A failed or slow lookup must not stop the read of an older checkout that is paid. The
+          // checkout gets no NO_PAYMENT row: nobody knows yet whether it was paid.
+          console.warn('[asaas-reconcile] trial checkout not read', error instanceof Error ? error.message : 'unknown-error')
+          unread = true
+          if (checkoutSession !== checkoutSessions[0]) continue
+          const refused = await refusedTrialOfCheckout(db, checkoutSession)
+          if (refused) return json({ paid: false, trial: refused })
+          continue
+        }
+      } else {
+        payments = await listAsaasPayments(ASAAS_KEY, invoice ? { subscription: checkoutSession } : { checkoutSession })
+      }
       latestStatus ??= text(payments[0]?.status) ?? null
       const latest = payments[0]
       const latestPlan = await resolveBillingPlan(db, 'asaas', {
@@ -166,6 +186,8 @@ Deno.serve(async (req) => {
       const refused = await refusedTrialOfCheckout(db, checkoutSession)
       if (refused) return json({ paid: false, trial: refused })
     }
+    // Nothing paid, but a trial checkout was not read: not a complete answer, so the browser asks again.
+    if (unread) return json({ paid: false, error: 'trial-checkout-unread' }, 503)
     return json({ paid: false, reason: 'not-paid-yet', status: latestStatus })
   } catch (e) {
     console.error('[asaas-reconcile] reconciliation failed', String(e))

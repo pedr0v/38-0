@@ -239,11 +239,16 @@ export async function closeRemovedSubscriptionCharges(
  * The refusal a trial checkout already got (its `trial:<subscription>` row is TRIAL_REFUSED), for
  * the buyer's browser that comes back after the webhook removed the subscription: the charge is
  * gone, so `startCardTrial` has nothing to run, and the refusal is still the answer. Null without
- * one, or when the read fails (logged).
+ * one, or when the read fails (logged). With `removedOnly`, also null for a refusal whose
+ * subscription Asaas has not removed yet (`context.removed` is not true): Asaas can still charge it.
  */
-export async function refusedTrialOfCheckout(db: BillingDbClient, checkoutId: string): Promise<CardTrialResult | null> {
+export async function refusedTrialOfCheckout(
+  db: BillingDbClient,
+  checkoutId: string,
+  options: { removedOnly?: boolean } = {},
+): Promise<CardTrialResult | null> {
   const { data, error } = await db.from('billing_attempts')
-    .select('error')
+    .select('error,context')
     .eq('provider', 'asaas')
     .eq('checkout_id', checkoutId)
     .eq('event_type', TRIAL_REFUSED_EVENT)
@@ -254,6 +259,7 @@ export async function refusedTrialOfCheckout(db: BillingDbClient, checkoutId: st
   }
   const row = Array.isArray(data) ? data[0] : undefined
   if (!row) return null
+  if (options.removedOnly && (row.context as { removed?: unknown } | null)?.removed !== true) return null
   return { state: 'refused', reason: (text(row.error) ?? 'billing-trial-refused').split(' | ')[0] }
 }
 

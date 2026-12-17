@@ -1256,6 +1256,31 @@ describe('the scheduled sweep starts the trials no event started and removes the
     for (const id of ['chk_2', 'chk_1', userId]) expect(logged).not.toContain(id)
   })
 
+  it.each([false, true])('answers a refusal of a newer checkout it could not read only once Asaas removed its subscription (removed: %s)', async (removed) => {
+    quiet()
+    const at = clock()
+    const { db, asaas, firstDue } = await trialSale()
+    Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(Date.now()) })
+    abandonedCheckout(db, firstDue)
+    db.tables.billing_attempts.push({
+      provider: 'asaas', attempt_key: 'trial:sub_refused', status: 'ignored', event_type: 'TRIAL_REFUSED', provider_status: 'TRIAL',
+      user_id: userId, checkout_id: 'chk_2', error: 'billing-trial-payer-used',
+      context: { subscription: 'sub_refused', payment: 'pay_refused', customer: CUSTOMER, removed },
+    })
+    asaas.down.subscriptions = true
+    at(HOUR)
+    const response = await reconcile(db)
+    expect(response.status).toBe(200)
+    if (removed) {
+      expect(await response.json()).toEqual({ paid: false, trial: { state: 'refused', reason: 'billing-trial-payer-used' } })
+      expect(db.rpcCalls('grant_asaas_payment')).toEqual([])
+    } else {
+      // Asaas can still charge a subscription it did not remove: the older paid checkout answers.
+      expect(await response.json()).toEqual({ paid: true })
+      expect(db.rpcCalls('grant_asaas_payment')).toMatchObject([{ p_user_id: userId, p_payment_id: 'pay_trial' }])
+    }
+  })
+
   it('does not answer "not paid" or write NO_PAYMENT when a trial checkout was not read', async () => {
     quiet()
     const at = clock()
@@ -2080,5 +2105,52 @@ describe('admin trial recovery', () => {
     const body = await recover(db)
     expect(body).toMatchObject({ 'needs-decision': 2, needsDecisionReasons: { 'charge-not-pending': 2 } })
     expect(body.needsDecision.map((entry: Row) => entry.account).sort()).toEqual([md5(userId, 8), md5(otherUser, 8)].sort())
+  })
+
+  it.each(['paid', 'other-id', 'grant-error'])('late PAYMENT_CREATED, charge missing from the list, direct read %s', async (kind) => {
+    quiet()
+    const { db, asaas, payment, firstDue } = await sale()
+    const dueDay = Date.parse(`${firstDue}T12:00:00-03:00`)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(dueDay)
+    Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(dueDay) })
+    expect(await recover(db, true)).toMatchObject({ grant: 1 })
+    Object.assign(db.profile(), { paid: true, asaas_subscription_id: 'sub_trial' })
+    if (kind !== 'grant-error') db.tables.billing_webhook_events = []
+    if (kind === 'grant-error') {
+      asaas.asaas.payments.get('pay_trial')!.status = 'PENDING'
+      const from = db.from
+      db.from = ((table: string) => {
+        const q = from(table)
+        if (table === 'billing_webhook_events') q.then = (done, fail) => Promise.resolve({ data: null, error: { code: 'XX000' } }).then(done, fail)
+        return q
+      }) as typeof db.from
+    }
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      if (kind !== 'grant-error' && url.includes('/v3/payments?') && url.includes('subscription=')) {
+        return new Response(JSON.stringify({ data: [], hasMore: false, totalCount: 0 }), { status: 200 })
+      }
+      if (kind === 'other-id' && url.endsWith('/v3/payments/pay_trial')) {
+        return new Response(JSON.stringify({ id: 'pay_other', status: 'PENDING' }), { status: 200 })
+      }
+      return asaas.fetchImpl(input, init)
+    }) as typeof fetch)
+    db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-not-new' }, error: null })
+    await webhook(db, 'PAYMENT_CREATED', { ...payment, status: 'PENDING' })
+    expect(providerWrites(asaas)).toEqual([])
+    expect(asaas.asaas.subscriptions.get('sub_trial')).not.toMatchObject({ deleted: true })
+  })
+
+  it.each(['canceled', 'rejected'])('keeps a %s charge row as it is when the old PAYMENT_CREATED comes late', async (status) => {
+    const { db, payment } = await sale()
+    const at = new Date(Date.now() - HOUR).toISOString()
+    db.tables.billing_attempts = db.tables.billing_attempts.filter(row => row.attempt_key !== 'payment:pay_trial')
+    db.tables.billing_attempts.push({
+      provider: 'asaas', attempt_key: 'payment:pay_trial', status, provider_status: status === 'canceled' ? 'REFUNDED' : 'REFUSED',
+      user_id: userId, payment_id: 'pay_trial', subscription_id: 'sub_trial', event_type: 'PAYMENT_REFUNDED', updated_at: at,
+    })
+    await webhook(db, 'PAYMENT_CREATED', { ...payment, status: 'PENDING' })
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status })
   })
 })

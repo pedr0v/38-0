@@ -244,11 +244,24 @@ function uuidPrefix(value: unknown): string | undefined {
   return id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ? id : undefined
 }
 
+export interface ResolveBillingUserOptions {
+  /**
+   * Throw when a lookup fails, instead of reading the failure as "no user". A caller that answers a
+   * payment with "no user" for good (asaas-webhook) must not take a database error for that answer.
+   * A table or column that does not exist still reads as no user, as it always did.
+   */
+  throwOnLookupError?: boolean
+}
+
 export async function resolveBillingUser(
   db: BillingDbClient,
   provider: BillingProvider,
   ids: BillingUserIds,
+  options: ResolveBillingUserOptions = {},
 ): Promise<string | undefined> {
+  const lookupFailed = (what: string, error: { code?: string }) => {
+    if (options.throwOnLookupError) throw new Error(`billing-user-lookup-failed:${what}:${error.code ?? 'unknown'}`)
+  }
   const metadataUser = text(ids.metadata?.userId) ?? text(ids.metadata?.user_id)
   let userId = text(ids.userId) ?? metadataUser
   if (!userId && provider === 'asaas') userId = text(ids.externalReference)
@@ -264,7 +277,10 @@ export async function resolveBillingUser(
       .select('user_id')
       .eq('checkout_id', ids.checkoutId)
       .maybeSingle()
-    if (error && error.code !== '42P01') console.warn('[membership] Asaas checkout user lookup failed', JSON.stringify(error))
+    if (error && error.code !== '42P01') {
+      lookupFailed('asaas_checkout_sessions', error)
+      console.warn('[membership] Asaas checkout user lookup failed', JSON.stringify(error))
+    }
     userId = text(data?.user_id)
   }
 
@@ -283,7 +299,10 @@ export async function resolveBillingUser(
       .order('updated_at', { ascending: false })
       .limit(1)
       .maybeSingle()
-    if (error && error.code !== '42P01') console.warn('[membership] billing attempt user lookup failed', provider, column, JSON.stringify(error))
+    if (error && error.code !== '42P01') {
+      lookupFailed(`billing_attempts.${column}`, error)
+      console.warn('[membership] billing attempt user lookup failed', provider, column, JSON.stringify(error))
+    }
     userId = text(data?.user_id)
   }
 
@@ -313,7 +332,10 @@ export async function resolveBillingUser(
   for (const [column, value] of profileIds) {
     if (userId || !value) continue
     const { data, error } = await db.from('profiles').select('id').eq(column, value).maybeSingle()
-    if (error && error.code !== '42703') console.warn('[membership] profile user lookup failed', provider, column, JSON.stringify(error))
+    if (error && error.code !== '42703') {
+      lookupFailed(`profiles.${column}`, error)
+      console.warn('[membership] profile user lookup failed', provider, column, JSON.stringify(error))
+    }
     userId = text(data?.id)
   }
   return userId
@@ -353,24 +375,47 @@ export async function resolveBillingPlan(
   return brPlanFromAmount(ids.amount, ids.method) ?? BR_CHECKOUT_PLANS.card
 }
 
+async function upsertBillingAttempt(
+  db: BillingDbClient,
+  provider: BillingProvider,
+  attempt: AttemptRow,
+): Promise<{ code?: string } | null> {
+  const currency = attempt.currency ?? (provider === 'asaas' || provider === 'abacatepay' || provider === 'woovi' ? 'BRL' : undefined)
+  const { error } = await db.from('billing_attempts').upsert(definedRow({
+    ...attempt,
+    provider,
+    currency,
+    updated_at: attempt.updated_at ?? new Date().toISOString(),
+  }), { onConflict: 'provider,attempt_key' })
+  return error ?? null
+}
+
 export async function recordBillingAttempt(
   db: BillingDbClient,
   provider: BillingProvider,
   attempt: AttemptRow,
 ): Promise<void> {
-  const currency = attempt.currency ?? (provider === 'asaas' || provider === 'abacatepay' || provider === 'woovi' ? 'BRL' : undefined)
   try {
-    const { error } = await db.from('billing_attempts').upsert(definedRow({
-      ...attempt,
-      provider,
-      currency,
-      updated_at: attempt.updated_at ?? new Date().toISOString(),
-    }), { onConflict: 'provider,attempt_key' })
+    const error = await upsertBillingAttempt(db, provider, attempt)
     if (error?.code === '42P01') console.warn('[membership] billing_attempts missing; billing audit is incomplete', provider)
     else if (error) console.warn('[membership] billing attempt write failed', provider, JSON.stringify(error))
   } catch (error) {
     console.warn('[membership] billing attempt write failed', provider, String(error))
   }
+}
+
+/**
+ * The same write as `recordBillingAttempt`, for a caller whose answer depends on the row being there:
+ * a failed write throws (asaas-webhook answers a failed event as received only once its failure is
+ * on a row).
+ */
+export async function writeBillingAttempt(
+  db: BillingDbClient,
+  provider: BillingProvider,
+  attempt: AttemptRow,
+): Promise<void> {
+  const error = await upsertBillingAttempt(db, provider, attempt)
+  if (error) throw new Error(`billing-attempt-write-failed:${error.code ?? 'unknown'}`)
 }
 
 export interface BillingEntitlementGrant {

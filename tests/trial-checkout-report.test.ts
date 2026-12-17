@@ -11,6 +11,7 @@ import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckou
 import type { TrialCheckoutReport } from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 type Row = Record<string, unknown>
 
@@ -92,6 +93,7 @@ function edge(world: ReturnType<typeof database>) {
     '../_shared/doubleCharge.ts': doubleCharge,
     '../_shared/membershipRails.ts': membershipRails,
     '../_shared/railReplacementRetry.ts': railReplacementRetry,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
     '../_shared/webhookSecret.ts': webhookSecret,
   }, ENV)

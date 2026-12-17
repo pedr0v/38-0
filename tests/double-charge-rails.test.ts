@@ -56,6 +56,7 @@ import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import * as wooviCron from '../supabase/functions/_shared/wooviCron'
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 const { applyAsaasPayment } = asaasPayments
 const { BR_CHECKOUT_PLANS, BR_RAIL_REPLACING_PLAN_KEYS, brPlanKeepsRail, brPlanReplacesRails, brPlanSwitchesRail, brRailSwitchEnds } = brPlans
@@ -332,6 +333,7 @@ function webhookHandler(db: MemoryDb) {
     '../_shared/membership.ts': membership,
     '../_shared/memberTrial.ts': memberTrial,
     '../_shared/webhookSecret.ts': webhookSecret,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/referralBilling.ts': referralBilling,
   }, env)
 }
@@ -1434,6 +1436,7 @@ describe('a removal Asaas refused is run again by the scheduled billing worker',
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
       '../_shared/wooviBilling.ts': wooviBilling,
       '../_shared/patronUpgrade.ts': patronUpgrade,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/wooviCron.ts': wooviCron,
     }, env)
     const tick = () => worker(new Request('https://functions.example.invalid/woovi-reconcile', {
@@ -2026,6 +2029,7 @@ describe('a rail a paid plan could not stop is stopped by the billing workers', 
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
       '../_shared/wooviBilling.ts': wooviBilling,
       '../_shared/patronUpgrade.ts': patronUpgrade,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/wooviCron.ts': wooviCron,
     }, env)
     return () => worker(new Request('https://functions.example.invalid/woovi-reconcile', {
@@ -2219,6 +2223,7 @@ describe('a rail a paid plan could not stop is stopped by the billing workers', 
         '../_shared/doubleCharge.ts': doubleCharge,
         '../_shared/membershipRails.ts': membershipRails,
         '../_shared/railReplacementRetry.ts': railReplacementRetry,
+        '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
         '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
         '../_shared/webhookSecret.ts': webhookSecret,
       }, env)
@@ -3722,6 +3727,7 @@ describe('the first payment of a new card subscription cancels the Pix Automáti
         '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
         '../_shared/wooviBilling.ts': wooviBilling,
         '../_shared/patronUpgrade.ts': patronUpgrade,
+        '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
         '../_shared/wooviCron.ts': wooviCron,
       }, env)
       const tick = () => worker(new Request('https://functions.example.invalid/woovi-reconcile', {

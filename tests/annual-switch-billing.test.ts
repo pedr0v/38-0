@@ -46,6 +46,7 @@ import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import * as wooviCron from '../supabase/functions/_shared/wooviCron'
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 const {
   BR_CHECKOUT_PLANS, brOfferCardPlanFromRequest, brPlanFromRequest, brPlanReplacesRails, brPlanSwitchesRail, brRailSwitchEnds,
@@ -307,6 +308,7 @@ function webhookHandler(db: MemoryDb) {
     '../_shared/membership.ts': membership,
     '../_shared/memberTrial.ts': memberTrial,
     '../_shared/webhookSecret.ts': webhookSecret,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/referralBilling.ts': referralBilling,
   }, env)
 }
@@ -326,6 +328,7 @@ function reconcileWorker(db: MemoryDb) {
     '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
     '../_shared/wooviBilling.ts': wooviBilling,
     '../_shared/patronUpgrade.ts': patronUpgrade,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/wooviCron.ts': wooviCron,
   }, env)
   // The worker's own queue RPCs find nothing to do; the grant and the mandate mark keep their memory behaviour.

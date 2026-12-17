@@ -39,6 +39,7 @@ import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import { processWooviPayment } from '../supabase/functions/_shared/wooviBilling'
 import { PIX_AUTO_GRACE_DAYS, PIX_AUTO_MIN_LEAD_DAYS, pixAutoFirstChargeAt } from '../src/pixAutoRenewal'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 ;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
@@ -273,6 +274,7 @@ const sharedModules = {
   '../_shared/stripeMemberRail.ts': stripeMemberRail,
   '../_shared/woovi.ts': woovi,
   '../_shared/wooviBilling.ts': wooviBilling,
+  '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
   '../_shared/wooviCron.ts': { isWooviCronAuthorizedRequest: () => true },
 }
 const baseEnv = {

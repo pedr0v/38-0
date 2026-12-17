@@ -29,7 +29,8 @@ const SHELL = [
   'src/components/DraftAlbum.css',
 ]
 // The sheets, the cards of a new room and the marks of a swap are surfaces of the rings above.
-const SURFACES = ['src/components/OverlaySheet.css', 'src/screens/MultiplayerLobby.css', 'src/components/SlotSwap.css']
+// The notification center drew no ring at all: WebKit's default blue held about 2:1 on its paper.
+const SURFACES = ['src/components/OverlaySheet.css', 'src/screens/MultiplayerLobby.css', 'src/components/SlotSwap.css', 'src/components/NotificationCenter.css']
 const SHEETS = ['src/index.css', ...SURFACES, ...SHELL].map(read)
 const RULES = SHEETS.flatMap((sheet) => parseRules(sheet)).filter((rule) => !rule.media && !rule.selector.startsWith('@'))
 // The resolver reads neither @supports nor a height query, and no color of these surfaces is in one.
@@ -116,6 +117,17 @@ const MARKUP = `
       <button data-ring="competition of a new room" class="mpl-comp"></button>
       <button data-ring="picked competition of a new room" class="mpl-comp active"></button>
     </div>
+  </div></div>
+  <div class="overlay-sheet"><div class="overlay-sheet-panel notification-center" data-on>
+    <header class="notification-head"><div></div><button data-ring="close of the notifications"></button></header>
+    <section>
+      <button data-ring="notification sign in" class="btn"></button>
+      <article><div class="notification-actions">
+        <button data-ring="accept a request" class="btn mini green"></button>
+        <button data-ring="decline a request" class="btn mini ghost"></button>
+      </div></article>
+      <article class="is-unread"><button data-ring="open a notice" class="btn mini"></button></article>
+    </section>
   </div></div>`
 
 const OWN_COLOR = ['skip link', 'pressed option', 'passport sign in', 'passport info', 'passport step', 'weekend league', 'weekend league black', 'second attempt']

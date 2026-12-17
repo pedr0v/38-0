@@ -359,12 +359,14 @@
 
 /* ───────────── chips ───────────── */
 
-/* The row runs to both edges of the screen: the page keeps 16px at each side. */
+/* The row runs to both edges of the screen: the page keeps 16px at each side. It scrolls, so it
+   clips what passes its padding: a chip's ring reaches 5px out (3px + 2px offset). 5px on top, pulled
+   back by the margin, keep the row where it was. */
 .app-chips {
   display: flex;
   gap: 8px;
-  margin: 0 calc(-1 * var(--app-page-pad, 16px));
-  padding: 2px var(--app-page-pad, 16px) 6px;
+  margin: -3px calc(-1 * var(--app-page-pad, 16px)) 0;
+  padding: 5px var(--app-page-pad, 16px) 6px;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   scrollbar-width: none;

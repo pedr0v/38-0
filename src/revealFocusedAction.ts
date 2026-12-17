@@ -1,7 +1,8 @@
 import type { FocusEvent } from 'react'
 import { matchesFocusVisible } from './focusVisible'
 
-const FOCUS_OUTLINE_CLEARANCE = 4
+// The app's ring: 3px of outline 2px away from the button.
+const FOCUS_OUTLINE_CLEARANCE = 5
 
 /**
  * Scrolls a horizontal strip so one of its items sits wholly inside it, with room for a focus outline.

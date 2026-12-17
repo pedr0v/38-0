@@ -246,7 +246,7 @@ function sameEmail(left: unknown, right: unknown): boolean | null {
 const same = (left: string | null, right: string | null): boolean | null => left && right ? left === right : null
 
 /** A digest keyed for this call only (see the top of the file). */
-async function callDigest(): Promise<Context['digest']> {
+export async function callDigest(): Promise<Context['digest']> {
   const key = await crypto.subtle.importKey(
     'raw', crypto.getRandomValues(new Uint8Array(32)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'],
   )
@@ -270,7 +270,7 @@ async function bankPayer(ctx: Context, holder: Row, payer: { cpf: string | null;
 // ---------------------------------------------------------------------------------------------
 
 /** A read at Asaas. `null`: Asaas does not have it. */
-async function asaasGet(ctx: Context, path: string): Promise<Row | null> {
+export async function asaasGet(ctx: Pick<Context, 'deps'>, path: string): Promise<Row | null> {
   if (!ctx.deps.asaasApiKey) throw new Error('asaas-not-configured')
   if (outOfTime(ctx.deps)) throw new Error('not-read-out-of-time')
   const response = await (ctx.deps.fetchImpl ?? fetch)(`${ASAAS_API}${path}`, {

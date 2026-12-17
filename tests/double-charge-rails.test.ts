@@ -49,6 +49,7 @@ import * as railReplacementRetry from '../supabase/functions/_shared/railReplace
 import * as referralBilling from '../supabase/functions/_shared/referralBilling'
 import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
+import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
 import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
@@ -2218,6 +2219,7 @@ describe('a rail a paid plan could not stop is stopped by the billing workers', 
         '../_shared/doubleCharge.ts': doubleCharge,
         '../_shared/membershipRails.ts': membershipRails,
         '../_shared/railReplacementRetry.ts': railReplacementRetry,
+        '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
         '../_shared/webhookSecret.ts': webhookSecret,
       }, env)
       return async (apply: boolean) => {

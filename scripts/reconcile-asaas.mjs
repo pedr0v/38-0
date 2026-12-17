@@ -5,6 +5,12 @@ import { createHash } from 'node:crypto'
 const projectRef = process.env.SUPABASE_PROJECT_REF
 if (!projectRef || !/^[a-z]{20}$/.test(projectRef)) throw new Error('Set SUPABASE_PROJECT_REF explicitly.')
 const apply = process.argv.includes('--apply')
+// --trial-checkouts only reads, so it goes alone: refused here, before the key is loaded and before
+// any other mode can run.
+if (process.argv.includes('--trial-checkouts')) {
+  const others = ['--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  if (others.length) throw new Error(`--trial-checkouts only reads: run it without ${others.join(', ')}.`)
+}
 const response = spawnSync('supabase', ['projects', 'api-keys', '--project-ref', projectRef, '-o', 'json'], { encoding: 'utf8' })
 if (response.status !== 0) throw new Error('Supabase could not load the maintenance credential.')
 const keys = JSON.parse(response.stdout)
@@ -187,6 +193,42 @@ if (process.argv.includes('--rail-steps')) {
   }))
   const left = (body.stepsLeft ?? 0) + (body.replacementsLeft ?? 0)
   if (left) console.log(JSON.stringify({ left, note: 'The time of the call ended before these steps ran. Nothing was changed for them: run the command again.' }))
+  process.exit(0)
+}
+// --trial-checkouts --since YYYY-MM-DD: what Asaas holds for the trial checkouts opened since that
+// day. It only reads, and is refused with --apply or another mode (top of the file). Everything it
+// prints is a count, an event name or a digest keyed for that one answer, so the output can go into
+// a card; nothing in it is an id.
+//
+// How to read it. `trialCheckout` are the subscriptions that lead back to a trial checkout and
+// `linkedBy` says through which field: the site finds them by `chargeCheckout` only, so one linked
+// by `subscriptionCheckout` or `externalReference` alone is a completed checkout it cannot see.
+// `noCheckout.firstChargedLikeATrial` are the ones no field leads back to a checkout. In
+// `trialCheckout`, `openChargeWithoutTrial` are cards that will be charged with no trial given, and
+// `openChargeWithTrialRefused` the ones whose trial was refused and whose card can still be charged.
+//
+// Conclude only from `complete: true`. Both groups at zero do not prove that no trial checkout ended
+// in a subscription: one removed at Asaas, with no link and no charge left, counts in neither. Check
+// `noCheckout.subscriptions` and `noCheckout.deleted` too.
+if (process.argv.includes('--trial-checkouts')) {
+  const since = process.argv.includes('--since') ? process.argv[process.argv.indexOf('--since') + 1] : undefined
+  if (!since || !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new Error('Say since which day: --since YYYY-MM-DD.')
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ trialCheckouts: true, since }), signal: AbortSignal.timeout(120_000),
+  })
+  const body = await result.json()
+  // A function deployed before this mode answers its default read, which names accounts: not printed.
+  if (!result.ok || body.trialCheckouts !== true) {
+    throw new Error(`Trial checkouts read failed (HTTP ${result.status}): ${String(body.error ?? 'the deployed function does not have this read yet').slice(0, 80)}`)
+  }
+  for (const entry of body.listed) console.log(JSON.stringify(entry))
+  for (const webhook of body.webhooks ?? []) console.log(JSON.stringify({ webhook }))
+  for (const [group, counts] of Object.entries(body.subscriptions ?? {})) console.log(JSON.stringify({ group, ...counts }))
+  console.log(JSON.stringify({
+    since: body.since, complete: body.complete, notRead: body.notRead, recorded: body.recorded, charges: body.charges,
+    trialEvents: body.trialEvents, listed: body.listed.length, notListed: body.notListed,
+  }))
   process.exit(0)
 }
 const users = new Map()

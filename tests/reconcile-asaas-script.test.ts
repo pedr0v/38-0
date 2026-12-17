@@ -7,7 +7,7 @@
 // test wrote and records what the script sent).
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -23,6 +23,9 @@ afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: tru
 
 /** Runs the script against a deployed function that answers `answer`. */
 function railSteps(answer: unknown, flags: string[] = []) {
+  return runScript(answer, ['--rail-steps', ...flags])
+}
+function runScript(answer: unknown, flags: string[]) {
   const dir = mkdtempSync(join(tmpdir(), 'reconcile-asaas-'))
   dirs.push(dir)
   writeFileSync(join(dir, 'supabase'), `#!/bin/sh\necho '[{"name":"anon","api_key":"anon"},{"name":"service_role","api_key":"${KEY}"}]'\n`)
@@ -35,12 +38,15 @@ function railSteps(answer: unknown, flags: string[] = []) {
       return new Response(readFileSync(${JSON.stringify(join(dir, 'answer.json'))}, 'utf8'), { status: 200, headers: { 'Content-Type': 'application/json' } })
     }
   `)
-  const run = spawnSync(process.execPath, ['--import', pathToFileURL(join(dir, 'preload.mjs')).href, join(root, 'scripts/reconcile-asaas.mjs'), '--rail-steps', ...flags], {
+  const run = spawnSync(process.execPath, ['--import', pathToFileURL(join(dir, 'preload.mjs')).href, join(root, 'scripts/reconcile-asaas.mjs'), ...flags], {
     cwd: root, encoding: 'utf8',
     env: { PATH: `${dir}:${dirname(process.execPath)}:/usr/bin:/bin`, SUPABASE_PROJECT_REF: 'abcdefghijklmnopqrst' },
   })
   const lines = run.stdout.split('\n').filter(Boolean).map((line) => JSON.parse(line) as Record<string, unknown>)
-  return { run, lines, sent: JSON.parse(readFileSync(join(dir, 'sent.json'), 'utf8')) as { url: string; headers: Record<string, string>; body: unknown } }
+  const sentFile = join(dir, 'sent.json')
+  // Nothing was sent when the script refused its flags.
+  const sent = (existsSync(sentFile) ? JSON.parse(readFileSync(sentFile, 'utf8')) : null) as { url: string; headers: Record<string, string>; body: unknown }
+  return { run, lines, sent }
 }
 
 const pendingCard = {
@@ -123,6 +129,62 @@ describe('scripts/reconcile-asaas.mjs --rail-steps', () => {
     expect(run.status, run.stderr).toBe(0)
     expect(lines[0]).toMatchObject({ apply: false, pending: 0 })
     expect(lines.slice(1)).toEqual([{ railReplacements: null, note: 'The deployed asaas-admin-reconcile does not report them yet.' }])
+  })
+})
+
+describe('scripts/reconcile-asaas.mjs --trial-checkouts', () => {
+  const answer = {
+    trialCheckouts: true, since: '2026-03-02', complete: true, notRead: {}, recorded: { trialCheckouts: 1 },
+    subscriptions: { trialCheckout: { subscriptions: 1 }, otherCheckout: { subscriptions: 0 }, noCheckout: { subscriptions: 0 } },
+    charges: { created: 1 }, listed: [{ subscription: 'a1b2c3d4e5f6', trial: 'none' }], notListed: 0,
+    webhooks: [{ isAsaasWebhook: true, events: ['PAYMENT_RECEIVED'] }], trialEvents: { CHECKOUT_PAID: false },
+  }
+
+  it('asks for the read of that day, with no apply, and prints what came back', () => {
+    const { run, lines, sent } = runScript(answer, ['--trial-checkouts', '--since', '2026-03-02'])
+    expect(run.status, run.stderr).toBe(0)
+    expect(sent.body).toEqual({ trialCheckouts: true, since: '2026-03-02' })
+    expect(lines).toEqual([
+      { subscription: 'a1b2c3d4e5f6', trial: 'none' },
+      { webhook: { isAsaasWebhook: true, events: ['PAYMENT_RECEIVED'] } },
+      { group: 'trialCheckout', subscriptions: 1 }, { group: 'otherCheckout', subscriptions: 0 }, { group: 'noCheckout', subscriptions: 0 },
+      {
+        since: '2026-03-02', complete: true, notRead: {}, recorded: { trialCheckouts: 1 }, charges: { created: 1 },
+        trialEvents: { CHECKOUT_PAID: false }, listed: 1, notListed: 0,
+      },
+    ])
+    expect(run.stdout + run.stderr).not.toContain(KEY)
+  })
+
+  it('refuses a missing day before it asks anything', () => {
+    for (const flags of [[], ['--since', 'yesterday']]) {
+      const { run, sent } = runScript(answer, ['--trial-checkouts', ...flags])
+      expect(run.status).not.toBe(0)
+      expect(sent).toBeNull()
+    }
+  })
+
+  it('refuses --apply and every other mode, in any order, before one of them runs', () => {
+    const others = [
+      ['--apply'], ['--rail-steps'], ['--rail-steps', '--apply'], ['--verify-double-charge', '3ade1cec'],
+      ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', '--apply'], ['--refund', '4b376c'], ['--remove-subscription', '3e6333'],
+    ]
+    const own = ['--trial-checkouts', '--since', '2026-03-02']
+    for (const other of others) {
+      for (const flags of [[...own, ...other], [...other, ...own]]) {
+        const { run, sent } = runScript(answer, flags)
+        expect(run.status, flags.join(' ')).not.toBe(0)
+        expect(run.stderr).toContain('--trial-checkouts only reads: run it without')
+        expect([run.stdout, sent]).toEqual(['', null])
+      }
+    }
+  })
+
+  it('prints nothing of the default read an older deployed function answers with', () => {
+    const { run } = runScript({ apply: false, results: [{ subscriptionId: 'sub_live', userId: USER }] }, ['--trial-checkouts', '--since', '2026-03-02'])
+    expect(run.status).not.toBe(0)
+    expect(run.stderr).toContain('does not have this read yet')
+    for (const secret of [USER, 'sub_live', KEY]) expect(run.stdout + run.stderr).not.toContain(secret)
   })
 })
 

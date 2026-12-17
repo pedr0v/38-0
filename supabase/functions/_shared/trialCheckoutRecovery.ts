@@ -1,5 +1,7 @@
 // Service-role recovery. Build the account groups before the first write, including checkouts
-// superseded locally or closed by a previous sweep. Only aggregate outcomes leave this module.
+// superseded locally or closed by a previous sweep. Only aggregate outcomes leave this module, plus,
+// for each account left to a person, its fixed reason and short md5 digests (never an id).
+import { createHash } from 'node:crypto'
 import { applyAsaasPayment, asaasPaid, asaasPaymentAt, asaasText, firstAsaasPayment } from './asaasPayments.ts'
 import type { BillingDbClient } from './billing.ts'
 import { asaasGet } from './doubleCharge.ts'
@@ -13,32 +15,87 @@ import { dbRows, type PagedSelect } from './trialCheckoutReport.ts'
 type Row = Record<string, unknown>
 type Candidate = { checkout: Row; subscription: Row; id: string; session: string }
 
+/**
+ * Why the recovery leaves an account to a person: one fixed word per `needs-decision`, counted in
+ * `needsDecisionReasons` and printed by scripts/reconcile-asaas.mjs. A new way out of `recover` that
+ * leaves the account is a new word here, never a reused one.
+ */
+export const NEEDS_DECISION_REASONS = [
+  /** The checkout attempt names no account. */
+  'no-user',
+  /** More than two completed trial checkouts of the account have a subscription. */
+  'too-many-subscriptions',
+  /** The account has no profile row. */
+  'no-profile',
+  /** The account has a trial on another provider, or on a subscription that is not one of these. */
+  'other-trial',
+  /** The account's trial was canceled. */
+  'trial-canceled',
+  /** Another account's profile or trial holds one of the subscriptions. */
+  'owned-by-another-user',
+  /** The checkout is not a card checkout with the trial of TRIAL_DAYS, or the subscription has no id. */
+  'not-a-trial-checkout',
+  /** The subscription is not ACTIVE at Asaas. */
+  'subscription-not-active',
+  /** The subscription names another account, or the checkout attempt another subscription. */
+  'subscription-mismatch',
+  /** A charge of the subscription has no id, or names another checkout, account or customer. */
+  'charge-mismatch',
+  /** The subscription has no charge. */
+  'no-charge',
+  /** A paid charge has no payment date. */
+  'charge-unreadable',
+  /** The first unpaid charge is not a card charge. */
+  'charge-not-card',
+  /** The first unpaid charge is not due on the trial's first charge day. */
+  'trial-date-mismatch',
+  /** The trial's first charge day has passed with the charge unpaid. */
+  'trial-due-passed',
+  /** The trial's first charge day is more than 9 days away. */
+  'trial-due-too-far',
+  /** A charge is not PENDING, or has no due date. */
+  'charge-not-pending',
+  /** Both subscriptions of the account have a paid charge. */
+  'paid-duplicate',
+  /** The profile links a subscription that is not one of these. */
+  'linked-not-an-option',
+  /** With apply, the trial RPC did not start the trial (it was refused or already there). */
+  'trial-not-started',
+] as const
+export type NeedsDecisionReason = typeof NEEDS_DECISION_REASONS[number]
+
+/** The first `length` hex characters of the md5 of `value`: how scripts/reconcile-asaas.mjs names an account (8) or a subscription (6). */
+const md5 = (value: string, length: number) => createHash('md5').update(value).digest('hex').slice(0, length)
+
 async function inspect(candidate: Candidate, userId: string, deps: MemberTrialDeps) {
   const { checkout, subscription, id, session } = candidate
   const trial = trialOf(checkout.context)
-  if (!trial || trial.days !== TRIAL_DAYS || checkout.plan !== 'card' || !id || subscription.status !== 'ACTIVE'
-    || (subscription.externalReference && subscription.externalReference !== userId)
-    || (checkout.subscription_id && checkout.subscription_id !== id)) return null
+  if (!trial || trial.days !== TRIAL_DAYS || checkout.plan !== 'card' || !id) return 'not-a-trial-checkout'
+  if (subscription.status !== 'ACTIVE') return 'subscription-not-active'
+  if ((subscription.externalReference && subscription.externalReference !== userId)
+    || (checkout.subscription_id && checkout.subscription_id !== id)) return 'subscription-mismatch'
   const charges = (await trialPaymentList(deps, { subscription: id })).filter(p => !p.deleted)
   if (charges.some(p => !asaasText(p.id) || (p.checkoutSession && p.checkoutSession !== session)
     || (p.externalReference && p.externalReference !== userId)
-    || (p.customer && subscription.customer && p.customer !== subscription.customer))) return null
+    || (p.customer && subscription.customer && p.customer !== subscription.customer))) return 'charge-mismatch'
   const first = firstAsaasPayment(charges)
-  if (!first) return null
+  if (!first) return 'no-charge'
   const paid = charges.filter(asaasPaid)
   if (paid.length) {
-    if (paid.some(p => !asaasPaymentAt(p))) return null
+    if (paid.some(p => !asaasPaymentAt(p))) return 'charge-unreadable'
     return { ...candidate, first, paid }
   }
   const payment = cardCharge(subscription, first)
   const due = trialFirstChargeAt(trial.firstDue)
-  if (payment.billingType !== 'CREDIT_CARD' || first.dueDate !== trial.firstDue || due.slice(0, 10) !== trial.firstDue
-    || Date.parse(due) <= Date.now() || Date.parse(due) > Date.now() + 9 * 86_400_000
-    || charges.some(p => p.status !== 'PENDING' || !p.dueDate)) return null
+  if (payment.billingType !== 'CREDIT_CARD') return 'charge-not-card'
+  if (first.dueDate !== trial.firstDue || due.slice(0, 10) !== trial.firstDue) return 'trial-date-mismatch'
+  if (Date.parse(due) <= Date.now()) return 'trial-due-passed'
+  if (Date.parse(due) > Date.now() + 9 * 86_400_000) return 'trial-due-too-far'
+  if (charges.some(p => p.status !== 'PENDING' || !p.dueDate)) return 'charge-not-pending'
   return { ...candidate, first: payment, paid }
 }
 
-type Option = NonNullable<Awaited<ReturnType<typeof inspect>>>
+type Option = Exclude<Awaited<ReturnType<typeof inspect>>, NeedsDecisionReason>
 
 /**
  * The same candidates read at Asaas now, or null when one is gone or no longer what was planned on.
@@ -53,14 +110,27 @@ async function reread(options: readonly Option[], userId: string, deps: MemberTr
       || subscription.customer !== option.subscription.customer) return null
     const now = await inspect({ checkout, subscription, id, session }, userId, deps)
     const ids = (charges: readonly Row[]) => charges.map(charge => String(charge.id)).sort().join()
-    if (!now || now.first.id !== option.first.id || ids(now.paid) !== ids(option.paid)) return null
+    if (typeof now === 'string' || now.first.id !== option.first.id || ids(now.paid) !== ids(option.paid)) return null
     fresh.push(now)
   }
   return fresh
 }
 
+/** One account left to a person: its md5 (8), the md5 (6) of each of its subscriptions, and why. */
+export type NeedsDecisionEntry = { account: string | null; subscriptions: string[]; reason: NeedsDecisionReason }
+
 export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTrialDeps, apply: boolean) {
-  const result = { recoverTrialCheckouts: true, apply, activate: 0, grant: 0, removeDuplicate: 0, already: 0, 'needs-decision': 0, failed: 0 }
+  const result = {
+    recoverTrialCheckouts: true, apply, activate: 0, grant: 0, removeDuplicate: 0, already: 0, 'needs-decision': 0, failed: 0,
+    needsDecisionReasons: {} as Partial<Record<NeedsDecisionReason, number>>,
+    needsDecision: [] as NeedsDecisionEntry[],
+  }
+  // `account` is null when the checkout names none (`no-user`): then the entry is that one subscription.
+  const leave = (reason: NeedsDecisionReason, account: string | null, subscriptions: readonly string[]) => {
+    result['needs-decision']++
+    result.needsDecisionReasons[reason] = (result.needsDecisionReasons[reason] ?? 0) + 1
+    result.needsDecision.push({ account: account && md5(account, 8), subscriptions: subscriptions.map(id => md5(id, 6)), reason })
+  }
   const attempts = await dbRows(() => (db.from('billing_attempts')
     .select('attempt_key,checkout_id,user_id,subscription_id,plan,context,created_at') as unknown as PagedSelect)
     .eq('provider', 'asaas').eq('context->trial->>days', String(TRIAL_DAYS)), 'attempt_key', 'checkouts')
@@ -80,19 +150,22 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
       if (seen.has(id)) throw new Error('unstable-subscription-list')
       seen.add(id)
       const user = asaasText(checkout.user_id)
-      if (!user) { result['needs-decision']++; continue }
+      if (!user) { leave('no-user', null, [id]); continue }
       groups.set(user, [...groups.get(user) ?? [], { checkout, subscription, id, session }])
     }
   }
 
-  async function recover(userId: string, group: Candidate[]) {
-    if (group.length > 2) return 'needs-decision'
+  type Action = 'activate' | 'grant' | 'already' | 'failed'
+  async function recover(userId: string, group: Candidate[]): Promise<Action | { reason: NeedsDecisionReason }> {
+    if (group.length > 2) return { reason: 'too-many-subscriptions' }
     const { data: profile, error } = await db.from('profiles').select('asaas_subscription_id').eq('id', userId).maybeSingle()
     const { data: trial, error: trialError } = await db.from('membership_trials')
       .select('subscription_id,provider,canceled_at').eq('user_id', userId).maybeSingle()
     if (error || trialError) throw new Error('account-read-failed')
     const existing = asaasText(trial?.subscription_id)
-    if (!profile || (trial && (trial.provider !== 'asaas' || trial.canceled_at || !group.some(c => c.id === existing)))) return 'needs-decision'
+    if (!profile) return { reason: 'no-profile' }
+    if (trial && (trial.provider !== 'asaas' || !group.some(c => c.id === existing))) return { reason: 'other-trial' }
+    if (trial?.canceled_at) return { reason: 'trial-canceled' }
     if (existing && group.length === 1) return 'already'
 
     const options = []
@@ -100,9 +173,9 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
       const owners = await db.from('profiles').select('id').eq('asaas_subscription_id', candidate.id).limit(2)
       const trials = await db.from('membership_trials').select('user_id').eq('provider', 'asaas').eq('subscription_id', candidate.id).limit(2)
       if (owners.error || trials.error) throw new Error('owner-read-failed')
-      if (owners.data?.some(row => row.id !== userId) || trials.data?.some(row => row.user_id !== userId)) return 'needs-decision'
+      if (owners.data?.some(row => row.id !== userId) || trials.data?.some(row => row.user_id !== userId)) return { reason: 'owned-by-another-user' }
       const option = await inspect(candidate, userId, deps)
-      if (!option) return 'needs-decision'
+      if (typeof option === 'string') return { reason: option }
       options.push(option)
     }
     // Keep a running trial or a paid subscription. For two unpaid checkouts prefer the
@@ -112,7 +185,8 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
       || Number(!!b.paid.length) - Number(!!a.paid.length) || Number(b.id === linked) - Number(a.id === linked)
       || String(b.checkout.created_at).localeCompare(String(a.checkout.created_at)) || a.id.localeCompare(b.id))
     let [keep, duplicate] = options
-    if (duplicate?.paid.length || (linked && !options.some(c => c.id === linked))) return 'needs-decision'
+    if (duplicate?.paid.length) return { reason: 'paid-duplicate' }
+    if (linked && !options.some(c => c.id === linked)) return { reason: 'linked-not-an-option' }
     const action = existing ? 'already' : keep.paid.length ? 'grant' : 'activate'
     if (apply) {
       const fresh = await reread(options, userId, deps)
@@ -121,7 +195,7 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
       if (action === 'activate') {
         const started = await startCardTrial(db, { payment: keep.first, checkoutId: keep.session, recoveryUserId: userId }, deps)
         if (!started) return 'failed'
-        if (started.state !== 'started') return 'needs-decision'
+        if (started.state !== 'started') return { reason: 'trial-not-started' }
       } else if (action === 'grant') {
         for (const payment of keep.paid) {
           await applyAsaasPayment(db, payment, {
@@ -145,7 +219,9 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
   for (const [user, group] of groups) {
     if (outOfTime(deps)) { result.failed++; continue }
     try {
-      result[await recover(user, group)]++
+      const outcome = await recover(user, group)
+      if (typeof outcome === 'string') result[outcome]++
+      else leave(outcome.reason, user, group.map(c => c.id))
     } catch {
       result.failed++
     }

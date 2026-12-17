@@ -227,7 +227,30 @@ if (recover) {
     if (!Number.isSafeInteger(body[action]) || body[action] < 0) throw new Error('Invalid trial recovery response.')
     counts[action] = body[action]
   }
-  console.log(JSON.stringify({ apply, ...counts }))
+  // Each account left to a person, with its fixed reason (NEEDS_DECISION_REASONS in
+  // supabase/functions/_shared/trialCheckoutRecovery.ts): the account as the first 8 characters of
+  // the md5 of its id (as --verify-double-charge names it, null when the checkout names no account)
+  // and its subscriptions as the first 6. Only what has exactly that shape is printed, so no id can
+  // leave through this list.
+  const reasons = body.needsDecisionReasons
+  if (reasons === undefined && body.needsDecision === undefined) {
+    console.log(JSON.stringify({ apply, ...counts, needsDecisionReasons: null, note: 'The deployed asaas-admin-reconcile does not say why yet.' }))
+    process.exit(counts.failed || counts['needs-decision'] ? 1 : 0)
+  }
+  const reason = /^[a-z][a-z-]{1,39}$/
+  const entries = Array.isArray(body.needsDecision) ? body.needsDecision : null
+  if (!reasons || typeof reasons !== 'object' || Array.isArray(reasons) || !entries || entries.length !== counts['needs-decision']
+    || Object.entries(reasons).some(([word, count]) => !reason.test(word) || !Number.isSafeInteger(count) || count < 1)
+    || Object.values(reasons).reduce((sum, count) => sum + count, 0) !== counts['needs-decision']
+    || entries.some((entry) => !entry || !reason.test(entry.reason) || !(entry.account === null || /^[0-9a-f]{8}$/.test(entry.account))
+      || !Array.isArray(entry.subscriptions) || entry.subscriptions.some((digest) => !/^[0-9a-f]{6}$/.test(digest)))
+    || Object.entries(reasons).some(([word, count]) => entries.filter((entry) => entry.reason === word).length !== count)) {
+    throw new Error('Invalid trial recovery response.')
+  }
+  for (const entry of entries) {
+    console.log(JSON.stringify({ needsDecision: entry.reason, account: entry.account, subscriptions: entry.subscriptions }))
+  }
+  console.log(JSON.stringify({ apply, ...counts, needsDecisionReasons: reasons }))
   process.exit(counts.failed || counts['needs-decision'] ? 1 : 0)
 }
 // --trial-checkouts --since YYYY-MM-DD: what Asaas holds for the trial checkouts opened since that

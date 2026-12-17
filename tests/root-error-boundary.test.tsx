@@ -55,6 +55,7 @@ function Throws({ error }: { error: Error }): ReactNode {
 const MODULE_BINDING_ERROR_MESSAGES = [
   ['WebKit', "Importing binding name 't' is not found."],
   ['V8', "The requested module './x.js' does not provide an export named 'y'"],
+  ['Firefox missing export', "The requested module 'https://38zero.test/assets/x.js' doesn't provide an export named: 'y'"],
   ['Firefox missing import', 'import not found: y'],
   ['Firefox ambiguous export', 'ambiguous indirect export: y'],
 ] as const

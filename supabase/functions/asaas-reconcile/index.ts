@@ -115,7 +115,9 @@ Deno.serve(async (req) => {
           console.warn('[asaas-reconcile] trial checkout not read', error instanceof Error ? error.message : 'unknown-error')
           unread = true
           if (checkoutSession !== checkoutSessions[0]) continue
-          const refused = await refusedTrialOfCheckout(db, checkoutSession)
+          // Only a refusal whose subscription Asaas removed is final. Asaas can still charge one it
+          // did not remove, so the older checkouts are read and a paid one gets its access.
+          const refused = await refusedTrialOfCheckout(db, checkoutSession, { removedOnly: true })
           if (refused) return json({ paid: false, trial: refused })
           continue
         }

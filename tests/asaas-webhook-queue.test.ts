@@ -174,6 +174,7 @@ function database(options: {
 type Db = ReturnType<typeof database>
 
 const supabase = (db: Db) => ({ 'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db } })
+const realSupabase = { 'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseJs }
 
 function admin(db: Db) {
   const call = loadEdgeFunction('asaas-admin-reconcile', {
@@ -643,10 +644,9 @@ describe('asaas-webhook: no answer holds the queue', () => {
       if (request.method === 'GET') return Response.json({ message: 'schema cache not loaded' }, { status: 503 })
       return Response.json(url.pathname.startsWith('/rest/v1/rpc/grant_') ? true : null, { status: 200 })
     }) as typeof fetch)
-    const client = { 'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseJs }
     const answers = await Promise.all(['down', 'silent'].map(async (host) => {
       const started = Date.now()
-      const response = await webhookOn(client, { ...ENV, SUPABASE_URL: `https://${host}.example.invalid` })(confirmed(brasilia(Date.now())))
+      const response = await webhookOn(realSupabase, { ...ENV, SUPABASE_URL: `https://${host}.example.invalid` })(confirmed(brasilia(Date.now())))
       return { host, status: response.status, ms: Date.now() - started }
     }))
     for (const answer of answers) {
@@ -657,6 +657,69 @@ describe('asaas-webhook: no answer holds the queue', () => {
     expect(new Set(calls.filter((call) => call.method === 'GET').map((call) => call.host))).toEqual(new Set(['down.example.invalid', 'silent.example.invalid']))
     expect(calls.filter((call) => call.path.startsWith('/rest/v1/rpc/grant_'))).toEqual([])
     expect(logged(error)).not.toContain('recorded and answered')
+  })
+
+  it('starts no database request after the 500, when the database answered 503 until the deadline', { timeout: 30_000 }, async () => {
+    vi.useRealTimers()
+    quiet()
+    // supabase-js retries a read answered 503 after 1, 2 and 4 s. Without the deadline on its client,
+    // the delivery would go on after its 500 (the reads, then the grant), racing the redelivery.
+    const calls: { at: number; method: string; path: string }[] = []
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const request = new Request(input, init)
+      const url = new URL(request.url)
+      calls.push({ at: Date.now(), method: request.method, path: url.pathname })
+      if (request.method === 'GET') return Response.json({ message: 'schema cache not loaded' }, { status: 503 })
+      return Response.json(url.pathname.startsWith('/rest/v1/rpc/grant_') ? true : null, { status: 200 })
+    }) as typeof fetch)
+    const response = await webhookOn(realSupabase, ENV)(confirmed(brasilia(Date.now())))
+    const answeredAt = Date.now()
+    expect([response.status, await response.text()]).toEqual([500, 'out of time'])
+    expect(calls.length).toBeGreaterThan(0)
+    await new Promise((done) => setTimeout(done, 6_000))
+    expect(calls.filter((call) => call.at >= answeredAt)).toEqual([])
+  })
+
+  it('writes the answered_at marker of a 200 picked near the deadline, and nothing else after the answer', async () => {
+    const { error } = quiet()
+    // The clock is fake (Date only): the failure write moves it to 100 ms before the deadline, and
+    // the database's own time limits stay real. The marker write then takes 500 ms.
+    const started = Date.now()
+    const calls: { at: number; method: string; path: string; marker: boolean }[] = []
+    let markerLanded = 0
+    const held = (ms: number, signal?: AbortSignal | null) => new Promise<void>((done, fail) => {
+      if (signal?.aborted) return fail(signal.reason)
+      const timer = setTimeout(done, ms)
+      signal?.addEventListener('abort', () => { clearTimeout(timer); fail(signal.reason) }, { once: true })
+    })
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const request = new Request(input, init)
+      const url = new URL(request.url)
+      const body = request.method === 'POST' ? await request.text() : ''
+      const marker = body.includes('"answered_at"')
+      calls.push({ at: Date.now(), method: request.method, path: url.pathname, marker })
+      if (url.pathname === '/rest/v1/rpc/grant_asaas_payment')
+        return Response.json({ code: '40001', message: 'could not serialize access' }, { status: 400 })
+      if (request.method === 'GET') {
+        // The event failed twice before: its 3rd failure answers it.
+        const failedTwice = url.searchParams.get('attempt_key') === 'eq.webhook-failed:evt_confirmed_1'
+        return Response.json(failedTwice ? [{ context: { failures: 2, first_failed_at: new Date(started - 60_000).toISOString() } }] : [])
+      }
+      if (url.pathname === '/rest/v1/billing_attempts' && body.includes('webhook-failed:')) {
+        if (marker) {
+          await held(500, init?.signal)
+          markerLanded = Date.now()
+        } else vi.setSystemTime(started + 7_900)
+      }
+      return new Response(null, { status: 201 })
+    }) as typeof fetch)
+    const response = await webhookOn(realSupabase, ENV)(confirmed(brasilia(started - 3 * 24 * 3_600_000)))
+    const answeredAt = Date.now()
+    expect([response.status, await response.text()]).toEqual([200, 'recorded: grant failed'])
+    await vi.waitFor(() => expect(markerLanded).toBeGreaterThan(0), { timeout: 3_000 })
+    expect(logged(error)).not.toContain('marker write failed')
+    // The marker is the only request sent from the answer on, and it landed after the answer.
+    expect(calls.filter((call) => call.at >= answeredAt)).toEqual([{ at: expect.any(Number), method: 'POST', path: '/rest/v1/billing_attempts', marker: true }])
   })
 
   it('rejects a late result even if it arrives before the timer callback', async () => {

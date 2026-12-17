@@ -11,7 +11,8 @@
 // retries it, until the event is past its retry window and has failed a few times; only then is it
 // answered (`_shared/asaasWebhookQueue.ts`). A failure that cannot be counted on its row is failed.
 // And every delivery is answered in time: its calls to Asaas and to the database stop by a deadline,
-// and a delivery still running then is answered 500, so Asaas sends the event again.
+// and a delivery still running then is answered 500, so Asaas sends the event again. Only the
+// `answered_at` marker of a 200 is written past it, after the answer.
 import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
@@ -51,11 +52,11 @@ function amount(v: unknown): number | undefined {
   return typeof v === 'number' && Number.isFinite(v) ? v : undefined
 }
 
-/** The database client of one delivery: its calls stop at the delivery's deadline. */
-function deliveryDb(deadline: number) {
+/** The database client of one delivery: its calls stop at the delivery's deadline (none: no deadline). */
+function deliveryDb(deadline?: number) {
   return asBillingDbClient(createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
-    global: { fetch: deadlineFetch(deadline) },
+    ...(deadline === undefined ? {} : { global: { fetch: deadlineFetch(deadline) } }),
   }))
 }
 
@@ -238,7 +239,9 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     await writeBillingAttempt(db, 'asaas', failure)
     if (Date.now() >= eventDeadline) throw new Error('webhook-out-of-time')
     if (answered && !text(previous.answered_at)) {
-      delivery.markAnswered = () => writeBillingAttempt(db, 'asaas', {
+      // Written after the 200 went out (under waitUntil): on the delivery's client, a 200 picked near
+      // the deadline would abort it.
+      delivery.markAnswered = () => writeBillingAttempt(deliveryDb(), 'asaas', {
         ...failure, context: { ...failure.context, answered_at: now },
       })
     }

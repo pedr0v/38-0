@@ -800,7 +800,7 @@ export function formatDoComparison(results) {
   lines.push(`| | ${head.join(' | ')} |`, `|---|${head.map(() => '---').join('|')}|`)
   const row = (title, cell) => lines.push(`| ${title} | ${results.map(cell).join(' | ')} |`)
   const all = (result) => result.client.filter((item) => item.phase === 'all')
-  row('Runtime', (result) => isDoResult(result) ? `Durable Object (${result.config.target})` : 'legacy (Edge Function)')
+  row('Runtime', (result) => isDoResult(result) ? `Durable Object (${result.config.target})` : result.target === 'staging' ? 'legacy (Edge Function, staging)' : 'legacy (Edge Function)')
   row('Result', (result) => {
     if (!isDoResult(result)) return verdict(result).pass ? 'pass' : 'fail'
     const check = verdictDo(result)

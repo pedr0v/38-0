@@ -1,12 +1,29 @@
 import { EventEmitter } from 'node:events'
-import { describe, expect, it } from 'vitest'
+import { chmodSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { formatDoComparison } from '../scripts/mp-refactor/room-load-do.mjs'
 import {
+  LEGACY_PRODUCTION_REF,
+  NOT_MEASURED,
+  STAGING_NOT_MEASURED,
+  StagingSqlError,
+  api,
   assertLocalApi,
+  collectServerSide,
+  legacyTarget,
+  localProbe,
+  main,
+  openStagingSql,
+  stagingDatabaseOptions,
+  stagingProbe,
   formatComparison,
   formatResult,
   parseEnvFile,
   parseRequestLogLine,
+  resetStatements,
   phaseAt,
   summarizeRequests,
   countKongConnectionReuse,
@@ -239,3 +256,311 @@ describe('multiplayer room load test (scripts/mp-refactor/room-load.mjs)', () =>
     expect(comparison).toContain('| get_room p95 ms (calls) | 60 (2) | 60 (2) |')
   })
 })
+
+// A made-up staging ref: the real one does not exist yet and comes in by --staging-ref.
+const STAGING = 'stagingrefabcdefghij'
+const PROD = LEGACY_PRODUCTION_REF
+const STAGING_URL = `https://${STAGING}.supabase.co`
+
+class FakeSocket extends EventEmitter {
+  readyState = 0
+
+  constructor(readonly url: URL, readonly protocols: string[], readonly options: object) {
+    super()
+  }
+
+  terminate() {
+    this.readyState = 2
+  }
+}
+
+function stagingResult(overrides: Record<string, unknown> = {}) {
+  return resultWith({
+    target: 'staging',
+    server: null,
+    runtime: null,
+    lostRequests: null,
+    kong: null,
+    errorLogLines: null,
+    cpu: null,
+    edgeCpuMsPerRequest: null,
+    statements: null,
+    realtime: { phases: { lobby: { sent: null, sentPerSecond: null, delivered: 12, deliveredPerSecond: 1.5, peakDelivered: 4 } }, sentByEvent: null, disconnectedAtEnd: 0 },
+    notMeasured: { ...STAGING_NOT_MEASURED, statements: 'staging SQL failed (42501)', realtimeSent: 'staging SQL failed (42501)' },
+    ...overrides,
+  })
+}
+
+describe('legacy room load test against staging (scripts/mp-refactor/room-load.mjs)', () => {
+  const dirs: string[] = []
+  afterEach(() => {
+    vi.restoreAllMocks()
+    for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true })
+  })
+  const scratch = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'room-load-staging-'))
+    dirs.push(dir)
+    return dir
+  }
+  const secretFile = (dir: string, name: string, text: string, mode = 0o600) => {
+    const file = join(dir, name)
+    writeFileSync(file, text)
+    chmodSync(file, mode)
+    return file
+  }
+
+  it('stays local without a staging target, and takes only https://<ref>.supabase.co with one', () => {
+    expect(legacyTarget({ apiUrl: 'http://127.0.0.1:54321' })).toEqual({ kind: 'local', apiUrl: 'http://127.0.0.1:54321' })
+    expect(() => legacyTarget({ apiUrl: STAGING_URL })).toThrow(/only runs against a local stack/)
+    expect(legacyTarget({ apiUrl: STAGING_URL, target: 'staging', stagingRef: STAGING })).toEqual({ kind: 'staging', apiUrl: STAGING_URL, ref: STAGING })
+    expect(legacyTarget({ apiUrl: `${STAGING_URL}/`, target: 'staging', stagingRef: STAGING }).apiUrl).toBe(STAGING_URL)
+    // Each half alone is refused: the target needs its ref, the ref needs the target.
+    expect(() => legacyTarget({ apiUrl: STAGING_URL, target: 'staging' })).toThrow(/needs --staging-ref/)
+    expect(() => legacyTarget({ apiUrl: 'http://127.0.0.1:54321', stagingRef: STAGING })).toThrow(/--staging-ref needs --target staging/)
+    expect(() => legacyTarget({ apiUrl: 'http://127.0.0.1:54321', target: 'staging', stagingRef: STAGING })).toThrow(/staging is https only/)
+    expect(() => legacyTarget({ apiUrl: STAGING_URL, target: 'production' })).toThrow(/--target is local or staging/)
+    expect(() => legacyTarget({ apiUrl: STAGING_URL, target: 'staging', stagingRef: 'Staging' })).toThrow(/20 lowercase letters/)
+  })
+
+  it('refuses production in every combination', () => {
+    const prodUrl = `https://${PROD}.supabase.co`
+    for (const input of [
+      { apiUrl: prodUrl },
+      { apiUrl: prodUrl, target: 'staging', stagingRef: PROD },
+      { apiUrl: prodUrl, target: 'staging', stagingRef: STAGING },
+      { apiUrl: STAGING_URL, target: 'staging', stagingRef: PROD },
+      { apiUrl: `https://${PROD.toUpperCase()}.supabase.co`, target: 'staging', stagingRef: STAGING },
+      { apiUrl: `${STAGING_URL}/?project=${PROD}`, target: 'staging', stagingRef: STAGING },
+      { apiUrl: `http://127.0.0.1:54321/${PROD}` },
+    ]) {
+      expect(() => legacyTarget(input), JSON.stringify(input)).toThrow(/production/)
+    }
+  })
+
+  it('refuses http, ports, user info, paths and look-alike hosts for staging', () => {
+    const refused = [
+      `http://${STAGING}.supabase.co`,
+      `https://${STAGING}.supabase.co:8443`,
+      `https://${STAGING}.supabase.co:443`,
+      `https://user:pass@${STAGING}.supabase.co`,
+      `https://${STAGING}.supabase.co/functions/v1`,
+      `https://${STAGING}.supabase.co?x=1`,
+      `https://${STAGING}.supabase.co#x`,
+      `https://${STAGING}.supabase.co.example.com`,
+      `https://${STAGING}.supabase.com`,
+      `https://${STAGING}.supabase.co.`,
+      `https://x.${STAGING}.supabase.co`,
+      `https://${STAGING}-supabase.co`,
+      `https://${STAGING.toUpperCase()}.supabase.co`,
+      'https://otherrefabcdefghijkl.supabase.co',
+      'https://mp-staging.38zero.com.br',
+      ` ${STAGING_URL}`,
+      'not a url',
+    ]
+    for (const apiUrl of refused) {
+      expect(() => legacyTarget({ apiUrl, target: 'staging', stagingRef: STAGING }), apiUrl).toThrow(/refusing API_URL for staging/)
+    }
+  })
+
+  it('cuts Realtime sockets on staging only on its own endpoint, and never builds one for production', () => {
+    const recovery = trackRealtimeRecovery(FakeSocket, STAGING_URL, () => 0, { target: 'staging', stagingRef: STAGING })
+    const socket = new recovery.Transport(`wss://${STAGING}.supabase.co/realtime/v1/websocket?vsn=1.0.0`, [])
+    expect(socket.options).toEqual({ followRedirects: false })
+    expect(() => new recovery.Transport(`wss://${PROD}.supabase.co/realtime/v1/websocket`, [])).toThrow(/outside the staging endpoint/)
+    expect(() => new recovery.Transport(`ws://${STAGING}.supabase.co/realtime/v1/websocket`, [])).toThrow(/outside the staging endpoint/)
+
+    const Base = vi.fn()
+    expect(() => trackRealtimeRecovery(Base, `https://${PROD}.supabase.co`, Date.now, { target: 'staging', stagingRef: STAGING })).toThrow(/production/)
+    expect(() => trackRealtimeRecovery(Base, STAGING_URL, Date.now, { target: 'staging', stagingRef: PROD })).toThrow(/production/)
+    // Without a target it is the local check it always was.
+    expect(() => trackRealtimeRecovery(Base, STAGING_URL)).toThrow(/only runs against a local stack/)
+    expect(Base).not.toHaveBeenCalled()
+  })
+
+  it('reads the staging database URL only for the staging project', () => {
+    const direct = `postgresql://postgres:s3cr%40t@db.${STAGING}.supabase.co:5432/postgres`
+    expect(stagingDatabaseOptions(`${direct}\n`, STAGING)).toEqual({ host: `db.${STAGING}.supabase.co`, port: 5432, user: 'postgres', password: 's3cr@t', database: 'postgres' })
+    expect(stagingDatabaseOptions(`postgres://postgres.${STAGING}:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres?sslmode=require`, STAGING))
+      .toMatchObject({ host: 'aws-0-sa-east-1.pooler.supabase.com', port: 6543, user: `postgres.${STAGING}` })
+
+    for (const [url, why] of [
+      [`postgresql://postgres:pw@db.${PROD}.supabase.co:5432/postgres`, /production/],
+      [`postgres://postgres.${PROD}:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /production/],
+      [`postgres://postgres.%71rmhjbpautuaccksglhs:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /production/],
+      ['postgresql://postgres:pw@db.otherrefabcdefghijkl.supabase.co:5432/postgres', /another project/],
+      [`postgres://postgres.otherrefabcdefghijkl:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /another project/],
+      [`postgres://postgres:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /postgres\.<ref>/],
+      [`postgresql://postgres:pw@db.${STAGING}.supabase.co.example.com:5432/postgres`, /the host is/],
+      [`postgres://postgres.${STAGING}:pw@aws-0-x.pooler.supabase.com.example.com:6543/postgres`, /the host is/],
+      [`postgres://postgres.${STAGING}sufixo:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /postgres\.<ref>/],
+      [`postgresql://postgres:pw@db.${STAGING}.supabase.co:5432/postgres?sslmode=verify-full`, /sslmode=require/],
+      [`postgresql://postgres:pw@127.0.0.1:5432/postgres`, /the host is/],
+      [`postgresql://postgres@db.${STAGING}.supabase.co:5432/postgres`, /user and a password/],
+      [`postgresql://postgres:pw@db.${STAGING}.supabase.co:5433/postgres`, /the port/],
+      [`postgresql://postgres:pw@db.${STAGING}.supabase.co:5432/other`, /database is postgres/],
+      [`postgresql://postgres:pw@db.${STAGING}.supabase.co:5432/postgres?host=elsewhere`, /sslmode=require/],
+      [`postgresql://admin:pw@db.${STAGING}.supabase.co:5432/postgres`, /direct connection/],
+      [`https://db.${STAGING}.supabase.co`, /postgres:\/\//],
+      [`${direct}\n${direct}`, /one URL/],
+    ] as const) {
+      expect(() => stagingDatabaseOptions(url, STAGING), url).toThrow(why)
+    }
+    expect(() => stagingDatabaseOptions(direct, PROD)).toThrow(/production/)
+    // The password never comes back in a refusal.
+    expect(() => stagingDatabaseOptions(`postgresql://postgres:hunter2@db.otherrefabcdefghijkl.supabase.co:5432/postgres`, STAGING)).toThrow(/^(?!.*hunter2)/)
+  })
+
+  it('opens the staging database only from a chmod 600 file with the staging URL, before any connection', async () => {
+    const dir = scratch()
+    const good = `postgresql://postgres:pw@db.${STAGING}.supabase.co:5432/postgres`
+    const connect = vi.fn()
+    await expect(openStagingSql(secretFile(dir, 'open', good, 0o644), STAGING, { connect })).rejects.toThrow(/chmod 600/)
+    await expect(openStagingSql(secretFile(dir, 'prod', `postgresql://postgres:pw@db.${PROD}.supabase.co:5432/postgres`), STAGING, { connect })).rejects.toThrow(/production/)
+    await expect(openStagingSql(dir, STAGING, { connect })).rejects.toThrow(/not a file/)
+    expect(connect).not.toHaveBeenCalled()
+
+    const unsafe = vi.fn()
+      .mockResolvedValueOnce([{ coalesce: [{ second: 1, event: 'room_status', sent: 2 }] }])
+      .mockResolvedValueOnce([{ count: '3' }])
+      .mockResolvedValueOnce([])
+      .mockRejectedValueOnce(Object.assign(new Error('permission denied for table messages, password=pw'), { code: '42501' }))
+    const end = vi.fn()
+    connect.mockReturnValue({ unsafe, end })
+    const database = await openStagingSql(secretFile(dir, 'good', `${good}\n`), STAGING, { connect })
+    expect(connect).toHaveBeenCalledWith(expect.objectContaining({ host: `db.${STAGING}.supabase.co`, port: 5432, user: 'postgres', password: 'pw', database: 'postgres', ssl: 'require', prepare: false }))
+    expect(JSON.parse(await database.query('select json'))).toEqual([{ second: 1, event: 'room_status', sent: 2 }])
+    expect(await database.query('select count(*)')).toBe('3')
+    expect(await database.query('select nothing')).toBe('')
+    const failure = await database.query('select x').catch((error: Error) => error)
+    expect(failure).toBeInstanceOf(StagingSqlError)
+    expect((failure as Error).message).toBe('staging SQL failed (42501)')
+    await database.end()
+    expect(end).toHaveBeenCalled()
+  })
+
+  it('collects the staging side over SQL only, never Docker, and writes the gaps as not measured', async () => {
+    const sql = vi.fn(async (statement: string) => {
+      if (statement.includes('pg_stat_statements')) return '[{"rolname":"authenticated","calls":4,"total_exec_time":12,"mean_exec_time":3,"rows":4,"query":"select 1"}]'
+      if (statement.includes('realtime.messages')) throw new StagingSqlError({ code: '42501' })
+      return '5'
+    })
+    const probe = stagingProbe({ query: sql, end: vi.fn() })
+    // The staging probe has no Docker reader at all: every Docker read of the local probe is null here.
+    expect(probe).toEqual({
+      local: false,
+      ready: expect.any(Function),
+      kongConf: expect.any(Function),
+      cpuSample: null,
+      edgeLogs: null,
+      kongLogs: null,
+      sql: expect.any(Function),
+      end: expect.any(Function),
+    })
+    expect(await probe.kongConf()).toBeNull()
+    await probe.ready()
+    const side = await collectServerSide(probe, { startedIso: '2026-12-16T00:00:00.000Z', marks, stoppedAt: 5_000, cpuSamples: [{ at: 1_000 }, { at: 6_000 }], roomId: 'room-1' })
+    expect(side).toMatchObject({ logLines: null, server: null, runtime: null, lostRequests: null, kong: null, errorLogLines: null, cpu: null, edgeCpuMsPerRequest: null, sentRows: null, resultRows: 5 })
+    expect(side.statements).toHaveLength(1)
+    expect(side.notMeasured).toEqual({ ...STAGING_NOT_MEASURED, realtimeSent: 'staging SQL failed (42501)' })
+
+    const unreset = await collectServerSide(probe, { startedIso: '2026-12-16T00:00:00.000Z', marks, stoppedAt: 5_000, cpuSamples: [], roomId: null, statementsReset: false })
+    expect(unreset.statements).toBeNull()
+    expect(unreset.notMeasured.statements).toMatch(/could not be reset/)
+    expect(unreset.resultRows).toBe(0)
+  })
+
+  it('keeps the local side on the Docker containers it always read', async () => {
+    const run = vi.fn(async (_command: string, args: string[]) => {
+      if (args[0] === 'logs' && args.includes('-t')) return { stdout: '2026-12-16T00:00:01.500Z {"tag":"mp-request","action":"get_room","ok":true,"latencyMs":40,"sql":3}\n2026-12-16T00:00:02Z [Error] [multiplayer-room] x', stderr: '' }
+      if (args[0] === 'logs') return { stdout: '[warn] 512 worker_connections are not enough, reusing connections', stderr: '' }
+      if (args.includes('psql')) {
+        const statement = args.at(-1) ?? ''
+        return { stdout: statement.includes('multiplayer_results') ? '2\n' : '[]\n', stderr: '' }
+      }
+      return { stdout: 'usage_usec 2000000\n', stderr: '' }
+    })
+    const probe = localProbe('demo', run)
+    await probe.ready()
+    expect(run).toHaveBeenLastCalledWith('docker', ['inspect', '--format', '{{.State.Running}}', 'supabase_db_demo', 'supabase_edge_runtime_demo'])
+    expect(await probe.cpuSample('db')).toBe(2)
+    expect(run).toHaveBeenLastCalledWith('docker', ['exec', 'supabase_db_demo', 'cat', '/sys/fs/cgroup/cpu.stat'])
+    const side = await collectServerSide(probe, { startedIso: '2026-12-16T00:00:00.000Z', marks: [{ phase: 'lobby', at: 0 }], stoppedAt: 10_000, cpuSamples: [], roomId: 'room-1', kongConnections: 512 })
+    expect(side.server).toMatchObject([{ action: 'get_room', phase: 'all', calls: 1 }, { action: 'get_room', phase: 'lobby', calls: 1 }])
+    expect(side).toMatchObject({ errorLogLines: 1, kong: { workerConnections: 512, connectionsReused: 1 }, statements: [], sentRows: [], resultRows: 2, cpu: {}, notMeasured: {} })
+    expect(run).toHaveBeenCalledWith('docker', ['logs', '-t', '--since', '2026-12-16T00:00:00.000Z', 'supabase_edge_runtime_demo'], { maxBuffer: 512 * 1024 * 1024 })
+    expect(run).toHaveBeenCalledWith('docker', expect.arrayContaining(['exec', '-i', 'supabase_db_demo', 'psql', '-U', 'supabase_admin']), { maxBuffer: 64 * 1024 * 1024 })
+
+    // A local read that fails still ends the run.
+    const broken = localProbe('demo', vi.fn(async () => { throw new Error('no such container') }))
+    await expect(collectServerSide(broken, { startedIso: 'x', marks, stoppedAt: 0, cpuSamples: [], roomId: null })).rejects.toThrow(/no such container/)
+  })
+
+  it('ends a local run whose statement reset fails, and lets staging go on without its statements', async () => {
+    const refused = vi.fn(async () => { throw new Error('reset refused') })
+    await expect(resetStatements({ local: true, sql: refused })).rejects.toThrow(/reset refused/)
+    expect(await resetStatements({ local: false, sql: refused })).toBe(false)
+    expect(await resetStatements({ local: true, sql: vi.fn(async () => '') })).toBe(true)
+    expect(refused).toHaveBeenCalledWith('select extensions.pg_stat_statements_reset()')
+  })
+
+  it('reports what staging cannot show as not measured, never as zero', () => {
+    const result = stagingResult()
+    expect(verdict(result)).toEqual({ pass: true, reasons: [] })
+    const report = formatResult(result)
+    expect(report).toContain('Target: the staging Supabase project. Not measured there: edgeLogs')
+    expect(report).toContain(`Not measured: ${STAGING_NOT_MEASURED.edgeLogs}. Edge workers: ${NOT_MEASURED}.`)
+    expect(report).toContain(`Not measured: ${STAGING_NOT_MEASURED.cpu}. Edge runtime CPU per request: ${NOT_MEASURED}.`)
+    expect(report).toContain('Not measured: staging SQL failed (42501).')
+    expect(report).toContain(`| lobby | ${NOT_MEASURED} | - | 12 | 1.5 | 4 |`)
+    expect(report).toContain(`Sent by event: ${NOT_MEASURED}.`)
+    expect(report).not.toMatch(/Edge workers: 0|0\.0 s \(/)
+    expect(formatResult(stagingResult({ outcome: { finished: true, finalStatus: 'finished', finalRound: 8, joined: 2, resultRows: null, wallSeconds: 300 } })))
+      .toContain(`result rows ${NOT_MEASURED}`)
+
+    const comparison = formatComparison([resultWith({ label: 'local' }), result])
+    expect(comparison).toContain(`| Workers retired at the CPU soft limit | 0 | ${NOT_MEASURED} |`)
+    expect(comparison).toContain(`| Workers killed or failed | 0 | ${NOT_MEASURED} |`)
+    const stagingOnly = formatComparison([resultWith(), stagingResult()])
+    expect(stagingOnly).toContain(`| Workers retired at the CPU soft limit | 0 | ${NOT_MEASURED} |`)
+    expect(stagingOnly).toContain(`| Workers killed or failed | 0 | ${NOT_MEASURED} |`)
+    expect(comparison).toContain(`| Edge CPU s (peak cores) | - | ${NOT_MEASURED} |`)
+    expect(comparison).toContain(`| Edge CPU ms per request | - | ${NOT_MEASURED} |`)
+  })
+
+  it('keeps the side-by-side report of room-load-do.mjs working with a staging legacy result', () => {
+    const table = formatDoComparison([resultWith(), stagingResult()])
+    expect(table).toContain('| Runtime | legacy (Edge Function) | legacy (Edge Function, staging) |')
+    expect(table).toContain('| Result | pass | pass |')
+  })
+
+  it('refuses production and bad files in `run` before any request', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch')
+    const dir = scratch()
+    const stagingEnv = secretFile(dir, 'staging.env', `API_URL=${STAGING_URL}\nANON_KEY=a\nSERVICE_ROLE_KEY=b\n`)
+    const prodEnv = secretFile(dir, 'prod.env', `API_URL=https://${PROD}.supabase.co\nANON_KEY=a\nSERVICE_ROLE_KEY=b\n`)
+    const openEnv = secretFile(dir, 'open.env', `API_URL=${STAGING_URL}\nANON_KEY=a\nSERVICE_ROLE_KEY=b\n`, 0o644)
+    const prodDb = secretFile(dir, 'prod.db', `postgresql://postgres:pw@db.${PROD}.supabase.co:5432/postgres`)
+    const stagingDb = secretFile(dir, 'staging.db', `postgresql://postgres:pw@db.${STAGING}.supabase.co:5432/postgres`)
+    const staging = (env: string, db: string, ref = STAGING) => ['run', '--target', 'staging', '--staging-ref', ref, '--env-file', env, '--db-url-file', db, '--pools-dir', dir, '--out', dir]
+
+    await expect(main(staging(stagingEnv, stagingDb, PROD))).rejects.toThrow(/production/)
+    await expect(main(staging(prodEnv, stagingDb))).rejects.toThrow(/production/)
+    await expect(main(staging(stagingEnv, prodDb))).rejects.toThrow(/production/)
+    await expect(main(staging(openEnv, stagingDb))).rejects.toThrow(/chmod 600/)
+    await expect(main(['run', '--env-file', prodEnv, '--project-id', 'demo', '--pools-dir', dir])).rejects.toThrow(/production/)
+    await expect(main(['run', '--env-file', stagingEnv, '--project-id', 'demo', '--pools-dir', dir])).rejects.toThrow(/only runs against a local stack/)
+    await expect(main(['run', '--staging-ref', STAGING, '--env-file', stagingEnv, '--project-id', 'demo', '--pools-dir', dir])).rejects.toThrow(/needs --target staging/)
+    await expect(main(['run', '--db-url-file', stagingDb, '--env-file', stagingEnv, '--project-id', 'demo', '--pools-dir', dir])).rejects.toThrow(/needs --target staging/)
+    await expect(main(['run', '--target', 'staging', '--env-file', stagingEnv, '--db-url-file', stagingDb, '--pools-dir', dir])).rejects.toThrow(/needs --staging-ref/)
+    await expect(main(['seed-season', '--target', 'staging', '--staging-ref', STAGING, '--env-file', stagingEnv, '--project-id', 'demo'])).rejects.toThrow(/seed-season only runs on a local stack/)
+    await expect(main(['seed-season', '--env-file', stagingEnv, '--project-id', 'demo'])).rejects.toThrow(/only runs against a local stack/)
+    expect(fetchSpy).not.toHaveBeenCalled()
+  })
+
+  it('never follows a redirect on an API call', async () => {
+    const fetchImpl = vi.fn(async () => new Response('{"ok":true}', { status: 200 }))
+    await api({ API_URL: STAGING_URL, SERVICE_ROLE_KEY: 'key' }, '/rest/v1/x', { fetchImpl })
+    expect(fetchImpl).toHaveBeenCalledWith(`${STAGING_URL}/rest/v1/x`, expect.objectContaining({ redirect: 'error' }))
+  })
+})
+

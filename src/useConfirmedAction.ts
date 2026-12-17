@@ -30,6 +30,10 @@ export function useConfirmedAction(userId: string | null) {
   const [ended, setEnded] = useState<{ button: HTMLElement } | null>(null)
   useEffect(() => {
     if (!ended) return
+    // A sheet above the button can lose its own focus the same way (its save button, disabled while
+    // it saves): the focus never goes to a button behind it. The newest sheet is last in the page.
+    const top = [...document.querySelectorAll('[aria-modal="true"]')].at(-1)
+    if (top && !top.contains(ended.button)) return
     const active = document.activeElement
     // Only a lost focus: whatever the player moved to meanwhile, or a notice that opened, keeps it.
     // A button that left the page takes none.

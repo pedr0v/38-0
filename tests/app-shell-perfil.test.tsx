@@ -82,6 +82,7 @@ import { withoutSiteNav } from '../scripts/site-content.mjs'
 import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { ConfirmSheetHost } from '../src/components/ConfirmSheet'
+import { OverlaySheet } from '../src/components/OverlaySheet'
 import { ProfileHub, type ProfileHubProps } from '../src/components/appShell/ProfileHub'
 import { forgetProfileHubData } from '../src/components/appShell/profileHubData'
 import { challengeDayIndex } from '../src/engine/daily'
@@ -841,6 +842,16 @@ describe('signing out and deleting the account', () => {
   it('a deletion that failed leaves the focus on the control the player moved to', async () => {
     await failedDeletion('rate-limited', () => row('Abrir conta').focus())
     expect(document.activeElement).toBe(row('Abrir conta'))
+  })
+
+  // The account drawer opened over the hub meanwhile loses its own focus while it saves the profile.
+  it('a deletion that failed does not focus the button behind an open sheet', async () => {
+    await failedDeletion('rate-limited', () => {
+      render(<OverlaySheet open onClose={() => {}} desktop="drawer" labelledBy="top-title"><h2 id="top-title">Minha conta aberta</h2></OverlaySheet>)
+      expect(screen.getByRole('dialog', { name: 'Minha conta aberta' })).toBeTruthy()
+      loseFocus()
+    })
+    expect(document.activeElement).toBe(document.body)
   })
 
   it('a refusal told in a notice leaves the focus on the notice', async () => {

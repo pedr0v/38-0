@@ -1864,6 +1864,21 @@ describe('admin trial recovery', () => {
     expect(providerWrites(asaas)).toEqual(['DELETE /v3/subscriptions/sub_new'])
   })
 
+  it('calls paid-duplicate a paid subscription to remove, even when the running trial it would keep is unpaid', async () => {
+    const { db, asaas } = await sale(true)
+    db.tables.membership_trials.push({ provider: 'asaas', user_id: userId, subscription_id: 'sub_trial' })
+    Object.assign(db.profile(), { paid: true, asaas_subscription_id: 'sub_trial' })
+    Object.assign(asaas.asaas.payments.get('pay_new')!, { status: 'RECEIVED', paymentDate: brasiliaDay(Date.now()) })
+    expect(asaas.asaas.payments.get('pay_trial')).toMatchObject({ status: 'PENDING' })
+    const before = structuredClone(db.tables)
+    for (const apply of [false, true]) {
+      const body = await recover(db, apply)
+      expect(body).toMatchObject({ already: 0, removeDuplicate: 0, 'needs-decision': 1, needsDecisionReasons: { 'paid-duplicate': 1 } })
+    }
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
   it('refuses the webhook queue mode and the recovery together, before anything is read', async () => {
     const { db, asaas } = await sale()
     for (const extra of [{}, { apply: true }]) {

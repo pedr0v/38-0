@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
+import { NEEDS_DECISION_REASONS } from '../supabase/functions/_shared/trialCheckoutRecovery'
 
 const root = resolve(__dirname, '..')
 const KEY = 'fake-maintenance-key-0123456789'
@@ -426,6 +427,27 @@ describe('scripts/reconcile-asaas.mjs --recover-trial-checkouts', () => {
       expect(lines).toEqual([])
       for (const secret of [USER, 'sub_a_live']) expect(run.stdout + run.stderr).not.toContain(secret)
     }
+  })
+
+  it('prints neither an unknown reason nor a digest of the wrong type', () => {
+    const counts = { activate: 0, grant: 0, removeDuplicate: 0, already: 0, 'needs-decision': 1, failed: 0 }
+    const entry = { account: md5(USER, 8), subscriptions: [md5('sub_a_live', 6)], reason: 'no-profile' }
+    for (const wrong of [
+      { needsDecisionReasons: { 'made-up-reason': 1 }, needsDecision: [{ ...entry, reason: 'made-up-reason' }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, account: 12345678 }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, subscriptions: [['abcdef']] }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, reason: ['no-profile'] }] },
+    ]) {
+      const { run, lines } = recover({ ...counts, ...wrong }, false)
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain('Invalid trial recovery response.')
+      expect(lines).toEqual([])
+    }
+  })
+
+  it('knows the same reasons as the recovery', () => {
+    const list = /const NEEDS_DECISION_REASONS = \[([^\]]*)\]/.exec(readFileSync(join(root, 'scripts/reconcile-asaas.mjs'), 'utf8'))
+    expect([...(list?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map(match => match[1])).toEqual([...NEEDS_DECISION_REASONS])
   })
 
   it('says so when the deployed function is older and gives no reasons', () => {

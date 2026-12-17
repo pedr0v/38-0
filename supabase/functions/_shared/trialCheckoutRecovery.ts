@@ -55,7 +55,10 @@ export const NEEDS_DECISION_REASONS = [
   'trial-due-too-far',
   /** A charge is not PENDING, or has no due date. */
   'charge-not-pending',
-  /** Both subscriptions of the account have a paid charge. */
+  /**
+   * The subscription that would be removed has a paid charge. Not proof of two payments: a running
+   * trial is kept first even when unpaid, so a paid second subscription alone also lands here.
+   */
   'paid-duplicate',
   /** The profile links a subscription that is not one of these. */
   'linked-not-an-option',
@@ -185,6 +188,7 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
       || Number(!!b.paid.length) - Number(!!a.paid.length) || Number(b.id === linked) - Number(a.id === linked)
       || String(b.checkout.created_at).localeCompare(String(a.checkout.created_at)) || a.id.localeCompare(b.id))
     let [keep, duplicate] = options
+    // Only the one to remove is judged: the kept one may be an unpaid running trial.
     if (duplicate?.paid.length) return { reason: 'paid-duplicate' }
     if (linked && !options.some(c => c.id === linked)) return { reason: 'linked-not-an-option' }
     const action = existing ? 'already' : keep.paid.length ? 'grant' : 'activate'

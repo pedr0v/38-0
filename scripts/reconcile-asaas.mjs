@@ -25,6 +25,14 @@ if (process.argv.includes('--trial-checkouts')) {
   }
 }
 const recover = process.argv.includes('--recover-trial-checkouts')
+// The reasons --recover-trial-checkouts may print: NEEDS_DECISION_REASONS of
+// supabase/functions/_shared/trialCheckoutRecovery.ts (tests/reconcile-asaas-script.test.ts keeps them equal).
+const NEEDS_DECISION_REASONS = [
+  'no-user', 'too-many-subscriptions', 'no-profile', 'other-trial', 'trial-canceled', 'owned-by-another-user',
+  'not-a-trial-checkout', 'subscription-not-active', 'subscription-mismatch', 'charge-mismatch', 'no-charge',
+  'charge-unreadable', 'charge-not-card', 'trial-date-mismatch', 'trial-due-passed', 'trial-due-too-far',
+  'charge-not-pending', 'paid-duplicate', 'linked-not-an-option', 'trial-not-started',
+]
 if (recover && process.argv.slice(2).some(flag => !['--recover-trial-checkouts', '--apply'].includes(flag))) {
   throw new Error('Run --recover-trial-checkouts alone or with --apply.')
 }
@@ -237,13 +245,16 @@ if (recover) {
     console.log(JSON.stringify({ apply, ...counts, needsDecisionReasons: null, note: 'The deployed asaas-admin-reconcile does not say why yet.' }))
     process.exit(counts.failed || counts['needs-decision'] ? 1 : 0)
   }
-  const reason = /^[a-z][a-z-]{1,39}$/
+  // regex.test() would read 12345678 or ['abcdef'] as text: check the type first.
+  const digest = (value, length) => typeof value === 'string' && new RegExp(`^[0-9a-f]{${length}}$`).test(value)
+  const known = (word) => typeof word === 'string' && NEEDS_DECISION_REASONS.includes(word)
   const entries = Array.isArray(body.needsDecision) ? body.needsDecision : null
   if (!reasons || typeof reasons !== 'object' || Array.isArray(reasons) || !entries || entries.length !== counts['needs-decision']
-    || Object.entries(reasons).some(([word, count]) => !reason.test(word) || !Number.isSafeInteger(count) || count < 1)
+    || Object.entries(reasons).some(([word, count]) => !known(word) || !Number.isSafeInteger(count) || count < 1)
     || Object.values(reasons).reduce((sum, count) => sum + count, 0) !== counts['needs-decision']
-    || entries.some((entry) => !entry || !reason.test(entry.reason) || !(entry.account === null || /^[0-9a-f]{8}$/.test(entry.account))
-      || !Array.isArray(entry.subscriptions) || entry.subscriptions.some((digest) => !/^[0-9a-f]{6}$/.test(digest)))
+    || entries.some((entry) => !entry || typeof entry !== 'object' || Array.isArray(entry) || !known(entry.reason)
+      || !(entry.account === null || digest(entry.account, 8))
+      || !Array.isArray(entry.subscriptions) || entry.subscriptions.some((value) => !digest(value, 6)))
     || Object.entries(reasons).some(([word, count]) => entries.filter((entry) => entry.reason === word).length !== count)) {
     throw new Error('Invalid trial recovery response.')
   }

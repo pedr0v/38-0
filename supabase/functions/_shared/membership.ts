@@ -404,9 +404,10 @@ export async function recordBillingAttempt(
 }
 
 /**
- * `recordBillingAttempt` for the event that creates a charge. It can come after the charge was paid
- * (a queue that stopped and goes on), and what it says is then old: an `approved` row stays as it
- * is. Each write checks that by itself, so a payment recorded between the two is kept too.
+ * `recordBillingAttempt` for the event that creates a charge. It can come after the charge was paid,
+ * refunded or closed (a queue that stopped and goes on), and what it says is then old: an
+ * `approved`, `canceled` or `rejected` row stays as it is. Each write checks that by itself, so a
+ * payment recorded between the two is kept too.
  */
 export async function recordCreatedAttempt(
   db: BillingDbClient,
@@ -419,7 +420,7 @@ export async function recordCreatedAttempt(
     const { data, error } = await table().update(row)
       .eq('provider', provider)
       .eq('attempt_key', attempt.attempt_key)
-      .in('status', ['started', 'rejected', 'canceled', 'error', 'ignored'])
+      .in('status', ['started', 'error', 'ignored'])
       .select('attempt_key')
     const failed = error ?? (data?.length ? null
       : (await table().upsert(row, { onConflict: 'provider,attempt_key', ignoreDuplicates: true })).error)

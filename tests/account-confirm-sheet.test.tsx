@@ -57,12 +57,14 @@ import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { AccountModal } from '../src/components/AccountModal'
 import { ConfirmSheetHost } from '../src/components/ConfirmSheet'
+import { OverlaySheet } from '../src/components/OverlaySheet'
 import { setLang, type Lang } from '../src/i18n'
 import type { SubscriptionStatus } from '../src/membershipTiers'
 import { NATIVE_BACK_REQUEST } from '../src/native'
 import { Subscription } from '../src/screens/Subscription'
 import { showNotice } from '../src/confirm'
 import { useConfirmedAction } from '../src/useConfirmedAction'
+import { loseFocus } from './lostFocus'
 import { StrictMode, type ReactNode } from 'react'
 
 const deleteAccount = vi.fn()
@@ -405,6 +407,87 @@ describe('what the player reads when the account was not deleted', () => {
     expect(accountDeletionFailure('rate-limited')).toBe('Não consegui apagar a conta agora. (rate-limited)')
     expect(accountDeletionFailure()).toBe('Não consegui apagar a conta agora.')
     expect(accountDeletionFailure('Failed to fetch: backend unavailable')).toBe(REFUSALS['session-unavailable'].pt)
+  })
+})
+
+// The buttons are disabled while the call runs, and a browser drops the focus of a disabled button
+// to the top of the page (QA of #90). The profile hub is in tests/app-shell-perfil.test.tsx.
+describe('the focus after an action that failed', () => {
+  const [, deletion, downgrade] = QUESTIONS
+
+  async function failing(
+    question: Question,
+    whileRunning: (opener: HTMLButtonElement) => void = () => {},
+    shell = true,
+  ) {
+    let finish: (value: { ok: boolean; error?: string }) => void = () => {}
+    question.server.mockReturnValue(new Promise((resolve) => { finish = resolve }))
+    if (!shell) vi.spyOn(window, 'confirm').mockReturnValue(true)
+    const { opener } = await mount(question, { shell })
+    fireEvent.click(opener)
+    if (shell) fireEvent.click(within(await openSheet(question.copy.pt.title)).getByRole('button', { name: question.copy.pt.yes }))
+    await waitFor(() => expect(opener.disabled).toBe(true))
+    loseFocus()
+    whileRunning(opener)
+    const focus = vi.spyOn(opener, 'focus')
+    await act(async () => { finish({ ok: false, error: 'rate-limited' }) })
+    expect(document.body.textContent).toContain(question === downgrade ? 'Não consegui agendar agora.' : 'Não consegui apagar a conta agora.')
+    expect(opener.disabled).toBe(false)
+    return { opener, focus }
+  }
+
+  it.each([
+    ['delete the account, in the app shell', deletion, true],
+    ['delete the account, with the shell off', deletion, false],
+    ['go back to Member, in the app shell', downgrade, true],
+    ['go back to Member, with the shell off', downgrade, false],
+  ] as const)('goes back to the button when it was lost, without a scroll: %s', async (_, question, shell) => {
+    const { opener, focus } = await failing(question, undefined, shell)
+    expect(document.activeElement).toBe(opener)
+    expect(focus.mock.calls).toEqual([[{ preventScroll: true }]])
+  })
+
+  it('stays on the control the player moved to', async () => {
+    let other: HTMLElement | undefined
+    await failing(deletion, (opener) => {
+      const dialog = opener.closest<HTMLElement>('[role="dialog"]')!
+      other = [...dialog.querySelectorAll<HTMLElement>('button, a[href], input')]
+        .find((node) => node !== opener && !(node as HTMLButtonElement).disabled)!
+      other.focus()
+      expect(document.activeElement).toBe(other)
+    })
+    expect(document.activeElement).toBe(other)
+  })
+
+  // The sheet on top can lose its own focus too, when the button tapped in it is disabled.
+  it('does not go to the button behind another sheet that lost its own focus', async () => {
+    const { focus } = await failing(deletion, () => {
+      render(<OverlaySheet open onClose={() => {}} desktop="modal" labelledBy="top-title"><h2 id="top-title">Outra folha</h2></OverlaySheet>)
+      expect(screen.getByRole('dialog', { name: 'Outra folha' })).toBeTruthy()
+      loseFocus()
+    })
+    expect(focus).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('goes back to the button when the action throws, and the error still reaches the caller', async () => {
+    const failed = vi.fn()
+    let fail: (error: Error) => void = () => {}
+    const action = () => new Promise<void>((_, reject) => { fail = reject })
+    function Owner() {
+      const ask = useConfirmedAction('user-1')
+      return <button type="button" onClick={(event) => void ask(event.currentTarget, { title: 'Apagar?' }, action).catch(failed)}>Ask</button>
+    }
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    render(<Owner />)
+    const opener = screen.getByRole('button', { name: 'Ask' })
+    fireEvent.click(opener)
+    await settle()
+    loseFocus()
+    const error = new Error('network')
+    await act(async () => { fail(error) })
+    expect(failed.mock.calls).toEqual([[error]])
+    expect(document.activeElement).toBe(opener)
   })
 })
 

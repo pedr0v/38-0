@@ -196,6 +196,28 @@ describe('OverlaySheet', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Segundo' }))
   })
 
+  // WebKit shows no ring on a control that takes the focus from a script after a click, unless the
+  // script says that the focus comes from a key.
+  it('asks for the focus ring when Tab moves the focus, not when the sheet opens', () => {
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
+    try {
+      render(<Sheet />)
+      expect(focus.mock.calls).toEqual([[{ preventScroll: true }]])
+      const panel = screen.getByRole('dialog')
+      const first = screen.getByRole('button', { name: 'Primeiro' })
+      const last = screen.getByRole('button', { name: 'Pagar' })
+      // A click on the text of the sheet leaves the focus on the panel.
+      panel.focus()
+      focus.mockClear()
+      fireEvent.keyDown(panel, { key: 'Tab', shiftKey: true })
+      fireEvent.keyDown(last, { key: 'Tab' })
+      expect(focus.mock.contexts).toEqual([last, first])
+      expect(focus.mock.calls).toEqual([[{ focusVisible: true }], [{ focusVisible: true }]])
+    } finally {
+      focus.mockRestore()
+    }
+  })
+
   it('locks the page scroll while open and restores it after the last sheet closes', () => {
     document.body.style.overflow = 'auto'
     const first = render(<Sheet />)

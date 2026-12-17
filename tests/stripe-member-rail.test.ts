@@ -36,6 +36,7 @@ import { MEMORY_DB_USER as userId, memoryDb, type MemoryDb, type Row } from './b
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
 import { fakeStripe, STRIPE_REFUSAL } from './stripe-rail-fake'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 const { applyAsaasPayment } = asaasPayments
 const { BR_CHECKOUT_PLANS, brAccessPeriodMs, brPlanEndsStripeRail } = brPlans
@@ -1008,6 +1009,7 @@ describe('a pending step is run again by the scheduled billing worker', () => {
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
       '../_shared/wooviBilling.ts': wooviBilling,
       '../_shared/patronUpgrade.ts': patronUpgrade,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/wooviCron.ts': wooviCron,
     }, env)
     const tick = () => worker(new Request('https://functions.example.invalid/woovi-reconcile', {
@@ -1043,6 +1045,7 @@ function asaasWebhookHandler(db: MemoryDb) {
     '../_shared/membership.ts': membership,
     '../_shared/memberTrial.ts': memberTrial,
     '../_shared/webhookSecret.ts': webhookSecret,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/referralBilling.ts': referralBilling,
   }, env)
 }

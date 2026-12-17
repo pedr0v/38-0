@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { askConfirm, type ConfirmRequest } from './confirm'
 
 // What the hook holds once its component left the screen: never an account that was asked about,
@@ -16,13 +16,29 @@ const GONE = Symbol('gone')
  * sheet closes with a no, and a yes given on it anyway does nothing.
  *
  * `button` is the control that was tapped. It takes the focus before the question, because Safari
- * does not focus a button on a click and the sheet gives the focus back to what had it.
+ * does not focus a button on a click and the sheet gives the focus back to what had it. It takes it
+ * again after the action, when the focus was lost: a screen disables its buttons while the call
+ * runs, and a browser drops the focus of a disabled button to the top of the page.
  */
 export function useConfirmedAction(userId: string | null) {
   const running = useRef(false)
   const accountRef = useRef<string | null | typeof GONE>(userId)
   // The questions this instance has open, withdrawn when it leaves or the account changes.
   const openRef = useRef(new Set<AbortController>())
+  // The button of the action that just ended. State and not a direct focus(): the screen enables its
+  // buttons in the same render, and a disabled button takes no focus.
+  const [ended, setEnded] = useState<{ button: HTMLElement } | null>(null)
+  useEffect(() => {
+    if (!ended) return
+    // A sheet above the button can lose its own focus the same way (its save button, disabled while
+    // it saves): the focus never goes to a button behind it. The newest sheet is last in the page.
+    const top = [...document.querySelectorAll('[aria-modal="true"]')].at(-1)
+    if (top && !top.contains(ended.button)) return
+    const active = document.activeElement
+    // Only a lost focus: whatever the player moved to meanwhile, or a notice that opened, keeps it.
+    // A button that left the page takes none.
+    if (!active || active === document.body) ended.button.focus({ preventScroll: true })
+  }, [ended])
   useLayoutEffect(() => {
     const open = openRef.current
     accountRef.current = userId
@@ -47,7 +63,13 @@ export function useConfirmedAction(userId: string | null) {
     try {
       button.focus({ preventScroll: true })
       const yes = await askConfirm(request, question.signal)
-      if (yes && !question.signal.aborted && accountRef.current === asked) await action(asked)
+      if (yes && !question.signal.aborted && accountRef.current === asked) {
+        try {
+          await action(asked)
+        } finally {
+          setEnded({ button })
+        }
+      }
     } finally {
       openRef.current.delete(question)
       running.current = false

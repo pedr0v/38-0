@@ -1058,8 +1058,13 @@
       window.addEventListener('error', function (event) {
         var target = event.target
         if (!target || target.tagName !== 'SCRIPT' || target.type !== 'module') return
+        // Only this site's own boot scripts (/src/ is the dev server). A module script that an
+        // extension or a third party injects says nothing about the game.
+        if (!/^\/(?:assets|src)\//.test(target.getAttribute('src') || '')) return
         try {
-          var key = '38-0:chunk-reload'
+          // One reload until the entry runs: src/main.tsx removes this key (BOOT_RELOAD_STORAGE_KEY).
+          // It is not the key of reloadForStaleChunk: sharing one made each guard re-arm the other.
+          var key = '38-0:boot-reload'
           if (sessionStorage.getItem(key) !== '1') {
             sessionStorage.setItem(key, '1')
             var url = new URL(location.href)

@@ -16,6 +16,7 @@ import * as woovi from '../supabase/functions/_shared/woovi'
 import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import { processWooviPayment } from '../supabase/functions/_shared/wooviBilling'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 ;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 const userId = '00000000-0000-4000-8000-000000000001'
@@ -787,6 +788,7 @@ describe('Woovi reconcile: the renewal guard (0182)', () => {
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
       '../_shared/wooviBilling.ts': wooviBilling,
       '../_shared/patronUpgrade.ts': patronUpgrade,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/wooviCron.ts': { isWooviCronAuthorizedRequest: () => true },
     })
   }

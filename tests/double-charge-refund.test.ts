@@ -21,6 +21,7 @@ import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheck
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 type Row = Record<string, unknown>
 
@@ -1066,6 +1067,7 @@ describe('asaas-admin-reconcile: doubleCharge', () => {
       '../_shared/membershipRails.ts': membershipRails,
       '../_shared/railReplacementRetry.ts': railReplacementRetry,
       '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
       '../_shared/webhookSecret.ts': webhookSecret,
     }, ENV)

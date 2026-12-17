@@ -114,6 +114,36 @@ describe.each(['light', 'dark'] as const)('the fields of the checkout and of the
   })
 })
 
+/** The rules inside the at-rules of a stylesheet (@media, @supports...), each with its condition. */
+function conditional(sheet: string, inside = ''): { at: string; selector: string; body: string }[] {
+  return parseRules(sheet).filter((rule) => !rule.keyframes).flatMap((rule) => {
+    const at = [inside, rule.media].filter(Boolean).join(' ')
+    if (rule.selector.startsWith('@')) return conditional(rule.body, `${at} ${rule.selector}`.trim())
+    return at ? [{ at, selector: rule.selector, body: rule.body }] : []
+  })
+}
+
+// The cascade above reads no at-rule, so a rule in one could take the ring away at some width only.
+/** What the at-rules of a stylesheet change in the ring, the border or the shadow of the fields. */
+function conditionalChanges(sheet: string, fields: Element[]): string[] {
+  return conditional(sheet).flatMap(({ at, selector, body }) => {
+    const changed = declarations(body).map(({ property }) => property)
+      .filter((property) => /^(outline|border|box-shadow|all$)/.test(property) && !property.endsWith('radius'))
+    const hit = selectorsOf(selector).some((each) => !each.includes('::')
+      && fields.some((field) => field.matches(each.replace(/:focus-within/g, '').replace(FOCUS, '') || '*')))
+    return hit ? changed.map((property) => `${at} { ${selector} { ${property} } }`) : []
+  })
+}
+
+it('keep their ring, border and shadow out of every at-rule', () => {
+  const { fields } = mount('light')
+  expect(SHEETS.flatMap((sheet) => conditionalChanges(sheet, fields))).toEqual([])
+  // The check sees such a rule, also in an at-rule inside another.
+  const hidden = '.woovi-pix-field input:focus-visible { outline: none }'
+  expect(conditionalChanges(`@media (max-width: 640px) { ${hidden} }`, fields)).toHaveLength(1)
+  expect(conditionalChanges(`@supports (outline: none) { @media (hover: none) { ${hidden} } }`, fields)).toHaveLength(1)
+})
+
 it('opens the club list below the ring of its field', () => {
   const list = RULES.find((rule) => rule.selector === '.club-picker-list')!
   const top = declarations(list.body).find(({ property }) => property === 'top')!.value

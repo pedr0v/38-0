@@ -5,6 +5,12 @@ import { createHash } from 'node:crypto'
 const projectRef = process.env.SUPABASE_PROJECT_REF
 if (!projectRef || !/^[a-z]{20}$/.test(projectRef)) throw new Error('Set SUPABASE_PROJECT_REF explicitly.')
 const apply = process.argv.includes('--apply')
+// --webhook-queue goes alone (with --apply or without): one mode per run, refused before the key is
+// loaded.
+if (process.argv.includes('--webhook-queue')) {
+  const others = ['--trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  if (others.length) throw new Error(`--webhook-queue goes alone: run it without ${others.join(', ')}.`)
+}
 // --trial-checkouts only reads, so it goes alone: refused here, before the key is loaded and before
 // any other mode can run.
 if (process.argv.includes('--trial-checkouts')) {
@@ -257,6 +263,36 @@ if (process.argv.includes('--trial-checkouts')) {
     trialEvents: body.trialEvents, listed: body.subscriptions === null ? null : body.listed.length, notListed: body.notListed,
   }))
   process.exit(body.complete === true ? 0 : 1)
+}
+// --webhook-queue: the queue of the Asaas webhook that sends payment events to asaas-webhook.
+// Asaas interrupts it after 15 failed deliveries in a row; then no payment event reaches the site
+// until it is reactivated, and Asaas deletes events older than 14 days. Without --apply it only
+// reads: the queue's state and the events it subscribes. With --apply it reactivates the queue and
+// subscribes PAYMENT_CREATED, on the site's webhook only, and reads it again: `confirmed` says the
+// queue is running with every event the site needs. It prints states and event names, never an
+// address, a token, an e-mail or an id, and exits 1 when the queue is not confirmed running.
+if (process.argv.includes('--webhook-queue')) {
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ webhookQueue: true, apply }), signal: AbortSignal.timeout(120_000),
+  })
+  const body = await result.json()
+  // A function deployed before this mode answers its default read, which names accounts: not printed.
+  if (!result.ok || body.webhookQueue !== true) {
+    throw new Error(`Webhook queue read failed (HTTP ${result.status}): ${String(body.error ?? 'the deployed function does not have this mode yet').slice(0, 80)}`)
+  }
+  const hook = (entry) => ({
+    enabled: entry.enabled, interrupted: entry.interrupted, penalizedRequests: entry.penalizedRequests, sendType: entry.sendType,
+    hasAuthToken: entry.hasAuthToken, events: entry.events, missingEvents: entry.missingEvents,
+  })
+  const queue = (read) => read ? { state: read.state, notRead: read.notRead, otherWebhooks: read.otherWebhooks, webhooks: (read.webhooks ?? []).map(hook) } : undefined
+  const applied = body.applied
+  console.log(JSON.stringify({
+    apply: body.apply, ...queue(body),
+    applied: applied ? { result: applied.result, reason: applied.reason, confirmed: applied.confirmed, after: queue(applied.after) } : undefined,
+  }))
+  const running = (read) => read?.state === 'ok' && read.webhooks?.[0]?.interrupted === false
+  process.exit((apply ? applied?.confirmed === true : running(body)) ? 0 : 1)
 }
 const users = new Map()
 let offset = 0

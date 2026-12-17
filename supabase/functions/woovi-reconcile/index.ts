@@ -10,6 +10,7 @@ import { railsStopped, retryCardReplacements, retryMandateReplacements, retryRai
 import { memberTrialDepsFromEnv, sweepTrialCheckouts } from '../_shared/memberTrial.ts'
 import { sweepPromoInvoices } from '../_shared/promoCharges.ts'
 import { retryStripeRails } from '../_shared/stripeMemberRail.ts'
+import { checkAsaasWebhookQueue } from '../_shared/asaasWebhookQueue.ts'
 import {
   bindDeferredWooviMandate,
   wooviApiBaseUrl,
@@ -57,6 +58,9 @@ const STRIPE_RAIL_BUDGET_MS = 15_000
 // Two rows that need Asaas per run, and none starts after 10 s.
 const TRIAL_SWEEP_ROWS = 2
 const TRIAL_SWEEP_BUDGET_MS = 10_000
+// And one read of the Asaas webhook queue: when Asaas interrupts it, no payment event reaches the
+// site, so each run logs it as an error. At most 5 s.
+const WEBHOOK_QUEUE_BUDGET_MS = 5_000
 
 function record(value: unknown): WooviRecord {
   return value && typeof value === 'object' && !Array.isArray(value) ? value as WooviRecord : {}
@@ -113,6 +117,8 @@ Deno.serve(async (req) => {
   const stripeRails = retryStripeRails(db, railDepsFromEnv(), { limit: STRIPE_RAIL_ROWS, budgetMs: STRIPE_RAIL_BUDGET_MS })
   // And for the card trials (docs/member-trial.md). Bounded the same way; it never throws and never grants.
   const trialSweep = sweepTrialCheckouts(db, memberTrialDepsFromEnv(), { limit: TRIAL_SWEEP_ROWS, budgetMs: TRIAL_SWEEP_BUDGET_MS })
+  // It never throws and changes nothing (`_shared/asaasWebhookQueue.ts`).
+  const webhookQueue = checkAsaasWebhookQueue(railDepsFromEnv(), { budgetMs: WEBHOOK_QUEUE_BUDGET_MS })
   const { data, error: claimError } = await admin.rpc('claim_woovi_reconcile_targets', {
     p_limit: limit,
     p_lease_token: leaseToken,
@@ -129,6 +135,7 @@ Deno.serve(async (req) => {
       pixMandatesCanceled: mandates.removed, mandateCancelsLeft: mandates.left,
       stripeSubscriptionsEnded: (await stripeRails).ended, stripeRailsLeft: (await stripeRails).left,
       trialsStarted: trials.started, trialRemovals: trials.removed, trialSweepLeft: trials.left,
+      asaasWebhookQueue: await webhookQueue,
     }, 500)
   }
   const targets = Array.isArray(data) ? data as Target[] : []
@@ -288,5 +295,6 @@ Deno.serve(async (req) => {
     pixMandatesCanceled: mandates.removed, mandateCancelsLeft: mandates.left,
     stripeSubscriptionsEnded: (await stripeRails).ended, stripeRailsLeft: (await stripeRails).left,
     trialsStarted: trials.started, trialRemovals: trials.removed, trialSweepLeft: trials.left,
+    asaasWebhookQueue: await webhookQueue,
   })
 })

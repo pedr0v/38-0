@@ -152,7 +152,10 @@ Deno.serve(async (req) => {
   // of a payment, checkout, subscription or customer, and this row must not answer them.
   // An event with no id of its own (nor a payment or checkout id) cannot be counted across
   // deliveries: its row is still written, and it is answered on its age alone.
-  const countFailure = async (reason: string): Promise<number> => {
+  // Whether this failure is answered is decided before the write, and an answered one stores
+  // `answered_at` in the same row: only those rows are paid events Asaas will not send again. A row
+  // without it is an event Asaas still retries, and a later delivery may grant it.
+  const countFailure = async (reason: string): Promise<{ failures: number; answered: boolean }> => {
     const stableKey = body.id ?? (attemptKey.startsWith('event:') ? undefined : attemptKey)
     const failedKey = `webhook-failed:${stableKey ?? attemptKey}`
     let previous: Record<string, unknown> = {}
@@ -168,6 +171,7 @@ Deno.serve(async (req) => {
     }
     const before = typeof previous.failures === 'number' && Number.isSafeInteger(previous.failures) && previous.failures > 0 ? previous.failures : 0
     const failures = stableKey ? before + 1 : ASAAS_EVENT_MIN_FAILURES
+    const answered = asaasWebhookFailureAnswered(body.dateCreated, failures)
     const now = new Date().toISOString()
     await writeBillingAttempt(db, 'asaas', {
       attempt_key: failedKey,
@@ -182,6 +186,7 @@ Deno.serve(async (req) => {
         failures,
         first_failed_at: text(previous.first_failed_at) ?? now,
         last_failed_at: now,
+        ...(answered ? { answered_at: text(previous.answered_at) ?? now } : {}),
         user_id: auditUserId,
         plan: auditPlan?.key,
         payment_id: auditPaymentId,
@@ -190,7 +195,7 @@ Deno.serve(async (req) => {
         customer_id: auditCustomer,
       },
     })
-    return failures
+    return { failures, answered }
   }
 
   try {
@@ -323,20 +328,22 @@ Deno.serve(async (req) => {
     // window and has failed `ASAAS_EVENT_MIN_FAILURES` times is it answered: failing it again would
     // only run up the failures that interrupt the queue and hold every event behind it. A failure that
     // cannot be counted is failed too: a database that cannot take the row is what a retry is for.
-    // Nothing grants from that row by itself: a paid event answered this way needs a person (the logs,
-    // the row, and asaas-admin-reconcile with `apply` for a known subscription).
+    // Nothing grants from that row by itself: a paid event answered this way (its row carries
+    // `answered_at`) needs a person (the logs, the row, and asaas-admin-reconcile with `apply` for a
+    // known subscription). A row without `answered_at` is an event Asaas is still retrying.
     const reason = String(e).slice(0, 300)
     const logged = { event, eventId: body.id ?? null, paymentId: auditPaymentId ?? null, checkoutId: auditCheckoutSession ?? null, reason }
     let failures: number
+    let answered: boolean
     try {
-      failures = await countFailure(reason)
+      ({ failures, answered } = await countFailure(reason))
     } catch (writeError) {
       console.error('[asaas-webhook] grant failed and its failure row was not written; Asaas will retry', JSON.stringify({
         ...logged, write: String(writeError).slice(0, 300),
       }))
       return new Response('db error', { status: 500 })
     }
-    if (!asaasWebhookFailureAnswered(body.dateCreated, failures)) {
+    if (!answered) {
       console.error('[asaas-webhook] grant failed; Asaas will retry', JSON.stringify({ ...logged, failures }))
       return new Response('db error', { status: 500 })
     }

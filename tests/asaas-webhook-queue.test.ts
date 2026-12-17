@@ -98,9 +98,14 @@ function asaas(hooks: Row[], options: { listStatus?: number; putStatus?: number;
  * the grant RPC fail, `attemptWriteError` every write to `billing_attempts`, `failureReadError` the
  * read of a `webhook-failed:` row, and `lookupError` the
  * user lookups (any read of `asaas_checkout_sessions` or `profiles`, and of `billing_attempts` by
- * anything but `attempt_key`). The options can change between deliveries.
+ * anything but `attempt_key`). `lookupAt` narrows `lookupError` to one site (`asaas_checkout_sessions`,
+ * `billing_attempts.<column>`, `profiles.<column>`), and `lookupCode` sets its code, or one per site.
+ * The options can change between deliveries.
  */
-function database(options: { grantError?: string; attemptWriteError?: string; failureReadError?: string; lookupError?: string } = {}) {
+function database(options: {
+  grantError?: string; attemptWriteError?: string; failureReadError?: string; lookupError?: string
+  lookupAt?: string; lookupCode?: string | Record<string, string>
+} = {}) {
   const writes: { table: string; kind: string; row: Row }[] = []
   const rpcs: string[] = []
   const rows = new Map<string, Row>()
@@ -112,8 +117,12 @@ function database(options: { grantError?: string; attemptWriteError?: string; fa
         if (key === 'eq') return (column: string, value: unknown) => { filters[column] = value; return proxy }
         if (key === 'maybeSingle' || key === 'single') return async () => {
           const byKey = table === 'billing_attempts' && 'attempt_key' in filters
-          if (options.lookupError && !byKey && ['billing_attempts', 'profiles', 'asaas_checkout_sessions'].includes(table))
-            return { data: null, error: { code: '57014', message: options.lookupError } }
+          if (options.lookupError && !byKey && ['billing_attempts', 'profiles', 'asaas_checkout_sessions'].includes(table)) {
+            const column = Object.keys(filters).find((name) => name !== 'provider')
+            const site = table === 'asaas_checkout_sessions' ? table : `${table}.${column}`
+            const code = typeof options.lookupCode === 'object' ? options.lookupCode[table] : options.lookupCode
+            if (!options.lookupAt || options.lookupAt === site) return { data: null, error: { code: code ?? '57014', message: options.lookupError } }
+          }
           if (byKey && options.failureReadError && String(filters.attempt_key).startsWith('webhook-failed:'))
             return { data: null, error: { code: '08006', message: options.failureReadError } }
           return { data: byKey ? rows.get(String(filters.attempt_key)) ?? null : null, error: null }
@@ -455,23 +464,36 @@ describe('asaas-webhook: no answer holds the queue', () => {
     const again = await webhook(db)(event)
     expect([again.status, await again.text()]).toEqual([200, 'ok'])
     expect(db.rpcs.filter((name) => name === 'grant_asaas_payment')).toHaveLength(2)
+    // The row of a failure that was retried and granted is not one of the answered ones the deploy
+    // notes send to a person: granting it by hand would give a second month.
+    expect(db.failed('evt_confirmed_1')?.context).not.toHaveProperty('answered_at')
   })
 
   it('answers an event past the retry window at its 3rd failure, with the failure on its own row, so the queue goes on', async () => {
     const { error } = quiet()
-    for (const dateCreated of [brasilia(Date.now() - 121 * 60_000), '2026-03-01T10:00:00Z', undefined, 'not a date']) {
+    // Asaas' first retries come 30 s and 1 min after a failure.
+    const deliveredAt = [0, 30_000, 90_000].map((delay) => new Date(NOW.getTime() + delay).toISOString())
+    for (const dateCreated of [brasilia(NOW.getTime() - 121 * 60_000), '2026-03-01T10:00:00Z', undefined, 'not a date']) {
       const db = database({ grantError: 'could not serialize access' })
       const answers: unknown[] = []
-      for (let delivery = 0; delivery < 3; delivery++) {
+      const contexts: unknown[] = []
+      for (const at of deliveredAt) {
+        vi.setSystemTime(new Date(at))
         const response = await webhook(db)(confirmed(dateCreated))
         answers.push([response.status, await response.text()])
+        contexts.push({ ...db.failed('evt_confirmed_1')?.context as Row })
       }
       expect(answers, String(dateCreated)).toEqual([[500, 'db error'], [500, 'db error'], [200, 'recorded: grant failed']])
+      // The first failure's time stays; the last one moves; only the answered failure is marked.
+      expect(contexts, String(dateCreated)).toEqual(deliveredAt.map((at, index) => expect.objectContaining({
+        failures: index + 1, first_failed_at: deliveredAt[0], last_failed_at: at,
+      })))
+      expect(contexts.slice(0, 2).map((context) => Object.hasOwn(context as Row, 'answered_at')), String(dateCreated)).toEqual([false, false])
       const row = db.failed('evt_confirmed_1')
       expect(row, String(dateCreated)).toMatchObject({
         attempt_key: 'webhook-failed:evt_confirmed_1', status: 'error', event_id: 'evt_confirmed_1', event_type: 'PAYMENT_CONFIRMED',
         error: expect.stringContaining('could not serialize access'),
-        context: expect.objectContaining({ failures: 3, payment_id: 'pay_1', user_id: USER, first_failed_at: NOW.toISOString() }),
+        context: expect.objectContaining({ failures: 3, payment_id: 'pay_1', user_id: USER, first_failed_at: deliveredAt[0], answered_at: deliveredAt[2] }),
       })
       // The ids stay out of the row's columns: the user and plan lookups read the newest row of a payment.
       for (const column of ['payment_id', 'user_id', 'checkout_id', 'subscription_id', 'customer_id', 'plan'])
@@ -494,6 +516,22 @@ describe('asaas-webhook: no answer holds the queue', () => {
     expect(logged(error)).not.toContain('recorded and answered')
   })
 
+  it('fails an old event when only the write of its 3rd failure fails', async () => {
+    quiet()
+    const db = database({ grantError: 'could not serialize access' })
+    const old = confirmed(brasilia(Date.now() - 3 * 24 * 3_600_000))
+    const answers: unknown[] = []
+    for (let delivery = 0; delivery < 3; delivery++) {
+      if (delivery === 2) db.options.attemptWriteError = 'connection terminated'
+      const response = await webhook(db)(old)
+      answers.push([response.status, await response.text()])
+    }
+    expect(answers).toEqual([[500, 'db error'], [500, 'db error'], [500, 'db error']])
+    // The row stands as the 2nd failure left it: nothing says this event was answered.
+    expect(db.failed('evt_confirmed_1')?.context).toMatchObject({ failures: 2 })
+    expect(db.failed('evt_confirmed_1')?.context).not.toHaveProperty('answered_at')
+  })
+
   it('fails a paid event whose user lookup fails, instead of answering it "no user"', async () => {
     const { error } = quiet()
     vi.stubGlobal('fetch', asaas([]).fetchImpl)
@@ -512,6 +550,39 @@ describe('asaas-webhook: no answer holds the queue', () => {
     const db = database()
     const response = await webhook(db)(payment)
     expect([response.status, await response.text()]).toEqual([200, 'no user'])
+  })
+
+  it('fails a paid event when any one of its user lookups fails, the others finding no one', async () => {
+    quiet()
+    vi.stubGlobal('fetch', asaas([]).fetchImpl)
+    const payment = confirmed(brasilia(Date.now()), { externalReference: undefined, checkoutSession: 'chk_1', subscription: 'sub_1', customer: 'cus_1' })
+    for (const site of [
+      'asaas_checkout_sessions',
+      'billing_attempts.checkout_id', 'billing_attempts.subscription_id', 'billing_attempts.customer_id',
+      'profiles.asaas_checkout_id', 'profiles.asaas_subscription_id', 'profiles.asaas_customer_id',
+    ]) {
+      const db = database({ lookupError: 'canceling statement due to statement timeout', lookupAt: site })
+      const response = await webhook(db)(payment)
+      expect([response.status, await response.text()], site).toEqual([500, 'db error'])
+      expect(db.failed('evt_confirmed_1')?.error, site).toContain(`billing-user-lookup-failed:${site}:57014`)
+      expect(db.rpcs.filter((rpc) => rpc.startsWith('grant_')), site).toEqual([])
+    }
+  })
+
+  it('still reads a missing table or column as no user when the lookup is strict', async () => {
+    quiet()
+    vi.stubGlobal('fetch', asaas([]).fetchImpl)
+    const payment = confirmed(brasilia(Date.now()), { externalReference: undefined, checkoutSession: 'chk_1', subscription: 'sub_1', customer: 'cus_1' })
+    const checkout = { id: 'evt_checkout_3', event: 'CHECKOUT_PAID', dateCreated: brasilia(Date.now()), checkout: { id: 'chk_3', customer: 'cus_1', status: 'PAID' } }
+    for (const [name, event] of [['payment', payment], ['checkout', checkout]] as const) {
+      const db = database({
+        lookupError: 'relation or column does not exist',
+        lookupCode: { asaas_checkout_sessions: '42P01', billing_attempts: '42P01', profiles: '42703' },
+      })
+      const response = await webhook(db)(event)
+      expect([response.status, await response.text()], name).toEqual([200, 'no user'])
+      expect(db.failed(event.id), name).toBeUndefined()
+    }
   })
 
   it('stops the payment lookup in time to answer Asaas within its 10 s', { timeout: 15_000 }, async () => {

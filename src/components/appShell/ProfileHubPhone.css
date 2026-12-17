@@ -298,7 +298,11 @@
   color: var(--red);
   font: 700 15px/1.3 'Archivo Narrow', sans-serif;
   text-align: center;
+  scroll-margin-bottom: 8px;
 }
+
+/* The hub scrolls this line into view when it appears: above the tab bar, not under it. */
+.app.has-app-tabbar .perfil-leave-error { scroll-margin-bottom: calc(var(--shell-bottom) + 8px); }
 
 .perfil-page > .app-hub-note { margin-top: 10px; }
 

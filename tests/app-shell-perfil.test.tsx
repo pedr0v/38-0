@@ -818,10 +818,10 @@ describe('signing out and deleting the account', () => {
 
   // The buttons are disabled while the call runs, and a browser drops the focus of a disabled button
   // to the top of the page (QA of #90). The drawer is in tests/account-confirm-sheet.test.tsx.
-  async function failedDeletion(error: string, whileRunning: () => void = () => {}) {
+  async function failedDeletion(error: string, whileRunning: () => void = () => {}, options: MountOptions = {}) {
     let finish: (value: { ok: boolean; error?: string }) => void = () => {}
     const answer = new Promise<{ ok: boolean; error?: string }>((resolve) => { finish = resolve })
-    mount({ auth: account({ deleteAccount: vi.fn(() => answer) }) })
+    mount({ ...options, auth: account({ deleteAccount: vi.fn(() => answer) }) })
     const button = row('Apagar conta') as HTMLButtonElement
     fireEvent.click(button)
     fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
@@ -837,6 +837,68 @@ describe('signing out and deleting the account', () => {
     const button = await failedDeletion('rate-limited')
     expect(screen.getByRole('alert')).toBeTruthy()
     expect(document.activeElement).toBe(button)
+  })
+
+  // The line opens under the last button of the page: at 1366x860 in English, or over the tab bar of
+  // a phone, it was drawn out of view. jsdom has no layout, so these pin the call; the place was
+  // measured in a browser.
+  describe('the line of a deletion that failed is brought into view', () => {
+    const shown = vi.fn<(this: Element, options?: ScrollIntoViewOptions | boolean) => void>()
+    beforeEach(() => {
+      shown.mockClear()
+      Object.defineProperty(window.HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: shown })
+    })
+    afterEach(() => { Reflect.deleteProperty(window.HTMLElement.prototype, 'scrollIntoView') })
+
+    it.each([['phone', false], ['desktop', true]])('%s: once, by the least scroll, with the focus on the button', async (_, rail) => {
+      const button = await failedDeletion('session-unavailable', () => expect(shown).not.toHaveBeenCalled(), { rail })
+      expect(shown.mock.contexts).toEqual([screen.getByRole('alert')])
+      expect(shown).toHaveBeenCalledWith({ block: 'nearest' })
+      expect(document.activeElement).toBe(button)
+    })
+
+    it('a second tap that ends in the same line shows it again', async () => {
+      harness.native = true
+      harness.online = false
+      mount()
+      fireEvent.click(row('Apagar conta'))
+      expect(shown).toHaveBeenCalledTimes(1)
+      fireEvent.click(row('Apagar conta'))
+      expect(shown).toHaveBeenCalledTimes(2)
+      expect(shown.mock.contexts.at(-1)).toBe(screen.getByRole('alert'))
+    })
+
+    it('a later render of the page with the line still there moves nothing', () => {
+      harness.native = true
+      harness.online = false
+      const { rerender, on, auth } = mount()
+      fireEvent.click(row('Apagar conta'))
+      expect(shown).toHaveBeenCalledTimes(1)
+      const line = screen.getByRole('alert')
+      rerender(
+        <AuthCtx.Provider value={auth}>
+          <AppShellProvider value rail={false}>
+            <ProfileHub lang="pt" theme="dark" {...on} />
+            <ConfirmSheetHost />
+          </AppShellProvider>
+        </AuthCtx.Provider>,
+      )
+      expect(screen.getByRole('alert')).toBe(line)
+      expect(shown).toHaveBeenCalledTimes(1)
+    })
+
+    it('a refusal told in a notice moves nothing', async () => {
+      await failedDeletion('session-ended')
+      await screen.findByRole('dialog', { name: 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.' })
+      expect(shown).not.toHaveBeenCalled()
+    })
+
+    it('it stops above the tab bar of the phone and above the anchor ad of the desktop', () => {
+      const css = (file: string) => readFileSync(resolve(__dirname, `../src/components/appShell/${file}`), 'utf8')
+      expect(css('ProfileHubPhone.css')).toContain('.app.has-app-tabbar .perfil-leave-error { scroll-margin-bottom: calc(var(--shell-bottom) + 8px); }')
+      expect(css('ProfileHubDesk.css')).toMatch(/\.app\.app-shell-rail \.perfil-desk \.perfil-leave-error \{\s*scroll-margin-bottom: calc\(var\(--shell-anchor-clear, 0px\) \+ 8px\);/)
+      expect(css('AppShell.css')).toMatch(/\.app-rail\.has-anchor-zone ~ \.app \{[^}]*--shell-anchor-clear: var\(--shell-anchor-zone\);/)
+    })
   })
 
   it('a deletion that failed leaves the focus on the control the player moved to', async () => {

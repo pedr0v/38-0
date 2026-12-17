@@ -1,4 +1,4 @@
-import { useState, type SyntheticEvent } from 'react'
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import { accountDeletionFailure, accountDeletionLostAccount, accountDeletionQuestion } from '../../accountDeletion'
 import { accountName } from '../../accountName'
 import { trackEvent } from '../../analytics'
@@ -81,7 +81,15 @@ export function ProfileHubPhone({
   const [haptics, setHaptics] = useState(hapticsEnabled)
   const [helpPage, setHelpPage] = useState<HelpPage | null>(null)
   const [leaving, setLeaving] = useState<'signout' | 'delete' | null>(null)
-  const [deleteError, setDeleteError] = useState<string | null>(null)
+  // An object, so that the same sentence said again (a second tap while offline) is a new one.
+  const [deleteError, setDeleteError] = useState<{ text: string } | null>(null)
+  const deleteErrorRef = useRef<HTMLParagraphElement>(null)
+  // The line opens under the last button of the page, which can be the last thing in view: the page
+  // moves just enough to show it, above the tab bar or the anchor ad (the scroll margins in the CSS).
+  // The focus stays where useConfirmedAction leaves it.
+  useEffect(() => {
+    if (deleteError) deleteErrorRef.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [deleteError])
   const confirmedAction = useConfirmedAction(auth.userId)
   // Beside the side rail of a desktop: the same blocks, in two columns.
   const desk = useAppShellRail()
@@ -179,11 +187,11 @@ export function ProfileHubPhone({
   const blockOffline = () => {
     if (!nativeOffline()) return false
     void nativeNotify(NotificationType.Warning)
-    setDeleteError(L(
+    setDeleteError({ text: L(
       'Sem internet. Conecte-se para apagar a conta pelo app.',
       'Offline. Connect to delete the account in the app.',
       'Sin internet. Conéctate para borrar la cuenta en la app.',
-    ))
+    ) })
     return true
   }
 
@@ -214,7 +222,7 @@ export function ProfileHubPhone({
         // The App mounts this tab again when the account leaves the device, with no line and, for
         // a visitor, no place for one: that is told in the notice of the App.
         if (accountDeletionLostAccount(result.error)) void showNotice({ text, surface: 'profile_hub_delete' })
-        else setDeleteError(text)
+        else setDeleteError({ text })
       } finally {
         setLeaving(null)
       }
@@ -432,7 +440,7 @@ export function ProfileHubPhone({
       <button type="button" className="app-btn is-plain perfil-delete" disabled={leaving !== null} onClick={(event) => deleteAccount(event.currentTarget)}>
         {leaving === 'delete' ? L('Apagando…', 'Deleting…', 'Borrando…') : L('Apagar conta', 'Delete account', 'Borrar cuenta')}
       </button>
-      {deleteError && <p className="perfil-leave-error" role="alert">{deleteError}</p>}
+      {deleteError && <p ref={deleteErrorRef} className="perfil-leave-error" role="alert">{deleteError.text}</p>}
     </div>
   )
 

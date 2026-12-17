@@ -512,6 +512,8 @@ html.app-shell-rail {
 .app-rail.has-anchor-zone { padding-bottom: calc(var(--shell-anchor-zone) + 8px); }
 
 html.app-shell-rail #root > .app-rail.has-anchor-zone ~ .app {
+  /* What a screen scrolls into view stops above the strip too. Unset on a page with no anchor ad. */
+  --shell-anchor-clear: var(--shell-anchor-zone);
   padding-bottom: calc(var(--shell-anchor-zone) + 40px);
 }
 

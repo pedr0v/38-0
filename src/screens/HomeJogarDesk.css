@@ -237,7 +237,7 @@
 }
 
 .app.app-shell-rail .jogar-comp-card:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

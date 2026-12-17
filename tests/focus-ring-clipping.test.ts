@@ -29,6 +29,16 @@ const px = (text: string): number => {
   return Number(match[1])
 }
 
+describe('site menu · the ring of the links at the bottom of the panel', () => {
+  it('has room for the whole ring under the links', () => {
+    const MENU = sheet('src/components/SiteMenu.css')
+    const [outline] = settings(MENU, '.site-menu a:focus-visible', 'outline')
+    const [offset] = settings(MENU, '.site-menu a:focus-visible', 'outline-offset')
+    const [room] = settings(MENU, '.site-menu-footer', 'padding-bottom')
+    expect(px(room.value)).toBeGreaterThanOrEqual(px(outline.value.split(/\s+/)[0]) + px(offset.value))
+  })
+})
+
 describe('account sheet · the ring of a control at the bottom of the scroll area', () => {
   const ACTION = '.account-drawer .account-action:focus-visible'
   const AREA = '.account-drawer .overlay-sheet-scroll'

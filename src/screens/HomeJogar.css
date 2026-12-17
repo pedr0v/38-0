@@ -200,10 +200,15 @@
 
 .jogar-hero-retry:active { opacity: 0.7; }
 
-.jogar-hero-retry:focus-visible,
 .jogar-more-toggle:focus-visible,
 .jogar-code-form input:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The cream of the card's text: its green is #19713a in both themes, where the ring token holds 1.6:1 by day. */
+.jogar-hero-retry:focus-visible {
+  outline: 3px solid var(--app-on-fill);
   outline-offset: 2px;
 }
 

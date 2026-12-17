@@ -27,7 +27,7 @@ html.app-shell .room-header-code {
 }
 
 html.app-shell .room-header-code:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -125,7 +125,7 @@ html.app-shell .room-header-code:focus-visible {
 }
 
 .app.app-shell-on .room-shell-settings:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -242,7 +242,7 @@ html.app-shell .room-header-code:focus-visible {
 }
 
 .app.app-shell-on .room-chatbar-button:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: -3px;
 }
 
@@ -364,7 +364,7 @@ html.app-shell .mpl-sheet-close {
 
 html.app-shell .room-sheet-close:focus-visible,
 html.app-shell .mpl-sheet-close:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: -3px;
 }
 

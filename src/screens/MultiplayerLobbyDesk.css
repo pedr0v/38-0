@@ -47,7 +47,7 @@
 .app.app-shell-rail .multi-desk-chat:hover { background: rgba(var(--ink-rgb), 0.07); }
 
 .app.app-shell-rail .multi-desk-chat:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 
@@ -183,7 +183,7 @@ html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp:hover {
 }
 
 html.app-shell-rail .mpl-comps.is-desk-grid .mpl-comp:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

@@ -1,8 +1,11 @@
 #!/usr/bin/env node
-// Load test of one multiplayer room against a LOCAL Supabase stack: N simulated humans go through
-// lobby, draft, matches and the end of an Arena (daily) room, each with the app's own room
-// connection (scripts/mp-refactor/room-load/sim-client.ts). It refuses any API that is not on this
-// machine, so it cannot be pointed at production.
+// Load test of one multiplayer room of the legacy runtime (the `multiplayer-room` Edge Function):
+// N simulated humans go through lobby, draft, matches and the end of an Arena (daily) room, each
+// with the app's own room connection (scripts/mp-refactor/room-load/sim-client.ts). By default it
+// runs against a LOCAL Supabase stack and refuses any API that is not on this machine. With
+// `--target staging --staging-ref <ref>` it runs against the staging project instead, and then
+// API_URL must be exactly https://<ref>.supabase.co. Production is refused in every combination
+// (its ref as --staging-ref too), before any request goes out.
 //
 // It measures, per phase (lobby, draft, matches, end):
 //   - round-trip time of every multiplayer-room action as the player sees it (p50, p95, max, size);
@@ -41,6 +44,20 @@
 //     --pools-dir <dir> --clients 48 --out <dir> [--competition worldcup2026] [--label before]
 //   node scripts/mp-refactor/room-load.mjs report <result.json> [<result.json> ...]
 //
+// Staging (the A/B/B/A rehearsal against room-load-do.mjs; nothing else runs there):
+//   node scripts/mp-refactor/room-load.mjs run --target staging --staging-ref <ref> \
+//     --env-file <file> --db-url-file <file> --pools-dir <dir> --clients 48 --out <dir> --label legacy
+//   - --env-file holds API_URL=https://<ref>.supabase.co, ANON_KEY and SERVICE_ROLE_KEY of staging;
+//     --db-url-file holds one postgres:// URL of the staging database, direct
+//     (db.<ref>.supabase.co, user postgres) or through the pooler (user postgres.<ref>). Both files
+//     must be chmod 600, and the ref in both must be --staging-ref. Neither value is ever printed.
+//   - the replay pool goes to the staging Storage and the accounts are new synthetic ones
+//     (@load.test), as on a local stack. `seed-season` stays local only.
+//   - what only the local Docker stack shows (container CPU, the Edge Function log lines, Kong) is
+//     written as "not measured" in the result and the report, never as zero. pg_stat_statements,
+//     realtime.messages and the result rows are read over SQL; a read staging refuses is "not
+//     measured" too, with its SQLSTATE.
+//
 // `run` options (defaults): --join-window-s 60 (players arrive over this time), --lobby-dwell-s 30
 // (a room that does not fill waits this long, then the lobby timer is moved to its end instead of
 // waiting 5 minutes), --afk-share 0.1 (players who never pick), --auto-ready-share 0.3,
@@ -53,7 +70,7 @@
 // and today's competition, so the default seeds the daily room and every player joins it).
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { monitorEventLoopDelay } from 'node:perf_hooks'
@@ -83,6 +100,156 @@ export function assertLocalApi(url) {
     throw new Error(`refusing to run against ${host}: the load test only runs against a local stack`)
   }
   return url
+}
+
+// The production project of the legacy runtime. Refused by name wherever a ref or a URL comes in.
+export const LEGACY_PRODUCTION_REF = 'qrmhjbpautuaccksglhs'
+const SUPABASE_REF = /^[a-z]{20}$/
+export const NOT_MEASURED = 'not measured'
+
+/** A ref given as staging: a Supabase project ref, and never production's. */
+export function assertStagingRef(stagingRef) {
+  const value = String(stagingRef ?? '')
+  if (!value) throw new Error('refusing the staging target: --target staging needs --staging-ref <project ref>')
+  if (value.toLowerCase().includes(LEGACY_PRODUCTION_REF)) {
+    throw new Error('refusing the staging target: that ref is production. The load test never runs there')
+  }
+  if (!SUPABASE_REF.test(value)) throw new Error('refusing the staging target: --staging-ref is a Supabase project ref (20 lowercase letters)')
+  return value
+}
+
+/**
+ * The API this run may talk to. `local` (the default) is assertLocalApi, as before. `staging` takes
+ * exactly https://<staging ref>.supabase.co, and returns its origin, the only value used afterwards.
+ * Nothing here touches the network.
+ */
+export function legacyTarget({ apiUrl, target = 'local', stagingRef } = {}) {
+  if (target !== 'local' && target !== 'staging') throw new Error('--target is local or staging')
+  const raw = String(apiUrl ?? '')
+  if (raw.toLowerCase().includes(LEGACY_PRODUCTION_REF)) {
+    throw new Error('refusing API_URL: that is production. The load test never runs there')
+  }
+  if (target === 'local') {
+    if (stagingRef != null) throw new Error('--staging-ref needs --target staging')
+    return { kind: 'local', apiUrl: assertLocalApi(raw) }
+  }
+  const ref = assertStagingRef(stagingRef)
+  const refuse = (why) => {
+    throw new Error(`refusing API_URL for staging: ${why}`)
+  }
+  let url
+  try {
+    url = new URL(raw)
+  } catch {
+    refuse('it is not a URL')
+  }
+  if (url.protocol !== 'https:') refuse('staging is https only')
+  if (url.username || url.password) refuse('a URL with user info is not accepted')
+  if (url.port !== '' || /^https:\/\/[^/]*:/i.test(raw)) refuse('staging takes no port')
+  if (url.pathname !== '/' || url.search || url.hash || raw.includes('?') || raw.includes('#')) refuse('it is an origin: no path, query or fragment')
+  const origin = `https://${ref}.supabase.co`
+  if (raw !== origin && raw !== `${origin}/`) refuse('it must be exactly https://<staging ref>.supabase.co, the ref of --staging-ref')
+  return { kind: 'staging', apiUrl: origin, ref }
+}
+
+/** Why a file that holds a credential must not be read, or null. */
+export function secretFileProblem(stat, what) {
+  if (!stat.isFile()) return `${what} is not a file`
+  if ((stat.mode & 0o077) !== 0) return `${what} must be readable by its owner only (chmod 600)`
+  return null
+}
+
+const DIRECT_DB_HOST = /^db\.([a-z]{20})\.supabase\.co$/
+const POOLER_HOST = /^aws-\d+-[a-z0-9-]+\.pooler\.supabase\.com$/
+
+/**
+ * The connection options of the staging database, from the one URL of --db-url-file. The ref is in
+ * the host of a direct connection and in the user of a pooler one; either way it must be the staging
+ * ref. The messages never repeat the URL.
+ */
+export function stagingDatabaseOptions(text, stagingRef) {
+  const ref = assertStagingRef(stagingRef)
+  const refuse = (why) => {
+    throw new Error(`refusing the staging database URL: ${why}`)
+  }
+  const value = String(text ?? '').trim()
+  if (value.toLowerCase().includes(LEGACY_PRODUCTION_REF)) refuse('it points at production. The load test never runs there')
+  if (!value || /\s/.test(value)) refuse('the file holds one URL, on one line')
+  let url
+  try {
+    url = new URL(value)
+  } catch {
+    refuse('it is not a URL')
+  }
+  if (url.protocol !== 'postgres:' && url.protocol !== 'postgresql:') refuse('it is a postgres:// URL')
+  let user
+  let password
+  try {
+    user = decodeURIComponent(url.username)
+    password = decodeURIComponent(url.password)
+  } catch {
+    refuse('its user or password is not valid percent-encoding')
+  }
+  if (!user || !password) refuse('it needs a user and a password')
+  if (url.hash) refuse('it takes no fragment')
+  for (const [key, setting] of url.searchParams) {
+    if (key !== 'sslmode' || !['require', 'verify-full'].includes(setting)) refuse('the only query parameter accepted is sslmode=require')
+  }
+  if (url.pathname !== '/postgres') refuse('the database is postgres')
+  const port = url.port === '' ? 5432 : Number(url.port)
+  if (port !== 5432 && port !== 6543) refuse('the port is 5432 (direct or session pooler) or 6543 (transaction pooler)')
+  const host = url.hostname
+  let named
+  const direct = DIRECT_DB_HOST.exec(host)
+  if (direct) {
+    if (user !== 'postgres' || port !== 5432) refuse('a direct connection is postgres@db.<ref>.supabase.co:5432')
+    named = direct[1]
+  } else if (POOLER_HOST.test(host)) {
+    const pooled = /^postgres\.([a-z]{20})$/.exec(user)
+    if (!pooled) refuse('a pooler URL names its project in the user: postgres.<ref>')
+    named = pooled[1]
+  } else {
+    refuse('the host is db.<ref>.supabase.co or the Supabase pooler')
+  }
+  if (named === LEGACY_PRODUCTION_REF) refuse('it points at production. The load test never runs there')
+  if (named !== ref) refuse('it names another project than --staging-ref')
+  return { host, port, user, password, database: 'postgres' }
+}
+
+/** A SQL failure on staging, reduced to its SQLSTATE: a server message can carry values. */
+export class StagingSqlError extends Error {
+  constructor(error) {
+    const code = typeof error?.code === 'string' && /^[0-9A-Z]{5}$/.test(error.code) ? error.code : 'error'
+    super(`staging SQL failed (${code})`)
+    this.code = code
+  }
+}
+
+/**
+ * The staging database, checked before it is opened: the file is chmod 600 and its URL is the
+ * staging one. `connect` is the `postgres` package (a double in the tests).
+ */
+export async function openStagingSql(file, stagingRef, { stat = statSync, read = readFileSync, connect } = {}) {
+  const problem = secretFileProblem(stat(file), 'the database URL file')
+  if (problem) throw new Error(problem)
+  const options = stagingDatabaseOptions(read(file, 'utf8'), stagingRef)
+  const postgres = connect ?? (await import('postgres')).default
+  const client = postgres({ ...options, ssl: 'require', max: 1, prepare: false, connect_timeout: 15, idle_timeout: 5, onnotice: () => {} })
+  return {
+    // The first column of the first row, as `psql -At` prints it: json as JSON text.
+    async query(statement) {
+      let rows
+      try {
+        rows = await client.unsafe(statement)
+      } catch (error) {
+        throw new StagingSqlError(error)
+      }
+      const first = rows?.[0] ? Object.values(rows[0])[0] : null
+      if (first == null) return ''
+      return typeof first === 'object' ? JSON.stringify(first) : String(first)
+    },
+    end: () => client.end({ timeout: 5 }),
+  }
 }
 
 export function parseEnvFile(text) {
@@ -133,9 +300,12 @@ export function playerPlan(config, joinWindowS, mulberry32) {
 /**
  * Cut only an open WebSocket that the real client has subscribed on. The app and Supabase
  * reconnect on their own. An open replacement socket alone does not restore the subscription.
+ * `target` is { target, stagingRef } as legacyTarget takes it; without it, a local API only.
  */
-export function trackRealtimeRecovery(Base, apiUrl, now = Date.now) {
-  const endpoint = new URL('/realtime/v1/websocket', assertLocalApi(apiUrl))
+export function trackRealtimeRecovery(Base, apiUrl, now = Date.now, target = {}) {
+  const checked = legacyTarget({ ...target, apiUrl })
+  const where = checked.kind === 'local' ? 'local' : 'staging'
+  const endpoint = new URL('/realtime/v1/websocket', checked.apiUrl)
   endpoint.protocol = endpoint.protocol === 'https:' ? 'wss:' : 'ws:'
   let current = null
   let subscribed = null
@@ -146,7 +316,7 @@ export function trackRealtimeRecovery(Base, apiUrl, now = Date.now) {
     constructor(address, protocols) {
       const url = new URL(address)
       if (url.origin !== endpoint.origin || url.pathname !== endpoint.pathname || url.username || url.password) {
-        throw new Error('refusing a Realtime socket outside the local endpoint')
+        throw new Error(`refusing a Realtime socket outside the ${where} endpoint`)
       }
       super(url, protocols, { followRedirects: false })
       current = this
@@ -367,7 +537,7 @@ export function verdict(result) {
     if (recorded !== cut) reasons.push(`${recorded} of ${cut} performed socket cuts closed before the run ended`)
     if (recovered !== recorded) reasons.push(`${recovered} of ${recorded} closed sockets resubscribed before the run ended`)
   }
-  if (result.runtime.killed > 0) reasons.push(`${result.runtime.killed} worker kill or error lines in the Edge log`)
+  if (result.runtime?.killed > 0) reasons.push(`${result.runtime.killed} worker kill or error lines in the Edge log`)
   const slow = rows.filter((row) => row.p95 > P95_TARGET_MS).map((row) => `${row.action} ${Math.round(row.p95)} ms`)
   if (slow.length) reasons.push(`p95 over ${P95_TARGET_MS} ms: ${slow.join(', ')}`)
   return { pass: reasons.length === 0, reasons }
@@ -392,7 +562,11 @@ export function formatResult(result) {
   const { config, outcome } = result
   lines.push(`## ${config.clients} players, ${config.competition}${config.label ? ` (${config.label})` : ''}`, '')
   lines.push(`Result: **${check.pass ? 'pass' : 'fail'}**${check.reasons.length ? ` (${check.reasons.join('; ')})` : ''}.`)
-  lines.push(`Room ${outcome.finalStatus} after round ${outcome.finalRound}; ${outcome.joined}/${config.clients} players seated; ${outcome.resultRows} result rows; ${Math.round(outcome.wallSeconds)} s in all.`)
+  if (result.target === 'staging') {
+    const gaps = Object.entries(result.notMeasured ?? {})
+    lines.push(`Target: the staging Supabase project.${gaps.length ? ` Not measured there: ${gaps.map(([key, why]) => `${key} (${why})`).join('; ')}.` : ''}`)
+  }
+  lines.push(`Room ${outcome.finalStatus} after round ${outcome.finalRound}; ${outcome.joined}/${config.clients} players seated; ${outcome.resultRows == null ? `result rows ${NOT_MEASURED}` : `${outcome.resultRows} result rows`}; ${Math.round(outcome.wallSeconds)} s in all.`)
   lines.push(`Phases: ${PHASES.map((phase) => `${phase} ${result.phaseSeconds[phase] == null ? '-' : `${Math.round(result.phaseSeconds[phase])} s`}`).join(', ')}.`)
   lines.push(`Load generator: ${result.generator.cpuCores.toFixed(2)} cores on average, event loop delay p99 ${ms(result.generator.loopDelayP99Ms)} ms, ${result.generator.rssMb} MB.`, '')
 
@@ -413,35 +587,44 @@ export function formatResult(result) {
   }
 
   lines.push('', '### Inside the function (`mp-request` log lines)', '')
-  lines.push('| Action | Calls | p50 ms | p95 ms | max ms | SQL/req | GoTrue/req | Failed |', '|---|---|---|---|---|---|---|---|')
-  for (const row of result.server.filter((item) => item.phase === 'all')) {
-    lines.push(`| ${row.action} | ${row.calls} | ${ms(row.p50)} | ${ms(row.p95)} | ${ms(row.max)} | ${row.sqlPerRequest.toFixed(2)} | ${row.authPerRequest.toFixed(2)} | ${errorList(row.errorCodes)} |`)
+  if (result.server == null) {
+    lines.push(`Not measured: ${result.notMeasured?.edgeLogs ?? 'no Edge Function log lines in this run'}. Edge workers: ${NOT_MEASURED}.`)
+  } else {
+    lines.push('| Action | Calls | p50 ms | p95 ms | max ms | SQL/req | GoTrue/req | Failed |', '|---|---|---|---|---|---|---|---|')
+    for (const row of result.server.filter((item) => item.phase === 'all')) {
+      lines.push(`| ${row.action} | ${row.calls} | ${ms(row.p50)} | ${ms(row.p95)} | ${ms(row.max)} | ${row.sqlPerRequest.toFixed(2)} | ${row.authPerRequest.toFixed(2)} | ${errorList(row.errorCodes)} |`)
+    }
+    const runtime = result.runtime
+    lines.push('', `Edge workers: ${runtime.cpuSoftLimit} retired at the CPU soft limit, ${runtime.earlyTermination} ended early, ${runtime.cpuHardLimit} killed at the CPU hard limit, ${runtime.memoryLimit} at the memory limit, ${runtime.wallClockLimit} at the wall clock limit, ${runtime.workerErrors} worker error lines. \`[multiplayer-room]\` error lines: ${result.errorLogLines}.`)
   }
-  const runtime = result.runtime
-  lines.push('', `Edge workers: ${runtime.cpuSoftLimit} retired at the CPU soft limit, ${runtime.earlyTermination} ended early, ${runtime.cpuHardLimit} killed at the CPU hard limit, ${runtime.memoryLimit} at the memory limit, ${runtime.wallClockLimit} at the wall clock limit, ${runtime.workerErrors} worker error lines. \`[multiplayer-room]\` error lines: ${result.errorLogLines}.`)
   if (result.lostRequests) {
     const kong = result.kong ?? {}
     lines.push('', `Requests lost by the local stack: ${result.lostRequests.onRetiredWorker} sent to a worker that had just retired (\`WorkerAlreadyRetired\`), ${result.lostRequests.gatewayConnectionLost} function calls to Kong on a connection Kong had closed. Kong: ${kong.workerConnections ?? '?'} connections, ${kong.connectionsReused ?? '?'} \"worker_connections are not enough\" warnings.`)
   }
 
   lines.push('', '### CPU (seconds of CPU, average cores and the busiest 5 s)', '')
-  lines.push(`| Container | ${PHASES.map((phase) => `${phase}`).join(' | ')} | Whole run | Peak cores |`, `|---|${PHASES.map(() => '---').join('|')}|---|---|`)
-  for (const service of SERVICES) {
-    const cpu = result.cpu[service]
-    if (!cpu) continue
-    const cells = PHASES.map((phase) => cpu.phases[phase] ? `${cpu.phases[phase].seconds.toFixed(1)} s (${cpu.phases[phase].cores.toFixed(2)})` : '-')
-    lines.push(`| ${service} | ${cells.join(' | ')} | ${cpu.seconds.toFixed(1)} s (${cpu.cores.toFixed(2)}) | ${cpu.peakCores.toFixed(2)} |`)
+  if (result.cpu == null) {
+    lines.push(`Not measured: ${result.notMeasured?.cpu ?? 'no container CPU in this run'}. Edge runtime CPU per request: ${NOT_MEASURED}.`)
+  } else {
+    lines.push(`| Container | ${PHASES.map((phase) => `${phase}`).join(' | ')} | Whole run | Peak cores |`, `|---|${PHASES.map(() => '---').join('|')}|---|---|`)
+    for (const service of SERVICES) {
+      const cpu = result.cpu[service]
+      if (!cpu) continue
+      const cells = PHASES.map((phase) => cpu.phases[phase] ? `${cpu.phases[phase].seconds.toFixed(1)} s (${cpu.phases[phase].cores.toFixed(2)})` : '-')
+      lines.push(`| ${service} | ${cells.join(' | ')} | ${cpu.seconds.toFixed(1)} s (${cpu.cores.toFixed(2)}) | ${cpu.peakCores.toFixed(2)} |`)
+    }
+    lines.push('', `Edge runtime CPU per request: ${result.edgeCpuMsPerRequest == null ? '-' : `${result.edgeCpuMsPerRequest.toFixed(1)} ms`} (container CPU divided by the requests the function logged).`)
   }
-  lines.push('', `Edge runtime CPU per request: ${result.edgeCpuMsPerRequest == null ? '-' : `${result.edgeCpuMsPerRequest.toFixed(1)} ms`} (container CPU divided by the requests the function logged).`)
 
   lines.push('', '### Realtime', '')
   lines.push('| Phase | Sent by the database | per s | Delivered to players | per s | Busiest second (delivered) |', '|---|---|---|---|---|---|')
   for (const phase of PHASES) {
     const row = result.realtime.phases[phase]
     if (!row) continue
-    lines.push(`| ${phase} | ${row.sent} | ${row.sentPerSecond.toFixed(2)} | ${row.delivered} | ${row.deliveredPerSecond.toFixed(1)} | ${row.peakDelivered} |`)
+    const sent = row.sent == null ? `${NOT_MEASURED} | -` : `${row.sent} | ${row.sentPerSecond.toFixed(2)}`
+    lines.push(`| ${phase} | ${sent} | ${row.delivered} | ${row.deliveredPerSecond.toFixed(1)} | ${row.peakDelivered} |`)
   }
-  lines.push('', `Sent by event: ${errorList(result.realtime.sentByEvent)}. Players without a Realtime channel at the end: ${result.realtime.disconnectedAtEnd}.`)
+  lines.push('', `Sent by event: ${result.realtime.sentByEvent == null ? NOT_MEASURED : errorList(result.realtime.sentByEvent)}. Players without a Realtime channel at the end: ${result.realtime.disconnectedAtEnd}.`)
 
   if (result.reconnects?.drop.planned) {
     const { planned, cut } = result.reconnects.drop
@@ -458,12 +641,16 @@ export function formatResult(result) {
   }
 
   lines.push('', '### Most expensive statements (pg_stat_statements, whole run)', '')
-  lines.push('| # | Role | Calls | Total ms | Mean ms | Rows | Statement |', '|---|---|---|---|---|---|---|')
-  result.statements.slice(0, 12).forEach((row, index) => {
-    const query = row.query.replace(/\s+/g, ' ').trim()
-    const short = query.length > 150 ? `${query.slice(0, 147)}...` : query
-    lines.push(`| ${index + 1} | ${row.rolname} | ${row.calls} | ${Math.round(row.total_exec_time)} | ${Number(row.mean_exec_time).toFixed(2)} | ${row.rows} | \`${short.replace(/\|/g, '\\|').replace(/`/g, "'")}\` |`)
-  })
+  if (result.statements == null) {
+    lines.push(`Not measured: ${result.notMeasured?.statements ?? 'no statements in this run'}.`)
+  } else {
+    lines.push('| # | Role | Calls | Total ms | Mean ms | Rows | Statement |', '|---|---|---|---|---|---|---|')
+    result.statements.slice(0, 12).forEach((row, index) => {
+      const query = row.query.replace(/\s+/g, ' ').trim()
+      const short = query.length > 150 ? `${query.slice(0, 147)}...` : query
+      lines.push(`| ${index + 1} | ${row.rolname} | ${row.calls} | ${Math.round(row.total_exec_time)} | ${Number(row.mean_exec_time).toFixed(2)} | ${row.rows} | \`${short.replace(/\|/g, '\\|').replace(/`/g, "'")}\` |`)
+    })
+  }
 
   const screenErrors = Object.entries(result.screenErrors)
   lines.push('', `What the players' screens got as errors: ${screenErrors.length ? screenErrors.map(([key, count]) => `${key} ×${count}`).join(', ') : 'none'}.`)
@@ -479,8 +666,8 @@ export function formatComparison(results) {
   row('Room ended', (result) => `${result.outcome.finalStatus}, round ${result.outcome.finalRound}`)
   row('Requests', (result) => result.client.filter((item) => item.phase === 'all').reduce((sum, item) => sum + item.calls, 0))
   row('Failed requests', (result) => result.client.filter((item) => item.phase === 'all').reduce((sum, item) => sum + item.unexpectedErrors, 0))
-  row('Workers retired at the CPU soft limit', (result) => result.runtime.cpuSoftLimit)
-  row('Workers killed or failed', (result) => result.runtime.killed)
+  row('Workers retired at the CPU soft limit', (result) => result.runtime == null ? NOT_MEASURED : result.runtime.cpuSoftLimit)
+  row('Workers killed or failed', (result) => result.runtime == null ? NOT_MEASURED : result.runtime.killed)
   const actions = [...new Set(results.flatMap((result) => result.client.map((item) => item.action)))].sort()
   for (const action of actions) {
     row(`${action} p95 ms (calls)`, (result) => {
@@ -488,16 +675,16 @@ export function formatComparison(results) {
       return item ? `${ms(item.p95)} (${item.calls})` : '-'
     })
   }
-  row('Edge CPU s (peak cores)', (result) => result.cpu.edge_runtime ? `${result.cpu.edge_runtime.seconds.toFixed(0)} (${result.cpu.edge_runtime.peakCores.toFixed(2)})` : '-')
-  row('Database CPU s (peak cores)', (result) => result.cpu.db ? `${result.cpu.db.seconds.toFixed(0)} (${result.cpu.db.peakCores.toFixed(2)})` : '-')
-  row('Edge CPU ms per request', (result) => result.edgeCpuMsPerRequest == null ? '-' : result.edgeCpuMsPerRequest.toFixed(1))
+  row('Edge CPU s (peak cores)', (result) => result.cpu == null ? NOT_MEASURED : result.cpu.edge_runtime ? `${result.cpu.edge_runtime.seconds.toFixed(0)} (${result.cpu.edge_runtime.peakCores.toFixed(2)})` : '-')
+  row('Database CPU s (peak cores)', (result) => result.cpu == null ? NOT_MEASURED : result.cpu.db ? `${result.cpu.db.seconds.toFixed(0)} (${result.cpu.db.peakCores.toFixed(2)})` : '-')
+  row('Edge CPU ms per request', (result) => result.cpu == null ? NOT_MEASURED : result.edgeCpuMsPerRequest == null ? '-' : result.edgeCpuMsPerRequest.toFixed(1))
   row('Broadcasts delivered', (result) => PHASES.reduce((sum, phase) => sum + (result.realtime.phases[phase]?.delivered ?? 0), 0))
   row('Slowest room change, max ms', (result) => ms(Math.max(0, ...result.transitions.map((item) => item.max ?? 0))))
   return lines.join('\n')
 }
 
 // ---------------------------------------------------------------------------------------------
-// Everything below talks to the local stack.
+// Everything below talks to the target: the local stack, or staging through legacyTarget.
 
 export function option(args, name, fallback) {
   const index = args.indexOf(name)
@@ -577,13 +764,104 @@ async function sql(container, statement, { notices = false } = {}) {
   return notices ? (/ms=(\d+)/.exec(stderr)?.[1] ?? '') : stdout.trim()
 }
 
-async function cpuSample(container) {
-  try {
-    const { stdout } = await run('docker', ['exec', container, 'cat', '/sys/fs/cgroup/cpu.stat'])
-    const usage = /usage_usec (\d+)/.exec(stdout)
-    return usage ? Number(usage[1]) / 1e6 : null
-  } catch {
-    return null
+/**
+ * What the run reads beside the API on a local stack: the Docker containers of `supabase start`.
+ * `runImpl` is execFile (a double in the tests).
+ */
+export function localProbe(projectId, runImpl = run) {
+  const containers = Object.fromEntries(SERVICES.map((service) => [service, `supabase_${service}_${projectId}`]))
+  const logs = (args) => runImpl('docker', args, { maxBuffer: 512 * 1024 * 1024 })
+  return {
+    local: true,
+    ready: () => runImpl('docker', ['inspect', '--format', '{{.State.Running}}', containers.db, containers.edge_runtime]),
+    kongConf: () => runImpl('docker', ['exec', containers.kong, 'cat', '/usr/local/kong/nginx.conf']).then((out) => out.stdout, () => null),
+    async cpuSample(service) {
+      try {
+        const { stdout } = await runImpl('docker', ['exec', containers[service], 'cat', '/sys/fs/cgroup/cpu.stat'])
+        const usage = /usage_usec (\d+)/.exec(stdout)
+        return usage ? Number(usage[1]) / 1e6 : null
+      } catch {
+        return null
+      }
+    },
+    async edgeLogs(sinceIso) {
+      const { stdout, stderr } = await logs(['logs', '-t', '--since', sinceIso, containers.edge_runtime])
+      return `${stdout}\n${stderr}`.split('\n')
+    },
+    kongLogs: (sinceIso) => logs(['logs', '--since', sinceIso, containers.kong]).then((out) => `${out.stdout}\n${out.stderr}`.split('\n'), () => null),
+    async sql(statement) {
+      const { stdout } = await runImpl('docker', ['exec', '-i', containers.db, 'psql', '-U', 'supabase_admin', '-d', 'postgres', '-X', '-At', '-v', 'ON_ERROR_STOP=1', '-c', statement], { maxBuffer: 64 * 1024 * 1024 })
+      return stdout.trim()
+    },
+    end: async () => {},
+  }
+}
+
+// What staging cannot show this driver: it has no Docker container to read.
+export const STAGING_NOT_MEASURED = {
+  edgeLogs: 'the Edge Function log lines (`mp-request`, worker limits) are read from the local Docker container',
+  cpu: 'container CPU is read from the cgroups of the local Docker containers',
+  kong: 'Kong and its connections exist only in the local stack',
+}
+
+/** The staging side: SQL over `database` (openStagingSql) and nothing else. Never Docker. */
+export function stagingProbe(database) {
+  return {
+    local: false,
+    ready: async () => {},
+    kongConf: async () => null,
+    cpuSample: null,
+    edgeLogs: null,
+    kongLogs: null,
+    sql: (statement) => database.query(statement),
+    end: () => database.end(),
+  }
+}
+
+const STATEMENTS_SQL = `select coalesce(json_agg(t), '[]') from (select r.rolname, s.calls, s.total_exec_time, s.mean_exec_time, s.rows, left(s.query, 400) as query from extensions.pg_stat_statements s join pg_roles r on r.oid = s.userid where s.dbid = (select oid from pg_database where datname = current_database()) order by s.total_exec_time desc limit 25) t`
+
+/**
+ * The server side of a run, after the players stopped. On a local stack, what it always read; on
+ * staging, the SQL reads only, and every other figure is null with its reason in `notMeasured`.
+ */
+export async function collectServerSide(probe, { startedIso, marks, stoppedAt, cpuSamples, roomId, kongConnections = null, statementsReset = true }) {
+  const notMeasured = {}
+  // A local read that fails ends the run, as before. A staging read that fails is not measured.
+  const measure = async (key, read) => {
+    if (probe.local) return read()
+    try {
+      return await read()
+    } catch (error) {
+      notMeasured[key] = error instanceof StagingSqlError ? error.message : 'staging SQL failed'
+      return null
+    }
+  }
+  const side = { logLines: null, server: null, runtime: null, lostRequests: null, kong: null, errorLogLines: null, cpu: null }
+  if (probe.local) {
+    side.logLines = await probe.edgeLogs(startedIso)
+    side.server = summarizeServerLogs(side.logLines, marks)
+    side.runtime = summarizeRuntimeLines(side.logLines)
+    side.lostRequests = summarizeLostRequestLines(side.logLines)
+    const kongLog = await probe.kongLogs(startedIso)
+    side.kong = { workerConnections: kongConnections, connectionsReused: kongLog ? countKongConnectionReuse(kongLog) : null }
+    side.errorLogLines = side.logLines.filter((line) => line.includes('[multiplayer-room]')).length
+  } else {
+    Object.assign(notMeasured, STAGING_NOT_MEASURED)
+  }
+  let statements = null
+  if (statementsReset) statements = await measure('statements', async () => JSON.parse(await probe.sql(STATEMENTS_SQL)))
+  else notMeasured.statements = 'pg_stat_statements could not be reset at the start, so its totals are not this run\'s'
+  const sentRows = await measure('realtimeSent', async () => JSON.parse(await probe.sql(`select coalesce(json_agg(t), '[]') from (select floor(extract(epoch from inserted_at))::bigint as second, event, count(*)::int as sent from realtime.messages where inserted_at >= '${startedIso}'::timestamptz group by 1, 2) t`)))
+  const resultRows = roomId ? await measure('resultRows', async () => Number(await probe.sql(`select count(*) from public.multiplayer_results where room_id = '${roomId}'`))) : 0
+  if (probe.local) side.cpu = summarizeCpu(cpuSamples, marks, stoppedAt)
+  const serverCalls = side.server ? side.server.filter((row) => row.phase === 'all').reduce((sum, row) => sum + row.calls, 0) : 0
+  return {
+    ...side,
+    edgeCpuMsPerRequest: side.cpu?.edge_runtime && serverCalls ? side.cpu.edge_runtime.seconds * 1000 / serverCalls : null,
+    statements,
+    sentRows,
+    resultRows,
+    notMeasured,
   }
 }
 
@@ -616,10 +894,26 @@ async function runLoad(args) {
   const envFile = option(args, '--env-file')
   const projectId = option(args, '--project-id')
   const poolsDir = option(args, '--pools-dir')
-  if (!envFile || !projectId || !poolsDir) throw new Error('run needs --env-file, --project-id and --pools-dir')
+  const targetName = option(args, '--target', 'local')
+  const stagingRef = option(args, '--staging-ref')
+  const dbUrlFile = option(args, '--db-url-file')
+  // Every check of the target comes before the first request, the first Docker call and the bundle.
+  if (targetName !== 'local' && targetName !== 'staging') throw new Error('--target is local or staging')
+  if (targetName === 'staging') {
+    assertStagingRef(stagingRef)
+    if (!envFile || !dbUrlFile || !poolsDir) throw new Error('run --target staging needs --staging-ref, --env-file, --db-url-file and --pools-dir')
+    const problem = secretFileProblem(statSync(envFile), 'the env file')
+    if (problem) throw new Error(problem)
+  } else {
+    if (stagingRef != null) throw new Error('--staging-ref needs --target staging')
+    if (dbUrlFile != null) throw new Error('--db-url-file needs --target staging')
+    if (!envFile || !projectId || !poolsDir) throw new Error('run needs --env-file, --project-id and --pools-dir')
+  }
   const env = parseEnvFile(readFileSync(envFile, 'utf8'))
-  assertLocalApi(env.API_URL ?? '')
+  const target = legacyTarget({ apiUrl: env.API_URL ?? '', target: targetName, stagingRef })
+  env.API_URL = target.apiUrl
   if (!env.ANON_KEY || !env.SERVICE_ROLE_KEY) throw new Error('the env file needs ANON_KEY and SERVICE_ROLE_KEY')
+  const probe = target.kind === 'staging' ? stagingProbe(await openStagingSql(dbUrlFile, target.ref)) : localProbe(projectId)
 
   const config = {
     clients: Number(option(args, '--clients', '48')),
@@ -644,11 +938,11 @@ async function runLoad(args) {
   if (!Number.isFinite(config.dropAfterS) || config.dropAfterS < 0) throw new Error('--drop-after-s must be nonnegative')
   const outDir = resolve(option(args, '--out', join(process.env.TMPDIR ?? '.', 'mp-room-load')))
   mkdirSync(outDir, { recursive: true })
-  const containers = Object.fromEntries(SERVICES.map((service) => [service, `supabase_${service}_${projectId}`]))
-  await run('docker', ['inspect', '--format', '{{.State.Running}}', containers.db, containers.edge_runtime])
+  await probe.ready()
 
   const log = (message) => console.error(`[${new Date().toISOString().slice(11, 19)}] ${message}`)
-  const kongConf = await run('docker', ['exec', containers.kong, 'cat', '/usr/local/kong/nginx.conf']).then((out) => out.stdout, () => null)
+  if (target.kind === 'staging') log('target: the staging Supabase project (container CPU, Edge logs and Kong are not measured there)')
+  const kongConf = await probe.kongConf()
   const kongConnections = kongConf == null ? null : kongWorkerConnections(kongConf)
   if (kongConnections != null && kongConnections < 2048) {
     log(`Kong allows ${kongConnections} connections: with many players it closes idle ones and function calls fail (setup step 5 of this file)`)
@@ -752,8 +1046,11 @@ async function runLoad(args) {
     body: JSON.stringify({ action: 'list_public' }),
   }).then((response) => response.arrayBuffer())
 
-  // Measurement starts here.
-  await sql(containers.db, 'select extensions.pg_stat_statements_reset()')
+  // Measurement starts here. Staging may refuse the reset: its statements are then not measured.
+  const statementsReset = await probe.sql('select extensions.pg_stat_statements_reset()').then(() => true, (error) => {
+    if (probe.local) throw error
+    return false
+  })
   const startedAt = Date.now()
   const startedIso = new Date(startedAt).toISOString()
   const requests = []
@@ -774,7 +1071,7 @@ async function runLoad(args) {
   const sampler = (async () => {
     while (sampling) {
       const sample = { at: Date.now() }
-      await Promise.all(SERVICES.map(async (service) => { sample[service] = await cpuSample(containers[service]) }))
+      if (probe.cpuSample) await Promise.all(SERVICES.map(async (service) => { sample[service] = await probe.cpuSample(service) }))
       cpuSamples.push(sample)
       await sleep(SAMPLE_MS)
     }
@@ -804,7 +1101,7 @@ async function runLoad(args) {
       .sort((a, b) => a - b).map((offsetMs, index) => ({ index, offsetMs }))
   const selected = scenario.filter((player) => player.cut)
   const RealtimeSocket = selected.length ? require('ws') : null
-  const recoveries = new Map(selected.map(({ index }) => [index, trackRealtimeRecovery(RealtimeSocket, env.API_URL)]))
+  const recoveries = new Map(selected.map(({ index }) => [index, trackRealtimeRecovery(RealtimeSocket, env.API_URL, Date.now, { target: targetName, stagingRef })]))
   const clients = []
   const starts = scenario.map(async ({ index, offsetMs, autoReady, afkInDraft }) => {
     await sleep(offsetMs)
@@ -892,18 +1189,9 @@ async function runLoad(args) {
   const cpuAfter = process.cpuUsage(cpuBefore)
 
   // Server side of the story.
-  const { stdout, stderr } = await run('docker', ['logs', '-t', '--since', startedIso, containers.edge_runtime], { maxBuffer: 512 * 1024 * 1024 })
-  const logLines = `${stdout}\n${stderr}`.split('\n')
-  const server = summarizeServerLogs(logLines, marks)
-  const runtimeLines = summarizeRuntimeLines(logLines)
-  const lostRequests = summarizeLostRequestLines(logLines)
-  const kongLog = await run('docker', ['logs', '--since', startedIso, containers.kong], { maxBuffer: 512 * 1024 * 1024 })
-    .then((out) => `${out.stdout}\n${out.stderr}`.split('\n'), () => null)
-  const errorLogLines = logLines.filter((line) => line.includes('[multiplayer-room]')).length
-  const statements = JSON.parse(await sql(containers.db, `select coalesce(json_agg(t), '[]') from (select r.rolname, s.calls, s.total_exec_time, s.mean_exec_time, s.rows, left(s.query, 400) as query from extensions.pg_stat_statements s join pg_roles r on r.oid = s.userid where s.dbid = (select oid from pg_database where datname = current_database()) order by s.total_exec_time desc limit 25) t`))
-  const sentRows = JSON.parse(await sql(containers.db, `select coalesce(json_agg(t), '[]') from (select floor(extract(epoch from inserted_at))::bigint as second, event, count(*)::int as sent from realtime.messages where inserted_at >= '${startedIso}'::timestamptz group by 1, 2) t`))
-  const roomId = room?.id ?? null
-  const resultRows = roomId ? Number(await sql(containers.db, `select count(*) from public.multiplayer_results where room_id = '${roomId}'`)) : 0
+  const side = await collectServerSide(probe, { startedIso, marks, stoppedAt, cpuSamples, roomId: room?.id ?? null, kongConnections, statementsReset })
+  await probe.end()
+  const { logLines, sentRows } = side
 
   const phaseSeconds = {}
   const realtimePhases = {}
@@ -911,7 +1199,7 @@ async function runLoad(args) {
     const until = marks[index + 1]?.at ?? stoppedAt
     const seconds = (until - item.at) / 1000
     phaseSeconds[item.phase] = seconds
-    const sent = sentRows.filter((row) => row.second * 1000 >= item.at - 999 && row.second * 1000 < until).reduce((sum, row) => sum + row.sent, 0)
+    const sent = sentRows == null ? null : sentRows.filter((row) => row.second * 1000 >= item.at - 999 && row.second * 1000 < until).reduce((sum, row) => sum + row.sent, 0)
     let delivered = 0
     let peakDelivered = 0
     for (const [second, count] of deliveredPerSecond) {
@@ -920,13 +1208,10 @@ async function runLoad(args) {
       peakDelivered = Math.max(peakDelivered, count)
     }
     const perSecond = (count) => seconds > 0 ? count / seconds : 0
-    realtimePhases[item.phase] = { sent, sentPerSecond: perSecond(sent), delivered, deliveredPerSecond: perSecond(delivered), peakDelivered }
+    realtimePhases[item.phase] = { sent, sentPerSecond: sent == null ? null : perSecond(sent), delivered, deliveredPerSecond: perSecond(delivered), peakDelivered }
   })
-  const sentByEvent = {}
-  for (const row of sentRows) sentByEvent[row.event] = (sentByEvent[row.event] ?? 0) + row.sent
-
-  const cpu = summarizeCpu(cpuSamples, marks, stoppedAt)
-  const serverCalls = server.filter((row) => row.phase === 'all').reduce((sum, row) => sum + row.calls, 0)
+  const sentByEvent = sentRows == null ? null : {}
+  for (const row of sentRows ?? []) sentByEvent[row.event] = (sentByEvent[row.event] ?? 0) + row.sent
   const result = {
     config,
     startedAt: startedIso,
@@ -935,7 +1220,7 @@ async function runLoad(args) {
       finalStatus: room?.status ?? 'no room',
       finalRound: room?.current_round ?? 0,
       joined,
-      resultRows,
+      resultRows: side.resultRows,
       wallSeconds: (endedAt - startedAt) / 1000,
     },
     phaseSeconds,
@@ -946,13 +1231,13 @@ async function runLoad(args) {
       rssMb: Math.round(process.memoryUsage().rss / 1048576),
     },
     client: summarizeRequests(requests, marks),
-    server,
-    runtime: runtimeLines,
-    lostRequests,
-    kong: { workerConnections: kongConnections, connectionsReused: kongLog ? countKongConnectionReuse(kongLog) : null },
-    errorLogLines,
-    cpu,
-    edgeCpuMsPerRequest: cpu.edge_runtime && serverCalls ? cpu.edge_runtime.seconds * 1000 / serverCalls : null,
+    server: side.server,
+    runtime: side.runtime,
+    lostRequests: side.lostRequests,
+    kong: side.kong,
+    errorLogLines: side.errorLogLines,
+    cpu: side.cpu,
+    edgeCpuMsPerRequest: side.edgeCpuMsPerRequest,
     realtime: {
       phases: realtimePhases,
       sentByEvent,
@@ -962,7 +1247,7 @@ async function runLoad(args) {
       reconnects: summarizeRealtimeRecoveries(recoveries.size, [...recoveries.values()].map((recovery) => recovery.measurement), Math.min(endedAt, deadline)),
     } : {}),
     transitions: summarizeTransitions(seenEvents, config.clients),
-    statements,
+    statements: side.statements,
     screenErrors,
     timeline: cpuSamples.map((sample, index) => {
       const previous = cpuSamples[index - 1]
@@ -977,12 +1262,14 @@ async function runLoad(args) {
         dbCores: previous && sample.db != null && previous.db != null ? (sample.db - previous.db) / seconds : null,
       }
     }),
+    // Only a staging run says so: a local result keeps the shape it always had.
+    ...(target.kind === 'staging' ? { target: 'staging', notMeasured: side.notMeasured } : {}),
   }
   const name = `room-load-${config.clients}${config.label ? `-${config.label}` : ''}`
   writeFileSync(join(outDir, `${name}.json`), JSON.stringify(result, null, 2))
   writeFileSync(join(outDir, `${name}.md`), `${formatResult(result)}\n`)
-  writeFileSync(join(outDir, `${name}.edge.log`), logLines.filter((line) => line.length > 31 && !line.includes('"tag":"mp-request"') && !line.includes('serving the request')).join('\n'))
-  log(`wrote ${join(outDir, name)}.{json,md,edge.log}`)
+  if (logLines) writeFileSync(join(outDir, `${name}.edge.log`), logLines.filter((line) => line.length > 31 && !line.includes('"tag":"mp-request"') && !line.includes('serving the request')).join('\n'))
+  log(`wrote ${join(outDir, name)}.{json,md${logLines ? ',edge.log' : ''}}`)
   return formatResult(result)
 }
 
@@ -993,9 +1280,12 @@ async function runLoad(args) {
 async function seedSeason(args) {
   const envFile = option(args, '--env-file')
   const projectId = option(args, '--project-id')
+  if (args.includes('--target') || args.includes('--staging-ref') || args.includes('--db-url-file')) {
+    throw new Error('seed-season only runs on a local stack: it takes no --target, --staging-ref or --db-url-file')
+  }
   if (!envFile || !projectId) throw new Error('seed-season needs --env-file and --project-id')
   const env = parseEnvFile(readFileSync(envFile, 'utf8'))
-  assertLocalApi(env.API_URL ?? '')
+  legacyTarget({ apiUrl: env.API_URL ?? '' })
   const users = Number(option(args, '--users', '800'))
   const rooms = Number(option(args, '--rooms', '1000'))
   const historyRooms = Number(option(args, '--history-rooms', '20000'))
@@ -1053,7 +1343,7 @@ export async function main(argv) {
     const results = args.map((path) => JSON.parse(readFileSync(path, 'utf8')))
     return [formatComparison(results), ...results.map(formatResult)].join('\n\n')
   }
-  throw new Error('usage: room-load.mjs run --env-file <file> --project-id <id> --pools-dir <dir> [options] | seed-season --env-file <file> --project-id <id> | report <result.json> ...')
+  throw new Error('usage: room-load.mjs run --env-file <file> --project-id <id> --pools-dir <dir> [options] | run --target staging --staging-ref <ref> --env-file <file> --db-url-file <file> --pools-dir <dir> [options] | seed-season --env-file <file> --project-id <id> | report <result.json> ...')
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {

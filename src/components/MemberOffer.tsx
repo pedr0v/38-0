@@ -139,7 +139,12 @@ export function MemberOffer({ surface, promised = null, season, config, onClose,
             type="button"
             className="member-offer-cta"
             disabled={!selected.ready}
-            onClick={() => choice.buy({ onIntent: onCheckout, onPlan: onCheckoutPlan })}
+            onClick={(event) => {
+              // Safari does not focus a button on a click, and the sheets of the purchase give the
+              // focus back to what had it: after Back on the trial sheet it would be on the page.
+              event.currentTarget.focus({ preventScroll: true })
+              choice.buy({ onIntent: onCheckout, onPlan: onCheckoutPlan })
+            }}
           >
             {cta}
           </button>

@@ -16,7 +16,7 @@ import { MemberTrialIntro } from '../src/components/MemberTrialIntro'
 import { setLang } from '../src/i18n'
 import { NATIVE_BACK_REQUEST } from '../src/native'
 
-const mocks = vi.hoisted(() => ({ invoke: vi.fn(), trackEvent: vi.fn() }))
+const mocks = vi.hoisted(() => ({ invoke: vi.fn(), trackEvent: vi.fn(), funnel: vi.fn() }))
 
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
@@ -36,6 +36,11 @@ vi.mock('../src/billing', async (importOriginal) => ({
 vi.mock('../src/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/analytics')>()),
   trackEvent: mocks.trackEvent,
+}))
+// The email funnel's `checkout_started`, which the page waits for (up to 1.2 s) before it leaves.
+vi.mock('../src/emailAttribution', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/emailAttribution')>()),
+  recordEmailFunnelEvent: mocks.funnel,
 }))
 vi.mock('../src/multiplayerProfile', () => ({ fetchMyMultiplayerPublicProfile: async () => ({ ok: false }) }))
 vi.mock('../src/accountPlayerSnapshot', () => ({
@@ -94,6 +99,8 @@ async function startFrom(intent: CheckoutIntent = TRIAL, auth = account()) {
 
 const intro = () => document.getElementById('member-trial-intro-title')?.closest<HTMLElement>('[role="dialog"]') ?? null
 const text = () => intro()!.textContent!.replaceAll(' ', ' ')
+const goBack = () => within(intro()!).getByRole<HTMLButtonElement>('button', { name: 'Voltar' })
+const backdrop = () => intro()!.closest<HTMLElement>('[data-testid="overlay-sheet-backdrop"]')!
 const goOn = () => within(intro()!).getByRole<HTMLButtonElement>('button', { name: /Asaas/ })
 const checkouts = () => mocks.invoke.mock.calls.filter(([name]) => name === 'asaas-checkout').map(([, options]) => options.body)
 const started = () => mocks.trackEvent.mock.calls.filter(([name]) => name === 'checkout_started')
@@ -113,6 +120,8 @@ beforeEach(() => {
   localStorage.setItem(`38-0:trial-7d:${USER}`, JSON.stringify({ variant: 'trial', cohort: 'new', at: '2026-11-18T15:00:00.000Z' }))
   mocks.invoke.mockReset()
   mocks.trackEvent.mockReset()
+  mocks.funnel.mockReset()
+  mocks.funnel.mockResolvedValue(undefined)
   serverSays('2026-11-27T15:00:00.000Z')
 })
 
@@ -231,6 +240,7 @@ describe('the ways out', () => {
     ['"Voltar"', () => fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))],
     ['the back of the browser', () => fireEvent.popState(window)],
     ['the back of the app', () => fireEvent(window, new Event(NATIVE_BACK_REQUEST, { cancelable: true }))],
+    ['the backdrop', () => { fireEvent.mouseDown(backdrop()); fireEvent.click(backdrop()) }],
   ])('%s returns to the button that started the purchase, with nothing opened', async (_way, leave) => {
     const { button } = await startFrom()
     leave()
@@ -307,6 +317,67 @@ describe('the ways out', () => {
     fireEvent(window, shown)
     await settle()
     expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(button)
+  })
+
+  it('the repeats of a held Enter do not answer it, a new press does', async () => {
+    await startFrom()
+    // A key held on the button that opened the sheet goes on repeating on the button that took the
+    // focus. A prevented keydown is what keeps the browser from clicking it.
+    expect(fireEvent.keyDown(goOn(), { key: 'Enter', repeat: true })).toBe(false)
+    expect(fireEvent.keyDown(goBack(), { key: 'Enter', repeat: true })).toBe(false)
+    expect(fireEvent.keyDown(goOn(), { key: 'Enter' })).toBe(true)
+  })
+
+  it('a double tap on "Continuar" opens one checkout', async () => {
+    await startFrom()
+    fireEvent.click(goOn())
+    fireEvent.click(goOn())
+    await settle()
+    expect(checkouts()).toHaveLength(1)
+    expect(started()).toHaveLength(1)
+    expect(left()).toBe(true)
+  })
+
+  it.each([
+    ['"Voltar"', () => fireEvent.click(goBack())],
+    ['the backdrop', () => { fireEvent.mouseDown(backdrop()); fireEvent.click(backdrop()) }],
+    ['the back of the browser', () => fireEvent.popState(window)],
+  ])('%s after the answer of the server, while the page waits to leave, stays on the page', async (_way, leave) => {
+    const stop = vi.spyOn(window, 'stop').mockImplementation(() => {})
+    let measured: () => void = () => {}
+    mocks.funnel.mockImplementation(() => new Promise<void>((resolve) => { measured = resolve }))
+    const { button } = await startFrom()
+    fireEvent.click(goOn())
+    await settle()
+    expect(checkouts()).toHaveLength(1)
+    expect(mocks.funnel).toHaveBeenCalledTimes(1)
+    leave()
+    await settle()
+    expect(intro()).toBeNull()
+    await act(async () => measured())
+    await settle()
+    expect(left()).toBe(false)
+    expect(started()).toEqual([])
+    expect(sessionStorage.length).toBe(0)
+    expect(stop).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(button)
+  })
+
+  it('"Voltar" once the page is leaving for Asaas stops it there', async () => {
+    const stop = vi.spyOn(window, 'stop').mockImplementation(() => {})
+    // The same address, so jsdom stays put: the sheet is still up while "the Asaas page loads".
+    serverSays('2026-11-27T15:00:00.000Z', location.href)
+    const { button } = await startFrom()
+    fireEvent.click(goOn())
+    await settle()
+    expect(started()).toHaveLength(1)
+    expect(goOn().textContent).toBe('Abrindo o Asaas…')
+    expect(stop).not.toHaveBeenCalled()
+    fireEvent.click(goBack())
+    await settle()
+    expect(stop).toHaveBeenCalledTimes(1)
+    expect(intro()).toBeNull()
     expect(document.activeElement).toBe(button)
   })
 })

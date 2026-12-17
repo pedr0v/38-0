@@ -70,7 +70,9 @@ export function MemberTrialIntro({ view, onContinue, onBack }: MemberTrialIntroP
           `You can cancel before ${day}, in My subscription.`,
           `Puedes cancelar antes del ${day}, en Mi suscripción.`,
         )}</p>
-        <div className="confirm-sheet-actions">
+        {/* A key held down on the button that opened the sheet goes on repeating here, on the
+            button that has the focus: only a new press answers the sheet. */}
+        <div className="confirm-sheet-actions" onKeyDown={(event) => { if (event.repeat && event.key === 'Enter') event.preventDefault() }}>
           <button type="button" className="btn green" disabled={view.opening} onClick={onContinue}>
             {view.opening
               ? L('Abrindo o Asaas…', 'Opening Asaas…', 'Abriendo Asaas…')

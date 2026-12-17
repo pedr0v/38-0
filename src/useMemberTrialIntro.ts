@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import type { CheckoutResult } from './billing'
+import type { CheckoutOptions, CheckoutResult } from './billing'
 import { TRIAL_DAYS } from './memberTrial'
 import { brasiliaDay, trialFirstChargeAt } from './memberTrialDates'
 import { CHECKOUT_LEFT } from './offerErrors'
@@ -22,6 +22,10 @@ export interface MemberTrialIntroView {
  * past midnight and the clock of the device can be wrong, and the day on the sheet must be the one
  * Asaas got. On another day the sheet asks again with that one.
  *
+ * `open` also gets `stillLeaving`, to call right before the page leaves: Back after the server's
+ * answer still stays on the page. Back once the page is leaving stops the browser's navigation, so
+ * the sheet never closes while the Asaas page goes on loading behind it.
+ *
  * The question belongs to `account`: when it changes, or the caller leaves the screen, the sheet
  * closes with a no. After a yes the sheet stays up until the page leaves, or until `open` fails.
  */
@@ -31,8 +35,13 @@ export function useMemberTrialIntro(account: string | null) {
   // The run on screen. Leaving moves it on, so a checkout that answers later goes nowhere.
   const runRef = useRef(0)
   const nextId = useRef(0)
+  // The run whose page is leaving for the checkout (`stillLeaving` said yes).
+  const leavingRef = useRef(-1)
 
   const leave = useCallback(() => {
+    // The page is on its way to Asaas: Back stops it there and stays.
+    if (leavingRef.current === runRef.current) window.stop()
+    leavingRef.current = -1
     runRef.current += 1
     const answer = answerRef.current
     answerRef.current = null
@@ -49,7 +58,7 @@ export function useMemberTrialIntro(account: string | null) {
   }, [])
 
   const run = useCallback(async (
-    open: (confirmFirstCharge: (firstChargeAt: string) => Promise<boolean>) => Promise<CheckoutResult>,
+    open: (checks: Required<Pick<CheckoutOptions, 'confirmFirstCharge' | 'stillLeaving'>>) => Promise<CheckoutResult>,
   ): Promise<CheckoutResult> => {
     leave()
     const id = runRef.current
@@ -61,9 +70,16 @@ export function useMemberTrialIntro(account: string | null) {
     if (!(await ask(shown, false))) return { ok: false, code: CHECKOUT_LEFT }
     let opened = false
     try {
-      const result = await open(async (firstChargeAt) => {
-        if (runRef.current !== id) return false
-        return brasiliaDay(firstChargeAt) === brasiliaDay(shown) || ask(new Date(firstChargeAt), true)
+      const result = await open({
+        confirmFirstCharge: async (firstChargeAt) => {
+          if (runRef.current !== id) return false
+          return brasiliaDay(firstChargeAt) === brasiliaDay(shown) || ask(new Date(firstChargeAt), true)
+        },
+        stillLeaving: () => {
+          if (runRef.current !== id) return false
+          leavingRef.current = id
+          return true
+        },
       })
       opened = result.ok
       return result

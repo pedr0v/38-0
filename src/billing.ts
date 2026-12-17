@@ -462,6 +462,12 @@ export interface CheckoutOptions {
    */
   confirmFirstCharge?: (firstChargeAt: string) => Promise<boolean>
   /**
+   * Asked again right before the page leaves for the checkout, after the wait for the email funnel:
+   * the visitor may have gone back meanwhile. A no stays on the page, counts no `checkout_started`
+   * and answers `CHECKOUT_LEFT`. A yes is the moment the page leaves.
+   */
+  stillLeaving?: () => boolean
+  /**
    * PIX Automático offered to a one-off PIX payer: the mandate starts when the period already paid
    * ends. The account drawer hands it to the PIX checkout screen, which sends it to woovi-checkout.
    */
@@ -606,6 +612,7 @@ export async function startCheckout(
     return { ok: false, code: CHECKOUT_LEFT }
   }
   await measureCheckout()
+  if (options.stillLeaving && !options.stillLeaving()) return { ok: false, code: CHECKOUT_LEFT }
   trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier, ...(trial ? { trial: true } : {}) }, { product })
   rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
   setPendingProvider(provider)

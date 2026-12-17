@@ -828,8 +828,8 @@ export function AccountModal({
           ? await startNativeCheckout(intent.cycle, auth.userId)
           : { ok: false, error: 'not-signed-in' }
         : intent.trial
-          ? await startMemberTrialCheckout(checkoutUserId, () => trialIntro.run((confirmFirstCharge) => (
-            startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true, confirmFirstCharge })
+          ? await startMemberTrialCheckout(checkoutUserId, () => trialIntro.run((checks) => (
+            startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true, ...checks })
           )))
           : await startCheckout(checkoutPlanFor(intent.cycle, intent.method))
       if (!r.ok && appStorePurchase && auth.userId && (r.code === NATIVE_ALREADY_SUBSCRIBED || r.code === NATIVE_ORDER_TIMEOUT)) {

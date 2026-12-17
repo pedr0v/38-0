@@ -193,7 +193,8 @@ export function stagingDatabaseOptions(text, stagingRef) {
   if (!user || !password) refuse('it needs a user and a password')
   if (url.hash) refuse('it takes no fragment')
   for (const [key, setting] of url.searchParams) {
-    if (key !== 'sslmode' || !['require', 'verify-full'].includes(setting)) refuse('the only query parameter accepted is sslmode=require')
+    // Only `require`: the connection below cannot verify the certificate, so `verify-full` is refused, not downgraded.
+    if (key !== 'sslmode' || setting !== 'require') refuse('the only query parameter accepted is sslmode=require')
   }
   if (url.pathname !== '/postgres') refuse('the database is postgres')
   const port = url.port === '' ? 5432 : Number(url.port)
@@ -234,6 +235,7 @@ export async function openStagingSql(file, stagingRef, { stat = statSync, read =
   if (problem) throw new Error(problem)
   const options = stagingDatabaseOptions(read(file, 'utf8'), stagingRef)
   const postgres = connect ?? (await import('postgres')).default
+  // ssl 'require' encrypts the connection but does not verify the server certificate (postgres.js).
   const client = postgres({ ...options, ssl: 'require', max: 1, prepare: false, connect_timeout: 15, idle_timeout: 5, onnotice: () => {} })
   return {
     // The first column of the first row, as `psql -At` prints it: json as JSON text.
@@ -520,7 +522,11 @@ export function summarizeTransitions(seenEvents, clients) {
   }).sort((a, b) => a.firstAt - b.firstAt)
 }
 
-/** The pass rule of the card: the room ends, no unexpected error, p95 of every action under 1 s. */
+/**
+ * The pass rule of the card: the room ends, no unexpected error, p95 of every action under 1 s.
+ * On staging `runtime` is null (no Edge log), so worker kills cannot fail the run there: the
+ * reports print that row as not measured.
+ */
 export function verdict(result) {
   const reasons = []
   if (!result.outcome.finished) reasons.push(`room ended as "${result.outcome.finalStatus}", not finished`)
@@ -762,6 +768,17 @@ export async function api(env, path, { method = 'GET', body, headers = {}, fetch
 async function sql(container, statement, { notices = false } = {}) {
   const { stdout, stderr } = await run('docker', ['exec', '-i', container, 'psql', '-U', 'supabase_admin', '-d', 'postgres', '-X', '-At', '-v', 'ON_ERROR_STOP=1', '-c', statement], { maxBuffer: 64 * 1024 * 1024 })
   return notices ? (/ms=(\d+)/.exec(stderr)?.[1] ?? '') : stdout.trim()
+}
+
+/**
+ * Clears pg_stat_statements where the measurement starts. A local stack that refuses ends the run,
+ * as it always did; staging may refuse, and its statements are then not measured (false).
+ */
+export function resetStatements(probe) {
+  return probe.sql('select extensions.pg_stat_statements_reset()').then(() => true, (error) => {
+    if (probe.local) throw error
+    return false
+  })
 }
 
 /**
@@ -1047,10 +1064,7 @@ async function runLoad(args) {
   }).then((response) => response.arrayBuffer())
 
   // Measurement starts here. Staging may refuse the reset: its statements are then not measured.
-  const statementsReset = await probe.sql('select extensions.pg_stat_statements_reset()').then(() => true, (error) => {
-    if (probe.local) throw error
-    return false
-  })
+  const statementsReset = await resetStatements(probe)
   const startedAt = Date.now()
   const startedIso = new Date(startedAt).toISOString()
   const requests = []

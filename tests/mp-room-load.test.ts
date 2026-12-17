@@ -23,6 +23,7 @@ import {
   formatResult,
   parseEnvFile,
   parseRequestLogLine,
+  resetStatements,
   phaseAt,
   summarizeRequests,
   countKongConnectionReuse,
@@ -390,6 +391,9 @@ describe('legacy room load test against staging (scripts/mp-refactor/room-load.m
       [`postgres://postgres.otherrefabcdefghijkl:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /another project/],
       [`postgres://postgres:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /postgres\.<ref>/],
       [`postgresql://postgres:pw@db.${STAGING}.supabase.co.example.com:5432/postgres`, /the host is/],
+      [`postgres://postgres.${STAGING}:pw@aws-0-x.pooler.supabase.com.example.com:6543/postgres`, /the host is/],
+      [`postgres://postgres.${STAGING}sufixo:pw@aws-0-sa-east-1.pooler.supabase.com:6543/postgres`, /postgres\.<ref>/],
+      [`postgresql://postgres:pw@db.${STAGING}.supabase.co:5432/postgres?sslmode=verify-full`, /sslmode=require/],
       [`postgresql://postgres:pw@127.0.0.1:5432/postgres`, /the host is/],
       [`postgresql://postgres@db.${STAGING}.supabase.co:5432/postgres`, /user and a password/],
       [`postgresql://postgres:pw@db.${STAGING}.supabase.co:5433/postgres`, /the port/],
@@ -435,18 +439,26 @@ describe('legacy room load test against staging (scripts/mp-refactor/room-load.m
   })
 
   it('collects the staging side over SQL only, never Docker, and writes the gaps as not measured', async () => {
-    const run = vi.fn()
     const sql = vi.fn(async (statement: string) => {
       if (statement.includes('pg_stat_statements')) return '[{"rolname":"authenticated","calls":4,"total_exec_time":12,"mean_exec_time":3,"rows":4,"query":"select 1"}]'
       if (statement.includes('realtime.messages')) throw new StagingSqlError({ code: '42501' })
       return '5'
     })
     const probe = stagingProbe({ query: sql, end: vi.fn() })
-    expect(probe.cpuSample).toBeNull()
+    // The staging probe has no Docker reader at all: every Docker read of the local probe is null here.
+    expect(probe).toEqual({
+      local: false,
+      ready: expect.any(Function),
+      kongConf: expect.any(Function),
+      cpuSample: null,
+      edgeLogs: null,
+      kongLogs: null,
+      sql: expect.any(Function),
+      end: expect.any(Function),
+    })
     expect(await probe.kongConf()).toBeNull()
     await probe.ready()
     const side = await collectServerSide(probe, { startedIso: '2026-12-16T00:00:00.000Z', marks, stoppedAt: 5_000, cpuSamples: [{ at: 1_000 }, { at: 6_000 }], roomId: 'room-1' })
-    expect(run).not.toHaveBeenCalled()
     expect(side).toMatchObject({ logLines: null, server: null, runtime: null, lostRequests: null, kong: null, errorLogLines: null, cpu: null, edgeCpuMsPerRequest: null, sentRows: null, resultRows: 5 })
     expect(side.statements).toHaveLength(1)
     expect(side.notMeasured).toEqual({ ...STAGING_NOT_MEASURED, realtimeSent: 'staging SQL failed (42501)' })
@@ -468,6 +480,8 @@ describe('legacy room load test against staging (scripts/mp-refactor/room-load.m
       return { stdout: 'usage_usec 2000000\n', stderr: '' }
     })
     const probe = localProbe('demo', run)
+    await probe.ready()
+    expect(run).toHaveBeenLastCalledWith('docker', ['inspect', '--format', '{{.State.Running}}', 'supabase_db_demo', 'supabase_edge_runtime_demo'])
     expect(await probe.cpuSample('db')).toBe(2)
     expect(run).toHaveBeenLastCalledWith('docker', ['exec', 'supabase_db_demo', 'cat', '/sys/fs/cgroup/cpu.stat'])
     const side = await collectServerSide(probe, { startedIso: '2026-12-16T00:00:00.000Z', marks: [{ phase: 'lobby', at: 0 }], stoppedAt: 10_000, cpuSamples: [], roomId: 'room-1', kongConnections: 512 })
@@ -479,6 +493,14 @@ describe('legacy room load test against staging (scripts/mp-refactor/room-load.m
     // A local read that fails still ends the run.
     const broken = localProbe('demo', vi.fn(async () => { throw new Error('no such container') }))
     await expect(collectServerSide(broken, { startedIso: 'x', marks, stoppedAt: 0, cpuSamples: [], roomId: null })).rejects.toThrow(/no such container/)
+  })
+
+  it('ends a local run whose statement reset fails, and lets staging go on without its statements', async () => {
+    const refused = vi.fn(async () => { throw new Error('reset refused') })
+    await expect(resetStatements({ local: true, sql: refused })).rejects.toThrow(/reset refused/)
+    expect(await resetStatements({ local: false, sql: refused })).toBe(false)
+    expect(await resetStatements({ local: true, sql: vi.fn(async () => '') })).toBe(true)
+    expect(refused).toHaveBeenCalledWith('select extensions.pg_stat_statements_reset()')
   })
 
   it('reports what staging cannot show as not measured, never as zero', () => {
@@ -497,13 +519,17 @@ describe('legacy room load test against staging (scripts/mp-refactor/room-load.m
 
     const comparison = formatComparison([resultWith({ label: 'local' }), result])
     expect(comparison).toContain(`| Workers retired at the CPU soft limit | 0 | ${NOT_MEASURED} |`)
+    expect(comparison).toContain(`| Workers killed or failed | 0 | ${NOT_MEASURED} |`)
+    const stagingOnly = formatComparison([resultWith(), stagingResult()])
+    expect(stagingOnly).toContain(`| Workers retired at the CPU soft limit | 0 | ${NOT_MEASURED} |`)
+    expect(stagingOnly).toContain(`| Workers killed or failed | 0 | ${NOT_MEASURED} |`)
     expect(comparison).toContain(`| Edge CPU s (peak cores) | - | ${NOT_MEASURED} |`)
     expect(comparison).toContain(`| Edge CPU ms per request | - | ${NOT_MEASURED} |`)
   })
 
   it('keeps the side-by-side report of room-load-do.mjs working with a staging legacy result', () => {
     const table = formatDoComparison([resultWith(), stagingResult()])
-    expect(table).toContain('| Runtime | legacy (Edge Function) | legacy (Edge Function) |')
+    expect(table).toContain('| Runtime | legacy (Edge Function) | legacy (Edge Function, staging) |')
     expect(table).toContain('| Result | pass | pass |')
   })
 

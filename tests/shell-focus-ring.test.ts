@@ -198,3 +198,21 @@ it('clips only the page name beside Home and leaves room for filter chip outline
   expect(parseFloat(rule(kit, '.app-chips').padding)).toBeGreaterThanOrEqual(5)
   expect(rule(kit, '.app-chips:has(.app-chip:focus-visible)')['scroll-snap-type']).toBe('none')
 })
+
+it('keeps a control that Tab reaches above the fixed tab bar', () => {
+  // Chromium, Firefox and WebKit left the first Play filter under the bar at 390 × 844: it was
+  // inside the viewport, so Tab did not scroll. The scrollport now ends above the bar.
+  const shell = parseRules(read('src/components/appShell/AppShell.css'))
+  const page = shell.find((r) => !r.media && r.selector === 'html:has(.app.has-app-tabbar)')
+  if (!page) throw new Error('Missing rule: html:has(.app.has-app-tabbar)')
+  const padding = declared(page)['scroll-padding-bottom']
+  expect(padding).toContain('var(--shell-tabbar-h)')
+  expect(padding).toContain('env(safe-area-inset-bottom')
+  // A ring reaches 5px past the control: leave that and 5px more.
+  expect(Number(/(\d+)px\)\s*$/.exec(padding)?.[1])).toBeGreaterThanOrEqual(10)
+  // The club editor keeps its save bar's taller padding over the tab bar's.
+  const club = parseRules(read('src/components/ClubCustomizer.css')).filter((r) => !r.media && /^html:has\(\.app\.has-app-tabbar \.club-savebar\)$/.test(r.selector))
+  expect(club.length).toBeGreaterThan(0)
+  const [a, b] = [specificity(club[0].selector), specificity(page.selector)]
+  expect(a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).toBeGreaterThan(0)
+})

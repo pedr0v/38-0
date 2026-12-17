@@ -289,6 +289,14 @@ html.app-shell {
   padding-bottom: calc(var(--shell-bottom) + 28px);
 }
 
+/* A control that Tab reaches under the fixed tab bar sits inside the viewport, so the browser leaves
+   it there, hidden. Taking the bar off the scrollport, with room for a focus ring (5px) and 5px
+   under it, makes the browser scroll the control above the bar. The club editor's save bar sets a
+   taller padding of its own, with a selector that outranks this one. */
+html:has(.app.has-app-tabbar) {
+  scroll-padding-bottom: calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px) + 10px);
+}
+
 /* A screen with a fixed bar of its own keeps the room for it above the tab bar. */
 .app.has-app-tabbar:has(.passport-mobile-bar, .ranking-mobile-bar, .club-savebar),
 .native-app .app.has-app-tabbar:has(.passport-mobile-bar, .ranking-mobile-bar, .club-savebar) {

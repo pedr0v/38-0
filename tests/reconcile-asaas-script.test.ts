@@ -387,7 +387,7 @@ describe('scripts/reconcile-asaas.mjs --recover-trial-checkouts', () => {
   })
 
   it('refuses mixed recovery flags before any request', () => {
-    for (const mode of ['--rail-steps', '--trial-checkouts', '--verify-double-charge', '--refund']) {
+    for (const mode of ['--rail-steps', '--trial-checkouts', '--webhook-queue', '--verify-double-charge', '--refund']) {
       const { run, sent } = runScript({}, ['--recover-trial-checkouts', mode, '--apply'])
       expect(run.status).not.toBe(0)
       expect(sent).toBeNull()
@@ -434,7 +434,7 @@ describe('scripts/reconcile-asaas.mjs --webhook-queue', () => {
   })
 
   it('refuses every other mode before it asks anything', () => {
-    for (const other of ['--trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription']) {
+    for (const other of ['--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription']) {
       const { run, sent } = runScript({ webhookQueue: true }, ['--webhook-queue', other, '--apply'])
       expect(run.status, other).not.toBe(0)
       expect(run.stderr).toContain('--webhook-queue goes alone')

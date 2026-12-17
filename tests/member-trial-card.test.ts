@@ -150,12 +150,13 @@ function memoryDb(seed: { profile?: Row; trials?: Row[] } = {}) {
       limit: (count: number) => { max = count; return query },
       maybeSingle: async () => ({ data: run().data?.[0] ?? null, error: null }),
       update: (row: Row) => { patch = row; return query },
-      upsert: async (row: Row) => {
+      upsert: async (row: Row, options?: { ignoreDuplicates?: boolean }) => {
         writes.push({ table, row: JSON.stringify(row) })
         const keys = CONFLICT_KEYS[table] ?? ['id']
         const defined = Object.fromEntries(Object.entries(row).filter(([, value]) => value !== undefined))
         const existing = rowsOf(table).find((item) => keys.every((key) => item[key] === defined[key]))
         const now = new Date().toISOString()
+        if (existing && options?.ignoreDuplicates) return { error: null }
         if (existing) Object.assign(existing, defined)
         else rowsOf(table).push({ created_at: now, updated_at: now, ...defined })
         // The 0259 trigger: the approved row of a paid charge converts the trial of its subscription.
@@ -220,6 +221,8 @@ function memoryDb(seed: { profile?: Row; trials?: Row[] } = {}) {
       const key = `${name}:${args.p_payment_id ?? args.p_grant_key}`
       if (grantKeys.has(key)) return { data: false, error: null }
       grantKeys.add(key)
+      // 0113: a granted payment leaves its key, with the account it was granted to.
+      if (args.p_payment_id) rowsOf('billing_webhook_events').push({ provider: 'asaas', grant_key: `payment:${args.p_payment_id}`, user_id: args.p_user_id })
       return { data: true, error: null }
     }
     return { data: null, error: null }
@@ -1302,6 +1305,47 @@ describe('the scheduled sweep starts the trials no event started and removes the
     expect(db.attempt('checkout:chk_1')!.context).toMatchObject({ trialSweep: 'pending' })
   })
 
+  it('never reads a list that shifted with the same total as "no subscription"', async () => {
+    quiet()
+    const at = clock()
+    const { db, asaas } = await trialSale()
+    asaas.down.checkoutFilter = true
+    const subscriptions = asaas.asaas.subscriptions
+    const own = subscriptions.get('sub_trial')!
+    subscriptions.clear()
+    for (let i = 0; i < 100; i++) asaas.subscription(`sub_other_${i}`, {}, { checkoutSession: 'another' })
+    subscriptions.set('sub_trial', own)
+    asaas.subscription('sub_other_100', {}, { checkoutSession: 'another' })
+    // One goes away and another comes in: 102 before and after, no id twice, and the checkout's
+    // subscription moved into the page already read.
+    asaas.listHooks.afterPage = (offset) => {
+      if (offset !== 0) return
+      subscriptions.delete('sub_other_0')
+      asaas.subscription('sub_other_101', {}, { checkoutSession: 'another' })
+    }
+    at(3 * HOUR)
+    expect(await sweep(db)).toMatchObject({ started: 0, closed: 0 })
+    expect(db.attempt('checkout:chk_1')!.context).toMatchObject({ trialSweep: 'pending' })
+    // The next run reads a list that holds still.
+    delete asaas.listHooks.afterPage
+    expect(await sweep(db)).toMatchObject({ started: 1 })
+  })
+
+  it('reads every page of a long list that holds still, and closes a checkout none of them carries', async () => {
+    quiet()
+    const at = clock()
+    const { db, asaas } = await trialSale()
+    asaas.down.checkoutFilter = true
+    asaas.asaas.subscriptions.clear()
+    for (let i = 0; i < 250; i++) asaas.subscription(`sub_other_${i}`, {}, { checkoutSession: 'another' })
+    const offsets: number[] = []
+    asaas.listHooks.afterPage = (offset) => { offsets.push(offset) }
+    at(3 * HOUR)
+    expect(await sweep(db)).toMatchObject({ started: 0, closed: 1 })
+    expect(offsets).toEqual([0, 99, 198])
+    expect(db.attempt('checkout:chk_1')!.context).toMatchObject({ trialSweep: 'no-payment' })
+  })
+
   it('uses the subscription when Asaas rejects the checkout filter', async () => {
     quiet()
     const at = clock()
@@ -1473,14 +1517,67 @@ describe('the scheduled sweep starts the trials no event started and removes the
       context: { subscription: 'sub_trial', payment: 'pay_trial', customer: CUSTOMER, removed: true },
     })])
     expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled', provider_status: 'DELETED' })
-    // The checkout of the refused trial left the queue on the first run, without Asaas.
+    // The checkout of the refused trial left the queue on the first run, without Asaas. The only
+    // charge lists are the paid check before each of the three removals.
     expect(db.attempt('checkout:chk_1')!.context).toMatchObject({ trialSweep: 'done' })
-    expect(lists(asaas)).toEqual([])
+    expect(lists(asaas)).toHaveLength(3)
 
     at(25 * MINUTE)
     expect(await sweep(db)).toEqual({ started: 0, removed: 0, closed: 0, left: 0 })
     expect(deletes()).toBe(3)
     expect(db.profile()).toMatchObject({ paid: false })
+  })
+
+  it('keeps the subscription of a refused trial once its charge is paid, and stops asking', async () => {
+    quiet()
+    const at = clock()
+    const { db, asaas, payment } = await trialSale()
+    db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-not-new' }, error: null })
+    asaas.asaas.refuse.remove = true
+    await webhook(db, 'PAYMENT_CREATED', payment)
+    expect(trialRows(db)).toEqual([expect.objectContaining({ event_type: 'TRIAL_REFUSED', context: expect.objectContaining({ removed: false }) })])
+    asaas.asaas.refuse.remove = false
+    Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(T0) })
+    const deletes = asaas.calls.filter((call) => call.startsWith('DELETE')).length
+    at(15 * MINUTE)
+    expect(await sweep(db)).toMatchObject({ removed: 0 })
+    expect(asaas.asaas.subscriptions.get('sub_trial')).not.toMatchObject({ deleted: true })
+    expect(trialRows(db)).toEqual([expect.objectContaining({ event_type: 'TRIAL_UNEXPECTED', error: 'already-paid | billing-trial-not-new' })])
+    const calls = asaas.calls.length
+    at(20 * MINUTE)
+    await sweep(db)
+    expect(asaas.calls.length).toBe(calls)
+    expect(asaas.calls.filter((call) => call.startsWith('DELETE'))).toHaveLength(deletes)
+  })
+
+  it.each(['grant', 'charges'])('removes nothing while the paid check fails (%s), and the sweep removes the unpaid one later', async part => {
+    const logs = quiet()
+    const at = clock()
+    const { db, asaas, payment } = await trialSale()
+    db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-not-new' }, error: null })
+    let failing = true
+    const from = db.from
+    db.from = ((table: string) => {
+      if (failing && part === 'grant' && table === 'billing_webhook_events') throw new Error('read failed')
+      return from(table)
+    }) as typeof db.from
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      if (failing && part === 'charges' && url.includes('/v3/payments')) return new Response('{}', { status: 503 })
+      return asaas.fetchImpl(input, init)
+    }) as typeof fetch)
+    expect((await webhook(db, 'PAYMENT_CREATED', payment)).status).toBe(200)
+    at(15 * MINUTE)
+    expect(await sweep(db)).toMatchObject({ removed: 0 })
+    expect(providerWrites(asaas)).toEqual(['POST /v3/checkouts'])
+    expect(trialRows(db)).toEqual([expect.objectContaining({
+      event_type: 'TRIAL_REFUSED', error: expect.stringContaining('billing-trial-not-new | paid-check-failed'), context: expect.objectContaining({ removed: false }),
+    })])
+    expect(logs.error).toHaveBeenCalledWith('[member-trial] refused trial: subscription NOT removed', expect.stringContaining('paid-check-failed'))
+    failing = false
+    at(20 * MINUTE)
+    expect(await sweep(db)).toMatchObject({ removed: 1 })
+    expect(asaas.asaas.subscriptions.get('sub_trial')).toMatchObject({ deleted: true })
   })
 
   it('takes two rows that need Asaas per run, the longest waiting first, and leaves the rest to the next run', async () => {
@@ -1660,7 +1757,7 @@ describe('PostHog: the first payment after the trial is the activation', () => {
 })
 
 describe('admin trial recovery', () => {
-  async function recover(db: MemoryDb, apply?: boolean) {
+  async function ask(db: MemoryDb, body: Row): Promise<Response> {
     const handler = loadEdgeFunction('asaas-admin-reconcile', {
       'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
       '../_shared/asaasPayments.ts': asaasPayments,
@@ -1673,10 +1770,13 @@ describe('admin trial recovery', () => {
       '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/webhookSecret.ts': webhookSecret,
     }, env)
-    const response = await handler(new Request('https://functions.example.invalid', {
-      method: 'POST', headers: { Authorization: 'Bearer service-test' },
-      body: JSON.stringify({ recoverTrialCheckouts: true, apply }),
+    return await handler(new Request('https://functions.example.invalid', {
+      method: 'POST', headers: { Authorization: 'Bearer service-test' }, body: JSON.stringify(body),
     }))
+  }
+
+  async function recover(db: MemoryDb, apply?: boolean) {
+    const response = await ask(db, { recoverTrialCheckouts: true, apply })
     expect(response.status).toBe(200)
     const body = await response.json()
     for (const secret of [userId, 'sub_trial', 'pay_trial', 'chk_1', CUSTOMER, email, CPF, CARD_TOKEN]) {
@@ -1737,6 +1837,119 @@ describe('admin trial recovery', () => {
     expect(await recover(db, true)).toMatchObject({ already: 1, removeDuplicate: 1 })
     expect(db.rpc.mock.calls).toEqual([])
     expect(providerWrites(asaas)).toEqual(['DELETE /v3/subscriptions/sub_new'])
+  })
+
+  it('refuses the webhook queue mode and the recovery together, before anything is read', async () => {
+    const { db, asaas } = await sale()
+    for (const extra of [{}, { apply: true }]) {
+      const response = await ask(db, { webhookQueue: true, recoverTrialCheckouts: true, ...extra })
+      expect([response.status, await response.json()]).toEqual([400, { error: 'invalid-webhook-queue-request' }])
+    }
+    expect([asaas.calls, db.writes, db.rpc.mock.calls]).toEqual([[], [], []])
+  })
+
+  it('refuses to act on a list that shifted with the same total', async () => {
+    const { db, asaas } = await sale()
+    const subscriptions = asaas.asaas.subscriptions
+    for (let i = 0; i < 101; i++) asaas.subscription(`sub_other_${i}`, {}, { checkoutSession: 'another' })
+    asaas.listHooks.afterPage = (offset) => {
+      if (offset !== 0) return
+      subscriptions.delete('sub_trial')
+      asaas.subscription('sub_other_101', {}, { checkoutSession: 'another' })
+    }
+    const before = structuredClone(db.tables)
+    const response = await ask(db, { recoverTrialCheckouts: true, apply: true })
+    expect([response.status, await response.json()]).toEqual([500, { error: 'trial-recovery-failed' }])
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  /** Runs `change` right before Asaas answers the `nth` direct read of the subscription. */
+  function beforeRead(asaas: AsaasFake, id: string, nth: number, change: () => Response | void) {
+    let reads = 0
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const request = input instanceof Request ? input : new Request(input, init)
+      if (request.method === 'GET' && request.url.endsWith(`/v3/subscriptions/${id}`) && ++reads === nth) {
+        const answer = change()
+        if (answer) return answer
+      }
+      return asaas.fetchImpl(request)
+    }) as typeof fetch)
+  }
+
+  it.each([
+    ['is gone', (asaas: AsaasFake) => { asaas.asaas.subscriptions.delete('sub_trial') }],
+    ['was removed', (asaas: AsaasFake) => { asaas.asaas.subscriptions.get('sub_trial')!.deleted = true }],
+    ['was stopped', (asaas: AsaasFake) => { asaas.asaas.subscriptions.get('sub_trial')!.status = 'INACTIVE' }],
+    ['names another checkout', (asaas: AsaasFake) => { asaas.asaas.subscriptions.get('sub_trial')!.checkoutSession = 'other' }],
+    ['cannot be read', () => new Response('{}', { status: 500 })],
+    ['has its charge removed', (asaas: AsaasFake) => { asaas.asaas.payments.get('pay_trial')!.deleted = true }],
+    ['has its charge paid meanwhile', (asaas: AsaasFake) => {
+      Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(Date.now()) })
+    }],
+  ] as [string, (asaas: AsaasFake) => Response | void][])('with apply, leaves the account when the listed subscription %s', async (_name, change) => {
+    const { db, asaas } = await sale()
+    beforeRead(asaas, 'sub_trial', 1, () => change(asaas))
+    const before = structuredClone(db.tables)
+    expect(await recover(db, true)).toMatchObject({ activate: 0, grant: 0, failed: 1 })
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  it('keeps the duplicate when the subscription that stays is gone by the time of the removal', async () => {
+    const { db, asaas } = await sale(true)
+    db.tables.membership_trials.push({ provider: 'asaas', user_id: userId, subscription_id: 'sub_trial' })
+    Object.assign(db.profile(), { paid: true, asaas_subscription_id: 'sub_trial' })
+    beforeRead(asaas, 'sub_trial', 2, () => { asaas.asaas.subscriptions.delete('sub_trial') })
+    expect(await recover(db, true)).toMatchObject({ already: 0, removeDuplicate: 0, failed: 1 })
+    expect(providerWrites(asaas)).toEqual([])
+  })
+
+  it.each([
+    ['the grant of the charge', (asaas: AsaasFake) => { asaas.asaas.payments.get('pay_trial')!.status = 'PENDING' }],
+    ['the charge at Asaas', (_asaas: AsaasFake, db: MemoryDb) => { db.tables.billing_webhook_events = [] }],
+  ] as [string, (asaas: AsaasFake, db: MemoryDb) => void][])('keeps the paid subscription when the old PAYMENT_CREATED comes after the grant, by %s alone', async (_name, hide) => {
+    const { db, asaas, payment, firstDue } = await sale()
+    const dueDay = Date.parse(`${firstDue}T12:00:00-03:00`)
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(dueDay)
+    Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(dueDay) })
+    expect(await recover(db, true)).toMatchObject({ grant: 1 })
+    const access = { paid: true, paid_until: later(new Date(dueDay).toISOString(), 33), asaas_subscription_id: 'sub_trial' }
+    Object.assign(db.profile(), access)
+    const approved = { ...db.attempt('payment:pay_trial') }
+    expect(approved).toMatchObject({ status: 'approved' })
+    hide(asaas, db)
+
+    db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-not-new' }, error: null })
+    const late = await webhook(db, 'PAYMENT_CREATED', { ...payment, status: 'PENDING' })
+    expect([late.status, await late.text()]).toEqual([200, 'ignored'])
+    expect(db.rpcCalls('start_membership_trial')).toHaveLength(1)
+    expect(providerWrites(asaas)).toEqual([])
+    expect(asaas.asaas.subscriptions.get('sub_trial')).not.toMatchObject({ deleted: true })
+    // billing_payments counts this row: it stays as the grant wrote it.
+    expect(db.attempt('payment:pay_trial')).toEqual(approved)
+    expect(trialRows(db)).toEqual([expect.objectContaining({ event_type: 'TRIAL_UNEXPECTED', error: 'already-paid | billing-trial-not-new' })])
+
+    asaas.asaas.payments.get('pay_trial')!.status = 'CONFIRMED'
+    const paid = { ...asaas.asaas.payments.get('pay_trial')! }
+    for (const id of ['evt_paid_1', 'evt_paid_2']) expect((await webhook(db, 'PAYMENT_CONFIRMED', paid, id)).status).toBe(200)
+    expect(db.profile()).toMatchObject(access)
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'approved' })
+    expect(providerWrites(asaas)).toEqual([])
+    vi.setSystemTime(dueDay + HOUR)
+    await sweep(db)
+    expect(providerWrites(asaas)).toEqual([])
+  })
+
+  it('still takes the money back on a refund of a charge that was approved', async () => {
+    const { db, asaas } = await sale()
+    Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(Date.now()) })
+    const charge = { ...asaas.asaas.payments.get('pay_trial')! }
+    await webhook(db, 'PAYMENT_CONFIRMED', charge)
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'approved' })
+    await webhook(db, 'PAYMENT_REFUNDED', { ...charge, status: 'REFUNDED' })
+    expect(db.attempt('payment:pay_trial')).toMatchObject({ status: 'canceled' })
   })
 
   it('does not remove either subscription if the trial RPC refuses the start', async () => {

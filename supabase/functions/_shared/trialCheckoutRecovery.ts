@@ -2,6 +2,7 @@
 // superseded locally or closed by a previous sweep. Only aggregate outcomes leave this module.
 import { applyAsaasPayment, asaasPaid, asaasPaymentAt, asaasText, firstAsaasPayment } from './asaasPayments.ts'
 import type { BillingDbClient } from './billing.ts'
+import { asaasGet } from './doubleCharge.ts'
 import {
   cardCharge, closeRemovedSubscriptionCharges, removeAsaasSubscription, startCardTrial,
   subscriptionPages, trialFirstChargeAt, trialOf, trialPaymentList, TRIAL_DAYS, type MemberTrialDeps,
@@ -35,6 +36,27 @@ async function inspect(candidate: Candidate, userId: string, deps: MemberTrialDe
     || Date.parse(due) <= Date.now() || Date.parse(due) > Date.now() + 9 * 86_400_000
     || charges.some(p => p.status !== 'PENDING' || !p.dueDate)) return null
   return { ...candidate, first: payment, paid }
+}
+
+type Option = NonNullable<Awaited<ReturnType<typeof inspect>>>
+
+/**
+ * The same candidates read at Asaas now, or null when one is gone or no longer what was planned on.
+ * The list that named them is already old when its account's turn comes. A read that fails throws.
+ */
+async function reread(options: readonly Option[], userId: string, deps: MemberTrialDeps): Promise<Option[] | null> {
+  const fresh: Option[] = []
+  for (const option of options) {
+    const { checkout, id, session } = option
+    const subscription = await asaasGet({ deps }, `/subscriptions/${encodeURIComponent(id)}`)
+    if (!subscription || subscription.id !== id || subscription.deleted || subscription.checkoutSession !== session
+      || subscription.customer !== option.subscription.customer) return null
+    const now = await inspect({ checkout, subscription, id, session }, userId, deps)
+    const ids = (charges: readonly Row[]) => charges.map(charge => String(charge.id)).sort().join()
+    if (!now || now.first.id !== option.first.id || ids(now.paid) !== ids(option.paid)) return null
+    fresh.push(now)
+  }
+  return fresh
 }
 
 export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTrialDeps, apply: boolean) {
@@ -89,10 +111,13 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
     options.sort((a, b) => Number(b.id === existing) - Number(a.id === existing)
       || Number(!!b.paid.length) - Number(!!a.paid.length) || Number(b.id === linked) - Number(a.id === linked)
       || String(b.checkout.created_at).localeCompare(String(a.checkout.created_at)) || a.id.localeCompare(b.id))
-    const [keep, duplicate] = options
+    let [keep, duplicate] = options
     if (duplicate?.paid.length || (linked && !options.some(c => c.id === linked))) return 'needs-decision'
     const action = existing ? 'already' : keep.paid.length ? 'grant' : 'activate'
     if (apply) {
+      const fresh = await reread(options, userId, deps)
+      if (!fresh) return 'failed'
+      ;[keep, duplicate] = fresh
       if (action === 'activate') {
         const started = await startCardTrial(db, { payment: keep.first, checkoutId: keep.session, recoveryUserId: userId }, deps)
         if (!started) return 'failed'
@@ -106,9 +131,9 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
         }
       }
       if (duplicate) {
-        // Access first. Never delete on a stale read if the other card was just charged.
-        const fresh = await inspect(duplicate, userId, deps)
-        if (!fresh || fresh.paid.length || fresh.first.id !== duplicate.first.id
+        // Access first. Never delete on a stale read: the other card may have been charged
+        // meanwhile, or the subscription that stays may be gone.
+        if (!await reread([keep, duplicate], userId, deps)
           || !(await removeAsaasSubscription(duplicate.id, deps)).removed) return 'failed'
         await closeRemovedSubscriptionCharges(db, duplicate.id, { anonymous: true })
       }

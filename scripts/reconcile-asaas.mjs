@@ -8,7 +8,7 @@ const apply = process.argv.includes('--apply')
 // --webhook-queue goes alone (with --apply or without): one mode per run, refused before the key is
 // loaded.
 if (process.argv.includes('--webhook-queue')) {
-  const others = ['--trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--webhook-queue goes alone: run it without ${others.join(', ')}.`)
 }
 // --trial-checkouts only reads, so it goes alone: refused here, before the key is loaded and before

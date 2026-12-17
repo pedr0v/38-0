@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
     // it reactivates the queue and subscribes PAYMENT_CREATED (`_shared/asaasWebhookQueue.ts`).
     if (body.webhookQueue !== undefined) {
       if (body.webhookQueue !== true || (body.apply !== undefined && typeof body.apply !== 'boolean')
-        || [body.railSteps, body.doubleCharge, body.trialCheckouts].some((other) => other !== undefined)) {
+        || [body.railSteps, body.doubleCharge, body.trialCheckouts, body.recoverTrialCheckouts].some((other) => other !== undefined)) {
         return Response.json({ error: 'invalid-webhook-queue-request' }, { status: 400 })
       }
       return Response.json(await asaasWebhookQueueReport({ ...railDepsFromEnv(), deadline: Date.now() + 30_000 }, { apply: body.apply === true }))

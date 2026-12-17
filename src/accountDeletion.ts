@@ -1,6 +1,8 @@
-// The question before an account is deleted. The account drawer and the profile hub of the app
-// shell both ask it: one place for what deleting does not do to a subscription.
+// The question before an account is deleted, and what to say when it was not. The account drawer
+// and the profile hub of the app shell both use them: one place for what deleting does not do to a
+// subscription, and for the refusals of auth.deleteAccount.
 
+import { failureMessage, unavailableMessage } from './backendStatus'
 import { L } from './i18n'
 import { nativeBillingConfigured } from './nativeBilling'
 
@@ -41,4 +43,32 @@ export function accountDeletionQuestion(account: DeletionAccount): { title: stri
           'Esto no cancela suscripciones activas con proveedores de pago.',
         ),
   }
+}
+
+/**
+ * What the player reads when auth.deleteAccount did not delete: a sentence for each of its own
+ * refusals, never their code. Any other cause reads as in every failed action.
+ */
+export function accountDeletionFailure(error?: string): string {
+  if (error === 'account-changed') {
+    return L(
+      'Você entrou em outra conta. Nada foi apagado.',
+      'You are signed in to another account now. Nothing was deleted.',
+      'Ahora estás en otra cuenta. No se borró nada.',
+    )
+  }
+  if (error === 'session-ended') {
+    return L(
+      'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.',
+      'Your session ended. Nothing was deleted. Sign in again to delete the account.',
+      'Tu sesión terminó. No se borró nada. Entra de nuevo para borrar la cuenta.',
+    )
+  }
+  const base = L('Não consegui apagar a conta agora.', 'Couldn\'t delete the account right now.', 'No pude borrar la cuenta ahora.')
+  return error === 'session-unavailable' ? unavailableMessage(base) : failureMessage(base, error)
+}
+
+/** The refusals that say the account asked about is no longer the one on this device. */
+export function accountDeletionLostAccount(error?: string): boolean {
+  return error === 'account-changed' || error === 'session-ended'
 }

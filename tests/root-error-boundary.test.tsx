@@ -10,6 +10,9 @@ const mainMocks = vi.hoisted(() => ({
   reportFatalAnalyticsError: vi.fn(),
 }))
 
+// Runs before main.tsx is imported: a boot that failed once and reloaded left this key behind.
+vi.hoisted(() => sessionStorage.setItem('38-0:boot-reload', '1'))
+
 vi.mock('react-dom/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('react-dom/client')>()
   return {
@@ -41,6 +44,7 @@ import {
   reloadForStaleChunk,
   type ChunkReloadStorage,
 } from '../src/App'
+import { chunkReloadPageVersion } from '../src/lazyScreen'
 import { RootErrorBoundary } from '../src/main'
 import { L, setLang } from '../src/i18n'
 
@@ -51,13 +55,14 @@ function Throws({ error }: { error: Error }): ReactNode {
 const MODULE_BINDING_ERROR_MESSAGES = [
   ['WebKit', "Importing binding name 't' is not found."],
   ['V8', "The requested module './x.js' does not provide an export named 'y'"],
+  ['Firefox missing export', "The requested module 'https://38zero.test/assets/x.js' doesn't provide an export named: 'y'"],
   ['Firefox missing import', 'import not found: y'],
   ['Firefox ambiguous export', 'ambiguous indirect export: y'],
 ] as const
 
 function storageMock(flagAlreadySet = false) {
   const values = new Map<string, string>()
-  if (flagAlreadySet) values.set(CHUNK_RELOAD_STORAGE_KEY, '1')
+  if (flagAlreadySet) values.set(CHUNK_RELOAD_STORAGE_KEY, chunkReloadPageVersion())
   const storage: ChunkReloadStorage = {
     getItem: vi.fn((key: string) => values.get(key) ?? null),
     setItem: vi.fn((key: string, value: string) => { values.set(key, value) }),
@@ -78,6 +83,12 @@ afterEach(() => {
   consoleError.mockRestore()
 })
 
+describe('main entry', () => {
+  it('gives the next boot failure its own reload once the entry runs', () => {
+    expect(sessionStorage.getItem('38-0:boot-reload')).toBeNull()
+  })
+})
+
 describe('RootErrorBoundary', () => {
   it('gives the global runtime listeners the shared stale-chunk recovery', () => {
     expect(mainMocks.initializeAnalytics).toHaveBeenCalledWith(reloadForStaleChunk)
@@ -95,8 +106,8 @@ describe('RootErrorBoundary', () => {
     )
 
     expect(reload).toHaveBeenCalledTimes(1)
-    expect(storage.setItem).toHaveBeenCalledWith(CHUNK_RELOAD_STORAGE_KEY, '1')
-    expect(values.get(CHUNK_RELOAD_STORAGE_KEY)).toBe('1')
+    expect(storage.setItem).toHaveBeenCalledWith(CHUNK_RELOAD_STORAGE_KEY, chunkReloadPageVersion())
+    expect(values.get(CHUNK_RELOAD_STORAGE_KEY)).toBe(chunkReloadPageVersion())
   })
 
   it('shows the crash UI instead of reloading a stale chunk twice', () => {

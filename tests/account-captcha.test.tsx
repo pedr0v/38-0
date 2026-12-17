@@ -78,7 +78,7 @@ vi.mock('../src/discord', async (importOriginal) => ({
 import { AccountModal } from '../src/components/AccountModal'
 import { setLang } from '../src/i18n'
 
-type SignInResult = { ok: boolean; error?: string }
+type SignInResult = Awaited<ReturnType<AuthValue['signInWithEmail']>>
 type WidgetOptions = { callback: (token: string) => void; 'expired-callback'?: () => void }
 
 const FRIENDLY_CAPTCHA_ERROR = 'A verificação anti-robô expirou. Confirme de novo e toque em Enviar código.'
@@ -199,7 +199,7 @@ describe('account modal captcha bridge (native app)', () => {
     expect(sendButton().disabled).toBe(true)
     pressEnter()
     expect(signInWithEmail).not.toHaveBeenCalled()
-    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'captcha_missing' })
+    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'captcha_missing', reason: 'captcha' })
 
     bridgeMessage({ type: 'token', token: 'tok-1' })
     expect(sendButton().disabled).toBe(false)
@@ -214,7 +214,7 @@ describe('account modal captcha bridge (native app)', () => {
   })
 
   it('asks the bridge for a new token after each request and clears the used one', async () => {
-    const signInWithEmail = vi.fn(async (): Promise<SignInResult> => ({ ok: false, error: 'Email rate limit exceeded' }))
+    const signInWithEmail = vi.fn(async (): Promise<SignInResult> => ({ ok: false, error: 'Email rate limit exceeded', reason: 'rate_limit' }))
     renderModal(signInWithEmail)
     fireEvent.change(emailInput(), { target: { value: 'player@test.local' } })
     bridgeMessage({ type: 'ready' })
@@ -223,7 +223,7 @@ describe('account modal captcha bridge (native app)', () => {
 
     fireEvent.click(sendButton())
 
-    await screen.findByText('Não consegui enviar o código. (Email rate limit exceeded)')
+    await screen.findByText('Muitos pedidos de código seguidos. Espere um pouco e peça de novo.')
     expect(postMessage).toHaveBeenCalledWith({ source: CAPTCHA_BRIDGE_SOURCE, type: 'reset' }, 'https://38zero.com.br')
     expect(sendButton().disabled).toBe(true)
     pressEnter()
@@ -242,7 +242,7 @@ describe('account modal captcha bridge (native app)', () => {
     for (const { lang, email, send, text } of cases) {
       setLang(lang)
       // The message the Auth client keeps of the error backendFetch throws while the backend is down.
-      const view = renderModal(vi.fn(async (): Promise<SignInResult> => ({ ok: false, error: 'Failed to fetch: backend unavailable' })))
+      const view = renderModal(vi.fn(async (): Promise<SignInResult> => ({ ok: false, error: 'Failed to fetch: backend unavailable', reason: 'unavailable' })))
       fireEvent.change(screen.getByPlaceholderText(email), { target: { value: 'player@test.local' } })
       const source = document.querySelector('iframe')!.contentWindow
       bridgeMessage({ type: 'ready' }, { source })
@@ -265,7 +265,7 @@ describe('account modal captcha bridge (native app)', () => {
 
     expect(screen.getByText(TIMEOUT_NOTICE)).toBeTruthy()
     expect(frame.hidden).toBe(true)
-    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'captcha_bridge_timeout' })
+    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'captcha_bridge_timeout', reason: 'captcha' })
     expect((screen.getByRole('button', { name: 'Entrar com Apple' }) as HTMLButtonElement).disabled).toBe(false)
     expect((screen.getByRole('button', { name: 'Entrar com Google' }) as HTMLButtonElement).disabled).toBe(false)
 
@@ -313,7 +313,7 @@ describe('account modal captcha widget (website)', () => {
 
     expect(signInWithEmail).not.toHaveBeenCalled()
     expect(sendButton().disabled).toBe(true)
-    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'captcha_missing' })
+    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'captcha_missing', reason: 'captcha' })
     expect(mocks.trackEvent).not.toHaveBeenCalledWith('auth_code_requested', expect.anything())
   })
 
@@ -337,6 +337,7 @@ describe('account modal captcha widget (website)', () => {
     const signInWithEmail = vi.fn(async (): Promise<SignInResult> => ({
       ok: false,
       error: 'captcha protection: request disallowed (timeout-or-duplicate)',
+      reason: 'captcha',
     }))
     await renderWebModal(signInWithEmail)
     act(() => widget?.callback('tok-1'))
@@ -347,7 +348,7 @@ describe('account modal captcha widget (website)', () => {
     expect(screen.queryByText(/captcha protection/)).toBeNull()
     expect(window.turnstile?.reset).toHaveBeenCalledWith('widget-1')
     expect(sendButton().disabled).toBe(true)
-    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'request_code' })
+    expect(mocks.trackEvent).toHaveBeenCalledWith('auth_code_failed', { surface: 'account_modal', stage: 'request_code', reason: 'captcha' })
 
     act(() => widget?.callback('tok-2'))
     expect(sendButton().disabled).toBe(false)

@@ -101,7 +101,7 @@
 .multi-mine-open:focus-visible,
 .multi-mine-leave:focus-visible,
 .multi-header-chat:focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--focus-ring);
   outline-offset: -3px;
 }
 

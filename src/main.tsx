@@ -18,7 +18,9 @@ import { L } from './i18n.ts'
 import { captureReferralLink } from './referrals.ts'
 import { initializeBillingRegion } from './billingRegion'
 import { installFocusClearance } from './focusClearance'
+import { clearBootReload } from './lazyScreen'
 
+clearBootReload()
 captureEmailAttribution()
 captureReferralLink()
 installGa4()

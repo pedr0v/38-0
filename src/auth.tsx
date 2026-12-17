@@ -22,6 +22,7 @@ import { claimPendingReferral, clearPendingReferral, prepareReferralSignup } fro
 import { forgetPushDevice } from './pushNotifications'
 import { ANALYTICS_OPT_OUT_KEY } from './posthog'
 import { syncAnalyticsOptOut } from './analyticsOptOutSync'
+import { reviewSignInFailure, signInFailure } from './signInFailure'
 import { clearPendingOAuth, isNewAccount, rememberPendingOAuth, trackOAuthCompletedOnce } from './analytics'
 import { onTabReturn } from './tabReturn'
 
@@ -46,29 +47,32 @@ function isNativeAuthRedirectUrl(url: string): boolean {
   }
 }
 
-function supabaseProjectRef(): string | null {
+/** Where the Supabase client keeps its session: `sb-<project>-auth-token`. */
+function storedAuthKeys(): string[] {
+  if (!cloudEnabled || typeof localStorage === 'undefined') return []
   try {
-    const raw = import.meta.env.VITE_SUPABASE_URL
-    return raw ? new URL(raw).hostname.split('.')[0] || null : null
+    const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))
+    return keys.filter((key): key is string => !!key && key.startsWith('sb-') && key.endsWith('-auth-token') && !!localStorage.getItem(key))
   } catch {
-    return null
+    return []
   }
 }
 
 function hasStoredAuthSession(): boolean {
-  if (!cloudEnabled || typeof localStorage === 'undefined') return false
-  try {
-    const ref = supabaseProjectRef()
-    const exact = ref ? `sb-${ref}-auth-token` : null
-    if (exact && localStorage.getItem(exact)) return true
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i)
-      if (key?.startsWith('sb-') && key.endsWith('-auth-token') && localStorage.getItem(key)) return true
+  return storedAuthKeys().length > 0
+}
+
+/** Removes the stored session of `account`. One of any other account stays. */
+function dropStoredSession(account: string): void {
+  for (const key of storedAuthKeys()) {
+    try {
+      const stored = JSON.parse(localStorage.getItem(key) ?? 'null') as { user?: { id?: string } } | null
+      if (stored?.user?.id === account) localStorage.removeItem(key)
+    } catch (e) {
+      // Only the kind of error: a parse error can quote the stored text.
+      console.warn('[auth] stored session not removed:', e instanceof Error ? e.name : typeof e)
     }
-  } catch {
-    return false
   }
-  return false
 }
 
 function shouldBootAuthNow(): boolean {
@@ -464,7 +468,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const detail = error.message && error.message !== '{}'
         ? error.message
         : `${error.name ?? 'error'}${'status' in error && error.status ? ` (${error.status})` : ''}`
-      return { ok: false, error: detail }
+      return { ok: false, error: detail, reason: signInFailure(error) }
     }
     return { ok: true }
   }
@@ -490,11 +494,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       const tokenHash = review.data?.token_hash
       if (review.error || !tokenHash) {
-        return { ok: false, error: review.error?.message ?? 'review-login-unavailable' }
+        return {
+          ok: false,
+          error: review.error ? failureCause(review.error) : 'review-login-unavailable',
+          reason: reviewSignInFailure(review.error),
+        }
       }
       ({ data, error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'email' }))
     }
-    if (error) return { ok: false, error: error.message }
+    if (error) return { ok: false, error: error.message, reason: signInFailure(error) }
     adoptSession(data.session)
     setReady(true)
     return { ok: true, isNewAccount: isNewAccount(data.session?.user, 'email_code', Date.now() - 5 * 60 * 1000) }
@@ -551,25 +559,72 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // `account` is the one the player was asked about. Another tab can sign in as someone else, or
   // sign out, while the question is open: then nothing is deleted. The call carries the token of
-  // the session read here, so it cannot pick up a session adopted while it starts.
+  // the session read here, so it cannot pick up a session adopted while it starts. Each refusal has
+  // its own code, told to the player by accountDeletionFailure (src/accountDeletion.ts).
   const deleteAccount = async (account: string | null) => {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
-    if (!account) return { ok: false, error: 'account-changed' }
-    const { data } = await supabase.auth.getSession()
-    const current = data.session
-    if (!current || current.user.id !== account || identityRef.current !== account) {
-      console.warn('[auth] delete-account refused: the session is no longer the account that was asked about')
+    if (!account) {
+      console.warn('[auth] delete-account refused: no account was asked about')
+      return { ok: false, error: 'session-ended' }
+    }
+    // An error is a refresh that failed. The second read says what it left behind: no session when
+    // the login server ended it, the one another tab stored meanwhile, or the error again when the
+    // server is down (the client remembers that failure, so it asks nothing twice). Then the
+    // session is not known, which is not the same as another account having taken it.
+    let read = await supabase.auth.getSession()
+    if (read.error) read = await supabase.auth.getSession()
+    if (read.error) {
+      console.warn('[auth] delete-account refused: the session could not be read')
+      return { ok: false, error: 'session-unavailable' }
+    }
+    const current = read.data.session
+    const shown = identityRef.current
+    if (current && (current.user.id !== account || (shown && shown !== account))) {
+      console.warn('[auth] delete-account refused: another account took over the session')
       return { ok: false, error: 'account-changed' }
+    }
+    if (!current || !shown) {
+      console.warn('[auth] delete-account refused: the session is over')
+      return { ok: false, error: 'session-ended' }
     }
     const { error } = await supabase.functions.invoke('delete-account', {
       body: {},
       headers: { Authorization: `Bearer ${current.access_token}` },
     })
     if (error) return { ok: false, error: failureCause(error) }
-    // Signs out the deleted account only: a session another tab adopted meanwhile stays.
-    if (identityRef.current === account) await signOut()
+    await leaveDeletedAccount(account)
     return { ok: true }
+  }
+
+  // After the delete: this device forgets the deleted account, and only it. Another tab can sign in
+  // as someone else before this tab hears of it, so the stored session is read again, after the
+  // push device (its removal can wait on the network) and right before the sign-out. A session of
+  // another account stays, with its push device, and this tab shows it. Otherwise the sign-out is
+  // local: the deleted account's tokens died with it, and a global one would go out with whatever
+  // token the client holds.
+  const leaveDeletedAccount = async (account: string) => {
+    const supabase = await getSupabase()
+    await forgetPushDevice(account)
+    const stored = supabase
+      ? await supabase.auth.getSession().then(({ data }) => data.session, () => null)
+      : null
+    const survivor = stored && stored.user.id !== account ? stored : null
+    if (supabase && !survivor) {
+      const failure = await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
+      if (failure) {
+        // The client keeps the session when the logout call fails, and a reload would open the
+        // deleted account again.
+        const { name, status } = failure as { name?: string; status?: number }
+        console.warn('[auth] local sign-out failed:', name, status)
+        dropStoredSession(account)
+      }
+    }
+    if (!survivor) {
+      clearPendingReferral()
+      setNativeStoreUserId(null)
+    }
+    if (identityRef.current === account) adoptSession(survivor)
   }
 
   const updateDisplayName = async (nextDisplayName: string) => {

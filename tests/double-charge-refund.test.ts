@@ -17,8 +17,10 @@ import * as doubleChargeModule from '../supabase/functions/_shared/doubleCharge'
 import { doubleCharge, manualRefundKey, manualSubRemovedKey, type DoubleChargeReport } from '../supabase/functions/_shared/doubleCharge'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
 import * as railReplacementRetry from '../supabase/functions/_shared/railReplacementRetry'
+import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 type Row = Record<string, unknown>
 
@@ -1063,6 +1065,8 @@ describe('asaas-admin-reconcile: doubleCharge', () => {
       '../_shared/doubleCharge.ts': doubleChargeModule,
       '../_shared/membershipRails.ts': membershipRails,
       '../_shared/railReplacementRetry.ts': railReplacementRetry,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
+      '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
       '../_shared/webhookSecret.ts': webhookSecret,
     }, ENV)
     return {

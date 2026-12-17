@@ -274,6 +274,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  /* Room for the ring of the links, 3px wide and 2px off: the panel clips what passes its edge. */
+  padding-bottom: 5px;
 }
 
 .site-menu-account {

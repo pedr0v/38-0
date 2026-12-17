@@ -30,6 +30,7 @@ import * as patronUpgrade from '../supabase/functions/_shared/patronUpgrade'
 import * as promoCharges from '../supabase/functions/_shared/promoCharges'
 import * as railReplacementRetry from '../supabase/functions/_shared/railReplacementRetry'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
+import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
 import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
@@ -45,6 +46,7 @@ import {
 } from '../supabase/functions/_shared/membershipRails'
 import { fakeAsaasInvoices, PAID_INVOICE_REFUSAL } from './asaas-invoice-fake'
 import { loadEdgeFunction } from './edge-function'
+import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 
 type Row = Record<string, unknown>
 
@@ -1377,6 +1379,8 @@ describe('asaas-admin-reconcile: the maintenance view of the pending steps', () 
       '../_shared/doubleCharge.ts': doubleCharge,
       '../_shared/membershipRails.ts': membershipRails,
       '../_shared/railReplacementRetry.ts': railReplacementRetry,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
+      '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
       '../_shared/webhookSecret.ts': webhookSecret,
     }, ENV)
   }
@@ -1605,6 +1609,7 @@ describe('woovi-reconcile, the scheduled billing worker, carries the retry', () 
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
       '../_shared/wooviBilling.ts': wooviBilling,
       '../_shared/patronUpgrade.ts': patronUpgrade,
+      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/wooviCron.ts': wooviCron,
     }, ENV)
   }
@@ -1624,10 +1629,10 @@ describe('woovi-reconcile, the scheduled billing worker, carries the retry', () 
     // The worker's own RPCs only: the renewal guard and the queue claim. No grant.
     expect(world.rpc.mock.calls.map(([name]) => name)).toEqual(['repair_woovi_renewal_gaps', 'claim_woovi_reconcile_targets'])
 
-    // With nothing pending the next runs make no Asaas call at all.
+    // With nothing pending the next runs make no Asaas call but the webhook queue check.
     const callsBefore = asaas.calls.length
     expect(await (await workerHandler(world)(tick())).json()).toMatchObject({ ok: true, railSteps: 0 })
-    expect(asaas.calls).toHaveLength(callsBefore)
+    expect(asaas.calls.slice(callsBefore)).toEqual(['GET /v3/webhooks'])
   })
 
   it('never fails or stops the Woovi run when Asaas is down, and still retries when the queue claim fails', async () => {
@@ -1671,7 +1676,7 @@ describe('woovi-reconcile, the scheduled billing worker, carries the retry', () 
       expect(response.status).toBe(200)
       expect(await response.json()).toMatchObject({ ok: true, claimed: 0, railSteps: 1, railStepsLeft: 2 })
       expect(console.log).toHaveBeenCalledWith(...roundLine({ due: 3, ran: 1, left: 2, stopped: 'time' }))
-      expect(asaas.calls).toHaveLength(4)
+      expect(asaas.calls.filter((call) => call !== 'GET /v3/webhooks')).toHaveLength(4)
     } finally {
       vi.useRealTimers()
     }

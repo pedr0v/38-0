@@ -58,7 +58,7 @@ describe('native competition HTML branding', () => {
     expect(nativeIndex).not.toContain('application/ld+json')
     expect(nativeIndex).not.toContain('link[rel="canonical"]')
     expect(nativeIndex).not.toMatch(/<meta\s+(?:name="(?:description|keywords|robots|twitter:)|property="og:)/i)
-    expect(nativeIndex).toContain('38-0:chunk-reload')
+    expect(nativeIndex).toContain('38-0:boot-reload')
     expect(nativeIndex).toContain("localStorage.getItem('38-0:theme')")
     expect(nativeIndex).toContain("localStorage.getItem('38-0:lang')")
   })

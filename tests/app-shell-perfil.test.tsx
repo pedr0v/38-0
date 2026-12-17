@@ -82,6 +82,7 @@ import { withoutSiteNav } from '../scripts/site-content.mjs'
 import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { ConfirmSheetHost } from '../src/components/ConfirmSheet'
+import { OverlaySheet } from '../src/components/OverlaySheet'
 import { ProfileHub, type ProfileHubProps } from '../src/components/appShell/ProfileHub'
 import { forgetProfileHubData } from '../src/components/appShell/profileHubData'
 import { challengeDayIndex } from '../src/engine/daily'
@@ -93,6 +94,7 @@ import { writeDailyStreak } from '../src/persistence'
 import { effectiveCareer, loadCareer, loadRecords, type CareerStats, type RecordEntry } from '../src/records'
 import { Trophies } from '../src/screens/Trophies'
 import { trophyTotals } from '../src/trophyTotals'
+import { loseFocus } from './lostFocus'
 
 const USER = '38000000-0000-4000-8000-000000000016'
 
@@ -788,6 +790,74 @@ describe('signing out and deleting the account', () => {
     fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
     expect((await screen.findByRole('alert')).textContent)
       .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+  })
+
+  // Every language of these sentences is pinned in tests/account-confirm-sheet.test.tsx.
+  it('a deletion refused as session-unavailable is told in a line, without the code', async () => {
+    mount({ auth: account({ deleteAccount: vi.fn(async () => ({ ok: false, error: 'session-unavailable' })) }) })
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    expect((await screen.findByRole('alert')).textContent)
+      .toBe('Não consegui apagar a conta agora. O servidor está indisponível no momento. Tente de novo daqui a pouco.')
+    expect(document.body.textContent).not.toContain('session-unavailable')
+  })
+
+  // The account left this device: the notice of the App outlives this tab, which the App mounts
+  // again for the next owner of the storage (tests/account-delete-app.test.tsx).
+  it.each([
+    ['account-changed', 'Você entrou em outra conta. Nada foi apagado.'],
+    ['session-ended', 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.'],
+  ])('a deletion refused as %s is told in a notice, without the code', async (code, text) => {
+    mount({ auth: account({ deleteAccount: vi.fn(async () => ({ ok: false, error: code })) }) })
+    fireEvent.click(row('Apagar conta'))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    expect(await screen.findByRole('dialog', { name: text })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(document.body.textContent).not.toContain(code)
+  })
+
+  // The buttons are disabled while the call runs, and a browser drops the focus of a disabled button
+  // to the top of the page (QA of #90). The drawer is in tests/account-confirm-sheet.test.tsx.
+  async function failedDeletion(error: string, whileRunning: () => void = () => {}) {
+    let finish: (value: { ok: boolean; error?: string }) => void = () => {}
+    const answer = new Promise<{ ok: boolean; error?: string }>((resolve) => { finish = resolve })
+    mount({ auth: account({ deleteAccount: vi.fn(() => answer) }) })
+    const button = row('Apagar conta') as HTMLButtonElement
+    fireEvent.click(button)
+    fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
+    await waitFor(() => expect(button.disabled).toBe(true))
+    loseFocus()
+    whileRunning()
+    await act(async () => { finish({ ok: false, error }) })
+    expect(button.disabled).toBe(false)
+    return button
+  }
+
+  it('a deletion that failed gives the lost focus back to the button', async () => {
+    const button = await failedDeletion('rate-limited')
+    expect(screen.getByRole('alert')).toBeTruthy()
+    expect(document.activeElement).toBe(button)
+  })
+
+  it('a deletion that failed leaves the focus on the control the player moved to', async () => {
+    await failedDeletion('rate-limited', () => row('Abrir conta').focus())
+    expect(document.activeElement).toBe(row('Abrir conta'))
+  })
+
+  // The account drawer opened over the hub meanwhile loses its own focus while it saves the profile.
+  it('a deletion that failed does not focus the button behind an open sheet', async () => {
+    await failedDeletion('rate-limited', () => {
+      render(<OverlaySheet open onClose={() => {}} desktop="drawer" labelledBy="top-title"><h2 id="top-title">Minha conta aberta</h2></OverlaySheet>)
+      expect(screen.getByRole('dialog', { name: 'Minha conta aberta' })).toBeTruthy()
+      loseFocus()
+    })
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it('a refusal told in a notice leaves the focus on the notice', async () => {
+    await failedDeletion('session-ended')
+    const notice = await screen.findByRole('dialog', { name: 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.' })
+    expect(notice.contains(document.activeElement)).toBe(true)
   })
 
   it('a deletion the server refuses says so and leaves the buttons ready again', async () => {

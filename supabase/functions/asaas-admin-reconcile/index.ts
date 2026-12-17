@@ -4,12 +4,15 @@ import { applyAsaasPayment, asaasPaid, asaasPaymentAt, asaasText, firstAsaasPaym
 import { doubleCharge } from '../_shared/doubleCharge.ts'
 import { railDepsFromEnv, renewalPriceStepsReport } from '../_shared/membershipRails.ts'
 import { railReplacementsReport } from '../_shared/railReplacementRetry.ts'
+import { trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
+import { asaasWebhookQueueReport } from '../_shared/asaasWebhookQueue.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 
-// One `railSteps` or `doubleCharge` call has this long for everything it asks of Asaas and Woovi,
+// One `railSteps`, `doubleCharge` or `trialCheckouts` call has this long for everything it asks of Asaas and Woovi,
 // so its answer leaves before the platform ends the request (150 s) and before
 // scripts/reconcile-asaas.mjs stops waiting for it (120 s). What `railSteps` did not get to is
-// counted in the answer, for the next call; `doubleCharge` refuses what it had no time for.
+// counted in the answer, for the next call; `doubleCharge` refuses what it had no time for, and
+// `trialCheckouts` names the list it cut short.
 const RAIL_STEPS_BUDGET_MS = 100_000
 
 // Maintenance requires the service role. The default operation only reads data.
@@ -30,6 +33,21 @@ Deno.serve(async (req) => {
   }
   try {
     const body = await req.json()
+    // `webhookQueue`: the queue of the Asaas webhook that sends to asaas-webhook, alone; with `apply`
+    // it reactivates the queue and subscribes PAYMENT_CREATED (`_shared/asaasWebhookQueue.ts`).
+    if (body.webhookQueue !== undefined) {
+      if (body.webhookQueue !== true || (body.apply !== undefined && typeof body.apply !== 'boolean')
+        || [body.railSteps, body.doubleCharge, body.trialCheckouts].some((other) => other !== undefined)) {
+        return Response.json({ error: 'invalid-webhook-queue-request' }, { status: 400 })
+      }
+      return Response.json(await asaasWebhookQueueReport({ ...railDepsFromEnv(), deadline: Date.now() + 30_000 }, { apply: body.apply === true }))
+    }
+    // `trialCheckouts` only reads, so it goes alone. With a mode or a flag that can write, or with a
+    // value that is not `true` (which would fall through to another mode), nothing is read or asked.
+    if (body.trialCheckouts !== undefined && (body.trialCheckouts !== true
+      || [body.railSteps, body.doubleCharge, body.apply].some((other) => other !== undefined))) {
+      return Response.json({ error: 'invalid-trial-checkouts-request' }, { status: 400 })
+    }
     const offset = Number(body.offset ?? 0)
     if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid-offset')
     const apply = body.apply === true
@@ -70,6 +88,14 @@ Deno.serve(async (req) => {
         removeSubscription: request.removeSubscription as string[] | undefined,
       })
       return Response.json(report)
+    }
+    // `trialCheckouts`: what Asaas holds for the trial checkouts opened since a day (`since`), and
+    // which events its webhook sends. It only reads, and a request that also carries `apply` was
+    // refused above: counts and digests of this call, no id and nothing about a person
+    // (`_shared/trialCheckoutReport.ts`).
+    if (body.trialCheckouts === true) {
+      const deps = { ...railDepsFromEnv(), deadline: Date.now() + RAIL_STEPS_BUDGET_MS }
+      return Response.json(await trialCheckoutReport(db, deps, { since: body.since }))
     }
     const subscriptions = new Map<string, string>()
     for (let page = 0; ; page += 1000) {

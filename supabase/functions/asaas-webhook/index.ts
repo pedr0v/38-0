@@ -35,11 +35,8 @@ const CHECKOUT_GRANTS = new Set(['CHECKOUT_PAID'])
 // a lookup that does not answer in time falls back as a failed one does.
 const ASAAS_CALLS_BUDGET_MS = 7_000
 const ASAAS_LIST_PAGE_MS = 4_000
-// Everything a delivery does (the database and Asaas) ends by this many ms after it arrived. Its
-// database calls stop then: a read the database answers 503 is retried by supabase-js after 1, 2 and
-// 4 s, and the reads of one event once took about 42 s. A delivery still running then is answered 500
-// and never marked answered: Asaas sends the event again, and a grant that went through meanwhile is
-// found by its key, so the event grants once.
+// Leave two seconds for transport. Database retries and Asaas calls share this deadline.
+// A retry uses the same payment or checkout key even if the first grant commits late.
 const EVENT_BUDGET_MS = 8_000
 // A lookup that fails is a failure of the event, not "no user": the answer "no user" is for good.
 const STRICT_USER_LOOKUP = { throwOnLookupError: true }
@@ -62,6 +59,13 @@ function deliveryDb(deadline: number) {
   }))
 }
 
+interface Delivery {
+  deadline: number
+  eventDeadline: number
+  seen: { event?: string; eventId?: string | null }
+  markAnswered?: () => Promise<void>
+}
+
 Deno.serve(async (req) => {
   const arrived = Date.now()
   const deadline = arrived + ASAAS_CALLS_BUDGET_MS
@@ -80,19 +84,20 @@ Deno.serve(async (req) => {
   }
 
   const seen: { event?: string; eventId?: string | null } = {}
-  const work = deliver(req, { deadline, eventDeadline, seen }).catch((error) => {
-    console.error('[asaas-webhook] delivery failed; Asaas will retry', JSON.stringify({ ...seen, reason: String(error).slice(0, 300) }))
+  const delivery: Delivery = { deadline, eventDeadline, seen }
+  const work = deliver(req, delivery).catch((error) => {
+    console.error('[asaas-webhook] delivery failed; Asaas will retry', JSON.stringify({ ...seen, reason: error instanceof Error ? error.name : 'unknown-error' }))
     return new Response('error', { status: 500 })
   })
   return await answerBy(work, eventDeadline, () => {
     console.error('[asaas-webhook] out of time; answered 500, so Asaas will retry', JSON.stringify(seen))
     return new Response('out of time', { status: 500 })
-  })
+  }, () => delivery.markAnswered?.().catch(() => {
+    console.error('[asaas-webhook] answered failure needs reconcile, marker write failed', JSON.stringify(seen))
+  }))
 })
 
-async function deliver(req: Request, delivery: {
-  deadline: number; eventDeadline: number; seen: { event?: string; eventId?: string | null }
-}): Promise<Response> {
+async function deliver(req: Request, delivery: Delivery): Promise<Response> {
   const { deadline, eventDeadline, seen } = delivery
   const db = deliveryDb(eventDeadline)
   const body: { id?: string; event?: string; dateCreated?: string; payment?: AsaasObject; checkout?: AsaasObject } | null =
@@ -187,9 +192,7 @@ async function deliver(req: Request, delivery: {
   // of a payment, checkout, subscription or customer, and this row must not answer them.
   // An event with no id of its own (nor a payment or checkout id) cannot be counted across
   // deliveries: its row is still written, and it is answered on its age alone.
-  // Whether this failure is answered is decided before the write, and an answered one stores
-  // `answered_at` in the same row: only those rows are paid events Asaas will not send again. A row
-  // without it is an event Asaas still retries, and a later delivery may grant it.
+  // Save the failure first. A 200 response triggers a separate write for the reconciliation marker.
   const countFailure = async (reason: string): Promise<{ failures: number; answered: boolean }> => {
     const stableKey = body.id ?? (attemptKey.startsWith('event:') ? undefined : attemptKey)
     const failedKey = `webhook-failed:${stableKey ?? attemptKey}`
@@ -204,14 +207,13 @@ async function deliver(req: Request, delivery: {
       const context = data?.context
       if (context && typeof context === 'object' && !Array.isArray(context)) previous = context as Record<string, unknown>
     }
-    // A delivery already answered out of time is not counted: its failure would be one Asaas never saw,
-    // and an `answered_at` on it would say the event was answered when Asaas got a 500.
+    // Do not start a failure write after the deadline.
     if (Date.now() >= eventDeadline) throw new Error('webhook-out-of-time')
     const before = typeof previous.failures === 'number' && Number.isSafeInteger(previous.failures) && previous.failures > 0 ? previous.failures : 0
     const failures = stableKey ? before + 1 : ASAAS_EVENT_MIN_FAILURES
     const answered = asaasWebhookFailureAnswered(body.dateCreated, failures)
     const now = new Date().toISOString()
-    await writeBillingAttempt(db, 'asaas', {
+    const failure = {
       attempt_key: failedKey,
       status: 'error',
       error: reason,
@@ -224,7 +226,7 @@ async function deliver(req: Request, delivery: {
         failures,
         first_failed_at: text(previous.first_failed_at) ?? now,
         last_failed_at: now,
-        ...(answered ? { answered_at: text(previous.answered_at) ?? now } : {}),
+        ...(text(previous.answered_at) ? { answered_at: previous.answered_at } : {}),
         user_id: auditUserId,
         plan: auditPlan?.key,
         payment_id: auditPaymentId,
@@ -232,7 +234,14 @@ async function deliver(req: Request, delivery: {
         subscription_id: auditSubscription,
         customer_id: auditCustomer,
       },
-    })
+    } satisfies AttemptRow
+    await writeBillingAttempt(db, 'asaas', failure)
+    if (Date.now() >= eventDeadline) throw new Error('webhook-out-of-time')
+    if (answered && !text(previous.answered_at)) {
+      delivery.markAnswered = () => writeBillingAttempt(db, 'asaas', {
+        ...failure, context: { ...failure.context, answered_at: now },
+      })
+    }
     return { failures, answered }
   }
 
@@ -368,7 +377,7 @@ async function deliver(req: Request, delivery: {
     // cannot be counted is failed too: a database that cannot take the row is what a retry is for.
     // Nothing grants from that row by itself: a paid event answered this way (its row carries
     // `answered_at`) needs a person (the logs, the row, and asaas-admin-reconcile with `apply` for a
-    // known subscription). A row without `answered_at` is an event Asaas is still retrying.
+    // known subscription). Check the logs if the marker write fails.
     const reason = String(e).slice(0, 300)
     const logged = { event, eventId: body.id ?? null, paymentId: auditPaymentId ?? null, checkoutId: auditCheckoutSession ?? null, reason }
     let failures: number

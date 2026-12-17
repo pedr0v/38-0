@@ -111,7 +111,7 @@ function asaas(hooks: Row[], options: { listStatus?: number; putStatus?: number;
  */
 function database(options: {
   grantError?: string; attemptWriteError?: string; failureReadError?: string; lookupError?: string
-  lookupAt?: string; lookupCode?: string | Record<string, string>; grantDelayMs?: number; failureReadDelayMs?: number
+  lookupAt?: string; lookupCode?: string | Record<string, string>; grantDelayMs?: number; failureReadDelayMs?: number; failureWriteDelayMs?: number
 } = {}) {
   const writes: { table: string; kind: string; row: Row }[] = []
   const rpcs: string[] = []
@@ -139,6 +139,8 @@ function database(options: {
         }
         if (key === 'upsert' || key === 'insert') return async (row: Row) => {
           if (table === 'billing_attempts' && options.attemptWriteError) return { data: null, error: { code: '08006', message: options.attemptWriteError } }
+          if (options.failureWriteDelayMs && String(row.attempt_key).startsWith('webhook-failed:'))
+            await new Promise((done) => setTimeout(done, options.failureWriteDelayMs))
           writes.push({ table, kind: String(key), row })
           if (table === 'billing_attempts') rows.set(String(row.attempt_key), { ...rows.get(String(row.attempt_key)), ...row })
           return { data: null, error: null }
@@ -657,6 +659,17 @@ describe('asaas-webhook: no answer holds the queue', () => {
     expect(logged(error)).not.toContain('recorded and answered')
   })
 
+  it('rejects a late result even if it arrives before the timer callback', async () => {
+    const deadline = Date.now() + 8_000
+    const work = Promise.resolve().then(() => {
+      vi.setSystemTime(deadline)
+      return new Response('ok')
+    })
+    const late = vi.fn(() => new Response('out of time', { status: 500 }))
+    expect((await asaasWebhookQueue.answerBy(work, deadline, late)).status).toBe(500)
+    expect(late).toHaveBeenCalledOnce()
+  })
+
   it('answers 500 when the grant outlasts the deadline, and the event sent again grants once', async () => {
     const { error } = quiet()
     vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
@@ -680,6 +693,22 @@ describe('asaas-webhook: no answer holds the queue', () => {
     expect([again.status, await again.text()]).toEqual([200, 'ok'])
     expect(db.rpcs.filter((name) => name === 'grant_asaas_payment')).toHaveLength(2)
     expect(db.landed).toEqual(['pay_1'])
+  })
+
+  it('does not mark a failure answered when its write lands after the 500', async () => {
+    quiet()
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    vi.setSystemTime(NOW)
+    const db = database({ grantError: 'could not serialize access' })
+    const old = confirmed(brasilia(Date.now() - 3 * 24 * 3_600_000))
+    for (let i = 0; i < 2; i++) expect((await webhook(db)(old)).status).toBe(500)
+    db.options.failureWriteDelayMs = 9_000
+    const pending = webhook(db)(old)
+    await vi.advanceTimersByTimeAsync(8_000)
+    expect((await pending).status).toBe(500)
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(db.failed('evt_confirmed_1')?.context).toMatchObject({ failures: 3 })
+    expect(db.failed('evt_confirmed_1')?.context).not.toHaveProperty('answered_at')
   })
 
   it('never counts or marks answered a failure that came after the answer went out of time', async () => {

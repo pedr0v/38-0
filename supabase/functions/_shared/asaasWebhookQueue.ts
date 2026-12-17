@@ -20,6 +20,7 @@
 //
 // Nothing that names anyone or anything leaves this module: no address, e-mail, token or id of a
 // webhook, only its state and its event names.
+import { keepAlive } from './background.ts'
 import type { RailDeps } from './membershipRails.ts'
 
 type Row = Record<string, unknown>
@@ -296,11 +297,7 @@ export function boundedFetch(deadline: number, perCallMs: number, request: typeo
   })) as typeof fetch
 }
 
-/**
- * A fetch for the database client of one delivery: every call stops at `deadline`. It stops as an
- * abort (`AbortError`), the one failure supabase-js does not retry: a timeout or a network error of a
- * read is retried after 1, 2 and 4 s, and those waits would run past the deadline.
- */
+/** Stop new database calls at the deadline. Supabase skips retries on AbortError. */
 export function deadlineFetch(deadline: number, request: typeof fetch = fetch): typeof fetch {
   return (async (input: RequestInfo | URL, init?: RequestInit) => {
     const left = deadline - Date.now()
@@ -315,18 +312,22 @@ export function deadlineFetch(deadline: number, request: typeof fetch = fetch): 
   }) as typeof fetch
 }
 
-/**
- * The answer of `work`, or `late()` once `deadline` passes, whichever comes first. What `work` still
- * does after the deadline goes on unanswered: every write it can make must be one a later delivery
- * finds already done (the grants are keyed by payment and checkout).
- */
-export async function answerBy<T>(work: Promise<T>, deadline: number, late: () => T): Promise<T> {
+/** Return a timeout if the timer wins or the runtime schedules the timer too late. */
+export async function answerBy(
+  work: Promise<Response>, deadline: number, late: () => Response,
+  afterSuccess?: () => Promise<void> | undefined,
+): Promise<Response> {
   let timer: ReturnType<typeof setTimeout> | undefined
-  const out = new Promise<T>((resolve) => {
-    timer = setTimeout(() => resolve(late()), Math.max(0, deadline - Date.now()))
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, Math.max(0, deadline - Date.now()))
   })
   try {
-    return await Promise.race([work, out])
+    const response = await Promise.race([work, timeout])
+    if (!response || Date.now() >= deadline) return late()
+    // A late write can still commit. Send the marker only after we select a successful response.
+    const marker = response.ok ? afterSuccess?.() : undefined
+    if (marker) keepAlive(marker)
+    return response
   } finally {
     clearTimeout(timer)
   }

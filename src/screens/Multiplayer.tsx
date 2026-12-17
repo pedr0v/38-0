@@ -4136,7 +4136,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     room?.code,
     connectionSession?.playerId,
     connectionSession?.playerToken,
-  ]) // eslint-disable-line react-hooks/exhaustive-deps
+  ])
 
   useEffect(() => {
     if (!room || room.status !== 'finished' || !session) return

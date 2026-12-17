@@ -14,6 +14,10 @@ export default defineConfig([
     'ios/App/App/public',
   ]),
   {
+    // A disable comment that no longer suppresses anything fails the lint.
+    linterOptions: { reportUnusedDisableDirectives: 'error' },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
@@ -32,6 +36,9 @@ export default defineConfig([
       // heuristics block the repository-wide lint gate.
       'react-hooks/set-state-in-effect': 'off',
       'react-hooks/preserve-manual-memoization': 'off',
+      // The lint runs with --max-warnings 0: a rule is an error or off. The existing
+      // hits live in eslint-suppressions.json.
+      'react-hooks/exhaustive-deps': 'error',
     },
   },
 ])

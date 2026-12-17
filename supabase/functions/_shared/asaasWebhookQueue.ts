@@ -13,8 +13,8 @@
 //   again to confirm.
 // - `checkAsaasWebhookQueue` (woovi-reconcile, every few minutes): one read; an interrupted or
 //   missing queue is logged as an error, so it shows in the logs the same day.
-// - `asaasEventPastRetryWindow` and `boundedFetch` (asaas-webhook): an event that keeps failing is
-//   answered, with its failure recorded, before its retries can interrupt the queue, and the
+// - `asaasWebhookFailureAnswered` and `boundedFetch` (asaas-webhook): an event that keeps failing is
+//   answered, with its failures counted on a row, before its retries can interrupt the queue, and the
 //   webhook's own calls to Asaas stop in time to answer within those 10 s.
 //
 // Nothing that names anyone or anything leaves this module: no address, e-mail, token or id of a
@@ -46,6 +46,12 @@ const SEND_TYPES = new Set(['SEQUENTIALLY', 'NON_SEQUENTIALLY'])
  * failure (the database restarting) is retried and a lasting one never pauses the queue.
  */
 export const ASAAS_EVENT_RETRY_WINDOW_MS = 2 * 3_600_000
+/**
+ * The failed deliveries every event gets before asaas-webhook answers it as received, however old it
+ * is: an event Asaas held for days in an interrupted queue is past the window at its first delivery,
+ * and a transient failure there still gets retried (3 failures are about 1.5 min of Asaas' schedule).
+ */
+export const ASAAS_EVENT_MIN_FAILURES = 3
 
 export type AsaasWebhookQueueStateName = 'ok' | 'interrupted' | 'disabled' | 'missing' | 'ambiguous' | 'unread'
 
@@ -203,7 +209,12 @@ export async function asaasWebhookQueueReport(deps: RailDeps, request: { apply: 
   const change: Row = {}
   if (hook.interrupted !== false) change.interrupted = false
   // The list Asaas holds, as it holds it, plus the one event: the update replaces the whole list.
-  const events = Array.isArray(hook.events) ? hook.events : []
+  // A list that cannot be read is never sent back as just the one event: that would drop the rest.
+  if (!Array.isArray(hook.events)) {
+    report.applied = { result: 'refused', reason: 'webhook-events-unread', confirmed: false }
+    return report
+  }
+  const events = hook.events
   if (!events.includes(ADDED_EVENT)) change.events = [...events, ADDED_EVENT]
   if (!Object.keys(change).length) {
     report.applied = { result: 'unchanged', after: read, confirmed: confirmed(read) }
@@ -266,6 +277,15 @@ export function asaasEventCreatedAt(value: unknown): number | undefined {
 export function asaasEventPastRetryWindow(dateCreated: unknown, now = Date.now()): boolean {
   const at = asaasEventCreatedAt(dateCreated)
   return at === undefined || now - at > ASAAS_EVENT_RETRY_WINDOW_MS
+}
+
+/**
+ * Whether asaas-webhook answers an event it could not process as received: only once the event is
+ * past `ASAAS_EVENT_RETRY_WINDOW_MS` and has failed at least `ASAAS_EVENT_MIN_FAILURES` times
+ * (`failures` counts this one). Before that it fails, so Asaas sends it again.
+ */
+export function asaasWebhookFailureAnswered(dateCreated: unknown, failures: number, now = Date.now()): boolean {
+  return failures >= ASAAS_EVENT_MIN_FAILURES && asaasEventPastRetryWindow(dateCreated, now)
 }
 
 /** A fetch whose every call stops by `deadline` and after `perCallMs` at most. */

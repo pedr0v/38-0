@@ -7,18 +7,20 @@
 // Asaas sends the events one at a time and interrupts the whole queue after 15 failed answers in a
 // row (any answer but success, or none within 10 s). So an event that cannot be processed is never
 // failed forever: a body that is not an event, or a checkout with no id, is recorded and answered;
-// a failure of the grant is retried while the event is young and then recorded as an error and
-// answered (`_shared/asaasWebhookQueue.ts`); and the calls to Asaas made here stop in time.
+// a failure of the grant (or of the user lookup) is counted on a row of its own and failed, so Asaas
+// retries it, until the event is past its retry window and has failed a few times; only then is it
+// answered (`_shared/asaasWebhookQueue.ts`). A failure that cannot be counted on its row is failed.
+// And the calls to Asaas made here stop in time.
 import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { asaasAttemptStatus, asaasPaymentStatus } from '../_shared/billingAudit.ts'
 import { brAccessPeriodMs, brVisiblePeriodMs, type BrCheckoutPlan } from '../_shared/brPlans.ts'
-import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, resolveBillingUser, type AttemptRow } from '../_shared/membership.ts'
+import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, resolveBillingUser, writeBillingAttempt, type AttemptRow } from '../_shared/membership.ts'
 import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memberTrial.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
-import { asaasEventPastRetryWindow, boundedFetch } from '../_shared/asaasWebhookQueue.ts'
+import { ASAAS_EVENT_MIN_FAILURES, asaasWebhookFailureAnswered, boundedFetch } from '../_shared/asaasWebhookQueue.ts'
 
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN')
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')
@@ -32,6 +34,8 @@ const CHECKOUT_GRANTS = new Set(['CHECKOUT_PAID'])
 // a lookup that does not answer in time falls back as a failed one does.
 const ASAAS_CALLS_BUDGET_MS = 7_000
 const ASAAS_LIST_PAGE_MS = 4_000
+// A lookup that fails is a failure of the event, not "no user": the answer "no user" is for good.
+const STRICT_USER_LOOKUP = { throwOnLookupError: true }
 
 type AsaasObject = Record<string, unknown>
 
@@ -94,7 +98,12 @@ Deno.serve(async (req) => {
       checkoutId: auditCheckoutSession,
       subscriptionId: auditSubscription,
       customerId: auditCustomer,
-    })
+    }, STRICT_USER_LOOKUP)
+  } catch (e) {
+    // The grant paths look the user up again and fail the event if it fails again.
+    console.warn('[asaas-webhook] billing user lookup failed', String(e))
+  }
+  try {
     auditPlan = await resolveBillingPlan(db, 'asaas', {
       checkoutId: auditCheckoutSession,
       paymentId: auditPaymentId,
@@ -138,6 +147,52 @@ Deno.serve(async (req) => {
     return new Response('ignored', { status: 200 }) // ack non-grant events
   }
 
+  // The failure row of this event: how many deliveries failed, since when, and what the event was.
+  // The ids sit in `context`, not in the row's columns: the user and plan lookups read the newest row
+  // of a payment, checkout, subscription or customer, and this row must not answer them.
+  // An event with no id of its own (nor a payment or checkout id) cannot be counted across
+  // deliveries: its row is still written, and it is answered on its age alone.
+  const countFailure = async (reason: string): Promise<number> => {
+    const stableKey = body.id ?? (attemptKey.startsWith('event:') ? undefined : attemptKey)
+    const failedKey = `webhook-failed:${stableKey ?? attemptKey}`
+    let previous: Record<string, unknown> = {}
+    if (stableKey) {
+      const { data, error } = await db.from('billing_attempts')
+        .select('context')
+        .eq('provider', 'asaas')
+        .eq('attempt_key', failedKey)
+        .maybeSingle()
+      if (error) throw new Error(`webhook-failure-read-failed:${error.code ?? 'unknown'}`)
+      const context = data?.context
+      if (context && typeof context === 'object' && !Array.isArray(context)) previous = context as Record<string, unknown>
+    }
+    const before = typeof previous.failures === 'number' && Number.isSafeInteger(previous.failures) && previous.failures > 0 ? previous.failures : 0
+    const failures = stableKey ? before + 1 : ASAAS_EVENT_MIN_FAILURES
+    const now = new Date().toISOString()
+    await writeBillingAttempt(db, 'asaas', {
+      attempt_key: failedKey,
+      status: 'error',
+      error: reason,
+      event_id: body.id,
+      event_type: event,
+      provider_status: audit.provider_status,
+      amount: auditAmount,
+      currency: 'BRL',
+      context: {
+        failures,
+        first_failed_at: text(previous.first_failed_at) ?? now,
+        last_failed_at: now,
+        user_id: auditUserId,
+        plan: auditPlan?.key,
+        payment_id: auditPaymentId,
+        checkout_id: auditCheckoutSession,
+        subscription_id: auditSubscription,
+        customer_id: auditCustomer,
+      },
+    })
+    return failures
+  }
+
   try {
     if (p && PAYMENT_GRANTS.has(event)) {
       // Resolve both initial payments and renewals through the stored billing identifiers.
@@ -149,7 +204,7 @@ Deno.serve(async (req) => {
         checkoutId: checkoutSession,
         subscriptionId: subscription,
         customerId: text(p.customer),
-      })
+      }, STRICT_USER_LOOKUP)
       if (!userId) {
         await recordBillingAttempt(db, 'asaas', audit)
         console.warn('[asaas-webhook] no user for payment', JSON.stringify(p))
@@ -216,7 +271,7 @@ Deno.serve(async (req) => {
       checkoutId: checkoutSession,
       subscriptionId: subscription,
       customerId: customer,
-    })
+    }, STRICT_USER_LOOKUP)
     if (!userId) {
       await recordBillingAttempt(db, 'asaas', audit)
       console.warn('[asaas-webhook] no user for checkout', JSON.stringify(checkout))
@@ -263,22 +318,29 @@ Deno.serve(async (req) => {
     })
     if (result === 'duplicate') console.log('[asaas-webhook] duplicate grant ignored', JSON.stringify({ grantKey, event }))
   } catch (e) {
-    // Failed while the event is young, so Asaas sends it again (the database may be back by then).
-    // Past that window, failing it again would only run up the failures that interrupt the queue and
-    // hold every event behind it: the failure is recorded on a row of its own (the event's row may
-    // already say more), logged, and answered. asaas-admin-reconcile grants a paid payment whose
-    // event was lost from the subscription's payments at Asaas.
-    if (!asaasEventPastRetryWindow(body.dateCreated)) {
-      console.error('[asaas-webhook] grant failed; Asaas will retry', String(e))
+    // Every failure is counted on a row of its own (`webhook-failed:<event id>`) and failed, so Asaas
+    // sends the event again (the database may be back by then). Only once the event is past its retry
+    // window and has failed `ASAAS_EVENT_MIN_FAILURES` times is it answered: failing it again would
+    // only run up the failures that interrupt the queue and hold every event behind it. A failure that
+    // cannot be counted is failed too: a database that cannot take the row is what a retry is for.
+    // Nothing grants from that row by itself: a paid event answered this way needs a person (the logs,
+    // the row, and asaas-admin-reconcile with `apply` for a known subscription).
+    const reason = String(e).slice(0, 300)
+    const logged = { event, eventId: body.id ?? null, paymentId: auditPaymentId ?? null, checkoutId: auditCheckoutSession ?? null, reason }
+    let failures: number
+    try {
+      failures = await countFailure(reason)
+    } catch (writeError) {
+      console.error('[asaas-webhook] grant failed and its failure row was not written; Asaas will retry', JSON.stringify({
+        ...logged, write: String(writeError).slice(0, 300),
+      }))
       return new Response('db error', { status: 500 })
     }
-    const reason = String(e).slice(0, 300)
-    await recordBillingAttempt(db, 'asaas', {
-      ...audit, attempt_key: `webhook-failed:${body.id ?? attemptKey}`, status: 'error', error: reason,
-    })
-    console.error('[asaas-webhook] grant failed past the retry window; recorded and answered, needs reconcile', JSON.stringify({
-      event, eventId: body.id ?? null, paymentId: auditPaymentId ?? null, checkoutId: auditCheckoutSession ?? null, reason,
-    }))
+    if (!asaasWebhookFailureAnswered(body.dateCreated, failures)) {
+      console.error('[asaas-webhook] grant failed; Asaas will retry', JSON.stringify({ ...logged, failures }))
+      return new Response('db error', { status: 500 })
+    }
+    console.error('[asaas-webhook] grant failed past the retry window; recorded and answered, needs reconcile', JSON.stringify({ ...logged, failures }))
     return new Response('recorded: grant failed', { status: 200 })
   }
   return new Response('ok', { status: 200 })

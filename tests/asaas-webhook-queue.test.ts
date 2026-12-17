@@ -93,18 +93,37 @@ function asaas(hooks: Row[], options: { listStatus?: number; putStatus?: number;
 }
 
 /**
- * A database that answers every read with nothing and records every write; `grantError` makes the
- * grant RPC fail.
+ * A database that answers every read with nothing and records every write. `billing_attempts` keeps
+ * its rows by `attempt_key`, and a read by `attempt_key` answers the row written. `grantError` makes
+ * the grant RPC fail, `attemptWriteError` every write to `billing_attempts`, `failureReadError` the
+ * read of a `webhook-failed:` row, and `lookupError` the
+ * user lookups (any read of `asaas_checkout_sessions` or `profiles`, and of `billing_attempts` by
+ * anything but `attempt_key`). The options can change between deliveries.
  */
-function database(options: { grantError?: string } = {}) {
+function database(options: { grantError?: string; attemptWriteError?: string; failureReadError?: string; lookupError?: string } = {}) {
   const writes: { table: string; kind: string; row: Row }[] = []
   const rpcs: string[] = []
+  const rows = new Map<string, Row>()
   const query = (table: string): unknown => {
+    const filters: Row = {}
     const proxy: unknown = new Proxy({}, {
       get: (_, key) => {
         if (key === 'then') return (done: (value: unknown) => unknown, fail?: (reason: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(done, fail)
-        if (key === 'maybeSingle' || key === 'single') return async () => ({ data: null, error: null })
-        if (key === 'upsert' || key === 'insert') return async (row: Row) => { writes.push({ table, kind: String(key), row }); return { data: null, error: null } }
+        if (key === 'eq') return (column: string, value: unknown) => { filters[column] = value; return proxy }
+        if (key === 'maybeSingle' || key === 'single') return async () => {
+          const byKey = table === 'billing_attempts' && 'attempt_key' in filters
+          if (options.lookupError && !byKey && ['billing_attempts', 'profiles', 'asaas_checkout_sessions'].includes(table))
+            return { data: null, error: { code: '57014', message: options.lookupError } }
+          if (byKey && options.failureReadError && String(filters.attempt_key).startsWith('webhook-failed:'))
+            return { data: null, error: { code: '08006', message: options.failureReadError } }
+          return { data: byKey ? rows.get(String(filters.attempt_key)) ?? null : null, error: null }
+        }
+        if (key === 'upsert' || key === 'insert') return async (row: Row) => {
+          if (table === 'billing_attempts' && options.attemptWriteError) return { data: null, error: { code: '08006', message: options.attemptWriteError } }
+          writes.push({ table, kind: String(key), row })
+          if (table === 'billing_attempts') rows.set(String(row.attempt_key), { ...rows.get(String(row.attempt_key)), ...row })
+          return { data: null, error: null }
+        }
         if (key === 'update') return (row: Row) => { writes.push({ table, kind: 'update', row }); return proxy }
         if (key === 'delete') return () => { writes.push({ table, kind: 'delete', row: {} }); return proxy }
         return () => proxy
@@ -118,7 +137,12 @@ function database(options: { grantError?: string } = {}) {
     return { data: name.startsWith('grant_') ? true : [], error: null }
   })
   const auth = { admin: { listUsers: async () => ({ error: { message: 'not allowed' } }) } }
-  return { from: (table: string) => query(table), rpc, auth, writes, rpcs, attempts: () => writes.filter((write) => write.table === 'billing_attempts').map((write) => write.row) }
+  return {
+    from: (table: string) => query(table), rpc, auth, writes, rpcs, options,
+    attempts: () => writes.filter((write) => write.table === 'billing_attempts').map((write) => write.row),
+    /** The failure row of an event, as it stands. */
+    failed: (eventId: string) => rows.get(`webhook-failed:${eventId}`),
+  }
 }
 type Db = ReturnType<typeof database>
 
@@ -297,6 +321,18 @@ describe('asaas-admin-reconcile: webhookQueue', () => {
     expect(JSON.stringify(report)).not.toContain('private text')
   })
 
+  it('with apply, sends nothing when the webhook\'s event list is absent or not a list, so no subscription is dropped', async () => {
+    for (const events of [undefined, null, 'PAYMENT_CONFIRMED', { 0: 'PAYMENT_CONFIRMED' }]) {
+      const hook = ourHook()
+      if (events === undefined) delete hook.events
+      else hook.events = events
+      const provider = asaas([hook])
+      const { report } = await queue(provider, true)
+      expect(provider.writes(), String(events)).toEqual([])
+      expect(report.applied, String(events)).toEqual({ result: 'refused', reason: 'webhook-events-unread', confirmed: false })
+    }
+  })
+
   it('with apply, says so when Asaas refuses the update or the read again does not show it', async () => {
     const error = quiet().error
     const refused = asaas([ourHook()], { putStatus: 400 })
@@ -395,30 +431,87 @@ describe('asaas-webhook: no answer holds the queue', () => {
     expect(logged(error)).toContain('[asaas-webhook] checkout event without a checkout id')
   })
 
-  it('fails a grant while the event is young, so Asaas retries it', async () => {
+  it('fails a grant while the event is young, so Asaas retries it, counting each failure on the event\'s row', async () => {
     const { error } = quiet()
     const db = database({ grantError: 'could not serialize access' })
-    for (const age of [0, 30 * 60_000, 119 * 60_000]) {
+    for (const [index, age] of [0, 30 * 60_000, 119 * 60_000].entries()) {
       const response = await webhook(db)(confirmed(brasilia(Date.now() - age)))
       expect([response.status, await response.text()], String(age)).toEqual([500, 'db error'])
+      expect(db.failed('evt_confirmed_1')?.context, String(age)).toMatchObject({ failures: index + 1 })
     }
-    expect(db.attempts().filter((row) => String(row.attempt_key).startsWith('webhook-failed:'))).toEqual([])
     expect(logged(error)).toContain('[asaas-webhook] grant failed; Asaas will retry')
   })
 
-  it('past the retry window, records the failure on its own row, logs it and answers, so the queue goes on', async () => {
+  it('fails an old event at its first failure too, and grants it when Asaas sends it again', async () => {
+    const { error } = quiet()
+    const db = database({ grantError: 'could not serialize access' })
+    const event = confirmed(brasilia(Date.now() - 3 * 24 * 3_600_000))
+    const first = await webhook(db)(event)
+    expect([first.status, await first.text()]).toEqual([500, 'db error'])
+    expect(db.failed('evt_confirmed_1')).toMatchObject({ status: 'error', context: expect.objectContaining({ failures: 1 }) })
+    expect(logged(error)).not.toContain('recorded and answered')
+
+    delete db.options.grantError
+    const again = await webhook(db)(event)
+    expect([again.status, await again.text()]).toEqual([200, 'ok'])
+    expect(db.rpcs.filter((name) => name === 'grant_asaas_payment')).toHaveLength(2)
+  })
+
+  it('answers an event past the retry window at its 3rd failure, with the failure on its own row, so the queue goes on', async () => {
     const { error } = quiet()
     for (const dateCreated of [brasilia(Date.now() - 121 * 60_000), '2026-03-01T10:00:00Z', undefined, 'not a date']) {
       const db = database({ grantError: 'could not serialize access' })
-      const response = await webhook(db)(confirmed(dateCreated))
-      expect([response.status, await response.text()], String(dateCreated)).toEqual([200, 'recorded: grant failed'])
-      const failed = db.attempts().filter((row) => String(row.attempt_key).startsWith('webhook-failed:'))
-      expect(failed, String(dateCreated)).toEqual([expect.objectContaining({
-        attempt_key: 'webhook-failed:evt_confirmed_1', status: 'error', payment_id: 'pay_1', user_id: USER, event_type: 'PAYMENT_CONFIRMED',
+      const answers: unknown[] = []
+      for (let delivery = 0; delivery < 3; delivery++) {
+        const response = await webhook(db)(confirmed(dateCreated))
+        answers.push([response.status, await response.text()])
+      }
+      expect(answers, String(dateCreated)).toEqual([[500, 'db error'], [500, 'db error'], [200, 'recorded: grant failed']])
+      const row = db.failed('evt_confirmed_1')
+      expect(row, String(dateCreated)).toMatchObject({
+        attempt_key: 'webhook-failed:evt_confirmed_1', status: 'error', event_id: 'evt_confirmed_1', event_type: 'PAYMENT_CONFIRMED',
         error: expect.stringContaining('could not serialize access'),
-      })])
+        context: expect.objectContaining({ failures: 3, payment_id: 'pay_1', user_id: USER, first_failed_at: NOW.toISOString() }),
+      })
+      // The ids stay out of the row's columns: the user and plan lookups read the newest row of a payment.
+      for (const column of ['payment_id', 'user_id', 'checkout_id', 'subscription_id', 'customer_id', 'plan'])
+        expect(row, `${String(dateCreated)} ${column}`).not.toHaveProperty(column)
     }
     expect(logged(error)).toContain('[asaas-webhook] grant failed past the retry window; recorded and answered, needs reconcile')
+  })
+
+  it('fails the event when its failure row cannot be read or written, however old it is and however often it failed', async () => {
+    const { error } = quiet()
+    for (const broken of [{ attemptWriteError: 'connection terminated' }, { failureReadError: 'connection terminated' }]) {
+      const db = database({ grantError: 'could not serialize access', ...broken })
+      for (let delivery = 0; delivery < 4; delivery++) {
+        const response = await webhook(db)(confirmed(brasilia(Date.now() - 3 * 24 * 3_600_000)))
+        expect([response.status, await response.text()], `${Object.keys(broken)[0]} ${delivery}`).toEqual([500, 'db error'])
+      }
+      expect(db.failed('evt_confirmed_1'), Object.keys(broken)[0]).toBeUndefined()
+    }
+    expect(logged(error)).toContain('[asaas-webhook] grant failed and its failure row was not written; Asaas will retry')
+    expect(logged(error)).not.toContain('recorded and answered')
+  })
+
+  it('fails a paid event whose user lookup fails, instead of answering it "no user"', async () => {
+    const { error } = quiet()
+    vi.stubGlobal('fetch', asaas([]).fetchImpl)
+    const payment = confirmed(brasilia(Date.now() - 3 * 24 * 3_600_000), { externalReference: undefined })
+    const checkout = { id: 'evt_checkout_2', event: 'CHECKOUT_PAID', dateCreated: brasilia(Date.now()), checkout: { id: 'chk_2', customer: 'cus_1', status: 'PAID' } }
+    for (const [name, event] of [['payment', payment], ['checkout', checkout]] as const) {
+      const db = database({ lookupError: 'canceling statement due to statement timeout' })
+      const response = await webhook(db)(event)
+      expect([response.status, await response.text()], name).toEqual([500, 'db error'])
+      expect(db.failed(event.id)?.error, name).toContain('billing-user-lookup-failed')
+      expect(db.rpcs.filter((rpc) => rpc.startsWith('grant_')), name).toEqual([])
+    }
+    expect(logged(error)).toContain('[asaas-webhook] grant failed; Asaas will retry')
+
+    // A lookup that worked and found no one is still "no user".
+    const db = database()
+    const response = await webhook(db)(payment)
+    expect([response.status, await response.text()]).toEqual([200, 'no user'])
   })
 
   it('stops the payment lookup in time to answer Asaas within its 10 s', { timeout: 15_000 }, async () => {
@@ -452,5 +545,15 @@ describe('the age of an Asaas event', () => {
     const failed = at.filter((delay) => !asaasWebhookQueue.asaasEventPastRetryWindow(brasilia(created), created + delay))
     expect(failed.length).toBeLessThan(15)
     expect(failed.length).toBe(8)
+  })
+
+  it('answers a failed event only past the window and after 3 failures, counted from its deliveries, not its age', () => {
+    const answered = asaasWebhookQueue.asaasWebhookFailureAnswered
+    const old = brasilia(NOW.getTime() - 3 * 24 * 3_600_000)
+    expect([1, 2, 3, 4].map((failures) => answered(old, failures, NOW.getTime()))).toEqual([false, false, true, true])
+    expect(answered(undefined, 2, NOW.getTime())).toBe(false)
+    expect(answered(undefined, 3, NOW.getTime())).toBe(true)
+    expect(answered(brasilia(NOW.getTime() - 119 * 60_000), 8, NOW.getTime())).toBe(false)
+    expect(answered(brasilia(NOW.getTime() - 121 * 60_000), 8, NOW.getTime())).toBe(true)
   })
 })

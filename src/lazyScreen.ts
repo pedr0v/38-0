@@ -7,8 +7,12 @@ export const CHUNK_RELOAD_STORAGE_KEY = '38-0:chunk-reload'
 // Set by the inline script of index.html when a boot script fails and the page reloads for it.
 export const BOOT_RELOAD_STORAGE_KEY = '38-0:boot-reload'
 
+// The words each engine uses for a file of this release that the server no longer has, or that
+// came back from another release: a missing chunk, a module without the export this one asks for
+// (Chromium "does not provide an export named 'x'", Firefox "doesn't provide an export named: 'x'"),
+// and the stylesheet of a lazy screen that Vite's preload could not load (only under /assets/).
 const DYNAMIC_IMPORT_ERROR_PATTERN =
-  /failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|importing binding name\s+['"][^'"\r\n]+['"]\s+is not found\b|the requested module\s+['"][^'"\r\n]+['"]\s+does not provide an export named\s+['"][^'"\r\n]+['"]|import not found:\s*(?:['"][^'"\r\n]+['"]|[\w$]+)|ambiguous indirect export\b/i
+  /failed to fetch dynamically imported module|error loading dynamically imported module|importing a module script failed|importing binding name\s+['"][^'"\r\n]+['"]\s+is not found\b|the requested module\s+['"][^'"\r\n]+['"]\s+(?:does not provide an export named|doesn't provide an export named:)\s+['"][^'"\r\n]+['"]|import not found:\s*(?:['"][^'"\r\n]+['"]|[\w$]+)|ambiguous indirect export\b|unable to preload css for \/assets\/[^\s'"]+\.css\b/i
 
 export type ChunkReloadStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 

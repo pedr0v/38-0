@@ -253,6 +253,7 @@ describe('asking for the code', () => {
     ['Chrome', 'Failed to fetch dynamically imported module: https://38zero.test/assets/supabase-js.js'],
     ['Firefox', 'error loading dynamically imported module: https://38zero.test/assets/supabase-js.js'],
     ['Safari', 'Importing a module script failed.'],
+    ['Firefox, from another release', "The requested module 'https://38zero.test/assets/supabase-js.js' doesn't provide an export named: 'createClient'"],
   ])('a client that never loads in %s says the connection failed and leaves the drawer ready', async (_browser, message) => {
     for (const lang of Object.keys(LANGS) as Lang[]) {
       mocks.trackEvent.mockClear()
@@ -329,6 +330,10 @@ describe('signInFailure', () => {
     expect(signInFailure(firefox)).toBe('unavailable')
     expect(thrownSignInFailure(firefox).reason).toBe('unavailable')
     expect(signInFailure({ name: 'ChunkLoadError', message: 'Loading chunk 7 failed.' })).toBe('unavailable')
+    // A client file of another release, in the words of Firefox.
+    const missingExport = new SyntaxError("The requested module 'https://38zero.test/assets/supabase-js.js' doesn't provide an export named: 'createClient'")
+    expect(signInFailure(missingExport)).toBe('unavailable')
+    expect(thrownSignInFailure(missingExport).reason).toBe('unavailable')
     // An answer of Auth keeps its code, whatever its text says.
     expect(signInFailure({ code: 'validation_failed', message: 'error loading dynamically imported module' })).toBe('other')
   })

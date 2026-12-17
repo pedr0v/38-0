@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   CHUNK_RELOAD_STORAGE_KEY,
   chunkReloadPageVersion,
+  isStaleChunkLoadError,
   lazyWithChunkRecovery,
   preloadLazy,
   reloadForStaleChunk,
@@ -128,5 +129,52 @@ describe('lazyWithChunkRecovery', () => {
       reloadForStaleChunk(chunkError(), reload)
     }
     expect(reload).toHaveBeenCalledTimes(1)
+  })
+})
+
+// Two errors of an old release that a reload cures, in the exact words the browsers give.
+// Firefox: a module of the new release that no longer exports what one of the old release imports.
+const FIREFOX_MISSING_EXPORT = "The requested module 'https://38zero.com.br/assets/match-b2.js' doesn't provide an export named: 'MatchScreen'"
+// Vite's preload, in every engine: the stylesheet of a lazy screen whose hash the deploy changed.
+const STALE_SCREEN_CSS = 'Unable to preload CSS for /assets/Season-a1b2c3.css'
+
+describe('errors of an old release', () => {
+  it.each([
+    ['Firefox missing export', new SyntaxError(FIREFOX_MISSING_EXPORT)],
+    ['stale screen stylesheet', new Error(STALE_SCREEN_CSS)],
+  ])('reads %s as an old release', (_case, error) => {
+    expect(isStaleChunkLoadError(error)).toBe(true)
+    expect(isStaleChunkLoadError(error.message)).toBe(true)
+  })
+
+  it.each([
+    // Only the site's own files: a stylesheet elsewhere says nothing about this release.
+    'Unable to preload CSS for https://cdn.example.com/assets/x.css',
+    'Unable to preload CSS for /fonts/inter.css',
+    'Unable to preload CSS for /assets/',
+    // The Firefox form needs its colon; the Chromium form has none.
+    "The requested module './x.js' doesn't provide an export named 'y'",
+    "The requested module './x.js' does not provide an export named: 'y'",
+    'Unable to preload the stylesheet',
+  ])('leaves %s alone', (message) => {
+    expect(isStaleChunkLoadError(new Error(message))).toBe(false)
+  })
+
+  it.each([
+    ['Firefox missing export', () => new SyntaxError(FIREFOX_MISSING_EXPORT)],
+    ['stale screen stylesheet', () => new Error(STALE_SCREEN_CSS)],
+  ])('reloads once per page version for %s, and stops when the file stays gone', (_case, error) => {
+    const { storage } = memoryStorage()
+    const reload = vi.fn()
+
+    expect(reloadForStaleChunk(error(), reload, storage, 'release-a')).toBe(true)
+    expect(reload).toHaveBeenCalledTimes(1)
+    // The reload got the same release back and the file is still a 404: the error screen stays.
+    expect(reloadForStaleChunk(error(), reload, storage, 'release-a')).toBe(false)
+    expect(reloadForStaleChunk(error(), reload, storage, 'release-a')).toBe(false)
+    expect(reload).toHaveBeenCalledTimes(1)
+    // A later deploy in the same tab gets its own reload.
+    expect(reloadForStaleChunk(error(), reload, storage, 'release-b')).toBe(true)
+    expect(reload).toHaveBeenCalledTimes(2)
   })
 })

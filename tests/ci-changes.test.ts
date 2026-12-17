@@ -346,6 +346,25 @@ describe('ci-changes: this repository', () => {
     expect(build).toMatch(/^ {8}env:\n(?: {10}\S.*\n)* {10}CI_TYPES_CHECKED: '1'\n/m)
   })
 
+  it('restores the npm and ESLint caches in the check jobs, and saves them only from the lint job', () => {
+    const jobs = workflowJobs()
+    for (const job of CHECK_PARTS) {
+      const steps = stepsOf(jobs[job])
+      const restore = steps.findIndex((step) => step.startsWith('id: npm-cache\n') && step.includes('actions/cache/restore@'))
+      expect(restore, job).toBeGreaterThanOrEqual(0)
+      expect(steps[restore]).toContain("path: ~/.npm\n          key: npm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}\n")
+      expect(restore, job).toBeLessThan(steps.findIndex((step) => step.startsWith('run: npm ci ')))
+      if (job !== 'lint') expect(jobs[job], job).not.toContain('actions/cache/save@')
+    }
+    const lint = stepsOf(jobs.lint)
+    const at = (text: string) => lint.findIndex((step) => step.includes(text))
+    // npm ci empties node_modules, so the ESLint cache is restored after it, and lint reads the same path.
+    expect(at('id: eslint-cache')).toBeGreaterThan(at('run: npm ci '))
+    expect(lint[at('id: eslint-cache')]).toContain('path: node_modules/.cache/eslint\n')
+    expect(lint[at('run: npm run lint')]).toBe('run: npm run lint -- --cache --cache-strategy content --cache-location node_modules/.cache/eslint/\n\n')
+    expect(at('actions/cache/save@')).toBeGreaterThan(at('run: npm run lint'))
+  })
+
   // Measured on this suite: the 2 CPUs of the x64 runner are the 2 threads of one core, and a second
   // worker there doubles the time of each test for no gain; the arm64 runner has 2 cores.
   it('runs the suite in 2 workers on the runner that has 2 cores, and the changes job on the 1-CPU runner', () => {
@@ -381,7 +400,8 @@ describe('ci-changes: this repository', () => {
     // Each concurrency group of a manual run is its own run id: never a PR number or a commit of main.
     expect(text).toContain("github.event_name == 'workflow_dispatch' && format('ci-dispatch-{0}', github.run_id)")
     const saves = text.split('\n').flatMap((line, i, lines) => (lines[i + 1]?.includes('actions/cache/save@') ? [line] : []))
-    expect(saves).toHaveLength(2)
+    // Two for the Deno modules of functions and db, two for npm and ESLint in lint.
+    expect(saves).toHaveLength(4)
     for (const line of saves) expect(line).toMatch(/^ {6}- if: github\.event_name == 'push' && /)
   })
 })

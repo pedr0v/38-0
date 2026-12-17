@@ -90,6 +90,15 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
+      # npm's download cache, keyed by the lockfile: every job of check restores
+      # it, and only a push to main saves it (in the lint job).
+      - id: npm-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-v1-${{ runner.os }}-${{ runner.arch }}-
+
       - run: npm ci --no-audit --no-fund
 
       # tests/native-app.test.ts reads Android files that `cap sync` generates
@@ -126,12 +135,44 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
+      # npm's download cache, keyed by the lockfile: every job of check restores
+      # it, and only a push to main saves it (in the lint job).
+      - id: npm-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-v1-${{ runner.os }}-${{ runner.arch }}-
+
       - run: npm ci --no-audit --no-fund
+
+      # ESLint's cache of each file's result, keyed by content, so a run lints
+      # only the files that differ from the last run of main. The rules read no
+      # types, so a file's result depends on that file alone; suppressions apply
+      # after the cache. A new lockfile or config starts it empty.
+      - id: eslint-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/eslint
+          key: eslint-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: eslint-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js') }}-
 
       # Pre-existing violations are frozen in eslint-suppressions.json; any new
       # error fails the job. Fixing a suppressed one requires
       # `npx eslint . --prune-suppressions` in the same PR.
-      - run: npm run lint
+      - run: npm run lint -- --cache --cache-strategy content --cache-location node_modules/.cache/eslint/
+
+      - if: github.event_name == 'push' && steps.npm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ${{ steps.npm-cache.outputs.cache-primary-key }}
+
+      - if: github.event_name == 'push' && steps.eslint-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/eslint
+          key: ${{ steps.eslint-cache.outputs.cache-primary-key }}
 
   # The one type check of the run: the build below skips its own.
   types:
@@ -149,6 +190,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+
+      # npm's download cache, keyed by the lockfile: every job of check restores
+      # it, and only a push to main saves it (in the lint job).
+      - id: npm-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - run: npm ci --no-audit --no-fund
 
@@ -170,6 +220,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+
+      # npm's download cache, keyed by the lockfile: every job of check restores
+      # it, and only a push to main saves it (in the lint job).
+      - id: npm-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-v1-${{ runner.os }}-${{ runner.arch }}-
 
       - run: npm ci --no-audit --no-fund
 

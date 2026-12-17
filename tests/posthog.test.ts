@@ -15,6 +15,7 @@ import {
   proxyPosthog,
   posthogUpstreamUrl,
 } from '../functions/ingest/[[path]]'
+import { DEFAULT_EVENT_SAMPLING, eventRate, resetSamplingCacheForTests, samplePayload, sampleBucket, samplingTable } from '../functions/_ingest-sampling'
 import { sanitizeCapture, sanitizeElementsChain, sanitizeUrl, scrubText, toPosthogEvent } from '../src/posthogEvents'
 
 const KEY = 'phc_testKey1234567890'
@@ -635,7 +636,8 @@ describe('PII audit of PostHog payloads', () => {
 
 const PROXY_ENV = { POSTHOG_PROJECT_KEY: KEY }
 
-function ourEvent(event = 'draft_started', token = KEY) {
+// A funnel event, which the proxy never samples: the proxy tests below compare what goes upstream.
+function ourEvent(event = 'auth_completed', token = KEY) {
   return { event, properties: { token, distinct_id: 'anon-1' } }
 }
 
@@ -1066,6 +1068,206 @@ describe('/ingest proxy: session replay paths (/s/ and /array/<key>/config)', ()
     expect((await get(`/array/${KEY}/config`, {}, {})).status).toBe(503)
     expect(fetcher).not.toHaveBeenCalled()
     expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).not.toContain(foreign)
+  })
+})
+
+describe('/ingest proxy: per-event sampling (functions/_ingest-sampling.ts)', () => {
+  const VOLUME = ['draft_started', 'draft_completed', 'match_played', 'season_completed', 'share_link_created', 'signing_window_completed']
+  const KEPT_AT_FULL_RATE = [
+    'auth_completed', 'account_modal_viewed', 'membership_started', 'checkout_started', 'trial_started', 'pix_copied',
+    '$identify', '$set', '$create_alias', 'room_joined', 'some_new_event',
+  ]
+  // A device that the default 0.25 rate keeps and one it drops (found by the same hash the proxy uses).
+  const deviceWith = (inSample: boolean) => {
+    for (let i = 0; ; i++) {
+      const id = `0190b7a2-0000-7000-8000-${String(i).padStart(12, '0')}`
+      if ((sampleBucket(id) < 0.25) === inSample) return id
+    }
+  }
+  const KEPT_DEVICE = deviceWith(true)
+  const DROPPED_DEVICE = deviceWith(false)
+  const eventOn = (event: string, deviceId: string | null, extra: Record<string, unknown> = {}) => ({
+    event,
+    properties: { token: KEY, distinct_id: 'anon-1', ...(deviceId === null ? {} : { $device_id: deviceId }), ...extra },
+  })
+  const forwarded = (fetcher: ReturnType<typeof okFetcher>, call = 0) =>
+    JSON.parse(new TextDecoder().decode((fetcher.mock.calls[call] as unknown as [string, RequestInit])[1].body as ArrayBuffer))
+  const send = (path: string, body: unknown, fetcher: ReturnType<typeof okFetcher>, env: Record<string, string> = PROXY_ENV, headers: Record<string, string> = {}) =>
+    proxyPosthog(ingestPost(path, typeof body === 'string' ? body : JSON.stringify(body), headers), env, fetcher as unknown as typeof fetch)
+
+  beforeEach(() => {
+    resetSamplingCacheForTests()
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+
+  it('drops sheet_open and tab_switch on every capture path, and answers 200 without calling PostHog', async () => {
+    const fetcher = okFetcher()
+    for (const path of ['/e/', '/i/v0/e/', '/batch/']) {
+      for (const event of ['sheet_open', 'tab_switch']) {
+        for (const device of [KEPT_DEVICE, DROPPED_DEVICE, null]) {
+          for (const body of [[eventOn(event, device)], eventOn(event, device), { api_key: KEY, batch: [eventOn(event, device)] }]) {
+            const response = await send(path, body, fetcher)
+            expect(response.status, `${path} ${event}`).toBe(200)
+            expect(await response.json()).toEqual({ status: 1 })
+            expect(response.headers.get('cache-control')).toBe('no-store')
+          }
+        }
+      }
+    }
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('removes the dropped events from a mixed batch and forwards the rest', async () => {
+    const fetcher = okFetcher()
+    const response = await send('/e/', [eventOn('sheet_open', KEPT_DEVICE), eventOn('auth_completed', KEPT_DEVICE), eventOn('tab_switch', KEPT_DEVICE)], fetcher)
+    expect(response.status).toBe(200)
+    expect(forwarded(fetcher)).toEqual([eventOn('auth_completed', KEPT_DEVICE)])
+  })
+
+  it('always forwards funnel, account, billing, identity, multiplayer and unknown events unchanged', async () => {
+    const fetcher = okFetcher()
+    const events = KEPT_AT_FULL_RATE.flatMap((event) => [eventOn(event, KEPT_DEVICE), eventOn(event, DROPPED_DEVICE), eventOn(event, null)])
+    expect((await send('/e/', events, fetcher)).status).toBe(200)
+    expect(forwarded(fetcher)).toEqual(events)
+  })
+
+  it('samples the volume events and $pageview/$screen at 0.25 per device, logged in or not', async () => {
+    const fetcher = okFetcher()
+    const events = [...VOLUME, '$pageview', '$screen']
+    // An identified user (distinct_id is the account id) is sampled like an anonymous device.
+    for (const distinct_id of ['anon-1', '0190b7a2-ffff-7fff-8fff-0123456789ab']) {
+      expect((await send('/e/', events.map((event) => eventOn(event, KEPT_DEVICE, { distinct_id, $user_state: 'identified' })), fetcher)).status).toBe(200)
+      expect(forwarded(fetcher, fetcher.mock.calls.length - 1).map((e: { event: string }) => e.event)).toEqual(events)
+      const before = fetcher.mock.calls.length
+      const response = await send('/e/', events.map((event) => eventOn(event, DROPPED_DEVICE, { distinct_id, $user_state: 'identified' })), fetcher)
+      expect(response.status).toBe(200)
+      expect(fetcher.mock.calls.length).toBe(before)
+    }
+    // Over many devices the kept share is close to the rate.
+    let kept = 0
+    const devices = 4000
+    for (let i = 0; i < devices; i++) if (sampleBucket(`device-${i}-${i * 7919}`) < 0.25) kept++
+    expect(kept / devices).toBeGreaterThan(0.22)
+    expect(kept / devices).toBeLessThan(0.28)
+  })
+
+  it('takes the same decision for a device across the volume group and across identify', () => {
+    for (let i = 0; i < 200; i++) {
+      const device = `device-${i}`
+      const decisions = VOLUME.flatMap((event) => ['anon-1', 'user-account-id'].map((distinct_id) =>
+        samplePayload([eventOn(event, device, { distinct_id })], DEFAULT_EVENT_SAMPLING) !== null))
+      expect(new Set(decisions).size, device).toBe(1)
+    }
+  })
+
+  it('falls back to the distinct_id when there is no $device_id, and keeps an event with no id at all', () => {
+    const byDistinct = (id: string) => samplePayload([{ event: 'match_played', properties: { token: KEY, distinct_id: id } }], DEFAULT_EVENT_SAMPLING)
+    expect(byDistinct(KEPT_DEVICE)).not.toBeNull()
+    expect(byDistinct(DROPPED_DEVICE)).toBeNull()
+    expect(samplePayload([{ event: 'match_played', distinct_id: DROPPED_DEVICE, properties: { token: KEY } }], DEFAULT_EVENT_SAMPLING)).toBeNull()
+    const anonymous = [{ event: 'match_played', properties: { token: KEY } }]
+    expect(samplePayload(anonymous, DEFAULT_EVENT_SAMPLING)).toEqual(anonymous)
+  })
+
+  it('records the combined sample_rate and the proxy rate on a kept sampled event', async () => {
+    const fetcher = okFetcher()
+    const events = [
+      eventOn('match_played', KEPT_DEVICE),
+      eventOn('draft_started', KEPT_DEVICE, { sample_rate: 0.5 }),
+      eventOn('$pageview', KEPT_DEVICE, { sample_rate: 'bogus' }),
+    ]
+    expect((await send('/e/', events, fetcher)).status).toBe(200)
+    const out = forwarded(fetcher)
+    expect(out[0].properties).toEqual({ ...events[0].properties, sample_rate: 0.25, proxy_sample_rate: 0.25 })
+    expect(out[1].properties).toEqual({ ...events[1].properties, sample_rate: 0.125, proxy_sample_rate: 0.25 })
+    expect(out[2].properties).toEqual({ ...events[2].properties, sample_rate: 0.25, proxy_sample_rate: 0.25 })
+  })
+
+  it('merges a valid POSTHOG_EVENT_SAMPLING over the default table', async () => {
+    const fetcher = okFetcher()
+    const env = { ...PROXY_ENV, POSTHOG_EVENT_SAMPLING: '{"sheet_open":1,"draft_started":0,"auth_completed":0.5}' }
+    expect((await send('/e/', [eventOn('sheet_open', DROPPED_DEVICE)], fetcher, env)).status).toBe(200)
+    expect(forwarded(fetcher)).toEqual([eventOn('sheet_open', DROPPED_DEVICE)])
+    expect((await send('/e/', [eventOn('draft_started', KEPT_DEVICE)], fetcher, env)).status).toBe(200)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    // Untouched entries keep their default rate.
+    expect((await send('/e/', [eventOn('tab_switch', KEPT_DEVICE), eventOn('$pageview', KEPT_DEVICE)], fetcher, env)).status).toBe(200)
+    expect(forwarded(fetcher, 1)).toEqual([eventOn('$pageview', KEPT_DEVICE, { sample_rate: 0.25, proxy_sample_rate: 0.25 })])
+    // Setting the variable back to the defaults (or removing it) restores the table.
+    expect(samplingTable(undefined)).toBe(DEFAULT_EVENT_SAMPLING)
+    expect(eventRate(samplingTable(env.POSTHOG_EVENT_SAMPLING), 'auth_completed')).toBe(0.5)
+    expect(console.warn).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ['not JSON', '{sheet_open:1'],
+    ['an array', '[["sheet_open",1]]'],
+    ['a rate above 1', '{"sheet_open":2}'],
+    ['a negative rate', '{"draft_started":-0.1}'],
+    ['a rate given as a string', '{"draft_started":"0.5"}'],
+    ['a null rate', '{"draft_started":null}'],
+  ])('falls back to the default table, and logs why, when POSTHOG_EVENT_SAMPLING is %s', async (_name, raw) => {
+    const fetcher = okFetcher()
+    const env = { ...PROXY_ENV, POSTHOG_EVENT_SAMPLING: raw }
+    expect((await send('/e/', [eventOn('sheet_open', KEPT_DEVICE), eventOn('draft_started', KEPT_DEVICE), eventOn('auth_completed', KEPT_DEVICE)], fetcher, env)).status).toBe(200)
+    expect(forwarded(fetcher).map((e: { event: string }) => e.event)).toEqual(['draft_started', 'auth_completed'])
+    expect(forwarded(fetcher)[0].properties.proxy_sample_rate).toBe(0.25)
+    expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).toContain('POSTHOG_EVENT_SAMPLING')
+    // Logged once per value, not on every request.
+    await send('/e/', [eventOn('auth_completed', KEPT_DEVICE)], fetcher, env)
+    expect(console.warn).toHaveBeenCalledTimes(1)
+  })
+
+  it('answers an emptied batch with the CORS header of the app WebView', async () => {
+    const fetcher = okFetcher()
+    const response = await send('/e/', [eventOn('sheet_open', KEPT_DEVICE)], fetcher, PROXY_ENV, { origin: 'capacitor://localhost' })
+    expect(response.status).toBe(200)
+    expect(response.headers.get('access-control-allow-origin')).toBe('capacitor://localhost')
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('still rejects a foreign key before sampling, even when every event would be dropped', async () => {
+    const fetcher = okFetcher()
+    const foreign = [{ event: 'sheet_open', properties: { token: 'phc_someoneElsesProject000', $device_id: KEPT_DEVICE } }]
+    expect((await send('/e/', foreign, fetcher)).status).toBe(403)
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('samples gzip and base64 form batches and forwards the result as plain JSON', async () => {
+    const formOf = (json: string) => `data=${encodeURIComponent(btoa(String.fromCharCode(...new TextEncoder().encode(json))))}`
+    const events = [eventOn('sheet_open', KEPT_DEVICE), eventOn('match_played', KEPT_DEVICE), eventOn('match_played', DROPPED_DEVICE), eventOn('checkout_started', DROPPED_DEVICE)]
+    const expected = [eventOn('match_played', KEPT_DEVICE, { sample_rate: 0.25, proxy_sample_rate: 0.25 }), eventOn('checkout_started', DROPPED_DEVICE)]
+    const fetcher = okFetcher()
+    const gz = await proxyPosthog(ingestPost('/e/?compression=gzip-js', await gzip(JSON.stringify(events)), { 'content-encoding': 'gzip' }), PROXY_ENV, fetcher as unknown as typeof fetch)
+    expect(gz.status).toBe(200)
+    expect(forwarded(fetcher, 0)).toEqual(expected)
+    const form = await proxyPosthog(ingestPost('/e/?compression=base64', formOf(JSON.stringify(events))), PROXY_ENV, fetcher as unknown as typeof fetch)
+    expect(form.status).toBe(200)
+    expect(forwarded(fetcher, 1)).toEqual(expected)
+    const batch = await send('/batch/', { api_key: KEY, sent_at: 'now', batch: events }, fetcher)
+    expect(batch.status).toBe(200)
+    expect(forwarded(fetcher, 2)).toEqual({ api_key: KEY, sent_at: 'now', batch: expected })
+    const [, init] = fetcher.mock.calls[0] as unknown as [string, RequestInit]
+    expect(new Headers(init.headers).get('content-type')).toBe('application/json')
+    expect(new Headers(init.headers).get('content-encoding')).toBeNull()
+  })
+
+  it('never samples snapshots (/s/), the remote config or flags, whatever the table says', async () => {
+    const env = { ...PROXY_ENV, POSTHOG_EVENT_SAMPLING: '{"$snapshot":0,"sheet_open":0}' }
+    const fetcher = okFetcher()
+    const snapshots = [{ event: '$snapshot', properties: { token: KEY, distinct_id: 'anon-1', $device_id: DROPPED_DEVICE, $session_id: 's1', $snapshot_data: [] } }]
+    expect((await send('/s/', snapshots, fetcher, env)).status).toBe(200)
+    expect(forwarded(fetcher, 0)).toEqual(snapshots)
+    // The capture paths do apply the same table.
+    expect((await send('/e/', snapshots, fetcher, env)).status).toBe(200)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    const flags = { token: KEY, distinct_id: DROPPED_DEVICE, person_properties: { platform: 'ios' } }
+    expect((await send('/flags/', flags, fetcher, env)).status).toBe(200)
+    expect(forwarded(fetcher, 1)).toEqual({ ...flags, geoip_disable: true })
+    const config = await proxyPosthog(new Request(`https://38zero.com.br/ingest/array/${KEY}/config`), env, fetcher as unknown as typeof fetch)
+    expect(config.status).toBe(200)
+    expect(fetcher).toHaveBeenCalledTimes(3)
   })
 })
 

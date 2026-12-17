@@ -6,6 +6,8 @@
 // - POSTHOG_PROJECT_KEY: the same public phc_ key as VITE_POSTHOG_KEY. Required: without it nothing
 //   is forwarded (503), so the proxy never relays events for another PostHog project.
 // - POSTHOG_REGION=eu for an EU project; anything else is US.
+// - POSTHOG_EVENT_SAMPLING (optional): JSON `{"event": rate}`, rate in [0, 1], merged over the
+//   default sampling table in functions/_ingest-sampling.ts. Invalid → the default table, logged.
 //
 // This is not an open relay: the upstream host is fixed, only the paths the slim SDK uses are
 // forwarded, bodies are size-capped, and every event (and the remote config path) must carry our
@@ -19,11 +21,17 @@
 // `data=`, a duplicate `"token"`, nor a `?token=`/`?compression=` hint can make PostHog read a
 // different token than the one validated here.
 //
+// Sampling: on the event capture paths (/e/, /i/v0/e/, /batch/), after the key check, high-volume
+// events are sampled per device (functions/_ingest-sampling.ts). Snapshots (/s/), the remote config
+// and flags are never sampled. A batch left empty is answered 200 without calling PostHog.
+//
 // CORS: the web is same-origin and gets no CORS headers. The iOS app's WebView
 // (capacitor://localhost) and the Android one (https://localhost) post from another origin, so
 // those two exact origins, and only they, get Access-Control-Allow-Origin (no credentials).
 
-type Env = { POSTHOG_REGION?: string; POSTHOG_PROJECT_KEY?: string }
+import { samplePayload, samplingTable } from '../_ingest-sampling'
+
+type Env = { POSTHOG_REGION?: string; POSTHOG_PROJECT_KEY?: string; POSTHOG_EVENT_SAMPLING?: string }
 
 // What posthog-js (module.slim.no-external + the replay/error extensions, src/posthog.ts) calls:
 // - POST /e/ for events. /i/v0/e/ and /batch/ are the other capture endpoints of the same API.
@@ -74,15 +82,15 @@ function ingestPath(requestUrl: string): string {
 }
 
 export type IngestRoute =
-  | { kind: 'capture'; maxBody: number; maxDecoded: number }
+  | { kind: 'capture'; maxBody: number; maxDecoded: number; sampled: boolean }
   | { kind: 'config'; key: string }
   | { kind: 'flags' }
 
 export function ingestRoute(requestUrl: string): IngestRoute | null {
   const path = ingestPath(requestUrl)
   if (FLAGS_PATHS.has(path)) return { kind: 'flags' }
-  if (CAPTURE_PATHS.has(path)) return { kind: 'capture', maxBody: MAX_BODY_BYTES, maxDecoded: MAX_DECODED_BYTES }
-  if (SNAPSHOT_PATHS.has(path)) return { kind: 'capture', maxBody: MAX_SNAPSHOT_BODY_BYTES, maxDecoded: MAX_SNAPSHOT_DECODED_BYTES }
+  if (CAPTURE_PATHS.has(path)) return { kind: 'capture', maxBody: MAX_BODY_BYTES, maxDecoded: MAX_DECODED_BYTES, sampled: true }
+  if (SNAPSHOT_PATHS.has(path)) return { kind: 'capture', maxBody: MAX_SNAPSHOT_BODY_BYTES, maxDecoded: MAX_SNAPSHOT_DECODED_BYTES, sampled: false }
   const config = REMOTE_CONFIG_PATH.exec(path)
   if (config) return { kind: 'config', key: config[1] }
   return null
@@ -394,7 +402,14 @@ async function proxyRoute(
     console.warn(`[ingest] rejected: ${known ? error.message : 'unreadable body'}`)
     return plain(error instanceof Ambiguous ? 400 : 403)
   }
-  // The payload that was just validated, not the client's bytes (see the header comment).
+  if (route.kind === 'capture' && route.sampled) {
+    payload = samplePayload(payload, samplingTable(env.POSTHOG_EVENT_SAMPLING))
+    // Every event was sampled out: nothing to send, and the SDK must not retry.
+    if (payload === null) {
+      return new Response('{"status":1}', { status: 200, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
+    }
+  }
+  // The payload that was just validated (and sampled), not the client's bytes (see the header comment).
   const body = new TextEncoder().encode(JSON.stringify(payload))
   // A flags request carries no client address and no browser header: a device that sends no events
   // (the Android app) asks for its flags too, and must stay unlocated.

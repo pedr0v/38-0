@@ -10,7 +10,8 @@
 // a failure of the grant (or of the user lookup) is counted on a row of its own and failed, so Asaas
 // retries it, until the event is past its retry window and has failed a few times; only then is it
 // answered (`_shared/asaasWebhookQueue.ts`). A failure that cannot be counted on its row is failed.
-// And the calls to Asaas made here stop in time.
+// And every delivery is answered in time: its calls to Asaas and to the database stop by a deadline,
+// and a delivery still running then is answered 500, so Asaas sends the event again.
 import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
@@ -20,12 +21,12 @@ import { applyBillingEvent, recordBillingAttempt, recordCreatedAttempt, resolveB
 import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memberTrial.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
-import { ASAAS_EVENT_MIN_FAILURES, asaasWebhookFailureAnswered, boundedFetch } from '../_shared/asaasWebhookQueue.ts'
+import { ASAAS_EVENT_MIN_FAILURES, answerBy, asaasWebhookFailureAnswered, boundedFetch, deadlineFetch } from '../_shared/asaasWebhookQueue.ts'
 
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN')
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')
-const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-const db = asBillingDbClient(admin)
+const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
+const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
 const PAYMENT_GRANTS = new Set(['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'])
 const CHECKOUT_GRANTS = new Set(['CHECKOUT_PAID'])
@@ -34,6 +35,12 @@ const CHECKOUT_GRANTS = new Set(['CHECKOUT_PAID'])
 // a lookup that does not answer in time falls back as a failed one does.
 const ASAAS_CALLS_BUDGET_MS = 7_000
 const ASAAS_LIST_PAGE_MS = 4_000
+// Everything a delivery does (the database and Asaas) ends by this many ms after it arrived. Its
+// database calls stop then: a read the database answers 503 is retried by supabase-js after 1, 2 and
+// 4 s, and the reads of one event once took about 42 s. A delivery still running then is answered 500
+// and never marked answered: Asaas sends the event again, and a grant that went through meanwhile is
+// found by its key, so the event grants once.
+const EVENT_BUDGET_MS = 8_000
 // A lookup that fails is a failure of the event, not "no user": the answer "no user" is for good.
 const STRICT_USER_LOOKUP = { throwOnLookupError: true }
 
@@ -47,8 +54,18 @@ function amount(v: unknown): number | undefined {
   return typeof v === 'number' && Number.isFinite(v) ? v : undefined
 }
 
+/** The database client of one delivery: its calls stop at the delivery's deadline. */
+function deliveryDb(deadline: number) {
+  return asBillingDbClient(createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { fetch: deadlineFetch(deadline) },
+  }))
+}
+
 Deno.serve(async (req) => {
-  const deadline = Date.now() + ASAAS_CALLS_BUDGET_MS
+  const arrived = Date.now()
+  const deadline = arrived + ASAAS_CALLS_BUDGET_MS
+  const eventDeadline = arrived + EVENT_BUDGET_MS
   // Auth: the token we configured on the Asaas webhook arrives in this header. Both refusals stay
   // refusals (a request without the token is not from Asaas), and both are logged: if the token
   // configured at Asaas and this one ever differ, every event fails and Asaas interrupts the queue.
@@ -62,6 +79,22 @@ Deno.serve(async (req) => {
     return new Response('bad token', { status: 401 })
   }
 
+  const seen: { event?: string; eventId?: string | null } = {}
+  const work = deliver(req, { deadline, eventDeadline, seen }).catch((error) => {
+    console.error('[asaas-webhook] delivery failed; Asaas will retry', JSON.stringify({ ...seen, reason: String(error).slice(0, 300) }))
+    return new Response('error', { status: 500 })
+  })
+  return await answerBy(work, eventDeadline, () => {
+    console.error('[asaas-webhook] out of time; answered 500, so Asaas will retry', JSON.stringify(seen))
+    return new Response('out of time', { status: 500 })
+  })
+})
+
+async function deliver(req: Request, delivery: {
+  deadline: number; eventDeadline: number; seen: { event?: string; eventId?: string | null }
+}): Promise<Response> {
+  const { deadline, eventDeadline, seen } = delivery
+  const db = deliveryDb(eventDeadline)
   const body: { id?: string; event?: string; dateCreated?: string; payment?: AsaasObject; checkout?: AsaasObject } | null =
     await req.json().then((value) => value && typeof value === 'object' && !Array.isArray(value) ? value : null).catch(() => null)
   // Sent again, the same body fails the same way: answered, so it does not hold the queue.
@@ -71,6 +104,8 @@ Deno.serve(async (req) => {
   }
 
   const event = body.event ?? ''
+  seen.event = event
+  seen.eventId = body.id ?? null
   const p = body.payment
   const c = body.checkout
   // Log every payload so we can see how the payment maps back to a user when debugging.
@@ -169,6 +204,9 @@ Deno.serve(async (req) => {
       const context = data?.context
       if (context && typeof context === 'object' && !Array.isArray(context)) previous = context as Record<string, unknown>
     }
+    // A delivery already answered out of time is not counted: its failure would be one Asaas never saw,
+    // and an `answered_at` on it would say the event was answered when Asaas got a 500.
+    if (Date.now() >= eventDeadline) throw new Error('webhook-out-of-time')
     const before = typeof previous.failures === 'number' && Number.isSafeInteger(previous.failures) && previous.failures > 0 ? previous.failures : 0
     const failures = stableKey ? before + 1 : ASAAS_EVENT_MIN_FAILURES
     const answered = asaasWebhookFailureAnswered(body.dateCreated, failures)
@@ -351,4 +389,4 @@ Deno.serve(async (req) => {
     return new Response('recorded: grant failed', { status: 200 })
   }
   return new Response('ok', { status: 200 })
-})
+}

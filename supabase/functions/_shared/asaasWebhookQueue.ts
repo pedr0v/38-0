@@ -13,9 +13,10 @@
 //   again to confirm.
 // - `checkAsaasWebhookQueue` (woovi-reconcile, every few minutes): one read; an interrupted or
 //   missing queue is logged as an error, so it shows in the logs the same day.
-// - `asaasWebhookFailureAnswered` and `boundedFetch` (asaas-webhook): an event that keeps failing is
-//   answered, with its failures counted on a row, before its retries can interrupt the queue, and the
-//   webhook's own calls to Asaas stop in time to answer within those 10 s.
+// - `asaasWebhookFailureAnswered`, `boundedFetch`, `deadlineFetch` and `answerBy` (asaas-webhook): an
+//   event that keeps failing is answered, with its failures counted on a row, before its retries can
+//   interrupt the queue, and each delivery is answered within those 10 s: its calls to Asaas and to
+//   the database stop in time, and an answer leaves by the deadline whatever is still running.
 //
 // Nothing that names anyone or anything leaves this module: no address, e-mail, token or id of a
 // webhook, only its state and its event names.
@@ -293,4 +294,40 @@ export function boundedFetch(deadline: number, perCallMs: number, request: typeo
   return ((input: RequestInfo | URL, init?: RequestInit) => request(input, {
     ...init, signal: AbortSignal.timeout(Math.max(1, Math.min(perCallMs, deadline - Date.now()))),
   })) as typeof fetch
+}
+
+/**
+ * A fetch for the database client of one delivery: every call stops at `deadline`. It stops as an
+ * abort (`AbortError`), the one failure supabase-js does not retry: a timeout or a network error of a
+ * read is retried after 1, 2 and 4 s, and those waits would run past the deadline.
+ */
+export function deadlineFetch(deadline: number, request: typeof fetch = fetch): typeof fetch {
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const left = deadline - Date.now()
+    if (left <= 0) throw new DOMException('the delivery is out of time', 'AbortError')
+    const timeout = AbortSignal.timeout(left)
+    try {
+      return await request(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout })
+    } catch (error) {
+      if (timeout.aborted) throw new DOMException('the delivery is out of time', 'AbortError')
+      throw error
+    }
+  }) as typeof fetch
+}
+
+/**
+ * The answer of `work`, or `late()` once `deadline` passes, whichever comes first. What `work` still
+ * does after the deadline goes on unanswered: every write it can make must be one a later delivery
+ * finds already done (the grants are keyed by payment and checkout).
+ */
+export async function answerBy<T>(work: Promise<T>, deadline: number, late: () => T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const out = new Promise<T>((resolve) => {
+    timer = setTimeout(() => resolve(late()), Math.max(0, deadline - Date.now()))
+  })
+  try {
+    return await Promise.race([work, out])
+  } finally {
+    clearTimeout(timer)
+  }
 }

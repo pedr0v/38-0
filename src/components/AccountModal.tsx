@@ -390,6 +390,8 @@ export function AccountModal({
   const accountViewedRef = useRef(false)
   const modalOpenRef = useRef(open)
   const activeUserIdRef = useRef(auth.userId)
+  // `busy` only holds from the next render on, and two Enter can land before it.
+  const verifyingRef = useRef(false)
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
   const confirmedAction = useConfirmedAction(auth.userId)
@@ -707,10 +709,12 @@ export function AccountModal({
   }
 
   const verify = async () => {
-    if (code.trim().length < 6) return
+    if (busy || verifyingRef.current || code.trim().length < 6) return
+    verifyingRef.current = true
     void nativeImpact(ImpactStyle.Light)
     setBusy(true); setMsg(null)
     const r = await auth.verifyEmailCode(email.trim(), code.trim()).catch(thrownSignInFailure)
+    verifyingRef.current = false
     setBusy(false)
     if (r.ok) {
       // is_new_account goes to PostHog only (3rd argument): the GA4 payload stays the same.

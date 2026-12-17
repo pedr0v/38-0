@@ -4,7 +4,7 @@
 // runs on a fake fetch, so the codes and the error names are the ones auth-js builds. Each cause has
 // its own text in the three languages and its own `reason` in the event, and nothing else leaves.
 import './dom-setup'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createClient } from '@supabase/supabase-js'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -30,7 +30,7 @@ import { AccountModal } from '../src/components/AccountModal'
 import { setLang } from '../src/i18n'
 import { reviewSignInFailure, signInFailure, thrownSignInFailure } from '../src/signInFailure'
 
-type Answer = () => Response
+type Answer = () => Response | Promise<Response>
 
 const EMAIL = 'player@test.local'
 const CODE = '123456'
@@ -135,6 +135,61 @@ describe('confirming the code', () => {
       expect(document.body.textContent).not.toContain(RAW)
       expect(document.body.textContent).not.toContain('Failed to fetch')
       view.unmount()
+    }
+  })
+})
+
+describe('Enter in the code field', () => {
+  const WRONG = 'Invalid or expired code. Try again.'
+
+  /** The code step, filled, with every confirmation held until `answer` is called. */
+  async function holdConfirmation() {
+    const held: ((response: Response) => void)[] = []
+    const fetch = serve({ '/auth/v1/verify': () => new Promise<Response>((resolve) => { held.push(resolve) }) })
+    await askForCode('en')
+    const field = await screen.findByPlaceholderText(LANGS.en.code)
+    fireEvent.change(field, { target: { value: CODE } })
+    return {
+      field,
+      confirmations: () => fetch.mock.calls.filter(([url]) => String(url).includes('/auth/v1/verify')).length,
+      answer: async () => {
+        await act(async () => {
+          for (const resolve of held.splice(0)) resolve(await refused(403, 'otp_expired')())
+        })
+      },
+    }
+  }
+
+  it.each<[string, (field: HTMLElement) => void]>([
+    ['while the first is in flight', (field) => {
+      fireEvent.keyDown(field, { key: 'Enter' })
+      fireEvent.keyDown(field, { key: 'Enter' })
+    }],
+    ['before the drawer renders again', (field) => {
+      act(() => {
+        fireEvent.keyDown(field, { key: 'Enter' })
+        fireEvent.keyDown(field, { key: 'Enter' })
+      })
+    }],
+  ])('pressed twice %s confirms once', async (_name, pressTwice) => {
+    const { field, confirmations, answer } = await holdConfirmation()
+    pressTwice(field)
+    await screen.findByRole('button', { name: 'Checking…' })
+    await waitFor(() => expect(confirmations()).toBeGreaterThan(0))
+    await answer()
+    await screen.findByText(WRONG)
+    expect(confirmations()).toBe(1)
+    expect(events('auth_failed')).toHaveLength(1)
+  })
+
+  it('confirms again after a wrong code', async () => {
+    const { field, confirmations, answer } = await holdConfirmation()
+    for (const attempt of [1, 2]) {
+      fireEvent.keyDown(field, { key: 'Enter' })
+      await waitFor(() => expect(confirmations()).toBe(attempt))
+      await answer()
+      await screen.findByText(WRONG)
+      expect(events('auth_failed')).toHaveLength(attempt)
     }
   })
 })

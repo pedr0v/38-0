@@ -16,7 +16,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { asaasAttemptStatus, asaasPaymentStatus } from '../_shared/billingAudit.ts'
 import { brAccessPeriodMs, brVisiblePeriodMs, type BrCheckoutPlan } from '../_shared/brPlans.ts'
-import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, resolveBillingUser, writeBillingAttempt, type AttemptRow } from '../_shared/membership.ts'
+import { applyBillingEvent, recordBillingAttempt, recordCreatedAttempt, resolveBillingPlan, resolveBillingUser, writeBillingAttempt, type AttemptRow } from '../_shared/membership.ts'
 import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memberTrial.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
@@ -130,7 +130,7 @@ Deno.serve(async (req) => {
   } as AttemptRow
 
   if ((!PAYMENT_GRANTS.has(event) || !p) && (!CHECKOUT_GRANTS.has(event) || !c)) {
-    await recordBillingAttempt(db, 'asaas', audit)
+    await (event === 'PAYMENT_CREATED' ? recordCreatedAttempt : recordBillingAttempt)(db, 'asaas', audit)
     if (['PAYMENT_REFUNDED', 'PAYMENT_DELETED', 'PAYMENT_CHARGEBACK_REQUESTED', 'PAYMENT_CHARGEBACK_DISPUTE'].includes(event))
       await reverseReferralPayment(db, 'asaas', auditPaymentId, event)
     // The first charge of a trial checkout's subscription (pending, due on day 7) starts the trial.

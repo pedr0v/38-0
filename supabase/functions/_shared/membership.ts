@@ -375,18 +375,17 @@ export async function resolveBillingPlan(
   return brPlanFromAmount(ids.amount, ids.method) ?? BR_CHECKOUT_PLANS.card
 }
 
+function attemptRow(provider: BillingProvider, attempt: AttemptRow): Record<string, unknown> {
+  const currency = attempt.currency ?? (provider === 'asaas' || provider === 'abacatepay' || provider === 'woovi' ? 'BRL' : undefined)
+  return definedRow({ ...attempt, provider, currency, updated_at: attempt.updated_at ?? new Date().toISOString() })
+}
+
 async function upsertBillingAttempt(
   db: BillingDbClient,
   provider: BillingProvider,
   attempt: AttemptRow,
 ): Promise<{ code?: string } | null> {
-  const currency = attempt.currency ?? (provider === 'asaas' || provider === 'abacatepay' || provider === 'woovi' ? 'BRL' : undefined)
-  const { error } = await db.from('billing_attempts').upsert(definedRow({
-    ...attempt,
-    provider,
-    currency,
-    updated_at: attempt.updated_at ?? new Date().toISOString(),
-  }), { onConflict: 'provider,attempt_key' })
+  const { error } = await db.from('billing_attempts').upsert(attemptRow(provider, attempt), { onConflict: 'provider,attempt_key' })
   return error ?? null
 }
 
@@ -399,6 +398,32 @@ export async function recordBillingAttempt(
     const error = await upsertBillingAttempt(db, provider, attempt)
     if (error?.code === '42P01') console.warn('[membership] billing_attempts missing; billing audit is incomplete', provider)
     else if (error) console.warn('[membership] billing attempt write failed', provider, JSON.stringify(error))
+  } catch (error) {
+    console.warn('[membership] billing attempt write failed', provider, String(error))
+  }
+}
+
+/**
+ * `recordBillingAttempt` for the event that creates a charge. It can come after the charge was paid
+ * (a queue that stopped and goes on), and what it says is then old: an `approved` row stays as it
+ * is. Each write checks that by itself, so a payment recorded between the two is kept too.
+ */
+export async function recordCreatedAttempt(
+  db: BillingDbClient,
+  provider: BillingProvider,
+  attempt: AttemptRow,
+): Promise<void> {
+  try {
+    const row = attemptRow(provider, attempt)
+    const table = () => db.from('billing_attempts')
+    const { data, error } = await table().update(row)
+      .eq('provider', provider)
+      .eq('attempt_key', attempt.attempt_key)
+      .in('status', ['started', 'rejected', 'canceled', 'error', 'ignored'])
+      .select('attempt_key')
+    const failed = error ?? (data?.length ? null
+      : (await table().upsert(row, { onConflict: 'provider,attempt_key', ignoreDuplicates: true })).error)
+    if (failed) console.warn('[membership] billing attempt write failed', provider, JSON.stringify(failed))
   } catch (error) {
     console.warn('[membership] billing attempt write failed', provider, String(error))
   }

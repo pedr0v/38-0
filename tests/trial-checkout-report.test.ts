@@ -7,6 +7,7 @@ import * as billing from '../supabase/functions/_shared/billing'
 import * as doubleCharge from '../supabase/functions/_shared/doubleCharge'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
 import * as railReplacementRetry from '../supabase/functions/_shared/railReplacementRetry'
+import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import type { TrialCheckoutReport } from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
@@ -93,6 +94,7 @@ function edge(world: ReturnType<typeof database>) {
     '../_shared/doubleCharge.ts': doubleCharge,
     '../_shared/membershipRails.ts': membershipRails,
     '../_shared/railReplacementRetry.ts': railReplacementRetry,
+    '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
     '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
     '../_shared/webhookSecret.ts': webhookSecret,
@@ -219,6 +221,44 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
       .toEqual({ CHECKOUT_PAID: false, SUBSCRIPTION_CREATED: false, PAYMENT_CREATED: false })
   })
 
+  it('counts rows excluded for missing creation days even on a complete read', async () => {
+    const { report } = await read({}, asaas({
+      subscriptions: [subscription('sub_a', { dateCreated: null })],
+      payments: [charge('pay_a', 'sub_a', { dateCreated: undefined }), charge('pay_b', 'sub_a', { dateCreated: '' })],
+    }))
+    expect(report).toMatchObject({ complete: true, missingDateCreated: { subscriptions: 1, charges: 2 } })
+  })
+
+  it('returns null totals when the second subscription page fails', async () => {
+    const provider = asaas({ subscriptions: Array.from({ length: 101 }, (_, i) => subscription(`sub_${i}`)) })
+    const original = provider.fetchImpl
+    provider.fetchImpl = (async (input, init) => String(input).includes('offset=100')
+      ? Response.json({}, { status: 503 }) : original(input, init)) as typeof fetch
+    const { report } = await read({}, provider)
+    expect(report).toMatchObject({ complete: false, subscriptions: null, notListed: null, notRead: { subscriptions: 'asaas-read-http-503' } })
+  })
+
+  it('keeps a timeout while reading the response body distinct from malformed JSON', async () => {
+    const provider = asaas({})
+    provider.fetchImpl = (async () => {
+      const response = Response.json({})
+      response.json = async () => { throw new DOMException('private', 'TimeoutError') }
+      return response
+    }) as typeof fetch
+    expect((await read({}, provider)).report.notRead).toEqual({
+      webhooks: 'asaas-read-timeout', subscriptions: 'asaas-read-timeout', charges: 'asaas-read-timeout',
+    })
+  })
+
+  it('rejects mixed recovery modes and non-boolean apply before reads', async () => {
+    const world = database({})
+    const call = edge(world)
+    for (const extra of [{ railSteps: false }, { trialCheckouts: true }, { doubleCharge: {} }, { apply: 'true' }, { apply: 1 }, { recoverTrialCheckouts: false }]) {
+      expect((await call({ recoverTrialCheckouts: true, ...extra })).status).toBe(400)
+    }
+    expect(world.selects).toEqual([])
+  })
+
   it('reads every page of Asaas and of the database', async () => {
     const many = Array.from({ length: 1005 }, (_, n) => n)
     const provider = asaas({
@@ -341,7 +381,7 @@ describe('asaas-admin-reconcile: trialCheckouts', () => {
     expect((await edge(world)({ trialCheckouts: true, since: SINCE }, 'a-player-jwt')).status).toBe(403)
     for (const since of [undefined, '', '2026-02-31', '02/03/2026', '2026-03-09']) {
       const response = await edge(world)({ trialCheckouts: true, since })
-      expect([response.status, (await response.json() as Row).error]).toEqual([500, 'Error: invalid-trial-checkouts-since'])
+      expect([response.status, (await response.json() as Row).error]).toEqual([400, 'invalid-trial-checkouts-since'])
     }
     expect([provider.calls, world.selects]).toEqual([[], []])
   })

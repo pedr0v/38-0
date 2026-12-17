@@ -156,6 +156,19 @@ describe('scripts/reconcile-asaas.mjs --trial-checkouts', () => {
     expect(run.stdout + run.stderr).not.toContain(KEY)
   })
 
+  it('prints missing creation counts and exits nonzero on a partial read', () => {
+    const missingDateCreated = { subscriptions: null, charges: 2 }
+    const { run, lines } = runScript({ ...answer, complete: false, subscriptions: null, missingDateCreated }, ['--trial-checkouts', '--since', answer.since])
+    expect(run.status).toBe(1)
+    expect(lines.at(-1)).toMatchObject({ complete: false, listed: null, missingDateCreated })
+  })
+
+  it.each(['2024-02-31', '2999-01-01'])('rejects %s before contacting the function', since => {
+    const { run, sent } = runScript(answer, ['--trial-checkouts', '--since', since])
+    expect(run.status).not.toBe(0)
+    expect(sent).toBeNull()
+  })
+
   it('refuses a missing day before it asks anything', () => {
     for (const flags of [[], ['--since', 'yesterday']]) {
       const { run, sent } = runScript(answer, ['--trial-checkouts', ...flags])
@@ -363,6 +376,25 @@ describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
   })
 })
 
+describe('scripts/reconcile-asaas.mjs --recover-trial-checkouts', () => {
+  it.each([false, true])('sends explicit apply=%s and prints only counters', apply => {
+    const counts = { activate: 1, grant: 0, removeDuplicate: 1, already: 0, 'needs-decision': 0, failed: 0 }
+    const { run, sent, lines } = runScript({ recoverTrialCheckouts: true, userId: USER, apply, ...counts },
+      ['--recover-trial-checkouts', ...(apply ? ['--apply'] : [])])
+    expect(sent.body).toEqual({ recoverTrialCheckouts: true, apply, offset: -1 })
+    expect(run.status).toBe(0)
+    expect(lines).toEqual([{ apply, ...counts }])
+  })
+
+  it('refuses mixed recovery flags before any request', () => {
+    for (const mode of ['--rail-steps', '--trial-checkouts', '--webhook-queue', '--verify-double-charge', '--refund']) {
+      const { run, sent } = runScript({}, ['--recover-trial-checkouts', mode, '--apply'])
+      expect(run.status).not.toBe(0)
+      expect(sent).toBeNull()
+    }
+  })
+})
+
 describe('scripts/reconcile-asaas.mjs --webhook-queue', () => {
   const interrupted = {
     enabled: true, interrupted: true, penalizedRequests: 15, sendType: 'SEQUENTIALLY', hasAuthToken: true,
@@ -402,7 +434,7 @@ describe('scripts/reconcile-asaas.mjs --webhook-queue', () => {
   })
 
   it('refuses every other mode before it asks anything', () => {
-    for (const other of ['--trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription']) {
+    for (const other of ['--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription']) {
       const { run, sent } = runScript({ webhookQueue: true }, ['--webhook-queue', other, '--apply'])
       expect(run.status, other).not.toBe(0)
       expect(run.stderr).toContain('--webhook-queue goes alone')

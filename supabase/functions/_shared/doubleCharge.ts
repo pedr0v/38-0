@@ -273,13 +273,19 @@ async function bankPayer(ctx: Context, holder: Row, payer: { cpf: string | null;
 export async function asaasGet(ctx: Pick<Context, 'deps'>, path: string): Promise<Row | null> {
   if (!ctx.deps.asaasApiKey) throw new Error('asaas-not-configured')
   if (outOfTime(ctx.deps)) throw new Error('not-read-out-of-time')
+  const signal = AbortSignal.timeout(providerTimeLeft(ctx.deps))
   const response = await (ctx.deps.fetchImpl ?? fetch)(`${ASAAS_API}${path}`, {
     headers: { access_token: ctx.deps.asaasApiKey },
-    signal: AbortSignal.timeout(providerTimeLeft(ctx.deps)),
+    signal,
   })
   if (response.status === 404) return null
   if (!response.ok) throw new Error(`asaas-read-http-${response.status}`)
-  return record(await response.json().catch(() => ({})))
+  return record(await response.json().catch((error) => {
+    // A timeout while streaming the body is still a provider timeout.
+    signal.throwIfAborted()
+    if (error?.name === 'TimeoutError' || error?.name === 'AbortError') throw error
+    return {}
+  }))
 }
 
 function asaasRefunded(payment: AsaasPayment): boolean {

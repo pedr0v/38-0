@@ -868,6 +868,25 @@ describe('signing out and deleting the account', () => {
       expect(shown.mock.contexts.at(-1)).toBe(screen.getByRole('alert'))
     })
 
+    it('a later render of the page with the line still there moves nothing', () => {
+      harness.native = true
+      harness.online = false
+      const { rerender, on, auth } = mount()
+      fireEvent.click(row('Apagar conta'))
+      expect(shown).toHaveBeenCalledTimes(1)
+      const line = screen.getByRole('alert')
+      rerender(
+        <AuthCtx.Provider value={auth}>
+          <AppShellProvider value rail={false}>
+            <ProfileHub lang="pt" theme="dark" {...on} />
+            <ConfirmSheetHost />
+          </AppShellProvider>
+        </AuthCtx.Provider>,
+      )
+      expect(screen.getByRole('alert')).toBe(line)
+      expect(shown).toHaveBeenCalledTimes(1)
+    })
+
     it('a refusal told in a notice moves nothing', async () => {
       await failedDeletion('session-ended')
       await screen.findByRole('dialog', { name: 'Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.' })
@@ -877,7 +896,8 @@ describe('signing out and deleting the account', () => {
     it('it stops above the tab bar of the phone and above the anchor ad of the desktop', () => {
       const css = (file: string) => readFileSync(resolve(__dirname, `../src/components/appShell/${file}`), 'utf8')
       expect(css('ProfileHubPhone.css')).toContain('.app.has-app-tabbar .perfil-leave-error { scroll-margin-bottom: calc(var(--shell-bottom) + 8px); }')
-      expect(css('ProfileHubDesk.css')).toMatch(/:has\(\.app-rail\.has-anchor-zone\) \.perfil-desk \.perfil-leave-error \{\s*scroll-margin-bottom: calc\(var\(--shell-anchor-zone\) \+ 8px\);/)
+      expect(css('ProfileHubDesk.css')).toMatch(/\.app\.app-shell-rail \.perfil-desk \.perfil-leave-error \{\s*scroll-margin-bottom: calc\(var\(--shell-anchor-clear, 0px\) \+ 8px\);/)
+      expect(css('AppShell.css')).toMatch(/\.app-rail\.has-anchor-zone ~ \.app \{[^}]*--shell-anchor-clear: var\(--shell-anchor-zone\);/)
     })
   })
 

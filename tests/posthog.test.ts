@@ -1132,9 +1132,43 @@ describe('/ingest proxy: per-event sampling (functions/_ingest-sampling.ts)', ()
     expect(forwarded(fetcher)).toEqual(events)
   })
 
-  it('samples the volume events and $pageview/$screen at 0.25 per device, logged in or not', async () => {
+  it('drops a switched-off event even when it carries no id at all', async () => {
     const fetcher = okFetcher()
-    const events = [...VOLUME, '$pageview', '$screen']
+    for (const event of ['sheet_open', 'tab_switch']) {
+      const noIds = { event, properties: { token: KEY } }
+      expect(samplePayload([noIds], DEFAULT_EVENT_SAMPLING)).toBeNull()
+      const response = await send('/e/', [noIds], fetcher)
+      expect(response.status).toBe(200)
+      expect(await response.json()).toEqual({ status: 1 })
+    }
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('forwards events named after Object.prototype members unchanged, without a sample_rate', async () => {
+    const fetcher = okFetcher()
+    const events = ['constructor', 'toString', 'hasOwnProperty', '__proto__'].flatMap((event) =>
+      [eventOn(event, KEPT_DEVICE), eventOn(event, DROPPED_DEVICE), eventOn(event, null)])
+    expect(samplePayload(events, DEFAULT_EVENT_SAMPLING)).toEqual(events)
+    expect((await send('/e/', events, fetcher)).status).toBe(200)
+    expect(forwarded(fetcher)).toEqual(events)
+  })
+
+  it('samples $pageleave in the same per-device bucket as $pageview', () => {
+    expect(DEFAULT_EVENT_SAMPLING.$pageleave).toBe(DEFAULT_EVENT_SAMPLING.$pageview)
+    for (let i = 0; i < 400; i++) {
+      const device = `page-device-${i}`
+      const view = samplePayload([eventOn('$pageview', device)], DEFAULT_EVENT_SAMPLING)
+      const leave = samplePayload([eventOn('$pageleave', device)], DEFAULT_EVENT_SAMPLING)
+      expect(leave === null, device).toBe(view === null)
+    }
+    expect(samplePayload([eventOn('$pageleave', DROPPED_DEVICE)], DEFAULT_EVENT_SAMPLING)).toBeNull()
+    expect(samplePayload([eventOn('$pageleave', KEPT_DEVICE)], DEFAULT_EVENT_SAMPLING))
+      .toEqual([eventOn('$pageleave', KEPT_DEVICE, { sample_rate: 0.25, proxy_sample_rate: 0.25 })])
+  })
+
+  it('samples the volume events and $pageview/$pageleave/$screen at 0.25 per device, logged in or not', async () => {
+    const fetcher = okFetcher()
+    const events = [...VOLUME, '$pageview', '$pageleave', '$screen']
     // An identified user (distinct_id is the account id) is sampled like an anonymous device.
     for (const distinct_id of ['anon-1', '0190b7a2-ffff-7fff-8fff-0123456789ab']) {
       expect((await send('/e/', events.map((event) => eventOn(event, KEPT_DEVICE, { distinct_id, $user_state: 'identified' })), fetcher)).status).toBe(200)

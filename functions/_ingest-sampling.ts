@@ -31,7 +31,10 @@ export const DEFAULT_EVENT_SAMPLING: Readonly<Record<string, number>> = Object.f
   season_completed: 0.25,
   share_link_created: 0.25,
   signing_window_completed: 0.25,
+  // $pageleave shares the $pageview rate (and so the device's bucket): at 1 it would skew bounce
+  // rate and time on page, since the static pages capture pageviews and so send $pageleave too.
   $pageview: 0.25,
+  $pageleave: 0.25,
   $screen: 0.25,
 })
 
@@ -124,7 +127,9 @@ export function sampleEvent(event: unknown, table: SamplingTable): unknown {
 }
 
 // Applies sampleEvent to every shape tokenProblem accepts: an array of events, a `{ batch }` body
-// or a single event. Returns the payload to forward, or null when no event is left.
+// or a single event. Returns the payload to forward, or null when no event is left. Inside an
+// array or a batch, a null element is filtered out with the dropped events and any other
+// non-object element is forwarded unchanged; tokenProblem rejects such a batch before sampling.
 export function samplePayload(payload: unknown, table: SamplingTable): unknown {
   const keep = (events: unknown[]) => events.map((event) => sampleEvent(event, table)).filter((event) => event !== null)
   if (Array.isArray(payload)) {

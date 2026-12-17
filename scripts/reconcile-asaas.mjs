@@ -8,14 +8,25 @@ const apply = process.argv.includes('--apply')
 // --webhook-queue goes alone (with --apply or without): one mode per run, refused before the key is
 // loaded.
 if (process.argv.includes('--webhook-queue')) {
-  const others = ['--trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--webhook-queue goes alone: run it without ${others.join(', ')}.`)
 }
 // --trial-checkouts only reads, so it goes alone: refused here, before the key is loaded and before
 // any other mode can run.
 if (process.argv.includes('--trial-checkouts')) {
-  const others = ['--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--recover-trial-checkouts', '--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--trial-checkouts only reads: run it without ${others.join(', ')}.`)
+}
+const since = process.argv.includes('--since') ? process.argv[process.argv.indexOf('--since') + 1] : undefined
+if (process.argv.includes('--trial-checkouts')) {
+  const start = /^\d{4}-\d{2}-\d{2}$/.test(since) ? Date.parse(`${since}T00:00:00Z`) : NaN
+  if (!Number.isFinite(start) || start > Date.now() || new Date(start).toISOString().slice(0, 10) !== since) {
+    throw new Error('Supply a valid --since YYYY-MM-DD through today.')
+  }
+}
+const recover = process.argv.includes('--recover-trial-checkouts')
+if (recover && process.argv.slice(2).some(flag => !['--recover-trial-checkouts', '--apply'].includes(flag))) {
+  throw new Error('Run --recover-trial-checkouts alone or with --apply.')
 }
 const response = spawnSync('supabase', ['projects', 'api-keys', '--project-ref', projectRef, '-o', 'json'], { encoding: 'utf8' })
 if (response.status !== 0) throw new Error('Supabase could not load the maintenance credential.')
@@ -201,14 +212,32 @@ if (process.argv.includes('--rail-steps')) {
   if (left) console.log(JSON.stringify({ left, note: 'The time of the call ended before these steps ran. Nothing was changed for them: run the command again.' }))
   process.exit(0)
 }
+// --recover-trial-checkouts previews all completed trial checkouts. Only --apply changes access
+// or deletes a duplicate. A negative offset forces older deployments to reject the request
+// before they can fall through to the default payment importer with apply enabled.
+if (recover) {
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ recoverTrialCheckouts: true, offset: -1, apply }), signal: AbortSignal.timeout(120_000),
+  })
+  const body = await result.json()
+  if (!result.ok || body.recoverTrialCheckouts !== true || body.apply !== apply) throw new Error('Trial recovery failed.')
+  const counts = {}
+  for (const action of ['activate', 'grant', 'removeDuplicate', 'already', 'needs-decision', 'failed']) {
+    if (!Number.isSafeInteger(body[action]) || body[action] < 0) throw new Error('Invalid trial recovery response.')
+    counts[action] = body[action]
+  }
+  console.log(JSON.stringify({ apply, ...counts }))
+  process.exit(counts.failed || counts['needs-decision'] ? 1 : 0)
+}
 // --trial-checkouts --since YYYY-MM-DD: what Asaas holds for the trial checkouts opened since that
 // day. It only reads, and is refused with --apply or another mode (top of the file). Everything it
 // prints is a count, an event name or a digest keyed for that one answer, so the output can go into
 // a card; nothing in it is an id.
 //
 // How to read it. `trialCheckout` are the subscriptions that lead back to a trial checkout and
-// `linkedBy` says through which field: the site finds them by `chargeCheckout` only, so one linked
-// by `subscriptionCheckout` or `externalReference` alone is a completed checkout it cannot see.
+// `linkedBy` says through which field: both charge and subscription checkout sessions can identify
+// a trial. An external reference alone does not establish which checkout was completed.
 // `noCheckout.firstChargedLikeATrial` are the ones no field leads back to a checkout. In
 // `trialCheckout`, `openChargeWithoutTrial` are cards that will be charged with no trial given, and
 // `openChargeWithTrialRefused` the ones whose trial was refused and whose card can still be charged.
@@ -217,8 +246,6 @@ if (process.argv.includes('--rail-steps')) {
 // in a subscription: one removed at Asaas, with no link and no charge left, counts in neither. Check
 // `noCheckout.subscriptions` and `noCheckout.deleted` too.
 if (process.argv.includes('--trial-checkouts')) {
-  const since = process.argv.includes('--since') ? process.argv[process.argv.indexOf('--since') + 1] : undefined
-  if (!since || !/^\d{4}-\d{2}-\d{2}$/.test(since)) throw new Error('Say since which day: --since YYYY-MM-DD.')
   const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
     method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
     body: JSON.stringify({ trialCheckouts: true, since }), signal: AbortSignal.timeout(120_000),
@@ -232,10 +259,10 @@ if (process.argv.includes('--trial-checkouts')) {
   for (const webhook of body.webhooks ?? []) console.log(JSON.stringify({ webhook }))
   for (const [group, counts] of Object.entries(body.subscriptions ?? {})) console.log(JSON.stringify({ group, ...counts }))
   console.log(JSON.stringify({
-    since: body.since, complete: body.complete, notRead: body.notRead, recorded: body.recorded, charges: body.charges,
-    trialEvents: body.trialEvents, listed: body.listed.length, notListed: body.notListed,
+    missingDateCreated: body.missingDateCreated, since: body.since, complete: body.complete, notRead: body.notRead, recorded: body.recorded, charges: body.charges,
+    trialEvents: body.trialEvents, listed: body.subscriptions === null ? null : body.listed.length, notListed: body.notListed,
   }))
-  process.exit(0)
+  process.exit(body.complete === true ? 0 : 1)
 }
 // --webhook-queue: the queue of the Asaas webhook that sends payment events to asaas-webhook.
 // Asaas interrupts it after 15 failed deliveries in a row; then no payment event reaches the site

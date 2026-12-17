@@ -48,7 +48,7 @@ const WEBHOOK_PATH = '/functions/v1/asaas-webhook'
 type TrialEvent = 'CHECKOUT_PAID' | 'SUBSCRIPTION_CREATED' | 'PAYMENT_CREATED'
 
 /** The selects this read needs beyond `BillingDbSelect`: since a day, page by page. */
-interface PagedSelect extends PromiseLike<BillingDbResult<Row[]>> {
+export interface PagedSelect extends PromiseLike<BillingDbResult<Row[]>> {
   eq: (column: string, value: unknown) => PagedSelect
   gte: (column: string, value: unknown) => PagedSelect
   order: (column: string, options?: Record<string, unknown>) => PagedSelect
@@ -94,7 +94,9 @@ export interface TrialCheckoutReport {
     otherCheckouts: number
     trialsStarted: number
   }
-  /** Null when not even the first page was read. */
+  /** Rows excluded because their creation day is unknown. */
+  missingDateCreated: { subscriptions: number | null; charges: number | null }
+  /** Null unless every page was read. */
   subscriptions: {
     trialCheckout: TrialCheckoutGroup
     otherCheckout: TrialCheckoutGroup
@@ -123,7 +125,7 @@ export interface TrialCheckoutReport {
     firstChargeInDays: number | null
     trial: TrialState
   }[]
-  notListed: number
+  notListed: number | null
   webhooks: {
     /** Its address ends as asaas-webhook's does, on any host. The address itself is not returned. */
     isAsaasWebhook: boolean
@@ -137,18 +139,18 @@ export interface TrialCheckoutReport {
 }
 
 /** The day, or an error before anything is read. */
-function sinceDay(value: unknown): string {
+export function sinceDay(value: unknown): string | null {
   const day = asaasText(value)
   const start = day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(`${day}T00:00:00Z`) : NaN
   if (!day || !Number.isFinite(start) || new Date(start).toISOString().slice(0, 10) !== day || start > Date.now()) {
-    throw new Error('invalid-trial-checkouts-since')
+    return null
   }
   return day
 }
 
 /** A code of ours or a fixed word: the text of any other error may carry an address or an id. */
 function readFailure(error: unknown): string {
-  if (error instanceof Error && error.name === 'TimeoutError') return 'asaas-read-timeout'
+  if (error instanceof Error && ['TimeoutError', 'AbortError'].includes(error.name)) return 'asaas-read-timeout'
   const message = error instanceof Error ? error.message : ''
   return /^(asaas-read-http-\d{3}|asaas-not-configured|not-read-out-of-time|invalid-asaas-list|incomplete-asaas-list)$/.test(message)
     ? message : 'asaas-read-failed'
@@ -187,7 +189,7 @@ async function asaasSubscriptions(deps: RailDeps): Promise<{ rows: Row[]; failur
   return refused ? await asaasList(deps, '/subscriptions', { includeDeleted: 'true' }) : sorted
 }
 
-async function dbRows(select: () => PagedSelect, order: string, what: string): Promise<Row[]> {
+export async function dbRows(select: () => PagedSelect, order: string, what: string): Promise<Row[]> {
   const found: Row[] = []
   for (let from = 0; ; from += DB_PAGE) {
     const { data, error } = await select().order(order, { ascending: true }).range(from, from + DB_PAGE - 1)
@@ -210,6 +212,7 @@ function daysBetween(from: unknown, to: unknown): number | null {
 
 export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, request: { since: unknown }): Promise<TrialCheckoutReport> {
   const since = sinceDay(request.since)
+  if (!since) throw new Error('invalid-trial-checkouts-since')
   const sinceAt = new Date(`${since}T00:00:00-03:00`).toISOString()
   const table = (name: string, columns: string) => db.from(name).select(columns) as unknown as PagedSelect
 
@@ -356,7 +359,11 @@ export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, r
       bySweep: tally(trialCheckouts.map((checkout) => checkout.sweep ?? 'none')),
       otherCheckouts: checkouts.size - trialCheckouts.length, trialsStarted: trials.length,
     },
-    subscriptions: listedSubscriptions.failure && !listedSubscriptions.rows.length ? null : {
+    missingDateCreated: {
+      subscriptions: listedSubscriptions.failure ? null : listedSubscriptions.rows.filter(row => !asaasText(row.dateCreated)).length,
+      charges: listedCharges.failure ? null : listedCharges.rows.filter(row => !asaasText(row.dateCreated)).length,
+    },
+    subscriptions: listedSubscriptions.failure ? null : {
       trialCheckout: group('trialCheckout'), otherCheckout: group('otherCheckout'), noCheckout: group('noCheckout'),
     },
     charges: chargesKnown ? {
@@ -365,7 +372,7 @@ export async function trialCheckoutReport(db: BillingDbClient, deps: RailDeps, r
       ofTrialCheckouts: ofTrialCheckouts.length,
       ofTrialCheckoutsWithoutSubscription: ofTrialCheckouts.filter((charge) => !asaasText(charge.subscription)).length,
     } : null,
-    listed, notListed: worthALine.length - listed.length,
+    listed, notListed: listedSubscriptions.failure ? null : worthALine.length - listed.length,
     webhooks,
     trialEvents: live ? {
       CHECKOUT_PAID: live.some((hook) => hook.events.includes('CHECKOUT_PAID')),

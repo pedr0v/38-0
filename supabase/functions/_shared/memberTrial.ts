@@ -11,8 +11,9 @@
 // The document and the card token never leave this file: they are hashed with a key derived from
 // the service-role key, never stored and never logged. A payer that cannot be read does not stop
 // the trial (fail-open, AGENTS.md): it starts without the payer check and the record says so.
-import { firstAsaasPayment, listAsaasPayments } from './asaasPayments.ts'
+import { asaasPaid, asaasText, firstAsaasPayment, listAsaasPayments, type AsaasPayment } from './asaasPayments.ts'
 import type { BillingDbClient } from './billing.ts'
+import { asaasGet } from './doubleCharge.ts'
 import { recordBillingAttempt } from './membership.ts'
 import { asaasErrorDetail, providerTimeLeft, railDepsFromEnv, type RailDeps } from './membershipRails.ts'
 
@@ -195,7 +196,11 @@ export async function removeAsaasSubscription(subscriptionId: string, deps: Rail
  * (`asaasAttemptStatus`). Only rows still `started`: a paid or already closed charge keeps its row.
  * Never throws; the count of rows closed.
  */
-export async function closeRemovedSubscriptionCharges(db: BillingDbClient, subscriptionId: string): Promise<number> {
+export async function closeRemovedSubscriptionCharges(
+  db: BillingDbClient,
+  subscriptionId: string,
+  options: { anonymous?: boolean } = {},
+): Promise<number> {
   try {
     const { data, error } = await db.from('billing_attempts')
       .select('attempt_key')
@@ -218,10 +223,14 @@ export async function closeRemovedSubscriptionCharges(db: BillingDbClient, subsc
     }
     return closed
   } catch (error) {
-    console.warn('[member-trial] removed charges not closed', JSON.stringify({
-      subscriptionId,
-      reason: error instanceof Error ? error.message : 'unknown-error',
-    }))
+    // The recovery logs no ids: it writes only aggregate outcomes.
+    if (options.anonymous) console.warn('[member-trial] recovery: removed charges not closed')
+    else {
+      console.warn('[member-trial] removed charges not closed', JSON.stringify({
+        subscriptionId,
+        reason: error instanceof Error ? error.message : 'unknown-error',
+      }))
+    }
     return 0
   }
 }
@@ -248,6 +257,54 @@ export async function refusedTrialOfCheckout(db: BillingDbClient, checkoutId: st
   return { state: 'refused', reason: (text(row.error) ?? 'billing-trial-refused').split(' | ')[0] }
 }
 
+/**
+ * Whether a charge of the subscription was already paid. The event that asks may be old, so its
+ * status says nothing: the grant of the charge to this account answers first, then the charges as
+ * Asaas holds them now. Throws when it cannot tell.
+ */
+async function subscriptionPaid(
+  db: BillingDbClient,
+  ids: { subscriptionId: string; paymentId?: string; userId?: string },
+  deps: MemberTrialDeps,
+): Promise<boolean> {
+  const { subscriptionId, paymentId, userId } = ids
+  if (paymentId && userId) {
+    const { data, error } = await db.from('billing_webhook_events')
+      .select('grant_key')
+      .eq('provider', 'asaas')
+      .eq('grant_key', `payment:${paymentId}`)
+      .eq('user_id', userId)
+      .limit(1)
+    if (error) throw new Error(`grant-read-failed:${error.code ?? 'unknown'}`)
+    if (data?.length) return true
+  }
+  const charges = await trialPaymentList(deps, { subscription: subscriptionId })
+  if (charges.some(asaasPaid)) return true
+  if (!paymentId || charges.some((charge) => charge.id === paymentId)) return false
+  // The list does not show the charge that asked: only the charge itself can say it is unpaid.
+  const charge = await asaasGet({ deps }, `/payments/${encodeURIComponent(paymentId)}`)
+  if (charge && asaasText(charge.id) !== paymentId) throw new Error('charge-unread')
+  return !!charge && asaasPaid(charge)
+}
+
+/**
+ * Removes the subscription of a refused trial, unless the account already paid a charge of it
+ * (`'paid'`): that one is a purchase and stays. A check that fails removes nothing either; the
+ * answer is a removal that did not happen, so the sweep asks again. Never throws.
+ */
+async function removeRefusedSubscription(
+  db: BillingDbClient,
+  ids: { subscriptionId: string; paymentId?: string; userId?: string },
+  deps: MemberTrialDeps,
+): Promise<SubscriptionRemoval | 'paid'> {
+  try {
+    if (await subscriptionPaid(db, ids, deps)) return 'paid'
+  } catch (error) {
+    return { removed: false, reason: 'paid-check-failed', detail: (error instanceof Error ? error.message : 'unknown-error').slice(0, 120) }
+  }
+  return await removeAsaasSubscription(ids.subscriptionId, deps)
+}
+
 /** The ids the bookkeeping row keeps (`context` is capped at 512 bytes by a check constraint). */
 function trialIds(ids: Record<string, string | undefined>): Record<string, string> {
   return Object.fromEntries(Object.entries(ids)
@@ -262,11 +319,12 @@ function trialIds(ids: Record<string, string | undefined>): Record<string, strin
  *
  * Null when there is nothing to start (not a trial checkout, not a card subscription charge) or
  * something failed (logged with `[member-trial]`). Never throws. Safe to run again: the database
- * answers `already` for a trial that started, and a refused trial asks Asaas for the removal again.
+ * answers `already` for a trial that started, and a refused trial asks Asaas for the removal again,
+ * never for a subscription the account already paid.
  */
 export async function startCardTrial(
   db: BillingDbClient,
-  input: { payment: Record<string, unknown>; checkoutId: string },
+  input: { payment: Record<string, unknown>; checkoutId: string; recoveryUserId?: string },
   deps: MemberTrialDeps,
 ): Promise<CardTrialResult | null> {
   const subscriptionId = text(input.payment.subscription)
@@ -283,6 +341,7 @@ export async function startCardTrial(
     if (!trial) return null
     const userId = text(attempt?.user_id)
     if (!userId) throw new Error('trial-checkout-without-user')
+    if (input.recoveryUserId && userId !== input.recoveryUserId) return null
     const plan = text(attempt?.plan) ?? 'card'
     if (!TRIAL_PLAN_KEYS.includes(plan)) throw new Error('trial-checkout-plan-has-no-trial')
     const payment = input.payment
@@ -299,11 +358,8 @@ export async function startCardTrial(
     // the database.
     const dueDate = text(payment.dueDate)
     const chargeStatus = text(payment.status)
-    if (chargeStatus !== 'PENDING' || dueDate !== trial.firstDue) {
-      if (dueDate && Date.parse(`${dueDate}T12:00:00-03:00`) >= Date.parse(`${trial.firstDue}T12:00:00-03:00`) + LATER_INVOICE_DAYS * DAY_MS) return null
-      // Charged already, or due on another day: a charge made is a payment and the usual grant path
-      // takes it. The subscription stays as it is.
-      console.warn('[member-trial] unexpected first charge', JSON.stringify({ status: chargeStatus ?? null, dueDate: dueDate ?? null, firstDue: trial.firstDue }))
+    // No trial and nothing removed: the usual grant path takes a charge that was made.
+    const recordUnexpected = async (error: string) => {
       const attemptKey = `trial:${subscriptionId}`
       const { data: earlier, error: earlierError } = await db.from('billing_attempts')
         .select('event_type')
@@ -312,18 +368,24 @@ export async function startCardTrial(
         .maybeSingle()
       if (earlierError) throw new Error(`trial-row-read-failed:${earlierError.code ?? 'unknown'}`)
       // A trial that started (or was refused) keeps its row: a charge that failed on day 7 is no news to it.
-      if (!earlier) {
-        await recordBillingAttempt(db, 'asaas', {
-          attempt_key: attemptKey,
-          status: 'ignored',
-          user_id: userId,
-          checkout_id: checkoutId,
-          provider_status: 'TRIAL',
-          event_type: TRIAL_UNEXPECTED_EVENT,
-          error: `unexpected-first-charge:${(chargeStatus ?? 'none').slice(0, 40)}:${(dueDate ?? 'none').slice(0, 10)}`,
-          context: trialIds({ subscription: subscriptionId, payment: paymentId, customer: customerId, firstDue: trial.firstDue, dueDate, status: chargeStatus }),
-        })
-      }
+      if (earlier) return
+      await recordBillingAttempt(db, 'asaas', {
+        attempt_key: attemptKey,
+        status: 'ignored',
+        user_id: userId,
+        checkout_id: checkoutId,
+        provider_status: 'TRIAL',
+        event_type: TRIAL_UNEXPECTED_EVENT,
+        error,
+        context: trialIds({ subscription: subscriptionId, payment: paymentId, customer: customerId, firstDue: trial.firstDue, dueDate, status: chargeStatus }),
+      })
+    }
+    if (chargeStatus !== 'PENDING' || dueDate !== trial.firstDue) {
+      if (dueDate && Date.parse(`${dueDate}T12:00:00-03:00`) >= Date.parse(`${trial.firstDue}T12:00:00-03:00`) + LATER_INVOICE_DAYS * DAY_MS) return null
+      // Charged already, or due on another day: a charge made is a payment and the usual grant path
+      // takes it. The subscription stays as it is.
+      console.warn('[member-trial] unexpected first charge', JSON.stringify({ status: chargeStatus ?? null, dueDate: dueDate ?? null, firstDue: trial.firstDue }))
+      await recordUnexpected(`unexpected-first-charge:${(chargeStatus ?? 'none').slice(0, 40)}:${(dueDate ?? 'none').slice(0, 10)}`)
       return null
     }
 
@@ -377,7 +439,7 @@ export async function startCardTrial(
         ...(status === 'started' ? { error: docHash ? null : PAYER_UNCHECKED } : {}),
         context: { ...ids, firstDue: trial.firstDue },
       })
-      console.log('[member-trial] started', JSON.stringify({ subscriptionId, status, payer: docHash ? 'checked' : 'unchecked' }))
+      if (!input.recoveryUserId) console.log('[member-trial] started', JSON.stringify({ subscriptionId, status, payer: docHash ? 'checked' : 'unchecked' }))
       return {
         state: 'started',
         firstChargeAt: text(answer.firstChargeAt) ?? firstChargeAt,
@@ -386,8 +448,16 @@ export async function startCardTrial(
     }
     if (status === 'refused') {
       const reason = text(answer.reason) ?? 'billing-trial-refused'
+      // Manual recovery may only delete the reviewed duplicate. A refusal needs a decision.
+      if (input.recoveryUserId) return { state: 'refused', reason }
       // Nobody is charged for a trial they did not get: the pending charge goes with the subscription.
-      const removal = await removeAsaasSubscription(subscriptionId, deps)
+      const removal = await removeRefusedSubscription(db, { subscriptionId, paymentId, userId }, deps)
+      if (removal === 'paid') {
+        // An old PAYMENT_CREATED that came after the payment: the purchase stands as it is.
+        console.warn('[member-trial] refused, but already paid: subscription kept', JSON.stringify({ subscriptionId, reason }))
+        await recordUnexpected(`already-paid | ${reason}`)
+        return null
+      }
       if (!removal.removed) {
         console.error('[member-trial] refused trial: subscription NOT removed', JSON.stringify({ subscriptionId, reason, removal: removal.reason, detail: removal.detail }))
       } else {
@@ -408,7 +478,8 @@ export async function startCardTrial(
     }
     throw new Error(`start-trial-unknown-answer:${String(status).slice(0, 40)}`)
   } catch (error) {
-    console.error('[member-trial] trial not started', JSON.stringify({
+    if (input.recoveryUserId) console.error('[member-trial] recovery start failed')
+    else console.error('[member-trial] trial not started', JSON.stringify({
       subscriptionId,
       reason: error instanceof Error ? error.message : 'unknown-error',
     }))
@@ -428,7 +499,9 @@ export async function startCardTrial(
 // (a) A trial checkout carries `context.trialSweep = 'pending'` from asaas-checkout. Once a
 //     `trial:<subscription>` row names the checkout, or the checkout can no longer start a trial,
 //     the sweep writes why on that key and the checkout leaves the queue.
-// (b) A `TRIAL_REFUSED` row whose `context.removed` is false asks Asaas for the removal again.
+// (b) A `TRIAL_REFUSED` row whose `context.removed` is false asks Asaas for the removal again,
+//     unless a charge of the subscription was paid since: that subscription stays, and its row
+//     leaves the queue as `TRIAL_UNEXPECTED`.
 //
 // Bounded like the other guests of woovi-reconcile: `limit` rows that need Asaas per run, nothing
 // starts after `budgetMs` and no Asaas call waits past it. Never throws, never grants.
@@ -437,7 +510,7 @@ export async function startCardTrial(
 const TRIAL_SWEEP_SCAN = 25
 /** A checkout younger than this is left to its webhook and to the buyer's browser. */
 export const TRIAL_SWEEP_MIN_AGE_MS = 10 * 60_000
-/** A hosted checkout expires after an hour: with no card charge after two, nobody completed it. */
+/** Only close an expired checkout after ruling out a linked subscription too. */
 export const TRIAL_SWEEP_NO_PAYMENT_MS = 2 * 3_600_000
 /** The longest a trial can wait for its start (start_membership_trial takes a first charge up to 9 days ahead). */
 const TRIAL_SWEEP_MAX_AGE_MS = 9 * DAY_MS
@@ -497,6 +570,105 @@ async function beforeDeadline<T>(work: Promise<T>, deadline: number | undefined)
   }
 }
 
+// https://docs.asaas.com/reference/listar-assinaturas lists no checkoutSession filter.
+// Reuse pages across the checkouts in one request. A miss needs every page.
+// Pages go by offset. A subscription that is added or removed between two pages shifts the next
+// page, and a row can be skipped or read twice. The counts alone do not show it: one removed and
+// one added keep `totalCount`. So each page starts on the last row of the page before it, and that
+// row must come first again. Every page must also carry the same `totalCount`, no other id may come
+// twice, and the last page must bring the count of unique ids to `totalCount`. Any other result
+// throws, so a caller can never read a changed list as "no subscription".
+export async function* subscriptionPages(deps: RailDeps) {
+  const seen = new Set<string>()
+  let total: number | undefined
+  let last: string | undefined
+  for (let offset = 0; ; ) {
+    const page = await asaasGet({ deps }, `/subscriptions?limit=100&offset=${offset}`)
+    if (!Array.isArray(page?.data) || typeof page.hasMore !== 'boolean' || (page.hasMore && page.data.length < 2)
+      || !Number.isSafeInteger(page.totalCount) || (total !== undefined && page.totalCount !== total)) {
+      throw new Error('incomplete-subscription-list')
+    }
+    total = page.totalCount as number
+    const rows = page.data as Record<string, unknown>[]
+    if (last !== undefined && text(record(rows[0]).id) !== last) throw new Error('incomplete-subscription-list')
+    const added = last === undefined ? rows : rows.slice(1)
+    for (const row of added) {
+      const id = text(record(row).id)
+      if (!id || seen.has(id)) throw new Error('incomplete-subscription-list')
+      seen.add(id)
+      last = id
+    }
+    if (seen.size > total || (!page.hasMore && seen.size !== total)) throw new Error('incomplete-subscription-list')
+    yield added
+    if (!page.hasMore) return
+    offset += rows.length - 1
+  }
+}
+
+export function trialPaymentList(deps: RailDeps, filter: { subscription: string } | { checkoutSession: string }) {
+  return listAsaasPayments(deps.asaasApiKey ?? '', filter, ((input: RequestInfo | URL, init?: RequestInit) =>
+    (deps.fetchImpl ?? fetch)(input, { ...init, signal: AbortSignal.timeout(providerTimeLeft(deps)) })) as typeof fetch)
+}
+
+/**
+ * Finds the charges of a trial checkout: first by `checkoutSession` on /v3/payments, then through
+ * the subscription that carries the checkout. `scanDeps` bounds the subscription list, which a miss
+ * reads to the end. The direct reads keep the time of `deps`, so a long list never stops the read
+ * of a checkout that Asaas finds by its filter.
+ */
+export function trialCheckoutLookup(deps: MemberTrialDeps, scanDeps: MemberTrialDeps = deps) {
+  const pages = subscriptionPages(scanDeps)
+  let failed = false
+  const byCheckout = new Map<string, Record<string, unknown>>()
+  return async (checkoutId: string, userId: string, trial: TrialContext) => {
+    let payments: AsaasPayment[] = []
+    let readFailed = false
+    try {
+      payments = await trialPaymentList(deps, { checkoutSession: checkoutId })
+    } catch {
+      readFailed = true
+    }
+    if (payments.some(p => p.externalReference && p.externalReference !== userId)) throw new Error('trial-charge-owner-mismatch')
+    if (payments.some(p => asaasPaid(p) || (!p.deleted && p.billingType === 'CREDIT_CARD'
+      && text(p.subscription) && p.dueDate === trial.firstDue))) {
+      return { payments, linked: true }
+    }
+    // Asaas generates future charges gradually (https://docs.asaas.com/docs/faq-assinaturas).
+    // An empty payment list alone cannot establish abandonment.
+    while (!byCheckout.has(checkoutId)) {
+      // A generator closes after throwing. Its next done result would be a false miss.
+      if (failed) throw new Error('incomplete-subscription-list')
+      failed = true
+      const page = await pages.next()
+      failed = false
+      if (page.done) break
+      for (const sub of page.value) {
+        const session = text(sub.checkoutSession)
+        if (session && !sub.deleted) byCheckout.set(session, sub)
+      }
+    }
+    const sub = byCheckout.get(checkoutId)
+    if (!sub && readFailed) throw new Error('trial-checkout-payments-unread')
+    if (!sub) return { payments, linked: payments.some(p => !p.deleted && !!text(p.subscription)) }
+    const id = text(sub.id)
+    if (!id || sub.status !== 'ACTIVE' || (sub.externalReference && sub.externalReference !== userId)) {
+      return { payments, linked: true }
+    }
+    const charges = await trialPaymentList(deps, { subscription: id })
+    if (charges.some(p => (p.checkoutSession && p.checkoutSession !== checkoutId)
+      || (p.externalReference && p.externalReference !== userId) || (p.customer && sub.customer && p.customer !== sub.customer))) {
+      throw new Error('trial-charge-owner-mismatch')
+    }
+    return { payments: charges.map(p => cardCharge(sub, p)), linked: true }
+  }
+}
+
+/** A missing payment method is safe to fill only from its own card subscription. */
+export function cardCharge(subscription: Record<string, unknown>, payment: AsaasPayment): AsaasPayment {
+  return subscription.billingType === 'CREDIT_CARD' && (!payment.billingType || payment.billingType === 'UNDEFINED')
+    ? { ...payment, billingType: 'CREDIT_CARD' } : payment
+}
+
 export async function sweepTrialCheckouts(
   db: BillingDbClient,
   deps: MemberTrialDeps,
@@ -508,6 +680,7 @@ export async function sweepTrialCheckouts(
     const deadline = options.budgetMs === undefined ? undefined : Date.now() + options.budgetMs
     const timed: MemberTrialDeps = { ...deps, ...(deadline === undefined ? {} : { deadline }) }
     const outOfTime = () => deadline !== undefined && Date.now() >= deadline
+    const lookup = trialCheckoutLookup(timed)
     let ran = 0
     let due = 0
 
@@ -515,7 +688,7 @@ export async function sweepTrialCheckouts(
     const { data: checkouts, error: checkoutsError } = await db.from('billing_attempts')
       .select('attempt_key,user_id,checkout_id,context,created_at,updated_at')
       .eq('provider', 'asaas')
-      .eq('status', 'started')
+      .in('status', ['started', 'canceled'])
       .eq(`context->>${TRIAL_SWEEP_KEY}`, TRIAL_SWEEP_PENDING)
       .order('updated_at', { ascending: true })
       .limit(TRIAL_SWEEP_SCAN)
@@ -548,20 +721,17 @@ export async function sweepTrialCheckouts(
       if (ran >= limit || outOfTime()) continue
       ran += 1
       const result = await beforeDeadline((async () => {
-        const request = ((input: RequestInfo | URL, init?: RequestInit) => (timed.fetchImpl ?? fetch)(input, {
-          ...init, signal: AbortSignal.timeout(providerTimeLeft(timed)),
-        })) as typeof fetch
-        let payments: Record<string, unknown>[]
+        let found
         try {
-          payments = await listAsaasPayments(timed.asaasApiKey ?? '', { checkoutSession: checkoutId }, request)
+          found = await lookup(checkoutId, String(row.user_id), trial)
         } catch (error) {
           console.warn('[member-trial] sweep: checkout payments not read', error instanceof Error ? error.message : 'unknown-error')
           return 'kept'
         }
-        const charge = firstAsaasPayment(payments.filter((payment) =>
+        const charge = firstAsaasPayment(found.payments.filter((payment) =>
           !payment.deleted && payment.billingType === 'CREDIT_CARD' && !!text(payment.subscription)))
         if (!charge) {
-          if (now - created < TRIAL_SWEEP_NO_PAYMENT_MS) return 'kept'
+          if (found.linked || now - created < TRIAL_SWEEP_NO_PAYMENT_MS) return 'kept'
           await closeTrialCheckout(db, row, 'no-payment')
           return 'closed'
         }
@@ -573,15 +743,18 @@ export async function sweepTrialCheckouts(
       if (result === 'started') sweep.started += 1
       else if (result === 'closed') sweep.closed += 1
       else {
-        if (result === 'timeout') break
+        // A row that ran out of time stays pending and goes to the back, so it never holds the
+        // queue. Each run reads the subscription list again from the first page: a list that never
+        // fits in the budget keeps the row pending until it is too late, and recovery handles it.
         await touchTrialRow(db, String(row.attempt_key))
+        if (result === 'timeout') break
       }
     }
 
     // (b) Refused trials whose subscription Asaas did not remove.
     if (!outOfTime()) {
       const { data: refused, error: refusedError } = await db.from('billing_attempts')
-        .select('attempt_key,error,context,updated_at')
+        .select('attempt_key,user_id,error,context,updated_at')
         .eq('provider', 'asaas')
         .eq('event_type', TRIAL_REFUSED_EVENT)
         .eq('context->>removed', 'false')
@@ -595,11 +768,20 @@ export async function sweepTrialCheckouts(
         due += 1
         if (ran >= limit || outOfTime()) continue
         ran += 1
-        const removal = await beforeDeadline(removeAsaasSubscription(subscriptionId, timed), deadline)
+        const context = record(row.context)
+        const removal = await beforeDeadline(removeRefusedSubscription(db, {
+          subscriptionId, paymentId: text(context.payment), userId: text(row.user_id),
+        }, timed), deadline)
         if (removal === 'timeout') break
         const reason = (text(row.error) ?? 'billing-trial-refused').split(' | ')[0]
-        const context = record(row.context)
-        if (removal.removed) {
+        if (removal === 'paid') {
+          console.warn('[member-trial] sweep: refused trial already paid, subscription kept', JSON.stringify({ subscriptionId, reason }))
+          const { error } = await db.from('billing_attempts')
+            .update({ event_type: TRIAL_UNEXPECTED_EVENT, error: `already-paid | ${reason}`, updated_at: new Date().toISOString() })
+            .eq('provider', 'asaas')
+            .eq('attempt_key', attemptKey)
+          if (error) console.error('[member-trial] sweep: kept subscription not recorded', error.code ?? 'unknown')
+        } else if (removal.removed) {
           sweep.removed += 1
           console.warn('[member-trial] sweep: refused trial removed', JSON.stringify({ subscriptionId, reason }))
           await closeRemovedSubscriptionCharges(db, subscriptionId)

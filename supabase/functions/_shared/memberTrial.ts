@@ -11,8 +11,9 @@
 // The document and the card token never leave this file: they are hashed with a key derived from
 // the service-role key, never stored and never logged. A payer that cannot be read does not stop
 // the trial (fail-open, AGENTS.md): it starts without the payer check and the record says so.
-import { firstAsaasPayment, listAsaasPayments } from './asaasPayments.ts'
+import { asaasPaid, firstAsaasPayment, listAsaasPayments, type AsaasPayment } from './asaasPayments.ts'
 import type { BillingDbClient } from './billing.ts'
+import { asaasGet } from './doubleCharge.ts'
 import { recordBillingAttempt } from './membership.ts'
 import { asaasErrorDetail, providerTimeLeft, railDepsFromEnv, type RailDeps } from './membershipRails.ts'
 
@@ -266,7 +267,7 @@ function trialIds(ids: Record<string, string | undefined>): Record<string, strin
  */
 export async function startCardTrial(
   db: BillingDbClient,
-  input: { payment: Record<string, unknown>; checkoutId: string },
+  input: { payment: Record<string, unknown>; checkoutId: string; recoveryUserId?: string },
   deps: MemberTrialDeps,
 ): Promise<CardTrialResult | null> {
   const subscriptionId = text(input.payment.subscription)
@@ -283,6 +284,7 @@ export async function startCardTrial(
     if (!trial) return null
     const userId = text(attempt?.user_id)
     if (!userId) throw new Error('trial-checkout-without-user')
+    if (input.recoveryUserId && userId !== input.recoveryUserId) return null
     const plan = text(attempt?.plan) ?? 'card'
     if (!TRIAL_PLAN_KEYS.includes(plan)) throw new Error('trial-checkout-plan-has-no-trial')
     const payment = input.payment
@@ -377,7 +379,7 @@ export async function startCardTrial(
         ...(status === 'started' ? { error: docHash ? null : PAYER_UNCHECKED } : {}),
         context: { ...ids, firstDue: trial.firstDue },
       })
-      console.log('[member-trial] started', JSON.stringify({ subscriptionId, status, payer: docHash ? 'checked' : 'unchecked' }))
+      if (!input.recoveryUserId) console.log('[member-trial] started', JSON.stringify({ subscriptionId, status, payer: docHash ? 'checked' : 'unchecked' }))
       return {
         state: 'started',
         firstChargeAt: text(answer.firstChargeAt) ?? firstChargeAt,
@@ -386,6 +388,8 @@ export async function startCardTrial(
     }
     if (status === 'refused') {
       const reason = text(answer.reason) ?? 'billing-trial-refused'
+      // Manual recovery may only delete the reviewed duplicate. A refusal needs a decision.
+      if (input.recoveryUserId) return { state: 'refused', reason }
       // Nobody is charged for a trial they did not get: the pending charge goes with the subscription.
       const removal = await removeAsaasSubscription(subscriptionId, deps)
       if (!removal.removed) {
@@ -408,7 +412,8 @@ export async function startCardTrial(
     }
     throw new Error(`start-trial-unknown-answer:${String(status).slice(0, 40)}`)
   } catch (error) {
-    console.error('[member-trial] trial not started', JSON.stringify({
+    if (input.recoveryUserId) console.error('[member-trial] recovery start failed')
+    else console.error('[member-trial] trial not started', JSON.stringify({
       subscriptionId,
       reason: error instanceof Error ? error.message : 'unknown-error',
     }))
@@ -437,7 +442,7 @@ export async function startCardTrial(
 const TRIAL_SWEEP_SCAN = 25
 /** A checkout younger than this is left to its webhook and to the buyer's browser. */
 export const TRIAL_SWEEP_MIN_AGE_MS = 10 * 60_000
-/** A hosted checkout expires after an hour: with no card charge after two, nobody completed it. */
+/** Only close an expired checkout after ruling out a linked subscription too. */
 export const TRIAL_SWEEP_NO_PAYMENT_MS = 2 * 3_600_000
 /** The longest a trial can wait for its start (start_membership_trial takes a first charge up to 9 days ahead). */
 const TRIAL_SWEEP_MAX_AGE_MS = 9 * DAY_MS
@@ -497,6 +502,78 @@ async function beforeDeadline<T>(work: Promise<T>, deadline: number | undefined)
   }
 }
 
+// https://docs.asaas.com/reference/listar-assinaturas lists no checkoutSession filter.
+// Reuse pages across the checkouts in one request. A miss needs every page.
+export async function* subscriptionPages(deps: RailDeps) {
+  for (let offset = 0; ; ) {
+    const page = await asaasGet({ deps }, `/subscriptions?limit=100&offset=${offset}`)
+    if (!Array.isArray(page?.data) || typeof page.hasMore !== 'boolean' || (page.hasMore && !page.data.length)) {
+      throw new Error('incomplete-subscription-list')
+    }
+    yield page.data as Record<string, unknown>[]
+    if (!page.hasMore) return
+    offset += page.data.length
+  }
+}
+
+export function trialPaymentList(deps: RailDeps, filter: { subscription: string } | { checkoutSession: string }) {
+  return listAsaasPayments(deps.asaasApiKey ?? '', filter, ((input: RequestInfo | URL, init?: RequestInit) =>
+    (deps.fetchImpl ?? fetch)(input, { ...init, signal: AbortSignal.timeout(providerTimeLeft(deps)) })) as typeof fetch)
+}
+
+export function trialCheckoutLookup(deps: MemberTrialDeps) {
+  const pages = subscriptionPages(deps)
+  let failed = false
+  const byCheckout = new Map<string, Record<string, unknown>>()
+  return async (checkoutId: string, userId: string, trial: TrialContext) => {
+    let payments: AsaasPayment[] = []
+    let readFailed = false
+    try {
+      payments = await trialPaymentList(deps, { checkoutSession: checkoutId })
+    } catch {
+      readFailed = true
+    }
+    if (payments.some(p => p.externalReference && p.externalReference !== userId)) throw new Error('trial-charge-owner-mismatch')
+    if (payments.some(p => asaasPaid(p) || (!p.deleted && p.billingType === 'CREDIT_CARD'
+      && text(p.subscription) && p.dueDate === trial.firstDue))) {
+      return { payments, linked: true }
+    }
+    // Asaas generates future charges gradually (https://docs.asaas.com/docs/faq-assinaturas).
+    // An empty payment list alone cannot establish abandonment.
+    while (!byCheckout.has(checkoutId)) {
+      // A generator closes after throwing. Its next done result would be a false miss.
+      if (failed) throw new Error('incomplete-subscription-list')
+      failed = true
+      const page = await pages.next()
+      failed = false
+      if (page.done) break
+      for (const sub of page.value) {
+        const session = text(sub.checkoutSession)
+        if (session && !sub.deleted) byCheckout.set(session, sub)
+      }
+    }
+    const sub = byCheckout.get(checkoutId)
+    if (!sub && readFailed) throw new Error('trial-checkout-payments-unread')
+    if (!sub) return { payments, linked: payments.some(p => !p.deleted && !!text(p.subscription)) }
+    const id = text(sub.id)
+    if (!id || sub.status !== 'ACTIVE' || (sub.externalReference && sub.externalReference !== userId)) {
+      return { payments, linked: true }
+    }
+    const charges = await trialPaymentList(deps, { subscription: id })
+    if (charges.some(p => (p.checkoutSession && p.checkoutSession !== checkoutId)
+      || (p.externalReference && p.externalReference !== userId) || (p.customer && sub.customer && p.customer !== sub.customer))) {
+      throw new Error('trial-charge-owner-mismatch')
+    }
+    return { payments: charges.map(p => cardCharge(sub, p)), linked: true }
+  }
+}
+
+/** A missing payment method is safe to fill only from its own card subscription. */
+export function cardCharge(subscription: Record<string, unknown>, payment: AsaasPayment): AsaasPayment {
+  return subscription.billingType === 'CREDIT_CARD' && (!payment.billingType || payment.billingType === 'UNDEFINED')
+    ? { ...payment, billingType: 'CREDIT_CARD' } : payment
+}
+
 export async function sweepTrialCheckouts(
   db: BillingDbClient,
   deps: MemberTrialDeps,
@@ -508,6 +585,7 @@ export async function sweepTrialCheckouts(
     const deadline = options.budgetMs === undefined ? undefined : Date.now() + options.budgetMs
     const timed: MemberTrialDeps = { ...deps, ...(deadline === undefined ? {} : { deadline }) }
     const outOfTime = () => deadline !== undefined && Date.now() >= deadline
+    const lookup = trialCheckoutLookup(timed)
     let ran = 0
     let due = 0
 
@@ -515,7 +593,7 @@ export async function sweepTrialCheckouts(
     const { data: checkouts, error: checkoutsError } = await db.from('billing_attempts')
       .select('attempt_key,user_id,checkout_id,context,created_at,updated_at')
       .eq('provider', 'asaas')
-      .eq('status', 'started')
+      .in('status', ['started', 'canceled'])
       .eq(`context->>${TRIAL_SWEEP_KEY}`, TRIAL_SWEEP_PENDING)
       .order('updated_at', { ascending: true })
       .limit(TRIAL_SWEEP_SCAN)
@@ -548,20 +626,17 @@ export async function sweepTrialCheckouts(
       if (ran >= limit || outOfTime()) continue
       ran += 1
       const result = await beforeDeadline((async () => {
-        const request = ((input: RequestInfo | URL, init?: RequestInit) => (timed.fetchImpl ?? fetch)(input, {
-          ...init, signal: AbortSignal.timeout(providerTimeLeft(timed)),
-        })) as typeof fetch
-        let payments: Record<string, unknown>[]
+        let found
         try {
-          payments = await listAsaasPayments(timed.asaasApiKey ?? '', { checkoutSession: checkoutId }, request)
+          found = await lookup(checkoutId, String(row.user_id), trial)
         } catch (error) {
           console.warn('[member-trial] sweep: checkout payments not read', error instanceof Error ? error.message : 'unknown-error')
           return 'kept'
         }
-        const charge = firstAsaasPayment(payments.filter((payment) =>
+        const charge = firstAsaasPayment(found.payments.filter((payment) =>
           !payment.deleted && payment.billingType === 'CREDIT_CARD' && !!text(payment.subscription)))
         if (!charge) {
-          if (now - created < TRIAL_SWEEP_NO_PAYMENT_MS) return 'kept'
+          if (found.linked || now - created < TRIAL_SWEEP_NO_PAYMENT_MS) return 'kept'
           await closeTrialCheckout(db, row, 'no-payment')
           return 'closed'
         }

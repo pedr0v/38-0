@@ -4,7 +4,8 @@ import { applyAsaasPayment, asaasPaid, asaasPaymentAt, asaasText, firstAsaasPaym
 import { doubleCharge } from '../_shared/doubleCharge.ts'
 import { railDepsFromEnv, renewalPriceStepsReport } from '../_shared/membershipRails.ts'
 import { railReplacementsReport } from '../_shared/railReplacementRetry.ts'
-import { trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
+import { recoverTrialCheckouts } from '../_shared/trialCheckoutRecovery.ts'
+import { sinceDay, trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 
 // One `railSteps`, `doubleCharge` or `trialCheckouts` call has this long for everything it asks of Asaas and Woovi,
@@ -35,8 +36,26 @@ Deno.serve(async (req) => {
     // `trialCheckouts` only reads, so it goes alone. With a mode or a flag that can write, or with a
     // value that is not `true` (which would fall through to another mode), nothing is read or asked.
     if (body.trialCheckouts !== undefined && (body.trialCheckouts !== true
-      || [body.railSteps, body.doubleCharge, body.apply].some((other) => other !== undefined))) {
+      || [body.railSteps, body.doubleCharge, body.apply, body.recoverTrialCheckouts, body.offset].some((other) => other !== undefined))) {
       return Response.json({ error: 'invalid-trial-checkouts-request' }, { status: 400 })
+    }
+    if (body.trialCheckouts && !sinceDay(body.since)) {
+      return Response.json({ error: 'invalid-trial-checkouts-since' }, { status: 400 })
+    }
+    if (body.recoverTrialCheckouts !== undefined) {
+      if (body.recoverTrialCheckouts !== true || (body.apply !== undefined && typeof body.apply !== 'boolean')
+        || Object.keys(body).some(key => !['recoverTrialCheckouts', 'apply', 'offset'].includes(key))
+        || (body.offset !== undefined && body.offset !== -1)) {
+        return Response.json({ error: 'invalid-trial-recovery-request' }, { status: 400 })
+      }
+      try {
+        const db = asBillingDbClient(createClient(Deno.env.get('SUPABASE_URL')!, serviceKey))
+        const deps = { ...railDepsFromEnv(), serviceRoleKey: serviceKey, deadline: Date.now() + RAIL_STEPS_BUDGET_MS }
+        return Response.json(await recoverTrialCheckouts(db, deps, body.apply === true))
+      } catch {
+        console.error('[asaas-admin-reconcile] trial recovery failed')
+        return Response.json({ error: 'trial-recovery-failed' }, { status: 500 })
+      }
     }
     const offset = Number(body.offset ?? 0)
     if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid-offset')

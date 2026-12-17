@@ -11,7 +11,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient, type BillingDbClient } from '../_shared/billing.ts'
 import { asaasAttemptStatus, asaasPaymentStatus } from '../_shared/billingAudit.ts'
 import { recordBillingAttempt, resolveBillingPlan, type AttemptRow } from '../_shared/membership.ts'
-import { memberTrialDepsFromEnv, refusedTrialOfCheckout, startCardTrial } from '../_shared/memberTrial.ts'
+import { memberTrialDepsFromEnv, refusedTrialOfCheckout, startCardTrial, trialCheckoutLookup, trialOf } from '../_shared/memberTrial.ts'
 import { railDepsFromEnv } from '../_shared/membershipRails.ts'
 import { retryRailReplacementsInBackground } from '../_shared/railReplacementRetry.ts'
 
@@ -87,12 +87,21 @@ Deno.serve(async (req) => {
     const checkoutSessions = await checkoutSessionsForUser(db, user.id)
     if (!checkoutSessions.length) return json({ paid: false, reason: 'no-checkout' })
 
+    const lookup = trialCheckoutLookup({ ...memberTrialDepsFromEnv(), deadline: Date.now() + 15_000 })
     let latestStatus: string | null = null
     for (const checkoutSession of checkoutSessions) {
       // A promo card plan opens an invoice instead of a hosted checkout (asaas-checkout): it is on
       // record under its subscription, whose payments carry no checkout.
       const invoice = isPromoInvoiceId(checkoutSession)
-      const payments = await listAsaasPayments(ASAAS_KEY, invoice ? { subscription: checkoutSession } : { checkoutSession })
+      let trialContext = null
+      if (!invoice) {
+        const { data: attempt, error } = await db.from('billing_attempts').select('user_id,context')
+          .eq('provider', 'asaas').eq('attempt_key', `checkout:${checkoutSession}`).maybeSingle()
+        if (error) console.warn('[asaas-reconcile] trial checkout read failed')
+        if (attempt?.user_id === user.id) trialContext = trialOf(attempt.context)
+      }
+      const payments = trialContext ? (await lookup(checkoutSession, user.id, trialContext)).payments
+        : await listAsaasPayments(ASAAS_KEY, invoice ? { subscription: checkoutSession } : { checkoutSession })
       latestStatus ??= text(payments[0]?.status) ?? null
       const latest = payments[0]
       const latestPlan = await resolveBillingPlan(db, 'asaas', {

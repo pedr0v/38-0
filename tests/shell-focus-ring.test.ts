@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { type CssResolver, type Rgba, contrastRatio, createCssResolver, over, specificity } from './css-computed'
-import { declarations, parseRules, selectorsOf } from './css-rules'
+import { declarations, declared, parseRules, selectorsOf } from './css-rules'
 
 const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
 const SHELL = [
@@ -183,4 +183,18 @@ describe('the rings of the app shell, of its tabs and of the draft album', () =>
       .map((rule) => `${path}: ${rule.selector}`))
     expect(blue).toEqual([])
   })
+})
+
+it('clips only the page name beside Home and leaves room for filter chip outlines', () => {
+  const rule = (path: string, selector: string) => {
+    const block = parseRules(read(path)).find((r) => !r.media && r.selector === selector)
+    if (!block) throw new Error('Missing rule: ' + selector)
+    return declared(block)
+  }
+  const header = 'src/components/SiteHeader.css'
+  expect(rule(header, '.site-header-crumb').overflow).toBeUndefined()
+  expect(rule(header, '.site-header-crumb > span:last-child').overflow).toBe('hidden')
+  const kit = 'src/components/appShell/AppKit.css'
+  expect(parseFloat(rule(kit, '.app-chips').padding)).toBeGreaterThanOrEqual(5)
+  expect(rule(kit, '.app-chips:has(.app-chip:focus-visible)')['scroll-snap-type']).toBe('none')
 })

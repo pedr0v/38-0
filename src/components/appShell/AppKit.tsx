@@ -151,7 +151,7 @@ export function AppChips<K extends string>({ options, value, onChange, ariaLabel
   }
   return (
     // Chromium leaves a chip that Tab focuses half out of the row, ring and all: the row scrolls it in.
-    <div className="app-chips" role="group" aria-label={ariaLabel} onFocus={revealFocusedAction}>
+    <div className="app-chips" role="group" aria-label={ariaLabel} onFocus={(event) => revealFocusedAction(event, 5)}>
       {options.map((option) => (
         <button key={option.key} type="button" className="app-chip" aria-pressed={option.key === value} onClick={() => pick(option.key)}>
           {option.label}

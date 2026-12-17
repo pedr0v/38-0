@@ -372,6 +372,9 @@
   scrollbar-width: none;
 }
 
+/* Do not snap a neighbouring chip back over the edge of the keyboard focus ring. */
+.app-chips:has(.app-chip:focus-visible) { scroll-snap-type: none; }
+
 .app-chips::-webkit-scrollbar { display: none; }
 
 .app-chip {

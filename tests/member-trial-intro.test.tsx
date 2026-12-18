@@ -436,6 +436,30 @@ describe('the ways out', () => {
     expect(started()).toHaveLength(2)
   })
 
+  it('a try one millisecond short of an hour after "Voltar" stopped the page is still the same one', async () => {
+    const button = await stopAfterCounting()
+    vi.setSystemTime(Date.now() + 60 * 60 * 1000 - 1)
+
+    fireEvent.click(button)
+    await settle()
+    fireEvent.click(goOn())
+    await settle()
+    expect(checkouts()).toHaveLength(2)
+    expect(started()).toHaveLength(1)
+  })
+
+  it('a try exactly an hour after "Voltar" stopped the page counts as a new one', async () => {
+    const button = await stopAfterCounting()
+    vi.setSystemTime(Date.now() + 60 * 60 * 1000)
+
+    fireEvent.click(button)
+    await settle()
+    fireEvent.click(goOn())
+    await settle()
+    expect(checkouts()).toHaveLength(2)
+    expect(started()).toHaveLength(2)
+  })
+
   it('a try for another plan after "Voltar" stopped the page counts as a new one', async () => {
     await stopAfterCounting()
 

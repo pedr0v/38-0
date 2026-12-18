@@ -913,6 +913,25 @@ describe('contextual membership offer', () => {
     }))
   })
 
+  it('takes the focus on a click, which Safari does not give a button: the purchase drawer hands it back there', () => {
+    billingMocks.annual = true
+    let focusedAtPurchase: Element | null = null
+    const onSubscribe = vi.fn(() => { focusedAtPurchase = document.activeElement })
+    render(
+      <AuthCtx.Provider value={authValue()}>
+        <Benefits onBack={() => {}} onSubscribe={onSubscribe} onCheckoutPlan={vi.fn()} />
+      </AuthCtx.Provider>,
+    )
+    const cta = document.querySelector<HTMLButtonElement>('.benefits-cta')!
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    // A click alone, as Safari sends it: no focus first.
+    fireEvent.click(cta)
+    expect(onSubscribe).toHaveBeenCalledTimes(1)
+    // The drawer the purchase opens takes what has the focus then as the control to give it back to.
+    expect(focusedAtPurchase).toBe(cta)
+    expect(document.activeElement).toBe(cta)
+  })
+
   it('links to the Patrono card from the plan card on the web only', () => {
     billingMocks.annual = true
     billingMocks.patronCard = true

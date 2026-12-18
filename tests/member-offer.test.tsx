@@ -287,11 +287,15 @@ describe('in-place member offer', () => {
 
   it('takes the focus on a click, which Safari does not give a button: the purchase sheets hand it back there', () => {
     const { onCheckout } = renderOffer('multiplayer_private_room')
+    let focusedAtPurchase: Element | null = null
+    onCheckout.mockImplementation(() => { focusedAtPurchase = document.activeElement })
     const cta = document.querySelector<HTMLButtonElement>('.member-offer-cta')!
     ;(document.activeElement as HTMLElement | null)?.blur()
     // A click alone, as Safari sends it: no focus first.
     fireEvent.click(cta)
     expect(onCheckout).toHaveBeenCalledTimes(1)
+    // The drawer the purchase opens takes what has the focus then as the control to give it back to.
+    expect(focusedAtPurchase).toBe(cta)
     expect(document.activeElement).toBe(cta)
   })
 

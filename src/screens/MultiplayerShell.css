@@ -552,14 +552,13 @@ html.app-shell .mpl-join-sheet .mpl-join-code {
   border-color: var(--ink);
 }
 
-/* Show which control has focus. Keep the ring clear of the border and the submit button. The rail
-   opens this sheet too, without html.app-shell. */
-.mpl-join-sheet .mpl-join-code input:focus-visible {
+/* Show which control has focus. Keep the ring clear of the border and the submit button. */
+html.app-shell .mpl-join-sheet .mpl-join-code input:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: -5px;
 }
 
-.mpl-join-sheet .mpl-join-code:has(> input:focus-visible) {
+html.app-shell .mpl-join-sheet .mpl-join-code:has(> input:focus-visible) {
   outline: none;
 }
 

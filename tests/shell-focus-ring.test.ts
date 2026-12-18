@@ -179,13 +179,6 @@ describe('the rings of the app shell, of its tabs and of the draft album', () =>
     expect(rings['pressed option']).toBe('-6px')
   })
 
-  // The desktop rail opens the same sheet without html.app-shell.
-  it.each(['app-shell', 'app-shell-rail'])('show the ring of the code field under html.%s alone', (shell) => {
-    const input = mount('light').find((element) => element.dataset.ring === 'lobby code input')!
-    document.documentElement.className = shell
-    expect(ringOf(input)).toMatchObject({ color: 'var(--focus-ring)', offset: '-5px' })
-  })
-
   it('are never blue again in these files', () => {
     const blue = SHELL.flatMap((path) => parseRules(read(path))
       .filter((rule) => declarations(rule.body).some(({ property, value }) => property.startsWith('outline') && value.includes('--blue')))

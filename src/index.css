@@ -81,8 +81,13 @@
   box-sizing: border-box;
 }
 
+/* Tab scrolls a control only until its box meets the bottom of the window, which cut the last 5px of its
+   ring (3px + 2px offset) on the classic page and beside the desktop rail. The scrollport ends a ring and
+   5px more above that edge, as the shell's does above its tab bar. The tab bar's and the club editor's
+   paddings outrank this one. */
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-bottom: 10px;
 }
 
 body {

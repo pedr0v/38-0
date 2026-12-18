@@ -74,19 +74,65 @@ export function bumpPlan({ args, stored, flagKeys, now }) {
   return { ok: true, target, value: { epoch, off } }
 }
 
-/** The wrangler arguments of a KV command on mp-api's FLAGS namespace of `target`. */
-export function kvArgs(verb, target, rest, namespaceId) {
+function namespaceArgs(target, namespaceId) {
   return [
-    'kv', 'key', verb, CLIENT_FLAGS_KEY, ...rest,
     ...(namespaceId ? ['--namespace-id', namespaceId] : ['--binding', 'FLAGS']),
     '--env', target, '--config', 'workers/mp-api/wrangler.jsonc', '--remote',
   ]
 }
 
+/** The wrangler arguments of a KV command on mp-api's FLAGS namespace of `target`. */
+export function kvArgs(verb, target, rest, namespaceId) {
+  return ['kv', 'key', verb, CLIENT_FLAGS_KEY, ...rest, ...namespaceArgs(target, namespaceId)]
+}
+
+/** The wrangler arguments that list the keys named like CLIENT_FLAGS_KEY in that namespace. */
+export function kvListArgs(target, namespaceId) {
+  return ['kv', 'key', 'list', '--prefix', CLIENT_FLAGS_KEY, ...namespaceArgs(target, namespaceId)]
+}
+
+/** The key names in the output of `wrangler kv key list` (a JSON array), or null when it is not one. */
+export function parseKeyList(output) {
+  const text = String(output ?? '')
+  const start = text.search(/^\s*\[/m)
+  if (start < 0) return null
+  try {
+    const keys = JSON.parse(text.slice(start))
+    return Array.isArray(keys) ? keys.map((key) => key?.name).filter((name) => typeof name === 'string') : null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The value stored before a bump: `{ ok: true, stored }`, with `stored` null when the key does not
+ * exist yet, or `{ ok: false, error, detail }`. `run(args)` runs wrangler and returns its
+ * `{ status, stdout, stderr }`.
+ */
+export function readStored(run, target, namespaceId) {
+  const read = run(kvArgs('get', target, ['--text'], namespaceId))
+  if (read.status === 0) {
+    const stored = parseStored(read.stdout)
+    if (stored !== null) return { ok: true, stored }
+    // Local wrangler prints this for a missing key and exits 0.
+    if (/value not found/i.test(read.stdout ?? '')) return { ok: true, stored: null }
+    return { ok: false, error: `The stored ${CLIENT_FLAGS_KEY} is not an epoch. Nothing was written.` }
+  }
+  const failure = { ok: false, error: 'The current epoch could not be read. Nothing was written.', detail: read.stderr }
+  // Remote wrangler throws "Failed to fetch <url> - 404: Not Found" for a missing key, but a missing
+  // namespace answers 404 too: only a listing without the key proves there is no epoch yet.
+  if (!/\b404\b|not found/i.test(`${read.stderr ?? ''}\n${read.stdout ?? ''}`)) return failure
+  const list = run(kvListArgs(target, namespaceId))
+  const names = list.status === 0 ? parseKeyList(list.stdout) : null
+  if (names === null) return { ...failure, detail: list.stderr || read.stderr }
+  if (names.includes(CLIENT_FLAGS_KEY)) return failure
+  return { ok: true, stored: null }
+}
+
 function wrangler(args, capture) {
   const cli = resolve(root, 'node_modules/wrangler/bin/wrangler.js')
   return spawnSync(process.execPath, [cli, ...args], {
-    cwd: root, shell: false, encoding: 'utf8', stdio: capture ? ['ignore', 'pipe', 'inherit'] : 'inherit',
+    cwd: root, shell: false, encoding: 'utf8', stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
   })
 }
 
@@ -97,16 +143,13 @@ function bump(args) {
     return 1
   }
   const namespaceId = option(args, '--namespace-id')
-  const read = wrangler(kvArgs('get', target, ['--text'], namespaceId), true)
-  if (read.status !== 0) {
-    console.error('The current epoch could not be read. Nothing was written.')
+  const read = readStored((wranglerArgs) => wrangler(wranglerArgs, true), target, namespaceId)
+  if (!read.ok) {
+    if (read.detail) process.stderr.write(read.detail.endsWith('\n') ? read.detail : `${read.detail}\n`)
+    console.error(read.error)
     return 1
   }
-  const stored = parseStored(read.stdout)
-  if (stored === null && !/not found/i.test(read.stdout)) {
-    console.error(`The stored ${CLIENT_FLAGS_KEY} is not an epoch. Nothing was written.`)
-    return 1
-  }
+  const { stored } = read
   const flagKeys = registryFlagKeys(readFileSync(resolve(root, 'src/flags/registry.ts'), 'utf8'))
   const plan = bumpPlan({ args, stored, flagKeys, now: Date.now() })
   if (!plan.ok) {

@@ -543,6 +543,15 @@ main.ranking-screen .ranking-medals {
     cursor: pointer;
   }
   :root[data-theme='dark'] .ranking-mobile-bar-play { color: var(--paper); }
+
+  /* Tab brought a control only up to the window's 10px bottom room, under the fixed bar (73px tall, 71px
+     over the tab bar). The scrollport now ends above the bar, with the same 10px for the ring and a gap. */
+  html:has(.ranking-mobile-bar) {
+    scroll-padding-bottom: calc(71px + max(12px, var(--safe-bottom) + 8px));
+  }
+  html:has(.app.has-app-tabbar .ranking-mobile-bar) {
+    scroll-padding-bottom: calc(81px + var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .weekend-ranking-board .is-member:not(.is-patron) .ranking-name-text {

@@ -7,8 +7,8 @@ import { createConfig } from '../eslint.config.js'
 
 const eslint = new ESLint()
 
-async function lint(source: string) {
-  const [result] = await eslint.lintText(source, { filePath: 'src/flag-consumer.ts' })
+async function lint(source: string, filePath = 'src/flag-consumer.ts') {
+  const [result] = await eslint.lintText(source, { filePath })
   return result.messages.map(({ message }) => message)
 }
 
@@ -30,10 +30,24 @@ describe('remote flag registry', () => {
     ])
   })
 
-  it('keeps flag metadata out of the client bundle', async () => {
-    expect(await lint("import { flagMetadata } from './flags/metadata'; console.log(flagMetadata)"))
-      .toContainEqual(expect.stringContaining('out of the client bundle'))
+  it.each([
+    ['src/flag-consumer.ts', "import { flagMetadata } from './flags/metadata'; console.log(flagMetadata)"],
+    ['src/flag-consumer.ts', "export * from './flags/metadata.ts'"],
+    ['src/flag-consumer.ts', "export { flagMetadata } from './flags/metadata.js'"],
+    ['src/flag-consumer.ts', "await import('./flags/metadata')"],
+    ['src/flag-consumer.ts', 'await import(`../flags/metadata.ts`)'],
+    ['src/flags/consumer.ts', "import { flagMetadata } from './metadata'; console.log(flagMetadata)"],
+    ['src/flags/consumer.ts', "await import('./metadata.ts')"],
+  ])('keeps flag metadata out of the client bundle in %s: %s', async (filePath, source) => {
+    expect(await lint(source, filePath)).toContainEqual(expect.stringContaining('out of the client bundle'))
+  })
+
+  it('lets src import the registry and other metadata modules', async () => {
     expect(await lint("import { flagRegistry } from './flags/registry'; console.log(flagRegistry)")).toEqual([])
+    expect(await lint("import { flagRegistry } from './registry'; console.log(flagRegistry)", 'src/flags/consumer.ts'))
+      .toEqual([])
+    expect(await lint("import { tags } from './metadata'; console.log(tags)", 'src/match3d/consumer.ts')).toEqual([])
+    expect(await lint("import { tags } from './flags/metadataTags'; console.log(tags)")).toEqual([])
   })
 
   it('allows the removal day in UTC and rejects impossible and past dates', () => {
@@ -58,6 +72,18 @@ describe('remote flag registry', () => {
       `remoteFlag('${key}')`, `remoteFlagUnexposed('${key}')`, `remoteFlagVariant('${key}')`,
     ]).join('\n')
     expect(await lint(source)).toEqual([])
+  })
+
+  it('accepts the readers declared, imported, exported, destructured and typed under their own name', async () => {
+    expect(await lint([
+      "import { remoteFlag } from './remoteFlags'",
+      "export { remoteFlagVariant } from './remoteFlags'",
+      "export function remoteFlagUnexposed(key: 'app_shell') { return key }",
+      "const { remoteFlagVariant } = await import('./remoteFlags')",
+      'export type Reader = typeof remoteFlag',
+      "remoteFlag('app_shell'); flags.remoteFlag('app_shell'); flags['remoteFlag']('app_shell')",
+      "remoteFlagVariant?.('career_mode')",
+    ].join('\n'))).toEqual([])
   })
 
   it.each([
@@ -87,6 +113,13 @@ describe('remote flag registry', () => {
     "remoteFlag.call(null, 'missing')",
     "flags.remoteFlag.apply(null, ['missing'])",
     "const f = remoteFlag.bind(null); f('missing')",
+    "const f = flags['remoteFlag']; f('missing')",
+    "(0, remoteFlag)('missing')",
+    "(0, flags.remoteFlagVariant)('missing')",
+    "[remoteFlag][0]('missing')",
+    "Reflect.apply(remoteFlagUnexposed, null, ['missing'])",
+    "const readers = { f: remoteFlag }; readers.f('missing')",
+    "(remoteFlag as (key: string) => boolean)('missing')",
   ])('rejects readers called through another name in %s', async source => {
     expect(await lint(source)).toContainEqual(expect.stringContaining('not through another name'))
   })

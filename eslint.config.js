@@ -37,17 +37,37 @@ const flagReads = [
     message: `Use ${name} under its own name so lint can check the registered key.`,
   })),
   {
+    // An allowlist, not a list of bypasses: a reader may only be called, declared, imported,
+    // exported or destructured under its own name, so (0, f)(), [f][0](), Reflect.apply(f)
+    // and any shape nobody thought of yet fail too.
     selector: [
-      `VariableDeclarator[init.name=${reader}]`,
-      `VariableDeclarator[init.property.name=${reader}]`,
-      `AssignmentExpression[right.name=${reader}]`,
-      `AssignmentExpression[right.property.name=${reader}]`,
-      `MemberExpression[object.name=${reader}]`,
-      `MemberExpression[object.property.name=${reader}]`,
+      `Identifier[name=${reader}]:not(${[
+        'CallExpression > .callee',
+        'CallExpression > MemberExpression.callee > .property',
+        'ImportSpecifier > Identifier',
+        'ExportSpecifier > Identifier',
+        'FunctionDeclaration > .id',
+        'ObjectPattern > Property > Identifier',
+        'TSTypeQuery > .exprName',
+      ].join(', ')})`,
+      `MemberExpression[property.value=${reader}]:not(CallExpression > .callee)`,
     ].join(', '),
     message: 'Call remoteFlag, remoteFlagUnexposed or remoteFlagVariant directly with a literal registered key, not through another name, call, apply or bind.',
   },
 ]
+
+const metadataPath = '(^|\\/)flags\\/metadata(\\.[jt]s)?$'
+const siblingMetadataPath = '^\\.\\/metadata(\\.[jt]s)?$'
+const metadataImports = path => [
+  'ImportDeclaration', 'ImportExpression', 'ExportNamedDeclaration', 'ExportAllDeclaration',
+].flatMap(node => [
+  `${node}[source.value=/${path}/]`,
+  `${node} > TemplateLiteral.source > TemplateElement[value.cooked=/${path}/]`,
+])
+const metadataImport = path => ({
+  selector: metadataImports(path).join(', '),
+  message: 'Flag metadata stays out of the client bundle. Read defaultOn and surface from src/flags/registry.ts.',
+})
 
 export function createConfig(today = new Date().toISOString().slice(0, 10)) {
   const metadataErrors = flagMetadataErrors(flagMetadata, today)
@@ -90,19 +110,22 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
     {
       files: ['src/**/*.{ts,tsx,js,jsx}'],
       rules: {
-        'no-restricted-syntax': ['error', ...flagReads],
-        'no-restricted-imports': ['error', {
-          patterns: [{
-            group: ['**/flags/metadata', '**/flags/metadata.ts'],
-            message: 'Flag metadata stays out of the client bundle. Read defaultOn and surface from src/flags/registry.ts.',
-          }],
-        }],
+        'no-restricted-syntax': ['error', ...flagReads, metadataImport(metadataPath)],
+      },
+    },
+    {
+      files: ['src/flags/**/*.{ts,tsx,js,jsx}'],
+      rules: {
+        'no-restricted-syntax': ['error', ...flagReads, metadataImport(metadataPath), metadataImport(siblingMetadataPath)],
       },
     },
     ...(metadataErrors.length ? [{
       files: ['src/flags/metadata.ts'],
       rules: {
-        'no-restricted-syntax': ['error', ...flagReads, { selector: 'Program', message: metadataErrors.join('\n') }],
+        'no-restricted-syntax': [
+          'error', ...flagReads, metadataImport(metadataPath), metadataImport(siblingMetadataPath),
+          { selector: 'Program', message: metadataErrors.join('\n') },
+        ],
       },
     }] : []),
   ])

@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 import { REMOTE_FLAG_KEYS } from './src/flags/registry.ts'
 import { flagMetadata } from './src/flags/metadata.ts'
-import { flagMetadataErrors } from './scripts/flag-lint.mjs'
+import { flagMetadataErrors, metadataImportRule } from './scripts/flag-lint.mjs'
 
 const readers = ['remoteFlag', 'remoteFlagUnexposed', 'remoteFlagVariant']
 const sdkRead = '/^(isFeatureEnabled|getFeatureFlag|getFeatureFlagResult|getFeatureFlagPayloads?|onFeatureFlags|featureFlags)$/'
@@ -56,18 +56,7 @@ const flagReads = [
   },
 ]
 
-const metadataPath = '(^|\\/)flags\\/metadata(\\.[jt]s)?$'
-const siblingMetadataPath = '^\\.\\/metadata(\\.[jt]s)?$'
-const metadataImports = path => [
-  'ImportDeclaration', 'ImportExpression', 'ExportNamedDeclaration', 'ExportAllDeclaration',
-].flatMap(node => [
-  `${node}[source.value=/${path}/]`,
-  `${node} > TemplateLiteral.source > TemplateElement[value.cooked=/${path}/]`,
-])
-const metadataImport = path => ({
-  selector: metadataImports(path).join(', '),
-  message: 'Flag metadata stays out of the client bundle. Read defaultOn and surface from src/flags/registry.ts.',
-})
+const flagsPlugin = { rules: { 'no-metadata-import': metadataImportRule } }
 
 export function createConfig(today = new Date().toISOString().slice(0, 10)) {
   const metadataErrors = flagMetadataErrors(flagMetadata, today)
@@ -109,22 +98,17 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
     },
     {
       files: ['src/**/*.{ts,tsx,js,jsx}'],
+      plugins: { flags: flagsPlugin },
       rules: {
-        'no-restricted-syntax': ['error', ...flagReads, metadataImport(metadataPath)],
-      },
-    },
-    {
-      files: ['src/flags/**/*.{ts,tsx,js,jsx}'],
-      rules: {
-        'no-restricted-syntax': ['error', ...flagReads, metadataImport(metadataPath), metadataImport(siblingMetadataPath)],
+        'no-restricted-syntax': ['error', ...flagReads],
+        'flags/no-metadata-import': 'error',
       },
     },
     ...(metadataErrors.length ? [{
       files: ['src/flags/metadata.ts'],
       rules: {
         'no-restricted-syntax': [
-          'error', ...flagReads, metadataImport(metadataPath), metadataImport(siblingMetadataPath),
-          { selector: 'Program', message: metadataErrors.join('\n') },
+          'error', ...flagReads, { selector: 'Program', message: metadataErrors.join('\n') },
         ],
       },
     }] : []),

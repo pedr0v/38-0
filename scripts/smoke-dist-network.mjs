@@ -389,6 +389,33 @@ function optionalInitiatorHost(record, optionalHosts) {
   return host && (initiator.stack ?? []).every(optionalHostOf) ? host : null
 }
 
+// The epoch of the remote flags (src/remoteFlags.ts REMOTE_FLAGS_EPOCH_PATH). The remote flags fail
+// open: with no answer the page stays on its normal refresh.
+const FLAGS_EPOCH_PATH = '/v1/client-flags'
+const LOCAL_SMOKE_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]'])
+
+/**
+ * The one backend request a local smoke may lose: the plain GET of the flags epoch, blocked by CORS
+ * (production, 18/12/2026: the mp-api echoes only its site origins, and the smoke serves the dist
+ * from http://127.0.0.1). Only on a loopback origin, only that path, only a CORS block: a status
+ * Chrome reports on it, or a network error on it, and every other backend request, still fail. On a
+ * loopback origin Chrome hides the status of a CORS-blocked answer, so a 5xx there is excused too; the
+ * flags fail open and smoke:prod judges the epoch strictly on the real origin.
+ */
+function isLocalEpochCorsBlock(record, requested, origin) {
+  const url = requested ? parseUrl(requested) : null
+  const release = origin ? parseUrl(origin) : null
+  return Boolean(
+    url
+    && release
+    && LOCAL_SMOKE_HOSTS.has(release.hostname)
+    && url.pathname === FLAGS_EPOCH_PATH
+    && record.method === 'GET'
+    && record.failed?.corsError
+    && !httpError(record.status),
+  )
+}
+
 /** The CSP report a Google frame has the browser send to Google (see GOOGLE_CSP_REPORT_HOST). */
 function isGoogleCspReport(record, url) {
   return /^https?:$/.test(url.protocol)
@@ -411,6 +438,7 @@ function isGoogleCspReport(record, url) {
 function classifyRecord(record, context) {
   const requested = record.requestedUrl ?? record.url
   const byUrl = classifyUrl(requested, { ...context, type: record.type, mainDocument: record.mainDocument })
+  if (byUrl.class === 'backend' && isLocalEpochCorsBlock(record, requested, context.origin)) return { class: 'optional', role: null, localCorsEpoch: true }
   if (byUrl.class !== 'unknown') return byUrl
   // Unknown is also a request with no URL or with one that is not of the network: those have no host.
   const url = requested ? parseUrl(requested) : null
@@ -469,6 +497,7 @@ function describeRecord(record, classification) {
     class: classification.class,
     ...(classification.role ? { role: classification.role } : {}),
     ...(classification.optionalInitiator ? { optionalInitiator: classification.optionalInitiator } : {}),
+    ...(classification.localCorsEpoch ? { localCorsEpoch: true } : {}),
     ...(classification.browserReport ? { browserReport: classification.browserReport } : {}),
     url: record.url,
     ...(record.requestedUrl && record.requestedUrl !== record.url ? { requestedUrl: record.requestedUrl } : {}),
@@ -737,7 +766,7 @@ export function judgeSmoke({
   } else {
     const why = !mounted.ok ? 'the Home did not mount' : 'the critical graph is not intact'
     failures.push(...optionalFindings.map((finding) => {
-      const who = finding.request?.optionalInitiator ? 'asked for by an optional script' : 'optional host'
+      const who = finding.request?.localCorsEpoch ? 'flags epoch on a local origin' : finding.request?.optionalInitiator ? 'asked for by an optional script' : 'optional host'
       return { ...finding, message: `${finding.message} (${who}, not excused: ${why})` }
     }))
   }
@@ -773,6 +802,7 @@ export function formatFinding(finding) {
   ].filter(Boolean)
   const asked = request.optionalInitiator
     ? `: asked for by a script of ${request.optionalInitiator}`
+    : request.localCorsEpoch ? ': the flags epoch, blocked by CORS on a local origin (the flags fail open)'
     : request.browserReport ? `: a CSP report of a Google frame to ${request.browserReport}` : ''
   const parts = [
     `[${request.class}${request.role ? ` ${request.role}` : ''}${asked}] ${finding.message}${finding.count > 1 ? ` (${finding.count} times)` : ''}`,

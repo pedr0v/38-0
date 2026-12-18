@@ -70,6 +70,8 @@ export interface RequestDescription {
   role?: string
   /** The optional host whose script asked for a request of another third-party host. */
   optionalInitiator?: string
+  /** The flags epoch (GET /v1/client-flags) blocked by CORS on a loopback release origin: a warning, since the flags fail open. */
+  localCorsEpoch?: boolean
   /** The collector of the CSP report a Google frame had the browser send (csp.withgoogle.com). */
   browserReport?: string
   state: RequestState

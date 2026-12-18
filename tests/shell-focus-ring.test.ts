@@ -31,7 +31,8 @@ const SHELL = [
 // The sheets, the cards of a new room and the marks of a swap are surfaces of the rings above.
 // The notification center drew no ring at all: WebKit's default blue held about 2:1 on its paper.
 const SURFACES = ['src/components/OverlaySheet.css', 'src/screens/MultiplayerLobby.css', 'src/components/SlotSwap.css', 'src/components/NotificationCenter.css']
-const SHEETS = ['src/index.css', ...SURFACES, ...SHELL].map(read)
+// The Play tab renders inside the home (.home-1a), whose rings compete with the tab's own.
+const SHEETS = ['src/index.css', 'src/components/MultiplayerLobbyFrame.css', 'src/screens/Home.css', ...SURFACES, ...SHELL].map(read)
 const RULES = SHEETS.flatMap((sheet) => parseRules(sheet)).filter((rule) => !rule.media && !rule.selector.startsWith('@'))
 // The resolver reads neither @supports nor a height query, and no color of these surfaces is in one.
 const PLAIN = RULES.map(({ selector, body }) => `${selector} { ${body} }`).join('\n')
@@ -86,10 +87,12 @@ const MARKUP = `
     <section class="app-card multi-desk-card is-weekend" data-on><button data-ring="weekend league" class="app-btn"></button></section>
     <section class="app-card multi-desk-card is-weekend is-black" data-on><button data-ring="weekend league black" class="app-btn"></button></section>
 
-    <section class="jogar-hero is-desk" data-on><button data-ring="second attempt" class="jogar-hero-retry"></button></section>
-    <div class="app-group" data-on><button data-ring="more of the daily" class="app-row is-link jogar-more-toggle"></button></div>
-    <button data-ring="competition" class="jogar-comp-card" aria-pressed="false"></button>
-    <button data-ring="picked competition" class="jogar-comp-card" aria-pressed="true"></button>
+    <div class="home-1a app-page jogar-page">
+      <section class="jogar-hero is-desk" data-on><button data-ring="second attempt" class="jogar-hero-retry"></button></section>
+      <div class="app-group" data-on><button data-ring="more of the daily" class="app-row is-link jogar-more-toggle"></button></div>
+      <button data-ring="competition" class="jogar-comp-card" aria-pressed="false"></button>
+      <button data-ring="picked competition" class="jogar-comp-card" aria-pressed="true"></button>
+    </div>
     <button data-ring="lobby chat on a desktop" class="multi-desk-chat"></button>
     <div class="app-group" data-on><div class="app-row multi-mine-row">
       <button data-ring="my room" class="multi-mine-open"></button>
@@ -111,6 +114,9 @@ const MARKUP = `
   </header>
   <div class="overlay-sheet"><div class="overlay-sheet-panel" data-on>
     <form class="jogar-code-form"><input data-ring="room code field"></form>
+    <div class="mpl-join-sheet">
+      <form class="mpl-code mpl-join-code"><input data-ring="lobby code input"><button>Entrar</button></form>
+    </div>
     <button data-ring="close of a room sheet" class="room-sheet-close"></button>
     <button data-ring="close of a lobby sheet" class="mpl-sheet-close"></button>
     <div class="mpl-comps is-desk-grid">
@@ -170,10 +176,18 @@ describe('the rings of the app shell, of its tabs and of the draft album', () =>
     }
   })
 
+  // Both yellow and cream pass the contrast check. Check which color wins the cascade.
+  it("use the cream text color for the second attempt", () => {
+    const retry = mount('light').find((element) => element.dataset.ring === 'second attempt')!
+    expect(retry.matches('.home-1a .jogar-hero button')).toBe(true)
+    expect(ringOf(retry).color).toBe('var(--app-on-fill)')
+  })
+
   it('stand clear of the border where the fill is what shows them', () => {
     const rings = Object.fromEntries(mount('light').map((element) => [element.dataset.ring, ringOf(element).offset]))
     // A 3px ring 7px inside the edge leaves the 2px border and 2px of yellow around it.
     expect(rings['skip link']).toBe('-7px')
+    expect(rings['lobby code input']).toBe('-5px')
     expect(rings['pressed option']).toBe('-6px')
   })
 

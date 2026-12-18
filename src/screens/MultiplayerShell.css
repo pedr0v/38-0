@@ -552,6 +552,16 @@ html.app-shell .mpl-join-sheet .mpl-join-code {
   border-color: var(--ink);
 }
 
+/* Show which control has focus. Keep the ring clear of the border and the submit button. */
+html.app-shell .mpl-join-sheet .mpl-join-code input:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: -5px;
+}
+
+html.app-shell .mpl-join-sheet .mpl-join-code:has(> input:focus-visible) {
+  outline: none;
+}
+
 /* The message of the screen (a refused join), read in the sheet right under the code: the toast of
    the page would sit behind the sheet, and a phone keyboard leaves this place on view. */
 html.app-shell .mpl-join-sheet .mpl-join-msg {

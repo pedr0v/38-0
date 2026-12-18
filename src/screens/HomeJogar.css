@@ -206,8 +206,8 @@
   outline-offset: 2px;
 }
 
-/* The cream of the card's text: its green is #19713a in both themes, where the ring token holds 1.6:1 by day. */
-.jogar-hero-retry:focus-visible {
+/* Use the cream text color on green. This selector must beat the yellow ring in Home.css. */
+.home-1a .jogar-hero .jogar-hero-retry:focus-visible {
   outline: 3px solid var(--app-on-fill);
   outline-offset: 2px;
 }

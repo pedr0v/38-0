@@ -640,6 +640,23 @@ describe('clearFocusedControl on the page of the app shell', () => {
     expect(page.control.getBoundingClientRect().bottom).toBe(VIEW - room)
   })
 
+  // The Home's menu, opened from the keyboard, moves the focus to a section still below the window
+  // and brings it to the top with a smooth scrollIntoView. A scroll here would stop it short.
+  it.each([
+    { layout: 'the classic page', shell: false, rail: false, below: SHELL_RING },
+    { layout: 'the classic page', shell: false, rail: false, below: 300 },
+    { layout: 'the desktop rail', shell: true, rail: true, below: 120 },
+  ])('does not scroll for a control $below px below the window on $layout', ({ shell, rail, below }) => {
+    const page = buildShell({ shell, rail })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    page.place(VIEW + below)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
+    expect(page.control.getBoundingClientRect().top).toBe(VIEW + below)
+  })
+
   it('keeps the top of a control taller than the window in view', () => {
     const page = buildShell({ shell: false })
     page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)

@@ -317,7 +317,9 @@ function clearWindowBottom(target: HTMLElement): void {
   if (rect.width <= 0 || rect.height <= 0) return
   const reach = ringReach(target)
   const view = viewOf(page)
-  if (rect.bottom + reach - view.bottom < 1) return
+  // A control wholly below the window is on its way in: a smooth scrollIntoView (the Home's
+  // keyboard menu) is still running, and scrolling here would stop it short.
+  if (rect.bottom + reach - view.bottom < 1 || rect.top - reach >= view.bottom) return
   const room = Math.max(view.heldBottom, Math.ceil(reach))
   const delta = Math.min(rect.bottom - (view.bottom - room), rect.top - reach - view.held)
   if (delta >= 1) scrollAreaBy(page, delta)

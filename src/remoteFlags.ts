@@ -20,8 +20,14 @@
 // - A visitor who opted out of usage statistics asks nothing and keeps no answer: every flag is
 //   off, except the default-on shells.
 // - PostHog bills each request: a device asks at most once in REMOTE_FLAGS_REFRESH_AFTER_MS,
-//   whatever happens in between (a reload, another tab, a sign-in), apart from the bounded
-//   web refresh for a negative answer that predates the 3D rollout.
+//   whatever happens in between (a reload, another tab, a sign-in), unless the flag epoch moved.
+// - The flag epoch (GET /v1/client-flags on mp-api, workers/mp-api/src/clientFlags.ts) is a number
+//   the team moves after changing a flag in PostHog (`npm run flags:bump`). A device reads it at
+//   boot, when the page comes back to the front and every REMOTE_FLAGS_EPOCH_POLL_MS while it is in
+//   front: the same epoch asks PostHog nothing; a new one asks once, at once. Its `off` list turns a
+//   flag off on the device without asking PostHog (the kill switch). A flag that turns off this way,
+//   or in a new answer, leaves its pin at the next safe point of navigation
+//   (releaseRemoteFlagPins) when its registry entry allows it; the rest wait for the next page load.
 // - The exposure of a flag ($feature_flag_called) is owed until the SDK has it: a page that goes
 //   away before its SDK loaded leaves it on the device, and the next page load sends it, once.
 // - Fail-open: nothing here throws into the app.
@@ -38,8 +44,9 @@ import {
   setPosthogBootstrapId,
   setPosthogExtraProperties,
 } from './posthog'
+import { mpApiOrigin } from './mpApiOrigin'
 import { isNativeExperience } from './native'
-import { analyticsEnv, storageGet, storageSet } from './posthogCommon'
+import { storageGet, storageSet } from './posthogCommon'
 import type { PosthogProperties } from './posthogEvents'
 import { flagRegistry, REMOTE_FLAG_KEYS, type RemoteFlagKey } from './flags/registry'
 
@@ -49,6 +56,7 @@ export type RemoteFlagValue = boolean | string
 // v2 (24/11): a new key makes every device ask once now, so a flag turned on in PostHog reaches
 // the players who asked less than REMOTE_FLAGS_REFRESH_AFTER_MS ago (the shells on the site).
 // v3 (07/12): the same, for career_mode and match_3d. The v2 answer left behind is removed.
+// Since the flag epoch, moving it (`npm run flags:bump`) does the same without a new key.
 const STALE_CACHE_KEYS = ['38-0:flags:v2'] as const
 export const REMOTE_FLAGS_CACHE_KEY = '38-0:flags:v3'
 // The PostHog id of this device, copied here when the SDK is ready so the next boot can ask for
@@ -61,6 +69,9 @@ export const REMOTE_FLAGS_OVERRIDE_KEY = '38-0:flags:override:v1'
 // interaction, or seconds after the load), so a page that reloads or closes before that leaves its
 // exposures here, and the next page load sends them. Removed when the visitor opts out.
 export const REMOTE_FLAGS_EXPOSURE_KEY = '38-0:flags:exposure:v1'
+// The last flag epoch this device read: {"v": 1, "epoch": 7, "off": ["match_3d"], "at": <ms>}.
+// Shared by the tabs of the device. Removed when the visitor opts out.
+export const REMOTE_FLAGS_EPOCH_KEY = '38-0:flags:epoch:v1'
 export const NO_ID_DISTINCT_ID = 'no-id'
 
 // A new answer is asked for at boot and when the page comes back to the front, at most this often
@@ -70,37 +81,56 @@ export const REMOTE_FLAGS_REFRESH_AFTER_MS = 12 * 60 * 60_000
 // A request that got no answer is tried again by a later page load, after this long. The page
 // load that sent it does not try again.
 export const REMOTE_FLAGS_RETRY_AFTER_MS = 60 * 60_000
-// The first verified enabled production answer on December 8. Pre-rollout negative
-// answers can be refreshed once during their remaining normal cache lifetime.
-const MATCH_3D_ROLLOUT_AT = Date.UTC(2026, 11, 8, 9, 36)
+// The epoch read by any tab of this device is reused this long.
+export const REMOTE_FLAGS_EPOCH_FRESH_MS = 60_000
+// While the page is in front, the epoch is read again this often.
+export const REMOTE_FLAGS_EPOCH_POLL_MS = 3 * 60_000
+export const REMOTE_FLAGS_EPOCH_PATH = '/v1/client-flags'
 const REQUEST_TIMEOUT_MS = 5000
 const CAREER_BOOT_WAIT_MS = 3000
 const PHONE_QUERY = '(max-width: 640px)'
 const DESKTOP_QUERY = '(min-width: 1024px)'
 
 type Snapshot = Partial<Record<RemoteFlagKey, RemoteFlagValue>>
+type Edge = { epoch: number; off: ReadonlySet<RemoteFlagKey>; at: number }
 
 let loaded = false
 let exposuresResent = false
 let current: Snapshot = {}
+// Flags the kill list wrote `false` over, with no answer of PostHog behind it. A flag that leaves the
+// list stays here, with no value, until an answer asked under the epoch that released it arrives:
+// until then the device is in no arm of the flag, so it sends no exposure and no `$feature/<key>`.
+let forced = new Set<RemoteFlagKey>()
 let overrides: Snapshot = {}
 // When PostHog last answered, and when this device last asked (both kept in the cache).
 let cachedAt = 0
 // Only a fresh Career decision can start its cache lifetime.
 let careerAt = 0
 let askedAt = 0
+// The flag epoch of the last request (null: asked before the device knew one).
+let askedEpoch: number | null = null
 // This page load sent the request of `askedAt`.
 let askedHere = false
 let inFlight: Promise<void> | null = null
+// The last flag epoch this device read (null: none yet, or the route could not be read).
+let edge: Edge | null = null
+let epochInFlight: Promise<void> | null = null
+let epochTriedAt = 0
+let epochTimer: ReturnType<typeof setInterval> | undefined
 let settled = false
 let installed = false
 const pinned = new Map<RemoteFlagKey, RemoteFlagValue | undefined>()
+// Flags pinned while the kill list (or the wait for an answer after it) held them out: their pinned
+// `false` is no answer of PostHog, so it stays out of `$feature/<key>` until the pin leaves.
+const heldOut = new Set<RemoteFlagKey>()
 // The flags this page load already told PostHog about (or had nothing to tell about).
 const exposed = new Set<RemoteFlagKey>()
 // The exposures an earlier page load owed, sent again by this one: a read of the same value in
 // this page load is that same exposure, not a second one.
 const resent = new Map<RemoteFlagKey, RemoteFlagValue>()
 const settleWaiters: (() => void)[] = []
+// Whether the app is at a safe point of navigation now (setRemoteFlagSafePoint).
+let safePoint: (() => boolean) | null = null
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -150,25 +180,87 @@ function readCache(): void {
   if (asked < askedAt) return
   if (asked > askedAt) askedHere = false
   current = cleanSnapshot(cache.flags)
+  forced = offList(cache.forced) as Set<RemoteFlagKey>
   cachedAt = at
   careerAt = timeOf(cache.careerAt)
   askedAt = asked
+  askedEpoch = epochOf(cache.epoch)
+  killOff()
+  adoptEdge()
 }
 
 function writeCache(): void {
-  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({ v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current }))
+  storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({
+    v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current, ...(forced.size > 0 ? { forced: [...forced] } : {}), ...(askedEpoch === null ? {} : { epoch: askedEpoch }),
+  }))
+}
+
+function epochOf(value: unknown): number | null {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null
+}
+
+// The kill list of the epoch, in the answer this device keeps: the inline boot script of
+// index.html reads that answer, so the next page load starts with the flag off too.
+function killOff(): boolean {
+  let changed = false
+  for (const key of edge?.off ?? []) {
+    if (current[key] === false && !forced.has(key)) continue
+    if (current[key] !== false) changed = true
+    current[key] = false
+    forced.add(key)
+  }
+  // Out of the list: the `false` written for it is not an answer, so it goes until one arrives.
+  for (const key of forced) {
+    if (killed(key) || !(key in current)) continue
+    delete current[key]
+    changed = true
+  }
+  return changed
+}
+
+function killed(key: RemoteFlagKey): boolean {
+  return edge?.off.has(key) === true
+}
+
+// A device that asked before it knew an epoch takes the first one it reads as the epoch of that
+// answer: the epoch tells about changes made after it, not before.
+function adoptEdge(): boolean {
+  if (!edge || askedEpoch !== null || askedAt <= 0) return false
+  askedEpoch = edge.epoch
+  return true
+}
+
+// The epoch the tabs of this device share, when it is at least as new as this page's.
+function readEdge(): void {
+  const kept = parseJson(storageGet(REMOTE_FLAGS_EPOCH_KEY))
+  if (!isRecord(kept) || kept.v !== 1) return
+  const epoch = epochOf(kept.epoch)
+  const at = timeOf(kept.at)
+  if (epoch === null || at < (edge?.at ?? 0)) return
+  edge = { epoch, off: offList(kept.off), at }
+}
+
+function offList(raw: unknown): Set<RemoteFlagKey> {
+  const keys = new Set<RemoteFlagKey>()
+  if (!Array.isArray(raw)) return keys
+  for (const key of REMOTE_FLAG_KEYS) if (raw.includes(key)) keys.add(key)
+  return keys
 }
 
 // Every flag back to off, and nothing kept: the visitor opted out of usage statistics.
 function forget(): void {
   current = {}
+  forced = new Set()
   cachedAt = 0
   careerAt = 0
   askedAt = 0
+  askedEpoch = null
   askedHere = false
+  edge = null
   storageSet(REMOTE_FLAGS_CACHE_KEY, null)
   storageSet(REMOTE_FLAGS_ID_KEY, null)
   storageSet(REMOTE_FLAGS_EXPOSURE_KEY, null)
+  storageSet(REMOTE_FLAGS_EPOCH_KEY, null)
 }
 
 function owedExposures(): Snapshot {
@@ -220,7 +312,10 @@ function load(beforeEntry = false): void {
     loaded = true
     for (const key of STALE_CACHE_KEYS) storageSet(key, null)
     if (analyticsOptedOut()) forget()
-    else readCache()
+    else {
+      readEdge()
+      readCache()
+    }
     overrides = cleanSnapshot(parseJson(storageGet(REMOTE_FLAGS_OVERRIDE_KEY)))
   }
   if (!beforeEntry && !exposuresResent) {
@@ -241,6 +336,11 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
   }
   load(beforeEntry)
   if (pinned.has(key)) return pinned.get(key)
+  return freshValueOf(key)
+}
+
+// The value of a flag now, whatever this page load pinned.
+function freshValueOf(key: RemoteFlagKey): RemoteFlagValue | undefined {
   if (key === 'match_3d' && analyticsOptedOut()) return undefined
   if (key === 'career_mode') {
     if (analyticsOptedOut()) return undefined
@@ -265,11 +365,16 @@ function valueOf(key: RemoteFlagKey, beforeEntry = false): RemoteFlagValue | und
 // A page load that sent again what an earlier one owed (resendOwedExposures) already told PostHog
 // this value: its own read adds no second event.
 function read(key: RemoteFlagKey, expose = true, beforeEntry = false): RemoteFlagValue | undefined {
+  const firstRead = !pinned.has(key)
   const value = valueOf(key, beforeEntry)
+  if (firstRead) {
+    if (killed(key) || forced.has(key)) heldOut.add(key)
+    else heldOut.delete(key)
+  }
   pinned.set(key, value)
   if (expose && !exposed.has(key)) {
     exposed.add(key)
-    if (value !== undefined && !(key in overrides) && resent.get(key) !== value) sendExposure(key, value)
+    if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key) && resent.get(key) !== value) sendExposure(key, value)
   }
   return value
 }
@@ -323,12 +428,13 @@ export function remoteFlagVariant(key: RemoteFlagKey): string | null {
 
 // `$feature/<key>` on every PostHog event of a device the project answered about, false included,
 // so a retention or funnel insight splits by flag without joining on the exposure event. A flag
-// forced by the QA override is left out, like its exposure event.
+// forced by the QA override or turned off by the epoch's kill list is left out, like its exposure
+// event: the device is in no arm of the flag.
 function flagEventProperties(): PosthogProperties {
   const properties: PosthogProperties = {}
   for (const key of REMOTE_FLAG_KEYS) {
     const value = valueOf(key)
-    if (value !== undefined && !(key in overrides)) properties[`$feature/${key}`] = value
+    if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key)) properties[`$feature/${key}`] = value
   }
   return properties
 }
@@ -413,7 +519,7 @@ export function remoteFlagsRequest(): FlagsRequest | null {
 // answer (errorsWhileComputingFlags), and every flag when the project is over its flags quota
 // (PostHog then answers with no flags at all, which must not read as "everything off"; it is
 // still an answer, so the device waits the full REMOTE_FLAGS_REFRESH_AFTER_MS before asking again).
-function applyAnswer(payload: unknown, now: number): boolean {
+function applyAnswer(payload: unknown, now: number, sentEpoch: number | null = null): boolean {
   if (!isRecord(payload) || !isRecord(payload.flags) || analyticsOptedOut()) return false
   if (Array.isArray(payload.quotaLimited) && payload.quotaLimited.includes('feature_flags')) {
     cachedAt = now
@@ -440,16 +546,39 @@ function applyAnswer(payload: unknown, now: number): boolean {
   current = partial ? { ...current, ...answered } : answered
   if (!partial || answered.career_mode !== undefined) careerAt = now
   cachedAt = now
+  // Only an answer asked under the epoch that let a flag out of the list says what that flag is.
+  if (sentEpoch !== null && (!edge || sentEpoch >= edge.epoch)) for (const key of [...forced]) if (!killed(key)) forced.delete(key)
+  killOff()
   writeCache()
   return true
 }
 
+// Every epoch check and flags request ends here: a flag they turned off while the app already sits
+// at a safe point leaves its pin now, since no navigation will come before the next match or room.
 function settle(): void {
   settled = true
   for (const resolve of settleWaiters.splice(0)) resolve()
+  releaseAtSafePoint()
 }
 
-async function request(body: FlagsRequest): Promise<void> {
+function releaseAtSafePoint(): void {
+  try {
+    if (safePoint?.() === true) releaseRemoteFlagPins()
+  } catch {
+    // Fail-open: the pins stay until the next safe point.
+  }
+}
+
+/**
+ * The app tells whether it is at a safe point of navigation (no match, draft or room on screen).
+ * A flag turned off while it is there leaves its pin at once (releaseRemoteFlagPins), so the next
+ * match or room reads it off. Null when the app goes away.
+ */
+export function setRemoteFlagSafePoint(isSafe: (() => boolean) | null): void {
+  safePoint = isSafe
+}
+
+async function request(body: FlagsRequest, sentEpoch: number | null): Promise<void> {
   const controller = typeof AbortController === 'function' ? new AbortController() : null
   const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : undefined
   try {
@@ -462,7 +591,7 @@ async function request(body: FlagsRequest): Promise<void> {
       credentials: 'omit',
       signal: controller?.signal,
     })
-    if (response.ok) applyAnswer(await response.json(), Date.now())
+    if (response.ok) applyAnswer(await response.json(), Date.now(), sentEpoch)
   } catch {
     // Offline, blocked, proxy not deployed yet: the last answer (or off) stays.
   } finally {
@@ -470,17 +599,16 @@ async function request(body: FlagsRequest): Promise<void> {
   }
 }
 
-// True when this device may ask now: REMOTE_FLAGS_REFRESH_AFTER_MS after its last request, or
-// REMOTE_FLAGS_RETRY_AFTER_MS after one that got no answer and was sent by an earlier page load.
+// True when this device may ask now: at once when the flag epoch moved since its last request,
+// REMOTE_FLAGS_REFRESH_AFTER_MS after its last request, or REMOTE_FLAGS_RETRY_AFTER_MS after one
+// that got no answer and was sent by an earlier page load.
 function due(now: number): boolean {
   if (askedAt <= 0) return true
+  if (edge && askedEpoch !== null && edge.epoch !== askedEpoch) return true
   if (askedHere) return now - askedAt >= REMOTE_FLAGS_REFRESH_AFTER_MS
   // A time in the future is a clock that was wrong when it was kept.
   if (now < askedAt) return true
-  if (now - askedAt >= (cachedAt >= askedAt ? REMOTE_FLAGS_REFRESH_AFTER_MS : REMOTE_FLAGS_RETRY_AFTER_MS)) return true
-  return now >= MATCH_3D_ROLLOUT_AT && cachedAt > 0 && cachedAt >= askedAt &&
-    cachedAt < MATCH_3D_ROLLOUT_AT && surfaceAllows('match_3d') && analyticsEnv() === 'prod' &&
-    !isOn('match_3d', current.match_3d)
+  return now - askedAt >= (cachedAt >= askedAt ? REMOTE_FLAGS_REFRESH_AFTER_MS : REMOTE_FLAGS_RETRY_AFTER_MS)
 }
 
 /**
@@ -505,6 +633,7 @@ function refreshFlags(beforeEntry: boolean): Promise<void> {
     }
     askedAt = now
     askedHere = true
+    askedEpoch = edge?.epoch ?? askedEpoch
     writeCache()
     // The separate Play graph can only see an early request through the stored timestamp.
     // If storage refuses it, let the app entry own the request so the two graphs cannot both ask.
@@ -517,8 +646,18 @@ function refreshFlags(beforeEntry: boolean): Promise<void> {
         return Promise.resolve()
       }
     }
-    inFlight = request(body).finally(() => {
+    const sentEpoch = askedEpoch
+    inFlight = request(body, sentEpoch).finally(() => {
       inFlight = null
+      // An epoch read while the request was out is covered by it: the request left after the
+      // change that moved the epoch. A request that got no answer keeps its retry time all the same.
+      // Not when a flag let out of the kill list still waits for its answer: this request left before
+      // the epoch that released it was read, so the next one has to ask again.
+      const waiting = [...forced].some(key => !killed(key))
+      if (edge && askedEpoch !== edge.epoch && askedAt === now && !(waiting && (sentEpoch ?? -1) < edge.epoch)) {
+        askedEpoch = edge.epoch
+        writeCache()
+      }
       settle()
     })
     return inFlight
@@ -593,6 +732,85 @@ export function selectCareerAtBoot(): boolean {
   }
 }
 
+async function fetchEdge(): Promise<void> {
+  const controller = typeof AbortController === 'function' ? new AbortController() : null
+  const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : undefined
+  try {
+    // A plain GET with no credentials: no preflight from the app's WebView.
+    const response = await fetch(`${mpApiOrigin()}${REMOTE_FLAGS_EPOCH_PATH}`, {
+      credentials: 'omit', cache: 'no-store', signal: controller?.signal,
+    })
+    if (!response.ok) return
+    const payload: unknown = await response.json()
+    const epoch = isRecord(payload) ? epochOf(payload.epoch) : null
+    if (!isRecord(payload) || epoch === null || analyticsOptedOut()) return
+    edge = { epoch, off: offList(payload.off), at: Date.now() }
+    storageSet(REMOTE_FLAGS_EPOCH_KEY, JSON.stringify({ v: 1, epoch, off: [...edge.off], at: edge.at }))
+    // The kill list and the adopted epoch go into the kept answer too (readCache applies both).
+    readCache()
+    killOff()
+    adoptEdge()
+    if (askedAt > 0 || edge.off.size > 0) writeCache()
+  } catch {
+    // Offline, blocked, route not deployed yet: the last epoch (or none) stays.
+  } finally {
+    if (timer !== undefined) clearTimeout(timer)
+  }
+}
+
+function recent(at: number, now: number): boolean {
+  return at > 0 && at <= now && now - at < REMOTE_FLAGS_EPOCH_FRESH_MS
+}
+
+/**
+ * Reads the flag epoch (at most once in REMOTE_FLAGS_EPOCH_FRESH_MS per device), then asks PostHog
+ * when it is due: at once when the epoch moved since the last request, nothing when it did not.
+ * Only a device that may ask PostHog reads the epoch. Never throws.
+ */
+export function checkFlagEpoch(): Promise<void> {
+  try {
+    load()
+    if (epochInFlight) return epochInFlight
+    if (!posthogKey() || analyticsOptedOut() || typeof fetch !== 'function') return Promise.resolve()
+    const now = Date.now()
+    readEdge()
+    if (recent(edge?.at ?? 0, now) || recent(epochTriedAt, now)) return refreshFlags(false)
+    epochTriedAt = now
+    epochInFlight = fetchEdge()
+      .then(() => refreshFlags(false))
+      .finally(() => { epochInFlight = null })
+    return epochInFlight
+  } catch {
+    return Promise.resolve()
+  }
+}
+
+/**
+ * The safe point of navigation (no match, draft or room on screen): a flag this page load pinned on
+ * that is off now (the epoch's kill list, or a newer answer) leaves its pin, when its registry entry
+ * says `navigation`. The next read gets the new value. Returns the flags it let go.
+ */
+export function releaseRemoteFlagPins(): RemoteFlagKey[] {
+  const released: RemoteFlagKey[] = []
+  try {
+    if (!loaded || analyticsOptedOut()) return released
+    readEdge()
+    readCache()
+    for (const [key, value] of pinned) {
+      if (flagRegistry[key].release !== 'navigation' || key in overrides) continue
+      if (!isOn(key, value) || isOn(key, freshValueOf(key))) continue
+      pinned.delete(key)
+      heldOut.delete(key)
+      exposed.delete(key)
+      resent.delete(key)
+      released.push(key)
+    }
+  } catch {
+    // Fail-open: the pins stay until the next page load.
+  }
+  return released
+}
+
 export function installRemoteFlags(): void {
   try {
     if (installed || typeof window === 'undefined') return
@@ -606,12 +824,19 @@ export function installRemoteFlags(): void {
     // The app asks at once (the answer may arrive before its first screen needs it). The site
     // waits for the load event, like every other analytics request, to stay out of the LCP. Both
     // only when a request is due (refreshRemoteFlags).
-    const start = () => { void refreshRemoteFlags() }
+    // The epoch is read with them, and every REMOTE_FLAGS_EPOCH_POLL_MS while the page is in front.
+    const start = () => {
+      void refreshRemoteFlags()
+      void checkFlagEpoch()
+    }
     if (isNativeExperience() || document.readyState === 'complete') start()
     else window.addEventListener('load', start, { once: true })
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') start()
     })
+    epochTimer = setInterval(() => {
+      if (document.visibilityState !== 'hidden') void checkFlagEpoch()
+    }, REMOTE_FLAGS_EPOCH_POLL_MS)
   } catch {
     // Fail-open: every flag stays off.
   }
@@ -622,15 +847,24 @@ export function resetRemoteFlagsForTests(): void {
   loaded = false
   exposuresResent = false
   current = {}
+  forced = new Set()
   overrides = {}
   cachedAt = 0
   careerAt = 0
   askedAt = 0
+  askedEpoch = null
   askedHere = false
   inFlight = null
+  edge = null
+  epochInFlight = null
+  epochTriedAt = 0
+  if (epochTimer !== undefined) clearInterval(epochTimer)
+  epochTimer = undefined
   settled = false
   installed = false
+  safePoint = null
   pinned.clear()
+  heldOut.clear()
   exposed.clear()
   resent.clear()
   settleWaiters.length = 0

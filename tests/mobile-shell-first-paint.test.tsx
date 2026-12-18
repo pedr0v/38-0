@@ -178,7 +178,8 @@ describe('the boot script of index.html', () => {
     const remoteFlags = await import('../src/remoteFlags')
     remoteFlags.installRemoteFlags()
     await remoteFlags.remoteFlagsReady(5000)
-    expect(fetcher).toHaveBeenCalledTimes(1)
+    // One request to PostHog; the flag epoch of mp-api is read apart.
+    expect(fetcher.mock.calls.filter(([url]) => !url.includes('/v1/client-flags'))).toHaveLength(1)
     expect(localStorage.getItem(keys.CACHE)).not.toBeNull()
 
     for (width of [390, 1440]) {

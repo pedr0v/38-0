@@ -16,7 +16,8 @@
 // Rate limits, per minute: IP_LIMIT 120 per address on the other routes; ROOM_IP_LIMIT 600 per
 // address on the room routes (a room of 64 behind one address asks for 64 tickets and opens 64
 // sockets at once); TICKET_LIMIT 60 tickets per account; CREATE_LIMIT 20 room creates per account
-// (a host keeps one live room; the rest are retries of one create).
+// (a host keeps one live room; the rest are retries of one create); FLAGS_IP_LIMIT 600 per address
+// on GET /v1/client-flags (every device of a shared network reads the epoch).
 //
 // triggers: every minute the cron delivers the deletion queue of the rooms (src/roomDeletions.ts,
 // migration 0255). Unlike the bindings, `triggers` is inherited: it is written once, at the top
@@ -50,6 +51,7 @@
       "ratelimits": [
         { "name": "IP_LIMIT", "namespace_id": "3802", "simple": { "limit": 120, "period": 60 } },
         { "name": "ROOM_IP_LIMIT", "namespace_id": "3812", "simple": { "limit": 600, "period": 60 } },
+        { "name": "FLAGS_IP_LIMIT", "namespace_id": "3842", "simple": { "limit": 600, "period": 60 } },
         { "name": "TICKET_LIMIT", "namespace_id": "3822", "simple": { "limit": 60, "period": 60 } },
         { "name": "CREATE_LIMIT", "namespace_id": "3832", "simple": { "limit": 20, "period": 60 } }
       ],
@@ -64,6 +66,7 @@
       "ratelimits": [
         { "name": "IP_LIMIT", "namespace_id": "3801", "simple": { "limit": 120, "period": 60 } },
         { "name": "ROOM_IP_LIMIT", "namespace_id": "3811", "simple": { "limit": 600, "period": 60 } },
+        { "name": "FLAGS_IP_LIMIT", "namespace_id": "3841", "simple": { "limit": 600, "period": 60 } },
         { "name": "TICKET_LIMIT", "namespace_id": "3821", "simple": { "limit": 60, "period": 60 } },
         { "name": "CREATE_LIMIT", "namespace_id": "3831", "simple": { "limit": 20, "period": 60 } }
       ],

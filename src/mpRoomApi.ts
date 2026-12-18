@@ -15,11 +15,12 @@
 //     legacy function answers for the same refusals, so the screen shows them as it does today.
 // The access token goes only to mp-api, in the Authorization header. Nothing here logs.
 import { isMpRoomCode, mpRoomRuntimeOn } from './mpRoomRoute'
+import { mpApiOrigin } from './mpApiOrigin'
 import { MpRoomFatalError, type MpRoomTicket } from './mpRoomSocket'
 
 export { isMpRoomCode } from './mpRoomRoute'
+export { MP_API_PRODUCTION_ORIGIN, mpApiOrigin } from './mpApiOrigin'
 
-export const MP_API_PRODUCTION_ORIGIN = 'https://mp.38zero.com.br'
 // A create or a ticket without an answer after this long is retried (same request id).
 export const MP_API_REQUEST_TIMEOUT_MS = 8_000
 // Retries of a create or a ticket that failed for a reason that may pass (a network error, 5xx).
@@ -27,14 +28,6 @@ export const MP_API_RETRY_DELAYS_MS: readonly number[] = [500, 1_500]
 
 // workers/mp-api/src/roomCreate.ts: the legacy rule for a request id.
 const CLIENT_REQUEST_ID = /^[a-z0-9:_-]{8,96}$/
-
-// The origin of mp-api: VITE_MP_API_URL (staging, a local run), else production. Only https, or
-// http on the local machine.
-export function mpApiOrigin(configured: string | undefined = import.meta.env.VITE_MP_API_URL): string {
-  const value = configured?.trim().replace(/\/+$/, '')
-  if (value && (/^https:\/\/[a-z0-9.-]+(:\d{1,5})?$/i.test(value) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/i.test(value))) return value
-  return MP_API_PRODUCTION_ORIGIN
-}
 
 export function mpRoomSocketUrl(code: string, origin = mpApiOrigin()): string {
   return `${origin.replace(/^http/i, 'ws')}/v1/rooms/${encodeURIComponent(code)}/ws`

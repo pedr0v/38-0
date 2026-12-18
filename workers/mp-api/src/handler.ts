@@ -2,7 +2,8 @@
 // (index.ts) adds the RPC entrypoint the rooms call; this module holds no `cloudflare:workers`
 // import, so the Node tests load it.
 //
-// /v1/probe tells the release gate which build and engine the deploy speaks. /v1/whoami answers who
+// /v1/probe tells the release gate which build and engine the deploy speaks. /v1/client-flags is
+// the flag epoch of the client (clientFlags.ts), public and answered from KV. /v1/whoami answers who
 // the bearer token belongs to, which is how staging proves the local JWT check against real
 // Supabase tokens. /v1/rankings/season(/me) are the first routes of the read API (rankings.ts),
 // behind the flag MP_READ_API. /v1/rooms/<CODE>/ticket and /v1/rooms/<CODE>/ws are the room routes
@@ -13,6 +14,7 @@
 // Logs are JSON with the route, the status and the latency. Never a token, a ticket, a header, a
 // user id, a room code, a body or a query string.
 import { authFailureStatus, bearerToken, verifySupabaseJwt } from './auth.ts'
+import { readClientFlags } from './clientFlags.ts'
 import type { Env } from './env.ts'
 import { errorJson, json, preflight } from './http.ts'
 import { probeBody } from './probe.ts'
@@ -25,10 +27,11 @@ import { limited } from './limits.ts'
 
 export type HandlerDeps = RoomCreateDeps
 
-type Route = 'probe' | 'whoami' | 'season' | 'season-me' | 'room-create' | RoomListRoute | RoomRoute | 'not-found'
+type Route = 'probe' | 'client-flags' | 'whoami' | 'season' | 'season-me' | 'room-create' | RoomListRoute | RoomRoute | 'not-found'
 
 function routeOf(pathname: string): { name: Route; roomCode: string | null } {
   if (pathname === '/v1/probe') return { name: 'probe', roomCode: null }
+  if (pathname === '/v1/client-flags') return { name: 'client-flags', roomCode: null }
   if (pathname === '/v1/whoami') return { name: 'whoami', roomCode: null }
   if (pathname === '/v1/rankings/season') return { name: 'season', roomCode: null }
   if (pathname === '/v1/rankings/season/me') return { name: 'season-me', roomCode: null }
@@ -47,6 +50,13 @@ async function route(request: Request, env: Env, deps: HandlerDeps, name: Route,
   if (request.method !== method) return errorJson(request, env, 'method-not-allowed', 405, { Allow: `${method}, OPTIONS` })
 
   if (name === 'probe') return json(request, env, probeBody(url, env, now))
+  // The kill switch of the client's flags keeps working when mp-api itself is switched off.
+  if (name === 'client-flags') {
+    // A limit of its own: devices behind one carrier NAT or school network read the epoch too, and
+    // that must not spend the IP_LIMIT budget of whoami and the rankings.
+    if (await limited(env.FLAGS_IP_LIMIT, request.headers.get('cf-connecting-ip'))) return errorJson(request, env, 'rate-limited', 429, { 'Retry-After': '60' })
+    return json(request, env, await readClientFlags(env, now))
+  }
 
   if (env.MP_API_DISABLED === '1') return errorJson(request, env, 'mp-api-disabled', 503)
   if (name === 'room-ticket' || name === 'room-ws') {

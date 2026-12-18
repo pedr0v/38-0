@@ -45,6 +45,8 @@ export interface Env {
   MP_TICKET_SECRET?: string
   /** Rate limit of the room routes (ticket and WebSocket), keyed by client IP. */
   ROOM_IP_LIMIT?: RateLimit
+  /** Rate limit of GET /v1/client-flags, keyed by client IP (apart from IP_LIMIT). */
+  FLAGS_IP_LIMIT?: RateLimit
   /** Rate limit of the ticket route, keyed by account. */
   TICKET_LIMIT?: RateLimit
   /** Rate limit of the create route (`POST /v1/rooms`), keyed by account. */

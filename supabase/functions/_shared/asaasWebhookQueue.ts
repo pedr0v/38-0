@@ -13,12 +13,14 @@
 //   again to confirm.
 // - `checkAsaasWebhookQueue` (woovi-reconcile, every few minutes): one read; an interrupted or
 //   missing queue is logged as an error, so it shows in the logs the same day.
-// - `asaasWebhookFailureAnswered` and `boundedFetch` (asaas-webhook): an event that keeps failing is
-//   answered, with its failures counted on a row, before its retries can interrupt the queue, and the
-//   webhook's own calls to Asaas stop in time to answer within those 10 s.
+// - `asaasWebhookFailureAnswered`, `boundedFetch`, `deadlineFetch` and `answerBy` (asaas-webhook): an
+//   event that keeps failing is answered, with its failures counted on a row, before its retries can
+//   interrupt the queue, and each delivery is answered within those 10 s: its calls to Asaas and to
+//   the database stop in time, and an answer leaves by the deadline whatever is still running.
 //
 // Nothing that names anyone or anything leaves this module: no address, e-mail, token or id of a
 // webhook, only its state and its event names.
+import { keepAlive } from './background.ts'
 import type { RailDeps } from './membershipRails.ts'
 
 type Row = Record<string, unknown>
@@ -293,4 +295,40 @@ export function boundedFetch(deadline: number, perCallMs: number, request: typeo
   return ((input: RequestInfo | URL, init?: RequestInit) => request(input, {
     ...init, signal: AbortSignal.timeout(Math.max(1, Math.min(perCallMs, deadline - Date.now()))),
   })) as typeof fetch
+}
+
+/** Stop new database calls at the deadline. Supabase skips retries on AbortError. */
+export function deadlineFetch(deadline: number, request: typeof fetch = fetch): typeof fetch {
+  return (async (input: RequestInfo | URL, init?: RequestInit) => {
+    const left = deadline - Date.now()
+    if (left <= 0) throw new DOMException('the delivery is out of time', 'AbortError')
+    const timeout = AbortSignal.timeout(left)
+    try {
+      return await request(input, { ...init, signal: init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout })
+    } catch (error) {
+      if (timeout.aborted) throw new DOMException('the delivery is out of time', 'AbortError')
+      throw error
+    }
+  }) as typeof fetch
+}
+
+/** Return a timeout if the timer wins or the runtime schedules the timer too late. */
+export async function answerBy(
+  work: Promise<Response>, deadline: number, late: () => Response,
+  afterSuccess?: () => Promise<void> | undefined,
+): Promise<Response> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<void>((resolve) => {
+    timer = setTimeout(resolve, Math.max(0, deadline - Date.now()))
+  })
+  try {
+    const response = await Promise.race([work, timeout])
+    if (!response || Date.now() >= deadline) return late()
+    // A late write can still commit. Send the marker only after we select a successful response.
+    const marker = response.ok ? afterSuccess?.() : undefined
+    if (marker) keepAlive(marker)
+    return response
+  } finally {
+    clearTimeout(timer)
+  }
 }

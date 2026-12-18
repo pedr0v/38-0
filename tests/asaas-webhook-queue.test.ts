@@ -9,6 +9,7 @@
 //
 // The functions are the real ones; Asaas and the database are fakes (behind the real supabase-js
 // client in the tests of a slow database).
+import { readFileSync } from 'node:fs'
 import * as supabaseJs from '@supabase/supabase-js'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
@@ -564,9 +565,64 @@ describe('asaas-webhook: no answer holds the queue', () => {
       expect(line).toContain('"event":"PAYMENT_CONFIRMED","eventId":"evt_confirmed_1","reason":"Error"')
       for (const leak of ['violates', 'connection terminated', 'pay_1', 'cus_1', USER, ...SECRETS]) expect(line, leak).not.toContain(leak)
     }
-    expect(lines[4]).toContain('"write":"Error"')
+    expect(lines[4]).toContain('"write":"Error","code":"08006"')
     // The row keeps the message, for the person who reconciles it.
     expect(old.failed('evt_confirmed_1')?.error).toContain('private name violates check constraint')
+  })
+
+  it('logs the Postgres code of a failure row that cannot be read or written, and none of the database\'s text', async () => {
+    const { error } = quiet()
+    for (const broken of [{ attemptWriteError: 'private name connection terminated' }, { failureReadError: 'private name connection terminated' }]) {
+      error.mockClear()
+      await webhook(database({ grantError: 'could not serialize access', ...broken }))(confirmed(brasilia(Date.now())))
+      const line = logged(error).split('\n').find((entry) => entry.includes('failure row was not written'))
+      expect(line, Object.keys(broken)[0]).toContain('"write":"Error","code":"08006"')
+      for (const leak of ['private name', 'connection terminated', 'billing-attempt-write-failed', 'webhook-failure-read-failed'])
+        expect(line, `${Object.keys(broken)[0]} ${leak}`).not.toContain(leak)
+    }
+    // A write that fails for another reason (the deadline) logs no code.
+    expect(logged(error)).not.toMatch(/"code":"(?![0-9A-Z]{5}"|unknown")/)
+  })
+
+  it('logs the lookups that fail by error name only, and a payment or checkout with no user by its ids, status and billing type', async () => {
+    const { warn } = quiet()
+    const warned = () => warn.mock.calls.map((args) => args.map(String).join(' '))
+    vi.stubGlobal('fetch', asaas([]).fetchImpl)
+    const leaks = ['private name', 'private description', 'cus_1', 'asaas-payment-list-http', 'billing-user-lookup-failed', '57014', ...SECRETS]
+
+    // No user: the payment is named by its id, status and billing type, never by its customer or description.
+    await webhook(database())(confirmed(brasilia(Date.now()), { externalReference: undefined, description: 'private description' }))
+    expect(warned().filter((line) => line.startsWith('[asaas-webhook] no user for payment'))).toEqual([
+      '[asaas-webhook] no user for payment {"event":"PAYMENT_CONFIRMED","eventId":"evt_confirmed_1","paymentId":"pay_1","status":"CONFIRMED","billingType":"CREDIT_CARD"}',
+    ])
+
+    // A user lookup that fails.
+    await webhook(database({ lookupError: 'private name statement timeout' }))(confirmed(brasilia(Date.now()), { externalReference: undefined }))
+    // Asaas' payment list answers an error, for a subscription payment and for a paid checkout.
+    await webhook(database())(confirmed(brasilia(Date.now()), { subscription: 'sub_1' }))
+    await webhook(database())({
+      id: 'evt_checkout_4', event: 'CHECKOUT_PAID', dateCreated: brasilia(Date.now()),
+      checkout: { id: 'chk_4', customer: 'cus_1', status: 'PAID', customerData: { name: 'private name', email: 'owner@example.invalid' } },
+    })
+    expect(warned()).toContain('[asaas-webhook] no user for checkout {"event":"CHECKOUT_PAID","eventId":"evt_checkout_4","checkoutId":"chk_4","status":"PAID"}')
+    for (const line of [
+      '[asaas-webhook] billing user lookup failed Error',
+      '[asaas-webhook] initial payment lookup failed; granting confirmed payment Error',
+      '[asaas-webhook] checkout payment list failed Error',
+    ]) expect(warned()).toContain(line)
+    for (const line of warned().filter((entry) => entry.startsWith('[asaas-webhook]')))
+      for (const leak of leaks) expect(line, leak).not.toContain(leak)
+  })
+
+  it('logs no error\'s text and no whole payment anywhere in asaas-webhook', () => {
+    const source = readFileSync(new URL('../supabase/functions/asaas-webhook/index.ts', import.meta.url), 'utf8')
+    const logs = source.match(/console\.(?:log|warn|error)\([\s\S]*?\)\)?\n/g) ?? []
+    expect(logs.length).toBeGreaterThan(10)
+    for (const call of logs) {
+      expect(call).not.toMatch(/String\((?:e|error|err|writeError)\)/)
+      expect(call).not.toMatch(/JSON\.stringify\((?:p|c|payment|checkout|body|error|e)\)/)
+      expect(call).not.toMatch(/\.message\b/)
+    }
   })
 
   it('fails an old event when only the write of its 3rd failure fails', async () => {

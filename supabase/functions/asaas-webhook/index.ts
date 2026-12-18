@@ -60,6 +60,14 @@ function errorName(error: unknown): string {
   return error instanceof Error ? error.name : 'unknown-error'
 }
 
+/** The Postgres code a failure-row read or write carries in its message (`…-failed:<code>`), and nothing else of it. */
+function failureRowCode(error: unknown): string | undefined {
+  const match = error instanceof Error
+    ? /^(?:billing-attempt-write|webhook-failure-read)-failed:([0-9A-Z]{5}|unknown)$/.exec(error.message)
+    : null
+  return match?.[1]
+}
+
 /** The database client of one delivery: its calls stop at the delivery's deadline (none: no deadline). */
 function deliveryDb(deadline?: number) {
   return asBillingDbClient(createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
@@ -161,7 +169,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     }, STRICT_USER_LOOKUP)
   } catch (e) {
     // The grant paths look the user up again and fail the event if it fails again.
-    console.warn('[asaas-webhook] billing user lookup failed', String(e))
+    console.warn('[asaas-webhook] billing user lookup failed', errorName(e))
   }
   try {
     auditPlan = await resolveBillingPlan(db, 'asaas', {
@@ -171,7 +179,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       amount: auditAmount,
     })
   } catch (e) {
-    console.warn('[asaas-webhook] billing event lookup failed', String(e))
+    console.warn('[asaas-webhook] billing event lookup failed', errorName(e))
   }
   const audit = {
     attempt_key: attemptKey,
@@ -281,7 +289,10 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       }, STRICT_USER_LOOKUP)
       if (!userId) {
         await recordBillingAttempt(db, 'asaas', audit)
-        console.warn('[asaas-webhook] no user for payment', JSON.stringify(p))
+        // Only fields that name no one: the payment object also carries the customer, description and externalReference.
+        console.warn('[asaas-webhook] no user for payment', JSON.stringify({
+          event, eventId: body.id ?? null, paymentId: paymentId ?? null, status: text(p.status) ?? null, billingType: text(p.billingType) ?? null,
+        }))
         return new Response('no user', { status: 200 })
       }
       let initialPaymentId = paymentId
@@ -291,7 +302,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
           const payments = await listAsaasPayments(ASAAS_KEY ?? '', { subscription }, boundedFetch(deadline, ASAAS_LIST_PAGE_MS))
           initialPaymentId = text(firstAsaasPayment(payments)?.id)
         } catch (error) {
-          console.warn('[asaas-webhook] initial payment lookup failed; granting confirmed payment', String(error))
+          console.warn('[asaas-webhook] initial payment lookup failed; granting confirmed payment', errorName(error))
         }
       }
       // Each renewal has its own payment ID, even when it retains checkoutSession.
@@ -314,7 +325,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     try {
       checkoutPayments = await listAsaasPayments(ASAAS_KEY ?? '', { checkoutSession }, boundedFetch(deadline, ASAAS_LIST_PAGE_MS))
     } catch (error) {
-      console.warn('[asaas-webhook] checkout payment list failed', String(error))
+      console.warn('[asaas-webhook] checkout payment list failed', errorName(error))
     }
     const initialPayment = firstAsaasPayment(checkoutPayments)
     const payment = initialPayment
@@ -348,7 +359,8 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     }, STRICT_USER_LOOKUP)
     if (!userId) {
       await recordBillingAttempt(db, 'asaas', audit)
-      console.warn('[asaas-webhook] no user for checkout', JSON.stringify(checkout))
+      // The checkout object can carry the buyer's customerData: name it by its id and status only.
+      console.warn('[asaas-webhook] no user for checkout', JSON.stringify({ event, eventId: body.id ?? null, checkoutId: checkoutSession, status: text(checkout?.status) ?? null }))
       return new Response('no user', { status: 200 })
     }
     if (paymentId && payment && asaasPaid(payment)) {
@@ -408,7 +420,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       ({ failures, answered } = await countFailure(String(e).slice(0, 300)))
     } catch (writeError) {
       console.error('[asaas-webhook] grant failed and its failure row was not written; Asaas will retry', JSON.stringify({
-        ...logged, write: errorName(writeError),
+        ...logged, write: errorName(writeError), code: failureRowCode(writeError),
       }))
       return new Response('db error', { status: 500 })
     }

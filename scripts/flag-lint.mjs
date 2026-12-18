@@ -23,8 +23,11 @@ const metadataSpellings = ['', '.ts', '.js', '.mts', '.mjs', '.tsx', '.jsx']
 
 const resolveFrom = (dir, spec) => spec.startsWith('/') ? path.join(root, spec) : path.resolve(dir, spec)
 const isPath = spec => spec.startsWith('.') || spec.startsWith('/')
-// Vite loads the same file behind ?raw, ?url and every other query.
-const withoutQuery = spec => spec.split('?')[0]
+// Vite loads the same file behind ?raw, ?url, any other query and a #fragment.
+const withoutQuery = spec => spec.split(/[?#]/)[0]
+// macOS and Windows resolve ./flags/Metadata to the same file.
+const samePath = (a, b) => a.toLowerCase() === b.toLowerCase()
+const globMatches = (file, pattern) => path.matchesGlob(file.toLowerCase(), pattern.toLowerCase())
 
 function staticSpecifier(node) {
   if (node?.type === 'Literal' && typeof node.value === 'string') return { spec: node.value }
@@ -53,21 +56,26 @@ export const metadataImportRule = {
       if (!isPath(target)) return
       const resolved = resolveFrom(dir, target)
       const reaches = found.glob
-        ? metadataSpellings.some(file => path.matchesGlob(file, resolved))
-        : metadataSpellings.includes(resolved)
+        ? metadataSpellings.some(file => globMatches(file, resolved))
+        : metadataSpellings.some(file => samePath(file, resolved))
       if (reaches) context.report({ node, messageId: 'bundle' })
     }
 
     const checkGlob = (node, [patterns, options]) => {
       const list = patterns?.type === 'ArrayExpression' ? patterns.elements : [patterns]
       const specs = list.map(staticSpecifier)
+      // Options lint cannot read (a variable, a call, a spread) may set base to src/flags.
+      const opaqueOptions = options && (options.type !== 'ObjectExpression'
+        || options.properties.some(property => property.type !== 'Property' || property.computed))
       const baseProperty = options?.type === 'ObjectExpression'
         ? options.properties.find(property => property.key?.name === 'base' || property.key?.value === 'base')
         : undefined
       const base = baseProperty ? staticSpecifier(baseProperty.value) : { spec: '.' }
-      if (specs.some(found => !found?.spec) || !base?.spec) return context.report({ node, messageId: 'unknown' })
+      if (opaqueOptions || specs.some(found => !found?.spec) || !base?.spec) {
+        return context.report({ node, messageId: 'unknown' })
+      }
       const baseDir = resolveFrom(dir, base.spec)
-      const matches = pattern => path.matchesGlob(metadataFile, resolveFrom(baseDir, pattern))
+      const matches = pattern => globMatches(metadataFile, resolveFrom(baseDir, pattern))
       const positive = specs.map(found => found.spec).filter(spec => !spec.startsWith('!'))
       const negative = specs.map(found => found.spec.slice(1)).filter((_, i) => specs[i].spec.startsWith('!'))
       if (positive.some(matches) && !negative.some(matches)) context.report({ node, messageId: 'bundle' })

@@ -60,6 +60,15 @@ describe('remote flag registry', () => {
     ['src/flag-consumer.ts', "import.meta.glob(['./flags/*.ts', '!./flags/registry.ts'])"],
     ['src/flag-consumer.ts', "const pattern = './flags/*.ts'; import.meta.glob(pattern)"],
     ['src/flag-consumer.ts', "const base = './flags'; import.meta.glob('./*.ts', { base })"],
+    ['src/flag-consumer.ts', "import raw from './flags/metadata.ts#raw'; console.log(raw)"],
+    ['src/flag-consumer.ts', "await import('./flags/metadata#x')"],
+    ['src/flags/consumer.ts', "export * from './metadata.ts?raw#x'"],
+    ['src/flag-consumer.ts', "import { flagMetadata } from './flags/Metadata'; console.log(flagMetadata)"],
+    ['src/flags/consumer.ts', "await import('./METADATA.TS')"],
+    ['src/data/consumer.ts', "import.meta.glob('../Flags/*.ts')"],
+    ['src/flag-consumer.ts', "const options = { base: './flags' }; import.meta.glob('./*.ts', options)"],
+    ['src/flag-consumer.ts', "const extra = { base: './flags' }; import.meta.glob('./*.ts', { eager: true, ...extra })"],
+    ['src/flag-consumer.ts', "const key = 'base'; import.meta.glob('./*.ts', { [key]: './flags' })"],
   ])('keeps flag metadata out of the client bundle in %s: %s', async (filePath, source) => {
     expect(await lint(source, filePath)).toContainEqual(expect.stringContaining('out of the client bundle'))
   })
@@ -85,6 +94,7 @@ describe('remote flag registry', () => {
     ].join('\n'), 'src/data/consumer.ts')).toEqual([])
     expect(await lint("import.meta.glob(['./flags/*.ts', '!./flags/metadata.ts'])")).toEqual([])
     expect(await lint("import.meta.glob('./*.json', { base: './data' })")).toEqual([])
+    expect(await lint("import raw from './flags/registry.ts#raw'; console.log(raw)")).toEqual([])
   })
 
   it('allows the removal day in UTC and rejects impossible and past dates', () => {

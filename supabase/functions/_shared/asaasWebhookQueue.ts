@@ -13,7 +13,7 @@
 //   again to confirm.
 // - `checkAsaasWebhookQueue` (woovi-reconcile, every few minutes): one read; an interrupted or
 //   missing queue is logged as an error, so it shows in the logs the same day.
-// - `asaasWebhookFailureAnswered`, `boundedFetch`, `deadlineFetch` and `answerBy` (asaas-webhook): an
+// - `asaasWebhookFailureAnswered`, `boundedFetch`, `deadlineFetch`, `answerBy` and `settleBy` (asaas-webhook): an
 //   event that keeps failing is answered, with its failures counted on a row, before its retries can
 //   interrupt the queue, and each delivery is answered within those 10 s: its calls to Asaas and to
 //   the database stop in time, and an answer leaves by the deadline whatever is still running.
@@ -328,6 +328,22 @@ export async function answerBy(
     const marker = response.ok ? afterSuccess?.() : undefined
     if (marker) keepAlive(marker)
     return response
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/**
+ * Wait for `work` until `deadline`: 'done' once it resolved, 'timeout' when the deadline came
+ * first (the work is not stopped). A failure of the work before the deadline rejects.
+ */
+export async function settleBy(work: Promise<unknown>, deadline: number): Promise<'done' | 'timeout'> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<'timeout'>((resolve) => {
+    timer = setTimeout(() => resolve('timeout'), Math.max(0, deadline - Date.now()))
+  })
+  try {
+    return await Promise.race([work.then(() => 'done' as const), timeout])
   } finally {
     clearTimeout(timer)
   }

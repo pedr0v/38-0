@@ -44,7 +44,14 @@ import {
   otherOpenCardCheckout,
 } from '../_shared/cardCheckouts.ts'
 import { checkoutIneligibility } from '../_shared/checkoutEligibility.ts'
-import { TRIAL_DAYS, TRIAL_PLAN_KEYS, TRIAL_REFUSAL_CODES, TRIAL_SWEEP_KEY, TRIAL_SWEEP_PENDING } from '../_shared/memberTrial.ts'
+import {
+  asaasTrialItem,
+  TRIAL_DAYS,
+  TRIAL_PLAN_KEYS,
+  TRIAL_REFUSAL_CODES,
+  TRIAL_SWEEP_KEY,
+  TRIAL_SWEEP_PENDING,
+} from '../_shared/memberTrial.ts'
 import { isLifetimeUntil } from '../_shared/membership.ts'
 import { recordBillingAttempt } from '../_shared/membership.ts'
 import { heldStripeCustomer, railDepsFromEnv } from '../_shared/membershipRails.ts'
@@ -95,18 +102,6 @@ function asaasDate(date = new Date()): string {
 
 function text(v: unknown): string | undefined {
   return typeof v === 'string' && v.trim() ? v : undefined
-}
-
-/**
- * The Asaas item of a trial checkout says the trial first: the page shows the full price and "Pagar".
- * `firstDue` is YYYY-MM-DD. Asaas takes at most 30 characters of name and 150 of description.
- */
-function trialItem(itemDescription: string, firstDue: string): { name: string; description: string } {
-  const [year, month, day] = firstDue.split('-')
-  return {
-    name: `Membro 38-0 · ${TRIAL_DAYS} dias grátis`,
-    description: `${TRIAL_DAYS} dias grátis, 1ª cobrança em ${day}/${month}/${year}. ${itemDescription}`,
-  }
 }
 
 /** How the promo card plans open their charge (secret ASAAS_PROMO_INVOICE, see the top of the file). */
@@ -431,7 +426,7 @@ Deno.serve(async (req) => {
       minutesToExpire: 60,
       callback: { successUrl: `${safeOrigin}/?paid=1`, cancelUrl: `${safeOrigin}/?paid=0` },
       items: [{
-        ...(trial ? trialItem(plan.itemDescription, trial.firstDue) : {
+        ...(trial ? asaasTrialItem(plan.itemDescription, trial.firstDue) : {
           name: plan.tier === 'patron' ? 'Patrono 38-0' : 'Membro 38-0',
           description: plan.itemDescription,
         }),

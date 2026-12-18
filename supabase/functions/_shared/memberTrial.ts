@@ -26,6 +26,19 @@ export const TRIAL_PLAN_KEYS: readonly string[] = ['card']
 export const TRIAL_PROMO_KEY = 'trial-7d'
 
 /**
+ * The Asaas item of a trial checkout (asaas-checkout) says the trial first: the page shows the full
+ * price and "Pagar". `firstDue` is YYYY-MM-DD. Asaas takes at most 30 characters of name and 150 of
+ * description (tests/asaas-trial-item.test.ts).
+ */
+export function asaasTrialItem(itemDescription: string, firstDue: string): { name: string; description: string } {
+  const [year, month, day] = firstDue.split('-')
+  return {
+    name: `Membro 38-0 · ${TRIAL_DAYS} dias grátis`,
+    description: `${TRIAL_DAYS} dias grátis, 1ª cobrança em ${day}/${month}/${year}. ${itemDescription}`,
+  }
+}
+
+/**
  * The refusals of the database (`membership_trial_checkout`, `start_membership_trial`), raised as
  * the message of the error. Each one is the account's or the window's state, not a server fault.
  */

@@ -2061,6 +2061,56 @@ describe('flag epoch', () => {
     }
   })
 
+  it('on the site, a load event later than FIRST_EPOCH_HOLD_MS still holds an event captured before it, and the first epoch kills the flag', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    vi.setSystemTime(now)
+    Object.defineProperty(document, 'readyState', { value: 'loading', configurable: true })
+    try {
+      edgeReply = () => edgeWith(1, ['match_3d'])
+      cache({ match_3d: true }, now - HOUR)
+      stubFetch()
+      const page = await modules()
+      page.flags.installRemoteFlags()
+      await page.load()
+      expect(page.flags.remoteFlag('match_3d')).toBe(true)
+      vi.advanceTimersByTime(page.flags.FIRST_EPOCH_HOLD_MS + 500)
+      page.posthog.capturePosthog('screen_view', {})
+      expect(captured(page.ph, 'screen_view')[0]).not.toHaveProperty('$feature/match_3d')
+      expect(captured(page.ph, '$feature_flag_called')).toEqual([])
+      window.dispatchEvent(new Event('load'))
+      await settle()
+      expect(edgeFetch).toHaveBeenCalledTimes(1)
+      page.posthog.capturePosthog('screen_view', {})
+      expect(captured(page.ph, 'screen_view')[1]).not.toHaveProperty('$feature/match_3d')
+      expect(captured(page.ph, '$feature_flag_called')).toEqual([])
+    } finally {
+      Reflect.deleteProperty(document, 'readyState')
+    }
+  })
+
+  it('on the site, a new device whose load event never comes stops holding after FIRST_EPOCH_LOAD_WAIT_MS (fail open)', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    vi.setSystemTime(now)
+    Object.defineProperty(document, 'readyState', { value: 'loading', configurable: true })
+    try {
+      cache({ match_3d: true }, now - HOUR)
+      stubFetch()
+      const page = await modules()
+      page.flags.installRemoteFlags()
+      await page.load()
+      expect(page.flags.remoteFlag('match_3d')).toBe(true)
+      vi.advanceTimersByTime(page.flags.FIRST_EPOCH_LOAD_WAIT_MS - 1)
+      expect(captured(page.ph, '$feature_flag_called')).toEqual([])
+      vi.advanceTimersByTime(1)
+      expect(edgeFetch).not.toHaveBeenCalled()
+      page.posthog.capturePosthog('screen_view', {})
+      expect(captured(page.ph, 'screen_view')[0]).toMatchObject({ '$feature/match_3d': true })
+      expect(captured(page.ph, '$feature_flag_called').map(event => event.$feature_flag)).toEqual(['match_3d'])
+    } finally {
+      Reflect.deleteProperty(document, 'readyState')
+    }
+  })
+
   it('a device that already read an epoch does not hold: the first read is exposed at once', async () => {
     localStorage.setItem(EPOCH_KEY, JSON.stringify({ v: 1, epoch: 3, off: [], at: now - HOUR }))
     cacheAtEpoch({ match_3d: true }, 3)

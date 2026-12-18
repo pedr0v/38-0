@@ -31,8 +31,9 @@
 // - The exposure of a flag ($feature_flag_called) is owed until the SDK has it: a page that goes
 //   away before its SDK loaded leaves it on the device, and the next page load sends it, once.
 // - A device that never read an epoch does not know the kill list: until its first epoch read
-//   ends, or for at most FIRST_EPOCH_HOLD_MS, its events carry no `$feature/<key>` and the exposures
-//   of the flags it reads wait. The screens read their values at once all the same.
+//   ends, or for at most FIRST_EPOCH_HOLD_MS after that read starts (FIRST_EPOCH_LOAD_WAIT_MS when
+//   the site's load event never comes), its events carry no `$feature/<key>` and the exposures of
+//   the flags it reads wait. The screens read their values at once all the same.
 // - Fail-open: nothing here throws into the app.
 
 import {
@@ -92,6 +93,9 @@ export const REMOTE_FLAGS_EPOCH_PATH = '/v1/client-flags'
 // The longest a device with no epoch holds `$feature/<key>` and its exposures for its first epoch
 // read: the hold fails open after it.
 export const FIRST_EPOCH_HOLD_MS = 3000
+// The site starts that read at the load event, which can come late: until then the hold lasts at
+// most this long, and FIRST_EPOCH_HOLD_MS starts over when the read starts.
+export const FIRST_EPOCH_LOAD_WAIT_MS = 10_000
 const REQUEST_TIMEOUT_MS = 5000
 const CAREER_BOOT_WAIT_MS = 3000
 const PHONE_QUERY = '(max-width: 640px)'
@@ -411,10 +415,10 @@ function holdOutIfKilled(key: RemoteFlagKey): void {
 // A device with no epoch, at install: it reads its first one now (the app) or after the load event
 // (the site), and a PostHog answer may arrive before it. Until then nothing about the flags goes to
 // PostHog, so a flag the kill list turns off is never reported with the value of that answer.
-function holdForFirstEpoch(): void {
+function holdForFirstEpoch(readsNow: boolean): void {
   if (edge || !posthogConfigured() || analyticsOptedOut() || typeof fetch !== 'function') return
   holding = true
-  holdTimer = setTimeout(endFirstEpochHold, FIRST_EPOCH_HOLD_MS)
+  holdTimer = setTimeout(endFirstEpochHold, readsNow ? FIRST_EPOCH_HOLD_MS : FIRST_EPOCH_LOAD_WAIT_MS)
 }
 
 // The first epoch read ended (read, failed or timed out): a flag read while holding that the kill
@@ -832,8 +836,8 @@ export function checkFlagEpoch(): Promise<void> {
     if (recent(edge?.at ?? 0, now) || recent(epochTriedAt, now)) return refreshFlags(false)
     epochTriedAt = now
     // The first epoch read gets the whole hold, whenever it starts.
-    if (holding && holdTimer !== undefined) {
-      clearTimeout(holdTimer)
+    if (holding) {
+      if (holdTimer !== undefined) clearTimeout(holdTimer)
       holdTimer = setTimeout(endFirstEpochHold, FIRST_EPOCH_HOLD_MS)
     }
     epochInFlight = fetchEdge()
@@ -886,7 +890,8 @@ export function installRemoteFlags(): void {
     setPosthogExtraProperties(flagEventProperties)
     // The hold starts before what an earlier page load owed is sent again, so that waits too.
     load(true)
-    holdForFirstEpoch()
+    const readsNow = isNativeExperience() || document.readyState === 'complete'
+    holdForFirstEpoch(readsNow)
     load()
     // A new device: the id made for its first request is the one its SDK starts with.
     setPosthogBootstrapId(() => (analyticsOptedOut() ? null : storageGet(REMOTE_FLAGS_ID_KEY)))
@@ -899,7 +904,7 @@ export function installRemoteFlags(): void {
       void refreshRemoteFlags()
       void checkFlagEpoch()
     }
-    if (isNativeExperience() || document.readyState === 'complete') start()
+    if (readsNow) start()
     else window.addEventListener('load', start, { once: true })
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') start()

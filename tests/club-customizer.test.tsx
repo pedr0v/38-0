@@ -414,9 +414,9 @@ describe('section tabs of the profile customizer on a phone', () => {
     } finally {
       root.classList.remove('app-shell')
     }
-    // Without the editor, the page keeps nothing at its bottom.
+    // Without the editor, the page keeps only the room of a focus ring at its bottom.
     view.unmount()
-    expect(declared(root, 'scroll-padding-bottom')).toBeUndefined()
+    expect(declared(root, 'scroll-padding-bottom')).toBe('10px')
   })
 
   // Under the phone shell the profile screen shows the tab bar, and the save bar sits on top of it

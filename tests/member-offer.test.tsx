@@ -394,7 +394,7 @@ describe('in-place member offer', () => {
     expect(onClose).toHaveBeenCalledOnce()
   })
 
-  it('draws the focus ring of the close button inside the strip, and around the button on a phone', () => {
+  it('draws the focus ring of the close button inside the button, on the strip and on a phone', () => {
     const sheet = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
     const rules = parseRules(sheet('src/components/MemberOffer.css'))
     const value = (selector: string, property: string, phone: boolean) => rules
@@ -408,7 +408,10 @@ describe('in-place member offer', () => {
     expect(value(RING, 'outline', false)).toBe('3px solid currentColor')
     // 3px of ring and 2px of strip around it.
     expect(value(RING, 'outline-offset', false)).toBe('-5px')
-    expect(value(RING, 'outline-offset', true)).toBe('2px')
+    // On a phone the button sits in the top right corner of the sheet, which clips past its edges: a
+    // ring around the button lost its top and right sides. It stays inside, as on the strip.
+    expect(value(RING, 'outline-offset', true)).toBeUndefined()
+    expect(value('.member-offer-x', 'top', true)).toBe('0')
 
     const sheets = ['src/index.css', 'src/components/memberRoles.css', 'src/components/MemberOffer.css'].map(sheet)
     for (const theme of ['light', 'dark']) for (const daily of ['', ' member-offer--daily']) {

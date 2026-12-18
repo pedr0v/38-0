@@ -152,6 +152,19 @@ describe('pills, chips, avatars and marks', () => {
     expect(onChange).toHaveBeenCalledWith('lib')
   })
 
+  it('reveals the entire keyboard focus ring of a partially visible chip', () => {
+    render(<AppChips ariaLabel="Competição" value="br" onChange={vi.fn()}
+      options={[{ key: 'br', label: 'Brasil' }, { key: 'lib', label: 'Libertadores' }]} />)
+    const group = screen.getByRole('group', { name: 'Competição' })
+    const chip = within(group).getByRole('button', { name: 'Libertadores' })
+    Object.defineProperties(group, { clientWidth: { value: 390 }, scrollWidth: { value: 500 } })
+    vi.spyOn(chip, 'getBoundingClientRect').mockReturnValue(new DOMRect(340, 5, 80, 40))
+    fireEvent.keyDown(document.body, { key: 'Tab' })
+    chip.focus()
+    expect(group.scrollLeft).toBe(420 + 5 - 390)
+    expect(group.scrollTop).toBe(0)
+  })
+
   it('the avatars show up to three people by their initials, hidden from a screen reader', () => {
     const { container } = render(<AppAvatars names={['Bia 38', 'JP Craque', 'rafa', 'Nação 1970']} />)
     const avatars = [...container.querySelectorAll('.app-avatar')]

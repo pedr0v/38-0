@@ -12,7 +12,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { type CssResolver, type Rgba, contrastRatio, createCssResolver, over, specificity } from './css-computed'
-import { declarations, parseRules, selectorsOf } from './css-rules'
+import { declarations, declared, parseRules, selectorsOf } from './css-rules'
 
 const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
 const SHELL = [
@@ -29,7 +29,8 @@ const SHELL = [
   'src/components/DraftAlbum.css',
 ]
 // The sheets, the cards of a new room and the marks of a swap are surfaces of the rings above.
-const SURFACES = ['src/components/OverlaySheet.css', 'src/screens/MultiplayerLobby.css', 'src/components/SlotSwap.css']
+// The notification center drew no ring at all: WebKit's default blue held about 2:1 on its paper.
+const SURFACES = ['src/components/OverlaySheet.css', 'src/screens/MultiplayerLobby.css', 'src/components/SlotSwap.css', 'src/components/NotificationCenter.css']
 const SHEETS = ['src/index.css', ...SURFACES, ...SHELL].map(read)
 const RULES = SHEETS.flatMap((sheet) => parseRules(sheet)).filter((rule) => !rule.media && !rule.selector.startsWith('@'))
 // The resolver reads neither @supports nor a height query, and no color of these surfaces is in one.
@@ -116,6 +117,17 @@ const MARKUP = `
       <button data-ring="competition of a new room" class="mpl-comp"></button>
       <button data-ring="picked competition of a new room" class="mpl-comp active"></button>
     </div>
+  </div></div>
+  <div class="overlay-sheet"><div class="overlay-sheet-panel notification-center" data-on>
+    <header class="notification-head"><div></div><button data-ring="close of the notifications"></button></header>
+    <section>
+      <button data-ring="notification sign in" class="btn"></button>
+      <article><div class="notification-actions">
+        <button data-ring="accept a request" class="btn mini green"></button>
+        <button data-ring="decline a request" class="btn mini ghost"></button>
+      </div></article>
+      <article class="is-unread"><button data-ring="open a notice" class="btn mini"></button></article>
+    </section>
   </div></div>`
 
 const OWN_COLOR = ['skip link', 'pressed option', 'passport sign in', 'passport info', 'passport step', 'weekend league', 'weekend league black', 'second attempt']
@@ -171,4 +183,60 @@ describe('the rings of the app shell, of its tabs and of the draft album', () =>
       .map((rule) => `${path}: ${rule.selector}`))
     expect(blue).toEqual([])
   })
+})
+
+it('clips only the page name beside Home and leaves room for filter chip outlines', () => {
+  const rule = (path: string, selector: string) => {
+    const block = parseRules(read(path)).find((r) => !r.media && r.selector === selector)
+    if (!block) throw new Error('Missing rule: ' + selector)
+    return declared(block)
+  }
+  const header = 'src/components/SiteHeader.css'
+  expect(rule(header, '.site-header-crumb').overflow).toBeUndefined()
+  expect(rule(header, '.site-header-crumb > span:last-child').overflow).toBe('hidden')
+  const kit = 'src/components/appShell/AppKit.css'
+  expect(parseFloat(rule(kit, '.app-chips').padding)).toBeGreaterThanOrEqual(5)
+  expect(rule(kit, '.app-chips:has(.app-chip:focus-visible)')['scroll-snap-type']).toBe('none')
+})
+
+it('keeps a control that Tab reaches above the fixed tab bar', () => {
+  // Chromium, Firefox and WebKit left the first Play filter under the bar at 390 × 844: it was
+  // inside the viewport, so Tab did not scroll. The scrollport now ends above the bar.
+  const shell = parseRules(read('src/components/appShell/AppShell.css'))
+  const page = shell.find((r) => !r.media && r.selector === 'html:has(.app.has-app-tabbar)')
+  if (!page) throw new Error('Missing rule: html:has(.app.has-app-tabbar)')
+  const padding = declared(page)['scroll-padding-bottom']
+  expect(padding).toContain('var(--shell-tabbar-h)')
+  expect(padding).toContain('env(safe-area-inset-bottom')
+  // A ring reaches 5px past the control: leave that and 5px more.
+  expect(Number(/(\d+)px\)\s*$/.exec(padding)?.[1])).toBeGreaterThanOrEqual(10)
+  // The club editor keeps its save bar's taller padding over the tab bar's.
+  const club = parseRules(read('src/components/ClubCustomizer.css')).filter((r) => !r.media && /^html:has\(\.app\.has-app-tabbar \.club-savebar\)$/.test(r.selector))
+  expect(club.length).toBeGreaterThan(0)
+  const [a, b] = [specificity(club[0].selector), specificity(page.selector)]
+  expect(a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).toBeGreaterThan(0)
+})
+
+it('keeps a control that Shift+Tab reaches clear of the fixed header, with and without the offline bar', () => {
+  // Going back with Shift+Tab, the top 5px of a control's ring sat under the fixed header: the
+  // scrollport began right at the header's edge. It now begins a ring and 5px more below it.
+  const tops = [
+    { file: 'src/components/appShell/AppShell.css', selector: 'html.app-shell', covers: ['var(--shell-header-h)'] },
+    { file: 'src/components/appShell/AppOfflineBar.css', selector: 'html.app-shell:has(.app-offline-bar)', covers: ['var(--shell-header-h)', 'var(--shell-offline-h)'] },
+  ]
+  const club = parseRules(read('src/components/ClubCustomizer.css'))
+  for (const { file, selector, covers } of tops) {
+    const page = parseRules(read(file)).find((r) => !r.media && r.selector === selector && 'scroll-padding-top' in declared(r))
+    if (!page) throw new Error(`Missing rule: ${selector} { scroll-padding-top }`)
+    const padding = declared(page)['scroll-padding-top']
+    expect(padding).toContain('env(safe-area-inset-top')
+    for (const cover of covers) expect(padding).toContain(cover)
+    // A ring reaches 5px past the control: leave that and 5px more.
+    expect(Number(/(\d+)px\)\s*$/.exec(padding)?.[1]), selector).toBeGreaterThanOrEqual(10)
+    // The club editor's stuck tabs keep their taller padding over the header's.
+    const tabs = club.filter((r) => r.selector === `${selector}:has(.club-section-tabs)`)
+    expect(tabs.length, selector).toBeGreaterThan(0)
+    const [a, b] = [specificity(tabs[0].selector), specificity(page.selector)]
+    expect(a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).toBeGreaterThan(0)
+  }
 })

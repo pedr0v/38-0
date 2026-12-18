@@ -56,7 +56,7 @@ const px = (value: string) => parseFloat(value)
 
 /** How far the ring of a focused Home card reaches past its box: outline width plus offset. */
 function ringReach(appClass: string, card: string): number {
-  document.documentElement.className = appClass.includes('app-shell-rail') ? 'app-shell-rail' : ''
+  document.documentElement.className = appClass.includes('app-shell-rail') ? 'app-shell app-shell-rail' : ''
   document.body.innerHTML = `<div class="${appClass}"><main class="home-1a">${card}</main></div>`
   const control = document.body.querySelector('[data-card]')!
   // jsdom has no :focus-visible: read the rules written for it as if it matched.
@@ -87,7 +87,7 @@ describe('room for the focus ring at the bottom of the window', () => {
   it('leaves a whole ring and a gap under a Home card on the classic page and beside the desktop rail', () => {
     const cases = [
       { name: 'classic page', root: '', app: 'app', card: '<button data-card="">Eurocopa</button>' },
-      { name: 'desktop rail', root: 'app-shell-rail', app: 'app app-shell-on app-shell-rail', card: '<a class="jogar-comp-card" data-card="" href="/">Brasileirão</a>' },
+      { name: 'desktop rail', root: 'app-shell app-shell-rail', app: 'app app-shell-on app-shell-rail', card: '<a class="jogar-comp-card" data-card="" href="/">Brasileirão</a>' },
     ]
     for (const { name, root, app, card } of cases) {
       const reach = ringReach(app, card)
@@ -109,7 +109,7 @@ describe('room for the focus ring at the bottom of the window', () => {
     expect(rootPadding('', 'app')).toBe('10px')
     document.documentElement.className = ''
     expect(winning(document.documentElement, 'scroll-padding-top')).toBeUndefined()
-    document.documentElement.className = 'app-shell-rail'
+    document.documentElement.className = 'app-shell app-shell-rail'
     expect(winning(document.documentElement, 'scroll-padding-top')).toBe('0')
   })
 })

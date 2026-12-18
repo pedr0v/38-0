@@ -33,9 +33,12 @@
 // text field matches `:focus-visible` whatever focused it, so the last input counts too: a focus
 // after a pointer press is never a keyboard focus.
 //
-// Anywhere else (the classic page, the desktop rail) only the bottom of the window counts: Chromium
-// and WebKit bring a control up to the page's `scroll-padding-bottom` (src/index.css), and Firefox
-// scrolls nothing for a control partly in view, so its ring stayed cut by the edge, up to 11px.
+// Anywhere else (the classic page, the desktop rail) only the bottom of the window counts, and a
+// fixed bar of the page over it: Chromium and WebKit bring a control up to the page's
+// `scroll-padding-bottom` (src/index.css), and Firefox scrolls nothing for a control partly in view,
+// so its ring stayed cut by the edge, up to 11px. The Ranking's phone bar raises that padding above
+// itself, and Firefox left a control that peeked above the bar, or sat wholly under it, up to 55px
+// under it.
 
 import { matchesFocusVisible } from './focusVisible'
 
@@ -304,10 +307,23 @@ function focusFromKeyboard(target: HTMLElement): boolean {
 }
 
 /**
- * Brings a control of the page whose ring the bottom of the window cuts up to the room the page keeps
- * there, `scroll-padding-bottom`, as Chromium and WebKit bring it. A ring the edge does not cut by a
- * whole pixel stays where it is, so this does nothing after those browsers scrolled. A control
- * taller than the window keeps its top in view.
+ * Whether a sticky or fixed box of the page that does not hold the target (the Ranking's phone bar) is
+ * drawn over the lower half of the control, or less than a pixel under its ring: a ring flush with the
+ * bar (Firefox, 0.05px over it after Tab) reads as cut, where Chromium and WebKit leave 4.5px. A notice
+ * that goes away (a fixed toast in a live region) does not count, as in a dialog.
+ */
+function underPinnedBox(target: HTMLElement, rect: DOMRect, reach: number): boolean {
+  const inWindow = (x: number) => Math.min(Math.max(x, 0), window.innerWidth - 1)
+  const columns = [...new Set([rect.left + rect.width / 2, rect.left + 1, rect.right - 1].map(inWindow))]
+  const probes = [rect.top + rect.height / 2, rect.bottom - PROBE_INSET, rect.bottom + reach + 1]
+  return columns.some((x) => probes.some((y) => pinnedCoverAt(target, document.body, x, y) !== null))
+}
+
+/**
+ * Brings a control of the page whose ring the bottom of the window cuts, or that a fixed bar of the
+ * page covers, up to the room the page keeps there, `scroll-padding-bottom`, as Chromium and WebKit
+ * bring it. A ring the edge does not cut by a whole pixel stays where it is, so this does nothing
+ * after those browsers scrolled. A control taller than the window keeps its top in view.
  */
 function clearWindowBottom(target: HTMLElement): void {
   const page = pageArea()
@@ -325,7 +341,8 @@ function clearWindowBottom(target: HTMLElement): void {
   const view = viewOf(page)
   // A control wholly below the window is on its way in: a smooth scrollIntoView (the Home's
   // keyboard menu) is still running, and scrolling here would stop it short.
-  if (rect.bottom + reach - view.bottom < 1 || rect.top - reach >= view.bottom) return
+  if (rect.top - reach >= view.bottom) return
+  if (rect.bottom + reach - view.bottom < 1 && !underPinnedBox(target, rect, reach)) return
   const room = Math.max(view.heldBottom, Math.ceil(reach))
   const delta = Math.min(rect.bottom - (view.bottom - room), rect.top - reach - view.held)
   if (delta >= 1) scrollAreaBy(page, delta)

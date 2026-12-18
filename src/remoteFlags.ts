@@ -30,6 +30,9 @@
 //   (releaseRemoteFlagPins) when its registry entry allows it; the rest wait for the next page load.
 // - The exposure of a flag ($feature_flag_called) is owed until the SDK has it: a page that goes
 //   away before its SDK loaded leaves it on the device, and the next page load sends it, once.
+// - A device that never read an epoch does not know the kill list: until its first epoch read
+//   ends, or for at most FIRST_EPOCH_HOLD_MS, its events carry no `$feature/<key>` and the exposures
+//   of the flags it reads wait. The screens read their values at once all the same.
 // - Fail-open: nothing here throws into the app.
 
 import {
@@ -86,6 +89,9 @@ export const REMOTE_FLAGS_EPOCH_FRESH_MS = 60_000
 // While the page is in front, the epoch is read again this often.
 export const REMOTE_FLAGS_EPOCH_POLL_MS = 3 * 60_000
 export const REMOTE_FLAGS_EPOCH_PATH = '/v1/client-flags'
+// The longest a device with no epoch holds `$feature/<key>` and its exposures for its first epoch
+// read: the hold fails open after it.
+export const FIRST_EPOCH_HOLD_MS = 3000
 const REQUEST_TIMEOUT_MS = 5000
 const CAREER_BOOT_WAIT_MS = 3000
 const PHONE_QUERY = '(max-width: 640px)'
@@ -119,6 +125,12 @@ let epochTriedAt = 0
 let epochTimer: ReturnType<typeof setInterval> | undefined
 let settled = false
 let installed = false
+// No epoch known when this page load installed: what PostHog hears about the flags waits for the
+// first epoch read (see holdForFirstEpoch).
+let holding = false
+let holdTimer: ReturnType<typeof setTimeout> | undefined
+// The exposures read while holding, sent when the hold ends unless the epoch killed the flag.
+const heldExposures = new Map<RemoteFlagKey, RemoteFlagValue>()
 const pinned = new Map<RemoteFlagKey, RemoteFlagValue | undefined>()
 // Flags pinned while the kill list (or the wait for an answer after it) held them out: their pinned
 // `false` is no answer of PostHog, so it stays out of `$feature/<key>` until the pin leaves.
@@ -272,18 +284,33 @@ function keepOwedExposures(owed: Snapshot): void {
   storageSet(REMOTE_FLAGS_EXPOSURE_KEY, Object.keys(owed).length > 0 ? JSON.stringify({ v: 1, flags: owed }) : null)
 }
 
+// While holding for the first epoch the exposure is only owed on the device (a page that goes away
+// keeps it), and goes out when the hold ends.
+function exposeOrHold(key: RemoteFlagKey, value: RemoteFlagValue): void {
+  if (!holding) {
+    sendExposure(key, value)
+    return
+  }
+  if (!posthogConfigured() || analyticsOptedOut()) return
+  keepOwedExposures({ ...owedExposures(), [key]: value })
+  heldExposures.set(key, value)
+}
+
+// What is owed of a flag goes, unless another value of it was asked for since.
+function dropOwedExposure(key: RemoteFlagKey, value: RemoteFlagValue): void {
+  const owed = owedExposures()
+  if (owed[key] !== value) return
+  keepOwedExposures(Object.fromEntries(Object.entries(owed).filter(([name]) => name !== key)))
+}
+
 // The exposure event of a flag ($feature_flag_called). It is owed until the SDK has it: from then
 // on the SDK sends it, at the latest when the page goes away (its own pagehide beacon). A build
 // that sends no events owes nothing.
 function sendExposure(key: RemoteFlagKey, value: RemoteFlagValue): void {
   if (!posthogConfigured() || analyticsOptedOut()) return
   keepOwedExposures({ ...owedExposures(), [key]: value })
-  capturePosthog('$feature_flag_called', { $feature_flag: key, $feature_flag_response: value }, () => {
-    // Read again: another exposure may have been asked for, or paid, since.
-    const owed = owedExposures()
-    if (owed[key] !== value) return
-    keepOwedExposures(Object.fromEntries(Object.entries(owed).filter(([name]) => name !== key)))
-  })
+  // Read again when the SDK has it: another exposure may have been asked for, or paid, since.
+  capturePosthog('$feature_flag_called', { $feature_flag: key, $feature_flag_response: value }, () => dropOwedExposure(key, value))
 }
 
 // What an earlier page load owed (it reloaded or closed before its SDK loaded) goes out now, with
@@ -300,7 +327,7 @@ function resendOwedExposures(): void {
       const value = owed[key]
       if (value === undefined) continue
       resent.set(key, value)
-      sendExposure(key, value)
+      exposeOrHold(key, value)
     }
   } catch {
     // Fail-open: the flags are read all the same.
@@ -367,16 +394,43 @@ function freshValueOf(key: RemoteFlagKey): RemoteFlagValue | undefined {
 function read(key: RemoteFlagKey, expose = true, beforeEntry = false): RemoteFlagValue | undefined {
   const firstRead = !pinned.has(key)
   const value = valueOf(key, beforeEntry)
-  if (firstRead) {
-    if (killed(key) || forced.has(key)) heldOut.add(key)
-    else heldOut.delete(key)
-  }
+  if (firstRead) holdOutIfKilled(key)
   pinned.set(key, value)
   if (expose && !exposed.has(key)) {
     exposed.add(key)
-    if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key) && resent.get(key) !== value) sendExposure(key, value)
+    if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key) && resent.get(key) !== value) exposeOrHold(key, value)
   }
   return value
+}
+
+function holdOutIfKilled(key: RemoteFlagKey): void {
+  if (killed(key) || forced.has(key)) heldOut.add(key)
+  else heldOut.delete(key)
+}
+
+// A device with no epoch, at install: it reads its first one now (the app) or after the load event
+// (the site), and a PostHog answer may arrive before it. Until then nothing about the flags goes to
+// PostHog, so a flag the kill list turns off is never reported with the value of that answer.
+function holdForFirstEpoch(): void {
+  if (edge || !posthogConfigured() || analyticsOptedOut() || typeof fetch !== 'function') return
+  holding = true
+  holdTimer = setTimeout(endFirstEpochHold, FIRST_EPOCH_HOLD_MS)
+}
+
+// The first epoch read ended (read, failed or timed out): a flag read while holding that the kill
+// list turned off follows the rule of heldOut, and the exposures of the rest go out.
+function endFirstEpochHold(): void {
+  if (!holding) return
+  holding = false
+  if (holdTimer !== undefined) clearTimeout(holdTimer)
+  holdTimer = undefined
+  for (const key of pinned.keys()) if (killed(key) || forced.has(key)) heldOut.add(key)
+  const owed = [...heldExposures]
+  heldExposures.clear()
+  for (const [key, value] of owed) {
+    if (!killed(key) && !heldOut.has(key)) sendExposure(key, value)
+    else dropOwedExposure(key, value)
+  }
 }
 
 // On for the screen: an answer that says so, or, with no answer, the default of the flag (on for a
@@ -432,6 +486,7 @@ export function remoteFlagVariant(key: RemoteFlagKey): string | null {
 // event: the device is in no arm of the flag.
 function flagEventProperties(): PosthogProperties {
   const properties: PosthogProperties = {}
+  if (holding) return properties
   for (const key of REMOTE_FLAG_KEYS) {
     const value = valueOf(key)
     if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key)) properties[`$feature/${key}`] = value
@@ -776,8 +831,20 @@ export function checkFlagEpoch(): Promise<void> {
     readEdge()
     if (recent(edge?.at ?? 0, now) || recent(epochTriedAt, now)) return refreshFlags(false)
     epochTriedAt = now
+    // The first epoch read gets the whole hold, whenever it starts.
+    if (holding && holdTimer !== undefined) {
+      clearTimeout(holdTimer)
+      holdTimer = setTimeout(endFirstEpochHold, FIRST_EPOCH_HOLD_MS)
+    }
     epochInFlight = fetchEdge()
-      .then(() => refreshFlags(false))
+      .then(() => {
+        try {
+          endFirstEpochHold()
+        } catch {
+          // Fail-open.
+        }
+        return refreshFlags(false)
+      })
       .finally(() => { epochInFlight = null })
     return epochInFlight
   } catch {
@@ -817,6 +884,9 @@ export function installRemoteFlags(): void {
     installed = true
     // Before load(): what it sends again (resendOwedExposures) carries `$feature/<key>` like any event.
     setPosthogExtraProperties(flagEventProperties)
+    // The hold starts before what an earlier page load owed is sent again, so that waits too.
+    load(true)
+    holdForFirstEpoch()
     load()
     // A new device: the id made for its first request is the one its SDK starts with.
     setPosthogBootstrapId(() => (analyticsOptedOut() ? null : storageGet(REMOTE_FLAGS_ID_KEY)))
@@ -862,6 +932,10 @@ export function resetRemoteFlagsForTests(): void {
   epochTimer = undefined
   settled = false
   installed = false
+  holding = false
+  if (holdTimer !== undefined) clearTimeout(holdTimer)
+  holdTimer = undefined
+  heldExposures.clear()
   safePoint = null
   pinned.clear()
   heldOut.clear()

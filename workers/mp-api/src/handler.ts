@@ -52,7 +52,9 @@ async function route(request: Request, env: Env, deps: HandlerDeps, name: Route,
   if (name === 'probe') return json(request, env, probeBody(url, env, now))
   // The kill switch of the client's flags keeps working when mp-api itself is switched off.
   if (name === 'client-flags') {
-    if (await limited(env.IP_LIMIT, request.headers.get('cf-connecting-ip'))) return errorJson(request, env, 'rate-limited', 429, { 'Retry-After': '60' })
+    // A limit of its own: devices behind one carrier NAT or school network read the epoch too, and
+    // that must not spend the IP_LIMIT budget of whoami and the rankings.
+    if (await limited(env.FLAGS_IP_LIMIT, request.headers.get('cf-connecting-ip'))) return errorJson(request, env, 'rate-limited', 429, { 'Retry-After': '60' })
     return json(request, env, await readClientFlags(env, now))
   }
 

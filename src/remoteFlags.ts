@@ -97,6 +97,10 @@ type Edge = { epoch: number; off: ReadonlySet<RemoteFlagKey>; at: number }
 let loaded = false
 let exposuresResent = false
 let current: Snapshot = {}
+// Flags the kill list wrote `false` over, with no answer of PostHog behind it. A flag that leaves the
+// list stays here, with no value, until an answer asked under the epoch that released it arrives:
+// until then the device is in no arm of the flag, so it sends no exposure and no `$feature/<key>`.
+let forced = new Set<RemoteFlagKey>()
 let overrides: Snapshot = {}
 // When PostHog last answered, and when this device last asked (both kept in the cache).
 let cachedAt = 0
@@ -173,6 +177,7 @@ function readCache(): void {
   if (asked < askedAt) return
   if (asked > askedAt) askedHere = false
   current = cleanSnapshot(cache.flags)
+  forced = offList(cache.forced) as Set<RemoteFlagKey>
   cachedAt = at
   careerAt = timeOf(cache.careerAt)
   askedAt = asked
@@ -183,7 +188,7 @@ function readCache(): void {
 
 function writeCache(): void {
   storageSet(REMOTE_FLAGS_CACHE_KEY, JSON.stringify({
-    v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current, ...(askedEpoch === null ? {} : { epoch: askedEpoch }),
+    v: 1, at: cachedAt, careerAt, asked: askedAt, flags: current, ...(forced.size > 0 ? { forced: [...forced] } : {}), ...(askedEpoch === null ? {} : { epoch: askedEpoch }),
   }))
 }
 
@@ -196,8 +201,15 @@ function epochOf(value: unknown): number | null {
 function killOff(): boolean {
   let changed = false
   for (const key of edge?.off ?? []) {
-    if (current[key] === false) continue
+    if (current[key] === false && !forced.has(key)) continue
+    if (current[key] !== false) changed = true
     current[key] = false
+    forced.add(key)
+  }
+  // Out of the list: the `false` written for it is not an answer, so it goes until one arrives.
+  for (const key of forced) {
+    if (killed(key) || !(key in current)) continue
+    delete current[key]
     changed = true
   }
   return changed
@@ -225,7 +237,7 @@ function readEdge(): void {
   edge = { epoch, off: offList(kept.off), at }
 }
 
-function offList(raw: unknown): ReadonlySet<RemoteFlagKey> {
+function offList(raw: unknown): Set<RemoteFlagKey> {
   const keys = new Set<RemoteFlagKey>()
   if (!Array.isArray(raw)) return keys
   for (const key of REMOTE_FLAG_KEYS) if (raw.includes(key)) keys.add(key)
@@ -235,6 +247,7 @@ function offList(raw: unknown): ReadonlySet<RemoteFlagKey> {
 // Every flag back to off, and nothing kept: the visitor opted out of usage statistics.
 function forget(): void {
   current = {}
+  forced = new Set()
   cachedAt = 0
   careerAt = 0
   askedAt = 0
@@ -498,7 +511,7 @@ export function remoteFlagsRequest(): FlagsRequest | null {
 // answer (errorsWhileComputingFlags), and every flag when the project is over its flags quota
 // (PostHog then answers with no flags at all, which must not read as "everything off"; it is
 // still an answer, so the device waits the full REMOTE_FLAGS_REFRESH_AFTER_MS before asking again).
-function applyAnswer(payload: unknown, now: number): boolean {
+function applyAnswer(payload: unknown, now: number, sentEpoch: number | null = null): boolean {
   if (!isRecord(payload) || !isRecord(payload.flags) || analyticsOptedOut()) return false
   if (Array.isArray(payload.quotaLimited) && payload.quotaLimited.includes('feature_flags')) {
     cachedAt = now
@@ -525,6 +538,8 @@ function applyAnswer(payload: unknown, now: number): boolean {
   current = partial ? { ...current, ...answered } : answered
   if (!partial || answered.career_mode !== undefined) careerAt = now
   cachedAt = now
+  // Only an answer asked under the epoch that let a flag out of the list says what that flag is.
+  if (sentEpoch !== null && (!edge || sentEpoch >= edge.epoch)) for (const key of [...forced]) if (!killed(key)) forced.delete(key)
   killOff()
   writeCache()
   return true
@@ -555,7 +570,7 @@ export function setRemoteFlagSafePoint(isSafe: (() => boolean) | null): void {
   safePoint = isSafe
 }
 
-async function request(body: FlagsRequest): Promise<void> {
+async function request(body: FlagsRequest, sentEpoch: number | null): Promise<void> {
   const controller = typeof AbortController === 'function' ? new AbortController() : null
   const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : undefined
   try {
@@ -568,7 +583,7 @@ async function request(body: FlagsRequest): Promise<void> {
       credentials: 'omit',
       signal: controller?.signal,
     })
-    if (response.ok) applyAnswer(await response.json(), Date.now())
+    if (response.ok) applyAnswer(await response.json(), Date.now(), sentEpoch)
   } catch {
     // Offline, blocked, proxy not deployed yet: the last answer (or off) stays.
   } finally {
@@ -623,11 +638,15 @@ function refreshFlags(beforeEntry: boolean): Promise<void> {
         return Promise.resolve()
       }
     }
-    inFlight = request(body).finally(() => {
+    const sentEpoch = askedEpoch
+    inFlight = request(body, sentEpoch).finally(() => {
       inFlight = null
       // An epoch read while the request was out is covered by it: the request left after the
       // change that moved the epoch. A request that got no answer keeps its retry time all the same.
-      if (edge && askedEpoch !== edge.epoch && askedAt === now) {
+      // Not when a flag let out of the kill list still waits for its answer: this request left before
+      // the epoch that released it was read, so the next one has to ask again.
+      const waiting = [...forced].some(key => !killed(key))
+      if (edge && askedEpoch !== edge.epoch && askedAt === now && !(waiting && (sentEpoch ?? -1) < edge.epoch)) {
         askedEpoch = edge.epoch
         writeCache()
       }
@@ -819,6 +838,7 @@ export function resetRemoteFlagsForTests(): void {
   loaded = false
   exposuresResent = false
   current = {}
+  forced = new Set()
   overrides = {}
   cachedAt = 0
   careerAt = 0

@@ -1842,6 +1842,72 @@ describe('flag epoch', () => {
     expect((await nextPageLoad()).flags.remoteFlag('match_3d')).toBe(true)
   })
 
+  it('sends no exposure and no false property for a flag let out of the kill list until PostHog answers under the new epoch', async () => {
+    cacheAtEpoch({ match_3d: true, onboarding_v1: 'test' }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d'])
+    stubFetch()
+    const first = await modules()
+    await first.flags.checkFlagEpoch()
+    expect(kept().flags.match_3d).toBe(false)
+    // The bump takes it out of the list; PostHog has not answered yet.
+    vi.setSystemTime(now + 2 * 60_000)
+    edgeReply = () => edgeWith(6)
+    let answer: (response: Response) => void = () => {}
+    const fetcher = stubFetch(() => new Promise<Response>((resolve) => { answer = resolve }))
+    vi.resetModules()
+    const next = await modules()
+    void next.flags.checkFlagEpoch()
+    await drain()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(kept().flags).not.toHaveProperty('match_3d')
+    expect(next.flags.remoteFlag('match_3d')).toBe(false)
+    expect(next.flags.remoteFlag('onboarding_v1')).toBe(true)
+    await next.load()
+    next.posthog.capturePosthog('screen_view', {})
+    expect(captured(next.ph, '$feature_flag_called').map(event => event.$feature_flag)).toEqual(['onboarding_v1'])
+    expect(captured(next.ph, 'screen_view')[0]).not.toHaveProperty('$feature/match_3d')
+    // A later page load, with the request still out, reads the same.
+    const again = await nextPageLoad()
+    await again.load()
+    again.posthog.capturePosthog('screen_view', {})
+    expect(captured(again.ph, 'screen_view')[0]).not.toHaveProperty('$feature/match_3d')
+    expect(captured(again.ph, '$feature_flag_called').map(event => event.$feature_flag)).not.toContain('match_3d')
+    // The answer asked under epoch 6 says what the flag is.
+    answer(answerWith({ match_3d: { enabled: true }, onboarding_v1: { enabled: true, variant: 'test' } }))
+    await drain()
+    expect(kept().flags.match_3d).toBe(true)
+    expect(kept().forced).toBeUndefined()
+    expect((await nextPageLoad()).flags.remoteFlag('match_3d')).toBe(true)
+  })
+
+  it('does not take an answer asked before the release epoch as the answer of a released flag', async () => {
+    cacheAtEpoch({ match_3d: true }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d'])
+    stubFetch()
+    const first = await modules()
+    await first.flags.checkFlagEpoch()
+    vi.setSystemTime(now + 2 * 60_000)
+    // The request leaves under epoch 6 ... and the epoch moves to 7 (the release) while it is out.
+    edgeReply = () => edgeWith(6, ['match_3d'])
+    let answer: (response: Response) => void = () => {}
+    const fetcher = stubFetch(() => new Promise<Response>((resolve) => { answer = resolve }))
+    vi.resetModules()
+    const next = await modules()
+    void next.flags.checkFlagEpoch()
+    await drain()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    // Another tab reads epoch 7, the release, while the request is out.
+    vi.setSystemTime(now + 6 * 60_000)
+    localStorage.setItem(EPOCH_KEY, JSON.stringify({ v: 1, epoch: 7, off: [], at: Date.now() }))
+    next.flags.releaseRemoteFlagPins()
+    answer(answerWith({ match_3d: { enabled: true } }))
+    await drain()
+    expect(kept().flags).not.toHaveProperty('match_3d')
+    expect(next.flags.remoteFlagUnexposed('match_3d')).toBe(false)
+    // That request left before the release: it does not count as asked under epoch 7.
+    expect(kept().epoch).toBe(6)
+  })
+
   it('lets a flag that turned off leave its pin at the next safe point, when its registry entry allows it', async () => {
     cacheAtEpoch({ match_3d: true, onboarding_v1: 'test', career_mode: true, mobile_web_shell: true }, 5)
     edgeReply = () => edgeWith(5, ['match_3d', 'onboarding_v1', 'career_mode', 'mobile_web_shell'])

@@ -135,13 +135,25 @@ describe('mp-api client flags: GET /v1/client-flags', () => {
         if (success === 'throw') throw new Error('limiter down')
         return { success }
       },
-    }) as unknown as NonNullable<Env['IP_LIMIT']>
+    }) as unknown as NonNullable<Env['FLAGS_IP_LIMIT']>
     const headers = { 'cf-connecting-ip': '203.0.113.9' }
-    const limited = await call('/v1/client-flags', { headers }, { IP_LIMIT: limiter(false) })
+    const limited = await call('/v1/client-flags', { headers }, { FLAGS_IP_LIMIT: limiter(false) })
     expect(limited.status).toBe(429)
     expect(limited.headers.get('retry-after')).toBe('60')
-    expect((await call('/v1/client-flags', { headers }, { IP_LIMIT: limiter(true) })).status).toBe(200)
-    expect((await call('/v1/client-flags', { headers }, { IP_LIMIT: limiter('throw') })).status).toBe(200)
+    expect((await call('/v1/client-flags', { headers }, { FLAGS_IP_LIMIT: limiter(true) })).status).toBe(200)
+    expect((await call('/v1/client-flags', { headers }, { FLAGS_IP_LIMIT: limiter('throw') })).status).toBe(200)
     expect(keys).toEqual(['203.0.113.9', '203.0.113.9', '203.0.113.9'])
+  })
+
+  it('has a limit of its own: exhausting it leaves the other routes alone, and the other way round', async () => {
+    const denied = { limit: async () => ({ success: false }) } as unknown as NonNullable<Env['IP_LIMIT']>
+    const open = { limit: async () => ({ success: true }) } as unknown as NonNullable<Env['FLAGS_IP_LIMIT']>
+    const headers = { 'cf-connecting-ip': '203.0.113.9' }
+    const flagsSpent = { FLAGS_IP_LIMIT: denied, IP_LIMIT: open }
+    expect((await call('/v1/client-flags', { headers }, flagsSpent)).status).toBe(429)
+    expect((await call('/v1/whoami', { headers }, flagsSpent)).status).not.toBe(429)
+    const othersSpent = { FLAGS_IP_LIMIT: open, IP_LIMIT: denied }
+    expect((await call('/v1/client-flags', { headers }, othersSpent)).status).toBe(200)
+    expect((await call('/v1/whoami', { headers }, othersSpent)).status).toBe(429)
   })
 })

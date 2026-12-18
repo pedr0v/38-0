@@ -163,7 +163,7 @@ describe('multiplayer Workers wrangler config', () => {
     const production = wranglerConfig('mp-api', 'production')
     for (const config of [staging, production]) {
       const byName = Object.fromEntries(config.ratelimits.map((limit: { name: string; simple: unknown }) => [limit.name, limit.simple]))
-      expect(byName).toEqual({ IP_LIMIT: { limit: 120, period: 60 }, ROOM_IP_LIMIT: { limit: 600, period: 60 }, TICKET_LIMIT: { limit: 60, period: 60 }, CREATE_LIMIT: { limit: 20, period: 60 } })
+      expect(byName).toEqual({ IP_LIMIT: { limit: 120, period: 60 }, ROOM_IP_LIMIT: { limit: 600, period: 60 }, FLAGS_IP_LIMIT: { limit: 600, period: 60 }, TICKET_LIMIT: { limit: 60, period: 60 }, CREATE_LIMIT: { limit: 20, period: 60 } })
     }
     const ids = [...staging.ratelimits, ...production.ratelimits].map((limit: { namespace_id: string }) => limit.namespace_id)
     expect(new Set(ids).size).toBe(ids.length)

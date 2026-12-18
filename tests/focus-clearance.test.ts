@@ -558,6 +558,7 @@ describe('clearFocusedControl on the page of the app shell', () => {
     delete (document.documentElement as { scrollTop?: unknown }).scrollTop
     delete (document.documentElement as { clientHeight?: unknown }).clientHeight
     document.documentElement.classList.remove('app-shell', 'app-shell-rail')
+    document.documentElement.style.removeProperty('scroll-padding-bottom')
   })
 
   it.each([
@@ -606,6 +607,49 @@ describe('clearFocusedControl on the page of the app shell', () => {
     page.control.focus()
     clearFocusedControl(page.control)
     expect(page.control.getBoundingClientRect().top).toBe(HEADER.bottom - 10)
+  })
+
+  // The classic page (390 × 844) and the desktop rail (1440 × 900) keep 10px under the window's
+  // scrollport (src/index.css). Tab brings a Home card up to it in Chromium and WebKit; Firefox scrolls
+  // nothing for a card already partly in view, and the edge cut its ring by up to 11px.
+  const PAGE_ROOM = 10
+
+  it.each([
+    { layout: 'the classic page', shell: false, rail: false, past: 4 },
+    { layout: 'the classic page', shell: false, rail: false, past: -3 },
+    { layout: 'the desktop rail', shell: true, rail: true, past: 6.35 },
+    { layout: 'the desktop rail', shell: true, rail: true, past: -2 },
+  ])('brings up a control $past px past the bottom of the window on $layout, as Firefox leaves it', ({ shell, rail, past }) => {
+    const page = buildShell({ shell, rail })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    page.place(VIEW - CONTROL + past)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().bottom).toBe(VIEW - PAGE_ROOM)
+  })
+
+  it.each([
+    { where: 'as Chromium and WebKit bring it', room: PAGE_ROOM },
+    { where: 'with a whole ring 1px over the edge', room: SHELL_RING + 1 },
+  ])('leaves a control at the bottom of the classic page $where', ({ room }) => {
+    const page = buildShell({ shell: false })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    page.place(VIEW - CONTROL - room)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().bottom).toBe(VIEW - room)
+  })
+
+  it('keeps the top of a control taller than the window in view', () => {
+    const page = buildShell({ shell: false })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    page.place(20)
+    const at = page.root.scrollTop
+    const top = () => 20 - (page.root.scrollTop - at)
+    page.control.getBoundingClientRect = () => rect(top(), top() + VIEW + 20)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().top).toBe(SHELL_RING)
   })
 
   it('does not scroll for the page box itself', () => {
@@ -1201,6 +1245,40 @@ describe('installFocusClearance', () => {
     gift.code.focus()
     flush()
     expect(gift.panel.scrollTop).toBeGreaterThan(4)
+  })
+
+  it('brings up a control of the classic page that Firefox leaves cut by the bottom of the window on Tab, and not on a tap', () => {
+    const flush = runFrames()
+    const root = document.documentElement
+    const VIEW = 844
+    let scrollTop = 0
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
+    root.style.setProperty('scroll-padding-bottom', '10px')
+    try {
+      const card = withRing(document.createElement('button'))
+      document.body.append(card)
+      // A Home card whose box ends 3px past the window, its ring 8px.
+      card.getBoundingClientRect = () => rect(VIEW - 41 - scrollTop, VIEW + 3 - scrollTop)
+      vi.spyOn(card, 'matches').mockImplementation((selector) => selector === ':focus-visible')
+      card.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+      card.focus()
+      flush()
+      expect(scrollTop).toBe(0)
+
+      card.blur()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }))
+      card.focus()
+      expect(scrollTop).toBe(0)
+      flush()
+      expect(card.getBoundingClientRect().bottom).toBe(VIEW - 10)
+    } finally {
+      delete (document as { scrollingElement?: unknown }).scrollingElement
+      delete (root as { scrollTop?: unknown }).scrollTop
+      delete (root as { clientHeight?: unknown }).clientHeight
+      root.style.removeProperty('scroll-padding-bottom')
+    }
   })
 
   it('scrolls the account sheet on Tab where Firefox leaves an action 2px under the edge, and not on a tap', () => {

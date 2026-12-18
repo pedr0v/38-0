@@ -32,6 +32,10 @@
 // touch or by mouse, and the focus a sheet gives itself when it opens, do not scroll anything. A
 // text field matches `:focus-visible` whatever focused it, so the last input counts too: a focus
 // after a pointer press is never a keyboard focus.
+//
+// Anywhere else (the classic page, the desktop rail) only the bottom of the window counts: Chromium
+// and WebKit bring a control up to the page's `scroll-padding-bottom` (src/index.css), and Firefox
+// scrolls nothing for a control partly in view, so its ring stayed cut by the edge, up to 11px.
 
 import { matchesFocusVisible } from './focusVisible'
 
@@ -299,12 +303,36 @@ function focusFromKeyboard(target: HTMLElement): boolean {
   return matchesFocusVisible(target, true)
 }
 
+/**
+ * Brings a control of the page whose ring the bottom of the window cuts up to the room the page keeps
+ * there, `scroll-padding-bottom`, as Chromium and WebKit bring it. A ring the edge does not cut by a
+ * whole pixel stays where it is, so this does nothing after those browsers scrolled. A control
+ * taller than the window keeps its top in view.
+ */
+function clearWindowBottom(target: HTMLElement): void {
+  const page = pageArea()
+  if (!page || target === page || target === document.body) return
+  if (scrollAreaOf(target, page) || pinnedInArea(target, page)) return
+  const rect = target.getBoundingClientRect()
+  if (rect.width <= 0 || rect.height <= 0) return
+  const reach = ringReach(target)
+  const view = viewOf(page)
+  if (rect.bottom + reach - view.bottom < 1) return
+  const room = Math.max(view.heldBottom, Math.ceil(reach))
+  const delta = Math.min(rect.bottom - (view.bottom - room), rect.top - reach - view.held)
+  if (delta >= 1) scrollAreaBy(page, delta)
+}
+
 /** Scrolls the target's scroll area until no fixed part of its dialog (or page part) covers it. */
 export function clearFocusedControl(target: HTMLElement): void {
   if (!target.isConnected || document.activeElement !== target) return
   const dialog = target.closest(SCOPE)
   // The page box itself (focused by a skip link or a screen change) is not a control to bring into view.
-  if (!dialog || dialog === target) return
+  if (dialog === target) return
+  if (!dialog) {
+    clearWindowBottom(target)
+    return
+  }
   const area = scrollAreaOf(target, dialog) ?? (dialog.matches('[aria-modal="true"]') ? null : pageArea())
   if (!area) return
   // Twice at most: a control pushed out from under the foot can land under the head when the
@@ -339,7 +367,7 @@ export function installFocusClearance(): void {
   document.addEventListener('touchstart', fromPointer, { capture: true, passive: true })
   document.addEventListener('focusin', (event) => {
     const target = event.target
-    if (!(target instanceof HTMLElement) || !target.closest(SCOPE)) return
+    if (!(target instanceof HTMLElement)) return
     if (!focusFromKeyboard(target)) return
     if (frame) cancelAnimationFrame(frame)
     frame = requestAnimationFrame(() => {

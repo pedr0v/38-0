@@ -410,6 +410,44 @@ describe('the ways out', () => {
     expect(pendingMarks()).toHaveLength(3)
   })
 
+  // Back stops the page after the trial checkout was counted; the tab remembers that stop.
+  async function stopAfterCounting() {
+    vi.spyOn(window, 'stop').mockImplementation(() => {})
+    serverSays('2026-11-27T15:00:00.000Z', location.href)
+    const { button } = await startFrom()
+    fireEvent.click(goOn())
+    await settle()
+    expect(started()).toHaveLength(1)
+    fireEvent.click(goBack())
+    await settle()
+    return button
+  }
+
+  it('a try more than an hour after "Voltar" stopped the page counts as a new one', async () => {
+    const button = await stopAfterCounting()
+    // The checkout that page opened may be gone by now: this is another attempt.
+    vi.setSystemTime(Date.now() + 60 * 60 * 1000 + 1)
+
+    fireEvent.click(button)
+    await settle()
+    fireEvent.click(goOn())
+    await settle()
+    expect(checkouts()).toHaveLength(2)
+    expect(started()).toHaveLength(2)
+  })
+
+  it('a try for another plan after "Voltar" stopped the page counts as a new one', async () => {
+    await stopAfterCounting()
+
+    const { startCheckout } = await import('../src/billing')
+    let result: Awaited<ReturnType<typeof startCheckout>> | undefined
+    await act(async () => { result = await startCheckout('patron-card', { stillLeaving: () => true }) })
+    expect(result).toEqual({ ok: true })
+    expect(checkouts().at(-1)).toMatchObject({ plan: 'patron-card' })
+    expect(started()).toHaveLength(2)
+    expect(started()[1][1]).toMatchObject({ plan: 'patron-card' })
+  })
+
   it('a page that really left for Asaas counts the next trip as a new one', async () => {
     vi.spyOn(window, 'stop').mockImplementation(() => {})
     serverSays('2026-11-27T15:00:00.000Z', location.href)

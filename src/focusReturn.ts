@@ -22,6 +22,14 @@ export function trackClickedControls(): void {
   }, true)
 }
 
+/**
+ * For the click handler of a control that opens a sheet: Safari does not focus a button on a click,
+ * so the focus stayed on a focusable ancestor (a section) and the sheet gave it back there.
+ */
+export function focusClickedControl(event: { currentTarget: HTMLElement }): void {
+  event.currentTarget.focus({ preventScroll: true })
+}
+
 export interface FocusReturn {
   node: HTMLElement
   tag: string

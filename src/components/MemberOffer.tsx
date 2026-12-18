@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { billingConfigured, type CheckoutIntent, type MembershipCheckoutRequest } from '../billing'
 import { trackEvent } from '../analytics'
 import { userRecord, type SeasonState } from '../engine/season'
+import { focusClickedControl } from '../focusReturn'
 import { L } from '../i18n'
 import { dailyRetryOfferArm, dailyRetryOfferEventFields } from '../memberOffer'
 import { dailyRetryOfferV2Copy, OFFER_GAINS, offerHeadlineSize, offerVariantFor } from '../membershipCopy'
@@ -140,9 +141,7 @@ export function MemberOffer({ surface, promised = null, season, config, onClose,
             className="member-offer-cta"
             disabled={!selected.ready}
             onClick={(event) => {
-              // Safari does not focus a button on a click, and the sheets of the purchase give the
-              // focus back to what had it: after Back on the trial sheet it would be on the page.
-              event.currentTarget.focus({ preventScroll: true })
+              focusClickedControl(event)
               choice.buy({ onIntent: onCheckout, onPlan: onCheckoutPlan })
             }}
           >

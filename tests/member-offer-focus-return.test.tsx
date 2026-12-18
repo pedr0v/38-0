@@ -131,3 +131,20 @@ it('finds the button again on the Home a sign-in redrew', async () => {
   expect(again).not.toBe(opener)
   expect(document.activeElement).toBe(again)
 })
+
+it('a click on a member-only competition gives the focus back to its card, not to the section around it', async () => {
+  await renderHome(account())
+  const card = await waitFor(() => {
+    const node = document.querySelector<HTMLElement>('#campeonatos .h1a-solo-card.is-member-competition')
+    expect(node).not.toBeNull()
+    return node!
+  })
+  // Safari does not focus a button on a click: the focus lands on the section the card sits in.
+  const section = card.closest<HTMLElement>('#campeonatos')!
+  section.focus()
+  fireEvent.click(card)
+  const offer = await screen.findByRole('dialog')
+  await act(async () => { fireEvent.keyDown(offer, { key: 'Escape' }) })
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(document.activeElement).toBe(card)
+})

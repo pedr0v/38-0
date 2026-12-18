@@ -18,6 +18,7 @@ import {
   type CheckoutPlan,
   type MembershipCheckoutRequest,
 } from '../billing'
+import { focusClickedControl } from '../focusReturn'
 import { L } from '../i18n'
 import { trackEvent } from '../analytics'
 import { nativeBillingConfigured, nativePatronBillingConfigured } from '../nativeBilling'
@@ -551,9 +552,7 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
                 ? L(`Assinar anual · de ${memberYearCta.from} por ${memberYearCta.to} →`, `Subscribe yearly · was ${memberYearCta.from}, now ${memberYearCta.to} →`, `Suscribirse anual · antes ${memberYearCta.from}, ahora ${memberYearCta.to} →`)
                 : undefined}
               onClick={(event) => {
-                // Safari does not focus a button on a click, and the sheets of the purchase give the
-                // focus back to what had it.
-                event.currentTarget.focus({ preventScroll: true })
+                focusClickedControl(event)
                 choice.buy({ onIntent: onSubscribe, onPlan: onCheckoutPlan })
               }}
             >

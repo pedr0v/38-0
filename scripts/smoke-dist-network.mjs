@@ -398,7 +398,9 @@ const LOCAL_SMOKE_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]'])
  * The one backend request a local smoke may lose: the plain GET of the flags epoch, blocked by CORS
  * (production, 18/12/2026: the mp-api echoes only its site origins, and the smoke serves the dist
  * from http://127.0.0.1). Only on a loopback origin, only that path, only a CORS block: a status
- * or a network error on it, and every other backend request, still fail.
+ * Chrome reports on it, or a network error on it, and every other backend request, still fail. On a
+ * loopback origin Chrome hides the status of a CORS-blocked answer, so a 5xx there is excused too; the
+ * flags fail open and smoke:prod judges the epoch strictly on the real origin.
  */
 function isLocalEpochCorsBlock(record, requested, origin) {
   const url = requested ? parseUrl(requested) : null

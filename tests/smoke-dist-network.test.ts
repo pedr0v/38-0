@@ -885,7 +885,7 @@ describe('flags epoch blocked by CORS on a local smoke origin', () => {
   const EPOCH = `${MP_API}/v1/client-flags`
   const corsBlock = { status: 200, mime: 'application/json', fail: { errorText: 'net::ERR_FAILED', corsErrorStatus: { corsError: 'MissingAllowOriginHeader', failedParameter: '' } } }
 
-  function judgeLocal(extra: Load[]) {
+  function judgeLocal(extra: Load[], mounted: { ok: boolean } = { ok: true }) {
     const ledger = createNetworkLedger()
     for (const load of healthyLoads()) {
       play(ledger, { ...load, url: load.url.replace(ORIGIN, LOCAL), initiator: load.initiator && JSON.parse(JSON.stringify(load.initiator).replace(ORIGIN, LOCAL)) })
@@ -899,7 +899,7 @@ describe('flags epoch blocked by CORS on a local smoke origin', () => {
       targetUrl: `${LOCAL}/`,
       records: ledger.records(),
       served: releaseGraphFromHtml(servedHtml(), `${LOCAL}/`),
-      mounted: { ok: true },
+      mounted,
       backendOrigins: [BACKEND, MP_API],
     })
   }
@@ -928,5 +928,23 @@ describe('flags epoch blocked by CORS on a local smoke origin', () => {
     expect(error.failures.map((finding) => finding.class)).toEqual(['backend'])
     const remote = run([...healthyLoads(), { id: 'e', url: EPOCH, type: 'Fetch', ...corsBlock }], { backendOrigins: [BACKEND, MP_API] })
     expect(remote.failures.map((finding) => finding.class)).toEqual(['backend'])
+  })
+
+  it('keeps failing a POST to the epoch blocked by CORS', () => {
+    const post = judgeLocal([{ id: 'e', url: EPOCH, type: 'Fetch', method: 'POST', ...corsBlock }])
+    expect(post.ok).toBe(false)
+    expect(post.failures.map((finding) => finding.class)).toEqual(['backend'])
+  })
+
+  it('keeps failing a CORS-blocked epoch that reports a 503', () => {
+    const unavailable = judgeLocal([{ id: 'e', url: EPOCH, type: 'Fetch', ...corsBlock, status: 503 }])
+    expect(unavailable.ok).toBe(false)
+    expect(unavailable.failures.map((finding) => finding.class)).toEqual(['backend'])
+  })
+
+  it('does not excuse the epoch when the Home did not mount', () => {
+    const verdict = judgeLocal([{ id: 'e', url: EPOCH, type: 'Fetch', ...corsBlock }], { ok: false })
+    expect(verdict.ok).toBe(false)
+    expect(verdict.failures.some((finding) => finding.message.includes('flags epoch on a local origin, not excused: the Home did not mount'))).toBe(true)
   })
 })

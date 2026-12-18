@@ -39,6 +39,7 @@
     "functions:check": "node scripts/functions-check.mjs",
     "deno:cache": "node scripts/deno-cache.mjs",
     "db:verify": "node scripts/verify-migrations.mjs",
+    "flags:bump": "node scripts/flags-bump.mjs",
     "mp:check": "node scripts/mp-workers.mjs check",
     "mp:deploy": "node scripts/mp-workers.mjs deploy",
     "mp:hyperdrive": "node scripts/mp-workers.mjs hyperdrive",

@@ -84,7 +84,10 @@ beforeEach(() => {
   vi.unstubAllEnvs()
   vi.stubEnv('VITE_POSTHOG_KEY', KEY)
   fetchMock.mockClear()
-  vi.stubGlobal('fetch', fetchMock)
+  // The flag epoch of mp-api (src/remoteFlags.ts) is not PostHog: it answers apart, with no epoch.
+  vi.stubGlobal('fetch', (async (url, init) => (
+    String(url).includes('/v1/client-flags') ? new Response(null, { status: 404 }) : fetchMock(url, init)
+  )) as typeof fetch)
   localStorage.clear()
   sessionStorage.clear()
 })

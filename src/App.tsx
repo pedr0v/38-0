@@ -162,7 +162,7 @@ import { AppTabBar } from './components/appShell/AppTabBar'
 import { ConfirmSheetHost } from './components/ConfirmSheet'
 import { askConfirm, showNotice } from './confirm'
 import { fanGameNote } from './siteLinks'
-import { remoteFlag, remoteFlagsReady, selectCareerAtBoot } from './remoteFlags'
+import { releaseRemoteFlagPins, remoteFlag, remoteFlagsReady, selectCareerAtBoot } from './remoteFlags'
 import { FIRST_OPEN_FLAG_WAIT_MS, FIRST_OPEN_SPLASH_LIMIT_MS, firstOpenCandidate, nativeBootPlan } from './onboarding'
 import { lazyWithChunkRecovery, preloadLazy } from './lazyScreen'
 import { useOnboardingFlow } from './onboardingFlow'
@@ -772,6 +772,12 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // The last Multiplayer lobby tab. The "Minhas ligas" tab is the leagues screen at /ligas.
   const [multiplayerLobbyTab, setMultiplayerLobbyTab] = useState<MultiplayerLobbySection>('rooms')
   const [seasonBroadcastActive, setSeasonBroadcastActive] = useState(false)
+  // A safe point of navigation (no draft, match or room on screen): a flag turned off since this page
+  // load read it leaves its pin, so the next screen that reads it gets it off (src/remoteFlags.ts).
+  useEffect(() => {
+    if (screen === 'draft' || screen === 'season' || multiplayerRoomViewActive) return
+    releaseRemoteFlagPins()
+  }, [screen, multiplayerRoomViewActive])
   const [challenge, setChallenge] = useState<ChallengePayload | null>(incomingChallenge.payload)
   const [shortChallengeLoading, setShortChallengeLoading] = useState(incomingShortChallengeId !== null)
   const [config, setConfig] = useState<GameConfig | null>(bootDraft?.config ?? bootGame?.config ?? null)

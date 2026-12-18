@@ -15,6 +15,7 @@ const CACHE_KEY = '38-0:flags:v3'
 const ID_KEY = '38-0:flags:id:v1'
 const OVERRIDE_KEY = '38-0:flags:override:v1'
 const EXPOSURE_KEY = '38-0:flags:exposure:v1'
+const EPOCH_KEY = '38-0:flags:epoch:v1'
 
 const device = vi.hoisted(() => ({ platform: 'web', native: false }))
 
@@ -54,9 +55,21 @@ function answerWith(flags: FlagAnswer, extra: Record<string, unknown> = {}): Res
   return new Response(JSON.stringify(body), { status: 200, headers: { 'content-type': 'application/json' } })
 }
 
+// The flag epoch of mp-api (GET /v1/client-flags): no route (404) unless a test sets a reply.
+function edgeWith(epoch: number, off: string[] = []): Response {
+  return new Response(JSON.stringify({ epoch, off }), { status: 200, headers: { 'content-type': 'application/json' } })
+}
+
+let edgeReply: () => Response | Promise<Response> = () => new Response(null, { status: 404 })
+let edgeFetch = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>()
+
+// `fetcher` sees only the requests to PostHog; the reads of the epoch go to `edgeFetch`.
 function stubFetch(reply: () => Response | Promise<Response> = () => answerWith({})) {
   const fetcher = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => reply())
-  vi.stubGlobal('fetch', fetcher)
+  edgeFetch = vi.fn<(url: string, init?: RequestInit) => Promise<Response>>(async () => edgeReply())
+  vi.stubGlobal('fetch', vi.fn(async (url: string, init?: RequestInit) => (
+    String(url).includes('/v1/client-flags') ? edgeFetch(url, init) : fetcher(url, init)
+  )))
   return fetcher
 }
 
@@ -130,6 +143,7 @@ beforeEach(() => {
   localStorage.clear()
   device.platform = 'web'
   device.native = false
+  edgeReply = () => new Response(null, { status: 404 })
   const add = document.addEventListener.bind(document)
   vi.spyOn(document, 'addEventListener').mockImplementation((type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) => {
     documentListeners.push([type, listener])
@@ -1636,9 +1650,20 @@ describe('Career entry selection', () => {
   })
 })
 
-describe('web 3D rollout cache', () => {
-  const rollout = Date.UTC(2026, 11, 8, 9, 36)
-  const now = rollout + HOUR
+describe('flag epoch', () => {
+  const now = Date.UTC(2026, 11, 18, 12)
+
+  // The kept answer of a device that asked at `at`, when the epoch was `epoch`.
+  function cacheAtEpoch(flags: Record<string, boolean | string>, epoch: number | null, at = now - HOUR) {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      v: 1, at, asked: at, flags, careerAt: at, ...(epoch === null ? {} : { epoch }),
+    }))
+  }
+
+  // Lets the requests of a check (the epoch, then PostHog) finish: a real macrotask turn.
+  async function drain() {
+    for (let i = 0; i < 3; i++) await new Promise(resolve => setTimeout(resolve, 0))
+  }
 
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
@@ -1649,51 +1674,256 @@ describe('web 3D rollout cache', () => {
     knownDevice()
   })
 
-  it.each([{}, { match_3d: false }])('revalidates a fresh pre-rollout answer %j and preserves the campaign', async (priorFlags) => {
-    const before = rollout - 60_000
-    cache({ career_mode: true, ...priorFlags }, before)
+  it('asks PostHog at once when the epoch moved, and the next page load has the new value', async () => {
+    cacheAtEpoch({ match_3d: false }, 4)
+    edgeReply = () => edgeWith(5)
+    const fetcher = stubFetch(() => answerWith({ match_3d: { enabled: true } }))
+    const { flags } = await modules()
+    flags.installRemoteFlags()
+    await drain()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    await settle()
+    expect(edgeFetch).toHaveBeenCalledTimes(1)
+    expect(String(edgeFetch.mock.calls[0][0])).toBe('https://mp.38zero.com.br/v1/client-flags')
+    expect(edgeFetch.mock.calls[0][1]).toMatchObject({ credentials: 'omit' })
+    expect(kept()).toMatchObject({ asked: now, at: now, epoch: 5, flags: { match_3d: true } })
+    expect(JSON.parse(localStorage.getItem(EPOCH_KEY)!)).toEqual({ v: 1, epoch: 5, off: [], at: now })
+    const next = await nextPageLoad()
+    expect(next.flags.remoteFlag('match_3d')).toBe(true)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('asks PostHog nothing when the epoch did not move', async () => {
+    cacheAtEpoch({ match_3d: true }, 5)
+    edgeReply = () => edgeWith(5)
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    flags.installRemoteFlags()
+    await drain()
+    expect(edgeFetch).toHaveBeenCalledTimes(1)
+    await settle()
+    await flags.checkFlagEpoch()
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    // Read again within a minute, by this tab or another: the kept epoch, no request to mp-api.
+    await (await nextPageLoad()).flags.checkFlagEpoch()
+    expect(edgeFetch).toHaveBeenCalledTimes(1)
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('asks once more in the same page load when the epoch moves while it is open', async () => {
+    cacheAtEpoch({}, 5)
+    edgeReply = () => edgeWith(5)
+    const fetcher = stubFetch(() => answerWith({ onboarding_v1: { enabled: true } }))
+    const { flags } = await modules()
+    await flags.checkFlagEpoch()
+    expect(fetcher).not.toHaveBeenCalled()
+    vi.setSystemTime(now + 3 * 60_000)
+    edgeReply = () => edgeWith(6)
+    await flags.checkFlagEpoch()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(kept()).toMatchObject({ epoch: 6, flags: { onboarding_v1: true } })
+    vi.setSystemTime(now + 6 * 60_000)
+    await flags.checkFlagEpoch()
+    expect(edgeFetch).toHaveBeenCalledTimes(3)
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it('reads the epoch again when the page comes back to the front', async () => {
+    cacheAtEpoch({}, 5)
+    edgeReply = () => edgeWith(5)
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    flags.installRemoteFlags()
+    await drain()
+    expect(edgeFetch).toHaveBeenCalledTimes(1)
+    await settle()
+    vi.setSystemTime(now + 2 * 60_000)
+    edgeReply = () => edgeWith(6)
+    document.dispatchEvent(new Event('visibilitychange'))
+    await drain()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(edgeFetch).toHaveBeenCalledTimes(2)
+  })
+
+  it('reads the epoch every few minutes while the page is in front', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setInterval', 'clearInterval'] })
+    vi.setSystemTime(now)
+    cacheAtEpoch({}, 5)
+    edgeReply = () => edgeWith(5)
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    flags.installRemoteFlags()
+    await drain()
+    expect(edgeFetch).toHaveBeenCalledTimes(1)
+    edgeReply = () => edgeWith(6)
+    vi.advanceTimersByTime(flags.REMOTE_FLAGS_EPOCH_POLL_MS)
+    await drain()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(edgeFetch).toHaveBeenCalledTimes(2)
+    flags.resetRemoteFlagsForTests()
+  })
+
+  it('keeps the last answer when the epoch cannot be read, and tries again a minute later', async () => {
+    cacheAtEpoch({ match_3d: true }, 5)
+    edgeReply = () => Promise.reject(new TypeError('offline'))
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    await flags.checkFlagEpoch()
+    await flags.checkFlagEpoch()
+    expect(edgeFetch).toHaveBeenCalledTimes(1)
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    vi.setSystemTime(now + 60_000)
+    edgeReply = () => new Response('not json', { status: 200 })
+    await flags.checkFlagEpoch()
+    expect(edgeFetch).toHaveBeenCalledTimes(2)
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(localStorage.getItem(EPOCH_KEY)).toBeNull()
+  })
+
+  it('takes the first epoch a device reads as the epoch of an answer kept before it knew one', async () => {
+    cacheAtEpoch({ match_3d: true }, null)
+    edgeReply = () => edgeWith(9)
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    await flags.checkFlagEpoch()
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(kept()).toMatchObject({ epoch: 9, flags: { match_3d: true } })
+    vi.setSystemTime(now + 60_000)
+    edgeReply = () => edgeWith(10)
+    await flags.checkFlagEpoch()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
+  it.each(['no key', 'opt-out'] as const)('reads no epoch with %s', async (scenario) => {
+    cacheAtEpoch({}, 5)
+    if (scenario === 'no key') vi.stubEnv('VITE_POSTHOG_KEY', '')
+    if (scenario === 'opt-out') localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
+    edgeReply = () => edgeWith(6)
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    await flags.checkFlagEpoch()
+    expect(edgeFetch).not.toHaveBeenCalled()
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('turns a flag off with the kill list, without asking PostHog, and keeps it off for the next boot', async () => {
+    cacheAtEpoch({ match_3d: true, onboarding_v1: 'test' }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d', 'not_a_flag'])
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    await flags.checkFlagEpoch()
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(kept().flags).toEqual({ match_3d: false, onboarding_v1: 'test' })
+    expect(JSON.parse(localStorage.getItem(EPOCH_KEY)!).off).toEqual(['match_3d'])
+    const next = await nextPageLoad()
+    expect(next.flags.remoteFlag('match_3d')).toBe(false)
+    expect(next.flags.remoteFlag('onboarding_v1')).toBe(true)
+    await next.load()
+    next.posthog.capturePosthog('screen_view', {})
+    const exposures = captured(next.ph, '$feature_flag_called').map(event => event.$feature_flag)
+    expect(exposures).toEqual(['onboarding_v1'])
+    const [props] = captured(next.ph, 'screen_view')
+    expect(props).toMatchObject({ '$feature/onboarding_v1': 'test' })
+    expect(props).not.toHaveProperty('$feature/match_3d')
+  })
+
+  it('keeps a killed flag off when a new answer says it is on, unless the QA override turns it on', async () => {
+    cacheAtEpoch({}, 5)
+    edgeReply = () => edgeWith(6, ['match_3d'])
+    const fetcher = stubFetch(() => answerWith({ match_3d: { enabled: true } }))
+    const { flags } = await modules()
+    await flags.checkFlagEpoch()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(kept().flags.match_3d).toBe(false)
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    localStorage.setItem(OVERRIDE_KEY, JSON.stringify({ match_3d: true }))
+    expect((await nextPageLoad()).flags.remoteFlag('match_3d')).toBe(true)
+  })
+
+  it('lets a flag that turned off leave its pin at the next safe point, when its registry entry allows it', async () => {
+    cacheAtEpoch({ match_3d: true, onboarding_v1: 'test', career_mode: true, mobile_web_shell: true }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d', 'onboarding_v1', 'career_mode', 'mobile_web_shell'])
+    stubFetch()
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    expect(flags.remoteFlag('onboarding_v1')).toBe(true)
+    expect(flags.remoteFlagUnexposed('mobile_web_shell')).toBe(true)
+    await flags.checkFlagEpoch()
+    // Pinned until the safe point: the screen does not change under the player.
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    expect(flags.releaseRemoteFlagPins().sort()).toEqual(['match_3d', 'onboarding_v1'])
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    expect(flags.remoteFlag('onboarding_v1')).toBe(false)
+    // The shells choose the layout of the whole page: they wait for the next page load.
+    expect(flags.remoteFlagUnexposed('mobile_web_shell')).toBe(true)
+    expect(flags.releaseRemoteFlagPins()).toEqual([])
+  })
+
+  it('keeps a pin that is still on, or that turned on, until the next page load', async () => {
+    cacheAtEpoch({ match_3d: false, onboarding_v1: 'test' }, 5)
+    edgeReply = () => edgeWith(6)
+    stubFetch(() => answerWith({ match_3d: { enabled: true }, onboarding_v1: { enabled: true, variant: 'test' } }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    expect(flags.remoteFlag('onboarding_v1')).toBe(true)
+    await flags.checkFlagEpoch()
+    expect(flags.releaseRemoteFlagPins()).toEqual([])
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+  })
+
+  it('releases a pin when a new answer turns the flag off', async () => {
+    cacheAtEpoch({ match_3d: true }, 5)
+    edgeReply = () => edgeWith(6)
+    stubFetch(() => answerWith({ match_3d: { enabled: false } }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    await flags.checkFlagEpoch()
+    expect(flags.releaseRemoteFlagPins()).toEqual(['match_3d'])
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+  })
+
+  it('revalidates a fresh answer on a new epoch and preserves the campaign', async () => {
+    const before = now - 60_000
+    cacheAtEpoch({ career_mode: true }, 3, before)
     localStorage.setItem('38-0:save', 'saved campaign')
+    edgeReply = () => edgeWith(4)
     const fetcher = stubFetch(() => answerWith({ match_3d: { enabled: true } }, { errorsWhileComputingFlags: true }))
     const { flags } = await modules()
     expect(flags.remoteFlag('match_3d')).toBe(false)
-    await flags.refreshRemoteFlags()
-    expect(kept()).toMatchObject({ asked: now, careerAt: before, flags: { career_mode: true, match_3d: true } })
+    await flags.checkFlagEpoch()
+    expect(kept()).toMatchObject({ asked: now, careerAt: before, epoch: 4, flags: { career_mode: true, match_3d: true } })
     expect(flags.remoteFlag('match_3d')).toBe(false)
     const next = await nextPageLoad()
-    await next.flags.refreshRemoteFlags()
+    await next.flags.checkFlagEpoch()
     expect(next.flags.remoteFlag('match_3d')).toBe(true)
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(localStorage.getItem('38-0:save')).toBe('saved campaign')
   })
 
-  it.each(['recent', 'enabled', 'native', 'opt-out', 'preview'] as const)('keeps the regular budget for %s', async (scenario) => {
-    cache({ match_3d: scenario === 'enabled' }, scenario === 'recent' ? rollout : rollout - 60_000)
-    if (scenario === 'native') {
-      device.native = true
-      device.platform = 'ios'
-    }
-    if (scenario === 'preview') vi.stubGlobal('location', { hostname: 'localhost' })
-    if (scenario === 'opt-out') localStorage.setItem(ANALYTICS_OPT_OUT_KEY, '1')
-    const fetcher = stubFetch()
-    const { flags } = await modules()
-    await flags.refreshRemoteFlags()
-    expect(fetcher).not.toHaveBeenCalled()
-  })
-
-  it('shares the request timestamp across entries and tabs and keeps the normal failure retry', async () => {
-    const before = rollout - 60_000
-    cache({ match_3d: false }, before)
+  it('shares the request across tabs on a new epoch and keeps the normal failure retry', async () => {
+    const before = now - 60_000
+    cacheAtEpoch({ match_3d: false }, 3, before)
+    edgeReply = () => edgeWith(4)
     let reply!: (response: Response) => void
     const fetcher = stubFetch(() => new Promise(resolve => { reply = resolve }))
     const { flags } = await modules()
-    const first = flags.refreshRemoteFlags()
-    expect(kept().asked).toBe(now)
+    const first = flags.checkFlagEpoch()
+    await drain()
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(kept()).toMatchObject({ asked: now, epoch: 4 })
     const second = await nextPageLoad()
+    await second.flags.checkFlagEpoch()
     await second.flags.refreshRemoteFlags()
     expect(fetcher).toHaveBeenCalledTimes(1)
     reply(new Response(null, { status: 503 }))
     await first
     expect(kept().at).toBe(before)
+    // The epoch did not move again: the failed request is tried again after the usual hour.
+    vi.setSystemTime(now + 30 * 60_000)
+    await (await nextPageLoad()).flags.checkFlagEpoch()
+    expect(fetcher).toHaveBeenCalledTimes(1)
     vi.setSystemTime(now + HOUR)
     fetcher.mockResolvedValueOnce(answerWith({ match_3d: { enabled: true } }))
     await (await nextPageLoad()).flags.refreshRemoteFlags()

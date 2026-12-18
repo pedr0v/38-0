@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 // On the classic page (390 × 844) and beside the desktop rail (1440 × 900), Tab scrolled a Home card only
 // until its box met the bottom of the window, so the last 5px of its ring were cut (Chromium and WebKit).
-// The page's scrollport now ends a ring and 5px more above that edge. jsdom draws nothing, so this runs the
-// cascade of the unconditional rules on the root; the pixels are in the PR.
+// The page's scrollport now ends a ring and 5px more above that edge. jsdom draws nothing, so this runs
+// cascade() on the root; it fails on a screen-size rule that reaches it, so the club editor cases pick a width.
+// The pixels are in the PR.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { specificity } from './css-computed'
-import { declarations, parseRules, selectorsOf } from './css-rules'
+import { cascade } from './css-cascade'
+import { parseRules, selectorsOf, type CssRule } from './css-rules'
 
 const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
 const SHEETS = [
@@ -19,63 +20,35 @@ const SHEETS = [
   'src/screens/HomeJogar.css',
   'src/screens/HomeJogarDesk.css',
 ]
-const RULES = SHEETS.flatMap((sheet) => parseRules(read(sheet))).filter((rule) => !rule.media && !rule.selector.startsWith('@'))
-
-/** Whether the element matches a selector; false for one jsdom cannot parse. */
-function matchesSafely(element: Element, selector: string): boolean {
-  try {
-    return element.matches(selector)
-  } catch {
-    return false
-  }
-}
-
-/** The winning value of a property on an element, as the cascade of the unconditional rules picks it. */
-function winning(element: Element, property: string): string | undefined {
-  let won: { value: string; rank: number[] } | undefined
-  for (const rule of RULES) for (const selector of selectorsOf(rule.selector)) {
-    if (!matchesSafely(element, selector)) continue
-    const rank = specificity(selector)
-    for (const declaration of declarations(rule.body)) {
-      if (declaration.property !== property) continue
-      const diff = won ? rank[0] - won.rank[0] || rank[1] - won.rank[1] || rank[2] - won.rank[2] : 0
-      if (diff >= 0) won = { value: declaration.value, rank }
-    }
-  }
-  return won?.value
-}
+const RULES = SHEETS.flatMap((sheet) => parseRules(read(sheet)))
+// The club editor's save bar is shorter on a phone. Its rules are the only screen-size ones that reach
+// the root here: above 760px they drop out, at 760px and below they apply.
+const NARROW = '@media (max-width:760px)'
+const WIDE_RULES = RULES.filter((rule) => rule.media !== NARROW)
+const NARROW_RULES = RULES.map((rule) => (rule.media === NARROW ? { ...rule, media: null } : rule))
 
 /** The root's `scroll-padding-bottom` for a page drawn with these root and wrapper classes. */
-function rootPadding(rootClass: string, appClass: string, inner = '<main class="home-1a"></main>'): string | undefined {
+function rootPadding(rootClass: string, appClass: string, inner = '<main class="home-1a"></main>', rules: CssRule[] = RULES): string | undefined {
   document.documentElement.className = rootClass
   document.body.innerHTML = `<div class="${appClass}">${inner}</div>`
-  return winning(document.documentElement, 'scroll-padding-bottom')
+  return cascade(rules, document.documentElement, ['scroll-padding-bottom'])?.value
 }
 
 const px = (value: string) => parseFloat(value)
+
+// jsdom has no :focus-visible: the rules written for it, read as if it matched.
+const FOCUS_RULES = RULES.flatMap((rule) => selectorsOf(rule.selector)
+  .filter((selector) => selector.endsWith(':focus-visible'))
+  .map((selector) => ({ ...rule, selector: selector.slice(0, -':focus-visible'.length) })))
 
 /** How far the ring of a focused Home card reaches past its box: outline width plus offset. */
 function ringReach(appClass: string, card: string): number {
   document.documentElement.className = appClass.includes('app-shell-rail') ? 'app-shell app-shell-rail' : ''
   document.body.innerHTML = `<div class="${appClass}"><main class="home-1a">${card}</main></div>`
   const control = document.body.querySelector('[data-card]')!
-  // jsdom has no :focus-visible: read the rules written for it as if it matched.
-  const focusRules = RULES.filter((rule) => rule.selector.includes(':focus-visible'))
-  let width = 0
-  let offset = 0
-  let widthRank: number[] | undefined
-  let offsetRank: number[] | undefined
-  for (const rule of focusRules) for (const selector of selectorsOf(rule.selector)) {
-    if (!selector.endsWith(':focus-visible')) continue
-    if (!matchesSafely(control, selector.slice(0, -':focus-visible'.length))) continue
-    const rank = specificity(selector)
-    const beats = (other?: number[]) => !other || (rank[0] - other[0] || rank[1] - other[1] || rank[2] - other[2]) >= 0
-    for (const { property, value } of declarations(rule.body)) {
-      if (property === 'outline' && beats(widthRank)) { width = px(value.split(/\s+/)[0]); widthRank = rank }
-      if (property === 'outline-offset' && beats(offsetRank)) { offset = px(value); offsetRank = rank }
-    }
-  }
-  return width + offset
+  const width = cascade(FOCUS_RULES, control, ['outline'])?.value.split(/\s+/)[0] ?? '0'
+  const offset = cascade(FOCUS_RULES, control, ['outline-offset'])?.value ?? '0'
+  return px(width) + px(offset)
 }
 
 afterEach(() => {
@@ -101,15 +74,20 @@ describe('room for the focus ring at the bottom of the window', () => {
 
   it('keeps the tab bar and the club editor paddings over the page one', () => {
     expect(rootPadding('app-shell', 'app app-shell-on has-app-tabbar')).toBe('calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px) + 10px)')
-    expect(rootPadding('', 'app', '<div class="club-savebar"></div>')).toBe('calc(96px + env(safe-area-inset-bottom,0px))')
-    expect(rootPadding('app-shell', 'app app-shell-on has-app-tabbar', '<div class="club-savebar"></div>')).toBe('calc(96px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))')
+    const savebar = '<div class="club-savebar"></div>'
+    expect(() => rootPadding('', 'app', savebar)).toThrow(NARROW)
+    expect(rootPadding('', 'app', savebar, WIDE_RULES)).toBe('calc(96px + env(safe-area-inset-bottom,0px))')
+    expect(rootPadding('', 'app', savebar, NARROW_RULES)).toBe('calc(90px + env(safe-area-inset-bottom,0px))')
+    expect(rootPadding('app-shell', 'app app-shell-on has-app-tabbar', savebar, WIDE_RULES)).toBe('calc(96px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))')
+    expect(rootPadding('app-shell', 'app app-shell-on has-app-tabbar', savebar, NARROW_RULES)).toBe('calc(90px + var(--shell-tabbar-h) + env(safe-area-inset-bottom,0px))')
   })
 
   it('leaves the top of the page as it was', () => {
     expect(rootPadding('', 'app')).toBe('10px')
+    const top = () => cascade(RULES, document.documentElement, ['scroll-padding-top'])?.value
     document.documentElement.className = ''
-    expect(winning(document.documentElement, 'scroll-padding-top')).toBeUndefined()
+    expect(top()).toBeUndefined()
     document.documentElement.className = 'app-shell app-shell-rail'
-    expect(winning(document.documentElement, 'scroll-padding-top')).toBe('0')
+    expect(top()).toBe('0')
   })
 })

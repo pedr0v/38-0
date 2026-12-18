@@ -1910,6 +1910,34 @@ describe('flag epoch', () => {
     expect((await nextPageLoad()).flags.remoteFlag('match_3d')).toBe(true)
   })
 
+  it('sends no exposure for a flag first read unexposed under the kill list and read exposed after its release', async () => {
+    cacheAtEpoch({ match_3d: true, onboarding_v1: 'test' }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d'])
+    stubFetch()
+    const page = await modules()
+    page.flags.installRemoteFlags()
+    await page.flags.checkFlagEpoch()
+    expect(page.flags.remoteFlagUnexposed('match_3d')).toBe(false)
+    await page.load()
+    // The bump releases the flag while the page stays open, and PostHog answers under the new epoch.
+    vi.setSystemTime(now + 6 * 60_000)
+    edgeReply = () => edgeWith(6)
+    stubFetch(() => answerWith({ match_3d: { enabled: true }, onboarding_v1: { enabled: true, variant: 'test' } }))
+    await page.flags.checkFlagEpoch()
+    await drain()
+    expect(kept().flags.match_3d).toBe(true)
+    // The pin still holds the kill list's false: no arm of the flag, so no exposure of it.
+    expect(page.flags.remoteFlag('match_3d')).toBe(false)
+    expect(page.flags.remoteFlag('onboarding_v1')).toBe(true)
+    await drain()
+    expect(captured(page.ph, '$feature_flag_called').map(event => event.$feature_flag)).toEqual(['onboarding_v1'])
+    // The next page load reads the real answer and exposes it.
+    const next = await nextPageLoad()
+    expect(next.flags.remoteFlag('match_3d')).toBe(true)
+    await next.load()
+    expect(captured(next.ph, '$feature_flag_called')).toContainEqual(expect.objectContaining({ $feature_flag: 'match_3d', $feature_flag_response: true }))
+  })
+
   it('does not take an answer asked before the release epoch as the answer of a released flag', async () => {
     cacheAtEpoch({ match_3d: true }, 5)
     edgeReply = () => edgeWith(5, ['match_3d'])

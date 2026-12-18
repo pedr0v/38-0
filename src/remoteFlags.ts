@@ -374,7 +374,7 @@ function read(key: RemoteFlagKey, expose = true, beforeEntry = false): RemoteFla
   pinned.set(key, value)
   if (expose && !exposed.has(key)) {
     exposed.add(key)
-    if (value !== undefined && !(key in overrides) && !killed(key) && resent.get(key) !== value) sendExposure(key, value)
+    if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key) && resent.get(key) !== value) sendExposure(key, value)
   }
   return value
 }

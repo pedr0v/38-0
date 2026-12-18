@@ -22,7 +22,13 @@
 // a few pixels under it in WebKit, and the app shell's header, over the page once the tabs stop
 // sticking above 760px wide, kept a ring under it after Shift+Tab, as did the "sem conexão" or
 // "servidor indisponível" bar that sticks under the header. The editor's own header asks too: its
-// "VER COMO VISITANTE" button came to rest flush with those bars, its ring under them. A focus by
+// "VER COMO VISITANTE" button came to rest flush with those bars, its ring under them.
+//
+// The page of the app shell on a phone asks too, as a whole: Shift+Tab onto a control whose top was
+// under the header (or the "sem conexão" bar) left its ring there in Firefox, which scrolls nothing
+// for a control partly in view, so the page's `scroll-padding-top` never came into play. A sticky
+// strip of the page counts as well: the Passaporte segments stick under the header, below the band
+// `scroll-padding-top` keeps free, and covered the ring of a stamp card in every browser. A focus by
 // touch or by mouse, and the focus a sheet gives itself when it opens, do not scroll anything. A
 // text field matches `:focus-visible` whatever focused it, so the last input counts too: a focus
 // after a pointer press is never a keyboard focus.
@@ -35,8 +41,11 @@ export const FOCUS_CLEARANCE_GAP = 8
 const SCROLLING = new Set(['auto', 'scroll', 'overlay'])
 const PINNED = new Set(['sticky', 'fixed'])
 
-/** What keeps its focused control clear: a modal dialog, or a part of a page that asks for it. */
-const SCOPE = '[aria-modal="true"],[data-focus-clearance]'
+/** The page of the app shell on a phone, under its header and above its tab bar. Not the desktop rail. */
+const SHELL_PAGE = 'html.app-shell:not(.app-shell-rail) .app.app-shell-on'
+
+/** What keeps its focused control clear: a modal dialog, a part of a page that asks for it, or the shell's page. */
+const SCOPE = `[aria-modal="true"],[data-focus-clearance],${SHELL_PAGE}`
 
 /** The scroll area of a page: the window. */
 function pageArea(): HTMLElement | null {
@@ -170,6 +179,9 @@ function ringReach(target: HTMLElement): number {
  */
 export const OVERLAY_SCROLLBAR_STRIP = 20
 
+/** How far inside the edge of a control or of its ring the cover check looks, in px. */
+const PROBE_INSET = 0.1
+
 /** The top and the bottom of the part of a scroll area in view, inside its borders, in px. */
 interface AreaEdges {
   top: number
@@ -230,10 +242,13 @@ function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): num
   const columns = [...new Set(edges.map(inWindow))]
   // The ring counts as part of the control here too: a control that ends right above a sticky foot
   // (the second draft card of the campaign ticket in Firefox at 360x640, 0.4px over its foot) has its
-  // ring under the foot while none of its own points is, so the points 1px inside the ring look too.
+  // ring under the foot while none of its own points is, so the points just inside the ring look too.
+  // A tenth of a pixel in, not a whole one: Firefox left a ring 0.6px under the shell's header after
+  // Shift+Tab, a row whose ring is drawn inside it (outline-offset -3px) 0.6 to 1px under it, and the
+  // stamp cards of the Passaporte 0.2 to 0.5px under its sticky segments.
   const reach = ringReach(target)
-  const probes = [rect.top + 1, rect.top + rect.height / 2, rect.bottom - 1]
-  if (reach >= 1) probes.push(rect.top - reach + 1, rect.bottom + reach - 1)
+  const probes = [rect.top + PROBE_INSET, rect.top + rect.height / 2, rect.bottom - PROBE_INSET]
+  if (reach >= 1) probes.push(rect.top - reach + PROBE_INSET, rect.bottom + reach - PROBE_INSET)
   const covers = columns
     .flatMap((x) => probes.map((y) => pinnedCoverAt(target, dialog, x, y)))
     .filter((cover): cover is HTMLElement => cover !== null)
@@ -288,7 +303,8 @@ function focusFromKeyboard(target: HTMLElement): boolean {
 export function clearFocusedControl(target: HTMLElement): void {
   if (!target.isConnected || document.activeElement !== target) return
   const dialog = target.closest(SCOPE)
-  if (!dialog) return
+  // The page box itself (focused by a skip link or a screen change) is not a control to bring into view.
+  if (!dialog || dialog === target) return
   const area = scrollAreaOf(target, dialog) ?? (dialog.matches('[aria-modal="true"]') ? null : pageArea())
   if (!area) return
   // Twice at most: a control pushed out from under the foot can land under the head when the

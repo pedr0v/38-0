@@ -308,13 +308,9 @@ describe('clearFocusedControl in a part of a page', () => {
     expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + AUTO_RING_REACH + 0.5)
   })
 
-  // The 4px floor is the reach of the browser's own ring, and of that ring alone. The module looks for
-  // a cover 1px inside the outer edge of the ring, so a ring less than 1px under the header scrolls
-  // nothing. With the control 2.5px below the header, a ring that reaches 3px is 0.5px under it and
-  // its measured point, 0.5px below the header, does not touch it; a ring that reaches 4px is 1.5px
-  // under it and its point does. Hence 2.5px: at 3px the point of a 4px ring would be on the header's
-  // edge and miss it too. A solid ring of 1 or 2px, which reaches as far as its computed width says,
-  // ends short of the header.
+  // The 4px floor is the reach of the browser's own ring, and of that ring alone. With the control
+  // 2.5px below the header, a ring that reaches 4px is 1.5px under it, and a solid ring of 1 or 2px,
+  // which reaches as far as its computed width says, ends short of the header.
   const UNDER_HEADER = SHELL_HEADER.bottom + 2.5
 
   it('brings down a control whose browser ring reaches 4px, though its computed width is 1px', () => {
@@ -329,18 +325,36 @@ describe('clearFocusedControl in a part of a page', () => {
     expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + FOCUS_CLEARANCE_GAP)
   })
 
-  // The same floor from above: 3.5px below the header, the measured point of a 4px ring is 0.5px clear
-  // of the header, and that of a 5px ring would be 0.5px under it.
+  // The same floor from above: 4px below the header, a 4px ring is flush with it, and a 5px one
+  // would be 1px under it.
   it('leaves a control whose browser ring reaches 4px, and no further, where it is', () => {
     const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
     page.header.setAttribute('data-focus-cover', '')
     page.tile.style.outlineStyle = 'auto'
     page.tile.style.outlineWidth = '1px'
     page.tile.style.outlineOffset = '0px'
-    page.place(SHELL_HEADER.bottom + 3.5)
+    page.place(SHELL_HEADER.bottom + AUTO_RING_REACH)
     page.tile.focus()
     clearFocusedControl(page.tile)
-    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + 3.5)
+    expect(page.tile.getBoundingClientRect().top).toBe(SHELL_HEADER.bottom + AUTO_RING_REACH)
+  })
+
+  // Firefox after Shift+Tab on the shell's Jogar page left a ring 0.6px under the header, and a row
+  // whose ring is drawn inside it (outline-offset -3px) 0.6 to 1px under it: less than a pixel is
+  // still a ring under the header.
+  it.each([
+    { what: 'a 3px ring with a 2px offset', width: 3, offset: 2, under: 0.6 },
+    { what: 'a ring drawn inside the row', width: 3, offset: -3, under: 0.6 },
+    { what: 'a ring drawn inside the row', width: 3, offset: -3, under: 1 },
+  ])('brings down a control with $what $under px under the marked header', ({ width, offset, under }) => {
+    const page = buildPage({ strip: OFF_SCREEN, header: SHELL_HEADER })
+    page.header.setAttribute('data-focus-cover', '')
+    withRing(page.tile, width, offset)
+    const reach = Math.max(0, width + offset)
+    page.place(SHELL_HEADER.bottom + reach - under)
+    page.tile.focus()
+    clearFocusedControl(page.tile)
+    expect(page.tile.getBoundingClientRect().top - reach).toBeGreaterThanOrEqual(SHELL_HEADER.bottom)
   })
 
   it.each([1, 2])('leaves a control with a solid %spx ring that clears the cover where it is', (width) => {
@@ -468,6 +482,141 @@ function overlay(box: { top: number; bottom: number; left?: number; right?: numb
     x >= left && x < right && y >= box.top && y < box.bottom ? node : below.call(document, x, y)
   return node
 }
+
+// The page of the app shell on a 390x844 phone, scrolled by the window, asks as a whole: its header
+// (y 0–48) and the "sem conexão" bar under it (y 48–100) stay over it. Shift+Tab onto a control whose
+// top was under them left its ring there in Firefox, which scrolls nothing for a control partly in
+// view ("Tenho um código" at -4.9px on the Jogar page), and the Passaporte segments that stick under
+// the header covered the ring of a stamp card in every browser.
+describe('clearFocusedControl on the page of the app shell', () => {
+  const VIEW = 844
+  const HEADER = { top: 0, bottom: 48 }
+  const BAR = { top: 48, bottom: 100 }
+  const SEGMENTS = { top: 48, bottom: 102 }
+  const CONTROL = 44
+  // The 3px ring of the shell's buttons, 2px off the box.
+  const SHELL_RING = 3 + 2
+
+  const TAB_BAR = { top: 788, bottom: 844 }
+
+  function buildShell({ shell = true, rail = false, bar = false, segments = false, tabBar = false } = {}) {
+    const root = document.documentElement
+    if (shell) root.classList.add('app-shell')
+    if (rail) root.classList.add('app-shell-rail')
+    const covers: { node: HTMLElement; box: { top: number; bottom: number } }[] = []
+    const header = document.createElement('header')
+    header.style.position = 'sticky'
+    header.setAttribute('data-focus-cover', '')
+    document.body.append(header)
+    covers.push({ node: header, box: HEADER })
+    if (bar) {
+      const strip = document.createElement('div')
+      strip.style.position = 'sticky'
+      strip.setAttribute('data-focus-cover', '')
+      document.body.append(strip)
+      covers.push({ node: strip, box: BAR })
+    }
+    if (tabBar) {
+      const nav = document.createElement('nav')
+      nav.style.position = 'fixed'
+      nav.setAttribute('data-focus-cover', '')
+      document.body.append(nav)
+      covers.push({ node: nav, box: TAB_BAR })
+    }
+    const app = document.createElement('div')
+    app.className = 'app app-shell-on'
+    document.body.append(app)
+    if (segments) {
+      const seg = document.createElement('div')
+      seg.className = 'app-seg-sticky'
+      seg.style.position = 'sticky'
+      app.append(seg)
+      covers.push({ node: seg, box: SEGMENTS })
+    }
+    const control = withRing(document.createElement('button'))
+    control.textContent = 'Tenho um código'
+    app.append(control)
+    let scrollTop = 0
+    const controlAt = 1000
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
+    for (const { node, box } of covers) node.getBoundingClientRect = () => rect(box.top, box.bottom)
+    control.getBoundingClientRect = () => rect(controlAt - scrollTop, controlAt - scrollTop + CONTROL)
+    app.getBoundingClientRect = () => rect(-scrollTop, 3000 - scrollTop)
+    document.elementFromPoint = (_x: number, y: number) => {
+      for (const { node, box } of [...covers].reverse()) if (y >= box.top && y < box.bottom) return node
+      if (y >= controlAt - scrollTop && y < controlAt - scrollTop + CONTROL) return control
+      return y >= 0 && y < VIEW ? app : null
+    }
+    const place = (top: number) => { scrollTop = controlAt - top }
+    return { root, app, control, place }
+  }
+
+  afterEach(() => {
+    delete (document as { scrollingElement?: unknown }).scrollingElement
+    delete (document.documentElement as { scrollTop?: unknown }).scrollTop
+    delete (document.documentElement as { clientHeight?: unknown }).clientHeight
+    document.documentElement.classList.remove('app-shell', 'app-shell-rail')
+  })
+
+  it.each([
+    { where: 'its top under the header', bar: false, top: HEADER.bottom - 4.9 + SHELL_RING, edge: HEADER.bottom },
+    { where: 'its ring 0.6px under the header', bar: false, top: HEADER.bottom + SHELL_RING - 0.6, edge: HEADER.bottom },
+    { where: 'its top under the "sem conexão" bar', bar: true, top: BAR.bottom - 12, edge: BAR.bottom },
+  ])('brings down a control with $where, where Firefox leaves it after Shift+Tab', ({ bar, top, edge }) => {
+    const page = buildShell({ bar })
+    page.place(top)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().top).toBe(edge + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('brings a stamp card of the Passaporte down below the segments that stick under the header', () => {
+    const page = buildShell({ segments: true })
+    // The browser stopped at the page's scroll-padding-top (48 + 10), under the 54px segments.
+    page.place(HEADER.bottom + 10)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().top).toBe(SEGMENTS.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
+  it('brings up a control that Tab leaves partly under the tab bar, as Firefox does', () => {
+    const page = buildShell({ tabBar: true })
+    page.place(TAB_BAR.top - CONTROL + 6)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().bottom).toBe(TAB_BAR.top - FOCUS_CLEARANCE_GAP)
+  })
+
+  it('leaves a control whose ring clears the header where it is, as Chromium and WebKit bring it', () => {
+    const page = buildShell()
+    page.place(HEADER.bottom + 10)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().top).toBe(HEADER.bottom + 10)
+  })
+
+  it.each([
+    { layout: 'the site without the shell', shell: false, rail: false },
+    { layout: 'the desktop rail', shell: true, rail: true },
+  ])('does nothing on $layout', ({ shell, rail }) => {
+    const page = buildShell({ shell, rail })
+    page.place(HEADER.bottom - 10)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().top).toBe(HEADER.bottom - 10)
+  })
+
+  it('does not scroll for the page box itself', () => {
+    const page = buildShell()
+    page.place(HEADER.bottom - 10)
+    page.app.tabIndex = -1
+    page.app.focus()
+    clearFocusedControl(page.app)
+    expect(page.control.getBoundingClientRect().top).toBe(HEADER.bottom - 10)
+  })
+})
 
 describe('clearFocusedControl with a passing notice over the sheet', () => {
   it('leaves the sheet where it is for a toast fixed outside the dialog', () => {

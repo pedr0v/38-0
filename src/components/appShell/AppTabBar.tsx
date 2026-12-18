@@ -15,11 +15,14 @@ export interface AppTabBarProps {
 
 /**
  * The tab bar of the app shell: Jogar, Carreira (when enabled), Multi, Passaporte, Perfil. A tap on the tab on view goes
- * back to its first screen, and from there to the top of the page (the caller decides).
+ * back to its first screen, and from there to the top of the page (the caller decides). It stays over
+ * the page, so focus clearance counts it as a cover (`data-focus-cover`, src/focusClearance.ts): Tab
+ * onto a control partly under it left its ring there in Firefox, which scrolls nothing for a control
+ * partly in view.
  */
 export function AppTabBar({ tab, careerEnabled = false, onSelect, badges = {} }: AppTabBarProps) {
   return (
-    <nav className={`app-tabbar${careerEnabled ? ' has-career-tab' : ''}`} aria-label={L('Navegação principal', 'Main navigation', 'Navegación principal')}>
+    <nav className={`app-tabbar${careerEnabled ? ' has-career-tab' : ''}`} data-focus-cover="" aria-label={L('Navegação principal', 'Main navigation', 'Navegación principal')}>
       {appTabs(careerEnabled).map((id) => {
         const label = appTabLabel(id)
         const badge = badges[id] ?? 0

@@ -312,6 +312,12 @@ function focusFromKeyboard(target: HTMLElement): boolean {
 function clearWindowBottom(target: HTMLElement): void {
   const page = pageArea()
   if (!page || target === page || target === document.body) return
+  // Tab stops only on a control of the tab order. A box with tabIndex -1 gets the focus from a
+  // script, which places it: the Home's menu focuses its section with `preventScroll` while a smooth
+  // scrollIntoView brings it to the top, and the section can already peek in at the bottom of the
+  // window. A scroll here stopped that smooth scroll short. Firefox also stops Tab on a scroll area
+  // without a tabindex (tabIndex -1 too), and the page stays where it was for it.
+  if (target.tabIndex < 0) return
   if (scrollAreaOf(target, page) || pinnedInArea(target, page)) return
   const rect = target.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return

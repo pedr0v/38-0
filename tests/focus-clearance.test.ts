@@ -657,6 +657,22 @@ describe('clearFocusedControl on the page of the app shell', () => {
     expect(page.control.getBoundingClientRect().top).toBe(VIEW + below)
   })
 
+  // The Home's menu focuses `#campeonatos` (tabIndex -1) while it peeks in 17px at the bottom of the
+  // window (top 827 of 844), and a smooth scrollIntoView brings it to the top.
+  it.each([
+    { layout: 'the classic page', rail: false },
+    { layout: 'the desktop rail', rail: true },
+  ])('does not scroll for a box with tabIndex -1 that peeks in at the bottom of $layout', ({ rail }) => {
+    const page = buildShell({ shell: rail, rail })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    page.control.tabIndex = -1
+    page.place(VIEW - 17)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
+  })
+
   it('keeps the top of a control taller than the window in view', () => {
     const page = buildShell({ shell: false })
     page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
@@ -1294,6 +1310,46 @@ describe('installFocusClearance', () => {
       delete (document as { scrollingElement?: unknown }).scrollingElement
       delete (root as { scrollTop?: unknown }).scrollTop
       delete (root as { clientHeight?: unknown }).clientHeight
+      root.style.removeProperty('scroll-padding-bottom')
+    }
+  })
+
+  it('leaves a smooth scrollIntoView running for a section the Home menu focuses while it peeks in at the bottom of the window', () => {
+    const flush = runFrames()
+    const root = document.documentElement
+    const VIEW = 844
+    let scrollTop = 0
+    const instant = vi.fn((options: ScrollToOptions) => { scrollTop = Math.max(0, options.top ?? scrollTop) })
+    Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
+    Object.defineProperty(root, 'scrollTo', { configurable: true, value: instant })
+    root.style.setProperty('scroll-padding-bottom', '10px')
+    try {
+      // `#campeonatos` with the page at the top: its top at 827 on a 844px window, its ring 5px.
+      const section = document.createElement('section')
+      section.tabIndex = -1
+      section.style.outlineStyle = 'solid'
+      section.style.outlineWidth = '3px'
+      section.style.outlineOffset = '2px'
+      document.body.append(section)
+      section.getBoundingClientRect = () => rect(827 - scrollTop, 1427 - scrollTop)
+      vi.spyOn(section, 'matches').mockImplementation((selector) => selector === ':focus-visible')
+      // The browser runs the smooth scroll over the next frames: nothing has moved yet.
+      const smooth = vi.fn()
+      section.scrollIntoView = smooth
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      section.focus({ preventScroll: true })
+      flush()
+      expect(smooth).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' })
+      expect(instant).not.toHaveBeenCalled()
+      expect(scrollTop).toBe(0)
+    } finally {
+      delete (document as { scrollingElement?: unknown }).scrollingElement
+      delete (root as { scrollTop?: unknown }).scrollTop
+      delete (root as { clientHeight?: unknown }).clientHeight
+      delete (root as { scrollTo?: unknown }).scrollTo
       root.style.removeProperty('scroll-padding-bottom')
     }
   })

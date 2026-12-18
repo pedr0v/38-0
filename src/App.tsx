@@ -162,7 +162,7 @@ import { AppTabBar } from './components/appShell/AppTabBar'
 import { ConfirmSheetHost } from './components/ConfirmSheet'
 import { askConfirm, showNotice } from './confirm'
 import { fanGameNote } from './siteLinks'
-import { releaseRemoteFlagPins, remoteFlag, remoteFlagsReady, selectCareerAtBoot } from './remoteFlags'
+import { releaseRemoteFlagPins, remoteFlag, remoteFlagsReady, selectCareerAtBoot, setRemoteFlagSafePoint } from './remoteFlags'
 import { FIRST_OPEN_FLAG_WAIT_MS, FIRST_OPEN_SPLASH_LIMIT_MS, firstOpenCandidate, nativeBootPlan } from './onboarding'
 import { lazyWithChunkRecovery, preloadLazy } from './lazyScreen'
 import { useOnboardingFlow } from './onboardingFlow'
@@ -774,10 +774,20 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const [seasonBroadcastActive, setSeasonBroadcastActive] = useState(false)
   // A safe point of navigation (no draft, match or room on screen): a flag turned off since this page
   // load read it leaves its pin, so the next screen that reads it gets it off (src/remoteFlags.ts).
+  // A flag turned off while the app already sits at one leaves its pin at once (setRemoteFlagSafePoint).
+  const atFlagSafePoint = screen !== 'draft' && screen !== 'season' && !multiplayerRoomViewActive
+  const atFlagSafePointRef = useRef(atFlagSafePoint)
+  // Layout effect: the match or room that just rendered closes the safe point before any request ends.
+  useLayoutEffect(() => {
+    atFlagSafePointRef.current = atFlagSafePoint
+  }, [atFlagSafePoint])
   useEffect(() => {
-    if (screen === 'draft' || screen === 'season' || multiplayerRoomViewActive) return
-    releaseRemoteFlagPins()
-  }, [screen, multiplayerRoomViewActive])
+    setRemoteFlagSafePoint(() => atFlagSafePointRef.current)
+    return () => setRemoteFlagSafePoint(null)
+  }, [])
+  useEffect(() => {
+    if (atFlagSafePoint) releaseRemoteFlagPins()
+  }, [atFlagSafePoint, screen])
   const [challenge, setChallenge] = useState<ChallengePayload | null>(incomingChallenge.payload)
   const [shortChallengeLoading, setShortChallengeLoading] = useState(incomingShortChallengeId !== null)
   const [config, setConfig] = useState<GameConfig | null>(bootDraft?.config ?? bootGame?.config ?? null)

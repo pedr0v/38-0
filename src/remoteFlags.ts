@@ -122,6 +122,8 @@ const exposed = new Set<RemoteFlagKey>()
 // this page load is that same exposure, not a second one.
 const resent = new Map<RemoteFlagKey, RemoteFlagValue>()
 const settleWaiters: (() => void)[] = []
+// Whether the app is at a safe point of navigation now (setRemoteFlagSafePoint).
+let safePoint: (() => boolean) | null = null
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -528,9 +530,29 @@ function applyAnswer(payload: unknown, now: number): boolean {
   return true
 }
 
+// Every epoch check and flags request ends here: a flag they turned off while the app already sits
+// at a safe point leaves its pin now, since no navigation will come before the next match or room.
 function settle(): void {
   settled = true
   for (const resolve of settleWaiters.splice(0)) resolve()
+  releaseAtSafePoint()
+}
+
+function releaseAtSafePoint(): void {
+  try {
+    if (safePoint?.() === true) releaseRemoteFlagPins()
+  } catch {
+    // Fail-open: the pins stay until the next safe point.
+  }
+}
+
+/**
+ * The app tells whether it is at a safe point of navigation (no match, draft or room on screen).
+ * A flag turned off while it is there leaves its pin at once (releaseRemoteFlagPins), so the next
+ * match or room reads it off. Null when the app goes away.
+ */
+export function setRemoteFlagSafePoint(isSafe: (() => boolean) | null): void {
+  safePoint = isSafe
 }
 
 async function request(body: FlagsRequest): Promise<void> {
@@ -811,6 +833,7 @@ export function resetRemoteFlagsForTests(): void {
   epochTimer = undefined
   settled = false
   installed = false
+  safePoint = null
   pinned.clear()
   exposed.clear()
   resent.clear()

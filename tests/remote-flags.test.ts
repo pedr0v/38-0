@@ -1884,6 +1884,48 @@ describe('flag epoch', () => {
     expect(flags.remoteFlag('match_3d')).toBe(false)
   })
 
+  it('releases a pin at once when the kill list arrives while the app already sits at a safe point', async () => {
+    cacheAtEpoch({ match_3d: true }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d'])
+    const fetcher = stubFetch()
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    // The player went back to the Home after the match: no navigation comes before the next one.
+    flags.setRemoteFlagSafePoint(() => true)
+    await flags.checkFlagEpoch()
+    expect(fetcher).not.toHaveBeenCalled()
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+  })
+
+  it('releases a pin at once when a new answer turns the flag off at a safe point', async () => {
+    cacheAtEpoch({ match_3d: true }, 5)
+    edgeReply = () => edgeWith(6)
+    stubFetch(() => answerWith({ match_3d: { enabled: false } }))
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    flags.setRemoteFlagSafePoint(() => true)
+    await flags.checkFlagEpoch()
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+  })
+
+  it('keeps the pin through a match or room until the next safe point', async () => {
+    cacheAtEpoch({ match_3d: true, mp_room_do: true }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d', 'mp_room_do'])
+    stubFetch()
+    const { flags } = await modules()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    expect(flags.remoteFlagUnexposed('mp_room_do')).toBe(true)
+    let safe = false
+    flags.setRemoteFlagSafePoint(() => safe)
+    await flags.checkFlagEpoch()
+    expect(flags.remoteFlag('match_3d')).toBe(true)
+    expect(flags.remoteFlagUnexposed('mp_room_do')).toBe(true)
+    safe = true
+    expect(flags.releaseRemoteFlagPins().sort()).toEqual(['match_3d', 'mp_room_do'])
+    expect(flags.remoteFlag('match_3d')).toBe(false)
+    expect(flags.remoteFlagUnexposed('mp_room_do')).toBe(false)
+  })
+
   it('revalidates a fresh answer on a new epoch and preserves the campaign', async () => {
     const before = now - 60_000
     cacheAtEpoch({ career_mode: true }, 3, before)

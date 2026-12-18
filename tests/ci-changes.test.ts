@@ -278,7 +278,7 @@ describe('ci-changes: this repository', () => {
   }
 
   // The jobs that run when the decision says check: the `check` job itself only gathers their results.
-  const CHECK_PARTS = ['test', 'lint-build']
+  const CHECK_PARTS = ['test', 'lint', 'types', 'build']
   // Each step from the first `- ` to the next, without the comments above it.
   const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1).map((step) => step.replace(/^\s*#.*$/gm, ''))
 
@@ -326,12 +326,24 @@ describe('ci-changes: this repository', () => {
       }
       return stepWith
     }
-    unconditional('lint-build', ['run: npm run lint', 'run: npx tsc -b', 'run: npm run build'])
+    unconditional('lint', ['run: npm run lint'])
+    unconditional('types', ['run: npx tsc -b'])
+    unconditional('build', ['run: npm run build'])
     const testStep = unconditional('test', ['npx cap sync android', 'run: npx vitest run --shard=${{ matrix.shard }}/4'])
     expect(testStep('npx cap sync android')).toBeLessThan(testStep('run: npx vitest run'))
     // One shard per index of the count the step passes to Vitest, none cancelled by another's failure.
     expect(jobs.test).toContain('      fail-fast: false\n      matrix:\n        shard: [1, 2, 3, 4]\n')
     expect(jobs.test).not.toMatch(/^ {4,}(?:exclude|include|continue-on-error):/m)
+  })
+
+  it('type-checks once per run: the types job runs tsc, the build skips the one in build:graph', () => {
+    const text = readFileSync(resolve(root, WORKFLOW), 'utf8')
+    expect(text.match(/tsc -b/g)).toEqual(['tsc -b'])
+    const { scripts } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+    expect(scripts['build:graph']).toContain(' && node scripts/build-typecheck.mjs && vite build && ')
+    expect(scripts['build:graph']).not.toMatch(/\btsc\b/)
+    const [build] = stepsOf(workflowJobs().build).filter((step) => step.includes('run: npm run build'))
+    expect(build).toMatch(/^ {8}env:\n(?: {10}\S.*\n)* {10}CI_TYPES_CHECKED: '1'\n/m)
   })
 
   // Measured on this suite: the 2 CPUs of the x64 runner are the 2 threads of one core, and a second

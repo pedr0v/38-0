@@ -110,8 +110,52 @@ jobs:
         env:
           VITEST_MAX_WORKERS: 2
 
-  lint-build:
-    name: lint-build
+  lint:
+    name: lint
+    needs: changes
+    if: needs.changes.outputs.check == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - run: npm ci --no-audit --no-fund
+
+      # Pre-existing violations are frozen in eslint-suppressions.json; any new
+      # error fails the job. Fixing a suppressed one requires
+      # `npx eslint . --prune-suppressions` in the same PR.
+      - run: npm run lint
+
+  # The one type check of the run: the build below skips its own.
+  types:
+    name: types
+    needs: changes
+    if: needs.changes.outputs.check == 'true'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npx tsc -b
+
+  build:
+    name: build
     needs: changes
     if: needs.changes.outputs.check == 'true'
     runs-on: ubuntu-24.04-arm
@@ -129,41 +173,39 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      # Pre-existing violations are frozen in eslint-suppressions.json; any new
-      # error fails the job. Fixing a suppressed one requires
-      # `npx eslint . --prune-suppressions` in the same PR.
-      - run: npm run lint
-
-      - run: npx tsc -b
-
       # Exercise the configured build and dist checks with a reserved hostname
       # and a dummy value. Keep this environment scoped to the build step.
       - name: Resolve the Play reference from main
         run: |
           baseline=$(git rev-parse refs/remotes/origin/main)
           printf 'CAREER_BASELINE_SHA=%s\n' "$baseline" >> "$GITHUB_ENV"
+      # The types job checks this tree, so build:graph skips its own type check here,
+      # in this tree and in the main reference it builds.
       - name: Build with public CI fixtures
         run: npm run build
         env:
           VITE_SUPABASE_URL: https://public-ci.invalid
           VITE_SUPABASE_ANON_KEY: public-ci-fixture-not-a-credential
+          CI_TYPES_CHECKED: '1'
 
   # The merge rules and the rollout wait for a job named check: it passes only
   # when every job above that check decided to run passed. A skipped one fails
   # it too, since with check on none of them may be skipped.
   check:
     name: check
-    needs: [changes, test, lint-build]
+    needs: [changes, test, lint, types, build]
     if: ${{ !cancelled() && needs.changes.outputs.check == 'true' }}
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - env:
           TEST: ${{ needs.test.result }}
-          LINT_BUILD: ${{ needs.lint-build.result }}
+          LINT: ${{ needs.lint.result }}
+          TYPES: ${{ needs.types.result }}
+          BUILD: ${{ needs.build.result }}
         run: |
-          printf 'test: %s\nlint-build: %s\n' "$TEST" "$LINT_BUILD"
-          [[ "$TEST" == success && "$LINT_BUILD" == success ]]
+          printf 'test: %s\nlint: %s\ntypes: %s\nbuild: %s\n' "$TEST" "$LINT" "$TYPES" "$BUILD"
+          [[ "$TEST" == success && "$LINT" == success && "$TYPES" == success && "$BUILD" == success ]]
 
   functions:
     name: functions

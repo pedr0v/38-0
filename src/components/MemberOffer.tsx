@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { billingConfigured, type CheckoutIntent, type MembershipCheckoutRequest } from '../billing'
 import { trackEvent } from '../analytics'
 import { userRecord, type SeasonState } from '../engine/season'
+import { focusClickedControl } from '../focusReturn'
 import { L } from '../i18n'
 import { dailyRetryOfferArm, dailyRetryOfferEventFields } from '../memberOffer'
 import { dailyRetryOfferV2Copy, OFFER_GAINS, offerHeadlineSize, offerVariantFor } from '../membershipCopy'
@@ -139,7 +140,10 @@ export function MemberOffer({ surface, promised = null, season, config, onClose,
             type="button"
             className="member-offer-cta"
             disabled={!selected.ready}
-            onClick={() => choice.buy({ onIntent: onCheckout, onPlan: onCheckoutPlan })}
+            onClick={(event) => {
+              focusClickedControl(event)
+              choice.buy({ onIntent: onCheckout, onPlan: onCheckoutPlan })
+            }}
           >
             {cta}
           </button>

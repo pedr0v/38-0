@@ -1,12 +1,12 @@
 import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
-import { CARD_CHECKOUT_PENDING, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
 import { failureCause } from './backendStatus'
 import { cloudEnabled, getSupabase } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { manageNativeSubscription, NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
 import { L } from './i18n'
-import { rememberPendingMembershipPurchase, trackEvent } from './analytics'
+import { CHECKOUT_AWAY_KEY, rememberPendingMembershipPurchase, trackEvent } from './analytics'
 import { claimPendingReferral } from './referrals'
 import { billingCountry, billingRegionPayload, initializeBillingRegion } from './billingRegion'
 import {
@@ -378,6 +378,58 @@ function setPendingProvider(provider: BillingProvider) {
   } catch { /* best effort only */ }
 }
 
+// The trip to a trial checkout this page started, until the page is gone or Back stops it.
+let tripUnderway: { account: string; plan: string; restore: () => void } | null = null
+// A trip Back stopped after it was counted, kept for the tab: the next trip of that account to that
+// plan, while the checkout it opened can still be open, is the same attempt, already counted once.
+const TRIP_STOPPED_KEY = '38-0:checkout-trip-stopped'
+const TRIP_STOPPED_FOR_MS = 60 * 60 * 1000
+
+function takeStoppedTrip(account: string, plan: string): boolean {
+  try {
+    if (typeof sessionStorage === 'undefined') return false
+    const raw = sessionStorage.getItem(TRIP_STOPPED_KEY)
+    sessionStorage.removeItem(TRIP_STOPPED_KEY)
+    const stopped = raw ? JSON.parse(raw) as { account?: unknown; plan?: unknown; at?: unknown } : null
+    return stopped?.account === account && stopped.plan === plan
+      && typeof stopped.at === 'number' && Date.now() - stopped.at < TRIP_STOPPED_FOR_MS
+  } catch { return false }
+}
+
+function keepSessionMarks(keys: string[]): () => void {
+  let before: (string | null)[] = []
+  try {
+    if (typeof sessionStorage !== 'undefined') before = keys.map((key) => sessionStorage.getItem(key))
+  } catch { /* sessionStorage can be unavailable in embedded browsers */ }
+  return () => {
+    try {
+      if (typeof sessionStorage === 'undefined') return
+      keys.forEach((key, index) => {
+        const value = before[index] ?? null
+        if (value === null) sessionStorage.removeItem(key)
+        else sessionStorage.setItem(key, value)
+      })
+    } catch { /* best effort only */ }
+  }
+}
+
+/**
+ * Back stopped the page on its way to a trial checkout (`window.stop()`): the visitor stays in the
+ * game. The marks of a checkout to come back from go, and the next trip to the same checkout is not
+ * counted again (its `checkout_started` was already sent). Nothing happens once the page is gone (a page the browser kept and showed again).
+ */
+export function stopCheckoutTrip(): void {
+  const trip = tripUnderway
+  if (!trip) return
+  tripUnderway = null
+  trip.restore()
+  try {
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem(TRIP_STOPPED_KEY, JSON.stringify({ account: trip.account, plan: trip.plan, at: Date.now() }))
+    }
+  } catch { /* best effort only */ }
+}
+
 export function hasPendingAsaasCheckoutRecovery(): boolean {
   return !!pendingProvider()
 }
@@ -424,7 +476,7 @@ export type CheckoutResult = {
    * for any plan, so a caller shows it as it is. The native codes say the store order did not end:
    * the store account already holds the plan, or the store gave no answer in time.
    */
-  code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | TrialRefusalCode
+  code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | typeof CHECKOUT_LEFT | TrialRefusalCode
     | typeof NATIVE_ALREADY_SUBSCRIBED | typeof NATIVE_ORDER_TIMEOUT
   /** A checkout that started the 7-day trial: the server's day of the first charge. */
   trial?: { days: number; firstChargeAt: string }
@@ -456,6 +508,17 @@ export interface CheckoutOptions {
   payer?: { name: string; cpfCnpj: string }
   /** The 7-day free trial of the monthly card plan: only `card` on Asaas sells it. */
   trial?: boolean
+  /**
+   * Asked with the server's day of the first charge of a trial, before the page leaves for the
+   * checkout. A no stays on the page and answers `CHECKOUT_LEFT`.
+   */
+  confirmFirstCharge?: (firstChargeAt: string) => Promise<boolean>
+  /**
+   * Asked again right before the page leaves for the checkout, after the wait for the email funnel:
+   * the visitor may have gone back meanwhile. A no stays on the page, counts no `checkout_started`
+   * and answers `CHECKOUT_LEFT`. A yes is the moment the page leaves.
+   */
+  stillLeaving?: () => boolean
   /**
    * PIX Automático offered to a one-off PIX payer: the mandate starts when the period already paid
    * ends. The account drawer hands it to the PIX checkout screen, which sends it to woovi-checkout.
@@ -531,10 +594,11 @@ export async function startCheckout(
   // PostHog only: a checkout with a recipient is a gift, so gifts are not counted as the buyer's
   // membership (GA4 keeps its separate gift_* events).
   const product = options.recipient ? 'gift' : 'membership'
-  const measureCheckout = () => Promise.race([recordEmailFunnelEvent('checkout_started', intent.method === 'pix-recurring' ? 'pix' : intent.method, intent.cycle), new Promise<void>((resolve) => setTimeout(resolve, 1200))])
+  const measureCheckout = () => recordEmailFunnelEvent('checkout_started', intent.method === 'pix-recurring' ? 'pix' : intent.method, intent.cycle)
+  const waitForMeasurement = (event: Promise<void>) => Promise.race([event, new Promise<void>((resolve) => setTimeout(resolve, 1200))])
   if (provider === 'woovi' && isWooviCheckoutPlan(plan)) {
     const attemptId = getOrCreateWooviAttempt(session.user.id, plan, options.recipient)
-    await measureCheckout()
+    await waitForMeasurement(measureCheckout())
     trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier }, { product })
     rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
     return {
@@ -550,7 +614,7 @@ export async function startCheckout(
     }
   }
   if (provider === 'apple' || provider === 'google') {
-    await measureCheckout()
+    await waitForMeasurement(measureCheckout())
     // checkout_started / membership_purchased are tracked inside startNativeCheckout, which the
     // account modal also calls directly.
     return startNativeCheckout(
@@ -597,8 +661,25 @@ export async function startCheckout(
     console.error('[billing] checkout answered without the trial it was asked for')
     return { ok: false, error: offerErrorMessage('billing-trial-not-offered'), code: 'billing-trial-not-offered' }
   }
-  await measureCheckout()
-  trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier, ...(trial ? { trial: true } : {}) }, { product })
+  if (typeof started?.firstChargeAt === 'string' && options.confirmFirstCharge && !(await options.confirmFirstCharge(started.firstChargeAt))) {
+    return { ok: false, code: CHECKOUT_LEFT }
+  }
+  let counted = false
+  if (options.stillLeaving) {
+    // Back can still cancel the trial while the email visit is pending.
+    await waitForMeasurement(recordEmailFunnelEvent('visited'))
+    if (!options.stillLeaving()) return { ok: false, code: CHECKOUT_LEFT }
+    counted = takeStoppedTrip(session.user.id, plan)
+    // Send both events and start navigation in the same turn.
+    if (!counted) void measureCheckout()
+    const restore = keepSessionMarks([ASAAS_PENDING_KEY, PENDING_PROVIDER_KEY, CHECKOUT_AWAY_KEY])
+    tripUnderway = { account: session.user.id, plan, restore }
+    // The page is gone: a Back on a page the browser kept is a way back from Asaas, not a stop.
+    window.addEventListener('pagehide', () => { tripUnderway = null }, { once: true })
+  } else {
+    await waitForMeasurement(measureCheckout())
+  }
+  if (!counted) trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier, ...(trial ? { trial: true } : {}) }, { product })
   rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
   setPendingProvider(provider)
   location.href = url

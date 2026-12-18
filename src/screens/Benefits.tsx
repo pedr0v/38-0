@@ -18,6 +18,7 @@ import {
   type CheckoutPlan,
   type MembershipCheckoutRequest,
 } from '../billing'
+import { focusClickedControl } from '../focusReturn'
 import { L } from '../i18n'
 import { trackEvent } from '../analytics'
 import { nativeBillingConfigured, nativePatronBillingConfigured } from '../nativeBilling'
@@ -550,7 +551,10 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
               aria-label={memberYearCta
                 ? L(`Assinar anual · de ${memberYearCta.from} por ${memberYearCta.to} →`, `Subscribe yearly · was ${memberYearCta.from}, now ${memberYearCta.to} →`, `Suscribirse anual · antes ${memberYearCta.from}, ahora ${memberYearCta.to} →`)
                 : undefined}
-              onClick={() => choice.buy({ onIntent: onSubscribe, onPlan: onCheckoutPlan })}
+              onClick={(event) => {
+                focusClickedControl(event)
+                choice.buy({ onIntent: onSubscribe, onPlan: onCheckoutPlan })
+              }}
             >
               {memberYearCta
                 ? <>{L('Assinar anual · ', 'Subscribe yearly · ', 'Suscribirse anual · ')}<s>{memberYearCta.from}</s> {memberYearCta.to} →</>

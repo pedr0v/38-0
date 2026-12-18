@@ -285,6 +285,16 @@ describe('in-place member offer', () => {
     expect(onCheckout).toHaveBeenLastCalledWith({ method: 'pix', cycle: 'monthly' })
   })
 
+  it('takes the focus on a click, which Safari does not give a button: the purchase sheets hand it back there', () => {
+    const { onCheckout } = renderOffer('multiplayer_private_room')
+    const cta = document.querySelector<HTMLButtonElement>('.member-offer-cta')!
+    ;(document.activeElement as HTMLElement | null)?.blur()
+    // A click alone, as Safari sends it: no focus first.
+    fireEvent.click(cta)
+    expect(onCheckout).toHaveBeenCalledTimes(1)
+    expect(document.activeElement).toBe(cta)
+  })
+
   it('keeps the yearly card plan first and selected on Brazilian billing without PIX', () => {
     billingMocks.pix = false
     billingMocks.wooviPix = false

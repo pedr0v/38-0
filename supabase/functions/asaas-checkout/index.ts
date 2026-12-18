@@ -97,10 +97,16 @@ function text(v: unknown): string | undefined {
   return typeof v === 'string' && v.trim() ? v : undefined
 }
 
-/** What the Asaas item of a trial checkout adds: the day of the first charge (`firstDue`, YYYY-MM-DD). */
-function trialSentence(firstDue: string): string {
+/**
+ * The Asaas item of a trial checkout says the trial first: the page shows the full price and "Pagar".
+ * `firstDue` is YYYY-MM-DD. Asaas takes at most 30 characters of name and 150 of description.
+ */
+function trialItem(itemDescription: string, firstDue: string): { name: string; description: string } {
   const [year, month, day] = firstDue.split('-')
-  return ` ${TRIAL_DAYS} dias grátis: a 1ª cobrança é em ${day}/${month}/${year}.`
+  return {
+    name: `Membro 38-0 · ${TRIAL_DAYS} dias grátis`,
+    description: `${TRIAL_DAYS} dias grátis, 1ª cobrança em ${day}/${month}/${year}. ${itemDescription}`,
+  }
 }
 
 /** How the promo card plans open their charge (secret ASAAS_PROMO_INVOICE, see the top of the file). */
@@ -425,8 +431,10 @@ Deno.serve(async (req) => {
       minutesToExpire: 60,
       callback: { successUrl: `${safeOrigin}/?paid=1`, cancelUrl: `${safeOrigin}/?paid=0` },
       items: [{
-        name: plan.tier === 'patron' ? 'Patrono 38-0' : 'Membro 38-0',
-        description: trial ? `${plan.itemDescription}${trialSentence(trial.firstDue)}` : plan.itemDescription,
+        ...(trial ? trialItem(plan.itemDescription, trial.firstDue) : {
+          name: plan.tier === 'patron' ? 'Patrono 38-0' : 'Membro 38-0',
+          description: plan.itemDescription,
+        }),
         quantity: 1,
         value: plan.amount,
       }],

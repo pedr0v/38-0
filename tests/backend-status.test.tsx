@@ -79,6 +79,14 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
+it('keeps the email measurement request alive across navigation without changing other writes', async () => {
+  const net = fakeFetch({ health: 'ok', call: 'ok' })
+  const send = backendFetch(BASE, 'anon', net.impl)
+  await send(`${BASE}/rest/v1/rpc/record_email_funnel_event?`, { method: 'POST' })
+  await send(`${BASE}/rest/v1/rpc/other`, { method: 'POST' })
+  expect(net.calls.map(({ init }) => init?.keepalive)).toEqual([true, undefined])
+})
+
 describe('the detection', () => {
   it('a network error with a health probe that fails too: unavailable, with the reason logged', async () => {
     const net = fakeFetch({ health: 'network', call: 'network' })

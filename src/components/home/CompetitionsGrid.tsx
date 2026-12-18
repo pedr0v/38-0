@@ -1,3 +1,4 @@
+import { focusClickedControl } from '../../focusReturn'
 import { L } from '../../i18n'
 
 export type CompetitionBadge = {
@@ -34,7 +35,10 @@ export function CompetitionsGrid({ cards }: { cards: HomeCompetitionCard[] }) {
               disabled={disabled}
               aria-disabled={disabled}
               aria-pressed={disabled ? undefined : !!card.selected}
-              onClick={card.onSelect}
+              onClick={(event) => {
+                focusClickedControl(event)
+                card.onSelect?.()
+              }}
             >
               <span className="h1a-solo-card-head">
                 <strong>{card.name}</strong>

@@ -308,7 +308,12 @@ export function backendFetch(url: string, key: string, fetchImpl?: Fetch): Fetch
       if (outer.aborted) controller.abort(outer.reason)
       else outer.addEventListener('abort', () => controller.abort(outer.reason), { once: true })
     }
-    const call: InFlight = { abortable: abortableCall(method, requestUrl(input)), controller }
+    const target = requestUrl(input)
+    // Trial checkout sends this small event just before navigation.
+    if (method === 'POST' && target.split('?')[0] === `${baseUrl}/rest/v1/rpc/record_email_funnel_event`) {
+      init = { ...init, keepalive: true }
+    }
+    const call: InFlight = { abortable: abortableCall(method, target), controller }
     inFlight.add(call)
     const stall = setTimeout(() => { void probe('no answer') }, BACKEND_STALL_MS)
     try {

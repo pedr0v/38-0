@@ -722,6 +722,36 @@ describe('asaas-webhook: no answer holds the queue', () => {
     expect(calls.filter((call) => call.at >= answeredAt)).toEqual([{ at: expect.any(Number), method: 'POST', path: '/rest/v1/billing_attempts', marker: true }])
   })
 
+  it('logs why the answered_at marker write failed, by error name only', async () => {
+    const { error } = quiet()
+    const started = Date.now()
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const request = new Request(input, init)
+      const url = new URL(request.url)
+      const body = request.method === 'POST' ? await request.text() : ''
+      if (url.pathname === '/rest/v1/rpc/grant_asaas_payment')
+        return Response.json({ code: '40001', message: 'could not serialize access' }, { status: 400 })
+      if (request.method === 'GET') {
+        // The event failed twice before: its 3rd failure answers it.
+        const failedTwice = url.searchParams.get('attempt_key') === 'eq.webhook-failed:evt_confirmed_1'
+        return Response.json(failedTwice ? [{ context: { failures: 2, first_failed_at: new Date(started - 60_000).toISOString() } }] : [])
+      }
+      if (body.includes('"answered_at"'))
+        return Response.json({ code: '23514', message: 'private name violates check constraint' }, { status: 400 })
+      return new Response(null, { status: 201 })
+    }) as typeof fetch)
+    const response = await webhookOn(realSupabase, ENV)(confirmed(brasilia(started - 3 * 24 * 3_600_000)))
+    expect([response.status, await response.text()]).toEqual([200, 'recorded: grant failed'])
+    await vi.waitFor(() => expect(logged(error)).toContain('marker write failed'), { timeout: 3_000 })
+    const line = logged(error).split('\n').find((entry) => entry.includes('marker write failed'))
+    expect(line).toContain('"eventId":"evt_confirmed_1"')
+    expect(line).toContain('"reason":"Error"')
+    // The name of the error, never its message nor what the database said.
+    expect(line).not.toContain('billing-attempt-write-failed')
+    expect(line).not.toContain('23514')
+    for (const secret of SECRETS) expect(line).not.toContain(secret)
+  })
+
   it('rejects a late result even if it arrives before the timer callback', async () => {
     const deadline = Date.now() + 8_000
     const work = Promise.resolve().then(() => {

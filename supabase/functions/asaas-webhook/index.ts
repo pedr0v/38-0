@@ -93,8 +93,8 @@ Deno.serve(async (req) => {
   return await answerBy(work, eventDeadline, () => {
     console.error('[asaas-webhook] out of time; answered 500, so Asaas will retry', JSON.stringify(seen))
     return new Response('out of time', { status: 500 })
-  }, () => delivery.markAnswered?.().catch(() => {
-    console.error('[asaas-webhook] answered failure needs reconcile, marker write failed', JSON.stringify(seen))
+  }, () => delivery.markAnswered?.().catch((error) => {
+    console.error('[asaas-webhook] answered failure needs reconcile, marker write failed', JSON.stringify({ ...seen, reason: error instanceof Error ? error.name : 'unknown-error' }))
   }))
 })
 

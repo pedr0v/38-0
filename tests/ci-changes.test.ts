@@ -277,40 +277,69 @@ describe('ci-changes: this repository', () => {
     return Object.fromEntries(headers.map((header, index) => [header[1], jobsText.slice(header.index, headers[index + 1]?.index ?? jobsText.length)]))
   }
 
+  // The jobs that run when the decision says check: the `check` job itself only gathers their results.
+  const CHECK_PARTS = ['test', 'lint-build']
+  // Each step from the first `- ` to the next, without the comments above it.
+  const stepsOf = (job: string) => job.split(/^ {6}- /m).slice(1).map((step) => step.replace(/^\s*#.*$/gm, ''))
+
   it('wires the three jobs to the decision with a job-level `if`, so a skipped job still reports', () => {
     const jobs = workflowJobs()
-    expect(Object.keys(jobs)).toEqual(['changes', ...JOBS])
+    expect(Object.keys(jobs)).toEqual(['changes', ...CHECK_PARTS, ...JOBS])
     expect(jobs.changes).not.toMatch(/^ {4}(?:if|needs):/m)
     expect(jobs.changes).toContain('fetch-depth: 2')
     expect(jobs.changes).toContain('node scripts/ci-changes.mjs')
-    for (const job of JOBS) {
-      expect(jobs.changes).toContain(`      ${job}: \${{ steps.decide.outputs.${job} }}`)
+    for (const job of JOBS) expect(jobs.changes).toContain(`      ${job}: \${{ steps.decide.outputs.${job} }}`)
+    for (const job of ['functions', 'db']) {
       expect(jobs[job]).toContain(`    name: ${job}\n    needs: changes\n    if: needs.changes.outputs.${job} == 'true'\n`)
+    }
+    for (const job of CHECK_PARTS) expect(jobs[job]).toMatch(/^ {4}needs: changes\n {4}if: needs\.changes\.outputs\.check == 'true'\n/m)
+    // Every job on the check decision feeds the check job, so its name keeps meaning all of them.
+    const onCheck = Object.keys(jobs).filter((job) => jobs[job].includes("    if: needs.changes.outputs.check == 'true'\n"))
+    expect(onCheck).toEqual(CHECK_PARTS)
+    expect(jobs.check).toContain(
+      `    name: check\n    needs: [changes, ${CHECK_PARTS.join(', ')}]\n    if: \${{ !cancelled() && needs.changes.outputs.check == 'true' }}\n`)
+  })
+
+  it('passes the check job only when every job it gathers passed', () => {
+    const [step] = stepsOf(workflowJobs().check)
+    const env = Object.fromEntries([...step.matchAll(/^ {10}([A-Z_]+): \$\{\{ needs\.([\w-]+)\.result \}\}$/gm)].map(([, name, job]) => [job, name]))
+    expect(Object.keys(env)).toEqual(CHECK_PARTS)
+    const script = step.split(/^ {8}run: \|\n/m)[1].replace(/^ {10}/gm, '')
+    const outcome = (results: Record<string, string>) => spawnSync('bash', ['-eo', 'pipefail', '-c', script], {
+      env: { PATH: process.env.PATH, ...Object.fromEntries(CHECK_PARTS.map((job) => [env[job], results[job]])) },
+    }).status
+    const allPassed = Object.fromEntries(CHECK_PARTS.map((job) => [job, 'success']))
+    expect(outcome(allPassed)).toBe(0)
+    for (const job of CHECK_PARTS) {
+      for (const result of ['failure', 'cancelled', 'skipped', '']) expect(outcome({ ...allPassed, [job]: result }), `${job} ${result}`).not.toBe(0)
     }
   })
 
-  it('runs lint and tests whenever check runs, and builds the app', () => {
-    const { check } = workflowJobs()
-    // Each step from the first `- ` to the next, without the comments above it.
-    const steps = check.split(/^ {6}- /m).slice(1).map((step) => step.replace(/^\s*#.*$/gm, ''))
-    const stepWith = (text: string) => steps.findIndex((step) => step.includes(text))
-    const required = ['run: npm run lint', 'npx cap sync android', 'run: npm run check', 'run: npm run build']
-    for (const text of required) {
-      const step = stepWith(text)
-      expect(step, text).toBeGreaterThanOrEqual(0)
-      expect(steps[step], text).not.toMatch(/^(?: {8})?(?:if|continue-on-error):/m)
+  it('runs lint, types, every test shard and the build whenever check runs', () => {
+    const jobs = workflowJobs()
+    const unconditional = (job: string, texts: string[]) => {
+      const steps = stepsOf(jobs[job])
+      const stepWith = (text: string) => steps.findIndex((step) => step.includes(text))
+      for (const text of texts) {
+        expect(stepWith(text), `${job}: ${text}`).toBeGreaterThanOrEqual(0)
+        expect(steps[stepWith(text)], text).not.toMatch(/^(?: {8})?(?:if|continue-on-error):/m)
+      }
+      return stepWith
     }
-    expect(stepWith('run: npm run lint')).toBeLessThan(stepWith('run: npm run check'))
-    expect(stepWith('npx cap sync android')).toBeLessThan(stepWith('run: npm run check'))
-    expect(stepWith('run: npm run check')).toBeLessThan(stepWith('run: npm run build'))
+    unconditional('lint-build', ['run: npm run lint', 'run: npx tsc -b', 'run: npm run build'])
+    const testStep = unconditional('test', ['npx cap sync android', 'run: npx vitest run --shard=${{ matrix.shard }}/4'])
+    expect(testStep('npx cap sync android')).toBeLessThan(testStep('run: npx vitest run'))
+    // One shard per index of the count the step passes to Vitest, none cancelled by another's failure.
+    expect(jobs.test).toContain('      fail-fast: false\n      matrix:\n        shard: [1, 2, 3, 4]\n')
+    expect(jobs.test).not.toMatch(/^ {4,}(?:exclude|include|continue-on-error):/m)
   })
 
   // Measured on this suite: the 2 CPUs of the x64 runner are the 2 threads of one core, and a second
   // worker there doubles the time of each test for no gain; the arm64 runner has 2 cores.
   it('runs the suite in 2 workers on the runner that has 2 cores, and the changes job on the 1-CPU runner', () => {
-    const { changes, check } = workflowJobs()
-    expect(check).toContain('    runs-on: ubuntu-24.04-arm\n')
-    expect(check).toMatch(/run: npm run check\n {8}env:\n {10}VITEST_MAX_WORKERS: 2\n/)
+    const { changes, test } = workflowJobs()
+    expect(test).toContain('    runs-on: ubuntu-24.04-arm\n')
+    expect(test).toMatch(/run: npx vitest run --shard=\$\{\{ matrix\.shard \}\}\/4\n {8}env:\n {10}VITEST_MAX_WORKERS: 2\n/)
     expect(changes).toContain('    runs-on: ubuntu-slim\n')
   })
 

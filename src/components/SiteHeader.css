@@ -67,13 +67,18 @@
   align-items: baseline;
   gap: 2px;
   min-width: 0;
-  overflow: hidden;
   font-family: 'Courier Prime', monospace;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+/* Only the page name truncates. Clipping the whole breadcrumb cut off the Home button's ring. */
+.site-header-crumb > span:last-child {
+  min-width: 0;
+  overflow: hidden;
   text-overflow: ellipsis;
 }
 

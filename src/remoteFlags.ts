@@ -1,7 +1,7 @@
 // Remote flags of the mobile rework: PostHog feature flags, read without the SDK.
 //
 // - A flag is off until PostHog answers that it is on for this device, except the app and site
-//   shells in FLAG_DEFAULT_ON. Each shell is on within its own surface when there is no answer
+//   shells. Each shell is on within its own surface when there is no answer
 //   (no key, slow or blocked request, or opt-out). `false`, `control`, and a complete answer that
 //   omits the flag still turn it off.
 // - The request is one small POST to the same proxy as the events (/ingest/flags/). The slim SDK
@@ -10,7 +10,7 @@
 // - A value does not change under the player: the first read of a flag in a page load pins it. A
 //   newer answer is stored and used by the next page load.
 // - The cut by platform is made in PostHog, on the properties of the request (`platform`, `layout`,
-//   `locale`, `env`, `site_host`). FLAG_SURFACE is the hard limit of the client: a flag never turns
+//   `locale`, `env`, `site_host`). The registered surface is the hard limit of the client: a flag never turns
 //   on outside its surface, whatever the project answers.
 // - Identity: the request carries the id this device sends to PostHog with its events. A new device
 //   makes that id at its first boot (the SDK then starts with it, see setPosthogBootstrapId), so its
@@ -18,7 +18,7 @@
 //   no id: its request is evaluated as NO_ID_DISTINCT_ID and carries `platform_no_id` in place of
 //   `platform`, so a condition on `platform` never matches it. See ANALYTICS.md, "Remote flags".
 // - A visitor who opted out of usage statistics asks nothing and keeps no answer: every flag is
-//   off, except those of FLAG_DEFAULT_ON, which are on.
+//   off, except the default-on shells.
 // - PostHog bills each request: a device asks at most once in REMOTE_FLAGS_REFRESH_AFTER_MS,
 //   whatever happens in between (a reload, another tab, a sign-in), apart from the bounded
 //   web refresh for a negative answer that predates the 3D rollout.
@@ -41,33 +41,10 @@ import {
 import { isNativeExperience } from './native'
 import { analyticsEnv, storageGet, storageSet } from './posthogCommon'
 import type { PosthogProperties } from './posthogEvents'
+import { flagRegistry, REMOTE_FLAG_KEYS, type RemoteFlagKey } from './flags/registry'
 
-export const REMOTE_FLAG_KEYS = ['app_shell', 'onboarding_v1', 'mobile_web_shell', 'desktop_shell', 'daily_retry_offer_v2', 'mp_room_do', 'career_mode', 'match_3d'] as const
-export type RemoteFlagKey = (typeof REMOTE_FLAG_KEYS)[number]
-// true / false, or the variant key of a multivariate flag (an A/B test).
+export { REMOTE_FLAG_KEYS, type RemoteFlagKey }
 export type RemoteFlagValue = boolean | string
-
-// Where a flag may be on. `app` is the store app (and its screenshot build), `web` is the site.
-const FLAG_SURFACE: Record<RemoteFlagKey, 'app' | 'web' | 'any'> = {
-  app_shell: 'app',
-  onboarding_v1: 'any',
-  mobile_web_shell: 'web',
-  desktop_shell: 'web',
-  // The A/B test of the member offer at the end of a lost Daily Challenge (`control` / `v2`,
-  // src/memberOffer.ts). The site and the store apps follow the same flag.
-  daily_retry_offer_v2: 'any',
-  // Custom rooms on Durable Objects (src/mpRoomApi.ts): this device may ask mp-api for a new room.
-  // mp-api decides who gets one (MP_ROOM_RUNTIME); off, every new room is a legacy room.
-  mp_room_do: 'any',
-  career_mode: 'any',
-  // The web 3D broadcast (src/match3d/flag.ts). Off, the radio is the only broadcast.
-  match_3d: 'web',
-}
-
-// The current layouts: a device with no answer uses its own surface's shell. An explicit `false`
-// (or a complete answer that leaves the flag out, see applyAnswer) or `control` is the kill switch.
-// index.html mirrors this rule for the two web shells only; the store app decides under its boot loader.
-const FLAG_DEFAULT_ON: ReadonlySet<RemoteFlagKey> = new Set(['app_shell', 'mobile_web_shell', 'desktop_shell'])
 
 // v2 (24/11): a new key makes every device ask once now, so a flag turned on in PostHog reaches
 // the players who asked less than REMOTE_FLAGS_REFRESH_AFTER_MS ago (the shells on the site).
@@ -130,7 +107,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function surfaceAllows(key: RemoteFlagKey): boolean {
-  const surface = FLAG_SURFACE[key]
+  const surface = flagRegistry[key].surface
   if (surface === 'any') return true
   return isNativeExperience() ? surface === 'app' : surface === 'web'
 }
@@ -298,7 +275,7 @@ function read(key: RemoteFlagKey, expose = true, beforeEntry = false): RemoteFla
 }
 
 // On for the screen: an answer that says so, or, with no answer, the default of the flag (on for a
-// flag of FLAG_DEFAULT_ON inside its surface, off for every other).
+// default-on flag inside its surface, off for every other).
 function isOn(key: RemoteFlagKey, value: RemoteFlagValue | undefined): boolean {
   if (value === undefined) return defaultOn(key)
   return value === true || (typeof value === 'string' && value !== 'control')
@@ -306,7 +283,7 @@ function isOn(key: RemoteFlagKey, value: RemoteFlagValue | undefined): boolean {
 
 /**
  * True when the flag is on for this device. The `control` variant of an A/B test counts as off. A
- * flag of FLAG_DEFAULT_ON is on, inside its surface, while PostHog has not answered about it.
+ * default-on flag is on, inside its surface, while PostHog has not answered about it.
  */
 export function remoteFlag(key: RemoteFlagKey): boolean {
   try {
@@ -317,7 +294,7 @@ export function remoteFlag(key: RemoteFlagKey): boolean {
 }
 
 /**
- * The same answer as remoteFlag (the default of a flag of FLAG_DEFAULT_ON included), with no
+ * The same answer as remoteFlag (the default of a default-on flag included), with no
  * exposure event: for a device that is outside the experiment of the flag (it cannot get what the
  * experiment measures) and whose screen follows the flag all the same. The value is pinned like
  * any read; a remoteFlag of the same page load still sends the exposure.
@@ -331,7 +308,7 @@ export function remoteFlagUnexposed(key: RemoteFlagKey): boolean {
 }
 
 function defaultOn(key: RemoteFlagKey): boolean {
-  return FLAG_DEFAULT_ON.has(key) && surfaceAllows(key)
+  return flagRegistry[key].defaultOn && surfaceAllows(key)
 }
 
 /** The variant of a multivariate flag (`control`, `test`...), or null when the flag has none. */
@@ -456,9 +433,9 @@ function applyAnswer(payload: unknown, now: number): boolean {
     }
     values[key] = entry.enabled && typeof entry.variant === 'string' && entry.variant ? entry.variant : entry.enabled
   }
-  // A complete answer that leaves out a flag of FLAG_DEFAULT_ON says it is disabled (or deleted)
+  // A complete answer that leaves out a default-on flag says it is disabled (or deleted)
   // in the project: off, as it was before the flag defaulted to on, so disabling it stays a kill switch.
-  if (!partial) for (const key of absent) if (FLAG_DEFAULT_ON.has(key)) values[key] = false
+  if (!partial) for (const key of absent) if (flagRegistry[key].defaultOn) values[key] = false
   const answered = cleanSnapshot(values)
   current = partial ? { ...current, ...answered } : answered
   if (!partial || answered.career_mode !== undefined) careerAt = now
@@ -556,8 +533,8 @@ function refreshFlags(beforeEntry: boolean): Promise<void> {
  * `timeoutMs`. For a first screen that must not flip: wait for it, then read the flag. A new device
  * asks at its first boot too (the app at once, the site after its load event), with the id it made
  * for its events, so the first screen of a new install can follow a flag. A screen that reads a flag
- * before the answer (it did not wait, or the wait ran out) reads it as off, a flag of
- * FLAG_DEFAULT_ON as on, and keeps that value for the page load.
+ * before the answer (it did not wait, or the wait ran out) reads it as off, a default-on flag as
+ * on, and keeps that value for the page load.
  */
 export function remoteFlagsReady(timeoutMs = 1500): Promise<void> {
   if (settled) return Promise.resolve()

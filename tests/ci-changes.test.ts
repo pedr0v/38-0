@@ -296,21 +296,27 @@ describe('ci-changes: this repository', () => {
     // Every job on the check decision feeds the check job, so its name keeps meaning all of them.
     const onCheck = Object.keys(jobs).filter((job) => jobs[job].includes("    if: needs.changes.outputs.check == 'true'\n"))
     expect(onCheck).toEqual(CHECK_PARTS)
+    // A failed changes job leaves every part skipped: check still runs then, and fails, since a
+    // skipped required check does not block the merge.
     expect(jobs.check).toContain(
-      `    name: check\n    needs: [changes, ${CHECK_PARTS.join(', ')}]\n    if: \${{ !cancelled() && needs.changes.outputs.check == 'true' }}\n`)
+      `    name: check\n    needs: [changes, ${CHECK_PARTS.join(', ')}]\n` +
+        `    if: \${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.check == 'true') }}\n`)
   })
 
-  it('passes the check job only when every job it gathers passed', () => {
+  it('passes the check job only when changes and every job it gathers passed', () => {
+    const gathered = ['changes', ...CHECK_PARTS]
     const [step] = stepsOf(workflowJobs().check)
     const env = Object.fromEntries([...step.matchAll(/^ {10}([A-Z_]+): \$\{\{ needs\.([\w-]+)\.result \}\}$/gm)].map(([, name, job]) => [job, name]))
-    expect(Object.keys(env)).toEqual(CHECK_PARTS)
+    expect(Object.keys(env)).toEqual(gathered)
     const script = step.split(/^ {8}run: \|\n/m)[1].replace(/^ {10}/gm, '')
     const outcome = (results: Record<string, string>) => spawnSync('bash', ['-eo', 'pipefail', '-c', script], {
-      env: { PATH: process.env.PATH, ...Object.fromEntries(CHECK_PARTS.map((job) => [env[job], results[job]])) },
+      env: { PATH: process.env.PATH, ...Object.fromEntries(gathered.map((job) => [env[job], results[job]])) },
     }).status
-    const allPassed = Object.fromEntries(CHECK_PARTS.map((job) => [job, 'success']))
+    const allPassed = Object.fromEntries(gathered.map((job) => [job, 'success']))
     expect(outcome(allPassed)).toBe(0)
-    for (const job of CHECK_PARTS) {
+    // What check sees when changes failed: the parts never ran.
+    expect(outcome({ changes: 'failure', ...Object.fromEntries(CHECK_PARTS.map((job) => [job, 'skipped'])) })).not.toBe(0)
+    for (const job of gathered) {
       for (const result of ['failure', 'cancelled', 'skipped', '']) expect(outcome({ ...allPassed, [job]: result }), `${job} ${result}`).not.toBe(0)
     }
   })
@@ -361,7 +367,10 @@ describe('ci-changes: this repository', () => {
     // npm ci empties node_modules, so the ESLint cache is restored after it, and lint reads the same path.
     expect(at('id: eslint-cache')).toBeGreaterThan(at('run: npm ci '))
     expect(lint[at('id: eslint-cache')]).toContain('path: node_modules/.cache/eslint\n')
-    expect(lint[at('run: npm run lint')]).toBe('run: npm run lint -- --cache --cache-strategy content --cache-location node_modules/.cache/eslint/\n\n')
+    // The lint script turns the cache on at that path; the step only adds what a fresh checkout needs.
+    const { scripts } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+    expect(scripts.lint).toBe('eslint . --max-warnings 0 --cache --cache-location node_modules/.cache/eslint/')
+    expect(lint[at('run: npm run lint')]).toBe('run: npm run lint -- --cache-strategy content\n\n')
     expect(at('actions/cache/save@')).toBeGreaterThan(at('run: npm run lint'))
   })
 

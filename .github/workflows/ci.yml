@@ -160,7 +160,8 @@ jobs:
       # Pre-existing violations are frozen in eslint-suppressions.json; any new
       # error fails the job. Fixing a suppressed one requires
       # `npx eslint . --prune-suppressions` in the same PR.
-      - run: npm run lint -- --cache --cache-strategy content --cache-location node_modules/.cache/eslint/
+      # The lint script already turns the cache on at node_modules/.cache/eslint/.
+      - run: npm run lint -- --cache-strategy content
 
       - if: github.event_name == 'push' && steps.npm-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -249,22 +250,25 @@ jobs:
 
   # The merge rules and the rollout wait for a job named check: it passes only
   # when every job above that check decided to run passed. A skipped one fails
-  # it too, since with check on none of them may be skipped.
+  # it too, since with check on none of them may be skipped. It also runs, and
+  # fails, when changes itself failed: a skipped required check would not
+  # block the merge.
   check:
     name: check
     needs: [changes, test, lint, types, build]
-    if: ${{ !cancelled() && needs.changes.outputs.check == 'true' }}
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.check == 'true') }}
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
       - env:
+          CHANGES: ${{ needs.changes.result }}
           TEST: ${{ needs.test.result }}
           LINT: ${{ needs.lint.result }}
           TYPES: ${{ needs.types.result }}
           BUILD: ${{ needs.build.result }}
         run: |
-          printf 'test: %s\nlint: %s\ntypes: %s\nbuild: %s\n' "$TEST" "$LINT" "$TYPES" "$BUILD"
-          [[ "$TEST" == success && "$LINT" == success && "$TYPES" == success && "$BUILD" == success ]]
+          printf 'changes: %s\ntest: %s\nlint: %s\ntypes: %s\nbuild: %s\n' "$CHANGES" "$TEST" "$LINT" "$TYPES" "$BUILD"
+          [[ "$CHANGES" == success && "$TEST" == success && "$LINT" == success && "$TYPES" == success && "$BUILD" == success ]]
 
   functions:
     name: functions

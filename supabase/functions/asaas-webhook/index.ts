@@ -22,7 +22,7 @@ import { applyBillingEvent, recordBillingAttempt, recordCreatedAttempt, resolveB
 import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memberTrial.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
-import { ASAAS_EVENT_MIN_FAILURES, answerBy, asaasWebhookFailureAnswered, boundedFetch, deadlineFetch } from '../_shared/asaasWebhookQueue.ts'
+import { ASAAS_EVENT_MIN_FAILURES, answerBy, asaasWebhookFailureAnswered, boundedFetch, deadlineFetch, settleBy } from '../_shared/asaasWebhookQueue.ts'
 
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN')
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')
@@ -39,6 +39,9 @@ const ASAAS_LIST_PAGE_MS = 4_000
 // Leave two seconds for transport. Database retries and Asaas calls share this deadline.
 // A retry uses the same payment or checkout key even if the first grant commits late.
 const EVENT_BUDGET_MS = 8_000
+// The answered_at marker is written after the 200, so it has a limit of its own: a write that hangs
+// is dropped and logged, instead of leaving no line at all.
+const MARKER_BUDGET_MS = 5_000
 // A lookup that fails is a failure of the event, not "no user": the answer "no user" is for good.
 const STRICT_USER_LOOKUP = { throwOnLookupError: true }
 
@@ -50,6 +53,19 @@ function text(v: unknown): string | undefined {
 
 function amount(v: unknown): number | undefined {
   return typeof v === 'number' && Number.isFinite(v) ? v : undefined
+}
+
+/** What a log line says of an error: its name. Messages can carry database text or ids. */
+function errorName(error: unknown): string {
+  return error instanceof Error ? error.name : 'unknown-error'
+}
+
+/** The Postgres code a failure-row read or write carries in its message (`…-failed:<code>`), and nothing else of it. */
+function failureRowCode(error: unknown): string | undefined {
+  const match = error instanceof Error
+    ? /^(?:billing-attempt-write|webhook-failure-read)-failed:([0-9A-Z]{5}|unknown)$/.exec(error.message)
+    : null
+  return match?.[1]
 }
 
 /** The database client of one delivery: its calls stop at the delivery's deadline (none: no deadline). */
@@ -64,7 +80,20 @@ interface Delivery {
   deadline: number
   eventDeadline: number
   seen: { event?: string; eventId?: string | null }
-  markAnswered?: () => Promise<void>
+  markAnswered?: (deadline: number) => Promise<void>
+}
+
+/** Write the answered_at marker by `MARKER_BUDGET_MS`, logging a failure or a timeout. Never rejects. */
+async function writeMarker(mark: (deadline: number) => Promise<void>, seen: Delivery['seen']): Promise<void> {
+  const deadline = Date.now() + MARKER_BUDGET_MS
+  let reason: string | undefined
+  try {
+    if (await settleBy(mark(deadline), deadline) === 'timeout') reason = 'timeout'
+  } catch (error) {
+    // The client aborts at the same deadline: an abort there is the timeout too.
+    reason = Date.now() >= deadline ? 'timeout' : errorName(error)
+  }
+  if (reason) console.error('[asaas-webhook] answered failure needs reconcile, marker write failed', JSON.stringify({ ...seen, reason }))
 }
 
 Deno.serve(async (req) => {
@@ -87,15 +116,13 @@ Deno.serve(async (req) => {
   const seen: { event?: string; eventId?: string | null } = {}
   const delivery: Delivery = { deadline, eventDeadline, seen }
   const work = deliver(req, delivery).catch((error) => {
-    console.error('[asaas-webhook] delivery failed; Asaas will retry', JSON.stringify({ ...seen, reason: error instanceof Error ? error.name : 'unknown-error' }))
+    console.error('[asaas-webhook] delivery failed; Asaas will retry', JSON.stringify({ ...seen, reason: errorName(error) }))
     return new Response('error', { status: 500 })
   })
   return await answerBy(work, eventDeadline, () => {
     console.error('[asaas-webhook] out of time; answered 500, so Asaas will retry', JSON.stringify(seen))
     return new Response('out of time', { status: 500 })
-  }, () => delivery.markAnswered?.().catch((error) => {
-    console.error('[asaas-webhook] answered failure needs reconcile, marker write failed', JSON.stringify({ ...seen, reason: error instanceof Error ? error.name : 'unknown-error' }))
-  }))
+  }, () => delivery.markAnswered && writeMarker(delivery.markAnswered, seen))
 })
 
 async function deliver(req: Request, delivery: Delivery): Promise<Response> {
@@ -142,7 +169,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     }, STRICT_USER_LOOKUP)
   } catch (e) {
     // The grant paths look the user up again and fail the event if it fails again.
-    console.warn('[asaas-webhook] billing user lookup failed', String(e))
+    console.warn('[asaas-webhook] billing user lookup failed', errorName(e))
   }
   try {
     auditPlan = await resolveBillingPlan(db, 'asaas', {
@@ -152,7 +179,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       amount: auditAmount,
     })
   } catch (e) {
-    console.warn('[asaas-webhook] billing event lookup failed', String(e))
+    console.warn('[asaas-webhook] billing event lookup failed', errorName(e))
   }
   const audit = {
     attempt_key: attemptKey,
@@ -182,7 +209,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       try {
         await startCardTrial(db, { payment: p, checkoutId: trialCheckout }, { ...memberTrialDepsFromEnv(), deadline })
       } catch (error) {
-        console.error('[asaas-webhook] trial start threw', error instanceof Error ? error.name : 'unknown-error')
+        console.error('[asaas-webhook] trial start threw', errorName(error))
       }
     }
     return new Response('ignored', { status: 200 }) // ack non-grant events
@@ -239,9 +266,9 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     await writeBillingAttempt(db, 'asaas', failure)
     if (Date.now() >= eventDeadline) throw new Error('webhook-out-of-time')
     if (answered && !text(previous.answered_at)) {
-      // Written after the 200 went out (under waitUntil): on the delivery's client, a 200 picked near
-      // the deadline would abort it.
-      delivery.markAnswered = () => writeBillingAttempt(deliveryDb(), 'asaas', {
+      // Written after the 200 went out (under waitUntil), on a client with the marker's own deadline:
+      // on the delivery's client, a 200 picked near the deadline would abort it.
+      delivery.markAnswered = (markerDeadline) => writeBillingAttempt(deliveryDb(markerDeadline), 'asaas', {
         ...failure, context: { ...failure.context, answered_at: now },
       })
     }
@@ -262,7 +289,10 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       }, STRICT_USER_LOOKUP)
       if (!userId) {
         await recordBillingAttempt(db, 'asaas', audit)
-        console.warn('[asaas-webhook] no user for payment', JSON.stringify(p))
+        // Only fields that name no one: the payment object also carries the customer, description and externalReference.
+        console.warn('[asaas-webhook] no user for payment', JSON.stringify({
+          event, eventId: body.id ?? null, paymentId: paymentId ?? null, status: text(p.status) ?? null, billingType: text(p.billingType) ?? null,
+        }))
         return new Response('no user', { status: 200 })
       }
       let initialPaymentId = paymentId
@@ -272,7 +302,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
           const payments = await listAsaasPayments(ASAAS_KEY ?? '', { subscription }, boundedFetch(deadline, ASAAS_LIST_PAGE_MS))
           initialPaymentId = text(firstAsaasPayment(payments)?.id)
         } catch (error) {
-          console.warn('[asaas-webhook] initial payment lookup failed; granting confirmed payment', String(error))
+          console.warn('[asaas-webhook] initial payment lookup failed; granting confirmed payment', errorName(error))
         }
       }
       // Each renewal has its own payment ID, even when it retains checkoutSession.
@@ -295,7 +325,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     try {
       checkoutPayments = await listAsaasPayments(ASAAS_KEY ?? '', { checkoutSession }, boundedFetch(deadline, ASAAS_LIST_PAGE_MS))
     } catch (error) {
-      console.warn('[asaas-webhook] checkout payment list failed', String(error))
+      console.warn('[asaas-webhook] checkout payment list failed', errorName(error))
     }
     const initialPayment = firstAsaasPayment(checkoutPayments)
     const payment = initialPayment
@@ -329,7 +359,8 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     }, STRICT_USER_LOOKUP)
     if (!userId) {
       await recordBillingAttempt(db, 'asaas', audit)
-      console.warn('[asaas-webhook] no user for checkout', JSON.stringify(checkout))
+      // The checkout object can carry the buyer's customerData: name it by its id and status only.
+      console.warn('[asaas-webhook] no user for checkout', JSON.stringify({ event, eventId: body.id ?? null, checkoutId: checkoutSession, status: text(checkout?.status) ?? null }))
       return new Response('no user', { status: 200 })
     }
     if (paymentId && payment && asaasPaid(payment)) {
@@ -381,15 +412,15 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
     // Nothing grants from that row by itself: a paid event answered this way (its row carries
     // `answered_at`) needs a person (the logs, the row, and asaas-admin-reconcile with `apply` for a
     // known subscription). Check the logs if the marker write fails.
-    const reason = String(e).slice(0, 300)
-    const logged = { event, eventId: body.id ?? null, paymentId: auditPaymentId ?? null, checkoutId: auditCheckoutSession ?? null, reason }
+    // The row keeps the message; the logs keep the error's name and the event id that finds the row.
+    const logged = { event, eventId: body.id ?? null, reason: errorName(e) }
     let failures: number
     let answered: boolean
     try {
-      ({ failures, answered } = await countFailure(reason))
+      ({ failures, answered } = await countFailure(String(e).slice(0, 300)))
     } catch (writeError) {
       console.error('[asaas-webhook] grant failed and its failure row was not written; Asaas will retry', JSON.stringify({
-        ...logged, write: String(writeError).slice(0, 300),
+        ...logged, write: errorName(writeError), code: failureRowCode(writeError),
       }))
       return new Response('db error', { status: 500 })
     }

@@ -1,5 +1,8 @@
 {
   "src/App.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
       "count": 4
     }
@@ -41,6 +44,11 @@
   },
   "src/components/MembershipBadge.tsx": {
     "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/components/MultiplayerRoundRail.tsx": {
+    "react-hooks/exhaustive-deps": {
       "count": 1
     }
   },
@@ -95,11 +103,17 @@
     }
   },
   "src/screens/Home.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 2
+    },
     "react-hooks/purity": {
       "count": 1
     }
   },
   "src/screens/Multiplayer.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 6
+    },
     "react-hooks/refs": {
       "count": 12
     },
@@ -108,7 +122,15 @@
     }
   },
   "src/screens/MultiplayerProfile.tsx": {
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    },
     "react-refresh/only-export-components": {
+      "count": 1
+    }
+  },
+  "src/screens/Season.tsx": {
+    "react-hooks/exhaustive-deps": {
       "count": 1
     }
   },

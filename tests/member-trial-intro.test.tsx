@@ -105,6 +105,8 @@ const goOn = () => within(intro()!).getByRole<HTMLButtonElement>('button', { nam
 const checkouts = () => mocks.invoke.mock.calls.filter(([name]) => name === 'asaas-checkout').map(([, options]) => options.body)
 const started = () => mocks.trackEvent.mock.calls.filter(([name]) => name === 'checkout_started')
 const left = () => location.hash === ASAAS_URL
+// What the tab keeps of a checkout it left for: the return from Asaas and the drawer's reconcile.
+const pendingMarks = () => ['38-0:asaas-pending-checkout', '38-0:pending-checkout-provider', '38-0:checkout-away'].filter((key) => sessionStorage.getItem(key) !== null)
 const serverSays = (firstChargeAt: string, url = ASAAS_URL) => mocks.invoke.mockImplementation(async (name: string) => (name === 'asaas-checkout'
   ? { data: { url, trial: { days: 7, firstChargeAt } }, error: null }
   : { data: null, error: null }))
@@ -381,5 +383,53 @@ describe('the ways out', () => {
     expect(stop).toHaveBeenCalledTimes(1)
     expect(intro()).toBeNull()
     expect(document.activeElement).toBe(button)
+  })
+
+  it('a try after "Voltar" stopped the page counts nothing again and leaves no checkout to come back from', async () => {
+    vi.spyOn(window, 'stop').mockImplementation(() => {})
+    serverSays('2026-11-27T15:00:00.000Z', location.href)
+    const funnelStarts = () => mocks.funnel.mock.calls.filter(([stage]) => stage === 'checkout_started')
+    const { button } = await startFrom()
+    fireEvent.click(goOn())
+    await settle()
+    expect(started()).toHaveLength(1)
+    expect(funnelStarts()).toHaveLength(1)
+    expect(pendingMarks()).toHaveLength(3)
+    fireEvent.click(goBack())
+    await settle()
+    // In the game: no return from Asaas to wait for, and nothing for the drawer to reconcile.
+    expect(pendingMarks()).toEqual([])
+
+    fireEvent.click(button)
+    await settle()
+    fireEvent.click(goOn())
+    await settle()
+    expect(checkouts()).toHaveLength(2)
+    expect(started()).toHaveLength(1)
+    expect(funnelStarts()).toHaveLength(1)
+    expect(pendingMarks()).toHaveLength(3)
+  })
+
+  it('a page that really left for Asaas counts the next trip as a new one', async () => {
+    vi.spyOn(window, 'stop').mockImplementation(() => {})
+    serverSays('2026-11-27T15:00:00.000Z', location.href)
+    const { button } = await startFrom()
+    fireEvent.click(goOn())
+    await settle()
+    // The page went to Asaas and the browser showed it again on Back.
+    for (const type of ['pagehide', 'pageshow']) {
+      const event = new Event(type)
+      Object.defineProperty(event, 'persisted', { value: true })
+      fireEvent(window, event)
+    }
+    await settle()
+    expect(intro()).toBeNull()
+    expect(pendingMarks()).toHaveLength(3)
+
+    fireEvent.click(button)
+    await settle()
+    fireEvent.click(goOn())
+    await settle()
+    expect(started()).toHaveLength(2)
   })
 })

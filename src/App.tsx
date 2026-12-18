@@ -1,4 +1,5 @@
 import { useWeekendLeague } from './weekendLeague'
+import { rememberFocusReturn, restoreFocusReturn, trackClickedControls, type FocusReturn } from './focusReturn'
 import { WeekendLeagueNotice } from './components/WeekendLeagueNotice'
 import { NotificationCenter } from './components/NotificationCenter'
 import { PatronNewsNotice } from './components/PatronNewsNotice'
@@ -762,6 +763,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }, [screen])
   // The in-place member offer, with the CTA surface and the screen that opened it.
   const [memberOffer, setMemberOffer] = useState<{ surface: string; screen: Screen; promised: MemberCallPromise | null } | null>(null)
+  // What opened the in-place offer, for the focus once the offer and its purchase are gone.
+  const memberOfferReturnRef = useRef<{ screen: Screen; target: FocusReturn } | null>(null)
   const weekendLeague = useWeekendLeague()
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [notificationsUnread, setNotificationsUnread] = useState(0)
@@ -910,6 +913,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // (a modal on desktop, a bottom sheet on mobile); any other call opens the membership page.
   const openBenefitsScreen = useCallback((surface?: string, promised?: MemberCallPromise | null) => {
     if (memberOfferOpens(surface, { paid: auth.paid, onMembershipPage: screen === 'benefits' })) {
+      const target = rememberFocusReturn()
+      memberOfferReturnRef.current = target && { screen, target }
       setMemberOffer({ surface, screen, promised: promised === 'black-friday' ? promised : null })
       return
     }
@@ -931,6 +936,16 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   useEffect(() => {
     setMemberOffer(null)
   }, [screen])
+  useEffect(() => trackClickedControls(), [])
+  // The in-place offer and the drawer of the purchase it started are closed, on the same screen: the
+  // focus goes back to what opened the offer. The sheets do it themselves when they had an opener;
+  // this is for Safari's mouse click and for the screen a sign-in redrew.
+  useEffect(() => {
+    const pending = memberOfferReturnRef.current
+    if (!pending || memberOffer || accountOpen) return
+    memberOfferReturnRef.current = null
+    if (pending.screen === screen) restoreFocusReturn(pending.target)
+  }, [memberOffer, accountOpen, screen])
   const navigateBack = useCallback(() => {
     // In the app shell Back goes down the stack of the tab on view.
     if (shellNavRef.current) {

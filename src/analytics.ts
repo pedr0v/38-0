@@ -1173,7 +1173,7 @@ export function reportFatalAnalyticsError(error: unknown, source = 'root_boundar
 const MEMBERSHIP_PURCHASE_PENDING_KEY = '38-0:membership-purchase-pending'
 const MEMBERSHIP_PURCHASE_TRACKED_PREFIX = '38-0:membership-purchase-tracked:'
 // Per tab (sessionStorage): the id of the pending purchase whose hosted checkout this tab left for.
-const CHECKOUT_AWAY_KEY = '38-0:checkout-away'
+export const CHECKOUT_AWAY_KEY = '38-0:checkout-away'
 const EXTERNAL_CHECKOUT_PROVIDERS = new Set(['asaas', 'abacatepay', 'stripe'])
 const CHECKOUT_RETURN_WINDOW_MS = 2 * 60 * 60 * 1000
 

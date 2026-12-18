@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
-import type { CheckoutOptions, CheckoutResult } from './billing'
+import { stopCheckoutTrip, type CheckoutOptions, type CheckoutResult } from './billing'
 import { TRIAL_DAYS } from './memberTrial'
 import { brasiliaDay, trialFirstChargeAt } from './memberTrialDates'
 import { CHECKOUT_LEFT } from './offerErrors'
@@ -24,7 +24,8 @@ export interface MemberTrialIntroView {
  *
  * `open` also gets `stillLeaving`, to call right before the page leaves: Back after the server's
  * answer still stays on the page. Back once the page is leaving stops the browser's navigation, so
- * the sheet never closes while the Asaas page goes on loading behind it.
+ * the sheet never closes while the Asaas page goes on loading behind it, and the next try of that
+ * checkout is not counted again (`stopCheckoutTrip`).
  *
  * The question belongs to `account`: when it changes, or the caller leaves the screen, the sheet
  * closes with a no. After a yes the sheet stays up until the page leaves, or until `open` fails.
@@ -39,8 +40,11 @@ export function useMemberTrialIntro(account: string | null) {
   const leavingRef = useRef(-1)
 
   const leave = useCallback(() => {
-    // The page is on its way to Asaas: Back stops it there and stays.
-    if (leavingRef.current === runRef.current) window.stop()
+    // The page is on its way to Asaas: Back stops it there and stays, with nothing to come back from.
+    if (leavingRef.current === runRef.current) {
+      window.stop()
+      stopCheckoutTrip()
+    }
     leavingRef.current = -1
     runRef.current += 1
     const answer = answerRef.current

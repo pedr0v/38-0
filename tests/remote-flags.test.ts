@@ -106,7 +106,7 @@ function captured(ph: ReturnType<typeof fakePosthog>, event: string): Record<str
   return ph.capture.mock.calls.filter((call) => call[0] === event).map((call) => call[1] as Record<string, unknown>)
 }
 
-// The flags on for a device of the site that has no answer about them (FLAG_DEFAULT_ON).
+// The flags on for a device of the site that has no answer about them (defaultOn in src/flags/registry.ts).
 const SITE_DEFAULT_ON = new Set<string>(['mobile_web_shell', 'desktop_shell'])
 
 // What a device of the site reads with no answer: the two shells on, the rest off, no variant.

@@ -1664,6 +1664,42 @@ describe('the scheduled sweep starts the trials no event started and removes the
     expect(db.attempt('checkout:chk_seed_1')!.context).toMatchObject({ trialSweep: 'pending' })
   })
 
+  it('moves a refused trial whose removal ran out of time to the back, so the next run reaches the others', async () => {
+    quiet()
+    const db = memoryDb()
+    const asaas = asaasFake()
+    for (const n of [1, 2]) {
+      asaas.subscription(`sub_refused_${n}`, { [`pay_refused_${n}`]: 'PENDING' })
+      db.tables.billing_attempts.push({
+        provider: 'asaas', attempt_key: `trial:sub_refused_${n}`, user_id: `00000000-0000-4000-8000-00000003170${n}`,
+        event_type: 'TRIAL_REFUSED', error: 'billing-trial-payer-used', status: 'canceled',
+        context: { subscription: `sub_refused_${n}`, payment: `pay_refused_${n}`, removed: false },
+        created_at: new Date(Date.now() - 3 * MINUTE).toISOString(), updated_at: new Date(Date.now() - (3 - n) * MINUTE).toISOString(),
+      })
+    }
+    const row = (n: number) => db.attempt(`trial:sub_refused_${n}`)!
+    vi.stubGlobal('fetch', asaas.fetchImpl)
+    // The paid check of the first one waits on a database read that never ends: no Asaas signal stops it.
+    const from = db.from
+    let hang = true
+    db.from = ((table: string) => {
+      if (!hang || table !== 'billing_webhook_events') return from(table)
+      const stuck: Record<string, unknown> = { then: () => new Promise(() => {}) }
+      for (const method of ['select', 'eq', 'limit']) stuck[method] = () => stuck
+      return stuck
+    }) as typeof db.from
+    expect(await sweep(db, { limit: 2, budgetMs: 500 })).toMatchObject({ removed: 0 })
+    expect(row(1).context).toMatchObject({ removed: false })
+    expect(String(row(1).updated_at) > String(row(2).updated_at)).toBe(true)
+
+    // The next run takes one row: the one that did not run out of time.
+    hang = false
+    expect(await sweep(db, { limit: 1, budgetMs: 10_000 })).toEqual({ started: 0, removed: 1, closed: 0, left: 1 })
+    expect(asaas.asaas.subscriptions.get('sub_refused_2')).toMatchObject({ deleted: true })
+    expect(asaas.asaas.subscriptions.get('sub_refused_1')).not.toMatchObject({ deleted: true })
+    expect(row(1).context).toMatchObject({ removed: false })
+  })
+
   it('makes no Asaas call when there is nothing to do, besides the webhook queue check', async () => {
     quiet()
     const db = memoryDb()

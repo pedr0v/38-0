@@ -791,7 +791,11 @@ export async function sweepTrialCheckouts(
         const removal = await beforeDeadline(removeRefusedSubscription(db, {
           subscriptionId, paymentId: text(context.payment), userId: text(row.user_id),
         }, timed), deadline)
-        if (removal === 'timeout') break
+        if (removal === 'timeout') {
+          // Like (a): a removal that ran out of time goes to the back, or it comes first again next run.
+          await touchTrialRow(db, attemptKey)
+          break
+        }
         const reason = (text(row.error) ?? 'billing-trial-refused').split(' | ')[0]
         if (removal === 'paid') {
           console.warn('[member-trial] sweep: refused trial already paid, subscription kept', JSON.stringify({ subscriptionId, reason }))

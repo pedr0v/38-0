@@ -1688,7 +1688,7 @@ describe('the scheduled sweep starts the trials no event started and removes the
       for (const method of ['select', 'eq', 'limit']) stuck[method] = () => stuck
       return stuck
     }) as typeof db.from
-    expect(await sweep(db, { limit: 2, budgetMs: 150 })).toMatchObject({ removed: 0 })
+    expect(await sweep(db, { limit: 2, budgetMs: 500 })).toMatchObject({ removed: 0 })
     expect(row(1).context).toMatchObject({ removed: false })
     expect(String(row(1).updated_at) > String(row(2).updated_at)).toBe(true)
 

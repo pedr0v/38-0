@@ -218,6 +218,60 @@ describe('OverlaySheet', () => {
     }
   })
 
+  it('asks for the focus ring when Tab keeps the focus on a sheet with no control', () => {
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
+    try {
+      render(
+        <OverlaySheet open onClose={() => {}} desktop="modal" labelledBy="t">
+          <h2 id="t">Aviso</h2>
+          <p>Nada para apertar aqui.</p>
+        </OverlaySheet>,
+      )
+      const panel = screen.getByRole('dialog')
+      expect(document.activeElement).toBe(panel)
+      focus.mockClear()
+      fireEvent.keyDown(panel, { key: 'Tab' })
+      fireEvent.keyDown(panel, { key: 'Tab', shiftKey: true })
+      expect(focus.mock.contexts).toEqual([panel, panel])
+      expect(focus.mock.calls).toEqual([[{ focusVisible: true }], [{ focusVisible: true }]])
+      expect(document.activeElement).toBe(panel)
+    } finally {
+      focus.mockRestore()
+    }
+  })
+
+  it('asks for the focus ring when Tab brings the focus back from outside the panel', () => {
+    const focus = vi.spyOn(HTMLElement.prototype, 'focus')
+    try {
+      render(
+        <>
+          <button type="button">Fora</button>
+          <Sheet />
+        </>,
+      )
+      const outside = screen.getByRole('button', { name: 'Fora' })
+      const first = screen.getByRole('button', { name: 'Primeiro' })
+      const last = screen.getByRole('button', { name: 'Pagar' })
+
+      outside.focus()
+      focus.mockClear()
+      fireEvent.keyDown(document, { key: 'Tab' })
+      expect(document.activeElement).toBe(first)
+      expect(focus.mock.contexts).toEqual([first])
+      expect(focus.mock.calls).toEqual([[{ focusVisible: true }]])
+
+      outside.focus()
+      focus.mockClear()
+      fireEvent.keyDown(document, { key: 'Tab', shiftKey: true })
+      expect(document.activeElement).toBe(last)
+
+      expect(focus.mock.contexts).toEqual([last])
+      expect(focus.mock.calls).toEqual([[{ focusVisible: true }]])
+    } finally {
+      focus.mockRestore()
+    }
+  })
+
   it('locks the page scroll while open and restores it after the last sheet closes', () => {
     document.body.style.overflow = 'auto'
     const first = render(<Sheet />)

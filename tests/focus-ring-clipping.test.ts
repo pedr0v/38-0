@@ -30,12 +30,29 @@ const px = (text: string): number => {
 }
 
 describe('site menu · the ring of the links at the bottom of the panel', () => {
-  it('has room for the whole ring under the links', () => {
+  // The panel clips what passes its bottom edge. Above the footer, WebKit paints the scroll area
+  // over the ring: the yellow card hid its top until the menu was scrolled to its end.
+  it('has room for the whole ring above and under the links', () => {
     const MENU = sheet('src/components/SiteMenu.css')
     const [outline] = settings(MENU, '.site-menu a:focus-visible', 'outline')
     const [offset] = settings(MENU, '.site-menu a:focus-visible', 'outline-offset')
-    const [room] = settings(MENU, '.site-menu-footer', 'padding-bottom')
-    expect(px(room.value)).toBeGreaterThanOrEqual(px(outline.value.split(/\s+/)[0]) + px(offset.value))
+    const reach = px(outline.value.split(/\s+/)[0]) + px(offset.value)
+    const [padding] = settings(MENU, '.site-menu-footer', 'padding')
+    const [top, , bottom = top] = padding.value.split(/\s+/).map((side) => (side === '0' ? 0 : px(side)))
+    expect(top).toBeGreaterThanOrEqual(reach)
+    expect(bottom).toBeGreaterThanOrEqual(reach)
+  })
+
+  // The account button of a signed-in menu is the width of the panel, which clips anything past
+  // its sides: its ring goes inside, 2px clear of its 2px border.
+  it('draws the ring of the account button of the footer inside its edge', () => {
+    const MENU = sheet('src/components/SiteMenu.css')
+    const [width] = settings(MENU, '.site-menu-account', 'width')
+    expect(width.value).toBe('100%')
+    const [border] = settings(MENU, '.site-menu-account', 'border')
+    const [outline] = settings(MENU, '.site-menu button:focus-visible', 'outline')
+    const [offset] = settings(MENU, '.site-menu-footer .site-menu-account:focus-visible', 'outline-offset')
+    expect(-px(offset.value)).toBe(px(border.value.split(/\s+/)[0]) + 2 + px(outline.value.split(/\s+/)[0]))
   })
 })
 

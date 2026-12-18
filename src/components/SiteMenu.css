@@ -274,8 +274,8 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  /* Room for the ring of the links, 3px wide and 2px off: the panel clips what passes its edge. */
-  padding-bottom: 5px;
+  /* Leave 5px for the links. WebKit paints the scroll area above them. The panel clips the bottom. */
+  padding: 5px 0;
 }
 
 .site-menu-account {
@@ -309,6 +309,11 @@
 .site-menu a:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* The panel clips both sides of this button. Keep the ring 2px inside its border. */
+.site-menu-footer .site-menu-account:focus-visible {
+  outline-offset: -7px;
 }
 
 @media (prefers-reduced-motion: reduce) {

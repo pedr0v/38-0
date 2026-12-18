@@ -8393,6 +8393,8 @@ table.standings {
   padding: 16px;
   background: var(--paper-card);
 }
+/* Out of the column, so it adds no gap between the head and the document (AccountLegalPanel.tsx). */
+.account-legal-back-catch { position: absolute; width: 0; height: 0; overflow: hidden; }
 .account-legal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .account-legal-head h5 {
   margin: 0;

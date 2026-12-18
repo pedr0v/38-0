@@ -70,5 +70,5 @@ html.app-shell .app-offline-bar ~ .app.app-shell-on {
 }
 
 html.app-shell:has(.app-offline-bar) {
-  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h));
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h) + 10px);
 }

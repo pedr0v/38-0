@@ -1,0 +1,78 @@
+firefox  classic390  main err=0 fail=True spb=10px | offsets 275/275 cut worst=11.35 minroom=-11.35 skipped=165 | for n=90 bcut=2 (24.6,24.6) tcut=0 | bac n=90 bcut=0 tcut=2 | mouse dY=0,0,0,-295
+firefox  classic390  pr   err=0 fail=False spb=10px | offsets 45/275 cut worst=0.85 minroom=-0.85 skipped=165 | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=2
+firefox  rail1440    main err=0 fail=False spb=10px | offsets 258/345 cut worst=11.5 minroom=-11.5 skipped=85 | for n=90 bcut=4 (22,22,22,15.5) tcut=0 | bac n=90 bcut=0 tcut=3 | mouse dY=0,0,0,0,0
+firefox  rail1440    pr   err=0 fail=False spb=10px | offsets 25/345 cut worst=0.6 minroom=-0.6 skipped=85 | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=3
+firefox  shell390    main err=0 fail=False spb=66px | offsets 0/45 cut worst=0 minroom=2.85 skipped=255 | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=0 | mouse dY=0,0,0,0,0
+firefox  shell390    pr   err=0 fail=False spb=66px | offsets 0/45 cut worst=0 minroom=2.85 skipped=255 | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=0
+firefox  clubed390   main err=0 fail=False spb=90px | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=1
+firefox  clubed390   pr   err=0 fail=False spb=90px | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=1
+firefox  ranking390  main err=0 fail=False spb=10px | for n=90 bcut=2 (59.05,63.35) tcut=0 | bac n=90 bcut=0 tcut=1
+firefox  ranking390  pr   err=0 fail=False spb=10px | for n=90 bcut=2 (59.05,63.35) tcut=0 | bac n=90 bcut=0 tcut=1
+chromium classic390  main err=0 fail=True spb=10px | offsets 0/275 cut worst=0 minroom=4.58 skipped=165 | for n=46 bcut=0 tcut=0 | bac n=46 bcut=0 tcut=2 | mouse dY=0,0,0,-283
+chromium classic390  pr   err=0 fail=False spb=10px | offsets 0/275 cut worst=0 minroom=4.58 skipped=165 | for n=46 bcut=0 tcut=0 | bac n=46 bcut=0 tcut=2
+chromium rail1440    main err=0 fail=False spb=10px | offsets 0/345 cut worst=0 minroom=4.53 skipped=85 | for n=53 bcut=0 tcut=0 | bac n=53 bcut=0 tcut=3 | mouse dY=0,0,0,0,0
+chromium rail1440    pr   err=0 fail=False spb=10px | offsets 0/345 cut worst=0 minroom=4.53 skipped=85 | for n=53 bcut=0 tcut=0 | bac n=53 bcut=0 tcut=3
+chromium shell390    main err=0 fail=False spb=66px | offsets 0/45 cut worst=0 minroom=4.89 skipped=255 | for n=37 bcut=0 tcut=0 | bac n=37 bcut=0 tcut=0 | mouse dY=0,0,0,0,0
+chromium shell390    pr   err=0 fail=False spb=66px | offsets 0/45 cut worst=0 minroom=4.89 skipped=255 | for n=37 bcut=0 tcut=0 | bac n=37 bcut=0 tcut=0
+chromium clubed390   main err=0 fail=False spb=90px | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=0
+chromium clubed390   pr   err=0 fail=False spb=90px | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=0
+chromium ranking390  main err=0 fail=False spb=10px | for n=21 bcut=2 (58.28,59.56) tcut=0 | bac n=28 bcut=0 tcut=2
+chromium ranking390  pr   err=0 fail=False spb=10px | for n=21 bcut=2 (58.28,59.56) tcut=0 | bac n=28 bcut=0 tcut=2
+webkit   classic390  main err=0 fail=True spb=10px | offsets 0/275 cut worst=0 minroom=4.7 skipped=165 | for n=46 bcut=0 tcut=0 | bac n=46 bcut=0 tcut=2 | mouse dY=0,0,0,-283
+webkit   classic390  pr   err=0 fail=False spb=10px | offsets 0/275 cut worst=0 minroom=4.05 skipped=165 | for n=46 bcut=0 tcut=0 | bac n=46 bcut=0 tcut=2
+webkit   rail1440    main err=0 fail=False spb=10px | offsets 0/345 cut worst=0 minroom=4.8 skipped=85 | for n=53 bcut=0 tcut=0 | bac n=53 bcut=0 tcut=0 | mouse dY=0,0,0,0,0
+webkit   rail1440    pr   err=0 fail=False spb=10px | offsets 0/345 cut worst=0 minroom=4.8 skipped=85 | for n=53 bcut=0 tcut=0 | bac n=53 bcut=0 tcut=0
+webkit   shell390    main err=0 fail=False spb=66px | offsets 0/45 cut worst=0 minroom=4.55 skipped=255 | for n=37 bcut=0 tcut=0 | bac n=37 bcut=0 tcut=0 | mouse dY=0,0,0,0,0
+webkit   shell390    pr   err=0 fail=False spb=66px | offsets 0/45 cut worst=0 minroom=4.55 skipped=255 | for n=37 bcut=0 tcut=0 | bac n=37 bcut=0 tcut=0
+webkit   clubed390   main err=0 fail=False spb=90px | for n=90 bcut=2 (72.34,151.14) tcut=0 | bac n=90 bcut=0 tcut=0
+webkit   clubed390   pr   err=0 fail=False spb=90px | for n=90 bcut=0 tcut=0 | bac n=90 bcut=0 tcut=0
+webkit   ranking390  main err=0 fail=False spb=10px | for n=28 bcut=2 (60.28,61.72) tcut=0 | bac n=28 bcut=0 tcut=2
+webkit   ranking390  pr   err=0 fail=False spb=10px | for n=28 bcut=2 (60.28,61.72) tcut=0 | bac n=28 bcut=0 tcut=2
+firefox  mouse390      pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0 card={'before': 505, 'after': 505}
+firefox  mouse1440     pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+firefox  mouseshell390 pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+firefox  fixedbar390   main  err=0 fail= dY=0/0,0/0
+firefox  fixedbar390   pr    err=0 fail= dY=0/0,0/0
+firefox  fixedbar1440  main  err=0 fail= dY=0/0,0/0
+firefox  fixedbar1440  pr    err=0 fail= dY=0/0,0/0
+firefox  list390       main  err=0 fail= d0: 0,0,0,0,0,0 ; d-3: 0,0,0,0,0,0
+firefox  list390       pr    err=0 fail= d0: 10,10,10,10,10,10 ; d-3: 0,0,0,0,0,0
+firefox  list1440      main  err=0 fail= d0: 0,0,0,0,0,0 ; d-3: 0,0,0,0,0,0
+firefox  list1440      pr    err=0 fail= d0: 0,0,0,0,0,0 ; d-3: 0,0,0,0,0,0
+firefox  sheet1440     pr    err=0 fail= key d-2 open=True dY=0 cut=0 fv=True Tenho um c ; key d3 open=True dY=0 cut=0 fv=True Tenho um c ; mouse d-2 open=True dY=0 cut=0 fv=False Tenho um c ; mouse d3 open=True dY=0 cut=0 fv=False Tenho um c
+firefox  menu390       main  err=0 fail= Desafi top=16 sy=131 max=886 act=home-daily s=[0, 19, 45, 87, 106] ; Jogar  top=16.1 sy=821 max=886 act=campeonatos s=[0, 77, 381, 566, 643]
+firefox  menu390       pr    err=0 fail= Desafi top=16 sy=131 max=886 act=home-daily s=[0, 11, 58, 79, 101] ; Jogar  top=209.1 sy=628 max=886 act=campeonatos s=[628, 628, 628, 628, 628]
+firefox  menu1440      main  err=0 fail= Desafi top=16 sy=184 max=1103 act=home-daily s=[0, 28, 98, 123, 149] ; Jogar  top=16.2 sy=878 max=1103 act=campeonatos s=[0, 38, 242, 536, 717]
+firefox  menu1440      pr    err=0 fail= Desafi top=16 sy=184 max=1103 act=home-daily s=[0, 14, 65, 109, 156] ; Jogar  top=41.2 sy=853 max=1103 act=campeonatos s=[853, 853, 853, 853, 853]
+chromium mouse390      pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+chromium mouse1440     pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+chromium mouseshell390 pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+chromium fixedbar390   main  err=0 fail= dY=0/0,0/0
+chromium fixedbar390   pr    err=0 fail= dY=0/0,0/0
+chromium fixedbar1440  main  err=0 fail= dY=0/0,0/0
+chromium fixedbar1440  pr    err=0 fail= dY=0/0,0/0
+chromium list390       main  err=0 fail= d0: 0,0,0,9,9,9 ; d-3: 0,0,0,6,6,6
+chromium list390       pr    err=0 fail= d0: 0,0,0,9,9,9 ; d-3: 0,0,0,6,6,6
+chromium list1440      main  err=0 fail= d0: 0,0,0,9,9,9 ; d-3: 0,0,0,6,6,6
+chromium list1440      pr    err=0 fail= d0: 0,0,0,0,0,0 ; d-3: 0,0,0,0,0,0
+chromium sheet1440     pr    err=0 fail= key d-2 open=True dY=0 cut=0 fv=True Tenho um c ; key d3 open=True dY=0 cut=0 fv=True Tenho um c ; mouse d-2 open=True dY=0 cut=0 fv=True Tenho um c ; mouse d3 open=True dY=0 cut=0 fv=True Tenho um c
+chromium menu390       main  err=0 fail= Desafi top=16 sy=131 max=869 act=home-daily s=[0, 0, 0, 105, 105] ; Jogar  top=16.2 sy=811 max=869 act=campeonatos s=[0, 0, 27, 27, 421]
+chromium menu390       pr    err=0 fail= Desafi top=16 sy=131 max=869 act=home-daily s=[0, 105, 130, 130, 131] ; Jogar  top=215.2 sy=612 max=869 act=campeonatos s=[612, 612, 612, 612, 612]
+chromium menu1440      main  err=0 fail= Desafi top=16 sy=182 max=1092 act=home-daily s=[0, 0, 0, 0, 3] ; Jogar  top=16.5 sy=869 max=1092 act=campeonatos s=[0, 0, 104, 188, 669]
+chromium menu1440      pr    err=0 fail= Desafi top=16 sy=182 max=1092 act=home-daily s=[0, 0, 0, 0, 3] ; Jogar  top=43.5 sy=842 max=1092 act=campeonatos s=[0, 842, 842, 842, 842]
+webkit   mouse390      pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+webkit   mouse1440     pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+webkit   mouseshell390 pr    err=0 fail= dY=6:0,3:0,0:0,-2:0,-4:0
+webkit   fixedbar390   main  err=0 fail= dY=0/0,0/0
+webkit   fixedbar390   pr    err=0 fail= dY=0/0,0/0
+webkit   fixedbar1440  main  err=0 fail= dY=0/0,0/0
+webkit   fixedbar1440  pr    err=0 fail= dY=0/0,0/0
+webkit   list390       main  err=0 fail= d0: 0,0,0,10,10,10 ; d-3: 0,0,0,7,7,7
+webkit   list390       pr    err=0 fail= d0: 0,0,0,10,10,10 ; d-3: 0,0,0,7,7,7
+webkit   list1440      main  err=0 fail= d0: 0,0,0,9,9,9 ; d-3: 0,0,0,6,6,6
+webkit   list1440      pr    err=0 fail= d0: 0,0,0,0,0,0 ; d-3: 0,0,0,0,0,0
+webkit   sheet1440     pr    err=0 fail= key d-2 open=True dY=0 cut=0 fv=True Tenho um c ; key d3 open=True dY=0 cut=0 fv=True Tenho um c ; mouse d-2 open=True dY=0 cut=1018.2 fv=True Jogarsexta ; mouse d3 open=True dY=0 cut=1018.2 fv=True Jogarsexta
+webkit   menu390       main  err=0 fail= Desafi top=16 sy=131 max=870 act=home-daily s=[0, 29, 122, 131, 131] ; Jogar  top=15.6 sy=812 max=870 act=campeonatos s=[0, 308, 643, 777, 812]
+webkit   menu390       pr    err=0 fail= Desafi top=16 sy=131 max=870 act=home-daily s=[0, 87, 127, 131, 131] ; Jogar  top=214.6 sy=613 max=870 act=campeonatos s=[0, 613, 613, 613, 613]
+webkit   menu1440      main  err=0 fail= Desafi top=16.2 sy=182 max=1094 act=home-daily s=[0, 51, 140, 179, 182] ; Jogar  top=15.7 sy=870 max=1094 act=campeonatos s=[0, 323, 797, 865, 870]
+webkit   menu1440      pr    err=0 fail= Desafi top=16.2 sy=182 max=1094 act=home-daily s=[0, 68, 148, 177, 182] ; Jogar  top=42.7 sy=843 max=1094 act=campeonatos s=[0, 843, 843, 843, 843]

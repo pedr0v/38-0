@@ -261,8 +261,11 @@ html.app-shell .app-tabbar.has-career-tab { grid-template-columns: repeat(5, min
   padding-top: 6px;
 }
 
+/* A control that Shift+Tab brings back from above the header lands with room for its focus ring
+   (5px) and 5px over it, as at the tab bar below. The club editor's stuck tabs keep a taller padding
+   of their own, with a selector that outranks this one. */
 html.app-shell {
-  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--shell-header-h));
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + 10px);
 }
 
 .app.app-shell-on .multiplayer-screen.is-lobby .mpl-bar,

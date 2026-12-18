@@ -216,3 +216,27 @@ it('keeps a control that Tab reaches above the fixed tab bar', () => {
   const [a, b] = [specificity(club[0].selector), specificity(page.selector)]
   expect(a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).toBeGreaterThan(0)
 })
+
+it('keeps a control that Shift+Tab reaches clear of the fixed header, with and without the offline bar', () => {
+  // Going back with Shift+Tab, the top 5px of a control's ring sat under the fixed header: the
+  // scrollport began right at the header's edge. It now begins a ring and 5px more below it.
+  const tops = [
+    { file: 'src/components/appShell/AppShell.css', selector: 'html.app-shell', covers: ['var(--shell-header-h)'] },
+    { file: 'src/components/appShell/AppOfflineBar.css', selector: 'html.app-shell:has(.app-offline-bar)', covers: ['var(--shell-header-h)', 'var(--shell-offline-h)'] },
+  ]
+  const club = parseRules(read('src/components/ClubCustomizer.css'))
+  for (const { file, selector, covers } of tops) {
+    const page = parseRules(read(file)).find((r) => !r.media && r.selector === selector && 'scroll-padding-top' in declared(r))
+    if (!page) throw new Error(`Missing rule: ${selector} { scroll-padding-top }`)
+    const padding = declared(page)['scroll-padding-top']
+    expect(padding).toContain('env(safe-area-inset-top')
+    for (const cover of covers) expect(padding).toContain(cover)
+    // A ring reaches 5px past the control: leave that and 5px more.
+    expect(Number(/(\d+)px\)\s*$/.exec(padding)?.[1]), selector).toBeGreaterThanOrEqual(10)
+    // The club editor's stuck tabs keep their taller padding over the header's.
+    const tabs = club.filter((r) => r.selector === `${selector}:has(.club-section-tabs)`)
+    expect(tabs.length, selector).toBeGreaterThan(0)
+    const [a, b] = [specificity(tabs[0].selector), specificity(page.selector)]
+    expect(a[0] - b[0] || a[1] - b[1] || a[2] - b[2]).toBeGreaterThan(0)
+  }
+})

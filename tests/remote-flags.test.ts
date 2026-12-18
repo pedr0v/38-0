@@ -1880,6 +1880,36 @@ describe('flag epoch', () => {
     expect((await nextPageLoad()).flags.remoteFlag('match_3d')).toBe(true)
   })
 
+  it('keeps a flag pinned under the kill list out of $feature/* for the rest of the page load, before and after the release answer', async () => {
+    cacheAtEpoch({ match_3d: true, onboarding_v1: 'test' }, 5)
+    edgeReply = () => edgeWith(5, ['match_3d'])
+    stubFetch()
+    const page = await modules()
+    page.flags.installRemoteFlags()
+    await page.flags.checkFlagEpoch()
+    expect(page.flags.remoteFlag('match_3d')).toBe(false)
+    expect(page.flags.remoteFlag('onboarding_v1')).toBe(true)
+    await page.load()
+    // The bump releases the flag while the page stays open (no safe point).
+    vi.setSystemTime(now + 6 * 60_000)
+    edgeReply = () => edgeWith(6)
+    let answer: (response: Response) => void = () => {}
+    stubFetch(() => new Promise<Response>((resolve) => { answer = resolve }))
+    void page.flags.checkFlagEpoch()
+    await drain()
+    page.posthog.capturePosthog('screen_view', {})
+    answer(answerWith({ match_3d: { enabled: true }, onboarding_v1: { enabled: true, variant: 'test' } }))
+    await drain()
+    page.posthog.capturePosthog('screen_view', {})
+    const events = captured(page.ph, 'screen_view')
+    expect(events).toHaveLength(2)
+    for (const props of events) expect(props).not.toHaveProperty('$feature/match_3d')
+    expect(events[1]).toMatchObject({ '$feature/onboarding_v1': 'test' })
+    expect(captured(page.ph, '$feature_flag_called').map(event => event.$feature_flag)).not.toContain('match_3d')
+    // The next page load reads the real answer.
+    expect((await nextPageLoad()).flags.remoteFlag('match_3d')).toBe(true)
+  })
+
   it('does not take an answer asked before the release epoch as the answer of a released flag', async () => {
     cacheAtEpoch({ match_3d: true }, 5)
     edgeReply = () => edgeWith(5, ['match_3d'])

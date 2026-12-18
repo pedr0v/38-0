@@ -120,6 +120,9 @@ let epochTimer: ReturnType<typeof setInterval> | undefined
 let settled = false
 let installed = false
 const pinned = new Map<RemoteFlagKey, RemoteFlagValue | undefined>()
+// Flags pinned while the kill list (or the wait for an answer after it) held them out: their pinned
+// `false` is no answer of PostHog, so it stays out of `$feature/<key>` until the pin leaves.
+const heldOut = new Set<RemoteFlagKey>()
 // The flags this page load already told PostHog about (or had nothing to tell about).
 const exposed = new Set<RemoteFlagKey>()
 // The exposures an earlier page load owed, sent again by this one: a read of the same value in
@@ -362,7 +365,12 @@ function freshValueOf(key: RemoteFlagKey): RemoteFlagValue | undefined {
 // A page load that sent again what an earlier one owed (resendOwedExposures) already told PostHog
 // this value: its own read adds no second event.
 function read(key: RemoteFlagKey, expose = true, beforeEntry = false): RemoteFlagValue | undefined {
+  const firstRead = !pinned.has(key)
   const value = valueOf(key, beforeEntry)
+  if (firstRead) {
+    if (killed(key) || forced.has(key)) heldOut.add(key)
+    else heldOut.delete(key)
+  }
   pinned.set(key, value)
   if (expose && !exposed.has(key)) {
     exposed.add(key)
@@ -426,7 +434,7 @@ function flagEventProperties(): PosthogProperties {
   const properties: PosthogProperties = {}
   for (const key of REMOTE_FLAG_KEYS) {
     const value = valueOf(key)
-    if (value !== undefined && !(key in overrides) && !killed(key)) properties[`$feature/${key}`] = value
+    if (value !== undefined && !(key in overrides) && !killed(key) && !heldOut.has(key)) properties[`$feature/${key}`] = value
   }
   return properties
 }
@@ -792,6 +800,7 @@ export function releaseRemoteFlagPins(): RemoteFlagKey[] {
       if (flagRegistry[key].release !== 'navigation' || key in overrides) continue
       if (!isOn(key, value) || isOn(key, freshValueOf(key))) continue
       pinned.delete(key)
+      heldOut.delete(key)
       exposed.delete(key)
       resent.delete(key)
       released.push(key)
@@ -855,6 +864,7 @@ export function resetRemoteFlagsForTests(): void {
   installed = false
   safePoint = null
   pinned.clear()
+  heldOut.clear()
   exposed.clear()
   resent.clear()
   settleWaiters.length = 0

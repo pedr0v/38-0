@@ -147,10 +147,11 @@ describe('multiplayer Workers wrangler config', () => {
         { binding: 'MP_AUTH', service: apiName, entrypoint: 'RoomAuth' },
         { binding: 'EFFECTS', service: apiName, entrypoint: 'RoomEffects' },
       ])
-      // mp-api reaches no other Worker by service, and the writer's Hyperdrive config is not in
-      // git until the rollout of the sink creates it: every effect then waits in its room.
+      // mp-api reaches no other Worker by service. The writer's Hyperdrive config is in git only
+      // where its rollout created it (production); elsewhere every effect waits in its room.
       expect(api.services ?? []).toEqual([])
-      expect((api.hyperdrive ?? []).map((binding: { binding: string }) => binding.binding)).not.toContain('HYPERDRIVE_WRITER')
+      const hyperdrive = (api.hyperdrive ?? []).map((binding: { binding: string }) => binding.binding)
+      expect(hyperdrive.includes('HYPERDRIVE_WRITER')).toBe(env === 'production')
       // The ticket key is a secret, never a var in git.
       expect(api.vars.MP_TICKET_SECRET).toBeUndefined()
       expect(rooms.vars.MP_TICKET_SECRET).toBeUndefined()

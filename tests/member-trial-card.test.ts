@@ -5,7 +5,7 @@
 // start the trial from the first charge of its subscription (`startCardTrial`); asaas-cancel removes
 // the subscription of a trial still running instead of pausing it. Only the database (an in-memory
 // PostgREST whose trial RPCs do what the doc says the SQL of 0259 does) and Asaas are fakes.
-import { createHmac } from 'node:crypto'
+import { createHash, createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasPromoInvoice from '../supabase/functions/_shared/asaasPromoInvoice'
@@ -1864,6 +1864,21 @@ describe('admin trial recovery', () => {
     expect(providerWrites(asaas)).toEqual(['DELETE /v3/subscriptions/sub_new'])
   })
 
+  it('calls paid-duplicate a paid subscription to remove, even when the running trial it would keep is unpaid', async () => {
+    const { db, asaas } = await sale(true)
+    db.tables.membership_trials.push({ provider: 'asaas', user_id: userId, subscription_id: 'sub_trial' })
+    Object.assign(db.profile(), { paid: true, asaas_subscription_id: 'sub_trial' })
+    Object.assign(asaas.asaas.payments.get('pay_new')!, { status: 'RECEIVED', paymentDate: brasiliaDay(Date.now()) })
+    expect(asaas.asaas.payments.get('pay_trial')).toMatchObject({ status: 'PENDING' })
+    const before = structuredClone(db.tables)
+    for (const apply of [false, true]) {
+      const body = await recover(db, apply)
+      expect(body).toMatchObject({ already: 0, removeDuplicate: 0, 'needs-decision': 1, needsDecisionReasons: { 'paid-duplicate': 1 } })
+    }
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
   it('refuses the webhook queue mode and the recovery together, before anything is read', async () => {
     const { db, asaas } = await sale()
     for (const extra of [{}, { apply: true }]) {
@@ -2019,6 +2034,92 @@ describe('admin trial recovery', () => {
     expect(await recover(db, true)).toMatchObject({ 'needs-decision': 1 })
     expect(db.tables).toEqual(before)
     expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  // Every way `recover` leaves an account to a person carries its own fixed reason, the account as the
+  // first 8 characters of the md5 of its id (as scripts/reconcile-asaas.mjs --verify-double-charge
+  // names it) and its subscriptions as the first 6: never an id. Preview and apply say the same,
+  // except `trial-not-started`, which only the start of the trial (apply) can find.
+  const md5 = (value: string, length: number) => createHash('md5').update(value).digest('hex').slice(0, length)
+  type Setup = (fixture: Awaited<ReturnType<typeof sale>>) => void
+  const charge = (asaas: AsaasFake) => asaas.asaas.payments.get('pay_trial')!
+  const subscription = (asaas: AsaasFake) => asaas.asaas.subscriptions.get('sub_trial')!
+  const cases: [reason: string, pair: boolean, setup: Setup, account?: string | null][] = [
+    ['no-user', false, ({ db }) => { db.attempt('checkout:chk_1')!.user_id = null }, null],
+    ['too-many-subscriptions', true, ({ db, asaas, firstDue }) => {
+      const row = db.attempt('checkout:chk_1')!
+      db.tables.billing_attempts.push({ ...row, attempt_key: 'checkout:chk_3', checkout_id: 'chk_3', created_at: later(String(row.created_at), 2) })
+      asaas.acceptCard('chk_3', 'sub_third', 'pay_third', firstDue)
+    }],
+    ['no-profile', false, ({ db }) => { db.tables.profiles = [] }],
+    ['other-trial', false, ({ db }) => { db.tables.membership_trials.push({ provider: 'woovi', user_id: userId, subscription_id: 'mandate_other' }) }],
+    ['trial-canceled', false, ({ db }) => {
+      db.tables.membership_trials.push({ provider: 'asaas', user_id: userId, subscription_id: 'sub_trial', canceled_at: new Date().toISOString() })
+    }],
+    ['owned-by-another-user', false, ({ db }) => { db.tables.profiles.push({ id: otherUser, asaas_subscription_id: 'sub_trial' }) }],
+    ['not-a-trial-checkout', false, ({ db }) => { db.attempt('checkout:chk_1')!.plan = 'annual' }],
+    ['subscription-not-active', false, ({ asaas }) => { subscription(asaas).status = 'INACTIVE' }],
+    ['subscription-mismatch', false, ({ asaas }) => { subscription(asaas).externalReference = otherUser }],
+    ['charge-mismatch', false, ({ asaas }) => { charge(asaas).checkoutSession = 'other' }],
+    ['no-charge', false, ({ asaas }) => { asaas.asaas.payments.delete('pay_trial') }],
+    ['charge-unreadable', false, ({ asaas }) => { Object.assign(charge(asaas), { status: 'RECEIVED', confirmedDate: undefined, clientPaymentDate: undefined, paymentDate: undefined }) }],
+    ['charge-not-card', false, ({ asaas }) => { charge(asaas).billingType = 'PIX' }],
+    ['trial-date-mismatch', false, ({ asaas, firstDue }) => { charge(asaas).dueDate = brasiliaDay(Date.parse(`${firstDue}T12:00:00-03:00`) + DAY_MS) }],
+    ['trial-due-passed', false, ({ firstDue }) => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(Date.parse(`${firstDue}T12:00:00-03:00`) + DAY_MS)
+    }],
+    ['trial-due-too-far', false, () => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(Date.now() - 3 * DAY_MS)
+    }],
+    ['charge-not-pending', false, ({ asaas }) => { charge(asaas).status = 'OVERDUE' }],
+    ['paid-duplicate', true, ({ asaas }) => {
+      for (const p of asaas.asaas.payments.values()) Object.assign(p, { status: 'RECEIVED', paymentDate: brasiliaDay(Date.now()) })
+    }],
+    ['linked-not-an-option', false, ({ db }) => { db.profile().asaas_subscription_id = 'sub_unlisted' }],
+  ]
+
+  it.each(cases)('leaves the account to a person with the reason %s, in preview and with apply', async (reason, pair, setup, account = md5(userId, 8)) => {
+    const fixture = await sale(pair)
+    setup(fixture)
+    const { db, asaas } = fixture
+    const subscriptions = [...asaas.asaas.subscriptions.keys()].filter(id => id !== 'sub_unlisted').map(id => md5(id, 6)).sort()
+    const before = structuredClone(db.tables)
+    for (const apply of [false, true]) {
+      const body = await recover(db, apply)
+      expect(body).toMatchObject({ apply, activate: 0, grant: 0, already: 0, removeDuplicate: 0, failed: 0, 'needs-decision': 1, needsDecisionReasons: { [reason]: 1 } })
+      expect(body.needsDecision).toHaveLength(1)
+      expect({ ...body.needsDecision[0], subscriptions: [...body.needsDecision[0].subscriptions].sort() }).toEqual({ account, subscriptions, reason })
+    }
+    expect(trialCheckoutRecovery.NEEDS_DECISION_REASONS).toContain(reason)
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  it('leaves the account to a person when the trial RPC does not start the trial, which only apply can find', async () => {
+    const { db, asaas } = await sale()
+    db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-used' }, error: null })
+    expect(await recover(db, false)).toMatchObject({ activate: 1, 'needs-decision': 0, needsDecisionReasons: {}, needsDecision: [] })
+    const body = await recover(db, true)
+    expect(body).toMatchObject({ activate: 0, 'needs-decision': 1, needsDecisionReasons: { 'trial-not-started': 1 } })
+    expect(body.needsDecision).toEqual([{ account: md5(userId, 8), subscriptions: [md5('sub_trial', 6)], reason: 'trial-not-started' }])
+    expect(providerWrites(asaas)).toEqual([])
+  })
+
+  it('gives every reason a test, and counts each account once', async () => {
+    const tested = [...cases.map(([reason]) => reason), 'trial-not-started'].sort()
+    expect(tested).toEqual([...trialCheckoutRecovery.NEEDS_DECISION_REASONS].sort())
+    // Two accounts with the same reason add up; the list keeps one line per account.
+    const { db, asaas, firstDue } = await sale()
+    charge(asaas).status = 'OVERDUE'
+    db.tables.profiles.push({ id: otherUser, paid: false })
+    db.tables.billing_attempts.push({ ...db.attempt('checkout:chk_1')!, attempt_key: 'checkout:chk_9', checkout_id: 'chk_9', user_id: otherUser })
+    asaas.acceptCard('chk_9', 'sub_other_user', 'pay_other_user', firstDue)
+    asaas.asaas.payments.get('pay_other_user')!.status = 'OVERDUE'
+    const body = await recover(db)
+    expect(body).toMatchObject({ 'needs-decision': 2, needsDecisionReasons: { 'charge-not-pending': 2 } })
+    expect(body.needsDecision.map((entry: Row) => entry.account).sort()).toEqual([md5(userId, 8), md5(otherUser, 8)].sort())
   })
 
   it.each(['paid', 'other-id', 'grant-error'])('late PAYMENT_CREATED, charge missing from the list, direct read %s', async (kind) => {

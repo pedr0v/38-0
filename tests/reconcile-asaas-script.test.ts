@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
+import { NEEDS_DECISION_REASONS } from '../supabase/functions/_shared/trialCheckoutRecovery'
 
 const root = resolve(__dirname, '..')
 const KEY = 'fake-maintenance-key-0123456789'
@@ -377,13 +378,83 @@ describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
 })
 
 describe('scripts/reconcile-asaas.mjs --recover-trial-checkouts', () => {
+  const md5 = (value: string, length: number) => createHash('md5').update(value).digest('hex').slice(0, length)
+  const recover = (answer: Record<string, unknown>, apply: boolean) =>
+    runScript({ recoverTrialCheckouts: true, apply, ...answer }, ['--recover-trial-checkouts', ...(apply ? ['--apply'] : [])])
+
   it.each([false, true])('sends explicit apply=%s and prints only counters', apply => {
     const counts = { activate: 1, grant: 0, removeDuplicate: 1, already: 0, 'needs-decision': 0, failed: 0 }
-    const { run, sent, lines } = runScript({ recoverTrialCheckouts: true, userId: USER, apply, ...counts },
-      ['--recover-trial-checkouts', ...(apply ? ['--apply'] : [])])
+    const { run, sent, lines } = recover({ userId: USER, ...counts, needsDecisionReasons: {}, needsDecision: [] }, apply)
     expect(sent.body).toEqual({ recoverTrialCheckouts: true, apply, offset: -1 })
     expect(run.status).toBe(0)
-    expect(lines).toEqual([{ apply, ...counts }])
+    expect(lines).toEqual([{ apply, ...counts, needsDecisionReasons: {} }])
+    expect(run.stdout).not.toContain(USER)
+  })
+
+  it.each([false, true])('with apply=%s prints each account left to a person with its reason, by digest only, and fails the run', apply => {
+    const counts = { activate: 1, grant: 1, removeDuplicate: 0, already: 0, 'needs-decision': 4, failed: 0 }
+    const needsDecision = [
+      { account: md5(USER, 8), subscriptions: [md5('sub_a_live', 6), md5('sub_b_live', 6)], reason: 'paid-duplicate' },
+      { account: null, subscriptions: [md5('sub_c_live', 6)], reason: 'no-user' },
+      { account: md5('00000000-0000-4000-8000-000000019602', 8), subscriptions: [md5('sub_d_live', 6)], reason: 'trial-due-passed' },
+      { account: md5('00000000-0000-4000-8000-000000019603', 8), subscriptions: [md5('sub_e_live', 6)], reason: 'trial-due-passed' },
+    ]
+    const needsDecisionReasons = { 'paid-duplicate': 1, 'no-user': 1, 'trial-due-passed': 2 }
+    const { run, lines } = recover({ ...counts, needsDecisionReasons, needsDecision }, apply)
+    expect(run.status).toBe(1)
+    expect(lines).toEqual([
+      ...needsDecision.map(({ reason, account, subscriptions }) => ({ needsDecision: reason, account, subscriptions })),
+      { apply, ...counts, needsDecisionReasons },
+    ])
+    for (const secret of [USER, 'sub_a_live', 'sub_c_live', KEY]) expect(run.stdout + run.stderr).not.toContain(secret)
+  })
+
+  it('prints nothing of a list that does not have the shape of digests and fixed reasons', () => {
+    const counts = { activate: 0, grant: 0, removeDuplicate: 0, already: 0, 'needs-decision': 1, failed: 0 }
+    const entry = { account: md5(USER, 8), subscriptions: [md5('sub_a_live', 6)], reason: 'no-profile' }
+    for (const wrong of [
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, account: USER }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, subscriptions: ['sub_a_live'] }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, reason: `no-profile ${USER}` }] },
+      { needsDecisionReasons: { 'no-profile': 2 }, needsDecision: [entry] },
+      { needsDecisionReasons: { 'no-user': 1 }, needsDecision: [entry] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [] },
+      { needsDecisionReasons: { 'no-profile': 1 } },
+    ]) {
+      const { run, lines } = recover({ ...counts, ...wrong }, false)
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain('Invalid trial recovery response.')
+      expect(lines).toEqual([])
+      for (const secret of [USER, 'sub_a_live']) expect(run.stdout + run.stderr).not.toContain(secret)
+    }
+  })
+
+  it('prints neither an unknown reason nor a digest of the wrong type', () => {
+    const counts = { activate: 0, grant: 0, removeDuplicate: 0, already: 0, 'needs-decision': 1, failed: 0 }
+    const entry = { account: md5(USER, 8), subscriptions: [md5('sub_a_live', 6)], reason: 'no-profile' }
+    for (const wrong of [
+      { needsDecisionReasons: { 'made-up-reason': 1 }, needsDecision: [{ ...entry, reason: 'made-up-reason' }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, account: 12345678 }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, subscriptions: [['abcdef']] }] },
+      { needsDecisionReasons: { 'no-profile': 1 }, needsDecision: [{ ...entry, reason: ['no-profile'] }] },
+    ]) {
+      const { run, lines } = recover({ ...counts, ...wrong }, false)
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain('Invalid trial recovery response.')
+      expect(lines).toEqual([])
+    }
+  })
+
+  it('knows the same reasons as the recovery', () => {
+    const list = /const NEEDS_DECISION_REASONS = \[([^\]]*)\]/.exec(readFileSync(join(root, 'scripts/reconcile-asaas.mjs'), 'utf8'))
+    expect([...(list?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map(match => match[1])).toEqual([...NEEDS_DECISION_REASONS])
+  })
+
+  it('says so when the deployed function is older and gives no reasons', () => {
+    const counts = { activate: 0, grant: 0, removeDuplicate: 0, already: 0, 'needs-decision': 4, failed: 0 }
+    const { run, lines } = recover(counts, false)
+    expect(run.status).toBe(1)
+    expect(lines).toEqual([{ apply: false, ...counts, needsDecisionReasons: null, note: 'The deployed asaas-admin-reconcile does not say why yet.' }])
   })
 
   it('refuses mixed recovery flags before any request', () => {

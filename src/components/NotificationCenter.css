@@ -12,4 +12,9 @@
 .notification-center p { line-height:1.5; }
 .notification-actions { display:flex; flex-wrap:wrap; gap:8px; }
 .notification-center .btn { white-space:normal; min-height:44px; }
+/* The buttons had no ring of their own: WebKit drew its default blue, about 2:1 on this paper by day
+   and 1.8:1 by night. The app's ring holds 7.9:1 on --paper; it sits outside the button, on the paper
+   of the sheet or of its notice card. */
+.notification-head>button:focus-visible,
+.notification-center .btn:focus-visible { outline:3px solid var(--focus-ring); outline-offset:2px; }
 .notification-center .overlay-sheet-scroll { padding:20px 20px max(20px,var(--safe-bottom)); }

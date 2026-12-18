@@ -9,7 +9,7 @@
     "build:graph": "node scripts/assert-production-env.mjs --allow-unconfigured && node scripts/build-typecheck.mjs && vite build && node scripts/static-posthog.mjs build && node scripts/assert-production-env.mjs --dist --allow-unconfigured",
     "static-posthog:sync": "node scripts/static-posthog.mjs sync",
     "site-content:sync": "node scripts/site-content.mjs sync",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0 --cache --cache-location node_modules/.cache/eslint/",
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "tsc -b && vitest run",

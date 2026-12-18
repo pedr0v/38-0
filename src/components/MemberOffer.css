@@ -252,10 +252,8 @@
     color: var(--ink);
   }
 
-  /* No strip behind the button here: the ring goes around it, on the paper of the sheet. */
-  .member-offer-x:focus-visible {
-    outline-offset: 2px;
-  }
+  /* No strip behind the button here, but it sits on the top and right edges of the sheet, which clip
+     anything past them: the ring stays inside the button, as on the strip, in ink on the paper. */
 
   .member-offer-body {
     gap: 10px;

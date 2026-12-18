@@ -377,11 +377,11 @@ describe('section tabs of the profile customizer on a phone', () => {
       root.classList.add('app-shell')
       expect(declared(root, 'scroll-padding-top')).toBe(phone
         ? 'calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + 70px)'
-        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h))')
+        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + 10px)')
       document.body.prepend(offline)
       expect(declared(root, 'scroll-padding-top')).toBe(phone
         ? 'calc(env(safe-area-inset-top,0px) + var(--shell-header-h) + var(--shell-offline-h) + 70px)'
-        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h))')
+        : 'calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + var(--shell-offline-h) + 10px)')
     } finally {
       offline.remove()
       root.classList.remove('app-shell')

@@ -67,7 +67,11 @@
         { "name": "TICKET_LIMIT", "namespace_id": "3821", "simple": { "limit": 60, "period": 60 } },
         { "name": "CREATE_LIMIT", "namespace_id": "3831", "simple": { "limit": 20, "period": 60 } }
       ],
-      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO", "script_name": "mp-rooms" }] }
+      "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "RoomDO", "script_name": "mp-rooms" }] },
+      "hyperdrive": [
+        { "binding": "HYPERDRIVE", "id": "c13152dcc5114d1d850fcee17986041d" },
+        { "binding": "HYPERDRIVE_WRITER", "id": "bbceb8ce1ec54d53a387241623371a14" }
+      ]
     }
   }
 }

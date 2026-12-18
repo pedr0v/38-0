@@ -2180,6 +2180,28 @@ describe('account drawer · the legal document holds the focus', () => {
     expect(document.activeElement).toBe(closeDocument())
   })
 
+  it('gives a Shift+Tab out of the document a stop of its own that hands the focus to the close button', async () => {
+    // WebKit, and iOS with a keyboard, leave buttons out of the Tab order: a Shift+Tab out of the
+    // document skipped the close button and went to the page body, and the next one came back into the
+    // document. While the document holds the focus, the stop right before it has a tabindex of its own.
+    await openTerms(signedOut())
+    act(() => legalFrame().focus())
+    const stops = tabStops()
+    const frameAt = stops.indexOf(legalFrame())
+    const before = stops[frameAt - 1]
+    expect(before).toBeTruthy()
+    expect(before).not.toBe(closeDocument())
+    expect(before.tagName).not.toBe('BUTTON')
+    expect(before.getAttribute('tabindex')).toBe('0')
+
+    act(() => before.focus())
+    expect(document.activeElement).toBe(closeDocument())
+    // Away from the document it leaves the Tab order again, so a Tab from the close button still goes
+    // straight into the document.
+    expect(tabStops().slice(0, 2)).toEqual([closeDocument(), legalFrame()])
+    expect(tabStops()).toHaveLength(3)
+  })
+
   it('makes the sheet and its foot inert only while the document is open, and gives the focus back to the link', async () => {
     const link = await openTerms(signedOut())
     const covered = () => [...drawer().querySelectorAll('.account-sheet, .account-sheet-foot')].map((node) => node.hasAttribute('inert'))

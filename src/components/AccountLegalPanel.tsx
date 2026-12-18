@@ -14,10 +14,16 @@ export interface AccountLegalPage {
 // catches a Tab that leaves the frame and starts the cycle again. Shift+Tab on the close button
 // starts from that same element and lets the browser step back into the frame: when a script puts
 // the focus on the frame, Firefox keeps every later Shift+Tab inside the document.
+// WebKit (Safari, and iOS with a keyboard) leaves buttons out of the Tab order, so a Shift+Tab that
+// leaves the frame found nothing before it and went to the page body. While the frame holds the
+// focus, an element with its own tabindex sits right before it and hands the focus to the close
+// button. At any other time it is out of the Tab order, so a Tab from the close button still goes
+// straight into the frame.
 export function AccountLegalPanel({ page, onClose }: { page: AccountLegalPage; onClose: () => void }): JSX.Element {
   const closeRef = useRef<HTMLButtonElement>(null)
   const frameRef = useRef<HTMLIFrameElement>(null)
   const guardRef = useRef<HTMLSpanElement>(null)
+  const backGuardRef = useRef<HTMLSpanElement>(null)
   const steppingBackRef = useRef(false)
   const { opener } = page
   // No browser matches :focus or :focus-visible on an iframe that holds the focus, so a class draws
@@ -26,21 +32,38 @@ export function AccountLegalPanel({ page, onClose }: { page: AccountLegalPage; o
 
   useEffect(() => {
     let check: number | undefined
+    let blurCheck: number | undefined
+    // The catch before the frame is a Tab stop only while the frame holds the focus.
+    const syncBackGuard = () => {
+      if (backGuardRef.current) backGuardRef.current.tabIndex = document.activeElement === frameRef.current ? 0 : -1
+    }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Tab') return
       // After the Tab moved the focus.
       window.clearTimeout(check)
-      check = window.setTimeout(() => setTabbed(document.activeElement === frameRef.current))
+      check = window.setTimeout(() => {
+        setTabbed(document.activeElement === frameRef.current)
+        syncBackGuard()
+      })
     }
     const onFocusIn = (event: FocusEvent) => {
       if (event.target !== frameRef.current) setTabbed(false)
+      syncBackGuard()
+    }
+    // A click in the document moves the focus into the frame and the page only hears its own blur.
+    const onWindowBlur = () => {
+      window.clearTimeout(blurCheck)
+      blurCheck = window.setTimeout(syncBackGuard)
     }
     document.addEventListener('keydown', onKeyDown, true)
     document.addEventListener('focusin', onFocusIn)
+    window.addEventListener('blur', onWindowBlur)
     return () => {
       window.clearTimeout(check)
+      window.clearTimeout(blurCheck)
       document.removeEventListener('keydown', onKeyDown, true)
       document.removeEventListener('focusin', onFocusIn)
+      window.removeEventListener('blur', onWindowBlur)
     }
   }, [])
 
@@ -70,6 +93,7 @@ export function AccountLegalPanel({ page, onClose }: { page: AccountLegalPage; o
         <h5 id="account-legal-title">{page.title}</h5>
         <button ref={closeRef} type="button" className="account-x" onClick={onClose} onKeyDown={stepBackIntoFrame} aria-label={L('fechar documento', 'close document', 'cerrar documento')} autoFocus>×</button>
       </div>
+      <span ref={backGuardRef} className="account-legal-back-catch" tabIndex={-1} aria-hidden="true" onFocus={() => closeRef.current?.focus()} />
       <iframe ref={frameRef} className={`account-legal-frame${tabbed ? ' is-tabbed' : ''}`} src={page.href} title={page.title} tabIndex={0} />
       <span ref={guardRef} tabIndex={0} aria-hidden="true" onFocus={onGuardFocus} />
     </div>

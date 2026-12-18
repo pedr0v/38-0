@@ -35,9 +35,31 @@ describe('remote flag registry', () => {
     ['src/flag-consumer.ts', "export * from './flags/metadata.ts'"],
     ['src/flag-consumer.ts', "export { flagMetadata } from './flags/metadata.js'"],
     ['src/flag-consumer.ts', "await import('./flags/metadata')"],
-    ['src/flag-consumer.ts', 'await import(`../flags/metadata.ts`)'],
+    ['src/data/consumer.ts', 'await import(`../flags/metadata.ts`)'],
     ['src/flags/consumer.ts', "import { flagMetadata } from './metadata'; console.log(flagMetadata)"],
     ['src/flags/consumer.ts', "await import('./metadata.ts')"],
+    ['src/flag-consumer.ts', "import raw from './flags/metadata.ts?raw'; console.log(raw)"],
+    ['src/flag-consumer.ts', "await import('./flags/metadata?url')"],
+    ['src/flags/consumer.ts', "export * from './metadata.ts?inline'"],
+    ['src/flag-consumer.ts', 'const n = "metadata"; await import(`./flags/${n}.ts`)'],
+    ['src/data/consumer.ts', 'const n = "flags/metadata"; await import(`../${n}`)'],
+    ['src/flag-consumer.ts', 'const n = "metadata"; await import(`./flags/${n}.ts?raw`)'],
+    ['src/flag-consumer.ts', "const n = './flags/metadata'; await import(n)"],
+    ['src/flag-consumer.ts', 'const n = "./flags/metadata"; await import(`${n}`)'],
+    ['src/flag-consumer.ts', "require('./flags/metadata')"],
+    ['src/flags/consumer.ts', "require('./metadata.js?raw')"],
+    ['src/flag-consumer.ts', 'const n = "metadata"; require(`./flags/${n}`)'],
+    ['src/flag-consumer.ts', "const n = './flags/metadata'; require(n)"],
+    ['src/flag-consumer.ts', "import metadata = require('./flags/metadata'); console.log(metadata)"],
+    ['src/flag-consumer.ts', "console.log(new URL('./flags/metadata.ts', import.meta.url))"],
+    ['src/flag-consumer.ts', "import.meta.glob('./flags/*.ts', { eager: true })"],
+    ['src/data/consumer.ts', "import.meta.glob('../**/*.ts')"],
+    ['src/flag-consumer.ts', "import.meta.glob(['./data/*.json', './flags/meta*'])"],
+    ['src/flag-consumer.ts', "import.meta.glob('/src/flags/metadata.ts', { query: '?raw' })"],
+    ['src/flag-consumer.ts', "import.meta.glob('./*.ts', { base: './flags' })"],
+    ['src/flag-consumer.ts', "import.meta.glob(['./flags/*.ts', '!./flags/registry.ts'])"],
+    ['src/flag-consumer.ts', "const pattern = './flags/*.ts'; import.meta.glob(pattern)"],
+    ['src/flag-consumer.ts', "const base = './flags'; import.meta.glob('./*.ts', { base })"],
   ])('keeps flag metadata out of the client bundle in %s: %s', async (filePath, source) => {
     expect(await lint(source, filePath)).toContainEqual(expect.stringContaining('out of the client bundle'))
   })
@@ -48,6 +70,21 @@ describe('remote flag registry', () => {
       .toEqual([])
     expect(await lint("import { tags } from './metadata'; console.log(tags)", 'src/match3d/consumer.ts')).toEqual([])
     expect(await lint("import { tags } from './flags/metadataTags'; console.log(tags)")).toEqual([])
+    expect(await lint("import raw from './flags/registry.ts?raw'; console.log(raw)")).toEqual([])
+    expect(await lint("import { createRoot } from 'react-dom/client'; console.log(createRoot)")).toEqual([])
+    expect(await lint('const n = "en"; await import(`./i18n/${n}.json`)')).toEqual([])
+    expect(await lint("console.log(new URL('./flags/registry.ts', import.meta.url))")).toEqual([])
+  })
+
+  it('lets src glob outside src/flags, including the squad globs', async () => {
+    expect(await lint([
+      "import.meta.glob('./squads/cup/*.json', { eager: true })",
+      "import.meta.glob('./v7/squads/englishcup/*.json', { eager: true })",
+      "import.meta.glob('./squadsData.*.ts', { query: '?squad-lang=pt' })",
+      "import.meta.glob(['./v8-legacy/*.json', '!./v8-legacy/homonyms.json'])",
+    ].join('\n'), 'src/data/consumer.ts')).toEqual([])
+    expect(await lint("import.meta.glob(['./flags/*.ts', '!./flags/metadata.ts'])")).toEqual([])
+    expect(await lint("import.meta.glob('./*.json', { base: './data' })")).toEqual([])
   })
 
   it('allows the removal day in UTC and rejects impossible and past dates', () => {

@@ -53,6 +53,9 @@
 /* The old sticky action bar is gone, so the Home keeps no reserve for it below the footer.
    `body` keeps this above the app-level rules, the native one included. */
 body .app:has(.home-1a) { padding-bottom: max(20px, var(--safe-bottom)); }
+/* With the tab bar the page ends above it, as the other tabs do: the 20px above would leave the last block
+   behind the bar when the keyboard focuses it. */
+body .app.has-app-tabbar:has(.home-1a) { padding-bottom: calc(var(--shell-bottom) + 28px); }
 
 /* ───────── edition line ───────── */
 .h1a-edition {

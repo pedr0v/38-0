@@ -499,7 +499,7 @@ describe('clearFocusedControl on the page of the app shell', () => {
 
   const TAB_BAR = { top: 788, bottom: 844 }
 
-  function buildShell({ shell = true, rail = false, bar = false, segments = false, tabBar = false } = {}) {
+  function buildShell({ shell = true, rail = false, bar = false, segments = false, tabBar = false, pageBar = null as { top: number; bottom: number; live?: boolean } | null } = {}) {
     const root = document.documentElement
     if (shell) root.classList.add('app-shell')
     if (rail) root.classList.add('app-shell-rail')
@@ -522,6 +522,14 @@ describe('clearFocusedControl on the page of the app shell', () => {
       nav.setAttribute('data-focus-cover', '')
       document.body.append(nav)
       covers.push({ node: nav, box: TAB_BAR })
+    }
+    if (pageBar) {
+      // A fixed bar of the page that does not say it is a cover, as the Ranking's phone bar.
+      const fixed = document.createElement('div')
+      fixed.style.position = 'fixed'
+      if (pageBar.live) fixed.setAttribute('role', 'status')
+      document.body.append(fixed)
+      covers.push({ node: fixed, box: pageBar })
     }
     const app = document.createElement('div')
     app.className = 'app app-shell-on'
@@ -667,6 +675,58 @@ describe('clearFocusedControl on the page of the app shell', () => {
     page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
     page.control.tabIndex = -1
     page.place(VIEW - 17)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
+  })
+
+  // The Ranking's fixed phone bar (73px at 390 × 844, top at 771) raises the root's
+  // scroll-padding-bottom to 83px. Firefox scrolls nothing for a control that already peeks above the
+  // bar, or that sits between its top and the bottom of the window, and left it up to 55px under the bar.
+  const RANKING_BAR = { top: VIEW - 73, bottom: VIEW }
+  const RANKING_ROOM = 83
+
+  it.each([
+    { where: 'peeking 30px under the bar', bottom: RANKING_BAR.top + 30 },
+    { where: 'with its ring alone under the bar', bottom: RANKING_BAR.top - 2 },
+    { where: 'with its ring flush with the bar', bottom: RANKING_BAR.top - SHELL_RING },
+    { where: 'wholly under the bar, above the bottom of the window', bottom: VIEW - 10 },
+  ])('brings up a control of the classic page $where, as Firefox leaves it after Tab', ({ bottom }) => {
+    const page = buildShell({ shell: false, pageBar: RANKING_BAR })
+    page.root.style.setProperty('scroll-padding-bottom', `${RANKING_ROOM}px`)
+    page.place(bottom - CONTROL)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().bottom).toBe(VIEW - RANKING_ROOM)
+    expect(page.control.getBoundingClientRect().bottom + SHELL_RING).toBeLessThan(RANKING_BAR.top)
+  })
+
+  it('leaves a control whose ring clears the Ranking bar where it is, as Chromium and WebKit bring it', () => {
+    const page = buildShell({ shell: false, pageBar: RANKING_BAR })
+    page.root.style.setProperty('scroll-padding-bottom', `${RANKING_ROOM}px`)
+    page.place(VIEW - RANKING_ROOM - CONTROL)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
+  })
+
+  it('does not scroll for a box with tabIndex -1 that peeks in under the Ranking bar', () => {
+    const page = buildShell({ shell: false, pageBar: RANKING_BAR })
+    page.root.style.setProperty('scroll-padding-bottom', `${RANKING_ROOM}px`)
+    page.control.tabIndex = -1
+    page.place(RANKING_BAR.top + 10)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
+  })
+
+  it('does not scroll for a fixed toast in a live region over a control of the classic page', () => {
+    const page = buildShell({ shell: false, pageBar: { top: VIEW - 73, bottom: VIEW - 20, live: true } })
+    page.root.style.setProperty('scroll-padding-bottom', `${RANKING_ROOM}px`)
+    page.place(VIEW - 60)
     const at = page.root.scrollTop
     page.control.focus()
     clearFocusedControl(page.control)

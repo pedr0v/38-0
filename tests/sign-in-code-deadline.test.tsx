@@ -87,6 +87,10 @@ async function holdConfirmation(lang: Lang) {
     answer: async (response: () => Response) => {
       await act(async () => { for (const resolve of held.splice(0)) resolve(response()) })
     },
+    /** Answers the n-th confirmation only (1 is the first), leaving the others held. */
+    answerAttempt: async (n: number, response: () => Response) => {
+      await act(async () => { held[n - 1](response()) })
+    },
   }
 }
 
@@ -140,5 +144,56 @@ describe('a confirmation without an answer', () => {
     expect(document.body.textContent).not.toMatch(WRONG)
     expect(events('auth_failed')).toHaveLength(1)
     expect(events('auth_completed')).toHaveLength(0)
+  })
+
+  describe('a success of the first attempt that comes while the player retries', () => {
+    /** Times the first confirmation out, confirms again, and lets the first one succeed while the retry waits. */
+    async function lateSuccessDuringRetry() {
+      const attempt = await holdConfirmation('en')
+      attempt.confirm()
+      await screen.findByText(TIMED_OUT.en, undefined, { timeout: 4000 })
+      attempt.confirm()
+      await waitFor(() => expect(attempt.confirmations()).toBe(2))
+      await attempt.answerAttempt(1, signedIn)
+      await waitFor(() => expect(events('auth_completed')).toHaveLength(1))
+      await waitFor(() => expect(screen.queryByPlaceholderText(LANGS.en.code)).toBeNull())
+      return attempt
+    }
+
+    const signedInWithoutNote = () => {
+      expect(screen.queryByPlaceholderText(LANGS.en.code)).toBeNull()
+      expect(screen.queryByText(TIMED_OUT.en)).toBeNull()
+      expect(document.body.textContent).not.toMatch(WRONG)
+      // Only the first deadline, which came before the success.
+      expect(events('auth_failed').map(([, props]) => props.reason)).toEqual(['timeout'])
+      expect(events('auth_completed')).toHaveLength(1)
+    }
+
+    it('drops the retry when it reaches its own deadline', async () => {
+      await lateSuccessDuringRetry()
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 500)) })
+      signedInWithoutNote()
+    })
+
+    it('drops the retry when it is answered with the spent code', async () => {
+      const { answerAttempt } = await lateSuccessDuringRetry()
+      await answerAttempt(2, wrongCode)
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 500)) })
+      signedInWithoutNote()
+    })
+  })
+
+  it('counts one sign-in when the retry succeeds first and the first attempt succeeds after it', async () => {
+    const { confirm, confirmations, answerAttempt } = await holdConfirmation('en')
+    confirm()
+    await screen.findByText(TIMED_OUT.en, undefined, { timeout: 4000 })
+    confirm()
+    await waitFor(() => expect(confirmations()).toBe(2))
+    await answerAttempt(2, signedIn)
+    await waitFor(() => expect(events('auth_completed')).toHaveLength(1))
+    await answerAttempt(1, signedIn)
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)) })
+    expect(events('auth_completed')).toHaveLength(1)
+    expect(events('auth_failed')).toHaveLength(1)
   })
 })

@@ -97,6 +97,12 @@ async function renderPassport(auth: AuthValue) {
     import('../src/authContext'),
     import('../src/i18n'),
     import('../src/multiplayer'),
+    // The lazy screens the App opens here, loaded on the same module graph before the render: the
+    // first load of a chunk is transformed by the shared Vite server, which a busy suite can hold
+    // past the waits below, so they time the screen and not the transform.
+    import('../src/screens/Passport'),
+    import('../src/screens/Benefits'),
+    import('../src/components/MemberOffer'),
   ])
   setLang('pt')
   await openSeason7()

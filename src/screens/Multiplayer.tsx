@@ -4088,34 +4088,40 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     }
   }, [connectionSeated, markPlayerActive])
 
-  // The connection of the room opens again only when the room or the seat changes. What it reads
-  // later (the seat it opens with, the account, how a draft abandonment is shown) is that of the
-  // latest render, never of the render that opened it.
+  // The connection of the room opens again only when the room or the seat changes. The seat and its
+  // account are read when it opens; how a refusal is handled later (a draft abandonment, an expired
+  // seat) is that of the latest render, and acts only while that account is still signed in.
   const connectionRoomId = room?.id
   const connectionRoomCode = room?.code
   const connectionPlayerId = connectionSession?.playerId
   const connectionPlayerToken = connectionSession?.playerToken
   const readConnectionSession = useEffectEvent(() => connectionSession ?? undefined)
+  const readConnectionOwner = useEffectEvent(() => auth.userId)
   const recoverConnectionError = useEffectEvent(async (
+    ownerId: string | null,
     roomId: string,
     roomCode: string,
     playerToken: string | null,
     error: Error,
     cancelled: () => boolean,
   ) => {
+    // The seat was of the account that opened the connection: after a switch of account, its loss
+    // must not touch the saved seats or the screen of the next one.
+    if (ownerId !== auth.userId) return
     if (isDraftAbandonmentError(error.message)) {
       showDraftAbandonment(roomCode)
       return
     }
     if (!isExpiredMultiplayerSessionError(error.message)) return
     await recoverExpiredSeatRef.current(
-      { ownerId: auth.userId, roomCode, roomId, playerToken },
+      { ownerId, roomCode, roomId, playerToken },
       error.message,
       cancelled,
     )
   })
   useEffect(() => {
     if (connectionRoomId === undefined || connectionRoomCode === undefined) return
+    const ownerId = readConnectionOwner()
     let cancelled = false
     let connection: Awaited<ReturnType<typeof connectMultiplayerRoom>> | null = null
     void connectMultiplayerRoom({
@@ -4144,7 +4150,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
           return
         }
         if (requestClass !== 'heartbeat') return
-        await recoverConnectionError(connectionRoomId, connectionRoomCode, connectionPlayerToken ?? null, error, () => cancelled)
+        await recoverConnectionError(ownerId, connectionRoomId, connectionRoomCode, connectionPlayerToken ?? null, error, () => cancelled)
       },
     }).then((nextConnection) => {
       if (cancelled) nextConnection.dispose()

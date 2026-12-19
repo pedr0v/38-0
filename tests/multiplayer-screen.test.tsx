@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { useEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SEASON_7_DAY, SEASON_7_EVE, SEASON_8_DAY, closeSeason7, openSeason7, setCreateLockClock } from './season7'
 import type { XIEntry } from '../src/engine/sim'
@@ -2004,6 +2005,49 @@ describe('Multiplayer screen', () => {
       expect(screen.queryByText(EXPIRED_NOTICE)).toBeNull()
       expect(reclaims()).toEqual([])
       expect(multiplayerMocks.sessions.has('ABC123')).toBe(false)
+    }, 30_000)
+
+    it('shows the abandonment panel when the heartbeat says the draft was abandoned', async () => {
+      const seat = await seatFixture()
+      const connections = recordRoomConnections()
+      await openSavedSeat(seat, () => undefined)
+
+      await act(async () => { await connections.at(-1)!.onError?.(new Error('draft-abandoned'), 'heartbeat') })
+
+      expect(await screen.findByRole('heading', { name: 'Você saiu da sala' }, { timeout: 5_000 })).toBeTruthy()
+      expect(seatScreen()).toEqual({ draft: null, notices: [], room: null })
+      expect(reclaims()).toEqual([])
+      expect(multiplayerMocks.sessions.has('ABC123')).toBe(false)
+    }, 30_000)
+
+    // The account switches while the connection of the previous account's seat is still open: the
+    // screen has rendered the next account and its effects run, but the room is not closed yet. A
+    // refusal that the heartbeat of the previous seat reports right then is not the next account's.
+    it("leaves the next account's saved seats and screen alone when the previous seat's heartbeat is refused during a switch", async () => {
+      const seat = await seatFixture()
+      const connections = recordRoomConnections()
+      const view = await openSavedSeat(seat, () => undefined)
+      const connection = connections.at(-1)!
+      // Its effect runs after those of the screen, in the commit that renders the next account.
+      function RefusedDuringSwitch({ userId }: { userId: string }) {
+        useEffect(() => {
+          if (userId !== 'user-1') void connection.onError?.(new Error('draft-abandoned'), 'heartbeat')
+        }, [userId])
+        return null
+      }
+      const tree = (userId: string) => (
+        <AuthCtx.Provider value={authValue({ displayName: 'Host', userId })}>
+          <Multiplayer initialCode="ABC123" onBack={() => {}} onSignIn={() => {}} />
+          <RefusedDuringSwitch userId={userId} />
+        </AuthCtx.Provider>
+      )
+
+      await act(async () => { view.rerender(tree('user-2')) })
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
+
+      expect(screen.queryByRole('heading', { name: 'Você saiu da sala' })).toBeNull()
+      expect(multiplayerMocks.sessions.get('ABC123')).toEqual(staleSession)
+      expect(reclaims()).toEqual([])
     }, 30_000)
 
     it('still only shows the message of an error that is not about the seat, and keeps the draft', async () => {

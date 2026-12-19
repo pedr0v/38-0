@@ -44,7 +44,8 @@ function env(name: string): string | undefined {
     const deno = (globalThis as typeof globalThis & { Deno?: { env?: { get?: (key: string) => string | undefined } } }).Deno
     const value = deno?.env?.get?.(name)
     return typeof value === 'string' && value.trim() ? value.trim() : undefined
-  } catch {
+  } catch (e) {
+    console.warn('[posthog] env not read', name, e instanceof Error ? e.name : 'unknown-error')
     return undefined
   }
 }
@@ -128,7 +129,8 @@ function captureUrl(): string | undefined {
     const url = new URL(env('POSTHOG_HOST') ?? POSTHOG_DEFAULT_HOST)
     if (url.protocol !== 'https:') return undefined
     return new URL('/i/v0/e/', url.origin).toString()
-  } catch {
+  } catch (e) {
+    console.warn('[posthog] POSTHOG_HOST is not a URL', e instanceof Error ? e.name : 'unknown-error')
     return undefined
   }
 }

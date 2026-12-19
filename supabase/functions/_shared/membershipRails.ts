@@ -155,7 +155,12 @@ export async function heldStripeCustomer(db: BillingDbClient, userId: string, pl
 
 export function railDepsFromEnv(): RailDeps {
   const env = (name: string) => {
-    try { return (globalThis as { Deno?: { env: { get: (key: string) => string | undefined } } }).Deno?.env.get(name) } catch { return undefined }
+    try {
+      return (globalThis as { Deno?: { env: { get: (key: string) => string | undefined } } }).Deno?.env.get(name)
+    } catch (error) {
+      console.warn('[membership-rails] env not read', name, error instanceof Error ? error.name : 'unknown')
+      return undefined
+    }
   }
   return {
     asaasApiKey: text(env('ASAAS_API_KEY')),

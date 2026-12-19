@@ -6,7 +6,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import ManagerMatchPitchScene from '../src/components/ManagerMatchPitchScene'
 import { FORMATIONS } from '../src/engine/formations'
 
-const contexts = vi.hoisted(() => ({ lost: new WeakSet<HTMLCanvasElement>(), mount: vi.fn() }))
+const contexts = vi.hoisted(() => ({ lost: new WeakSet<HTMLCanvasElement>(), mount: vi.fn(), failSetup: false }))
 
 vi.mock('three', async (importOriginal) => ({
   ...(await importOriginal<typeof import('three')>()),
@@ -19,7 +19,9 @@ vi.mock('three', async (importOriginal) => ({
       if (contexts.lost.has(canvas)) throw new Error('WebGL context already lost')
     }
     setClearColor() {}
-    setPixelRatio() {}
+    setPixelRatio() {
+      if (contexts.failSetup) throw new Error('Scene setup failed')
+    }
     dispose() {}
     // A browser queues `webglcontextlost` as a task when a context is forced lost: a listener
     // removed in the same task, before or after the call, never receives it.
@@ -34,6 +36,8 @@ vi.mock('three', async (importOriginal) => ({
 afterEach(() => {
   cleanup()
   contexts.mount.mockClear()
+  contexts.failSetup = false
+  vi.restoreAllMocks()
 })
 
 const formation = FORMATIONS.find((entry) => entry.id === '4-3-3')!
@@ -98,4 +102,18 @@ it('has stopped listening when the browser reports the loss of the context it re
     fireEvent.click(toggle)
   }
   expect(screen.getByRole('region').querySelector('canvas')).toBeInstanceOf(HTMLCanvasElement)
+})
+
+// A setup that throws after the renderer exists runs while the canvas is still in the page, and
+// the error drops the scene with no cleanup left to run: the context must go with it.
+it('releases the WebGL context when the scene fails to set up', () => {
+  contexts.failSetup = true
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+  render(<Boundary>{scene}</Boundary>)
+
+  expect(screen.getByRole('alert')).toBeTruthy()
+  expect(contexts.mount).toHaveBeenCalledOnce()
+  const [[canvas]] = contexts.mount.mock.calls as [[HTMLCanvasElement]]
+  expect(canvas.isConnected).toBe(false)
+  expect(contexts.lost.has(canvas)).toBe(true)
 })

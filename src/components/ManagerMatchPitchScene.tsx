@@ -62,15 +62,16 @@ function presentScene(canvas: HTMLCanvasElement, read: () => ManagerMatchPitchPr
   const line = (w: number, h: number, x: number, z: number) => field(w, h, x, z, white)
   const loss = () => fail(new Error('The 3D pitch lost its WebGL context'))
   let frame = 0
-  const dispose = () => {
+  const dispose = ({ abandon = false } = {}) => {
     cancelAnimationFrame(frame)
     canvas.removeEventListener('webglcontextlost', loss)
     for (const geometry of geometries) geometry.dispose()
     for (const material of materials.values()) material.dispose()
     renderer.dispose()
     // Strict Mode restarts the effect on the same canvas, still in the page: its context must
-    // survive that. A canvas that left the page would hold its context until garbage collection.
-    if (!canvas.isConnected) renderer.forceContextLoss()
+    // survive that. A canvas that left the page would hold its context until garbage collection,
+    // and so would one whose setup failed: the error drops it with no cleanup left to run.
+    if (abandon || !canvas.isConnected) renderer.forceContextLoss()
   }
 
   try {
@@ -182,7 +183,7 @@ function presentScene(canvas: HTMLCanvasElement, read: () => ManagerMatchPitchPr
     frame = requestAnimationFrame(animate)
     return dispose
   } catch (error) {
-    dispose()
+    dispose({ abandon: true })
     throw error
   }
 }

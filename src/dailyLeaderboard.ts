@@ -348,7 +348,7 @@ function validPendingSubmission(value: unknown, userId: string): value is DailyC
   if (!isRecord(value) || value.userId !== userId || !validSubmissionId(value.submissionId) ||
       typeof value.challengeDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value.challengeDate) ||
       (value.slot !== undefined && value.slot !== 'extra') ||
-      typeof value.challengeKey !== 'string' || value.challengeKey !== `${value.challengeDate}:${value.pool}${slot === 'extra' ? ':x' : ''}` ||
+      typeof value.challengeKey !== 'string' || value.challengeKey !== `${value.challengeDate}:${String(value.pool)}${slot === 'extra' ? ':x' : ''}` ||
       !['br', 'en', 'wc', 'lib', 'ch', 'euro', 'season'].includes(String(value.pool)) ||
       typeof value.league !== 'string' || typeof value.mode !== 'string' || !Number.isInteger(value.dailyNumber) || Number(value.dailyNumber) < 1 ||
       typeof value.displayName !== 'string' || typeof value.isMember !== 'boolean' || !validPendingTrace(value.trace)) return false

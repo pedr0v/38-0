@@ -515,11 +515,12 @@ export interface RoomConnectionHandlers {
   onChatInvalidated?: () => void
 }
 
+// Plain functions, not methods: a caller keeps `dispose` alone as its cleanup.
 export interface RoomConnection {
-  refresh(): void
-  flushChat(): void
-  recover(): void
-  dispose(): void
+  refresh: () => void
+  flushChat: () => void
+  recover: () => void
+  dispose: () => void
 }
 
 function compareChatCursors(a: MultiplayerChatCursor, b: MultiplayerChatCursor): number {

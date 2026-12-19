@@ -298,7 +298,7 @@ function resolveOrExplain(
     return resolve()
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error)
-    throw new Error(`${STALE_BUNDLE_MESSAGE}\n${implementation} could not resolve the ${slot} duel for ${date}: ${detail}`)
+    throw new Error(`${STALE_BUNDLE_MESSAGE}\n${implementation} could not resolve the ${slot} duel for ${date}: ${detail}`, { cause: error })
   }
 }
 

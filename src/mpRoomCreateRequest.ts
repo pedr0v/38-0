@@ -315,30 +315,21 @@ function defaultLocks(): MpRoomCreateLocks | null {
 // `promise`'s outcome, or `late`'s (its value, or what it throws) when it does not come within `ms`;
 // what `promise` gives after that is dropped.
 function within<T, L>(promise: Promise<T>, ms: number, late: () => L): Promise<T | L> {
-  return new Promise<T | L>((resolve, reject) => {
+  // Settled by adopting a promise, so a rejection keeps whatever reason it had.
+  return new Promise<T | L>((resolve) => {
     let settled = false
     const timer = setTimeout(() => {
       settled = true
-      try {
-        resolve(late())
-      } catch (error) {
-        reject(error)
-      }
+      // `late` runs now; what it throws becomes the rejection.
+      resolve(new Promise<L>((resolveLate) => resolveLate(late())))
     }, ms)
-    promise.then(
-      (value) => {
-        if (settled) return
-        settled = true
-        clearTimeout(timer)
-        resolve(value)
-      },
-      (error: unknown) => {
-        if (settled) return
-        settled = true
-        clearTimeout(timer)
-        reject(error)
-      },
-    )
+    const settle = () => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      resolve(promise)
+    }
+    promise.then(settle, settle)
   })
 }
 

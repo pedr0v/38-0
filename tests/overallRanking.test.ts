@@ -327,7 +327,7 @@ describe('overall ranking RPC wrappers', () => {
     expect(migration).toContain('revoke execute on function public.multiplayer_competition_ranking(text, text, integer, uuid, integer) from public;')
     expect(migration).toContain('grant execute on function public.multiplayer_competition_ranking(text, text, integer, uuid, integer) to anon, authenticated;')
     expect(migration.match(/security definer/g)).toHaveLength(3)
-    expect(migration.match(/returns table \(\n  rank bigint,\n  user_id uuid,\n  display_name text,\n  is_member boolean,\n  total bigint,\n  rooms_played bigint\n\)/g)).toHaveLength(3)
+    expect(migration.match(/returns table \(\n {2}rank bigint,\n {2}user_id uuid,\n {2}display_name text,\n {2}is_member boolean,\n {2}total bigint,\n {2}rooms_played bigint\n\)/g)).toHaveLength(3)
   })
 
   it('keeps head-to-head rows private and exposes only authenticated public identity through its RPC', () => {

@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // On a phone, Tab brought a control only up to the window's 10px bottom room, which a screen's fixed bar
 // covers: the focused control sat under the Ranking's bar (.ranking-mobile-bar, 73px at 390 × 844) or the
-// Passport's (.passport-mobile-bar, 81px), in Chromium, WebKit and Firefox. The root's scroll padding now
+// Passport's (.passport-mobile-bar, 81px, 87.8px when its label wraps to two lines, as most real labels do
+// at 390px), in Chromium, WebKit and Firefox. The root's scroll padding now
 // covers the bar, a ring and 5px, on the classic page and above the app shell's tab bar. jsdom draws
 // nothing, so this sizes each bar and the padding from the cascade; the pixels are in the PRs.
 import { readFileSync } from 'node:fs'
@@ -28,8 +29,10 @@ interface PhoneBar {
   control: string
   /** The property of that control that sets it. */
   height: 'height' | 'min-height'
+  /** How many lines its label takes at most on a phone; a min-height control grows with them. */
+  lines: number
   markup: string
-  /** How far the bar's top sat above the bottom of the window in the screenshots: on the classic page, and over the tab bar where the shell draws the bar. */
+  /** How far the bar's top sat above the bottom of the window in the screenshots, with the label on its most lines: on the classic page, and over the tab bar where the shell draws the bar. */
   measured: [number, number | null]
 }
 
@@ -40,6 +43,7 @@ const BARS: PhoneBar[] = [
     bar: '.ranking-mobile-bar',
     control: '.ranking-mobile-bar-play',
     height: 'height',
+    lines: 1,
     markup: `<div class="ranking-mobile-bar"><p class="ranking-mobile-bar-copy"><span>Sua posição</span><strong>—</strong></p>`
       + `<button type="button" class="ranking-mobile-bar-play">Jogar →</button></div>`,
     measured: [73, 56 + 71],
@@ -50,9 +54,11 @@ const BARS: PhoneBar[] = [
     bar: '.passport-mobile-bar',
     control: '.passport-next',
     height: 'min-height',
+    // "Competição nova: Copa do Mundo de Clubes · +40 →" and most step labels wrap at 390px; none takes three.
+    lines: 2,
     markup: `<div class="passport-mobile-bar"><button type="button" class="btn green passport-next">Próximo carimbo</button></div>`,
     // The app shell draws the Passaporte tab (PassportApp.tsx) without the bar.
-    measured: [81, null],
+    measured: [87.8, null],
   },
 ]
 
@@ -99,8 +105,21 @@ function barTop(bar: PhoneBar, shell: boolean, safe: number): number {
   const control = document.querySelector(bar.control)!
   const border = splitTopLevel(winner(PHONE_RULES, box, 'border-top'), /\s+/)[0]
   const height = px(border, safe) + px(splitTopLevel(winner(PHONE_RULES, box, 'padding'), /\s+/)[0], safe)
-    + px(winner(PHONE_RULES, control, bar.height), safe) + px(paddingBottom(box), safe)
-  return height + px(winner(PHONE_RULES, box, 'bottom'), safe)
+    + controlHeight(bar, control, safe) + px(paddingBottom(box), safe)
+  return round(height + px(winner(PHONE_RULES, box, 'bottom'), safe))
+}
+
+const round = (value: number) => Math.round(value * 100) / 100
+
+/** The control's height: a fixed one, or its min-height grown by a label on `bar.lines` lines. */
+function controlHeight(bar: PhoneBar, control: Element, safe: number): number {
+  const set = px(winner(PHONE_RULES, control, bar.height), safe)
+  if (bar.height === 'height') return set
+  const font = px(winner(PHONE_RULES, control, 'font-size'), safe)
+  const line = Number(winner(PHONE_RULES, control, 'line-height'))
+  const [top, , bottom = top] = splitTopLevel(winner(PHONE_RULES, control, 'padding'), /\s+/).filter(Boolean)
+  const border = px(splitTopLevel(winner(PHONE_RULES, control, 'border'), /\s+/)[0], safe)
+  return Math.max(set, bar.lines * font * line + px(top, safe) + px(bottom, safe) + 2 * border)
 }
 
 const rootPadding = (bar: PhoneBar | null, shell: boolean, rules: CssRule[] = PHONE_RULES) => {

@@ -669,10 +669,11 @@
     text-wrap: balance;
   }
 
-  /* Tab brought a control only up to the window's 10px bottom room, under the fixed bar (81px tall). The
-     scrollport now ends above the bar, with the same 10px for the ring and a gap. The app shell draws the
-     Passaporte tab without this bar. */
+  /* Tab brought a control only up to the window's 10px bottom room, under the fixed bar. The scrollport now
+     ends above the bar, with the same 10px for the ring and a gap. Sized for a label that wraps to two lines
+     (most do at 390px, bar 87.8px tall); one line leaves 7px more. The app shell draws the Passaporte tab
+     without this bar. */
   html:has(.passport-mobile-bar) {
-    scroll-padding-bottom: calc(79px + max(12px, var(--safe-bottom) + 8px));
+    scroll-padding-bottom: calc(86px + max(12px, var(--safe-bottom) + 8px));
   }
 }

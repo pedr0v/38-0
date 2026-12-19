@@ -169,6 +169,19 @@ describe('Daily Home snapshot', () => {
     expect(snapshot.agenda[1]).toMatchObject({ pool: 'ch', league: 'wc2026', mode: 'worldcup', formationId: '4-3-3', style: 'balanced' })
   })
 
+  it('reads an agenda style of the wrong shape as empty and keeps a text style', async () => {
+    const data = response()
+    data.agenda[0] = { ...data.agenda[0], style: { tone: 'attacking' } } as never
+    data.agenda[1] = { ...data.agenda[1], style: ['balanced'] } as never
+    const rpc = vi.fn(async () => ({ data, error: null }))
+    mockedGetSupabase.mockResolvedValue({ rpc } as never)
+    const snapshot = await loadDailyHomeSnapshot(USER_ID, DAY_KEY)
+
+    expect(snapshot.agenda[0]?.style).toBe('')
+    expect(snapshot.agenda[1]?.style).toBe('')
+    expect(snapshot.agenda[2]?.style).toBe('balanced')
+  })
+
   it('parses the previous-month champion and the known top clubs', async () => {
     const rpc = vi.fn(async () => ({ data: response(), error: null }))
     mockedGetSupabase.mockResolvedValue({ rpc } as never)

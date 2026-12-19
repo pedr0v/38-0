@@ -167,4 +167,15 @@ describe('RootErrorBoundary', () => {
     )
     expect(view.getByText((text) => text.startsWith(details))).toBeTruthy()
   })
+
+  it('writes the tag, not its own toString, for a thrown object with no message', () => {
+    const thrown = { toString: () => 'custom failure text' }
+    const view = render(
+      <RootErrorBoundary reloadPage={vi.fn()} chunkReloadStorage={storageMock().storage}>
+        <Throws error={thrown as unknown as Error} />
+      </RootErrorBoundary>,
+    )
+    expect(view.getByText((text) => text.startsWith('Error: [object Object]'))).toBeTruthy()
+    expect(view.queryByText((text) => text.includes('custom failure text'))).toBeNull()
+  })
 })

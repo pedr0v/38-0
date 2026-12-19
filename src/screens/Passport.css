@@ -668,4 +668,11 @@
     box-shadow: none;
     text-wrap: balance;
   }
+
+  /* Tab brought a control only up to the window's 10px bottom room, under the fixed bar (81px tall). The
+     scrollport now ends above the bar, with the same 10px for the ring and a gap. The app shell draws the
+     Passaporte tab without this bar. */
+  html:has(.passport-mobile-bar) {
+    scroll-padding-bottom: calc(79px + max(12px, var(--safe-bottom) + 8px));
+  }
 }

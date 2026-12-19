@@ -217,6 +217,7 @@ export function MultiplayerProfile({ slug = null, userKey = null, myUserKey = nu
   }, [auth.userId, onSlugChange])
 
   useEffect(() => {
+    const requests = profileRequest
     if (auth.ready === false || auth.paidResolved === false) {
       setStatus('loading')
       return
@@ -232,7 +233,7 @@ export function MultiplayerProfile({ slug = null, userKey = null, myUserKey = nu
       return
     }
     void loadProfile(requestSlug, requestUserKey)
-    return () => { profileRequest.current++ }
+    return () => { requests.current++ }
   }, [auth.ready, auth.paidResolved, auth.isRegistered, auth.userId, loadProfile, requestSlug, requestUserKey])
 
   const refreshConnection = useCallback(async (showLoading = true) => {

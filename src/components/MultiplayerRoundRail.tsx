@@ -32,13 +32,15 @@ export function MultiplayerRoundRail({ roomId, current, total, complete, nextOpp
   const home = mine?.homePlayerId === playerId
   const score = mine ? `${home ? mine.homeGoals : mine.awayGoals} × ${home ? mine.awayGoals : mine.homeGoals}${mine.penaltyHomeGoals != null && mine.penaltyAwayGoals != null ? ` (${home ? mine.penaltyHomeGoals : mine.penaltyAwayGoals}–${home ? mine.penaltyAwayGoals : mine.penaltyHomeGoals} ${L('pên.', 'pens', 'pen.')})` : ''}` : null
   const opponent = mine ? home ? mine.awayName : mine.homeName : null
+  const liveRound = liveState?.roundNumber
+  const liveLabel = liveState?.label
   useEffect(() => {
-    if (!liveState) return
+    if (liveRound === undefined) return
     const stored = readResults(historyKey)
-    const next = { ...stored, [liveState.roundNumber]: { ...(score && opponent ? { score, opponent } : {}), label: liveState.label } }
+    const next = { ...stored, [liveRound]: { ...(score && opponent ? { score, opponent } : {}), label: liveLabel } }
     setHistory({ key: historyKey, results: next })
     try { sessionStorage.setItem(historyKey, JSON.stringify(next)) } catch { /* Storage can be unavailable. */ }
-  }, [historyKey, liveState?.roundNumber, liveState?.label, score, opponent])
+  }, [historyKey, liveRound, liveLabel, score, opponent])
   const rail = useRef<HTMLOListElement>(null)
   const initialized = useRef(false)
   useEffect(() => { initialized.current = false }, [roomId])

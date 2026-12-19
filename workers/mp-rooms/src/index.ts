@@ -29,6 +29,7 @@ import { roomDepsWith } from './roomDeps.ts'
 import { RoomPoolHolder, roomPools, type ReplayPoolBucket } from './roomPools.ts'
 import { RoomRuntime, roomSendTo, type RoomApplied, type RoomEffectsBinding } from './roomRuntime.ts'
 import { RoomSocketHub, roomClientKey, type RoomSocket, type RoomSocketAttachment } from './roomSockets.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 // What the room asks mp-api about the accounts of its ticket sockets: their authorization
 // versions, roles and bans (roomTicket.ts, revocation). The RoomAuth entrypoint of mp-api
@@ -232,7 +233,7 @@ export class RoomDO extends DurableObject<RoomEnv> {
       await hub.checkAuth()
       await room.deliver(roomSendTo(this.env.EFFECTS), () => Date.now(), (applied) => hub.publish(applied))
     } catch (error) {
-      logLine({ level: 'error', message: 'room-alarm-failed', data: { error: error instanceof Error ? error.name : 'unknown' } })
+      logLine({ level: 'error', message: 'room-alarm-failed', data: { error: errorName(error) } })
     } finally {
       await this.#schedule()
     }

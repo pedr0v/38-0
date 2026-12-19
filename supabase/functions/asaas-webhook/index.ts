@@ -23,6 +23,7 @@ import { memberTrialDepsFromEnv, startCardTrial, trialOf } from '../_shared/memb
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
 import { ASAAS_EVENT_MIN_FAILURES, answerBy, asaasWebhookFailureAnswered, boundedFetch, deadlineFetch, settleBy } from '../_shared/asaasWebhookQueue.ts'
+import { errorName } from '../_shared/errorLabel.ts'
 
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN')
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')
@@ -53,11 +54,6 @@ function text(v: unknown): string | undefined {
 
 function amount(v: unknown): number | undefined {
   return typeof v === 'number' && Number.isFinite(v) ? v : undefined
-}
-
-/** What a log line says of an error: its name. Messages can carry database text or ids. */
-function errorName(error: unknown): string {
-  return error instanceof Error ? error.name : 'unknown-error'
 }
 
 /** The Postgres code a failure-row read or write carries in its message (`…-failed:<code>`), and nothing else of it. */

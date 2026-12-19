@@ -20,6 +20,7 @@ import { AuthCtx, type AuthValue } from '../src/authContext'
 import { Subscription } from '../src/screens/Subscription'
 import { setLang, type Lang } from '../src/i18n'
 import { loadEdgeFunction } from './edge-function'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 type Platform = 'web' | 'ios' | 'android'
 type Row = Record<string, unknown>
@@ -134,6 +135,7 @@ const modules = {
   'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => database },
   '../_shared/billing.ts': sharedBilling,
   '../_shared/stripeRenewal.ts': stripeRenewal,
+  '../_shared/errorLabel.ts': errorLabel,
 }
 const env = { SUPABASE_URL: 'https://db.test', SUPABASE_ANON_KEY: 'anon', SUPABASE_SERVICE_ROLE_KEY: 'service', STRIPE_SECRET_KEY: 'sk_test' }
 const functions: Record<string, (request: Request) => Promise<Response>> = {

@@ -16,6 +16,7 @@ import type { BillingDbClient } from './billing.ts'
 import { asaasGet } from './doubleCharge.ts'
 import { recordBillingAttempt } from './membership.ts'
 import { asaasErrorDetail, providerTimeLeft, railDepsFromEnv, type RailDeps } from './membershipRails.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
 
 const ASAAS_API = 'https://api.asaas.com/v3'
 
@@ -241,7 +242,7 @@ export async function closeRemovedSubscriptionCharges(
     else {
       console.warn('[member-trial] removed charges not closed', JSON.stringify({
         subscriptionId,
-        reason: error instanceof Error ? error.message : 'unknown-error',
+        reason: errorMessage(error),
       }))
     }
     return 0
@@ -319,7 +320,7 @@ async function removeRefusedSubscription(
   try {
     if (await subscriptionPaid(db, ids, deps)) return 'paid'
   } catch (error) {
-    return { removed: false, reason: 'paid-check-failed', detail: (error instanceof Error ? error.message : 'unknown-error').slice(0, 120) }
+    return { removed: false, reason: 'paid-check-failed', detail: (errorMessage(error)).slice(0, 120) }
   }
   return await removeAsaasSubscription(ids.subscriptionId, deps)
 }
@@ -415,13 +416,13 @@ export async function startCardTrial(
       const customer = customerId ? await asaasRead(`/customers/${encodeURIComponent(customerId)}`, deps) : null
       docHash = await trialPayerHash(deps.serviceRoleKey, 'doc', customer?.cpfCnpj)
     } catch (error) {
-      console.warn('[member-trial] payer not read', error instanceof Error ? error.name : 'unknown-error')
+      console.warn('[member-trial] payer not read', errorName(error))
     }
     try {
       const subscription = await asaasRead(`/subscriptions/${encodeURIComponent(subscriptionId)}`, deps)
       cardHash = await trialPayerHash(deps.serviceRoleKey, 'card', record(subscription?.creditCard).creditCardToken)
     } catch (error) {
-      console.warn('[member-trial] card not read', error instanceof Error ? error.name : 'unknown-error')
+      console.warn('[member-trial] card not read', errorName(error))
     }
 
     const firstChargeAt = trialFirstChargeAt(trial.firstDue)
@@ -500,7 +501,7 @@ export async function startCardTrial(
     if (input.recoveryUserId) console.error('[member-trial] recovery start failed')
     else console.error('[member-trial] trial not started', JSON.stringify({
       subscriptionId,
-      reason: error instanceof Error ? error.message : 'unknown-error',
+      reason: errorMessage(error),
     }))
     return null
   }
@@ -744,7 +745,7 @@ export async function sweepTrialCheckouts(
         try {
           found = await lookup(checkoutId, String(row.user_id), trial)
         } catch (error) {
-          console.warn('[member-trial] sweep: checkout payments not read', error instanceof Error ? error.message : 'unknown-error')
+          console.warn('[member-trial] sweep: checkout payments not read', errorMessage(error))
           return 'kept'
         }
         const charge = firstAsaasPayment(found.payments.filter((payment) =>
@@ -829,7 +830,7 @@ export async function sweepTrialCheckouts(
     sweep.left = Math.max(0, due - ran)
     if (due || sweep.closed) console.log('[member-trial] sweep', JSON.stringify({ due, ...sweep }))
   } catch (error) {
-    console.error('[member-trial] sweep stopped', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[member-trial] sweep stopped', errorMessage(error))
   }
   return sweep
 }

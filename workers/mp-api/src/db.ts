@@ -19,6 +19,7 @@ import postgres from 'postgres'
 import type { Env } from './env.ts'
 import type { EffectDb, EffectSql } from './roomEffects.ts'
 import type { ReadSql } from './seasonRanking.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type ReadDb = { sql: ReadSql; close: () => Promise<void> }
 
@@ -39,7 +40,7 @@ function open(connectionString: string): { sql: unknown; close: () => Promise<vo
         await sql.end({ timeout: 1 })
       } catch (error) {
         // The answer is already out; a failed close only loses this client.
-        console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: error instanceof Error ? error.name : 'unknown' }))
+        console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: errorName(error) }))
       }
     },
   }

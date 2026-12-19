@@ -15,6 +15,7 @@ import {
   type WooviPlan,
   type WooviRecord,
 } from './woovi.ts'
+import { errorMessage } from './errorLabel.ts'
 
 export type MembershipRail = 'stripe-card' | 'asaas-card' | 'woovi-pix-recurring' | 'pix-once'
   | 'native' | 'lifetime' | 'none'
@@ -208,7 +209,7 @@ export async function cancelDowngrade(
     } catch (cancelError) {
       // The schedule is being dropped either way; a stale unauthorized mandate never charges.
       console.warn('[membership-manage] pending mandate cancel failed',
-        cancelError instanceof Error ? cancelError.message : 'unknown-error')
+        errorMessage(cancelError))
     }
   }
 

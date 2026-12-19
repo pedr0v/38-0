@@ -1,5 +1,6 @@
 import type { BillingDbClient } from './billing.ts'
 import type { RoomGiftTier } from './roomGiftEvents.ts'
+import { errorMessage } from './errorLabel.ts'
 
 // The public part of the notices (the names the room shows) lives in roomGiftEvents.ts, a module
 // without imports: the Durable Object rooms (mpCore/room.ts) show the same list.
@@ -199,7 +200,7 @@ export async function announceRoomGift(
     if (reason === 'room-not-found' || reason === 'room-finished') return reason
     return 'duplicate'
   } catch (error) {
-    console.warn('[room-gift] announcement failed', error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[room-gift] announcement failed', errorMessage(error))
     return 'failed'
   }
 }

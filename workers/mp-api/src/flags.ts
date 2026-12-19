@@ -8,6 +8,7 @@
 // A flag only chooses the runtime of something that starts now. A running room never changes
 // runtime, and room behavior flags are fixed at room init (not here).
 import type { Env } from './env.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type SettlerMode = 'off' | 'dry-run' | 'on'
 export type RoomRuntime =
@@ -126,7 +127,7 @@ export async function readFlags(env: Env, now: number = Date.now()): Promise<MpF
   } catch (error) {
     // Keep the last answer when the store fails; with none, the defaults. The retry waits for the
     // next window so an outage does not add a failing read to every request.
-    console.warn(JSON.stringify({ evt: 'mp-flags-unavailable', error: error instanceof Error ? error.name : 'unknown' }))
+    console.warn(JSON.stringify({ evt: 'mp-flags-unavailable', error: errorName(error) }))
     cached = { flags: cached?.flags ?? DEFAULT_FLAGS, readAt: now }
     return cached.flags
   }

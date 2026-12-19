@@ -229,7 +229,7 @@ describe('the replay pool cache of an isolate', () => {
     t.bucket.fail = Object.assign(new Error('boom'), { name: 'weird name with spaces' })
     t.advance(ROOM_POOL_FRESH_MS)
     expect(await t.load()).toBe(pool)
-    expect(t.logs.at(-1)).toEqual({ level: 'warn', message: 'replay-pool-read-failed', data: { path: PATH, error: 'unknown' } })
+    expect(t.logs.at(-1)).toEqual({ level: 'warn', message: 'replay-pool-read-failed', data: { path: PATH, error: 'unknown-error' } })
     // Within the retry wait it is given without asking; after it R2 is asked again.
     const asked = t.bucket.gets.length
     expect(await t.load()).toBe(pool)

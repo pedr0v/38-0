@@ -17,6 +17,7 @@ import {
 } from './membershipAnalytics.ts'
 import { factTimestamp, posthogEnabled, runInBackground } from './posthog.ts'
 import { recordReferralPayment, referralPaymentFromAudit, reverseReferralPayment } from './referralBilling.ts'
+import { errorName } from './errorLabel.ts'
 
 export type BillingProvider = 'stripe' | 'asaas' | 'abacatepay' | 'woovi' | 'apple' | 'google'
 export type ApplyBillingEventResult = 'applied' | 'duplicate' | 'preserved'
@@ -528,7 +529,7 @@ export async function readMembershipSnapshot(
       nativeTransactionId: text(profile.apple_transaction_id) ?? text(profile.google_order_id) ?? null,
     }
   } catch (e) {
-    console.warn('[posthog] membership snapshot read failed', e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[posthog] membership snapshot read failed', errorName(e))
     return null
   } finally {
     if (timer !== undefined) clearTimeout(timer)
@@ -606,7 +607,7 @@ async function reportBillingEvent(
       readAfterGrant: () => readMembershipSnapshot(db, event.userId, MEMBERSHIP_AFTER_GRANT_TIMEOUT_MS),
     })
   } catch (e) {
-    console.warn('[posthog] membership event skipped', e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[posthog] membership event skipped', errorName(e))
   }
 }
 

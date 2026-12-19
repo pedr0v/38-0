@@ -1,3 +1,4 @@
+import { errorName } from './errorLabel.ts'
 // Whether an App Store subscription still renews, for `profiles.native_subscription_renews`.
 // native-store-validate (the app, at a purchase and whenever it checks its receipts) and
 // native-store-webhook (App Store Server Notifications) write it with every Apple event, so the
@@ -119,7 +120,7 @@ async function readAutoRenewStatus(tx: AppleSubscriptionFacts, deps: AppleRenewa
     }
   } catch (e) {
     // An error message can quote the request: the name says enough (TimeoutError, TypeError).
-    reason = e instanceof Error ? e.name : 'unknown-error'
+    reason = errorName(e)
   }
   console.warn('[apple-renewal] status read failed', reason)
   return undefined

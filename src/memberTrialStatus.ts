@@ -11,6 +11,7 @@ import { L } from './i18n'
 import { getSupabase } from './lib/supabase'
 import { atNoonBrasilia, brasiliaDay } from './memberTrialDates'
 import { DAY_MS } from './planExpiry'
+import { errorName } from '../supabase/functions/_shared/errorLabel'
 
 /** The answer of `membership_trial_status()`: the caller's trial, cancelled or converted ones too. */
 export interface MemberTrialStatus {
@@ -423,7 +424,7 @@ export async function settleCheckoutTrial(
       const { forgetMemberTrialOffer } = await import('./memberTrial')
       forgetMemberTrialOffer(userId, answer.reason)
     } catch (error) {
-      console.warn('[member-trial] refusal not kept', error instanceof Error ? error.name : 'unknown-error')
+      console.warn('[member-trial] refusal not kept', errorName(error))
     }
     trackPosthogEvent('trial_refused', { reason: answer.reason })
     return { refused: true, notice: { kind: 'refused', reason: answer.reason } }

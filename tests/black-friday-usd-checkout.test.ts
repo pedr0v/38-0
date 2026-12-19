@@ -25,6 +25,7 @@ import * as referralBilling from '../supabase/functions/_shared/referralBilling'
 import * as stripeOffers from '../supabase/functions/_shared/stripeOffers'
 import * as stripeRenewal from '../supabase/functions/_shared/stripeRenewal'
 import { loadEdgeFunction } from './edge-function'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 type Row = Record<string, unknown>
 
@@ -290,6 +291,7 @@ const createCheckout = loadEdgeFunction('create-checkout', {
 }, ENV)
 
 const stripeWebhook = loadEdgeFunction('stripe-webhook', {
+  '../_shared/errorLabel.ts': errorLabel,
   'https://esm.sh/stripe@14.25.0?target=deno': stripeModule,
   'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule,
   '../_shared/billing.ts': billing,

@@ -10,6 +10,7 @@ import {
   type WooviRecord,
 } from './woovi.ts'
 import type { WooviUpgradeContext } from './wooviBilling.ts'
+import { errorMessage } from './errorLabel.ts'
 
 /**
  * The Woovi mandate cannot change price in place, so the upgrade authorizes a NEW R$30 mandate and
@@ -67,7 +68,7 @@ export async function completeWooviMandateSwap(
   } catch (cancelError) {
     // The player is already on the new mandate. A stale old mandate is a billing cleanup, not an outage.
     console.warn('[patron-upgrade] old mandate cancel failed',
-      cancelError instanceof Error ? cancelError.message : 'unknown-error')
+      errorMessage(cancelError))
   }
   return true
 }

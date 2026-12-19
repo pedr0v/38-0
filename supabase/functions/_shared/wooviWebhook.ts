@@ -1,5 +1,6 @@
 import { verifyWooviWebhook, wooviText, type WooviRecord } from './woovi.ts'
 import type { WooviProcessResult } from './wooviBilling.ts'
+import { errorMessage } from './errorLabel.ts'
 
 interface WooviWebhookDependencies {
   apiUrl: string | null
@@ -67,7 +68,7 @@ export async function handleWooviWebhookRequest(
     if (result.state === 'duplicate') console.log('[woovi-webhook] duplicate grant ignored', result.eventType)
     return new Response(result.state === 'pending' ? 'ignored' : 'ok', { status: 200 })
   } catch (error) {
-    console.error('[woovi-webhook] processing failed', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[woovi-webhook] processing failed', errorMessage(error))
     return new Response('processing failed', { status: 500 })
   }
 }

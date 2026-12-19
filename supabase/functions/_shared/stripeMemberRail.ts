@@ -47,6 +47,7 @@ import {
   type RailStepResult,
 } from './membershipRails.ts'
 import { STRIPE_REPLACED_BY } from './stripeOffers.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
 
 const STRIPE_API = 'https://api.stripe.com/v1'
 /** The API version stripe-webhook, stripe-cancel and create-checkout pin: a subscription carries its own period there. */
@@ -316,7 +317,7 @@ export async function replaceStripeRail(
         } catch (stepError) {
           alive.push(sub.id)
           console.error(`${STRIPE_RAIL_LOG} subscription NOT ended`, JSON.stringify({
-            ...evidence, subscription: sub.id, step, reason: stepError instanceof Error ? stepError.message : 'unknown-error',
+            ...evidence, subscription: sub.id, step, reason: errorMessage(stepError),
           }))
           continue
         }
@@ -354,7 +355,7 @@ export async function replaceStripeRail(
       return 'closed'
     }
     // A timeout or a network error says nothing of the request: only its name is kept.
-    const stored = error instanceof StripeRailError ? reason : `stripe-rail-failed:${error instanceof Error ? error.name : 'unknown'}`
+    const stored = error instanceof StripeRailError ? reason : `stripe-rail-failed:${errorName(error)}`
     console.error(`${STRIPE_RAIL_LOG} step pending, the account may be charged twice until it runs again`, JSON.stringify({ ...evidence, reason: stored }))
     await recordFailure(db, input, stored, recorded, retried)
     return 'failed'
@@ -433,7 +434,7 @@ export async function retryStripeRails(
       if (result === 'done') round.ended += 1
     }
   } catch (error) {
-    console.error(`${STRIPE_RAIL_LOG} retry stopped`, error instanceof Error ? error.message : 'unknown-error')
+    console.error(`${STRIPE_RAIL_LOG} retry stopped`, errorMessage(error))
   }
   round.left = Math.max(0, due - round.ran)
   if (due) console.log(`${STRIPE_RAIL_LOG} retry round`, JSON.stringify({ due, ...round }))

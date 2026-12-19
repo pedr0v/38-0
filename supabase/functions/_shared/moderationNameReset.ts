@@ -5,6 +5,8 @@
 // writes the audit row. This module only shapes the calls, so the tests can run it with a fake
 // client.
 
+import { NOT_AN_ERROR } from './errorLabel.ts'
+
 type Row = Record<string, unknown>
 type QueryError = { message?: string } | null
 type QueryResult = { data: unknown; error: QueryError }
@@ -84,7 +86,7 @@ export async function applyModerationNameReset(
   })
   if (error) {
     // The client gets a code; the reason stays in the function log.
-    console.error('[moderation-name-reset]', input.kind, error.message ?? 'unknown-error')
+    console.error('[moderation-name-reset]', input.kind, error.message ?? NOT_AN_ERROR)
     throw new Error(nameResetErrorCode(error.message))
   }
   const result = record(data)

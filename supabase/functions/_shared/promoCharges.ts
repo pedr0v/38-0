@@ -27,6 +27,7 @@ import { asaasPageUrl, closePromoInvoice, isPromoInvoiceId, type PromoInvoice } 
 import { brPlanFromKey, brRenewalPlan, type BrCheckoutPlan } from './brPlans.ts'
 import type { RailDeps } from './membershipRails.ts'
 import { wooviApiBaseUrl, WooviApiError, wooviApiRequest, wooviAttemptIdFromKey, wooviText } from './woovi.ts'
+import { errorMessage } from './errorLabel.ts'
 
 const ASAAS_API = 'https://api.asaas.com/v3'
 const PROVIDER_TIMEOUT_MS = 15_000
@@ -161,7 +162,7 @@ export async function wooviPromoChargeState(open: OpenPromoCharge, deps: RailDep
     return 'unknown'
   } catch (error) {
     if (wooviNotFound(error)) return 'closed'
-    console.warn('[promo-charge] woovi charge read failed', error instanceof WooviApiError ? error.diagnostic : error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[promo-charge] woovi charge read failed', error instanceof WooviApiError ? error.diagnostic : errorMessage(error))
     return 'unknown'
   }
 }
@@ -181,7 +182,7 @@ async function closeWooviCharge(open: OpenPromoCharge, deps: RailDeps, now = Dat
     deleted = true
   } catch (error) {
     // An expired, removed or paid charge refuses the delete. The read below says which one it is.
-    console.warn('[promo-charge] woovi delete refused', error instanceof WooviApiError ? error.diagnostic : error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[promo-charge] woovi delete refused', error instanceof WooviApiError ? error.diagnostic : errorMessage(error))
   }
   const state = await wooviPromoChargeState(open, deps)
   if (state === 'paid') return 'paid'
@@ -310,7 +311,7 @@ export async function closePromoCharge(
     return result
   } catch (error) {
     console.error('[promo-charge] close failed', open.provider, open.attemptKey,
-      error instanceof WooviApiError ? error.diagnostic : error instanceof Error ? error.message : 'unknown-error')
+      error instanceof WooviApiError ? error.diagnostic : errorMessage(error))
     return 'failed'
   }
 }
@@ -325,7 +326,7 @@ export async function deleteOrphanWooviCharge(open: OpenPromoCharge, deps: RailD
     return await closeWooviCharge(open, deps)
   } catch (error) {
     console.error('[promo-charge] orphan charge not deleted', open.attemptKey,
-      error instanceof WooviApiError ? error.diagnostic : error instanceof Error ? error.message : 'unknown-error')
+      error instanceof WooviApiError ? error.diagnostic : errorMessage(error))
     return 'failed'
   }
 }
@@ -503,7 +504,7 @@ export async function sweepPromoInvoices(
     sweep.left = Math.max(0, due.length - ran)
     if (due.length) console.log('[promo-charge] invoice sweep', JSON.stringify({ due: due.length, ...sweep }))
   } catch (error) {
-    console.error('[promo-charge] invoice sweep stopped', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[promo-charge] invoice sweep stopped', errorMessage(error))
   }
   return sweep
 }
@@ -688,7 +689,7 @@ export async function settleOpenPixCharge(
     return { kind: 'proceed' }
   } catch (error) {
     console.error('[pix-charge] open charges not read, checkout opened without the check',
-      error instanceof Error ? error.message : 'unknown-error')
+      errorMessage(error))
     return { kind: 'proceed' }
   }
 }
@@ -783,7 +784,7 @@ export async function closeDuplicatePixClaim(
       target = reminderAttemptAfterDuplicate(Array.isArray(data) ? data : [], { userId, openAttemptKey })
     } catch (readError) {
       console.warn('[pix-charge] open checkouts not read, reminder put back on the open charge',
-        JSON.stringify({ attempt: openAttemptKey, code: readError instanceof Error ? readError.message : 'unknown' }))
+        JSON.stringify({ attempt: openAttemptKey, code: errorMessage(readError) }))
     }
     if (!target) return
     if (target.attemptKey !== openAttemptKey) {
@@ -796,7 +797,7 @@ export async function closeDuplicatePixClaim(
         JSON.stringify({ attempt: target.attemptKey, code: announced.error.code ?? 'unknown' }))
     }
   } catch (error) {
-    console.warn('[pix-charge] duplicate claim not closed', error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[pix-charge] duplicate claim not closed', errorMessage(error))
   }
 }
 

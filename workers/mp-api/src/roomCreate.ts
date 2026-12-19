@@ -78,6 +78,7 @@ import {
   multiplayerHostNeedsMember,
   multiplayerRoomSizeAllowed,
 } from '../../../supabase/functions/_shared/multiplayerRoomCreate.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 /** The largest create body: the fields below with long values are ~400 bytes. */
 export const ROOM_CREATE_BODY_MAX_BYTES = 2048
@@ -304,7 +305,7 @@ async function reservationHeld(env: Env, deps: RoomCreateDeps, userId: string, c
     const rows = await db.sql.unsafe(ROOM_RESERVATION_QUERY, [userId, clientRequestId]) as Record<string, unknown>[]
     return rows.length > 0
   } catch (error) {
-    console.error(JSON.stringify({ evt: 'mp-api-room-create-error', stage: 'reservation', error: error instanceof Error ? error.name : 'unknown' }))
+    console.error(JSON.stringify({ evt: 'mp-api-room-create-error', stage: 'reservation', error: errorName(error) }))
     return false
   } finally {
     const closing = db.close()
@@ -425,7 +426,7 @@ export async function handleRoomCreate(request: Request, env: Env, deps: RoomCre
     try {
       answer = await (env.ROOMS.getByName(room.code) as unknown as RoomCreateStub).create(init)
     } catch (error) {
-      console.error(JSON.stringify({ evt: 'mp-api-room-create-error', stage: 'room', error: error instanceof Error ? error.name : 'unknown' }))
+      console.error(JSON.stringify({ evt: 'mp-api-room-create-error', stage: 'room', error: errorName(error) }))
       throw new CreateFailed('room-runtime-unavailable')
     }
     if (answer?.committed !== true && answer?.error !== 'room-exists') {
@@ -442,7 +443,7 @@ export async function handleRoomCreate(request: Request, env: Env, deps: RoomCre
       return errorJson(request, env, error.code, 503)
     }
     // The error class only: a database error message may quote the user id.
-    console.error(JSON.stringify({ evt: 'mp-api-room-create-error', stage: 'db', error: error instanceof Error ? error.name : 'unknown' }))
+    console.error(JSON.stringify({ evt: 'mp-api-room-create-error', stage: 'db', error: errorName(error) }))
     return errorJson(request, env, 'db-error', 503)
   } finally {
     const closing = db.close()

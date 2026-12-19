@@ -47,6 +47,7 @@ import {
   type RailDeps,
 } from './membershipRails.ts'
 import { wooviApiBaseUrl, WooviApiError, wooviApiRequest, wooviInstallments, wooviText } from './woovi.ts'
+import { NOT_AN_ERROR, errorMessage } from './errorLabel.ts'
 
 type Row = Record<string, unknown>
 type Provider = 'asaas' | 'woovi'
@@ -325,7 +326,7 @@ async function readAsaasPayment(ctx: Context, paymentId: string): Promise<Facts>
       const holder = taxDigits(qrPayer.cpfCnpj) || asaasText(qrPayer.name) ? qrPayer : record(transaction.externalAccount)
       payer.bank = await bankPayer(ctx, holder, payer)
     } catch (error) {
-      console.warn('[double-charge] pix payer not read', error instanceof Error ? error.message : 'unknown-error')
+      console.warn('[double-charge] pix payer not read', errorMessage(error))
     }
   }
   const amount = cents(payment.value)
@@ -532,7 +533,7 @@ async function readWooviTransaction(ctx: Context, transactionId: string): Promis
   try {
     return record((await wooviFind(ctx, `/api/v1/transaction/${encodeURIComponent(transactionId)}`))?.transaction)
   } catch (error) {
-    console.warn('[double-charge] woovi transaction not read', error instanceof WooviApiError ? error.diagnostic : 'unknown-error')
+    console.warn('[double-charge] woovi transaction not read', error instanceof WooviApiError ? error.diagnostic : NOT_AN_ERROR)
     return null
   }
 }

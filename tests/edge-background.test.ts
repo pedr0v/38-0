@@ -79,8 +79,10 @@ describe('the Edge Functions share one waitUntil', () => {
     expect(talking).toEqual(['_shared/background.ts'])
   })
 
-  it('background.ts imports nothing, and the rail retry does not import analytics', () => {
-    expect(code(read('background.ts'))).not.toMatch(/\bimport\b/)
+  it('background.ts imports only the error label, and the rail retry does not import analytics', () => {
+    const own = code(read('background.ts'))
+    expect([...own.matchAll(/\bimport\b[^\n]*/g)].map((match) => match[0])).toEqual(["import { errorName } from './errorLabel.ts'"])
+    expect(code(read('errorLabel.ts'))).not.toMatch(/\bimport\b/)
     const imports = [...code(read('railReplacementRetry.ts')).matchAll(/from '([^']+)'/g)].map((match) => match[1])
     expect(imports).toContain('./background.ts')
     expect(imports.filter((path) => /posthog|ga4|analytics/i.test(path))).toEqual([])

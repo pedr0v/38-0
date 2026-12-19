@@ -20,6 +20,7 @@ import { handleRequest } from './handler.ts'
 import { roomAccountAuth } from './roomAuth.ts'
 import { deliverAccountDeletions, subscribeRoomAccount, type RoomDeletionStub, type RoomSubscription } from './roomDeletions.ts'
 import { applyRoomEffect, type RoomEffectAnswer } from './roomEffects.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export class RoomAuth extends WorkerEntrypoint<Env> {
   async subscribeReport(roomId: string, userId: string): Promise<RoomSubscription | null> {
@@ -33,7 +34,7 @@ export class RoomAuth extends WorkerEntrypoint<Env> {
       }
     } catch (error) {
       // Do not forward a database message through the binding: it can quote account ids.
-      console.error(JSON.stringify({ evt: 'mp-api-report-subscribe-error', error: error instanceof Error ? error.name : 'unknown' }))
+      console.error(JSON.stringify({ evt: 'mp-api-report-subscribe-error', error: errorName(error) }))
       return null
     }
   }

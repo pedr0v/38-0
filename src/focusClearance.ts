@@ -180,6 +180,26 @@ function ringReach(target: HTMLElement): number {
   return style.outlineStyle === 'auto' ? Math.max(reach, AUTO_RING_REACH) : reach
 }
 
+function drawsRing(node: HTMLElement): boolean {
+  const style = getComputedStyle(node)
+  if (!style.outlineStyle || style.outlineStyle === 'none') return false
+  return style.outlineStyle === 'auto' || (parseFloat(style.outlineWidth) || 0) > 0
+}
+
+/**
+ * The box whose focus ring shows the focus of the target: the target, or, when it draws no ring, the
+ * nearest box around it that does (a `:has(input:focus-visible)` or `:focus-within` frame), up to
+ * `stop`. The account sheet draws the ring of its e-mail field on the row around it, and that ring
+ * stayed 0.2-0.3px under the sheet's head, where the code field, which draws its own, kept 3px.
+ */
+function ringHostOf(target: HTMLElement, stop: Element): HTMLElement {
+  if (drawsRing(target)) return target
+  for (let node = target.parentElement; node && node !== stop && !node.contains(stop); node = node.parentElement) {
+    if (drawsRing(node)) return node
+  }
+  return target
+}
+
 /**
  * The strip at the right edge of a scroll area where WebKit's overlay scrollbar takes the hits of
  * `elementFromPoint` for a moment after a scroll, in px: 17px at 360 and 390 wide, with room to
@@ -233,7 +253,8 @@ function coverIsHead(
  * `coverIsHead`: a control can sit wholly inside a foot, so the edges of the two boxes alone do not
  * tell, and a scroll area that runs on under a fixed foot has its middle below the part in view.
  */
-function overlapOf(target: HTMLElement, area: HTMLElement, dialog: Element): number {
+function overlapOf(control: HTMLElement, area: HTMLElement, dialog: Element): number {
+  const target = ringHostOf(control, dialog.contains(area) ? area : dialog)
   const rect = target.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return 0
   const view = viewOf(area)
@@ -337,9 +358,10 @@ function clearWindowEdges(target: HTMLElement): void {
   // without a tabindex (tabIndex -1 too), and the page stays where it was for it.
   if (target.tabIndex < 0) return
   if (scrollAreaOf(target, page) || pinnedInArea(target, page)) return
-  const rect = target.getBoundingClientRect()
+  const ring = ringHostOf(target, document.body)
+  const rect = ring.getBoundingClientRect()
   if (rect.width <= 0 || rect.height <= 0) return
-  const reach = ringReach(target)
+  const reach = ringReach(ring)
   const view = viewOf(page)
   // A control wholly below the window is on its way in: a smooth scrollIntoView (the Home's
   // keyboard menu) is still running, and scrolling here would stop it short.
@@ -356,7 +378,7 @@ function clearWindowEdges(target: HTMLElement): void {
     if (down < -0.1) scrollAreaBy(page, Math.min(Math.floor(page.scrollTop + down) - page.scrollTop, -1))
     return
   }
-  if (rect.bottom + reach - view.bottom < 1 && !underPinnedBox(target, rect, reach)) return
+  if (rect.bottom + reach - view.bottom < 1 && !underPinnedBox(ring, rect, reach)) return
   const room = Math.max(view.heldBottom, Math.ceil(reach))
   const delta = Math.min(rect.bottom - (view.bottom - room), rect.top - reach - view.held)
   if (delta >= 1) scrollAreaBy(page, delta)

@@ -155,6 +155,63 @@ describe('clearFocusedControl', () => {
   })
 })
 
+// The account sheet draws the ring of its e-mail field on the row around it
+// (`.account-email-row:has(input:focus-visible)`, 3px wide, 2px out, outside the row's 3px border):
+// measured on the field, which draws none, that ring stayed 0.2-0.3px under the sheet's head, where
+// the code field, which draws the same ring itself, kept 3px.
+describe('clearFocusedControl with the ring drawn around the control', () => {
+  const BORDER = 3
+  const REACH = 5
+
+  function ringOnRow(sheet: Sheet, index: number): { field: HTMLButtonElement; row: HTMLElement } {
+    const field = sheet.buttons[index]
+    const row = document.createElement('div')
+    field.replaceWith(row)
+    row.append(field)
+    field.style.outlineStyle = 'none'
+    row.style.outlineStyle = 'solid'
+    row.style.outlineWidth = '3px'
+    row.style.outlineOffset = '2px'
+    row.getBoundingClientRect = () => {
+      const box = field.getBoundingClientRect()
+      return rect(box.top - BORDER, box.bottom + BORDER)
+    }
+    return { field, row }
+  }
+
+  function ringOnField(sheet: Sheet, index: number): HTMLButtonElement {
+    const field = sheet.buttons[index]
+    field.style.outlineStyle = 'solid'
+    field.style.outlineWidth = '3px'
+    field.style.outlineOffset = '2px'
+    return field
+  }
+
+  it.each([
+    { side: 'head', top: 130 },
+    { side: 'foot', top: 420 },
+  ])('keeps a ring drawn on the row as clear of the $side as a ring drawn on the field', ({ side, top }) => {
+    const own = buildSheet()
+    placeButton(own, 8, top + BORDER)
+    const field = ringOnField(own, 8)
+    field.focus()
+    clearFocusedControl(field)
+    const ownBox = field.getBoundingClientRect()
+    const ownClearance = side === 'head' ? ownBox.top - REACH - HEAD.bottom : FOOT.top - (ownBox.bottom + REACH)
+    document.body.replaceChildren()
+
+    const sheet = buildSheet()
+    placeButton(sheet, 8, top + BORDER)
+    const { field: input, row } = ringOnRow(sheet, 8)
+    input.focus()
+    clearFocusedControl(input)
+    const box = row.getBoundingClientRect()
+    const clearance = side === 'head' ? box.top - REACH - HEAD.bottom : FOOT.top - (box.bottom + REACH)
+    expect(ownClearance).toBe(FOCUS_CLEARANCE_GAP - REACH)
+    expect(clearance).toBe(ownClearance)
+  })
+})
+
 // A part of a page that asks for the same (`data-focus-clearance`): the club editor on a 390x664
 // phone, scrolled by the window. Its section tabs stick to the top of the screen (y 0–59), and
 // Shift+Tab left a crest or a theme tile under them: Chromium and WebKit with its top at y 0–40,

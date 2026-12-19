@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { useEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SEASON_7_DAY, SEASON_7_EVE, SEASON_8_DAY, closeSeason7, openSeason7, setCreateLockClock } from './season7'
 import type { XIEntry } from '../src/engine/sim'
@@ -2004,6 +2005,49 @@ describe('Multiplayer screen', () => {
       expect(screen.queryByText(EXPIRED_NOTICE)).toBeNull()
       expect(reclaims()).toEqual([])
       expect(multiplayerMocks.sessions.has('ABC123')).toBe(false)
+    }, 30_000)
+
+    it('shows the abandonment panel when the heartbeat says the draft was abandoned', async () => {
+      const seat = await seatFixture()
+      const connections = recordRoomConnections()
+      await openSavedSeat(seat, () => undefined)
+
+      await act(async () => { await connections.at(-1)!.onError?.(new Error('draft-abandoned'), 'heartbeat') })
+
+      expect(await screen.findByRole('heading', { name: 'Você saiu da sala' }, { timeout: 5_000 })).toBeTruthy()
+      expect(seatScreen()).toEqual({ draft: null, notices: [], room: null })
+      expect(reclaims()).toEqual([])
+      expect(multiplayerMocks.sessions.has('ABC123')).toBe(false)
+    }, 30_000)
+
+    // The account switches while the connection of the previous account's seat is still open: the
+    // screen has rendered the next account and its effects run, but the room is not closed yet. A
+    // refusal that the heartbeat of the previous seat reports right then is not the next account's.
+    it("leaves the next account's saved seats and screen alone when the previous seat's heartbeat is refused during a switch", async () => {
+      const seat = await seatFixture()
+      const connections = recordRoomConnections()
+      const view = await openSavedSeat(seat, () => undefined)
+      const connection = connections.at(-1)!
+      // Its effect runs after those of the screen, in the commit that renders the next account.
+      function RefusedDuringSwitch({ userId }: { userId: string }) {
+        useEffect(() => {
+          if (userId !== 'user-1') void connection.onError?.(new Error('draft-abandoned'), 'heartbeat')
+        }, [userId])
+        return null
+      }
+      const tree = (userId: string) => (
+        <AuthCtx.Provider value={authValue({ displayName: 'Host', userId })}>
+          <Multiplayer initialCode="ABC123" onBack={() => {}} onSignIn={() => {}} />
+          <RefusedDuringSwitch userId={userId} />
+        </AuthCtx.Provider>
+      )
+
+      await act(async () => { view.rerender(tree('user-2')) })
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)) })
+
+      expect(screen.queryByRole('heading', { name: 'Você saiu da sala' })).toBeNull()
+      expect(multiplayerMocks.sessions.get('ABC123')).toEqual(staleSession)
+      expect(reclaims()).toEqual([])
     }, 30_000)
 
     it('still only shows the message of an error that is not about the seat, and keeps the draft', async () => {
@@ -7057,6 +7101,40 @@ describe('Multiplayer screen', () => {
     await waitFor(() => expect(room.lines(chat)).toEqual([['Ocupante B', 'written by B on the same row']]))
     expect(room.requests('admin_chat_ban')).toEqual([])
     expect(room.requests('admin_reset_name')).toEqual([])
+  })
+
+  // The connection of the room is opened by an early render and lives through every later one. A
+  // mute the viewer makes after it opened still hides what that same connection delivers next, and
+  // neither the new snapshots nor the mute open the connection again.
+  it('hides a line delivered after a mute on the connection opened before it, and opens that connection once', async () => {
+    const lobby = reusedSeatLobby()
+    const room = renderChatHistoryRoom(lobby, [lineOfA(AUTHOR_A_KEY), lineOfB(OCCUPANT_B_KEY)])
+    const chat = await room.openChat()
+    await waitFor(() => expect(room.lines(chat)).toHaveLength(2))
+    expect(multiplayerMocks.connect).toHaveBeenCalledTimes(1)
+
+    // Each snapshot is a new room object with the same id, code and seat.
+    for (let minute = 1; minute <= 3; minute++) {
+      room.pushSnapshot({ ...lobby, room: { ...lobby.room, updated_at: `2026-07-02T10:0${minute}:00.000Z` } })
+    }
+
+    fireEvent.click(lineActions(room.line(chat, 'written by A before leaving'))!)
+    const sheet = await screen.findByRole('dialog', { name: 'Actions for Autora A' })
+    fireEvent.click(within(sheet).getByRole('button', { name: '1h' }))
+    expect(await within(sheet).findByText('Autora A was muted.')).toBeTruthy()
+    await waitFor(() => expect(room.lines(chat)).toEqual([['Ocupante B', 'written by B on the same row']]))
+
+    room.deliverLate([
+      chatLine('msg-a2', 'p2', 'Autora A', 'written by A after the mute', 3, AUTHOR_A_KEY),
+      chatLine('msg-b2', 'p2', 'Ocupante B', 'written by B after the mute', 4, OCCUPANT_B_KEY, true),
+    ])
+    await waitFor(() => expect(room.lines(chat)).toEqual([
+      ['Ocupante B', 'written by B on the same row'],
+      ['Ocupante B', 'written by B after the mute'],
+    ]))
+    expect(multiplayerMocks.connect).toHaveBeenCalledTimes(1)
+    expect(multiplayerMocks.watch).toHaveBeenCalledTimes(1)
+    expect(room.historyReads()).toBe(1)
   })
 
   it('bans and resets the name of the holder of a seat row naming the seat and the account', async () => {

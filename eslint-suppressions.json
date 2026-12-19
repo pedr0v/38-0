@@ -521,12 +521,6 @@
     "local/import-boundary": {
       "count": 2
     },
-    "react-hooks/exhaustive-deps": {
-      "count": 6
-    },
-    "react-hooks/refs": {
-      "count": 12
-    },
     "react-refresh/only-export-components": {
       "count": 2
     }

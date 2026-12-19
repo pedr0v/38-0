@@ -137,7 +137,7 @@ function toRow(row: Record<string, unknown>): RoomOutboxRow {
     id: String(row.id),
     seq: Number(row.seq),
     kind: String(row.kind) as RoomEffectKind,
-    coalesceKey: row.ckey == null ? null : String(row.ckey),
+    coalesceKey: typeof row.ckey === 'string' ? row.ckey : typeof row.ckey === 'number' ? String(row.ckey) : null,
     body: String(row.body),
     createdAt: Number(row.created_at),
     attempts: Number(row.attempts),

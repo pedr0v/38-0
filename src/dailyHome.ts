@@ -15,6 +15,7 @@ import {
   type DailyChallengeMonthChampionRow,
 } from './overallRanking'
 import { getSupabase } from './lib/supabase'
+import { scalarText } from './scalarText'
 
 const DAY_MS = 24 * 3_600_000
 const ROLLOVER_MS = 3 * 3_600_000
@@ -134,11 +135,11 @@ function parseAgendaEntry(value: unknown): DailyHomeAgendaEntry | null {
     challengeDate,
     dayIndex: Number(dayIndex),
     dailyNumber: Number(dailyNumber),
-    pool: String(row.pool ?? ''),
-    league: String(row.league ?? ''),
-    mode: String(row.mode ?? ''),
-    formationId: String(row.formation_id ?? ''),
-    style: String(row.style ?? ''),
+    pool: scalarText(row.pool) ?? '',
+    league: scalarText(row.league) ?? '',
+    mode: scalarText(row.mode) ?? '',
+    formationId: scalarText(row.formation_id) ?? '',
+    style: scalarText(row.style) ?? '',
     seed: Number(row.seed),
     stars: row.stars === true,
     encyclopedia: row.encyclopedia == null ? null : row.encyclopedia === true,

@@ -361,6 +361,13 @@ describe('league row parsers', () => {
     expect(leagueSummaryFromRow({ key: 'ABCDEFGH', name: 'Liga', my_rank: null })?.myRank).toBeNull()
   })
 
+  it('reads a league name of the wrong shape as empty and a numeric one as text', () => {
+    expect(leagueSummaryFromRow({ key: 'ABCDEFGH', name: { pt: 'Liga' } })?.name).toBe('')
+    expect(leagueSummaryFromRow({ key: 'ABCDEFGH', name: 38 })?.name).toBe('38')
+    expect(leaguePublicFromRow({ key: 'ABCDEFGH', name: ['Liga'] })?.name).toBe('')
+    expect(leaguePublicFromRow({ key: 'ABCDEFGH', name: 38 })?.name).toBe('38')
+  })
+
   it('reads a frozen league and the seat limit the server sends', () => {
     const frozen = leagueSummaryFromRow({ key: 'ABCDEFGH', name: 'Liga', my_rank: null, is_frozen: true, member_limit: '30' })
     expect(frozen).toMatchObject({ isFrozen: true, memberLimit: 30, myRank: null })

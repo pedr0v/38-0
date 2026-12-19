@@ -18,6 +18,7 @@ import {
   type MultiplayerSeriesStanding,
 } from './multiplayerSeries'
 import { PASS_MARKS } from '../supabase/functions/_shared/multiplayerPassMiles'
+import { scalarText } from './scalarText'
 
 export type MultiplayerMedalKey =
   | 'v3_champion'
@@ -743,12 +744,12 @@ export function multiplayerMedalAwardLabel(award: Pick<MultiplayerMedalAward, 'm
 
 export function shapeMultiplayerMedal(row: Record<string, unknown>): MultiplayerMedalAward {
   return {
-    id: String(row.id ?? ''),
-    medalKey: String(row.medal_key ?? 'unknown'),
-    seasonKey: String(row.season_key ?? ''),
+    id: scalarText(row.id) ?? '',
+    medalKey: scalarText(row.medal_key) ?? 'unknown',
+    seasonKey: scalarText(row.season_key) ?? '',
     sourceSeasonNumber: milestoneSourceSeasonNumber(row.source_season_number),
     finalRank: row.final_rank == null ? null : Number(row.final_rank),
-    awardedAt: String(row.awarded_at ?? ''),
+    awardedAt: scalarText(row.awarded_at) ?? '',
     equipped: row.equipped === true,
   }
 }

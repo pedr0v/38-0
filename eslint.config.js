@@ -58,6 +58,43 @@ const flagReads = [
 
 const flagsPlugin = { rules: { 'no-metadata-import': metadataImportRule } }
 
+// Every file here is in a project of tsconfig.json, so the project service gives it types.
+const TYPED_FILES = [
+  'src/**/*.{ts,tsx}',
+  'workers/*/src/**/*.ts',
+  'vite.config.ts',
+  'scripts/mp-refactor/engine-cpu-bench.ts',
+  'scripts/mp-refactor/room-load/*.ts',
+  'supabase/functions/_shared/mpCore/*.ts',
+]
+
+// Type-aware rules that catch real bugs: dropped or misused promises, awaits on
+// non-promises, values that print as [object Object], throws of non-errors,
+// switches that miss a case and any that leaks into typed code.
+// The existing hits live in eslint-suppressions.json.
+const TYPED_RULES = {
+  '@typescript-eslint/await-thenable': 'error',
+  '@typescript-eslint/no-array-delete': 'error',
+  '@typescript-eslint/no-base-to-string': 'error',
+  '@typescript-eslint/no-floating-promises': 'error',
+  '@typescript-eslint/no-for-in-array': 'error',
+  '@typescript-eslint/no-implied-eval': 'error',
+  '@typescript-eslint/no-misused-promises': ['error', { checksVoidReturn: { attributes: false } }],
+  '@typescript-eslint/no-unsafe-argument': 'error',
+  '@typescript-eslint/no-unsafe-assignment': 'error',
+  '@typescript-eslint/no-unsafe-call': 'error',
+  '@typescript-eslint/no-unsafe-member-access': 'error',
+  '@typescript-eslint/no-unsafe-return': 'error',
+  '@typescript-eslint/only-throw-error': 'error',
+  '@typescript-eslint/prefer-promise-reject-errors': 'error',
+  '@typescript-eslint/restrict-plus-operands': ['error', { allowNumberAndString: true }],
+  '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true, allowBoolean: true }],
+  '@typescript-eslint/switch-exhaustiveness-check': ['error', {
+    considerDefaultExhaustiveForUnions: true, requireDefaultForNonUnion: false,
+  }],
+  '@typescript-eslint/unbound-method': 'error',
+}
+
 export function createConfig(today = new Date().toISOString().slice(0, 10)) {
   const metadataErrors = flagMetadataErrors(flagMetadata, today)
   return defineConfig([
@@ -95,6 +132,15 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
         // hits live in eslint-suppressions.json.
         'react-hooks/exhaustive-deps': 'error',
       },
+    },
+    {
+      // Rules that read types. They run on the files that a tsconfig of tsc -b covers.
+      // Tests, Supabase functions (Deno) and Pages functions have no such tsconfig.
+      files: TYPED_FILES,
+      languageOptions: {
+        parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+      },
+      rules: TYPED_RULES,
     },
     {
       files: ['src/**/*.{ts,tsx,js,jsx}'],

@@ -110,16 +110,16 @@ describe('scripts/verify-migrations.mjs with bad migration names', () => {
     for (const directory of directories.splice(0)) rmSync(directory, { recursive: true, force: true })
   })
 
-  function runScript(migrations: string[]) {
+  function runScript(migrations: string[], contents: Record<string, string> = {}) {
     const root = mkdtempSync(join(tmpdir(), 'db-verify-names-'))
     directories.push(root)
     mkdirSync(join(root, 'scripts'))
-    for (const name of readdirSync(join(repository, 'scripts')).filter(name => name.endsWith('.mjs'))) {
+    for (const name of readdirSync(join(repository, 'scripts')).filter(name => name.endsWith('.mjs') || name.endsWith('.json'))) {
       copyFileSync(join(repository, 'scripts', name), join(root, 'scripts', name))
     }
     mkdirSync(join(root, 'supabase/migrations'), { recursive: true })
     copyFileSync(join(repository, 'supabase/config.toml'), join(root, 'supabase/config.toml'))
-    for (const name of migrations) writeFileSync(join(root, 'supabase/migrations', name), 'select 1;\n')
+    for (const name of migrations) writeFileSync(join(root, 'supabase/migrations', name), contents[name] ?? 'select 1;\n')
 
     const bin = join(root, 'bin')
     mkdirSync(bin)
@@ -155,6 +155,16 @@ describe('scripts/verify-migrations.mjs with bad migration names', () => {
       'Migrations without a version, which supabase db push skips and db:verify would apply: notes.sql.',
     )
     expect(run.supabaseCalls).toEqual(['--version'])
+  })
+
+  it('refuses a contraction without a contract marker before it touches a database', () => {
+    const run = runScript(['0001_init.sql', '9001_drop_nick.sql'], {
+      '9001_drop_nick.sql': 'alter table public.profiles drop column nick;\n',
+    })
+
+    expect(run.status).toBe(1)
+    expect(run.stderr).toContain('9001_drop_nick.sql contracts the schema without a contract marker')
+    expect(run.supabaseCalls).toEqual([])
   })
 
   it('refuses a shared version before it touches a database', () => {

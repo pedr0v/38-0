@@ -4,6 +4,7 @@ import { basename, join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { checkDocker, dockerCheckPlan } from './dockerAvailability.mjs'
 import { replayMigrations } from './migrationReplay.mjs'
+import { addedMigrations, migrationContractionError } from './migrationContractions.mjs'
 import { migrationVersionError } from './migrationVersions.mjs'
 import { nameFilterParityCases } from './nameFilterParity.mjs'
 import { nameFilterParitySql } from './nameFilterSql.mjs'
@@ -11,6 +12,7 @@ import { nameFilterParitySql } from './nameFilterSql.mjs'
 const root = resolve(import.meta.dirname, '..')
 const configPath = resolve(root, 'supabase/config.toml')
 const migrationsDir = resolve(root, 'supabase/migrations')
+const contractionBaselinePath = resolve(root, 'scripts/migration-contraction-baseline.json')
 const smokePath = resolve(root, 'supabase/tests/smoke.sql')
 const weekendSmokePath = resolve(root, 'supabase/tests/weekend-league.sql')
 // The read switch of Multiplayer Phase 1: the ranking reads take their numbers from the standings.
@@ -407,6 +409,24 @@ function checkPixMemberToPatron(dbPort) {
     env: { ...commandEnvironment, MP_SETTLEMENT_DB_URL: `postgres://postgres:postgres@127.0.0.1:${dbPort}/postgres` },
   })
   if (test.status !== 0) failCommand('Pix member to Patrono database test', test)
+}
+
+// A contraction must keep the code a rollback brings back working (migrationContractions.mjs). It
+// needs no database, so it runs before Docker and also where Docker is missing.
+const added = addedMigrations((gitArgs) => runCommand('git', gitArgs, { timeout: 10_000 }), process.env)
+if (added === null) {
+  console.warn('git cannot tell which migrations this change adds: an expand migration added together with its contraction is not caught.')
+}
+const contractionError = migrationContractionError({
+  migrations: readdirSync(migrationsDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.sql'))
+    .map((entry) => ({ name: entry.name, sql: readFileSync(resolve(migrationsDir, entry.name), 'utf8') })),
+  baseline: new Set(JSON.parse(readFileSync(contractionBaselinePath, 'utf8'))),
+  added,
+})
+if (contractionError) {
+  console.error(contractionError)
+  process.exit(1)
 }
 
 // One 5 s try on a developer machine. With CI set: 5 tries of 20 s, each one logged.

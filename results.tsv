@@ -1,0 +1,65 @@
+run	step	phases_or_state	spin_ms	requests	warnings	unhandled
+pull-app-chromium-main	1-ok	pulling>armed>refreshing>idle	432	/functions/v1/multiplayer-room:200	0	0
+pull-app-chromium-main	2-ok	pulling>armed>refreshing>idle	390	/functions/v1/multiplayer-room:200	0	0
+pull-app-chromium-main	3-fail	pulling>armed>refreshing>idle	394	/functions/v1/multiplayer-room:500	0	0
+pull-app-chromium-main	4-fail	pulling>armed>refreshing>idle	400	/functions/v1/multiplayer-room:500	0	0
+pull-app-chromium-pr	1-ok	pulling>armed>refreshing>idle	409	/functions/v1/multiplayer-room:200	0	0
+pull-app-chromium-pr	2-ok	pulling>armed>refreshing>idle	397	/functions/v1/multiplayer-room:200	0	0
+pull-app-chromium-pr	3-fail	pulling>armed>refreshing>idle	391	/functions/v1/multiplayer-room:500	0	0
+pull-app-chromium-pr	4-fail	pulling>armed>refreshing>idle	407	/functions/v1/multiplayer-room:500	0	0
+pull-app-webkit-main	1-ok	pulling>armed>refreshing>idle	403	/functions/v1/multiplayer-room:200	0	0
+pull-app-webkit-main	2-ok	pulling>armed>refreshing>idle	401	/functions/v1/multiplayer-room:200	0	0
+pull-app-webkit-main	3-fail	pulling>armed>refreshing>idle	403	/functions/v1/multiplayer-room:500	0	0
+pull-app-webkit-main	4-fail	pulling>armed>refreshing>idle	402	/functions/v1/multiplayer-room:500	0	0
+pull-app-webkit-pr	1-ok	pulling>armed>refreshing>idle	401	/functions/v1/multiplayer-room:200	0	0
+pull-app-webkit-pr	2-ok	pulling>armed>refreshing>idle	402	/functions/v1/multiplayer-room:200	0	0
+pull-app-webkit-pr	3-fail	pulling>armed>refreshing>idle	400	/functions/v1/multiplayer-room:500	0	0
+pull-app-webkit-pr	4-fail	pulling>armed>refreshing>idle	401	/functions/v1/multiplayer-room:500	0	0
+pull-lab-chromium-main	1-ok	pulling>armed>refreshing>idle	417		0	0
+pull-lab-chromium-main	2-ok	pulling>armed>refreshing>idle	404		0	0
+pull-lab-chromium-main	3-reject	pulling>armed>refreshing>idle	418		0	0
+pull-lab-chromium-main	4-reject	pulling>armed>refreshing>idle	415		0	0
+pull-lab-chromium-main	5-throw	pulling>armed>refreshing>idle	406		0	0
+pull-lab-chromium-main	6-throw	pulling>armed>refreshing>idle	426		0	0
+pull-lab-chromium-pr	1-ok	pulling>armed>refreshing>idle	407		0	0
+pull-lab-chromium-pr	2-ok	pulling>armed>refreshing>idle	429		0	0
+pull-lab-chromium-pr	3-reject	pulling>armed>refreshing>idle	420		1	0
+pull-lab-chromium-pr	4-reject	pulling>armed>refreshing>idle	430		1	0
+pull-lab-chromium-pr	5-throw	pulling>armed>refreshing>idle	401		1	0
+pull-lab-chromium-pr	6-throw	pulling>armed>refreshing>idle	409		1	0
+pull-lab-webkit-main	1-ok	pulling>armed>refreshing>idle	402		0	0
+pull-lab-webkit-main	2-ok	pulling>armed>refreshing>idle	402		0	0
+pull-lab-webkit-main	3-reject	pulling>armed>refreshing>idle	402		0	0
+pull-lab-webkit-main	4-reject	pulling>armed>refreshing>idle	401		0	0
+pull-lab-webkit-main	5-throw	pulling>armed>refreshing>idle	400		0	0
+pull-lab-webkit-main	6-throw	pulling>armed>refreshing>idle	401		0	0
+pull-lab-webkit-pr	1-ok	pulling>armed>refreshing>idle	402		0	0
+pull-lab-webkit-pr	2-ok	pulling>armed>refreshing>idle	401		0	0
+pull-lab-webkit-pr	3-reject	pulling>armed>refreshing>idle	401		1	0
+pull-lab-webkit-pr	4-reject	pulling>armed>refreshing>idle	402		1	0
+pull-lab-webkit-pr	5-throw	pulling>armed>refreshing>idle	402		1	0
+pull-lab-webkit-pr	6-throw	pulling>armed>refreshing>idle	401		1	0
+notif-desk-chromium-main	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	0	0
+notif-desk-chromium-main	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-desk-chromium-main	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	0	0
+notif-desk-chromium-pr	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	1	0
+notif-desk-chromium-pr	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-desk-chromium-pr	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	1	0
+notif-desk-webkit-main	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	0	0
+notif-desk-webkit-main	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-desk-webkit-main	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	0	0
+notif-desk-webkit-pr	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	1	0
+notif-desk-webkit-pr	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-desk-webkit-pr	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	1	0
+notif-phone-chromium-main	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	0	0
+notif-phone-chromium-main	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-phone-chromium-main	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	0	0
+notif-phone-chromium-pr	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	1	0
+notif-phone-chromium-pr	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-phone-chromium-pr	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	1	0
+notif-phone-webkit-main	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	0	0
+notif-phone-webkit-main	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-phone-webkit-main	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	0	0
+notif-phone-webkit-pr	1-open-invites-fail	pendingSkeleton=1 alert=True skeleton=0 invites=0		league_invites_list:500	1	0
+notif-phone-webkit-pr	2-focus-invites-ok	pendingSkeleton=1 alert=False skeleton=0 invites=1		league_invites_list:200	0	0
+notif-phone-webkit-pr	3-focus-invites-fail	pendingSkeleton=0 alert=True skeleton=0 invites=1		league_invites_list:500	1	0

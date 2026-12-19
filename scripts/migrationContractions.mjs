@@ -18,15 +18,20 @@ import { migrationVersion } from './migrationVersions.mjs'
 const blank = (text) => text.replace(/[^\n]/g, ' ')
 const separator = (text) => `;${' '.repeat(text.length - 1)}`
 
-// A character of a quoted name that an unquoted name can't hold (a -, a ; or a space) is written as
-// its code between two marks of the Unicode private use area, so "a-b" stays apart from a_b and from
-// "a;b". The marks count as part of a word everywhere below; a report shows each such character as _.
+// A character of a quoted name that an unquoted name can't hold (a capital letter, a -, a ; or a space)
+// is written as its code between two marks of the Unicode private use area, so "Rooms" stays apart from
+// rooms, and "a-b" from a_b and from "a;b": PostgreSQL folds an unquoted name to lower case and keeps a
+// quoted one as written. The marks count as part of a word everywhere below; a report shows a capital
+// letter in lower case and any other such character as _.
 const OPEN = '\uE000'
 const CLOSE = '\uE001'
 const WORD = String.raw`\w$${OPEN}${CLOSE}`
-const quotedName = (name) => name.replace(/[^\w$\n]/gu, (char) => `${OPEN}${char.codePointAt(0).toString(16)}${CLOSE}`)
+const quotedName = (name) => name.replace(/[^a-z0-9_$\n]/gu, (char) => `${OPEN}${char.codePointAt(0).toString(16)}${CLOSE}`)
 const WORD_CHAR = new RegExp(`[${WORD}]`)
-const shown = (object) => object.replace(new RegExp(`${OPEN}[0-9a-f]+${CLOSE}`, 'g'), '_')
+const shown = (object) => object.replace(new RegExp(`${OPEN}([0-9a-f]+)${CLOSE}`, 'g'), (_, code) => {
+  const char = String.fromCodePoint(Number.parseInt(code, 16))
+  return /^[A-Z]$/.test(char) ? char.toLowerCase() : '_'
+})
 
 // A dollar-quoted body right after DO runs when the migration runs. A function body runs only when
 // something calls the function.
@@ -86,12 +91,12 @@ function scan(sql, { plpgsql, lineComments }) {
         else if (sql[cursor] === quote) { cursor += 1; break }
         else cursor += 1
       }
-      // A quoted identifier stays, unquoted and without padding, so "public"."Profiles" still
+      // A quoted identifier stays, unquoted and without padding, so "public"."profiles" still
       // reads as public.profiles. Its other characters go through quotedName, so a ; or a space in
-      // it does not end the statement. Newlines stay, so line numbers still match. A word written
+      // it does not end the statement and "Profiles" is not profiles. Newlines stay, so line numbers still match. A word written
       // against the quote (drop table"Rooms") stays a word of its own.
       if (quote === '"') {
-        out += `${WORD_CHAR.test(out.at(-1) ?? '') ? ' ' : ''}${quotedName(sql.slice(index + 1, cursor - 1).replaceAll('""', '"').toLowerCase())}`
+        out += `${WORD_CHAR.test(out.at(-1) ?? '') ? ' ' : ''}${quotedName(sql.slice(index + 1, cursor - 1).replaceAll('""', '"'))}`
         if (WORD_CHAR.test(sql[cursor] ?? '')) out += ' '
       } else {
         out += blank(sql.slice(index, cursor))

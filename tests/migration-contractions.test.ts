@@ -215,6 +215,21 @@ describe('contractions', () => {
     expect(kinds('alter table "a-b" rename column "old name" to "new name";')).toEqual(['rename column a_b.old_name'])
   })
 
+  it('keeps a quoted name with a capital letter apart from the unquoted name, which PostgreSQL folds to lower case', () => {
+    // "Rooms" and rooms are two tables: creating one and dropping the other still drops a table.
+    expect(kinds('create table "Rooms" (id int);\ndrop table rooms;')).toEqual(['drop table rooms'])
+    expect(kinds('create table rooms (id int);\ndrop table "Rooms";')).toEqual(['drop table rooms'])
+    expect(kinds('create table Rooms (id int);\ndrop table "Rooms";')).toEqual(['drop table rooms'])
+    expect(kinds('create table "Rooms" (id int);\ndrop table "ROOMS";')).toEqual(['drop table rooms'])
+    expect(kinds('create table "public"."Rooms" (id int);\ndrop table public.rooms;')).toEqual(['drop table rooms'])
+    // The same name, as written, is the same table; an unquoted name in capitals is the lower-case one.
+    expect(kinds('create table "Rooms" (id int);\ndrop table "Rooms";')).toEqual([])
+    expect(kinds('create table "rooms" (id int);\ndrop table ROOMS;')).toEqual([])
+    expect(kinds('create table "public"."Rooms" (id int);\ndrop table "Rooms";')).toEqual([])
+    expect(kinds('create view "Totals" as select 1;\ndrop view totals;')).toEqual(['drop view totals'])
+    expect(kinds('create view "Totals" as select 1;\ndrop view "Totals";')).toEqual([])
+  })
+
   it('reads a quoted name written right against a keyword', () => {
     expect(kinds('drop table"Rooms";')).toEqual(['drop table rooms'])
     expect(kinds('alter table"public"."Profiles"drop column"Nick";')).toEqual(['drop column profiles.nick'])

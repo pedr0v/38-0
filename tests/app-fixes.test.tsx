@@ -5,12 +5,13 @@ import './dom-setup'
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { AuthValue } from '../src/authContext'
+import type { DailyClientGateResult } from '../src/dailyClientGate'
 import { encodeChallenge, makeChallenge } from '../src/engine/challenge'
 import { setLang } from '../src/i18n'
 import { closeSeason7 } from './season7'
 
 const appMocks = vi.hoisted(() => ({
-  checkDailyClientCurrent: vi.fn(async () => ({ status: 'current' as const })),
+  checkDailyClientCurrent: vi.fn<() => Promise<DailyClientGateResult>>(async () => ({ status: 'current' })),
   reloadForCurrentClientBuild: vi.fn(async () => {}),
   startDraftFlow: vi.fn(async () => {
     throw new Error('daily-attempt-persistence-failed')
@@ -75,7 +76,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...overrides,
-  }
+  } as AuthValue
 }
 
 async function renderApp(authOverrides: Partial<AuthValue> = {}) {

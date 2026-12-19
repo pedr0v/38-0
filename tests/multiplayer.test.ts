@@ -55,6 +55,7 @@ import {
   type MultiplayerAssistRow,
   type MultiplayerGroupState,
   type MultiplayerLiveFixture,
+  type MultiplayerLiveState,
   type MultiplayerPlayer,
   type MultiplayerPresenceNoticeState,
   type MultiplayerRoom,
@@ -165,6 +166,7 @@ function player(slot: number, overrides: Partial<MultiplayerPlayer> = {}): Multi
   return {
     id: `p${slot}`,
     room_id: 'room-1',
+    user_key: null,
     slot_number: slot,
     display_name: `Jogador ${slot}`,
     draft_status: 'confirmed',
@@ -895,8 +897,8 @@ describe('multiplayer rules', () => {
       liveRound = buildMultiplayerLiveRound({ ...base, current_round: currentRound, live_state: liveRound }, players)!
     }
 
-    const tableRow = liveRound.table!.find((row) => row.playerId === 'p1')!
-    const stats = multiplayerResultStatsByPlayer(players, liveRound, true).get('p1')
+    const tableRow = liveRound!.table!.find((row) => row.playerId === 'p1')!
+    const stats = multiplayerResultStatsByPlayer(players, liveRound!, true).get('p1')
 
     expect(tableRow.played).toBe(38)
     expect(stats).toMatchObject({
@@ -1074,11 +1076,11 @@ describe('multiplayer rules', () => {
       liveRound = buildMultiplayerLiveRound({ ...base, current_round: currentRound, live_state: liveRound }, players)!
     }
 
-    expect(liveRound.allHumansEliminated).toBe(true)
-    expect(liveRound.phase).toBe('league')
-    expect(liveRound.tournamentComplete).toBeUndefined()
-    expect(liveRound.championPlayerId).toBeNull()
-    expect(liveRound.bracket?.find((round) => round.label === 'Quartas')?.fixtures.every((fixture) =>
+    expect(liveRound!.allHumansEliminated).toBe(true)
+    expect(liveRound!.phase).toBe('league')
+    expect(liveRound!.tournamentComplete).toBeUndefined()
+    expect(liveRound!.championPlayerId).toBeNull()
+    expect(liveRound!.bracket?.find((round) => round.label === 'Quartas')?.fixtures.every((fixture) =>
       fixture.homeGoals == null && fixture.awayGoals == null && fixture.winnerPlayerId == null,
     )).toBe(true)
 
@@ -1092,12 +1094,12 @@ describe('multiplayer rules', () => {
       }
     }
 
-    expect(liveRound.roundNumber).toBe(31)
-    expect(liveRound.label).toBe('Final — volta')
-    expect(liveRound.phase).toBe('finished')
-    expect(liveRound.tournamentComplete).toBe(true)
-    expect(liveRound.advancingPlayerIds).toEqual([liveRound.championPlayerId])
-    expect(liveRound.championName).toBeTruthy()
+    expect(liveRound!.roundNumber).toBe(31)
+    expect(liveRound!.label).toBe('Final — volta')
+    expect(liveRound!.phase).toBe('finished')
+    expect(liveRound!.tournamentComplete).toBe(true)
+    expect(liveRound!.advancingPlayerIds).toEqual([liveRound!.championPlayerId])
+    expect(liveRound!.championName).toBeTruthy()
   })
 
   it.each([[17, 2], [25, 3], [33, 4], [41, 5]])('keeps entrant %s waiting until cup phase %s', (slot, phase) => {
@@ -1469,7 +1471,7 @@ describe('multiplayer rules', () => {
     // The top 2 of each group go through: one group winner and one runner-up per quarterfinal.
     const groups = liveRound!.groups!
     const winners = groups.map((group) => sortMultiplayerTableRows(group.table, group.playerIds)[0].playerId)
-    expect(liveRound!.advancingPlayerIds!.filter((id, index) => index % 2 === 0)).toEqual(winners)
+    expect(liveRound!.advancingPlayerIds!.filter((_id, index) => index % 2 === 0)).toEqual(winners)
 
     const labels: string[] = []
     let currentRound = 6
@@ -1491,10 +1493,10 @@ describe('multiplayer rules', () => {
     expect(nextMultiplayerRoundAvailable({ ...base, current_round: 12, live_state: liveRound }, players)).toBe(false)
 
     // The server plays the rounds from the built bundle: it must give the same tournament.
-    let serverRound: ReturnType<typeof buildAuthoritativeMultiplayerLiveRound> = null
+    let serverRound: ReturnType<typeof buildMultiplayerLiveRound> = null
     let clientRound: ReturnType<typeof buildMultiplayerLiveRound> = null
     for (let currentRound = 0; currentRound < 12; currentRound++) {
-      serverRound = buildAuthoritativeMultiplayerLiveRound({ ...base, current_round: currentRound, live_state: serverRound }, players)!
+      serverRound = buildAuthoritativeMultiplayerLiveRound({ ...base, current_round: currentRound, live_state: serverRound }, players) as MultiplayerLiveState
       clientRound = buildMultiplayerLiveRound({ ...base, current_round: currentRound, live_state: clientRound }, players)!
       expect(serverRound.label).toBe(clientRound.label)
       expect(serverRound.fixtures.map((fixture) => fixture.winnerPlayerId)).toEqual(clientRound.fixtures.map((fixture) => fixture.winnerPlayerId))
@@ -1650,7 +1652,7 @@ describe('multiplayer rules', () => {
     let liveRound: NonNullable<ReturnType<typeof buildMultiplayerLiveRound>> | null = null
 
     for (let currentRound = 0; currentRound < 3; currentRound++) {
-      const currentRoom = { ...base, current_round: currentRound, live_state: liveRound }
+      const currentRoom: MultiplayerRoom = { ...base, current_round: currentRound, live_state: liveRound }
       expect(nextMultiplayerRoundAvailable(currentRoom, players)).toBe(true)
       expect(nextMultiplayerRoundLabel(currentRoom)).toBe(`Grupos · ${currentRound + 1}ª rodada`)
       const authoritativeRound = buildAuthoritativeMultiplayerLiveRound(currentRoom, players)!
@@ -1877,8 +1879,8 @@ describe('multiplayer rules', () => {
     expect(multiplayerLiveBracketNote({ duration: 120, note: 'prorrogacao', shootout: [] }, 89, false)).toBe(null)
     expect(multiplayerLiveBracketNote({ duration: 120, note: 'prorrogacao', shootout: [] }, 90, false)).toBe(null)
     expect(multiplayerLiveBracketNote({ duration: 120, note: 'prorrogacao', shootout: [] }, 120, true)).toBe('prorrogacao')
-    expect(multiplayerLiveBracketNote({ duration: 120, note: 'penaltis', shootout: [{ team: 'home', player: 'A', scored: true }] }, 119, false)).toBe(null)
-    expect(multiplayerLiveBracketNote({ duration: 120, note: 'penaltis', shootout: [{ team: 'home', player: 'A', scored: true }] }, 120, false)).toBe('penaltis')
+    expect(multiplayerLiveBracketNote({ duration: 120, note: 'penaltis', shootout: [{ team: 'home', taker: 'A', scored: true }] }, 119, false)).toBe(null)
+    expect(multiplayerLiveBracketNote({ duration: 120, note: 'penaltis', shootout: [{ team: 'home', taker: 'A', scored: true }] }, 120, false)).toBe('penaltis')
   })
 
   it('uses extra time and real shootouts for drawn World Cup knockout games', () => {
@@ -1896,13 +1898,13 @@ describe('multiplayer rules', () => {
     expect(drawnFixture?.regularHomeGoals).toBe(drawnFixture?.regularAwayGoals)
     expect(drawnFixture?.events.every((e) => e.minute >= 1 && e.minute <= 120)).toBe(true)
     if (drawnFixture?.homeGoals === drawnFixture?.awayGoals) {
-      expect(drawnFixture.penaltyHomeGoals).not.toBeNull()
-      expect(drawnFixture.penaltyAwayGoals).not.toBeNull()
-      expect(drawnFixture.note).toBe('penaltis')
-      expect(drawnFixture.winnerPlayerId).toBeTruthy()
-      expect(drawnFixture.shootout?.length).toBeGreaterThan(0)
-      expect(drawnFixture.shootout?.every((kick) => kick.taker && (kick.team === 'home' || kick.team === 'away'))).toBe(true)
-      expect(drawnFixture.broadcastDuration).toBeGreaterThan(drawnFixture.duration ?? 90)
+      expect(drawnFixture!.penaltyHomeGoals).not.toBeNull()
+      expect(drawnFixture!.penaltyAwayGoals).not.toBeNull()
+      expect(drawnFixture!.note).toBe('penaltis')
+      expect(drawnFixture!.winnerPlayerId).toBeTruthy()
+      expect(drawnFixture!.shootout?.length).toBeGreaterThan(0)
+      expect(drawnFixture!.shootout?.every((kick) => kick.taker && (kick.team === 'home' || kick.team === 'away'))).toBe(true)
+      expect(drawnFixture!.broadcastDuration).toBeGreaterThan(drawnFixture!.duration ?? 90)
     } else {
       expect(drawnFixture?.note).toBe('prorrogacao')
       expect((drawnFixture?.extraHomeGoals ?? 0) + (drawnFixture?.extraAwayGoals ?? 0)).toBeGreaterThan(0)

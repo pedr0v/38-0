@@ -39,6 +39,7 @@ import {
 } from '../src/engine/daily'
 import type { GameConfig } from '../src/screens/Home'
 import type { DraftState } from '../src/engine/draft'
+import type { DailyChallengeTrace } from '../src/engine/dailyReplay'
 import { FORMATIONS } from '../src/engine/formations'
 import { mulberry32, rngState } from '../src/engine/rng'
 import type { SeasonState } from '../src/engine/season'
@@ -145,7 +146,7 @@ function AutosaveHarness({
 // A campaign without a manager, drafted in 5-4-1: its eleven is laid out in the formation's slots.
 const F541 = FORMATIONS.find((formation) => formation.id === '5-4-1')!
 const xi541 = F541.slots.map((slot, index) => ({ pos: slot.pos, name: `Player ${index}`, overall: 80 }))
-const trace541 = { v: 1 as const, f: '5-4-1', s: 'balanced' as const, a: 1, d: [['p', 0, 10] as const] }
+const trace541: DailyChallengeTrace = { v: 1, f: '5-4-1', s: 'balanced', a: 1, d: [['p', 0, 10]] }
 
 function FanAutosaveHarness({ screenFormationId }: { screenFormationId: string }) {
   useSeasonAutosave({
@@ -391,9 +392,9 @@ describe('persisted payload validation', () => {
   })
 
   it('checkpoints Daily trace and RNG state so a reload continues the verified stream', () => {
-    const trace = {
-      v: 1 as const, f: '4-3-3', s: 'balanced' as const, a: 1,
-      d: [['p', 0, 0] as const], w: [['p', 0, 0] as const],
+    const trace: DailyChallengeTrace = {
+      v: 1, f: '4-3-3', s: 'balanced', a: 1,
+      d: [['p', 0, 0]], w: [['p', 0, 0]],
     }
     const rng = mulberry32(38)
     rng()
@@ -538,10 +539,10 @@ describe('persisted payload validation', () => {
   it('keeps a Daily save and a Daily draft in progress whose trace has moves of a signed player', () => {
     // "Drag to swap" writes ['s', fromSlot, toSlot] to the trace of the draft (`d`) and of the World
     // Cup call-up (`w`). A check that did not know the op would drop the run on the next load.
-    const trace = {
-      v: 1 as const, f: '4-3-3', s: 'balanced' as const, a: 1,
-      d: [['p', 0, 2] as const, ['s', 2, 3] as const, ['r'] as const, ['s', 3, 10] as const],
-      w: [['p', 0, 0] as const, ['s', 0, 10] as const],
+    const trace: DailyChallengeTrace = {
+      v: 1, f: '4-3-3', s: 'balanced', a: 1,
+      d: [['p', 0, 2], ['s', 2, 3], ['r'], ['s', 3, 10]],
+      w: [['p', 0, 0], ['s', 0, 10]],
     }
     const save: SaveData = {
       config: dailySeasonConfig(5), season: autosaveSeason, picks: [], userXI: savedXI, userTeam: savedTeam,
@@ -643,7 +644,7 @@ describe('persisted payload validation', () => {
 
   it('requires complete draft indices and bounded Daily trace operations', () => {
     const config = { ...dailySeasonConfig(5), manager: false }
-    const trace = { v: 1 as const, f: '4-3-3', s: 'balanced' as const, d: [['p', 0, 0] as const] }
+    const trace: DailyChallengeTrace = { v: 1, f: '4-3-3', s: 'balanced', d: [['p', 0, 0]] }
     expect(saveDraftSnapshot({ config, draft: validDraft, rosterDraft: null, dailyTrace: trace })).toBe(true)
     expect(loadDraftSnapshot()?.draft?.potPos).toEqual([0])
 

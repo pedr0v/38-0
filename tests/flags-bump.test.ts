@@ -77,7 +77,7 @@ describe('flags:bump', () => {
     const read = readStored(run, 'production')
     expect(read).toEqual({ ok: true, stored: null })
     expect(calls).toEqual([kvArgs('get', 'production', ['--text']), kvListArgs('production')])
-    expect(bumpPlan({ args: ['--env', 'production'], stored: read.ok ? read.stored : undefined, flagKeys, now: NOW }))
+    expect(bumpPlan({ args: ['--env', 'production'], stored: read.ok && 'stored' in read ? read.stored : undefined, flagKeys, now: NOW }))
       .toEqual({ ok: true, target: 'production', value: { epoch: SECONDS, off: [] } })
   })
 

@@ -823,7 +823,7 @@ describe('a room in the app shell', () => {
       players: base.players.map((player) => player.id === 'p2' ? { ...player, user_key: rivalKey } : player),
     }
     await enterRoom(before, true)
-    act(() => { room.handlers?.onChat?.([{ ...chatMessage('m1', 'written before the reset'), author_user_key: rivalKey }], false) })
+    act(() => { room.handlers?.onChat?.([{ ...chatMessage('m1', 'written before the reset'), author_user_key: rivalKey } as MultiplayerChatMessage], false) })
     await waitFor(() => expect(chatBarText().textContent).toBe('Rival written before the reset'))
 
     act(() => {

@@ -114,7 +114,7 @@ function runtimeOf(room: Room) {
   return { db, storage, statements, logs, runtime: open(), open }
 }
 
-function cmd(who: Who, id: string, op: string, args: Record<string, unknown>): RoomInput {
+function cmd(who: Who, id: string, op: string, args: object): RoomInput {
   return { type: 'cmd', actor: actor(who), id, op, args } as RoomInput
 }
 
@@ -445,7 +445,7 @@ function comesBack(runtime: RoomRuntime, at: number, times = 3): void {
 
 // Chat from the three seats, each within its rate and all of it before the lobby starts on its
 // own, until the room refuses a line. Returns the time of the last line.
-function chatUntilRefused(stored: ReturnType<typeof storedOverBudget>, runtime: RoomRuntime): number {
+function chatUntilRefused(runtime: RoomRuntime): number {
   let at = T0
   for (let index = 0; index < 100; index += 1) {
     at += 1700
@@ -467,7 +467,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
     const room = lobbyOfThree()
     const stored = storedOverBudget(room, 4096)
     let runtime = stored.open()
-    const chatted = chatUntilRefused(stored, runtime)
+    const chatted = chatUntilRefused(runtime)
     const opened = roomOverBudgetCeiling(stored.over)
     expect(runtime.state()).toMatchObject({ status: 'lobby' })
     expect(chatted).toBeLessThan(T0 + ROOM_LOBBY_TIMEOUT_MS)
@@ -631,7 +631,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
     stored.db.exec(`update room_ceiling set bytes = ${outsideLog(stored.over)}`)
     const runtime = stored.open()
     const at = T0 + 2000
-    const refusedOps: [Who, string, Record<string, unknown>][] = [
+    const refusedOps: [Who, string, object][] = [
       ['ana', 'chat_send', { clientMessageId: 'msg-held-01', body: 'oi' }],
       ['ana', 'presence', { idle: true }],
       ['ana', 'set_speed', { speed: 'fast' }],
@@ -666,7 +666,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
     const room = lobbyOfThree()
     const stored = storedOverBudget(room, 4096)
     let runtime = stored.open()
-    let at = chatUntilRefused(stored, runtime)
+    let at = chatUntilRefused(runtime)
     const ceiling = roomOverBudgetCeiling(stored.over)
     let kept = 0
     let peak = 0
@@ -709,7 +709,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
     let sent = 0
     // Accepted, and it changes nothing of the game: answered as the reducer answers it, with
     // nothing stored (the state, the ceiling) and not a log line.
-    const nothing = (who: Who, op: string, args: Record<string, unknown>, result: Record<string, unknown>) => {
+    const nothing = (who: Who, op: string, args: object, result: Record<string, unknown>) => {
       const before = runtime.state()!
       const ceiling = stored.storedCeiling()
       const lines = stored.logs.length
@@ -722,7 +722,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
       expect(stored.logs).toHaveLength(lines)
     }
     // A step of the game: stored with its record, past the ceiling, which keeps the reserve over it.
-    const step = (who: Who, op: string, args: Record<string, unknown>) => {
+    const step = (who: Who, op: string, args: object) => {
       const id = gameId(2000 + (sent += 1))
       const out = runtime.input(cmd(who, id, op, args), now)
       expect([op, args, out.committed, out.error]).toEqual([op, args, true, null])
@@ -731,7 +731,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
       expect(stored.storedCeiling()[0]).toBeGreaterThanOrEqual(outsideLog(runtime.state()) + ROOM_OVER_BUDGET_COMMAND_RESERVE_BYTES)
     }
     // A command the room refuses is held as before.
-    const refused = (who: Who, op: string, args: Record<string, unknown>) => {
+    const refused = (who: Who, op: string, args: object) => {
       const before = runtime.state()
       const out = runtime.input(cmd(who, gameId(2000 + (sent += 1)), op, args), now)
       expect([op, out.committed, out.error]).toEqual([op, false, 'room-storage-full'])
@@ -908,7 +908,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
     expect(classOf({ type: 'chat_ban', userId: U.ana, ban: null })).toBe('other')
     // What mp-api says the roles and bans of accounts are reaches a full room too.
     expect(classOf({ type: 'account_auth', accounts: [{ userId: U.ana, isAdmin: false, isModerator: false, chatBan: { until: null } }], at: T0 + 500 })).toBe('game')
-    const lobby: [Who, string, Record<string, unknown>, string][] = [
+    const lobby: [Who, string, object, string][] = [
       ['creator', 'start_draft', {}, 'game'],
       // Not the host; not drafting yet.
       ['ana', 'start_draft', {}, 'command'],
@@ -967,7 +967,7 @@ describe('room runtime: the game goes on past the budget and the ceiling', () =>
     expect(roomGameStep({ type: 'alarm' }, drafting, out, at, deps)).toBe(false)
 
     // The commands the room accepts and that change nothing, in each status of the game.
-    const ops = (who: Who, state: RoomState, at: number, list: [string, Record<string, unknown>, Record<string, unknown>][]) => {
+    const ops = (who: Who, state: RoomState, at: number, list: [string, object, Record<string, unknown>][]) => {
       for (const [op, args, result] of list) {
         const answer = reduceRoom(state, cmd(who, gameId(310), op, args), at, room.h.deps)
         expect([state.status, op, args, answer.acks, roomInputBudget(cmd(who, gameId(310), op, args), state, answer, at, room.h.deps)]).toEqual([state.status, op, args, [{ socketId: `socket-${who}`, id: gameId(310), ok: true, result }], 'command'])
@@ -2295,7 +2295,7 @@ describe('room runtime: a ticket opens one socket', () => {
     const room = lobbyOfThree()
     const stored = storedOverBudget(room, 4096)
     const runtime = stored.open()
-    const chatted = chatUntilRefused(stored, runtime)
+    const chatted = chatUntilRefused(runtime)
     // Bia drops a second before the lobby's time. It passes, the alarm has not run, and she comes
     // back with a ticket.
     const now = runtime.state()!.lobbyReadyAt! + ROOM_LOBBY_TIMEOUT_MS

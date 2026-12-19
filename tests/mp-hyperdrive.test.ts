@@ -58,7 +58,7 @@ describe('mp:hyperdrive plan', () => {
       ],
     })
     const pooler = hyperdrivePlan({ args: ['--env', 'production', '--role', 'writer', '--host', 'aws-0-sa-east-1.pooler.supabase.com', '--user', 'mp_api_writer.projectref', '--password-file', '/x/y'] })
-    expect(pooler.ok && pooler.command.slice(2, 3).concat(pooler.command.slice(-1))).toEqual(['mp-api-writer-production', 'mp_api_writer.projectref'])
+    expect(pooler.ok && pooler.command!.slice(2, 3).concat(pooler.command!.slice(-1))).toEqual(['mp-api-writer-production', 'mp_api_writer.projectref'])
     expect(hyperdrivePlan({ args: [...base, '--role', 'reader'] })).toEqual(hyperdrivePlan({ args: base }))
     // A role takes its own user only, and only the two roles exist.
     expect(hyperdrivePlan({ args: [...base, '--role', 'writer', '--user', 'mp_api_reader'] })).toEqual({

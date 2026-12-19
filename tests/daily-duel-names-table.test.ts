@@ -39,6 +39,7 @@ import {
 } from '../src/engine/daily'
 import { isCupMode } from '../src/engine/sim'
 import { computeDailyDuelNamesTable, dailyDuelNamesTable } from '../vite.daily-duel-names'
+import { ENGINE_VERSION } from '../src/engine/engineVersion'
 
 const ROOT = resolve(__dirname, '..')
 const HOUR = 3_600_000
@@ -50,7 +51,7 @@ const BUILD_NOW = Date.UTC(2026, 10, 18, 18, 30, 0)
 // to give this same answer for the day, whatever the build does to get it.
 async function resolvedAtRuntime(challenge: DailyChallenge | null, slot: 'main' | 'extra'): Promise<[string, string] | null> {
   if (!challenge?.duel || challenge.duel.scheduled) return null
-  const squads = await loadPool(challenge.duel.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode))
+  const squads = await loadPool(challenge.duel.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode), ENGINE_VERSION)
   const duel = slot === 'extra'
     ? resolveDailyExtraDuel(challenge.dayIndex, squads)
     : resolveDailyDuel(challenge.dayIndex, squads)

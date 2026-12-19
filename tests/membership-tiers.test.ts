@@ -39,7 +39,7 @@ import { getLang, LANGS, setLang } from '../src/i18n'
 import nativeStoreProducts from '../src/nativeStoreProducts.json'
 
 // The shared GA4 helper reads Deno secrets. Without them it returns before any network call.
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
 const rootDir = resolve(__dirname, '..')
 const read = (path: string) => readFileSync(resolve(rootDir, path), 'utf8')

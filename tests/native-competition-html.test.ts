@@ -68,7 +68,7 @@ describe('native competition HTML branding', () => {
     const transform = plugin.transformIndexHtml
     expect(typeof transform).toBe('function')
     if (typeof transform !== 'function') throw new Error('missing transformIndexHtml hook')
-    expect(transform.call(plugin, sourceIndex, { path: '/', filename: 'index.html', server: undefined })).toBe(sourceIndex)
+    expect(transform.call(plugin as unknown as ThisParameterType<typeof transform>, sourceIndex, { path: '/', filename: 'index.html', server: undefined })).toBe(sourceIndex)
   })
 
   it('promotes the App Store app on the website but not inside the app', () => {

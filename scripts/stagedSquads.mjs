@@ -159,6 +159,7 @@ export function identityKey(name) {
  * `otherCopies` are the player lists of the other copies of the id that stay live (an english id
  * that is also in the champions module): as in that test, a name held by any copy is held.
  * Returns one message per reference, in the order homonyms, aliases of the squad, aliases to it.
+ * @param {{ id: string, players: { name: string }[], otherCopies?: { name: string }[][], homonyms?: object, aliases?: object }} input
  */
 export function findStaleIdentityRefs({ id, players, otherCopies = [], homonyms = {}, aliases = {} }) {
   const held = new Set()
@@ -935,6 +936,9 @@ export function formatProblems(problems) {
     .join('\n')
 }
 
+/**
+ * @param {{ problems: *, identityRefs?: *[], pools: *, active: * }} report
+ */
 export function formatSummary({ problems, identityRefs = [], pools, active }) {
   const squads = pools.reduce((total, pool) => total + pool.squads, 0)
   const replacements = pools.reduce((total, pool) => total + pool.replacements, 0)

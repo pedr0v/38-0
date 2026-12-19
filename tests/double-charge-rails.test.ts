@@ -184,7 +184,7 @@ function memoryDb(seed: { profile?: Row; attempts?: Row[] } = {}) {
     const from = Math.max(Date.now(), Date.parse(String(clock ?? '')) || 0)
     return new Date(from + seconds * 1000).toISOString()
   }
-  const rpc = vi.fn(async (name: string, args: Row = {}) => {
+  const rpc = vi.fn(async (name: string, args: Row = {}): Promise<{ data: unknown; error: unknown }> => {
     if (name === 'grant_asaas_payment') {
       const key = `asaas:${args.p_payment_id}`
       if (grants.has(key)) return { data: false, error: null }

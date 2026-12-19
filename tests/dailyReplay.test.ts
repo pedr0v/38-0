@@ -38,6 +38,7 @@ import {
   xiFromDraft,
   type DailyReplayScore,
   type DailyReplayScoreRow,
+  type ReplayPoolGroup,
   type ReplayPoolSource,
 } from '../src/engine/dailyReplay'
 import {
@@ -88,7 +89,7 @@ const ROLLOVER_MS = 3 * 3_600_000
 
 const clientReplayPools: ReplayPoolSource = {
   pool(league, isCup) {
-    const pool = getPool(league, isCup)
+    const pool = getPool(league, isCup, ENGINE_VERSION)
     if (pool.length === 0) throw new MissingReplayPool(replayPoolKey(league, isCup))
     return pool
   },
@@ -106,40 +107,46 @@ function challengeDateIso(dayIndex: number): string {
   return new Date(dayIndex * DAY_MS + ROLLOVER_MS).toISOString().slice(0, 10)
 }
 
+// The replay pool group of a Daily group; a group with no replay pool fails here instead of in the lookup.
+function replayPoolGroup(group: string): ReplayPoolGroup {
+  if (!Object.hasOwn(REPLAY_POOL_CONFIGS, group)) throw new Error(`no replay pool for group ${group}`)
+  return group as ReplayPoolGroup
+}
+
 async function loadChallengePool(challenge: DailyChallenge) {
   if (challenge.league === 'champions') {
-    await loadChampionsPool()
-    return getChampionsPool()
+    await loadChampionsPool(ENGINE_VERSION)
+    return getChampionsPool(ENGINE_VERSION)
   }
   // Season drafts from the league BASE pool even though isCupMode('season') is true — the cup
   // pool only supplies mid-season domestic-cup opponents (see getDraftPoolForConfig in gameFlow).
   const isCup = challenge.mode === 'season' ? false : isCupMode(challenge.mode)
-  await loadPool(challenge.league, isCup)
-  return getPool(challenge.league, isCup)
+  await loadPool(challenge.league, isCup, ENGINE_VERSION)
+  return getPool(challenge.league, isCup, ENGINE_VERSION)
 }
 
 // The exact pool groups that scripts/build-engine-bundle.mjs ships in season.json.
 async function seasonServerPools(): Promise<ReplayPoolData> {
   await Promise.all([
-    loadPool('brasileirao', false),
-    loadPool('brasileirao', true),
-    loadPool('english', false),
-    loadPool('english', true),
-    loadPool('libertadores', false),
-    loadPool('wc2026', false),
-    loadChampionsPool(),
+    loadPool('brasileirao', false, ENGINE_VERSION),
+    loadPool('brasileirao', true, ENGINE_VERSION),
+    loadPool('english', false, ENGINE_VERSION),
+    loadPool('english', true, ENGINE_VERSION),
+    loadPool('libertadores', false, ENGINE_VERSION),
+    loadPool('wc2026', false, ENGINE_VERSION),
+    loadChampionsPool(ENGINE_VERSION),
   ])
   return {
     engineVersion: ENGINE_VERSION,
     pool: 'season',
     pools: {
-      'brasileirao:base': getPool('brasileirao', false),
-      'brasileirao:cup': getPool('brasileirao', true),
-      'english:base': getPool('english', false),
-      'english:cup': getPool('english', true),
-      'champions:base': getChampionsPool(),
-      'libertadores:base': getPool('libertadores', false),
-      'wc2026:base': getPool('wc2026', false),
+      'brasileirao:base': getPool('brasileirao', false, ENGINE_VERSION),
+      'brasileirao:cup': getPool('brasileirao', true, ENGINE_VERSION),
+      'english:base': getPool('english', false, ENGINE_VERSION),
+      'english:cup': getPool('english', true, ENGINE_VERSION),
+      'champions:base': getChampionsPool(ENGINE_VERSION),
+      'libertadores:base': getPool('libertadores', false, ENGINE_VERSION),
+      'wc2026:base': getPool('wc2026', false, ENGINE_VERSION),
     },
   }
 }
@@ -904,11 +911,11 @@ describe('October calendar replay parity', () => {
         const row = rowFor(challenge, score, side, dailySlot)
         const options = { paidEntitled: cfg.paid ?? false }
         expect(await verifyDailyChallengeReplay(row, trace, options)).toEqual({ status: 'match', score })
-        const group = challenge.league === 'brasileirao2026' ? 'multi-brasileirao2026' : challenge.group
+        const group = replayPoolGroup(challenge.league === 'brasileirao2026' ? 'multi-brasileirao2026' : challenge.group)
         const snapshot: ReplayPoolData = { engineVersion: ENGINE_VERSION, pool: group, pools: {} }
         for (const req of requiredPoolsForGroup(group)) {
-          await loadPool(req.league, req.isCup)
-          snapshot.pools[replayPoolKey(req.league, req.isCup)] = getPool(req.league, req.isCup)
+          await loadPool(req.league, req.isCup, ENGINE_VERSION)
+          snapshot.pools[replayPoolKey(req.league, req.isCup)] = getPool(req.league, req.isCup, ENGINE_VERSION)
         }
         const productionPath = process.env.CALENDAR_REPLAY_POOLS
         const serverPool = productionPath
@@ -976,9 +983,9 @@ describe('moves of a signed player in a Daily trace', () => {
 
   async function serverPoolsFor(challenge: DailyChallenge): Promise<ReplayPoolData> {
     const snapshot: ReplayPoolData = { engineVersion: ENGINE_VERSION, pool: challenge.group, pools: {} }
-    for (const req of requiredPoolsForGroup(challenge.group)) {
-      await loadPool(req.league, req.isCup)
-      snapshot.pools[replayPoolKey(req.league, req.isCup)] = getPool(req.league, req.isCup)
+    for (const req of requiredPoolsForGroup(replayPoolGroup(challenge.group))) {
+      await loadPool(req.league, req.isCup, ENGINE_VERSION)
+      snapshot.pools[replayPoolKey(req.league, req.isCup)] = getPool(req.league, req.isCup, ENGINE_VERSION)
     }
     return snapshot
   }

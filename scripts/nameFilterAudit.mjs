@@ -9,6 +9,8 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
  * One page of the accounts that hold a nickname or a club text, in id order. `recent` is true for
  * an account with a room result or a Daily Challenge score in the last 30 days: the names other
  * players still meet. One read-only statement.
+ * @param {string | null} [afterId]
+ * @param {number} [limit]
  */
 export function nameFilterAuditSql(afterId = null, limit = NAME_FILTER_AUDIT_PAGE) {
   if (afterId != null && !UUID.test(afterId)) throw new Error(`not an account id: ${afterId}`)
@@ -90,6 +92,7 @@ export function auditNames(rows, filter, profanity) {
   // A room already shows "Jogador" for a nickname the display-name filter refuses.
   const nickname = { hiddenInRooms: 0, hiddenInRoomsRecent: 0, newWithThisFilter: 0, newWithThisFilterRecent: 0 }
   const terms = new Map()
+  /** @type {{ id: string, field: string, text: string, recent: boolean, hiddenInRooms: boolean, terms: string[] }[]} */
   const refusedRows = []
   let defaultNicknames = 0
   let accounts = 0

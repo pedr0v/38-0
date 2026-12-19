@@ -126,7 +126,7 @@ const settle = () => new Promise((resolve) => setTimeout(resolve, 50))
 
 beforeEach(() => {
   for (const key of Object.keys(env)) delete env[key]
-  ;(globalThis as typeof globalThis & { Deno?: DenoShim }).Deno = { env: { get: (name) => env[name] } }
+  ;(globalThis as { Deno?: DenoShim }).Deno = { env: { get: (name) => env[name] } }
   vi.spyOn(console, 'warn').mockImplementation(() => {})
 })
 

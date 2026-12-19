@@ -1,0 +1,96 @@
+// tests/ is checked in three projects: this one (the DOM tests), tsconfig.tests-workers.json (the tests
+// that reach workers/ and need the Workers types) and tsconfig.tests-rooms.json (the ones that reach
+// workers/mp-rooms/src/roomDeps.ts, which only type-checks without allowJs). A new test that reaches
+// workers/ moves to one of the other two.
+{
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tests.tsbuildinfo",
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node",
+      "vite/client"
+    ],
+    "target": "es2023",
+    "module": "esnext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "checkJs": false,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "https://esm.sh/@supabase/supabase-js@2.108.2": [
+        "./node_modules/@supabase/supabase-js"
+      ],
+      "https://deno.land/x/postgresjs@v3.4.7/mod.js": [
+        "./node_modules/postgres"
+      ]
+    }
+  },
+  "include": [
+    "tests",
+    "src/vite-env.d.ts"
+  ],
+  "exclude": [
+    "tests/deno",
+    "tests/americas-historical-candidate.test.ts",
+    "tests/billing-region.test.ts",
+    "tests/cloudflare-assets.test.ts",
+    "tests/desktop-shell-first-paint.test.tsx",
+    "tests/eslint-local-plugin.test.ts",
+    "tests/fixtures/mp-room-workerd/index.ts",
+    "tests/flags-bump.test.ts",
+    "tests/mp-api-chat.test.ts",
+    "tests/mp-api-client-flags.test.ts",
+    "tests/mp-api-create.test.ts",
+    "tests/mp-api-deletions.test.ts",
+    "tests/mp-api-effects.test.ts",
+    "tests/mp-api-gifts.test.ts",
+    "tests/mp-api-name-reset.test.ts",
+    "tests/mp-api-read.test.ts",
+    "tests/mp-api-room-lists.test.ts",
+    "tests/mp-api-rooms.test.ts",
+    "tests/mp-api-settlement.test.ts",
+    "tests/mp-api.test.ts",
+    "tests/mp-core-room-rounds.test.ts",
+    "tests/mp-core-room-store.test.ts",
+    "tests/mp-room-auto-drafts.test.ts",
+    "tests/mp-room-confirm-draft.test.ts",
+    "tests/mp-room-do-load.test.ts",
+    "tests/mp-room-engine-rounds.test.ts",
+    "tests/mp-room-full-league.test.ts",
+    "tests/mp-room-pools.test.ts",
+    "tests/mp-room-runtime.test.ts",
+    "tests/mp-room-socket.test.ts",
+    "tests/mp-room-sockets.test.ts",
+    "tests/mp-room-storage.test.ts",
+    "tests/mp-room-transport.test.ts",
+    "tests/mp-workers-deploy.test.ts",
+    "tests/mp-workers-runtime.test.ts",
+    "tests/mpRoomFull.ts",
+    "tests/mpRoomPools.ts",
+    "tests/mpRoomWire.ts",
+    "tests/multiplayer-do-chat-removed.test.tsx",
+    "tests/multiplayer-quick-play-e-room.test.ts",
+    "tests/multiplayer-quick-play-room.test.ts",
+    "tests/multiplayer-zone-table.test.tsx",
+    "tests/nativeIngestCors.test.ts",
+    "tests/posthog.test.ts",
+    "tests/share-link-edge.test.ts",
+    "tests/share-links.test.ts",
+    "tests/site-content.test.ts",
+    "tests/smoke-dist-network.test.ts"
+  ]
+}

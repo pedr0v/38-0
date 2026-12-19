@@ -56,6 +56,11 @@ const initial = () => createCareer({
   createdAt: '2026-12-03T00:00:00.000Z',
 })
 
+// A catalog squad of these tests: the career never reads the fields the helper fills in.
+function catalogSquad(squad: Pick<Squad, 'id' | 'club' | 'year' | 'players'>): Squad {
+  return { shortName: squad.club, title: 'Teste', titleType: 'guest', colors: { primary: '#000000', secondary: '#ffffff' }, curiosity: 'Teste', ...squad }
+}
+
 describe('career foundation', () => {
   const storage = new Map<string, string>()
 
@@ -363,18 +368,16 @@ describe('career foundation', () => {
       overall: 68,
       squadId: `owned-${i}`,
     })))
-    const catalogSquads: Squad[] = [{
+    const catalogSquads: Squad[] = [catalogSquad({
       id: '2001-market-fc',
       club: 'Market FC',
       year: 2001,
-      tier: 'elite',
-      blurb: { pt: 'Teste', en: 'Test', es: 'Prueba' },
       players: [
-        { name: 'Squad Player 0', pos: ['GOL'], overall: 75, facts: {} },
-        { name: 'Market Star', pos: ['CA'], overall: 74, facts: {} },
-        { name: 'Market Mid', pos: ['MEI'], overall: 70, facts: {} },
+        { name: 'Squad Player 0', pos: ['GOL'], overall: 75, facts: { role: 'reserva' } },
+        { name: 'Market Star', pos: ['CA'], overall: 74, facts: { role: 'reserva' } },
+        { name: 'Market Mid', pos: ['MEI'], overall: 70, facts: { role: 'reserva' } },
       ],
-    }]
+    })]
     const base = { ...initial(), squad: squad11 }
     const offers = generateCareerMarketOffers(base, catalogSquads, 4)
     expect(offers).toHaveLength(2)
@@ -418,18 +421,16 @@ describe('career foundation', () => {
       overall: 68,
       squadId: `owned-${i}`,
     })))
-    const catalogSquads: Squad[] = [{
+    const catalogSquads: Squad[] = [catalogSquad({
       id: '2001-market-fc',
       club: 'Market FC',
       year: 2001,
-      tier: 'elite',
-      blurb: { pt: 'Teste', en: 'Test', es: 'Prueba' },
       players: [
-        { name: 'Market Star', pos: ['CA'], overall: 74, facts: {} },
-        { name: 'Market Mid', pos: ['MEI'], overall: 70, facts: {} },
-        { name: 'Market Wing', pos: ['PD'], overall: 72, facts: {} },
+        { name: 'Market Star', pos: ['CA'], overall: 74, facts: { role: 'reserva' } },
+        { name: 'Market Mid', pos: ['MEI'], overall: 70, facts: { role: 'reserva' } },
+        { name: 'Market Wing', pos: ['PD'], overall: 72, facts: { role: 'reserva' } },
       ],
-    }]
+    })]
     const base = { ...initial(), squad: squad22 }
     const offers = generateCareerMarketOffers(base, catalogSquads, 4)
     expect(offers).toHaveLength(3)
@@ -507,18 +508,16 @@ describe('career foundation', () => {
     ])
 
     // Market guarantees free-agent options when squad is below 11
-    const catalogSquads: Squad[] = [{
+    const catalogSquads: Squad[] = [catalogSquad({
       id: '2002-free-fc',
       club: 'Free FC',
       year: 2002,
-      tier: 'elite',
-      blurb: { pt: 'Teste', en: 'Test', es: 'Prueba' },
       players: [
-        { name: 'Free Keeper', pos: ['GOL'], overall: 68, facts: {} },
-        { name: 'Free Striker', pos: ['CA'], overall: 69, facts: {} },
-        { name: 'Paid Mid', pos: ['MEI'], overall: 75, facts: {} },
+        { name: 'Free Keeper', pos: ['GOL'], overall: 68, facts: { role: 'reserva' } },
+        { name: 'Free Striker', pos: ['CA'], overall: 69, facts: { role: 'reserva' } },
+        { name: 'Paid Mid', pos: ['MEI'], overall: 75, facts: { role: 'reserva' } },
       ],
-    }]
+    })]
     const offers = generateCareerMarketOffers(finished, catalogSquads, 3)
     expect(offers.filter((entry) => entry.fee === 0).length).toBeGreaterThanOrEqual(2)
     expect(saveCareer(finished, null)).toBe(true)
@@ -536,7 +535,7 @@ describe('career foundation', () => {
     const initialAges = squad22.map((player) => player.age)
 
     // Start in Serie B (e.g. Coritiba or any tier B club, or explicit division B)
-    let state = { ...initial(), division: 'B' as const, finances: initialCareerFinances('flamengo', 'B'), squad: squad22 }
+    let state: CareerState = { ...initial(), division: 'B' as const, finances: initialCareerFinances('flamengo', 'B'), squad: squad22 }
     const plan = [
       { position: 2, outcome: 'eliminated' as const, expectedDiv: 'A' as const, expectedMove: 'promoted' as const },
       { position: 10, outcome: 'eliminated' as const, expectedDiv: 'A' as const, expectedMove: undefined },
@@ -592,7 +591,7 @@ describe('career foundation', () => {
       squadId: `kid-${i}`,
     }))).map((player) => ({ ...player, age: 19, overall: 64, potential: 78 }))
 
-    let state = {
+    let state: CareerState = {
       ...initial(),
       squad: youngSquad,
       training: { focus: 'attack' as const, intensity: 'intense' as const },
@@ -622,18 +621,16 @@ describe('career foundation', () => {
       squadId: `board-${i}`,
     }))).map((player) => ({ ...player, age: 23, contractYears: 4 }))
 
-    const catalogSquads: Squad[] = [{
+    const catalogSquads: Squad[] = [catalogSquad({
       id: '2005-scout-fc',
       club: 'Scout FC',
       year: 2005,
-      tier: 'elite',
-      blurb: { pt: 'Teste', en: 'Test', es: 'Prueba' },
       players: [
-        { name: 'Scout Striker', pos: ['CA'], overall: 78, facts: {} },
-        { name: 'Scout Winger', pos: ['PD'], overall: 75, facts: {} },
-        { name: 'Scout Keeper', pos: ['GOL'], overall: 74, facts: {} },
+        { name: 'Scout Striker', pos: ['CA'], overall: 78, facts: { role: 'reserva' } },
+        { name: 'Scout Winger', pos: ['PD'], overall: 75, facts: { role: 'reserva' } },
+        { name: 'Scout Keeper', pos: ['GOL'], overall: 74, facts: { role: 'reserva' } },
       ],
-    }]
+    })]
 
     const base = { ...initial(), squad: squad22 }
     const scouted = runCareerScoutMission(base, catalogSquads, 'ATT')!
@@ -754,17 +751,15 @@ describe('career foundation', () => {
   })
 
   it('runs a 22-player free-choice draft without positional locks and penalizes improvised lineups', () => {
-    const pool: Squad[] = Array.from({ length: 8 }, (_, sIdx) => ({
+    const pool: Squad[] = Array.from({ length: 8 }, (_, sIdx) => catalogSquad({
       id: `200${sIdx}-draft-fc`,
       club: `Draft FC ${sIdx}`,
       year: 2000 + sIdx,
-      tier: sIdx < 2 ? 'elite' : 'strong',
-      blurb: { pt: 'Teste', en: 'Test', es: 'Prueba' },
       players: Array.from({ length: 12 }, (__, pIdx) => ({
         name: `Candidate ${sIdx}-${pIdx}`,
         pos: [pIdx === 0 ? 'GOL' : pIdx < 4 ? 'ZAG' : pIdx < 8 ? 'MEI' : 'CA'],
         overall: 66 + ((sIdx + pIdx) % 16),
-        facts: {},
+        facts: { role: 'reserva' },
       })),
     }))
 
@@ -812,20 +807,18 @@ describe('career foundation', () => {
       contractYears: i === 15 ? 1 : 3,
     }))
 
-    const catalogSquads: Squad[] = [{
+    const catalogSquads: Squad[] = [catalogSquad({
       id: '2010-target-fc',
       club: 'Target FC',
       year: 2010,
-      tier: 'elite',
-      blurb: { pt: 'Teste', en: 'Test', es: 'Prueba' },
       players: [
-        { name: 'Window Target 1', pos: ['CA'], overall: 78, facts: {} },
-        { name: 'Window Target 2', pos: ['PD'], overall: 75, facts: {} },
-        { name: 'Window Target 3', pos: ['PE'], overall: 73, facts: {} },
-        { name: 'Hidden Gem 4', pos: ['CA'], overall: 79, facts: {} },
-        { name: 'Hidden Gem 5', pos: ['PD'], overall: 76, facts: {} },
+        { name: 'Window Target 1', pos: ['CA'], overall: 78, facts: { role: 'reserva' } },
+        { name: 'Window Target 2', pos: ['PD'], overall: 75, facts: { role: 'reserva' } },
+        { name: 'Window Target 3', pos: ['PE'], overall: 73, facts: { role: 'reserva' } },
+        { name: 'Hidden Gem 4', pos: ['CA'], overall: 79, facts: { role: 'reserva' } },
+        { name: 'Hidden Gem 5', pos: ['PD'], overall: 76, facts: { role: 'reserva' } },
       ],
-    }]
+    })]
 
     let state = beginCareerSeasonFromSquad({
       ...initial(),
@@ -1073,7 +1066,7 @@ describe('career foundation', () => {
         const xi = lineupToXI(matchRoster, lineup, formation)
         season.xiByTeam[season.userIndex] = xi
         season.teams[season.userIndex].ratings = ratingsFromXI(xi)
-        const m = playMatchStep(season, seed + guard * 17, guard)
+        const m = playMatchStep(season, seed + guard * 17, guard)!
         applyFatigue(matchRoster, lineup, {}, {}, mulberry32((seed + guard) >>> 0))
         const [gf, ga] = m.home ? [m.score.homeGoals, m.score.awayGoals] : [m.score.awayGoals, m.score.homeGoals]
         const playedIndices = new Set(lineup.filter((idx): idx is number => idx !== null))
@@ -1127,7 +1120,7 @@ describe('career foundation', () => {
       const renewed = renewCareerPlayer(career.squad, career.finances, expiring.id)
       if (renewed) career = { ...career, ...renewed }
     }
-    career = startDelayedScoutMission(career, 'attack') ?? career
+    career = startDelayedScoutMission(career, 'ATT') ?? career
     const cheapOffer = career.marketOffers.find((o) => canSignMarketOffer(career, o))
     if (cheapOffer) career = signCareerMarketOffer(career, cheapOffer.id) ?? career
 

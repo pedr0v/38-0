@@ -51,9 +51,9 @@ describe('email attribution', () => {
     expect(JSON.stringify(warn.mock.calls)).not.toContain(token); warn.mockRestore()
   })
   it('links sales emails directly to the offer with stable campaign and variant dimensions', () => {
-    const url = new URL(emailCampaignUrl('welcome-d2-v1', 'pt', token, 'b'))
+    const url = new URL(emailCampaignUrl('checkout-abandoned-v1', 'pt', token, 'b'))
     expect(url.pathname).toBe('/benefits')
-    expect(Object.fromEntries(url.searchParams)).toMatchObject({ utm_source: 'email', utm_medium: 'email', utm_campaign: 'welcome-d2', utm_content: 'b', email_ref: token })
+    expect(Object.fromEntries(url.searchParams)).toMatchObject({ utm_source: 'email', utm_medium: 'email', utm_campaign: 'checkout-abandoned', utm_content: 'b', email_ref: token })
     expect(new URL(emailCampaignUrl('welcome-d0-v1', 'pt', token)).pathname).toBe('/')
     // The annual offer to a monthly member opens Minha assinatura, where the member's card is (0216).
     expect(new URL(emailCampaignUrl('annual-switch-v1', 'pt', token)).pathname).toBe('/assinatura')

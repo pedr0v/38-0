@@ -51,7 +51,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...overrides,
-  }
+  } as AuthValue
 }
 
 afterEach(async () => {
@@ -131,7 +131,7 @@ async function openCampaignConfig() {
 
 async function flushEnglishPoolLoad() {
   const { loadPool } = await import('../src/data/squads')
-  await act(async () => { await loadPool('english', false) })
+  await act(async () => { await loadPool('english', false, ENGINE_VERSION) })
 }
 
 describe('Discord deep links', () => {

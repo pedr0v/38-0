@@ -49,7 +49,7 @@ function authValue(paid: boolean): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => paid,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 function mountHome(paid: boolean, onStart: (config: GameConfig) => void = noop): ReturnType<typeof render> {
@@ -66,7 +66,7 @@ function eraButton(view: ReturnType<typeof render>, label: string): HTMLButtonEl
 }
 
 function openConfig(view: ReturnType<typeof render>) {
-  const chips = view.container.querySelector('.home-campaign-chips')
+  const chips = view.container.querySelector<HTMLElement>('.home-campaign-chips')
   if (!chips) throw new Error('campaign chips not rendered')
   fireEvent.click(within(chips).getAllByRole('button')[0])
 }
@@ -163,7 +163,7 @@ it('native generic names restore and start the same competition IDs from an olde
     }))
     let started: GameConfig | null = null
     const view = mountHome(false, (config) => { started = config })
-    expect(view.getByRole('link', { name: 'Sobre', exact: true }).getAttribute('href')).toBe('/sobre.html')
+    expect(view.getByRole('link', { name: 'Sobre' }).getAttribute('href')).toBe('/sobre.html')
     expect(view.container.querySelector('.home-seo-crawl-links')).toBeNull()
     openConfig(view)
     expect(eraButton(view, 'Copa das Seleções 2026').className).toContain('active')

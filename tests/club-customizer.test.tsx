@@ -30,7 +30,7 @@ vi.mock('../src/nativeBilling', async (importOriginal) => ({
   nativeBillingConfigured: () => platform.store !== null,
   nativePatronBillingConfigured: () => platform.store === 'apple',
 }))
-const profile = {displayName:'Craque',slug:'craque',bio:'',theme:'classic',isOwner:true,isMember:false,isPatron:false,identity:DEFAULT_CLUB_IDENTITY,earnedTitles:[],equippedFrameKey:null,currentSeason:null} as ClubProfile
+const profile = {displayName:'Craque',slug:'craque',bio:'',theme:'classic',isOwner:true,isMember:false,isPatron:false,identity:DEFAULT_CLUB_IDENTITY,earnedTitles:[] as string[],equippedFrameKey:null,currentSeason:null} as ClubProfile
 afterEach(() => {cleanup();vi.clearAllMocks()})
 describe('club cosmetics', () => {
  it('rejects unsafe colors and bounds unknown input', () => {

@@ -43,7 +43,7 @@ function authValue(paid = false): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => paid,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 function renderInsert(slot: (typeof AD_SLOTS)[keyof typeof AD_SLOTS], paid = false) {
@@ -175,6 +175,7 @@ describe.sequential('PaperInsert unit lifecycle', () => {
     class NeverIntersectingObserver implements IntersectionObserver {
       readonly root: Element | Document | null
       readonly rootMargin: string
+      readonly scrollMargin: string = '0px'
       readonly thresholds: ReadonlyArray<number>
 
       constructor(
@@ -223,7 +224,7 @@ describe.sequential('PaperInsert unit lifecycle', () => {
     expect(container.querySelector('.ad-tag')?.textContent).toBe('classifieds')
     expect(insert?.getAttribute('data-ad-status')).toBeNull()
     expect(line.closest('ins')).toBeNull()
-    expect(insert?.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(insert!.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(googleScript()).toBeTruthy()
   })
 
@@ -356,7 +357,7 @@ describe.sequential('PaperInsert unit lifecycle', () => {
     try {
       const line = screen.getByRole('button', { name: "Don't want to see ads? Become a member" })
       expect(line.closest('ins')).toBeNull()
-      expect(insert?.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+      expect(insert!.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       fireEvent.click(line)
       expect(benefitsClick).toHaveBeenCalledOnce()
       expect(openBenefitsSurface(benefitsClick.mock.calls[0][0])).toBe('filled_ad')

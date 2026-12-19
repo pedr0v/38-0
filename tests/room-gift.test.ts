@@ -20,7 +20,7 @@ import { processWooviPayment } from '../supabase/functions/_shared/wooviBilling'
 type Row = Record<string, unknown>
 
 // The shared GA4 helper reads Deno secrets. Without them it returns before any network call.
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
 const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
 const payerId = '00000000-0000-4000-8000-00000000a001'

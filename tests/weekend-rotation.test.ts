@@ -486,7 +486,7 @@ describe('Weekend rotation pools', () => {
   })
 
   it('drafts and builds CPU XIs from the drawn pool on both sides', async () => {
-    const parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(async ({ league, isCup }) => [replayPoolKey(league, isCup), await loadPool(league, isCup)] as const))
+    const parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(async ({ league, isCup }) => [replayPoolKey(league, isCup), await loadPool(league, isCup, ENGINE_VERSION)] as const))
     const byKey = new Map(parts)
     const source = { pool: (league: Parameters<typeof replayPoolKey>[0], isCup: boolean) => byKey.get(replayPoolKey(league, isCup))! }
     const nationIds = new Set(['selecoes:base', 'wc2026:base', 'euro:base', 'copaamerica:base'].flatMap((key) => byKey.get(key)!.map((squad) => squad.id)))
@@ -514,7 +514,7 @@ describe('Weekend rotation pools', () => {
   })
 
   it('accepts a classic draft of the drawn pool in the server replay check', async () => {
-    const parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(async ({ league, isCup }) => [replayPoolKey(league, isCup), await loadPool(league, isCup)] as const))
+    const parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(async ({ league, isCup }) => [replayPoolKey(league, isCup), await loadPool(league, isCup, ENGINE_VERSION)] as const))
     const pools = Object.fromEntries(parts) as Record<string, Squad[]>
     const nationKeys = ['selecoes:base', 'wc2026:base', 'euro:base', 'copaamerica:base']
     const nationIds = new Set(nationKeys.flatMap((key) => pools[key].map((squad) => squad.id)))

@@ -216,7 +216,7 @@ describe('main', () => {
   it('freezes and prunes the cycle list', () => {
     const cwd = repo()
     const calls: string[][] = []
-    const knip = (_cwd: string, extra: string[]) => (calls.push(extra), true)
+    const knip = (_cwd: string, extra: string[] = []) => (calls.push(extra), true)
 
     main(['--freeze'], { cwd, knip, cycles: () => ['c -> d -> c', 'a -> b -> a'] })
     expect(cycleEntries(readFileSync(join(cwd, CYCLES_FILE), 'utf8'))).toEqual(['a -> b -> a', 'c -> d -> c'])

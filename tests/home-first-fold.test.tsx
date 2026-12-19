@@ -35,7 +35,7 @@ function authValue(paid: boolean): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => paid,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 function mountHome({ paid = false, onStart = noop as (config: GameConfig) => void, onMultiplayer = noop as (code?: string) => void } = {}) {

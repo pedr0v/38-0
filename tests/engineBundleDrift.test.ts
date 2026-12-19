@@ -66,6 +66,7 @@ async function buildBundleInto(outDir: string) {
       rollupOptions: { output: { entryFileNames: 'engineBundle.mjs', format: 'es', codeSplitting: false } },
     },
   })
+  if (!Array.isArray(result) && !('output' in result)) throw new Error('engine bundle build started a watcher')
   const outputs = Array.isArray(result) ? result[0].output : result.output
   const chunk = outputs.find((entry) => entry.type === 'chunk')
   if (!chunk) throw new Error('engine bundle build produced no chunk')
@@ -448,7 +449,7 @@ describe('committed multiplayer draft verification for the new competitions', ()
     const player: MultiplayerPlayer = {
       id: 'player-1', room_id: room.id, slot_number: 1, display_name: 'Player',
       formation_id: '4-3-3', draft_status: 'drafting', picks_count: 0,
-      average: null, xi: null, confirmed_at: null, joined_at: createdAt, last_seen_at: createdAt,
+      average: null, xi: null, confirmed_at: null, joined_at: createdAt, last_seen_at: createdAt, user_key: null,
     }
     const pool = poolData(competition)
     const formation = FORMATIONS.find((item) => item.id === player.formation_id)!

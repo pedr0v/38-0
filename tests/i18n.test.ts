@@ -65,8 +65,9 @@ describe('season labels display in every supported language', () => {
         opponent: 1,
         home: true,
         score: { homeGoals: 0, awayGoals: 1 },
-        goalsFor: [],
-        goalsAgainst: [],
+        scorers: [],
+        oppScorers: [],
+        events: [],
         label: 'Copa do Mundo · quartas — volta',
         tieOutcome: 'eliminated',
       }

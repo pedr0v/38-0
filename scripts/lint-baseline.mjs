@@ -145,6 +145,10 @@ function describeRaise(lines, baseLabel, { raised, places }) {
  * a new plugin version may then freeze existing errors in eslint-suppressions.json, but only in
  * files the change does not add or edit. `changedFiles` lists the files the change adds, edits,
  * deletes or renames (both names). A new eslint comment never passes.
+ * @param {string} baseLabel
+ * @param {*} base
+ * @param {*} current
+ * @param {{ configChanged?: boolean, changedFiles?: string[] }} [options]
  */
 export function formatReport(baseLabel, base, current, { configChanged = false, changedFiles = [] } = {}) {
   const all = compareCounts(base, current)

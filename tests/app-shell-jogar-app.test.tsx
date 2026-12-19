@@ -59,7 +59,7 @@ function guest(): AuthValue {
     signInWithGoogle: async () => ({ ok: false }), signInWithApple: async () => ({ ok: false }),
     signOut: async () => {}, deleteAccount: async () => ({ ok: false }), refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
-  } as AuthValue
+  } as unknown as AuthValue
 }
 
 const FLAGS_OVERRIDE = '38-0:flags:override:v1'

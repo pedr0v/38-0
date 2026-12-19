@@ -64,10 +64,7 @@ describe('competitionAccess', () => {
     }
   })
 
-  it.each([
-    ['brasileirao', 'Temporada Brasileira'],
-    ['english', 'Temporada Inglesa'],
-  ] as const)('gates %s complete-season saves for members', (league) => {
+  it.each(['brasileirao', 'english'] as const)('gates %s complete-season saves for members', (league) => {
     expect(competitionAccess(league, 'season', false, 0)).toEqual({
       phase: 'members',
       canEnter: false,

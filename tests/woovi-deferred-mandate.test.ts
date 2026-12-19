@@ -42,7 +42,7 @@ import { loadEdgeFunction } from './edge-function'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
 type Row = Record<string, unknown>
 

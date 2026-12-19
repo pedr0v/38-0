@@ -26,6 +26,7 @@ import {
   projectSquadLanguage,
   type LanguageProjectedSquad,
 } from '../vite.squad-language-pools'
+import { ENGINE_VERSION } from '../src/engine/engineVersion'
 
 const sourceSquads = [
   ...brasileirao,
@@ -110,8 +111,8 @@ describe('build-time squad language projection', () => {
     try {
       const { getPool, loadPool } = await import('../src/data/squads')
       setLang('pt')
-      await loadPool('selecoes', false)
-      const squad = getPool('selecoes', false).find((candidate) => candidate.id === '1954-west-germany')
+      await loadPool('selecoes', false, ENGINE_VERSION)
+      const squad = getPool('selecoes', false, ENGINE_VERSION).find((candidate) => candidate.id === '1954-west-germany')
       expect(squad).toBeDefined()
       expect(tr(squad!.title)).toBe('Campeões Mundiais de 1954')
 

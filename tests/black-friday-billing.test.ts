@@ -26,7 +26,7 @@ import { resolveBillingPlan } from '../supabase/functions/_shared/membership'
 import { openPromoChargeOf, reusableCardCheckout } from '../supabase/functions/_shared/promoCharges'
 import { PAID_INVOICE_REFUSAL } from './asaas-invoice-fake'
 
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
 const root = resolve(__dirname, '..')
 const read = (path: string) => readFileSync(resolve(root, path), 'utf8')

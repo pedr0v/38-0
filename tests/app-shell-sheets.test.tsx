@@ -400,7 +400,7 @@ describe('the notice with one button', () => {
 
 const clubProfile = {
   displayName: 'Craque', slug: 'craque', bio: '', theme: 'classic', isOwner: true, isMember: false, isPatron: false,
-  identity: DEFAULT_CLUB_IDENTITY, earnedTitles: [], equippedFrameKey: null, currentSeason: null,
+  identity: DEFAULT_CLUB_IDENTITY, earnedTitles: [] as string[], equippedFrameKey: null, currentSeason: null,
 } as ClubProfile
 
 describe('leaving the club editor with unsaved changes', () => {

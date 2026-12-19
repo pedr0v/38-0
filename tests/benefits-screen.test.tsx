@@ -1917,7 +1917,7 @@ describe('Black Friday in US dollars on the plans page', () => {
   it('offers a monthly Stripe member the two years and no upgrade, and says the previous subscription ends', async () => {
     const { onCheckoutPlan } = renderPage({ paid: true, provider: 'stripe', subscriptionActive: false, subscriptionCanceled: false })
     await waitFor(() => expect(offersShown()).toEqual(['member-annual', 'patron-annual']))
-    expect(billingMocks.promos.map((row) => row.key)).toContain('black-2026-patron-upgrade')
+    expect(billingMocks.promos.map((row) => (row as { key: string }).key)).toContain('black-2026-patron-upgrade')
     expect(document.querySelector('.benefits-page [data-offer="patron-upgrade"]')).toBeNull()
     expect(document.querySelector('.benefits-page')?.textContent).not.toMatch(/US\$7|1º mês/)
     expect(document.querySelector('.black-friday-subscriber')?.textContent)

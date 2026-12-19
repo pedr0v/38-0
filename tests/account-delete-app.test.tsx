@@ -21,7 +21,7 @@ const QUESTION = 'Apagar sua conta e sala de troféus do 38-0?'
 function authOf(userId: string | null, deleteAccount: AuthValue['deleteAccount']): AuthValue {
   return {
     ready: true, paidResolved: true, session: null, userId, email: userId && `${userId}@test.invalid`,
-    isRegistered: userId !== null, paid: false, patron: false, renewsAt: null, provider: null,
+    isRegistered: userId !== null, paid: false, patron: false, lifetimeMember: false, lifetimePatron: false, renewsAt: null, provider: null,
     subscriptionActive: false, discordId: null, displayName: userId, displayNameChangedAt: null,
     favoriteClub: null, favoriteClubPrompted: true, cloudEnabled: true,
     wakeAuth: () => {},

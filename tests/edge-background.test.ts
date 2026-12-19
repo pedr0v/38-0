@@ -23,7 +23,7 @@ const NO_RUNTIME: Array<[string, () => void]> = [
 ]
 
 beforeEach(() => {
-  ;(globalThis as typeof globalThis & { Deno?: DenoShim }).Deno = { env: { get: () => undefined } }
+  ;(globalThis as { Deno?: DenoShim }).Deno = { env: { get: () => undefined } }
 })
 
 afterEach(() => {

@@ -20,10 +20,12 @@
 //      change cannot explain a finding in code that the same change writes.
 //   4. Knip does not report an export with one of the JSDoc tags in TAGS below, used or not. No
 //      such tag may occur more often than in the base.
+//   5. Knip reads only knip.jsonc. Another Knip config file or a `knip` key in package.json fails
+//      the check: Knip would read it too, and the diff of the config files would not show it.
 //
 // Exit 0: all passed. Exit 1: a check failed. Exit 2: a tool or git failed.
 import { execFileSync, spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync, appendFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -31,6 +33,11 @@ import { fileURLToPath } from 'node:url'
 export const KNIP_SUPPRESSIONS = '.knip-suppressions.json'
 export const CYCLES_FILE = 'import-cycles.json'
 export const CONFIG_FILES = ['knip.jsonc', 'package-lock.json']
+// KNIP_CONFIG_LOCATIONS of Knip (dist/constants.js). Without --config, Knip reads the first of
+// these that it finds, and it always merges package.json#knip under it.
+export const KNIP_CONFIG_LOCATIONS = [
+  'knip.json', 'knip.jsonc', '.knip.json', '.knip.jsonc', 'knip.ts', 'knip.js', 'knip.config.ts', 'knip.config.js',
+]
 const CYCLE_SOURCES = [
   'src/**/*.{ts,tsx}',
   'workers/*/src/**/*.ts',
@@ -206,6 +213,38 @@ export function formatGrowth(baseLabel, growth, configChanged, touched = new Set
   return { failed: sizeOf(blocked) > 0, notice: sizeOf(allowed) > 0, lines }
 }
 
+/** The Knip config files and keys under `cwd` other than knip.jsonc. */
+export function strayKnipConfigs(cwd) {
+  const found = KNIP_CONFIG_LOCATIONS.filter(file => file !== 'knip.jsonc' && existsSync(join(cwd, file)))
+  const manifest = readOrNull(join(cwd, 'package.json'))
+  if (manifest !== null) {
+    let parsed
+    try {
+      parsed = JSON.parse(manifest)
+    } catch (error) {
+      throw new DeadCodeError(`package.json is not valid JSON: ${error.message}`)
+    }
+    if (parsed !== null && typeof parsed === 'object' && Object.hasOwn(parsed, 'knip')) found.push('package.json#knip')
+  }
+  return found
+}
+
+/** The stray config part of the report. */
+export function formatStrayConfigs(found) {
+  if (!found.length) return { failed: false, lines: [] }
+  return {
+    failed: true,
+    lines: [
+      'Knip config outside knip.jsonc:',
+      ...found.map(file => `  ${file}`),
+      '',
+      'How to fix it: move these settings into knip.jsonc, then delete the file or the `knip`',
+      'key of package.json. Knip reads them too, and this check does not count a change to them',
+      'as a config change, so they can hide new dead code.',
+    ],
+  }
+}
+
 /** "file\0tag" -> count, from `git grep -z -o` output (each line "path\0match", the path after `prefix`). */
 export function tagCounts(output, prefix = '') {
   const counts = new Map()
@@ -311,7 +350,7 @@ const readOrNull = path => {
 
 const bin = (cwd, name) => join(cwd, 'node_modules', '.bin', name)
 
-const KNIP_ARGS = ['--no-progress', '--cache', '--cache-location', 'node_modules/.cache/knip']
+const KNIP_ARGS = ['--config', 'knip.jsonc', '--no-progress', '--cache', '--cache-location', 'node_modules/.cache/knip']
 
 /** Runs Knip with its own report on the console. True when it passed. */
 export function runKnip(cwd, extra = ['--check-suppressions']) {
@@ -345,6 +384,8 @@ function frozenAt(cwd, rev) {
 
 export function main(argv, { cwd = process.cwd(), knip = runKnip, cycles = findCycles } = {}) {
   const out = []
+  const strayReport = formatStrayConfigs(strayKnipConfigs(cwd))
+  if (strayReport.failed) return { failed: true, notice: false, text: strayReport.lines.join('\n') }
   if (argv.includes('--prune') || argv.includes('--freeze')) {
     const freeze = argv.includes('--freeze')
     knip(cwd, [freeze ? '--suppress-all' : '--prune-suppressions'])

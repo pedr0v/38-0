@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import {
-  CYCLES_FILE, DeadCodeError, KNIP_SUPPRESSIONS, compareCycles, cycleEntries, cycleKey, cycleKeys, cyclesText,
+  CYCLES_FILE, DeadCodeError, KNIP_CONFIG_LOCATIONS, KNIP_SUPPRESSIONS, compareCycles, cycleEntries, cycleKey, cycleKeys, cyclesText,
   formatCycles, formatGrowth, formatTags, frozenGrowth, knipEntries, main, splitGrowth, tagCounts,
 } from '../scripts/dead-code.mjs'
 
@@ -303,6 +303,43 @@ describe('main', () => {
     git(cwd, 'commit', '-q', '-m', 'tag')
     writeFileSync(join(cwd, 'src/old.ts'), `// ${PUBLIC}-ish, ${BETA}ta\nexport const old = 1\n`)
     expect(main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(false)
+  })
+
+  it('fails on a Knip config outside knip.jsonc and teaches the fix, before Knip runs', () => {
+    const knip = () => {
+      throw new Error('Knip must not run')
+    }
+    for (const file of KNIP_CONFIG_LOCATIONS.filter(name => name !== 'knip.jsonc')) {
+      const cwd = repo()
+      writeFileSync(join(cwd, file), '{ "ignore": ["src/zzOrphan.ts"] }\n')
+      for (const argv of [['--base', 'HEAD'], ['--prune'], ['--freeze']]) {
+        const result = main(argv, { cwd, knip, cycles: () => ['a -> b -> a'] })
+        expect(result.failed).toBe(true)
+        expect(result.text).toContain(`Knip config outside knip.jsonc:\n  ${file}`)
+        expect(result.text).toContain('move these settings into knip.jsonc')
+      }
+    }
+  })
+
+  it('fails on a knip key in package.json, also an empty one', () => {
+    const cwd = repo()
+    writeFileSync(join(cwd, 'package.json'), '{ "name": "app" }\n')
+    expect(main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(false)
+    for (const knip of ['{ "ignoreIssues": { "src/zzOrphan.ts": ["files"] } }', '{}', 'null']) {
+      writeFileSync(join(cwd, 'package.json'), `{ "name": "app", "knip": ${knip} }\n`)
+      const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+      expect(result.failed).toBe(true)
+      expect(result.text).toContain('  package.json#knip')
+    }
+    writeFileSync(join(cwd, 'package.json'), '{')
+    expect(() => main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => [] })).toThrow(/package.json is not valid JSON/)
+  })
+
+  it('knows every config file that Knip reads', () => {
+    const constants = readFileSync(join(__dirname, '../node_modules/knip/dist/constants.js'), 'utf8')
+    const list = /KNIP_CONFIG_LOCATIONS = \[([^\]]*)\]/.exec(constants)?.[1]
+    expect(list).toBeDefined()
+    expect([...list!.matchAll(/'([^']+)'/g)].map(match => match[1])).toEqual(KNIP_CONFIG_LOCATIONS)
   })
 
   it('rejects a base that is not a commit', () => {

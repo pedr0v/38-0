@@ -63,7 +63,12 @@ async function openDrawer() {
     await waitFor(() => expect(queue.length).toBeGreaterThan(0))
     await act(async () => { for (const resolve of queue.splice(0)) resolve(response()) })
   }
-  return { emailField, answerSend: answer(held.otp), answerConfirm: answer(held.verify) }
+  /** Answers confirmations by their order (1 is the first) in one go, leaving the others held. */
+  const answerConfirmations = async (answers: [attempt: number, response: () => Response][]) => {
+    await waitFor(() => expect(held.verify.length).toBeGreaterThanOrEqual(Math.max(...answers.map(([n]) => n))))
+    await act(async () => { for (const [n, response] of answers) held.verify[n - 1](response()) })
+  }
+  return { emailField, answerSend: answer(held.otp), answerConfirm: answer(held.verify), answerConfirmations }
 }
 
 /** Presses a button the way a keyboard does: it has the focus first. */
@@ -145,6 +150,60 @@ describe('the code step', () => {
     await answerConfirm(wrongCode)
     await screen.findByText(/Invalid or expired code/)
     expect(document.activeElement).toBe(back)
+  })
+
+  describe('a success of the first attempt that comes while the player retries', () => {
+    // The race of #151: the first confirmation reaches its deadline, the player confirms again, and the first
+    // one succeeds while the retry runs. The drawer swaps to the signed-in view, and whatever the retry ends
+    // with, the focus never goes back to the code field it left.
+    const signedIn = () => json(200, {
+      access_token: 'access', refresh_token: 'refresh', token_type: 'bearer', expires_in: 3600,
+      expires_at: Math.floor(Date.now() / 1000) + 3600,
+      user: { id: '38000000-0000-4000-8000-0000000000aa', aud: 'authenticated', email: EMAIL, app_metadata: { provider: 'email' }, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' },
+    })
+
+    async function retryAfterTheDeadline() {
+      const drawer = await codeStep()
+      press('Confirm')
+      await screen.findByText(/Couldn't confirm it right now/, undefined, { timeout: 4000 })
+      await waitFor(() => expect(document.activeElement).toBe(drawer.codeField))
+      focusCalls = []
+      press('Confirm')
+      await screen.findByRole('button', { name: 'Checking…' })
+      loseFocus()
+      return drawer
+    }
+
+    const settle = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 500)) })
+
+    const signedInWithoutFocus = (codeField: HTMLElement) => {
+      expect(screen.queryByPlaceholderText('code')).toBeNull()
+      expect(codeField.isConnected).toBe(false)
+      expect(focusCalls).toEqual([])
+      expect(document.activeElement).not.toBe(codeField)
+    }
+
+    it.each([
+      ['reaches its own deadline', undefined],
+      ['is answered with the spent code', wrongCode],
+    ])('swaps to the signed-in view without focusing the code field when the retry %s', async (_, retry) => {
+      const { codeField, answerConfirmations } = await retryAfterTheDeadline()
+      await answerConfirmations([[1, signedIn]])
+      await waitFor(() => expect(screen.queryByPlaceholderText('code')).toBeNull())
+      if (retry) await answerConfirmations([[2, retry]])
+      await settle()
+      signedInWithoutFocus(codeField)
+    })
+
+    it('does not focus the code field when the refusal of the retry and the success land in the same render', async () => {
+      // The refusal hands the code field to the focus return, and the success unmounts it before the
+      // return runs: the field it holds is no longer in the page.
+      const { codeField, answerConfirmations } = await retryAfterTheDeadline()
+      await answerConfirmations([[2, wrongCode], [1, signedIn]])
+      await waitFor(() => expect(screen.queryByPlaceholderText('code')).toBeNull())
+      await settle()
+      signedInWithoutFocus(codeField)
+    })
   })
 })
 

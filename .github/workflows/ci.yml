@@ -149,16 +149,18 @@ jobs:
       # ESLint's cache of each file's result, keyed by content, so a run lints
       # only the files that differ from the last run of main. Type-aware rules
       # make a file's result depend on the files it imports, which the cache
-      # does not track. So the key also hashes every file those rules read
-      # types from: a change there starts the cache empty, and the cache only
-      # helps runs that touch only the rest (tests, functions, docs). Suppressions
-      # apply after the cache. A new lockfile or config also starts it empty.
+      # does not track. So the key also hashes every file outside node_modules
+      # that the four tsc projects load (tsc -p <tsconfig> --listFilesOnly);
+      # the lockfile covers node_modules. A change there starts the cache empty,
+      # and the cache only helps runs that touch only the rest (tests, Supabase
+      # and Pages functions outside _shared, docs). Suppressions apply after the
+      # cache. A new lockfile or config also starts it empty.
       - id: eslint-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/eslint
-          key: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.config.ts', 'scripts/mp-refactor/**', 'supabase/functions/_shared/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.config.ts', 'scripts/mp-refactor/**', 'supabase/functions/_shared/**') }}-
+          key: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-
 
       # Pre-existing violations are frozen in eslint-suppressions.json; any new
       # error fails the job. Fixing a suppressed one requires

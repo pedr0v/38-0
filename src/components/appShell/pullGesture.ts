@@ -139,7 +139,24 @@ export function usePullToRefresh(onRefresh: () => unknown = refreshScreens): Pul
       setState({ phase: gesture.armed ? 'armed' : 'pulling', distance })
     }
 
-    const end = async (event: TouchEvent) => {
+    // Settles every way: a failed load shows its own state on the screen, and the chip goes back.
+    const spin = async () => {
+      busy.current = true
+      setState({ phase: 'refreshing', distance: PULL_REST_PX })
+      const started = Date.now()
+      try {
+        await refresh.current()
+      } catch (error) {
+        console.warn('[pull-to-refresh] refresh failed:', error)
+      } finally {
+        const left = PULL_MIN_SPIN_MS - (Date.now() - started)
+        if (left > 0) await new Promise((resolve) => window.setTimeout(resolve, left))
+        busy.current = false
+        if (alive) setState(IDLE)
+      }
+    }
+
+    const end = (event: TouchEvent) => {
       const done = gesture
       gesture = null
       if (!done?.pulling) return
@@ -147,18 +164,7 @@ export function usePullToRefresh(onRefresh: () => unknown = refreshScreens): Pul
         setState(IDLE)
         return
       }
-      busy.current = true
-      setState({ phase: 'refreshing', distance: PULL_REST_PX })
-      const started = Date.now()
-      try {
-        await refresh.current()
-      } catch {
-        // A failed load shows its own state on the screen.
-      }
-      const left = PULL_MIN_SPIN_MS - (Date.now() - started)
-      if (left > 0) await new Promise((resolve) => window.setTimeout(resolve, left))
-      busy.current = false
-      if (alive) setState(IDLE)
+      void spin()
     }
 
     const moveOptions: AddEventListenerOptions = { passive: false }

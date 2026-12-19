@@ -89,13 +89,17 @@ function NotificationCenterBody({ open, onClose, friends, onFriends, onLeague, o
       try {
         const result = await listLeagueInvites()
         if (!cancelled) { setInvites(result); setError(false) }
-      } catch { if (!cancelled) setError(true) }
-      finally { if (!cancelled) setLoading(false) }
+      } catch (error) {
+        console.warn('[notifications] league invitations failed:', error)
+        if (!cancelled) setError(true)
+      } finally { if (!cancelled) setLoading(false) }
     }
-    void refresh()
-    const timer = setInterval(() => { void refresh() }, 60_000)
-    window.addEventListener('focus', refresh)
-    return () => { cancelled = true; clearInterval(timer); window.removeEventListener('focus', refresh) }
+    // refresh settles its own failure, so no call of it leaves a rejection behind.
+    const reload = () => { void refresh() }
+    reload()
+    const timer = setInterval(reload, 60_000)
+    window.addEventListener('focus', reload)
+    return () => { cancelled = true; clearInterval(timer); window.removeEventListener('focus', reload) }
   }, [auth.isRegistered, auth.userId, open])
   // The notice of the Passport miles (src/passMilesNotice.ts) counts as one unread notification
   // until the center opens with it in the list; the device keeps the receipt at that moment, and the

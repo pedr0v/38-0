@@ -323,8 +323,9 @@ function underPinnedBox(target: HTMLElement, rect: DOMRect, reach: number): bool
 /**
  * Brings a control of the page whose ring the bottom of the window cuts, or that a fixed bar of the
  * page covers, up to the room the page keeps there, `scroll-padding-bottom`, as Chromium and WebKit
- * bring it, and one the top of the window cuts down to `scroll-padding-top`. A ring the edge does not cut by a whole pixel stays where it is, so this does nothing
- * after those browsers scrolled. A control taller than the window keeps its top in view.
+ * bring it, and one the top of the window cuts down to `scroll-padding-top`. A ring the edge does
+ * not cut by a whole pixel stays where it is, so this does nothing after those browsers scrolled. A
+ * control taller than the window keeps its top in view.
  */
 function clearWindowEdges(target: HTMLElement): void {
   const page = pageArea()

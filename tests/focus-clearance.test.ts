@@ -499,7 +499,7 @@ describe('clearFocusedControl on the page of the app shell', () => {
 
   const TAB_BAR = { top: 788, bottom: 844 }
 
-  function buildShell({ shell = true, rail = false, bar = false, segments = false, tabBar = false, pageBar = null as { top: number; bottom: number; live?: boolean } | null } = {}) {
+  function buildShell({ shell = true, rail = false, bar = false, segments = false, tabBar = false, pageBar = null as { top: number; bottom: number; live?: boolean } | null, controlAt = 1000, snap = false } = {}) {
     const root = document.documentElement
     if (shell) root.classList.add('app-shell')
     if (rail) root.classList.add('app-shell-rail')
@@ -545,9 +545,10 @@ describe('clearFocusedControl on the page of the app shell', () => {
     control.textContent = 'Tenho um código'
     app.append(control)
     let scrollTop = 0
-    const controlAt = 1000
     Object.defineProperty(document, 'scrollingElement', { configurable: true, get: () => root })
-    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = Math.max(0, value) } })
+    // `snap`: the browser rounds the offset a script scrolls to, as Firefox did on the Ranking.
+    const settle = (value: number) => Math.max(0, snap ? Math.round(value) : value)
+    Object.defineProperty(root, 'scrollTop', { configurable: true, get: () => scrollTop, set: (value: number) => { scrollTop = settle(value) } })
     Object.defineProperty(root, 'clientHeight', { configurable: true, get: () => VIEW })
     for (const { node, box } of covers) node.getBoundingClientRect = () => rect(box.top, box.bottom)
     control.getBoundingClientRect = () => rect(controlAt - scrollTop, controlAt - scrollTop + CONTROL)
@@ -713,6 +714,37 @@ describe('clearFocusedControl on the page of the app shell', () => {
     expect(page.root.scrollTop).toBe(at)
   })
 
+  // The Passaporte's phone bar (top 87.8px above the bottom of the window) keeps 98px there
+  // (src/screens/Passport.css). A ring less than a pixel above a bar reads as cut, as on the Ranking.
+  const PHONE_BARS = [
+    { name: 'the Ranking bar', bar: RANKING_BAR, room: RANKING_ROOM },
+    { name: 'the Passaporte bar', bar: { top: VIEW - 87.8, bottom: VIEW }, room: 98 },
+  ]
+
+  it.each(PHONE_BARS.flatMap(({ name, bar, room }) => [
+    { name, bar, room, where: 'peeking 30px under', bottom: bar.top + 30 },
+    { name, bar, room, where: 'with its ring 0.5px above', bottom: bar.top - SHELL_RING - 0.5 },
+  ]))('brings a control $where $name up to the room the page keeps over it', ({ bar, room, bottom }) => {
+    const page = buildShell({ shell: false, pageBar: bar })
+    page.root.style.setProperty('scroll-padding-bottom', `${room}px`)
+    page.place(bottom - CONTROL)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().bottom).toBe(VIEW - room)
+  })
+
+  // A page that keeps no room at the bottom of the window still leaves the whole ring above it.
+  it.each([
+    { where: 'its box 4px past', past: 4 },
+    { where: 'its ring alone 3px past', past: -SHELL_RING + 3 },
+  ])('brings a control with $where the bottom of a page that keeps no room there above it, ring included', ({ past }) => {
+    const page = buildShell({ shell: false })
+    page.place(VIEW - CONTROL + past)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.control.getBoundingClientRect().bottom).toBe(VIEW - SHELL_RING)
+  })
+
   it('does not scroll for a box with tabIndex -1 that peeks in under the Ranking bar', () => {
     const page = buildShell({ shell: false, pageBar: RANKING_BAR })
     page.root.style.setProperty('scroll-padding-bottom', `${RANKING_ROOM}px`)
@@ -779,6 +811,23 @@ describe('clearFocusedControl on the page of the app shell', () => {
     const top = page.control.getBoundingClientRect().top
     expect(top).toBeGreaterThanOrEqual(SHELL_RING)
     expect(top).toBeLessThanOrEqual(SHELL_RING + 1)
+  })
+
+  // The control's place in the page is fractional and the browser rounds the offset it scrolls to: on
+  // the Ranking, Firefox left the ring of "Minhas ligas" 0.45px short of the room above it.
+  it.each([
+    { where: 'a page that keeps no room there, scrolled by a whole offset', controlAt: 1000.55, top: 3.55, room: 0 },
+    { where: 'a page that keeps no room there, scrolled by a fractional offset', controlAt: 123.5, top: 3.05, room: 0 },
+    { where: 'a page that keeps 10px there', controlAt: 1000.55, top: 3.55, room: PAGE_TOP },
+  ])('brings a control the top of the window cuts wholly below the room of $where', ({ controlAt, top, room }) => {
+    const page = buildShell({ shell: false, controlAt, snap: true })
+    if (room) page.root.style.setProperty('scroll-padding-top', `${room}px`)
+    page.place(top)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    const at = page.control.getBoundingClientRect().top
+    expect(at).toBeGreaterThanOrEqual(Math.max(room, SHELL_RING))
+    expect(at).toBeLessThan(Math.max(room, SHELL_RING) + 1)
   })
 
   it('brings down a control that Shift+Tab leaves over the top of the window beside the desktop rail', () => {

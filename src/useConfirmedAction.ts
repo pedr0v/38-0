@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useLayoutEffect, useRef } from 'react'
 import { askConfirm, type ConfirmRequest } from './confirm'
+import { useLostFocusReturn } from './useLostFocusReturn'
 
 // What the hook holds once its component left the screen: never an account that was asked about,
 // not even `null` (a visitor). A yes that lands after that does nothing.
@@ -25,20 +26,8 @@ export function useConfirmedAction(userId: string | null) {
   const accountRef = useRef<string | null | typeof GONE>(userId)
   // The questions this instance has open, withdrawn when it leaves or the account changes.
   const openRef = useRef(new Set<AbortController>())
-  // The button of the action that just ended. State and not a direct focus(): the screen enables its
-  // buttons in the same render, and a disabled button takes no focus.
-  const [ended, setEnded] = useState<{ button: HTMLElement } | null>(null)
-  useEffect(() => {
-    if (!ended) return
-    // A sheet above the button can lose its own focus the same way (its save button, disabled while
-    // it saves): the focus never goes to a button behind it. The newest sheet is last in the page.
-    const top = [...document.querySelectorAll('[aria-modal="true"]')].at(-1)
-    if (top && !top.contains(ended.button)) return
-    const active = document.activeElement
-    // Only a lost focus: whatever the player moved to meanwhile, or a notice that opened, keeps it.
-    // A button that left the page takes none.
-    if (!active || active === document.body) ended.button.focus({ preventScroll: true })
-  }, [ended])
+  // Gives the focus back to the button once its action ended, when the focus was lost.
+  const returnLostFocus = useLostFocusReturn()
   useLayoutEffect(() => {
     const open = openRef.current
     accountRef.current = userId
@@ -67,12 +56,12 @@ export function useConfirmedAction(userId: string | null) {
         try {
           await action(asked)
         } finally {
-          setEnded({ button })
+          returnLostFocus(button)
         }
       }
     } finally {
       openRef.current.delete(question)
       running.current = false
     }
-  }, [])
+  }, [returnLostFocus])
 }

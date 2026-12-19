@@ -1243,6 +1243,15 @@ describe('room runtime: the largest rooms, stored above the budget in the lobby'
 })
 
 describe('room runtime: the outbox', () => {
+  it('reads a coalescing key that is not text or a number as no key', () => {
+    const stored = { id: 'e1', seq: 1, kind: 'gift_sync', body: '{}', created_at: 0, attempts: 0, next_at: 0, expires_at: null }
+    const outboxOf = (ckey: unknown) => readRoomOutbox({ exec: () => [{ ...stored, ckey }] })
+    expect(outboxOf('gifts')[0]?.coalesceKey).toBe('gifts')
+    expect(outboxOf(7)[0]?.coalesceKey).toBe('7')
+    expect(outboxOf(null)[0]?.coalesceKey).toBeNull()
+    expect(outboxOf(new Uint8Array([1, 2]).buffer)[0]?.coalesceKey).toBeNull()
+  })
+
   it('lets the reducer keep every waiting chat effect until the outbox answers or drops it', () => {
     // The room holds as many unanswered effects as the outbox holds chat rows, and gives one up
     // only after its row's deadline and the last call that could still answer it.

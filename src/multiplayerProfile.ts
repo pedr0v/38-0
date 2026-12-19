@@ -1,5 +1,6 @@
 import { getSupabase } from './lib/supabase'
 import { highestMilestoneAwards, milestoneSourceSeasonNumber } from './milestoneFrames'
+import { scalarText } from './scalarText'
 
 export type MultiplayerProfileTheme = 'classic' | 'stadium' | 'midnight' | 'gold' | 'neon' | 'aurora'
 
@@ -116,7 +117,7 @@ function medalFromRow(value: unknown): MultiplayerPublicMedal | null {
     seasonKey: row.season_key,
     ...(row.source_season_number === undefined ? {} : { sourceSeasonNumber: milestoneSourceSeasonNumber(row.source_season_number) }),
     finalRank: row.final_rank === null || row.final_rank === undefined ? null : Number(row.final_rank),
-    awardedAt: String(row.awarded_at ?? ''),
+    awardedAt: scalarText(row.awarded_at) ?? '',
     equipped: row.equipped === true,
   }
 }
@@ -132,7 +133,7 @@ function currentSeasonFromRow(value: unknown): MultiplayerCurrentSeason | null {
   if (!row) return null
   return {
     rank: Number(row.rank),
-    displayName: String(row.display_name ?? ''),
+    displayName: scalarText(row.display_name) ?? '',
     isMember: row.is_member === true,
     totalPoints: Number(row.total_points),
     titles: Number(row.titles),
@@ -142,8 +143,8 @@ function currentSeasonFromRow(value: unknown): MultiplayerCurrentSeason | null {
     passportMiles: count(row.passport_miles),
     passportLevel: count(row.passport_level),
     passportAllCompetitions: row.passport_all_competitions === true,
-    seasonKey: String(row.season_key ?? ''),
-    seasonEndsAt: String(row.season_ends_at ?? ''),
+    seasonKey: scalarText(row.season_key) ?? '',
+    seasonEndsAt: scalarText(row.season_ends_at) ?? '',
   }
 }
 
@@ -153,7 +154,7 @@ export function multiplayerPublicProfileFromRow(value: unknown): MultiplayerPubl
   return {
     slug: nullableText(row.slug),
     userKey: userKey(row.user_key),
-    displayName: String(row.display_name ?? ''),
+    displayName: scalarText(row.display_name) ?? '',
     bio: nullableText(row.bio),
     theme: profileTheme(row.theme),
     isOwner: row.is_owner === true,

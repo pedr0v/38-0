@@ -19,6 +19,7 @@ import { captureReferralLink } from './referrals.ts'
 import { initializeBillingRegion } from './billingRegion'
 import { installFocusClearance } from './focusClearance'
 import { clearBootReload } from './lazyScreen'
+import { scalarText } from './scalarText'
 
 clearBootReload()
 captureEmailAttribution()
@@ -57,11 +58,17 @@ const RUNTIME_ERROR_DETAILS_MAX_LENGTH = 600
 
 function formatRuntimeError(error: unknown): string {
   if (!error || typeof error !== 'object') {
-    return String(error ?? 'Unknown error').slice(0, RUNTIME_ERROR_DETAILS_MAX_LENGTH)
+    const text = typeof error === 'symbol' || typeof error === 'function'
+      ? error.toString()
+      : scalarText(error) ?? 'Unknown error'
+    return text.slice(0, RUNTIME_ERROR_DETAILS_MAX_LENGTH)
   }
   const { name, message, stack } = error as { name?: unknown; message?: unknown; stack?: unknown }
   const errorName = typeof name === 'string' && name ? name : 'Error'
-  const errorMessage = typeof message === 'string' && message ? message : String(error)
+  // An object thrown without a message: an Error says its name, anything else its tag.
+  const errorMessage = typeof message === 'string' && message
+    ? message
+    : error instanceof Error ? error.toString() : Object.prototype.toString.call(error)
   const heading = `${errorName}: ${errorMessage}`
   const stackLines = typeof stack === 'string'
     ? stack.split(/\r?\n/).slice(1, 5)

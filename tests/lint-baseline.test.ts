@@ -58,6 +58,19 @@ describe('directiveRules', () => {
     expect(directiveRules(text).sort()).toEqual(['@typescript-eslint/no-explicit-any', 'max-lines', 'no-alert', 'no-console', 'no-var'])
   })
 
+  it('counts inline config written as one object, as ESLint reads it', () => {
+    const text = [
+      `${C} {"@typescript-eslint/no-explicit-any": "off"} */`,
+      `${C} {'no-console': 'off'} -- why */`,
+      `${C}\n  {\n    "no-var": ["error", { "x": 1 }],\n    "eqeqeq": "error"\n  }\n*/`,
+    ].join('\n')
+    expect(directiveRules(text).sort()).toEqual(['@typescript-eslint/no-explicit-any', 'no-console', 'no-var'])
+  })
+
+  it('counts inline config without spaces', () => {
+    expect(directiveRules('/' + '*eslint no-var:0*/')).toEqual(['no-var'])
+  })
+
   it('does not count inline config that only turns a rule on, other eslint comments or line comments', () => {
     const text = [
       `${C} eqeqeq: "error", no-var: 2, no-alert: ["warn"] */`,
@@ -241,6 +254,36 @@ describe('the script on a git repository', () => {
     expect(run(dir, '--base', 'HEAD').status).toBe(0)
     writeFileSync(join(dir, 'src/a.ts'), `var a = 1\nvar b = 2\nx() // ${D}-line no-alert\nexport {}\n`)
     expect(run(dir, '--base', 'HEAD').status).toBe(1)
+  })
+
+  it('fails a lockfile edit that adds entries for a new file whose name is not ASCII', () => {
+    const dir = repo()
+    writeFileSync(join(dir, 'package-lock.json'), '{}\n')
+    git(dir, 'add', '-A')
+    git(dir, 'commit', '--quiet', '-m', 'lockfile')
+    writeFileSync(join(dir, 'package-lock.json'), '{}\n\n')
+    writeFileSync(join(dir, 'src/ação.ts'), 'export const x: any = 1\n')
+    writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2 }, 'src/ação.ts': { '@typescript-eslint/no-explicit-any': 3 } }))
+    const result = run(dir, '--base', 'HEAD')
+    expect(result.status).toBe(1)
+    expect(result.out).toContain('src/ação.ts  @typescript-eslint/no-explicit-any  +3 (eslint-suppressions.json)')
+
+    // The same once committed: the name comes from git diff, not from the untracked list.
+    git(dir, 'add', '-A')
+    git(dir, 'commit', '--quiet', '-m', 'new file')
+    expect(run(dir, '--base', 'HEAD^').status).toBe(1)
+  })
+
+  it('lets a lint config change rename a file with its entries', () => {
+    const dir = repo()
+    git(dir, 'mv', 'src/a.ts', 'src/moved.ts')
+    writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/moved.ts': { 'no-var': 2, 'new-rule': 1 } }))
+    writeFileSync(join(dir, 'eslint.config.js'), 'export default [{ rules: { "new-rule": "error" } }]\n')
+    const result = run(dir, '--base', 'HEAD')
+    expect(result.out).not.toContain('no-var')
+    expect(result.status).toBe(1)
+    writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/moved.ts': { 'no-var': 2 } }))
+    expect(run(dir, '--base', 'HEAD').status).toBe(0)
   })
 
   it('exits 2 when the base is not there', () => {

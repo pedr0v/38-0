@@ -42,7 +42,9 @@ const TURNS_ON = /^\[?\s*(["']?)(?:error|warn|1|2)\1\s*\]?$/
 
 /** The rules that an inline config comment sets to off or to other options. */
 function configRules(body) {
-  let collapsed = body
+  // ESLint also reads a config written as one object: drop its outer braces first.
+  const trimmed = body.trim()
+  let collapsed = trimmed.startsWith('{') && trimmed.endsWith('}') ? trimmed.slice(1, -1) : trimmed
   for (let previous = ''; previous !== collapsed;) {
     previous = collapsed
     collapsed = collapsed.replace(/\{[^{}]*\}/g, '{}')
@@ -184,7 +186,8 @@ export function formatReport(baseLabel, base, current, { configChanged = false, 
 
 function git(cwd, args, { allowExit1 = false } = {}) {
   try {
-    return execFileSync('git', args, {
+    // Unquoted paths, so names with non-ASCII characters match the keys of the suppressions file.
+    return execFileSync('git', ['-c', 'core.quotePath=false', ...args], {
       cwd,
       encoding: 'utf8',
       env: { ...process.env, LC_ALL: 'C' },
@@ -200,13 +203,15 @@ function git(cwd, args, { allowExit1 = false } = {}) {
 }
 
 // Files with an eslint-disable directive or a word `eslint` that may start an inline rule config.
-const grepArgs = ['grep', '-l', '-I', '-E', '-e', 'eslint-disable', '-e', 'eslint([[:space:]]|$)']
+const grepArgs = ['grep', '-l', '-z', '-I', '-E', '-e', 'eslint-disable', '-e', 'eslint([[:space:]]|$)']
 const pathspecs = ['--', ...CODE_PATHSPECS, ...IGNORED_PATHSPECS]
 const lines = text => text.split('\n').filter(Boolean)
+// Output of a git command run with -z: one path per NUL, exactly as stored.
+const paths = text => text.split('\0').filter(Boolean)
 
 /** The suppressions of the working tree under `cwd`. */
 export function workingTreeEntries(cwd) {
-  const files = lines(git(cwd, [...grepArgs, '--untracked', ...pathspecs], { allowExit1: true }))
+  const files = paths(git(cwd, [...grepArgs, '--untracked', ...pathspecs], { allowExit1: true }))
   let suppressionsText = null
   try {
     suppressionsText = readFileSync(join(cwd, SUPPRESSIONS_FILE), 'utf8')
@@ -220,7 +225,7 @@ export function workingTreeEntries(cwd) {
 export function commitEntries(cwd, rev) {
   const commit = git(cwd, ['rev-parse', '--verify', '--quiet', `${rev}^{commit}`], { allowExit1: true }).trim()
   if (!commit) throw new BaselineError(`The base ${rev} is not a commit here. Fetch it first (in CI: fetch-depth 2, or git fetch).`)
-  const files = lines(git(cwd, [...grepArgs, commit, ...pathspecs], { allowExit1: true })).map(line => line.slice(commit.length + 1))
+  const files = paths(git(cwd, [...grepArgs, commit, ...pathspecs], { allowExit1: true })).map(line => line.slice(commit.length + 1))
   const tracked = lines(git(cwd, ['ls-tree', '--name-only', commit, '--', SUPPRESSIONS_FILE]))
   const suppressionsText = tracked.length ? git(cwd, ['show', `${commit}:${SUPPRESSIONS_FILE}`]) : null
   return suppressionEntries(suppressionsText, files.map(file => [file, git(cwd, ['show', `${commit}:${file}`])]))
@@ -235,8 +240,8 @@ export function main(argv, cwd = process.cwd()) {
   const configChanged = git(cwd, ['diff', '--name-only', base, '--', ...CONFIG_FILES]).trim() !== ''
   // --no-renames lists both names of a renamed file, so its entries move with it.
   const changedFiles = [
-    ...lines(git(cwd, ['diff', '--name-only', '--no-renames', base])),
-    ...lines(git(cwd, ['ls-files', '--others', '--exclude-standard'])),
+    ...paths(git(cwd, ['diff', '--name-only', '-z', '--no-renames', base])),
+    ...paths(git(cwd, ['ls-files', '-z', '--others', '--exclude-standard'])),
   ]
   return formatReport(label, baseEntries, workingTreeEntries(cwd), { configChanged, changedFiles })
 }

@@ -1,5 +1,5 @@
 import { LifetimePromoNotice } from '../components/LifetimePromoNotice'
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import { loadPool } from '../data/squads'
 import { activeEngineVersion, dailyEngineVersion } from '../engineSchedule'
 import { FORMATIONS } from '../engine/formations'
@@ -67,6 +67,7 @@ import { dailyAgendaConflict } from '../dailyAgenda'
 import {
   loadDailyDuelNames,
   scheduledDailyDuelNames,
+  scheduledDuelNames,
   tabledDailyDuelNames,
   type DailyDuelNames,
 } from '../dailyDuelNames'
@@ -397,6 +398,11 @@ const launchVisibleDailyChallenge = (challenge: DailyChallenge): DailyChallenge 
 // player's saved preference on every return Home — that's how the Copa 2026 era snapped back to
 // Classic after a game. Timed-release links are honored only once the mode is public; permanent
 // member-season links remain selected in their locked state so the intended upsell is preserved.
+// A click asks the clock itself; the cards of a render answer for the `now` they were drawn with.
+function competitionAccessOnClick(league: League, mode: Mode, paid: boolean) {
+  return competitionAccess(league, mode, paid, Date.now())
+}
+
 function currentDeepLink(now: number, paid: boolean): { league: League; mode: Mode } | undefined {
   const raw: { league: League; mode: Mode } | undefined =
     typeof location !== 'undefined' ? PLAY_MAP[new URLSearchParams(location.search).get('play') ?? ''] : undefined
@@ -696,9 +702,11 @@ export function Home({
         ? msUntilExtraUnlock(challenge.dayIndex, now)
         : msUntilNextExtraChallenge(now))
     : now + msUntilNextChallenge(now)
+  const scheduledDuel = challenge.duel?.scheduled
+  const challengeDayIndex = challenge.dayIndex
   const scheduledTodayDuelNames = useMemo(
-    () => scheduledDailyDuelNames(challenge, dailySlot),
-    [challenge.duel?.scheduled, challenge.dayIndex, dailySlot],
+    () => scheduledDuelNames(scheduledDuel, challengeDayIndex, dailySlot),
+    [scheduledDuel, challengeDayIndex, dailySlot],
   )
   const [loadedTodayDuelNames, setLoadedTodayDuelNames] = useState<DailyDuelNames | null>(null)
   const [failedTodayDuelNames, setFailedTodayDuelNames] = useState<{ dayIndex: number; slot: DailyChallengeSlot } | null>(null)
@@ -752,17 +760,20 @@ export function Home({
     return sideA && sideB && sideA.players + sideB.players > 0 ? sideA.players + sideB.players : null
   }, [challenge.dayIndex, dailySlot, todayDuelRows])
 
+  // `challenge` is a new object every minute: the duel's own fields below decide when to load again.
+  const loadTodayDuelNames = useEffectEvent(() => loadDailyDuelNames(challenge, dailySlot))
+  const unscheduledDuel = hasDuel && !scheduledDuel
   useEffect(() => {
     let active = true
-    if (!challenge.duel || challenge.duel.scheduled) {
+    if (!unscheduledDuel) {
       setLoadedTodayDuelNames(null)
       setFailedTodayDuelNames(null)
       return () => { active = false }
     }
     setLoadedTodayDuelNames(null)
     setFailedTodayDuelNames(null)
-    const failed = { dayIndex: challenge.dayIndex, slot: dailySlot }
-    void loadDailyDuelNames(challenge, dailySlot)
+    const failed = { dayIndex: challengeDayIndex, slot: dailySlot }
+    void loadTodayDuelNames()
       .then((names) => {
         if (!active) return
         setLoadedTodayDuelNames(names)
@@ -774,7 +785,7 @@ export function Home({
         setFailedTodayDuelNames(failed)
       })
     return () => { active = false }
-  }, [challenge.dayIndex, challenge.duel?.pool, challenge.duel?.source, challenge.mode, dailySlot])
+  }, [challengeDayIndex, challenge.duel?.pool, challenge.duel?.source, challenge.mode, dailySlot, unscheduledDuel])
 
   // Reuse the snapshot when available. Read missing slots through the existing Daily queries.
   useEffect(() => {
@@ -1017,7 +1028,7 @@ export function Home({
   // `openSheet`: the cards of the site open the setup sheet at once; the chips of the app shell only
   // choose, and the sheet has its own row there.
   const chooseCompetition = (nextLeague: League, nextMode: Mode, openSheet = true) => {
-    const access = competitionAccess(nextLeague, nextMode, paid, Date.now())
+    const access = competitionAccessOnClick(nextLeague, nextMode, paid)
     if (!access.canEnter) {
       if (access.shouldUpsell) openMembershipUpsell(soloCompetitionUpsellSurface(nextLeague, nextMode))
       return
@@ -1225,7 +1236,7 @@ export function Home({
   ]
 
   const startCurrentGame = () => {
-    const access = competitionAccess(league, mode, paid, Date.now())
+    const access = competitionAccessOnClick(league, mode, paid)
     if (!access.canEnter) {
       if (access.shouldUpsell) openMembershipUpsell(soloCompetitionUpsellSurface(league, mode))
       return

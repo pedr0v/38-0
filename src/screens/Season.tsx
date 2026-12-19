@@ -1571,7 +1571,7 @@ export function Season({
       if (!queuedForRetry) setDailyRankingSubmissionFailed(true)
     })
   }, [
-    isOver, broadcasting, rankedDaily, config.daily, config.league, config.mode, config.engineVersion, auth.isRegistered, auth.userId,
+    isOver, broadcasting, rankedDaily, config.daily, config.dailySlot, config.league, config.mode, config.engineVersion, auth.isRegistered, auth.userId,
     auth.displayName, auth.email, auth.paid, dailyPoints, rec.w, rec.d, rec.l, dailyGd, dailyPosition, outcome, wonTitle,
     dailyTrace, persistenceReady, persistenceScope,
   ])

@@ -203,6 +203,24 @@ describe('contractions', () => {
     ])
   })
 
+  it('keeps a quoted name with a character an unquoted name cannot hold apart from every other name', () => {
+    // "a-b" and a_b are two tables: creating one and dropping the other still drops a table.
+    expect(kinds('create table "a-b" (id int);\ndrop table a_b;')).toEqual(['drop table a_b'])
+    expect(kinds('create table a_b (id int);\ndrop table "a-b";')).toEqual(['drop table a_b'])
+    expect(kinds('create table "a-b" (id int);\ndrop table "a;b";')).toEqual(['drop table a_b'])
+    expect(kinds('create table "a b" (id int);\ndrop table "a-b";')).toEqual(['drop table a_b'])
+    expect(kinds('create table "a-b" (id int);\ndrop table "a-b";')).toEqual([])
+    expect(kinds('create table "public"."My Table" (id int);\ndrop table "My Table";')).toEqual([])
+    expect(kinds('alter table "a-b" drop column "x-y", drop column x_y;')).toEqual(['drop column a_b.x_y', 'drop column a_b.x_y'])
+    expect(kinds('alter table "a-b" rename column "old name" to "new name";')).toEqual(['rename column a_b.old_name'])
+  })
+
+  it('reads a quoted name written right against a keyword', () => {
+    expect(kinds('drop table"Rooms";')).toEqual(['drop table rooms'])
+    expect(kinds('alter table"public"."Profiles"drop column"Nick";')).toEqual(['drop column profiles.nick'])
+    expect(findContractions('select 1;\ndrop table"Rooms";')).toEqual([{ kind: 'drop table', object: 'rooms', line: 2 }])
+  })
+
   it('counts a dropped schema, sequence or domain the migration did not create', () => {
     expect(kinds('drop schema legacy cascade;\ndrop sequence if exists public.ticket_seq;\ndrop domain public.email;')).toEqual([
       'drop schema legacy',

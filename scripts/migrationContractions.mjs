@@ -15,18 +15,33 @@
 
 import { migrationVersion } from './migrationVersions.mjs'
 
+const blank = (text) => text.replace(/[^\n]/g, ' ')
+const separator = (text) => `;${' '.repeat(text.length - 1)}`
+// A dollar-quoted body right after DO runs when the migration runs. A function body runs only when
+// something calls the function.
+const DO_BEFORE_BODY = /(?:^|[^\w$])do\s*(?:language\s+[\w$]+\s*)?$/i
+// In a DO body, these PL/pgSQL words start a new statement: `if … then alter table …`.
+const PLPGSQL_BREAK = /^(?:begin|declare|then|else|loop|exception)(?![\w$])/i
+
 // Comments, string literals and dollar-quoted bodies become spaces, newlines kept: a DROP inside a
 // function body or a comment is not a statement of the migration, and line numbers still match.
+// The body of a DO block stays code, with a statement break at its start, at its end and at each
+// PL/pgSQL word of PLPGSQL_BREAK.
 export function sqlCode(sql) {
+  return scan(sql, { plpgsql: false, lineComments: [] })
+}
+
+// lineComments collects the line comments outside every string and body: [{ index, text }].
+function scan(sql, { plpgsql, lineComments }) {
   let out = ''
   let index = 0
-  const blank = (text) => text.replace(/[^\n]/g, ' ')
   while (index < sql.length) {
     const rest = sql.slice(index)
     let match
     if (rest.startsWith('--')) {
       const end = sql.indexOf('\n', index)
       const stop = end === -1 ? sql.length : end
+      lineComments?.push({ index, text: sql.slice(index, stop) })
       out += blank(sql.slice(index, stop))
       index = stop
     } else if (rest.startsWith('/*')) {
@@ -43,7 +58,14 @@ export function sqlCode(sql) {
       const tag = match[0]
       const end = sql.indexOf(tag, index + tag.length)
       const stop = end === -1 ? sql.length : end + tag.length
-      out += blank(sql.slice(index, stop))
+      if (DO_BEFORE_BODY.test(out.slice(-80))) {
+        const bodyEnd = end === -1 ? sql.length : end
+        out += separator(tag)
+        out += scan(sql.slice(index + tag.length, bodyEnd), { plpgsql: true, lineComments: null })
+        if (end !== -1) out += separator(tag)
+      } else {
+        out += blank(sql.slice(index, stop))
+      }
       index = stop
     } else if (rest[0] === "'" || rest[0] === '"') {
       const quote = rest[0]
@@ -53,9 +75,13 @@ export function sqlCode(sql) {
         else if (sql[cursor] === quote) { cursor += 1; break }
         else cursor += 1
       }
-      // A quoted identifier stays, unquoted, so "Profiles" still names the table.
-      out += quote === '"' ? sql.slice(index + 1, cursor - 1).toLowerCase().padEnd(cursor - index, ' ') : blank(sql.slice(index, cursor))
+      // A quoted identifier stays, unquoted and without padding, so "public"."Profiles" still
+      // reads as public.profiles. It holds no newline, so line numbers still match.
+      out += quote === '"' ? sql.slice(index + 1, cursor - 1).replaceAll('""', '"').toLowerCase() : blank(sql.slice(index, cursor))
       index = cursor
+    } else if (plpgsql && !/[\w$]/.test(sql[index - 1] ?? '') && (match = PLPGSQL_BREAK.exec(rest))) {
+      out += separator(match[0])
+      index += match[0].length
     } else {
       out += sql[index]
       index += 1
@@ -138,13 +164,57 @@ function functionSignatures(text, keyword) {
 const sameSignature = (left, right) =>
   left.name === right.name && left.args !== null && right.args !== null && left.args.join(',') === right.args.join(',')
 
-// Every contraction of a migration: { kind, object, line }.
-export function findContractions(sql) {
+const signatureKey = ({ name, args }) => `${name}(${args.join(',')})`
+
+const RETURN_TYPE_ALIASES = [
+  [/\bint4\b|\bint\b/g, 'integer'], [/\bint8\b/g, 'bigint'], [/\bint2\b/g, 'smallint'], [/\bbool\b/g, 'boolean'],
+  [/\bfloat8\b/g, 'double precision'], [/\bfloat4\b/g, 'real'], [/\bvarchar\b/g, 'character varying'],
+  [/\btimestamptz\b/g, 'timestamp with time zone'], [/\btimetz\b/g, 'time with time zone'],
+  [/\btimestamp\b(?! with)/g, 'timestamp without time zone'],
+]
+
+// The RETURNS clause of a function, normalized so `returns int` and `returns integer` compare equal.
+// null when the function has none (a procedure, or OUT arguments only).
+function returnsClause(afterArguments) {
+  const match = /^returns (.*?)(?: (?:language|as|security|set|stable|immutable|volatile|strict|called|parallel|cost|rows|window|leakproof|not|external|begin|return|transform)\b.*)?$/.exec(afterArguments)
+  if (!match) return null
+  let clause = match[1].replace(/\bpublic\./g, '').replace(/\s*([(),])\s*/g, '$1').trim()
+  for (const [alias, type] of RETURN_TYPE_ALIASES) clause = clause.replace(alias, type)
+  return clause
+}
+
+// True when code written for the `before` RETURNS still works with `after`: the same clause, or a
+// RETURNS TABLE that keeps every column of the old one, with its type, and adds others.
+function keepsReturnShape(before, after) {
+  if (before === after) return true
+  const columns = (clause) => /^(setof )?table\((.*)\)$/.exec(clause ?? '')
+  const old = columns(before)
+  const next = columns(after)
+  if (!old || !next || old[1] !== next[1]) return false
+  const nextColumns = new Set(topLevelParts(next[2]))
+  return topLevelParts(old[2]).every((column) => nextColumns.has(column))
+}
+
+// The functions and procedures a migration creates: [{ name, args, returns }].
+export function functionDefinitions(sql) {
+  return statements(sql).flatMap(({ text }) => {
+    const match = new RegExp(`^create (?:or replace )?(?:function|procedure) (${NAME})\\s*\\((.*?)\\)\\s*((?:returns|language|as|security|set|stable|immutable|volatile)\\b.*|$)`).exec(text)
+    return match ? [{ name: unqualified(match[1]), args: argumentTypes(match[2]), returns: returnsClause(match[3]) }] : []
+  })
+}
+
+// Every contraction of a migration: { kind, object, line }. previousReturns maps `name(arg types)`
+// to the RETURNS clause the earlier migrations gave that function; with it, a function dropped and
+// created again with the same arguments counts too when its new RETURNS breaks the old callers.
+export function findContractions(sql, { previousReturns = new Map() } = {}) {
   const list = statements(sql)
   const createdTables = new Set()
   const createdViews = new Set()
   const createdTypes = new Set()
-  const createdFunctions = []
+  const createdSequences = new Set()
+  const createdDomains = new Set()
+  const createdSchemas = new Set()
+  const createdFunctions = functionDefinitions(sql)
   // What the migration creates, wherever it does: a table it creates and drops is scaffolding, and a
   // view or function it drops and creates again with the same arguments keeps its shape.
   for (const { text } of list) {
@@ -155,25 +225,37 @@ export function findContractions(sql) {
       createdViews.add(unqualified(match[1]))
     } else if ((match = new RegExp(`^create type (${NAME})`).exec(text))) {
       createdTypes.add(unqualified(match[1]))
-    } else if ((match = new RegExp(`^create (?:or replace )?(function|procedure) (${NAME})\\s*\\((.*?)\\)\\s*(?:returns|language|as|security|set|stable|immutable|volatile|$)`).exec(text))) {
-      createdFunctions.push({ name: unqualified(match[2]), args: argumentTypes(match[3]) })
+    } else if ((match = new RegExp(`^create (?:(?:temp|temporary|unlogged) )?sequence (?:if not exists )?(${NAME})`).exec(text))) {
+      createdSequences.add(unqualified(match[1]))
+    } else if ((match = new RegExp(`^create domain (${NAME})`).exec(text))) {
+      createdDomains.add(unqualified(match[1]))
+    } else if ((match = new RegExp(`^create schema (?:if not exists )?(${NAME})`).exec(text))) {
+      createdSchemas.add(match[1])
     }
+  }
+  const createdOf = {
+    table: createdTables, view: createdViews, 'materialized view': createdViews, type: createdTypes,
+    sequence: createdSequences, domain: createdDomains, schema: createdSchemas,
   }
 
   const found = []
   const add = (kind, object, line) => found.push({ kind, object, line })
   for (const { text, line } of list) {
     let match
-    if ((match = /^drop (table|view|materialized view|type) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
+    if ((match = /^drop (table|view|materialized view|type|sequence|domain|schema) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
       const [, what, names] = match
-      const created = what === 'table' ? createdTables : what === 'type' ? createdTypes : createdViews
-      for (const name of topLevelParts(names).map(unqualified)) {
-        if (!created.has(name)) add(`drop ${what}`, name, line)
+      for (const name of topLevelParts(names).map((part) => (what === 'schema' ? part : unqualified(part)))) {
+        if (!createdOf[what].has(name)) add(`drop ${what}`, name, line)
       }
     } else if ((match = /^drop (function|procedure) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
       for (const signature of functionSignatures(match[2], match[1])) {
-        if (createdFunctions.some((created) => sameSignature(signature, created))) continue
         const object = `${signature.name}(${signature.args?.join(', ') ?? '…'})`
+        const same = createdFunctions.find((created) => sameSignature(signature, created))
+        if (same) {
+          const before = previousReturns.get(signatureKey(same))
+          if (before !== undefined && !keepsReturnShape(before, same.returns)) add(`change the return type of ${match[1]}`, object, line)
+          continue
+        }
         const recreated = createdFunctions.some((created) => created.name === signature.name)
         add(recreated ? `change the arguments of ${match[1]}` : `drop ${match[1]}`, object, line)
       }
@@ -221,14 +303,21 @@ export function findContractions(sql) {
   return found
 }
 
-const MARKER_LINE = /^\s*--\s*contract:(.*)$/gim
+const MARKER_LINE = /^--\s*contract:(.*)$/i
 const PULL_REQUEST = /^(?:#\d+|https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+)$/
 
-// The `-- contract:` lines of a migration: [{ line, expand, unusedSince, problem }].
+// The `-- contract:` lines of a migration: [{ line, expand, unusedSince, problem }]. Only a line
+// comment of its own at the top level counts, not one inside a string, a body or a block comment.
 export function contractMarkers(sql) {
   const markers = []
-  for (const match of sql.matchAll(MARKER_LINE)) {
-    const line = sql.slice(0, match.index).split('\n').length
+  const lineComments = []
+  scan(sql, { plpgsql: false, lineComments })
+  for (const comment of lineComments) {
+    const lineStart = sql.lastIndexOf('\n', comment.index - 1) + 1
+    if (sql.slice(lineStart, comment.index).trim()) continue
+    const match = MARKER_LINE.exec(comment.text)
+    if (!match) continue
+    const line = sql.slice(0, comment.index).split('\n').length
     const fields = Object.fromEntries(match[1].trim().split(/\s+/).filter(Boolean).map((field) => {
       const at = field.indexOf('=')
       return at === -1 ? [field, ''] : [field.slice(0, at), field.slice(at + 1)]
@@ -286,9 +375,18 @@ export function addedMigrations(git, env = {}) {
 export function migrationContractionError({ migrations, baseline, added = null }) {
   const names = new Set(migrations.map(({ name }) => name))
   const problems = []
+  // The RETURNS clause each function has after the migrations read so far, baseline included.
+  const previousReturns = new Map()
+  const remember = (sql) => {
+    for (const definition of functionDefinitions(sql)) previousReturns.set(signatureKey(definition), definition.returns)
+  }
   for (const { name, sql } of [...migrations].sort((left, right) => left.name.localeCompare(right.name))) {
-    if (baseline.has(name)) continue
-    const contractions = findContractions(sql)
+    if (baseline.has(name)) {
+      remember(sql)
+      continue
+    }
+    const contractions = findContractions(sql, { previousReturns: new Map(previousReturns) })
+    remember(sql)
     const markers = contractMarkers(sql)
     for (const marker of markers) {
       const where = `${name}:${marker.line}`

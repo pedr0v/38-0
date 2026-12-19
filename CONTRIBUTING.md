@@ -16,12 +16,14 @@ Issues, pull requests, commits, reviews and replies are written in English.
    stack.
 5. A migration keeps the code deployed before it working, because a rollback of
    the deploy runs that code on the new database. Removing or reshaping what the
-   code reads (dropping a column, table or function, renaming, changing a column
-   type or the arguments of an RPC, `SET NOT NULL` without a default) ships in
+   code reads (dropping a column, table, function, sequence or domain, renaming,
+   changing a column type, the arguments of an RPC or the columns it returns,
+   `SET NOT NULL` without a default), also inside a `DO` block, ships in
    three pull requests: expand (add the new shape next to the old one), migrate
    (move the code off the old object and deploy it), then contract, in a
    migration of its own with the line
-   `-- contract: expand=<the expand migration>.sql unused-since=#<the pull request in production that stopped using it>`.
+   `-- contract: expand=<the expand migration>.sql unused-since=#<the pull request in production that stopped using it>`
+   as a comment line of its own, outside any `DO` block or function body.
    `npm run db:verify` refuses a contraction without it. The migrations listed in
    `scripts/migration-contraction-baseline.json` predate the rule; never add to
    that list.

@@ -120,6 +120,72 @@ describe('contractions', () => {
     expect(sqlCode('a -- b\nc').split('\n')).toEqual(['a     ', 'c'])
   })
 
+  it('checks the body of a DO block, which runs with the migration', () => {
+    const sql = [
+      'do $$',
+      'begin',
+      '  if exists (select 1 from information_schema.columns where column_name = \'nick\') then',
+      '    alter table public.profiles rename column nick to nickname;',
+      '  end if;',
+      'end;',
+      '$$;',
+      'do language plpgsql $guard$ declare n int; begin',
+      '  if n is null then alter table public.profiles drop column legacy_name; else drop table public.rooms; end if;',
+      'exception when others then null;',
+      'end $guard$;',
+    ].join('\n')
+    expect(findContractions(sql)).toEqual([
+      { kind: 'rename column', object: 'profiles.nick', line: 4 },
+      { kind: 'drop column', object: 'profiles.legacy_name', line: 9 },
+      { kind: 'drop table', object: 'rooms', line: 9 },
+    ])
+    // A function body inside a DO block and a string run later or never: they stay blank.
+    expect(kinds([
+      'do $$ begin',
+      '  execute \'alter table public.profiles drop column nick\';',
+      '  create function public.f() returns void language sql as $f$ drop table public.rooms $f$;',
+      'end $$;',
+    ].join('\n'))).toEqual([])
+  })
+
+  it('reads quoted names with a schema like unquoted ones', () => {
+    expect(kinds('alter table "public"."Profiles" drop column "Nick";')).toEqual(['drop column profiles.nick'])
+    expect(kinds('alter table "public".profiles drop column nick;')).toEqual(['drop column profiles.nick'])
+    expect(kinds('create table "public"."Foo" (id int);\ndrop table "public"."Foo";')).toEqual([])
+    expect(findContractions('select 1;\nalter table "public"."Profiles"\n  drop column "Nick";')).toEqual([
+      { kind: 'drop column', object: 'profiles.nick', line: 2 },
+    ])
+  })
+
+  it('counts a dropped schema, sequence or domain the migration did not create', () => {
+    expect(kinds('drop schema legacy cascade;\ndrop sequence if exists public.ticket_seq;\ndrop domain public.email;')).toEqual([
+      'drop schema legacy',
+      'drop sequence ticket_seq',
+      'drop domain email',
+    ])
+    expect(kinds([
+      'create schema if not exists scratch;', 'drop schema scratch cascade;',
+      'create sequence public.tmp_seq;', 'drop sequence public.tmp_seq;',
+      'create domain public.tmp_email as text;', 'drop domain public.tmp_email;',
+    ].join('\n'))).toEqual([])
+  })
+
+  it('counts a new RETURNS that breaks the callers of a function dropped and created again', () => {
+    const recreate = (returns: string) => [
+      'drop function if exists public.board(integer);',
+      `create function public.board(p_limit int) returns ${returns} language sql as $$ select 1 $$;`,
+    ].join('\n')
+    const previousReturns = new Map([['board(integer)', 'table(user_id uuid,points bigint)']])
+    expect(kinds(recreate('table(user_id uuid, points integer)'))).toEqual([])
+    expect(findContractions(recreate('table(user_id uuid, points integer)'), { previousReturns }).map(({ kind, object }) => `${kind} ${object}`))
+      .toEqual(['change the return type of function board(integer)'])
+    expect(findContractions(recreate('setof jsonb'), { previousReturns })).toHaveLength(1)
+    expect(findContractions(recreate('table(user_id uuid)'), { previousReturns })).toHaveLength(1)
+    // A new column keeps the old callers working.
+    expect(findContractions(recreate('table (user_id uuid, points int8, rank int)'), { previousReturns })).toEqual([])
+    expect(findContractions(recreate('int'), { previousReturns: new Map([['board(integer)', 'integer']]) })).toEqual([])
+  })
+
   it('gives the line where the statement starts', () => {
     expect(findContractions('select 1;\n\n  alter table public.profiles\n    drop column nick;\n')).toEqual([
       { kind: 'drop column', object: 'profiles.nick', line: 3 },
@@ -133,6 +199,18 @@ describe('contract markers', () => {
       { line: 2, expand: '0100_add_display_name.sql', unusedSince: '#140', problem: null },
     ])
     expect(contractMarkers('--contract: unused-since=https://github.com/pedr0v/38-0/pull/140 expand=0100_a.sql')[0]?.problem).toBeNull()
+  })
+
+  it('reads only a marker on its own line at the top level', () => {
+    const line = '-- contract: expand=0100_a.sql unused-since=#140'
+    expect(contractMarkers([
+      `select '\n${line}\n';`,
+      `create function public.f() returns void language sql as $$\n${line}\n$$;`,
+      `do $$ begin\n${line}\nend $$;`,
+      `/*\n${line}\n*/`,
+      `select 1; ${line}`,
+      `  ${line}`,
+    ].join('\n')).map(({ line: at }) => at)).toEqual([14])
   })
 
   it('names what a marker misses', () => {
@@ -176,6 +254,17 @@ describe('db:verify refusal of contractions', () => {
       .toContain('0101_note.sql:1 has a contract marker that names no expand= migration or no unused-since= pull request')
   })
 
+  it('compares a new RETURNS with the one the earlier migrations gave the function', () => {
+    const create = (name: string, returns: string) => ({
+      name,
+      sql: `drop function if exists public.board(integer);\ncreate function public.board(p_limit int) returns ${returns} language sql as $$ select 1 $$;\n`,
+    })
+    const first = create('0100_board.sql', 'table(user_id uuid, points bigint)')
+    expect(migrationContractionError({ migrations: [first, create('0101_board.sql', 'table(user_id uuid, points bigint, rank int)')], baseline: new Set([first.name]), added: null })).toBeNull()
+    expect(migrationContractionError({ migrations: [first, create('0101_board.sql', 'table(user_id uuid)')], baseline: new Set([first.name]), added: null }))
+      .toContain('0101_board.sql:1 change the return type of function board(integer)')
+  })
+
   it('never checks a migration of the baseline', () => {
     expect(migrationContractionError({ migrations: [contraction], baseline: new Set([contraction.name]), added: null })).toBeNull()
   })
@@ -195,6 +284,8 @@ describe('the baseline', () => {
       'drop function multiplayer_result_category(boolean, boolean)',
       'drop function reserve_multiplayer_daily_attempt(text, date, uuid, uuid)',
     ])
+    const guarded = repoMigrations.find(migration => migration.name === '0118_membership_downgrade.sql')
+    expect(guarded && kinds(guarded.sql)).toEqual(['rename column profiles.pending_upgrade_subscription_id'])
     const copy = { name: '9999_copy.sql', sql: old?.sql ?? '' }
     expect(migrationContractionError({ migrations: [...repoMigrations, copy], baseline, added: null }))
       .toContain('9999_copy.sql contracts the schema without a contract marker')
@@ -225,6 +316,17 @@ describe('added migrations', () => {
       diff: '',
       'ls-files': 'supabase/migrations/0271_b.sql\n',
     }))).toEqual(new Set(['0271_b.sql']))
+  })
+
+  it('diffs a push to main from the first parent of the pushed commit', () => {
+    const calls: string[][] = []
+    const run: Git = (args) => {
+      calls.push(args)
+      return git({ 'rev-list': 'head parent\n', 'merge-base': null, diff: 'supabase/migrations/0272_c.sql\n', 'ls-files': '' })(args)
+    }
+    expect(addedMigrations(run, { GITHUB_EVENT_NAME: 'push' })).toEqual(new Set(['0272_c.sql']))
+    expect(calls.find(args => args[0] === 'diff')).toContain('parent')
+    expect(calls.some(args => args[0] === 'merge-base')).toBe(false)
   })
 
   it('says it cannot tell when git has no base', () => {

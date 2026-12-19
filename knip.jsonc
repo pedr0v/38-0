@@ -1,0 +1,28 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Files that something other than an import loads. Knip finds the rest by itself: Vite,
+  // Vitest, ESLint, Capacitor and the npm scripts in package.json.
+  "entry": [
+    // Built by scripts/static-posthog.mjs and served by vite.config.ts by path.
+    "src/googleTagStaticEntry.ts",
+    "src/posthogStaticEntry.ts",
+    // Cloudflare Pages Functions: routes by file path.
+    "functions/**/*.ts",
+    // Supabase Edge Functions (Deno): one entrypoint per function.
+    "supabase/functions/*/index.ts",
+    // Cloudflare Workers: the main of each wrangler.jsonc.
+    "workers/*/src/index.ts",
+    // Scripts run by hand or by CI with node, deno or tsx.
+    "scripts/**/*.{mjs,cjs,ts}",
+    // Deno tests and fixtures that tests load by path.
+    "tests/deno/**/*.ts",
+    "tests/fixtures/**/*.{ts,tsx}"
+  ],
+  // Type declarations of .mjs scripts: TypeScript reads them next to the script.
+  "ignore": ["**/*.d.mts"],
+  // jsr: is a Deno import scheme, not a package. scripts/dead-code.mjs runs dpdm by its path in
+  // node_modules/.bin, which Knip does not follow.
+  "ignoreDependencies": ["jsr", "dpdm"],
+  // The Supabase CLI is installed on the machine that runs these scripts, not from npm.
+  "ignoreBinaries": ["supabase"]
+}

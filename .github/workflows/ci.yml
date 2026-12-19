@@ -129,8 +129,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The suppression check below compares with the first parent: the base
-          # of a pull request's merge commit, or main before a push.
+          # The suppression and dead code checks below compare with the first
+          # parent: the base of a pull request's merge commit, or main before a
+          # push.
           fetch-depth: 2
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -186,6 +187,36 @@ jobs:
           key: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-
 
+      # Knip's cache of each file's parse, keyed by content. Any earlier cache of
+      # the same lockfile and knip.jsonc helps; only a push to main saves one.
+      - id: knip-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/knip
+          key: knip-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'knip.jsonc') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: knip-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'knip.jsonc') }}-
+
+      # Unused files, exports and dependencies (Knip) and import cycles (dpdm):
+      # the ones on main are frozen in .knip-suppressions.json and
+      # import-cycles.json, and a new one fails. A multi-commit main update and a
+      # manual run compare with the commit before it and with main.
+      - name: Dead code only goes down
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            base=HEAD^1
+          elif [[ "$GITHUB_EVENT_NAME" == push && -n "$PUSH_BEFORE" && "$(git rev-parse --verify HEAD^1 2>/dev/null)" == "$PUSH_BEFORE" ]]; then
+            base=HEAD^1
+          elif [[ "$GITHUB_EVENT_NAME" == push && -n "$PUSH_BEFORE" && ! "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            git fetch --quiet --no-tags --depth=1 origin "$PUSH_BEFORE"
+            base=FETCH_HEAD
+          else
+            git fetch --quiet --no-tags --depth=1 origin main
+            base=FETCH_HEAD
+          fi
+          npm run dead-code -- --base "$base"
+
       # Pre-existing violations are frozen in eslint-suppressions.json; any new
       # error fails the job. Fixing a suppressed one requires
       # `npx eslint . --prune-suppressions` in the same PR. The suppression check
@@ -204,6 +235,12 @@ jobs:
         with:
           path: node_modules/.cache/eslint
           key: ${{ steps.eslint-cache.outputs.cache-primary-key }}
+
+      - if: github.event_name == 'push' && steps.knip-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/knip
+          key: ${{ steps.knip-cache.outputs.cache-primary-key }}
 
   # The one type check of the run: the build below skips its own.
   types:

@@ -1,0 +1,1497 @@
+{
+  "version": 1,
+  "suppressions": {
+    "campaigns/membro-7-dias-gratis/build.mjs": {
+      "exports": {
+        "memberTrialPayload": {}
+      }
+    },
+    "scripts/mp-refactor/room-load.mjs": {
+      "unlisted": {
+        "ws": {}
+      }
+    },
+    "src/App.tsx": {
+      "exports": {
+        "isStaleChunkLoadError": {}
+      }
+    },
+    "src/adblock.ts": {
+      "exports": {
+        "openSupport": {}
+      },
+      "types": {
+        "OpenBenefitsDetail": {}
+      }
+    },
+    "src/admin.ts": {
+      "exports": {
+        "chatBanUser": {}
+      },
+      "types": {
+        "AdminAttempt": {},
+        "AdminDailyEntry": {},
+        "AdminMembersAnalytics": {},
+        "AdminRatingSuggestion": {},
+        "AdminReferralAttribution": {},
+        "AdminReferralPayout": {},
+        "AdminReferralPurchase": {},
+        "AdminRenewalProjectionMethod": {}
+      }
+    },
+    "src/annualSwitchOffer.ts": {
+      "exports": {
+        "annualSwitchClientGate": {},
+        "annualSwitchPaidMonths": {},
+        "recordAnnualSwitchEvent": {}
+      },
+      "types": {
+        "AnnualSwitchEvent": {},
+        "AnnualSwitchRail": {}
+      }
+    },
+    "src/appRefresh.ts": {
+      "exports": {
+        "screensCanRefresh": {}
+      }
+    },
+    "src/appShell.ts": {
+      "exports": {
+        "webAppShellOn": {}
+      }
+    },
+    "src/appShellNav.ts": {
+      "exports": {
+        "SHELL_HISTORY_STATE": {},
+        "shellTabRootScreen": {}
+      }
+    },
+    "src/blackFriday.ts": {
+      "exports": {
+        "blackFridayMemberYearPixPlan": {},
+        "blackFridayMemberYearPlan": {}
+      }
+    },
+    "src/blackFridayLastDays.ts": {
+      "exports": {
+        "BLACK_FRIDAY_LAST_DAYS_FROM": {},
+        "BLACK_FRIDAY_LAST_DAYS_UNTIL": {}
+      }
+    },
+    "src/career/calendar.ts": {
+      "exports": {
+        "isCareerCompetition": {},
+        "isCareerRegion": {},
+        "matchesCareerCompetition": {}
+      }
+    },
+    "src/career/careerDraft.ts": {
+      "exports": {
+        "CAREER_DRAFT_OPTIONS_PER_ROUND": {}
+      }
+    },
+    "src/career/clubLife.ts": {
+      "exports": {
+        "objectiveForDivision": {}
+      }
+    },
+    "src/career/types.ts": {
+      "types": {
+        "CareerLedgerEntry": {},
+        "CareerNewsKind": {},
+        "CareerOfferNegotiation": {},
+        "CareerOfferNegotiationStatus": {},
+        "CareerPressTrigger": {},
+        "CareerStatus": {},
+        "CareerTacticalRoles": {}
+      }
+    },
+    "src/chatModeration.ts": {
+      "types": {
+        "ChatMute": {}
+      }
+    },
+    "src/chatModerationAccess.ts": {
+      "exports": {
+        "NO_CHAT_MODERATION": {}
+      },
+      "types": {
+        "ChatModerationRole": {}
+      }
+    },
+    "src/clubKit.ts": {
+      "exports": {
+        "clubKitOf": {}
+      }
+    },
+    "src/components/BackButton.tsx": {
+      "types": {
+        "BackButtonVariant": {}
+      }
+    },
+    "src/components/Broadcast.tsx": {
+      "types": {
+        "BroadcastScoreSide": {},
+        "BroadcastShootoutKick": {},
+        "BroadcastShootoutSide": {},
+        "BroadcastSpeed": {}
+      }
+    },
+    "src/components/FriendsDock.tsx": {
+      "exports": {
+        "sortFriendsForDock": {}
+      }
+    },
+    "src/components/GiftNotice.tsx": {
+      "exports": {
+        "giftNoticeText": {}
+      }
+    },
+    "src/components/MemberOffer.tsx": {
+      "exports": {
+        "MEMBER_OFFER_VERSION": {}
+      }
+    },
+    "src/components/MultiplayerBroadcast.tsx": {
+      "exports": {
+        "MAX_UNCONFIRMED_FRAMES": {}
+      }
+    },
+    "src/components/MultiplayerGiftDialog.tsx": {
+      "exports": {
+        "MULTIPLAYER_GIFT_SURFACE": {}
+      }
+    },
+    "src/components/PatronNewsNotice.tsx": {
+      "exports": {
+        "PatronNewsContent": {}
+      }
+    },
+    "src/components/PlayerActionsSheet.tsx": {
+      "exports": {
+        "multiplayerModerationErrorMessage": {}
+      }
+    },
+    "src/components/PlayerFrame.tsx": {
+      "exports": {
+        "playerFrameTuneClass": {}
+      }
+    },
+    "src/components/RankingTable.tsx": {
+      "exports": {
+        "RankingIdentityName": {},
+        "rankingInitial": {}
+      }
+    },
+    "src/components/RenewalNotice.tsx": {
+      "types": {
+        "RenewalNoticePlan": {}
+      }
+    },
+    "src/components/SubscriptionDisclosure.tsx": {
+      "exports": {
+        "APPLE_EULA_URL": {}
+      }
+    },
+    "src/components/SupportModal.tsx": {
+      "files": {
+        "src/components/SupportModal.tsx": {}
+      }
+    },
+    "src/components/appShell/AppKit.tsx": {
+      "types": {
+        "AppChip": {}
+      }
+    },
+    "src/components/appShell/pullGesture.ts": {
+      "exports": {
+        "PULL_MIN_SPIN_MS": {},
+        "PULL_RESISTANCE": {},
+        "startsInScroller": {}
+      },
+      "types": {
+        "PullPhase": {}
+      }
+    },
+    "src/components/home/CompetitionsGrid.tsx": {
+      "types": {
+        "CompetitionBadge": {}
+      }
+    },
+    "src/dailyAgenda.ts": {
+      "exports": {
+        "dailyAgendaEntry": {}
+      }
+    },
+    "src/dailyClientGate.ts": {
+      "types": {
+        "DailyClientMismatch": {}
+      }
+    },
+    "src/dailyHome.ts": {
+      "exports": {
+        "cacheDailyHomeSnapshotForTests": {},
+        "emptyDailyHomeSnapshot": {}
+      },
+      "types": {
+        "DailyHomeAgendaEntry": {},
+        "DailyHomeSlotSnapshot": {},
+        "DailyHomeTrophyRow": {}
+      }
+    },
+    "src/dailyLeaderboard.ts": {
+      "duplicates": {
+        "DAILY_LEADERBOARD_PAGE_SIZE|DAILY_LEADERBOARD_LIMIT": {}
+      },
+      "exports": {
+        "DAILY_LEADERBOARD_LIMIT": {},
+        "sortDailyChallengeRows": {}
+      },
+      "types": {
+        "DailyTraceDraftOp": {},
+        "DailyTraceWorldCup": {}
+      }
+    },
+    "src/dailyRematch.ts": {
+      "types": {
+        "DailyRematchStatus": {}
+      }
+    },
+    "src/data/americasLeagues.ts": {
+      "exports": {
+        "AMERICAS_LEAGUES": {},
+        "AMERICAS_LEAGUE_CLUBS": {}
+      }
+    },
+    "src/data/clubWorldCupPool.ts": {
+      "exports": {
+        "CLUB_WORLD_CUP_TOURNAMENT_SIZE": {}
+      },
+      "types": {
+        "ClubWorldCupCampaignResult": {},
+        "ClubWorldCupTournament": {}
+      }
+    },
+    "src/data/clubs.ts": {
+      "types": {
+        "ClubTier": {}
+      }
+    },
+    "src/data/copaAmericaPool.ts": {
+      "exports": {
+        "COPA_AMERICA_TOURNAMENT_SIZE": {}
+      }
+    },
+    "src/data/dailyDuels.ts": {
+      "exports": {
+        "DAILY_DUEL_CUTOVER_DATE": {},
+        "DAILY_DUEL_EXTRA_FIRST_DATE": {},
+        "dailyDuelExtraDateForDayIndex": {}
+      },
+      "types": {
+        "DailyDuelPlayer": {},
+        "DailyDuelPlayerRef": {},
+        "DailyDuelSource": {}
+      }
+    },
+    "src/data/euroPool.ts": {
+      "files": {
+        "src/data/euroPool.ts": {}
+      }
+    },
+    "src/data/squadEditions.ts": {
+      "exports": {
+        "compareSquadOrder": {}
+      }
+    },
+    "src/data/sudamericanaPool.ts": {
+      "exports": {
+        "SUDAMERICANA_CAMPAIGNS": {},
+        "SUDAMERICANA_MISSING_FINALISTS": {},
+        "SUDAMERICANA_TOURNAMENT_SIZE": {}
+      },
+      "types": {
+        "MissingSudamericanaFinalist": {},
+        "SudamericanaCampaign": {},
+        "SudamericanaCampaignResult": {}
+      }
+    },
+    "src/data/types.ts": {
+      "exports": {
+        "squadLeague": {}
+      },
+      "types": {
+        "NationalTeamStatus": {},
+        "PlayerFacts": {}
+      }
+    },
+    "src/donations.ts": {
+      "files": {
+        "src/donations.ts": {}
+      }
+    },
+    "src/engine/challenge.ts": {
+      "exports": {
+        "CHALLENGE_VERSION": {}
+      }
+    },
+    "src/engine/daily.ts": {
+      "exports": {
+        "dailyDuelPoolForDay": {},
+        "dailyExtraDuelPoolForDay": {}
+      },
+      "types": {
+        "DailyDuelPlan": {}
+      }
+    },
+    "src/engine/formations.ts": {
+      "types": {
+        "FormationSlot": {}
+      }
+    },
+    "src/engine/leagues.ts": {
+      "types": {
+        "CompetitionProfile": {},
+        "ContinentalProfile": {},
+        "CupProfile": {}
+      }
+    },
+    "src/engine/ownGoals.ts": {
+      "exports": {
+        "OWN_GOALS_PER_TEAM_MATCH": {}
+      }
+    },
+    "src/engine/penalties.ts": {
+      "exports": {
+        "PENALTY_CONVERSION_RATE": {},
+        "drawWeightedPenaltyTaker": {}
+      },
+      "types": {
+        "PenaltyGoalEvent": {}
+      }
+    },
+    "src/engine/rng.ts": {
+      "exports": {
+        "pick": {}
+      }
+    },
+    "src/engine/roster.ts": {
+      "exports": {
+        "fatiguePenalty": {},
+        "fatiguePenaltyFor": {}
+      }
+    },
+    "src/engine/season.ts": {
+      "exports": {
+        "isTwoLegged": {},
+        "neutralVenueForClubFinal": {}
+      },
+      "types": {
+        "GroupStage": {},
+        "Phase": {},
+        "PlayoffState": {},
+        "SeasonCalendarFixture": {},
+        "WCGroup": {}
+      }
+    },
+    "src/engine/sim.ts": {
+      "exports": {
+        "NEUTRAL_MODS": {},
+        "SUDAMERICANA_EXPANSION_RIVAL_EDGE": {}
+      }
+    },
+    "src/entitlements.ts": {
+      "types": {
+        "CompetitionAccessPhase": {}
+      }
+    },
+    "src/euro.ts": {
+      "exports": {
+        "EURO_THIRD_PLACE_COMBINATION_TABLE": {}
+      },
+      "types": {
+        "EuroThirdFacingWinnerGroup": {},
+        "EuroThirdPlacePairing": {}
+      }
+    },
+    "src/friends.ts": {
+      "exports": {
+        "PRESENCE_HEARTBEAT_MS": {}
+      },
+      "types": {
+        "ApiFailure": {},
+        "ApiSuccess": {},
+        "ProfileRelation": {}
+      }
+    },
+    "src/friendsStore.ts": {
+      "exports": {
+        "PRESENCE_HEARTBEAT_MS": {}
+      }
+    },
+    "src/halv.ts": {
+      "files": {
+        "src/halv.ts": {}
+      }
+    },
+    "src/libertadores.ts": {
+      "exports": {
+        "SEASON_PUBLIC_AT": {},
+        "earlyAccessCountdown": {}
+      }
+    },
+    "src/match3d/script.ts": {
+      "types": {
+        "MatchActionType": {},
+        "MatchPitchFrame": {},
+        "PitchDot": {},
+        "PitchPoint": {}
+      }
+    },
+    "src/match3d/sim3d.ts": {
+      "types": {
+        "BallStateKind": {},
+        "QueuedFoul": {},
+        "QueuedPenalty": {}
+      }
+    },
+    "src/match3d/support.ts": {
+      "exports": {
+        "pitchToWorldInto": {}
+      }
+    },
+    "src/match3d/viewerLoadCause.ts": {
+      "exports": {
+        "VIEWER_LOAD_CAUSE_TIMEOUT_MS": {}
+      }
+    },
+    "src/membershipCopy.ts": {
+      "exports": {
+        "membershipBenefitsCopy": {}
+      }
+    },
+    "src/membershipTiers.ts": {
+      "types": {
+        "MembershipPlanCycle": {},
+        "MembershipPlanEligibility": {},
+        "SubscriptionChangeKind": {},
+        "SubscriptionPendingChange": {}
+      }
+    },
+    "src/mpRoomCreateRequest.ts": {
+      "exports": {
+        "mpRoomCreatePendingKey": {}
+      }
+    },
+    "src/mpRoomLists.ts": {
+      "exports": {
+        "fetchMpMyRooms": {},
+        "fetchMpRoomPublicList": {}
+      }
+    },
+    "src/mpRoomSocket.ts": {
+      "exports": {
+        "MP_ROOM_CLIENT_CLOSE": {},
+        "MP_ROOM_CMD_RETRIES_MAX": {},
+        "MP_ROOM_CMD_RETRY_MS": {},
+        "MP_ROOM_RESYNC_BUFFER_MAX": {},
+        "MP_ROOM_SPECTATOR_RESYNC_RETRY_MS": {},
+        "MP_ROOM_WELCOME_TIMEOUT_MS": {}
+      }
+    },
+    "src/mpRoomTransport.ts": {
+      "exports": {
+        "MP_ROOM_TRANSPORT_WELCOME_WAIT_MS": {},
+        "mpRoomAction": {}
+      }
+    },
+    "src/multiplayerAchievements.ts": {
+      "types": {
+        "AchievementProgress": {}
+      }
+    },
+    "src/multiplayerClient.ts": {
+      "types": {
+        "MultiplayerChatCursor": {},
+        "RoomConnectionRequestClass": {}
+      }
+    },
+    "src/multiplayerDaily.ts": {
+      "exports": {
+        "MULTIPLAYER_DAILY_WINDOWS": {}
+      },
+      "types": {
+        "MultiplayerDailyWindow": {},
+        "MultiplayerDailyWindowState": {},
+        "MultiplayerPassportFamily": {}
+      }
+    },
+    "src/multiplayerGifts.ts": {
+      "types": {
+        "MultiplayerGiftTier": {}
+      }
+    },
+    "src/multiplayerLeagues.ts": {
+      "types": {
+        "MultiplayerLeagueRole": {}
+      }
+    },
+    "src/multiplayerLive.ts": {
+      "exports": {
+        "isWeekendGroupsRoom": {},
+        "multiplayerLiveHoldMs": {},
+        "worldCupKnockoutLabel": {}
+      }
+    },
+    "src/multiplayerLiveDraft.ts": {
+      "exports": {
+        "LIVE_DRAFT_ABSENT_AFTER_ROUNDS": {},
+        "LIVE_DRAFT_DEFAULT_FORMATION": {},
+        "LIVE_DRAFT_HUMAN_CAP": {},
+        "LIVE_DRAFT_POS_RARITY": {},
+        "LIVE_DRAFT_RACE_LIST_MAX": {},
+        "LIVE_DRAFT_SQUAD_WINDOW": {}
+      },
+      "types": {
+        "LiveDraftHuman": {},
+        "LiveDraftPhase": {},
+        "LiveDraftRoundPickView": {},
+        "LiveDraftRoundState": {},
+        "LiveDraftStreamSeeds": {},
+        "LiveDraftStreamTag": {}
+      }
+    },
+    "src/multiplayerLiveDraftClient.ts": {
+      "exports": {
+        "LIVE_DRAFT_POLLING": {},
+        "fetchLiveDraftState": {},
+        "sendLiveDraftAct": {},
+        "sendLiveDraftList": {}
+      },
+      "types": {
+        "LiveDraftResponse": {}
+      }
+    },
+    "src/multiplayerLiveDraftStars.ts": {
+      "exports": {
+        "PREVIOUS_LIVE_DRAFT_STAR_SQUAD_IDS": {}
+      }
+    },
+    "src/multiplayerMedals.ts": {
+      "exports": {
+        "multiplayerPatronFrame": {}
+      },
+      "types": {
+        "MultiplayerArenaPlacement": {},
+        "MultiplayerArenaSeasonTier": {},
+        "MultiplayerPassLevelMetal": {},
+        "MultiplayerPassportSeasonTier": {},
+        "MultiplayerSeriesFrameTier": {},
+        "MultiplayerWeekendEditionTheme": {}
+      }
+    },
+    "src/multiplayerPass.ts": {
+      "types": {
+        "MultiplayerPassSources": {}
+      }
+    },
+    "src/multiplayerPassport.ts": {
+      "exports": {
+        "passportPagePlayed": {},
+        "passportStyleGlyph": {},
+        "passportStyleStamped": {}
+      }
+    },
+    "src/multiplayerProfile.ts": {
+      "exports": {
+        "MULTIPLAYER_PROFILE_THEMES": {}
+      },
+      "types": {
+        "MultiplayerCurrentSeason": {},
+        "MultiplayerPublicMedal": {}
+      }
+    },
+    "src/multiplayerQuickPlay.ts": {
+      "exports": {
+        "roomQuickPlay": {}
+      },
+      "types": {
+        "QuickPlayCompetition": {}
+      }
+    },
+    "src/multiplayerReviewMoment.ts": {
+      "exports": {
+        "ROOM_REVIEW_TOP_PLACES": {}
+      }
+    },
+    "src/multiplayerRoomLeft.ts": {
+      "exports": {
+        "MULTIPLAYER_ROOM_EXITS": {},
+        "multiplayerRoomLeftProperties": {},
+        "multiplayerRoomPhase": {}
+      },
+      "types": {
+        "MultiplayerRoomPhase": {}
+      }
+    },
+    "src/multiplayerSeries.ts": {
+      "exports": {
+        "forgetOwnMultiplayerSeriesTables": {},
+        "isMultiplayerSeries": {},
+        "multiplayerSeriesAbove": {},
+        "multiplayerSeriesBelow": {},
+        "parseMultiplayerSeriesRow": {}
+      },
+      "types": {
+        "MultiplayerSeriesCaller": {},
+        "MultiplayerSeriesMovement": {}
+      }
+    },
+    "src/native.ts": {
+      "duplicates": {
+        "NATIVE_AUTH_REDIRECT|NATIVE_AUTH_REDIRECT_ALLOWLIST": {}
+      }
+    },
+    "src/nativeAnalytics.ts": {
+      "exports": {
+        "APP_REOPEN_AFTER_MS": {},
+        "nativeAppVersion": {}
+      }
+    },
+    "src/oddsDisplay.ts": {
+      "exports": {
+        "ODDS_TIE_EPSILON": {}
+      }
+    },
+    "src/offerErrors.ts": {
+      "exports": {
+        "TRIAL_REFUSAL_PREFIX": {}
+      }
+    },
+    "src/onboarding.ts": {
+      "exports": {
+        "ONBOARDING_STAGES": {}
+      }
+    },
+    "src/onboardingFlow.ts": {
+      "exports": {
+        "ONBOARDING_PUSH_WAIT_MS": {}
+      }
+    },
+    "src/overallRanking.ts": {
+      "exports": {
+        "MULTIPLAYER_HEAD_TO_HEAD_LIMIT": {},
+        "MULTIPLAYER_RANKING_BOARDS": {},
+        "OVERALL_RANKING_MAX_OFFSET": {},
+        "OVERALL_RANKING_MODES": {},
+        "OVERALL_RANKING_PERIODS": {},
+        "PASSPORT_STYLES_PER_COMPETITION": {}
+      },
+      "types": {
+        "OverallRankingResult": {}
+      }
+    },
+    "src/patronOffer.ts": {
+      "exports": {
+        "PATRON_CALL_PREFIX": {}
+      }
+    },
+    "src/patronSeasonFrames.ts": {
+      "exports": {
+        "patronSeasonFrameConcept": {},
+        "patronSeasonFrameKey": {},
+        "patronSeasonFrameSet": {}
+      },
+      "types": {
+        "PatronSeasonFramePattern": {}
+      }
+    },
+    "src/persistence.ts": {
+      "exports": {
+        "MAX_STREAK_SHIELDS": {}
+      },
+      "types": {
+        "DailyPlayedKey": {}
+      }
+    },
+    "src/posthogCommon.ts": {
+      "exports": {
+        "PRODUCTION_HOSTS": {}
+      }
+    },
+    "src/posthogEvents.ts": {
+      "exports": {
+        "sanitizeProperties": {}
+      }
+    },
+    "src/posthogStatic.ts": {
+      "exports": {
+        "resetStaticPosthogForTests": {},
+        "staticPosthogEnabled": {}
+      }
+    },
+    "src/profanity.ts": {
+      "exports": {
+        "CHAT_MASK_WORDS": {},
+        "normalizeProfanityText": {},
+        "profanityWordCount": {}
+      }
+    },
+    "src/profileName.ts": {
+      "exports": {
+        "cleanDisplayName": {}
+      }
+    },
+    "src/pushNotifications.ts": {
+      "exports": {
+        "PUSH_ANDROID_CHANNEL": {},
+        "PUSH_MAX_ASKS": {},
+        "PUSH_PLUGIN": {}
+      }
+    },
+    "src/records.ts": {
+      "types": {
+        "CareerFix": {}
+      }
+    },
+    "src/referrals.ts": {
+      "types": {
+        "ReferralClaimStatus": {}
+      }
+    },
+    "src/remoteFlags.ts": {
+      "exports": {
+        "FIRST_EPOCH_HOLD_MS": {},
+        "FIRST_EPOCH_LOAD_WAIT_MS": {},
+        "NO_ID_DISTINCT_ID": {},
+        "REMOTE_FLAGS_EPOCH_FRESH_MS": {},
+        "REMOTE_FLAGS_EPOCH_KEY": {},
+        "REMOTE_FLAGS_EPOCH_PATH": {},
+        "REMOTE_FLAGS_EPOCH_POLL_MS": {},
+        "REMOTE_FLAGS_EXPOSURE_KEY": {},
+        "REMOTE_FLAGS_REFRESH_AFTER_MS": {},
+        "REMOTE_FLAGS_RETRY_AFTER_MS": {},
+        "REMOTE_FLAG_KEYS": {},
+        "checkFlagEpoch": {},
+        "remoteFlagsRequest": {}
+      }
+    },
+    "src/reviewPrompt.ts": {
+      "exports": {
+        "REVIEW_PROMPT_DRAFT_MILESTONE": {},
+        "REVIEW_PROMPT_MAX_PER_WINDOW": {},
+        "REVIEW_PROMPT_MIN_GAP_MS": {},
+        "REVIEW_PROMPT_PLUGIN": {},
+        "REVIEW_PROMPT_STATE_KEY": {},
+        "REVIEW_PROMPT_WINDOW_MS": {},
+        "readReviewPromptState": {},
+        "requestReviewAt": {},
+        "reviewPromptAvailable": {},
+        "reviewPromptBlockedBy": {},
+        "reviewPromptBusy": {},
+        "sanitizeReviewPromptState": {},
+        "scheduleReviewPrompt": {}
+      },
+      "types": {
+        "ReviewPromptBlock": {},
+        "ReviewPromptBusy": {},
+        "ReviewPromptState": {}
+      }
+    },
+    "src/screens/HomeJogar.tsx": {
+      "types": {
+        "JogarCompetition": {},
+        "JogarDaily": {},
+        "JogarOtherDaily": {}
+      }
+    },
+    "src/screens/jogarData.ts": {
+      "types": {
+        "JogarStreakDay": {}
+      }
+    },
+    "src/share.ts": {
+      "exports": {
+        "resultGrid": {}
+      },
+      "types": {
+        "CardTone": {}
+      }
+    },
+    "src/shareMeta.ts": {
+      "exports": {
+        "MAX_CHALLENGE_LINK_TROPHIES": {},
+        "isChallengeLinkStage": {}
+      },
+      "types": {
+        "ChallengeLinkOutcome": {},
+        "ChallengeLinkStage": {}
+      }
+    },
+    "src/shellEvents.ts": {
+      "exports": {
+        "APP_TABS": {},
+        "ONBOARDING_STEPS": {}
+      }
+    },
+    "src/slotSwap.ts": {
+      "types": {
+        "SlotSwapSlotProps": {}
+      }
+    },
+    "src/soloCompetitions.ts": {
+      "types": {
+        "SoloCompetitionId": {}
+      }
+    },
+    "src/streakShield.ts": {
+      "exports": {
+        "DAILY_START_SHIELD_TIMEOUT_MS": {}
+      },
+      "types": {
+        "StreakShieldAnswer": {}
+      }
+    },
+    "src/useGiftRecipientForm.ts": {
+      "types": {
+        "GiftRecipientInput": {}
+      }
+    },
+    "src/useSectionSpy.ts": {
+      "exports": {
+        "SECTION_SPY_SLACK": {},
+        "sectionUnderStrip": {}
+      }
+    },
+    "src/weekendRotation.ts": {
+      "exports": {
+        "WEEKEND_ROTATION_VERSION": {}
+      }
+    },
+    "src/weekendRotationLabels.ts": {
+      "exports": {
+        "weekendDraftKindLabel": {},
+        "weekendFormatLabel": {},
+        "weekendPoolLabel": {}
+      }
+    },
+    "supabase/functions/_shared/adminMembers.ts": {
+      "exports": {
+        "GA4_ANALYTICS_SCOPE": {},
+        "GA4_TOKEN_ENDPOINT": {},
+        "calculateArpu30d": {},
+        "calculateCycleDistribution": {},
+        "memberBillingDate": {},
+        "saoPauloMonthKey": {}
+      },
+      "types": {
+        "AdminArpu30d": {},
+        "AdminCycleDistribution": {},
+        "AdminRenewalMethod": {},
+        "AdminRenewalMethodMetric": {},
+        "AdminRenewalProjectionMethod": {},
+        "OrderedPageError": {},
+        "OrderedPageResult": {}
+      }
+    },
+    "supabase/functions/_shared/asaasPayments.ts": {
+      "duplicates": {
+        "setAsaasSubscriptionPlan|upgradeAsaasSubscriptionToPatron": {}
+      },
+      "exports": {
+        "ASAAS_PAID_STATUSES": {}
+      }
+    },
+    "supabase/functions/_shared/asaasWebhookQueue.ts": {
+      "exports": {
+        "ASAAS_EVENT_RETRY_WINDOW_MS": {},
+        "ASAAS_WEBHOOK_EVENTS": {},
+        "ASAAS_WEBHOOK_PATH": {}
+      },
+      "types": {
+        "AsaasWebhookQueueHook": {},
+        "AsaasWebhookQueueRead": {}
+      }
+    },
+    "supabase/functions/_shared/billing.ts": {
+      "types": {
+        "BillingDbError": {},
+        "BillingDbMutation": {},
+        "BillingDbSelect": {},
+        "BillingDbTable": {}
+      }
+    },
+    "supabase/functions/_shared/billingGrant.ts": {
+      "types": {
+        "BillingEntitlementGrant": {},
+        "BillingGrantRpcClient": {}
+      }
+    },
+    "supabase/functions/_shared/brPlans.ts": {
+      "exports": {
+        "BR_BLACK_FRIDAY_RENEWAL_PLAN": {},
+        "BR_LEGACY_PLAN_KEYS": {},
+        "BR_PATRON_CARD_PLAN_KEYS": {}
+      },
+      "types": {
+        "BrBillingCycle": {},
+        "BrGiftPlanKey": {},
+        "BrLegacyPlanKey": {},
+        "BrLifetimePlanKey": {},
+        "BrPatronAnnualPlanKey": {},
+        "BrPatronPlanKey": {},
+        "BrPlanEligibility": {},
+        "BrUpgradePlanKey": {}
+      }
+    },
+    "supabase/functions/_shared/cardCheckouts.ts": {
+      "exports": {
+        "CARD_CHECKOUT_OPEN_MS": {}
+      }
+    },
+    "supabase/functions/_shared/catalogAllocation.ts": {
+      "types": {
+        "CatalogAllocationRow": {}
+      }
+    },
+    "supabase/functions/_shared/catalogRevision.ts": {
+      "exports": {
+        "BUNDESLIGA_HISTORY_CATALOG_LEAGUES": {},
+        "CATALOG_REVISION_LEAGUES": {},
+        "SUDAMERICANA_EXPANSION_CATALOG_LEAGUES": {}
+      }
+    },
+    "supabase/functions/_shared/chatModerators.ts": {
+      "exports": {
+        "CHAT_MODERATION_ERRORS": {}
+      }
+    },
+    "supabase/functions/_shared/dailyEngineVersionPolicy.ts": {
+      "exports": {
+        "dailyEngineVersionNote": {}
+      },
+      "types": {
+        "UnacceptedEngineVersion": {}
+      }
+    },
+    "supabase/functions/_shared/emailBroadcast.ts": {
+      "exports": {
+        "ACCOUNT_NOTICE_AUDIENCE_PREFIX": {},
+        "AUTH_PAGE_SIZE": {},
+        "BATCH_DELAY_MS": {},
+        "BENEFITS_VIEWERS_AUDIENCE_PREFIX": {},
+        "EMAIL_BROADCAST_FUNNEL_VERSION": {},
+        "LOOKUP_CHUNK_SIZE": {},
+        "RESEND_BATCH_SIZE": {},
+        "isEmailBroadcastAudience": {}
+      },
+      "types": {
+        "AuthUserPage": {},
+        "EmailBroadcastAudience": {},
+        "EmailBroadcastLanguage": {},
+        "EmailBroadcastTextPart": {},
+        "RecipientState": {}
+      }
+    },
+    "supabase/functions/_shared/emailUnsubscribe.ts": {
+      "exports": {
+        "EMAIL_UNSUBSCRIBE_LANGUAGES": {}
+      },
+      "types": {
+        "EmailUnsubscribeLanguage": {}
+      }
+    },
+    "supabase/functions/_shared/engineBundle.entry.ts": {
+      "exports": {
+        "ENGINE_FINGERPRINT": {},
+        "ENGINE_VERSION": {},
+        "ENGINE_VERSION_STARTS_AT": {},
+        "MULTIPLAYER_ASSIST_ROWS_MAX": {},
+        "MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS": {},
+        "MULTIPLAYER_SCORER_ROWS_MAX": {},
+        "PREVIOUS_ENGINE_VERSION": {},
+        "SUPPORTED_ENGINE_VERSIONS": {},
+        "buildAuthoritativeMultiplayerAutoDrafts": {},
+        "buildAuthoritativeMultiplayerLiveRound": {},
+        "challengeDayIndex": {},
+        "engineVersionAt": {},
+        "engineVersionForDailyDay": {},
+        "isDraftTraceOpsPrefix": {},
+        "isSupportedEngineVersion": {},
+        "multiplayerRolloutFingerprintCompatible": {},
+        "sanitizeDraftTraceOps": {}
+      },
+      "types": {
+        "DailyReplayScore": {}
+      }
+    },
+    "supabase/functions/_shared/engineSchedule.ts": {
+      "exports": {
+        "engineScheduleCheckedAtForTests": {}
+      }
+    },
+    "supabase/functions/_shared/focusInvoice.ts": {
+      "exports": {
+        "focusBaseUrl": {}
+      }
+    },
+    "supabase/functions/_shared/friendsCore.ts": {
+      "exports": {
+        "profileIsMember": {}
+      }
+    },
+    "supabase/functions/_shared/growthWeekly.ts": {
+      "exports": {
+        "GROWTH_MARKER_PREFIX": {}
+      },
+      "types": {
+        "CountMap": {}
+      }
+    },
+    "supabase/functions/_shared/leaderboardVerifyBatch.ts": {
+      "types": {
+        "VerificationRpcError": {},
+        "VerificationRpcResponse": {}
+      }
+    },
+    "supabase/functions/_shared/leaderboardVerifyPlan.ts": {
+      "exports": {
+        "isInformativeIndeterminateNote": {}
+      }
+    },
+    "supabase/functions/_shared/memberTrial.ts": {
+      "exports": {
+        "PAYER_UNCHECKED": {},
+        "TRIAL_SWEEP_MIN_AGE_MS": {},
+        "TRIAL_SWEEP_NO_PAYMENT_MS": {}
+      }
+    },
+    "supabase/functions/_shared/membership.ts": {
+      "types": {
+        "BillingEventAnalytics": {},
+        "BillingEventPlan": {},
+        "MembershipTierName": {},
+        "PurchaseArgs": {}
+      }
+    },
+    "supabase/functions/_shared/membershipAnalytics.ts": {
+      "exports": {
+        "membershipEventTimestamp": {}
+      },
+      "types": {
+        "MembershipLifecycleEventName": {}
+      }
+    },
+    "supabase/functions/_shared/membershipRails.ts": {
+      "exports": {
+        "RAIL_STEP_WAITING": {}
+      },
+      "types": {
+        "RailRetryOutcome": {}
+      }
+    },
+    "supabase/functions/_shared/mpCore/protocol.ts": {
+      "types": {
+        "MpAckResult": {},
+        "MpAuthMessage": {},
+        "MpChatMessage": {},
+        "MpChatReportArgs": {},
+        "MpChatSendArgs": {},
+        "MpClientParseError": {},
+        "MpCloseCode": {},
+        "MpDraftOpsArgs": {},
+        "MpEventData": {},
+        "MpEventPayload": {},
+        "MpGiftNotice": {},
+        "MpLiveDraftActArgs": {},
+        "MpNameResetArgs": {},
+        "MpNoArgs": {},
+        "MpPresenceArgs": {},
+        "MpProtocolVersion": {},
+        "MpReadyArgs": {},
+        "MpServerParseError": {},
+        "MpSetSpeedArgs": {},
+        "MpXiEntry": {}
+      }
+    },
+    "supabase/functions/_shared/mpCore/room.ts": {
+      "exports": {
+        "ROOM_CHAT_RATE_MAX": {},
+        "ROOM_DEFAULT_FORMATION_ID": {},
+        "ROOM_MIN_HUMANS": {},
+        "ROOM_REPORT_RATE_MAX": {},
+        "ROOM_REPORT_RATE_WINDOW_MS": {},
+        "ROOM_SUPPORTED_OPS": {}
+      },
+      "types": {
+        "RoomAckRecord": {},
+        "RoomChatBan": {},
+        "RoomChatContextLine": {},
+        "RoomChatLine": {},
+        "RoomChatUnban": {},
+        "RoomConnection": {},
+        "RoomDisplayNames": {},
+        "RoomGift": {},
+        "RoomGiftSync": {},
+        "RoomLive": {},
+        "RoomNameReset": {},
+        "RoomPendingEffect": {},
+        "RoomReport": {},
+        "RoomResults": {},
+        "RoomSeatStatus": {},
+        "RoomSettings": {},
+        "RoomXiEntry": {}
+      }
+    },
+    "supabase/functions/_shared/mpScoring/index.ts": {
+      "exports": {
+        "COMPETITION_V3_FROM": {},
+        "WEEKEND_WILDCARD_FROM": {},
+        "arenaDayBests": {},
+        "compareDisplayName": {},
+        "competitionRawPoints": {},
+        "greatest": {},
+        "isCompetitionEligible": {},
+        "isLegacyCompetitionResult": {},
+        "isPassEligible": {},
+        "isWeekendEventResult": {},
+        "least": {},
+        "periodIncludes": {},
+        "resultSeasonStart": {},
+        "sum": {}
+      },
+      "types": {
+        "ArenaDayBest": {},
+        "DailyStatLatest": {},
+        "FamilyStanding": {},
+        "PassWeek": {}
+      }
+    },
+    "supabase/functions/_shared/mpSettlement/compute.ts": {
+      "exports": {
+        "isRankedForCompetition": {},
+        "payloadHashInput": {}
+      },
+      "types": {
+        "SettlementResultInput": {}
+      }
+    },
+    "supabase/functions/_shared/mpSettlement/sweep.ts": {
+      "exports": {
+        "WEEKEND_GAP_REPORT_SECONDS": {},
+        "WEEKEND_GAP_ROOM_SECONDS": {},
+        "settleUnsettledRoom": {},
+        "unsettledRooms": {}
+      }
+    },
+    "supabase/functions/_shared/mpSettlement/writer.ts": {
+      "exports": {
+        "applyStandings": {}
+      },
+      "types": {
+        "ResultsWriteStatus": {},
+        "SettlementDbAccess": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerAutoDrafts.ts": {
+      "exports": {
+        "cleanXI": {},
+        "cleanXIEntry": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerDaily.ts": {
+      "exports": {
+        "MULTIPLAYER_DAILY_LAUNCH_DATE": {},
+        "MULTIPLAYER_DAILY_ROLLOVER_MS": {},
+        "MULTIPLAYER_DAILY_TIME_ZONE_OFFSET_MS": {},
+        "isCurrentMultiplayerDailyKey": {}
+      },
+      "types": {
+        "MultiplayerDailyPlayStyle": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerHeadToHead.ts": {
+      "types": {
+        "MultiplayerHeadToHeadFixture": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerLiveDraft.ts": {
+      "exports": {
+        "LIVE_DRAFT_CAS_ATTEMPTS": {},
+        "commitLiveDraftXIs": {},
+        "updateLiveDraft": {}
+      },
+      "types": {
+        "LiveDraftResponse": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerLiveRound.ts": {
+      "exports": {
+        "cleanLiveState": {},
+        "maybeCompleteRoundRobinLiveState": {}
+      },
+      "types": {
+        "LiveRoundRowLimits": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerQuickPlayLaunch.ts": {
+      "exports": {
+        "quickPlayStartsAtMs": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerRequestLog.ts": {
+      "exports": {
+        "MULTIPLAYER_PREFIXED_ERROR_CODES": {},
+        "MULTIPLAYER_REQUEST_LOG_TAG": {},
+        "requestCountKey": {}
+      }
+    },
+    "supabase/functions/_shared/multiplayerRoomSession.ts": {
+      "exports": {
+        "draftAbandonedPlayer": {},
+        "liveReadyMergeHasWork": {}
+      },
+      "types": {
+        "RoomSessionTransition": {}
+      }
+    },
+    "supabase/functions/_shared/nativeStoreAccount.ts": {
+      "exports": {
+        "assertNativeStoreAccount": {},
+        "requireNativeStoreAccount": {}
+      }
+    },
+    "supabase/functions/_shared/posthogSync.ts": {
+      "exports": {
+        "POSTHOG_SYNC_PAGE": {}
+      }
+    },
+    "supabase/functions/_shared/push.ts": {
+      "exports": {
+        "ANDROID_CHANNEL_ID": {},
+        "DEFAULT_APNS_BUNDLE_ID": {}
+      },
+      "types": {
+        "ClaimedDevice": {}
+      }
+    },
+    "supabase/functions/_shared/railReplacementRetry.ts": {
+      "exports": {
+        "pendingRailReplacements": {}
+      },
+      "types": {
+        "RailReplacementOutcome": {},
+        "RailReplacementStep": {},
+        "WooviMandateState": {}
+      }
+    },
+    "supabase/functions/_shared/replayPoolHash.ts": {
+      "exports": {
+        "REPLAY_POOL_CHANGED": {},
+        "REPLAY_POOL_UNRECORDED": {}
+      }
+    },
+    "supabase/functions/_shared/resendWebhook.ts": {
+      "types": {
+        "EmailProviderEventName": {}
+      }
+    },
+    "supabase/functions/_shared/stripeMemberRail.ts": {
+      "exports": {
+        "STRIPE_RAIL_LOG": {}
+      }
+    },
+    "supabase/functions/_shared/stripeOffers.ts": {
+      "exports": {
+        "STRIPE_OFFER_REUSE_MS": {},
+        "STRIPE_REPLACE_PENDING": {},
+        "STRIPE_REPLACE_RESOLVED": {},
+        "reusableStripeOfferSession": {},
+        "stripeReplaceAttemptKey": {}
+      },
+      "types": {
+        "StripeOfferSessionParams": {},
+        "StripeSessionLike": {},
+        "StripeSubscriptionLike": {}
+      }
+    },
+    "supabase/functions/_shared/trialCheckoutRecovery.ts": {
+      "types": {
+        "NeedsDecisionEntry": {}
+      }
+    },
+    "supabase/functions/_shared/woovi.ts": {
+      "exports": {
+        "WOOVI_DEFERRED_STALE_LEAD_DAYS": {},
+        "isWooviSubscriptionNotFound": {},
+        "wooviPlanList": {}
+      },
+      "types": {
+        "WooviAddress": {},
+        "WooviPaidProof": {}
+      }
+    },
+    "tests/apple-store-world.ts": {
+      "exports": {
+        "emptyStoreProfile": {}
+      }
+    },
+    "tests/backend-status.test.tsx": {
+      "unlisted": {
+        "@supabase/functions-js": {},
+        "@supabase/postgrest-js": {}
+      }
+    },
+    "tests/css-cascade.ts": {
+      "exports": {
+        "compareSpecificity": {},
+        "specificity": {}
+      },
+      "types": {
+        "Specificity": {}
+      }
+    },
+    "tests/css-computed.ts": {
+      "exports": {
+        "gradientCentre": {}
+      }
+    },
+    "tests/harness.ts": {
+      "exports": {
+        "seasonFieldFor": {}
+      }
+    },
+    "tests/mpRoomWire.ts": {
+      "exports": {
+        "SECRET": {}
+      }
+    },
+    "tests/mpStandingsCompareFixture.ts": {
+      "types": {
+        "FakeRule": {}
+      }
+    },
+    "validate-duels.mjs": {
+      "files": {
+        "validate-duels.mjs": {}
+      }
+    },
+    "vite.daily-duel-names.ts": {
+      "exports": {
+        "computeDailyDuels": {}
+      },
+      "types": {
+        "BuiltDailyDuelMainDay": {},
+        "BuiltDailyDuels": {}
+      }
+    },
+    "vite.native-competition-branding.ts": {
+      "exports": {
+        "transformNativePresentationHtml": {}
+      }
+    },
+    "vitest.shard-sequencer.ts": {
+      "exports": {
+        "DURATIONS_FILE": {}
+      }
+    },
+    "workers/mp-api/src/auth.ts": {
+      "types": {
+        "AuthUser": {}
+      }
+    },
+    "workers/mp-api/src/clientFlags.ts": {
+      "exports": {
+        "CLIENT_FLAGS_FRESH_MS": {},
+        "CLIENT_FLAGS_OFF_MAX": {}
+      }
+    },
+    "workers/mp-api/src/flags.ts": {
+      "exports": {
+        "FLAG_KEYS": {},
+        "queueRuntime": {},
+        "readApiMode": {},
+        "settlerMode": {}
+      },
+      "types": {
+        "QueueRuntime": {},
+        "ReadApiMode": {},
+        "SettlerMode": {}
+      }
+    },
+    "workers/mp-api/src/http.ts": {
+      "exports": {
+        "allowedOrigins": {}
+      }
+    },
+    "workers/mp-api/src/rankings.ts": {
+      "exports": {
+        "seasonPageCacheKey": {}
+      }
+    },
+    "workers/mp-api/src/roomChat.ts": {
+      "types": {
+        "ContextLine": {}
+      }
+    },
+    "workers/mp-api/src/roomCreate.ts": {
+      "exports": {
+        "newRoomSeed": {},
+        "roomCreateRefusal": {}
+      }
+    },
+    "workers/mp-api/src/roomDeletions.ts": {
+      "exports": {
+        "ROOM_DELETION_CALL_MS": {}
+      }
+    },
+    "workers/mp-api/src/roomEffects.ts": {
+      "exports": {
+        "applyDirectoryEffect": {}
+      },
+      "types": {
+        "ChatEnvelope": {},
+        "DirectoryEnvelope": {},
+        "DirectoryOutcome": {},
+        "GameEnvelope": {},
+        "GiftSyncEnvelope": {},
+        "NameResetEnvelope": {},
+        "RoomEffectRetryError": {},
+        "SeatEffect": {},
+        "StatusEffect": {}
+      }
+    },
+    "workers/mp-api/src/roomSettlement.ts": {
+      "types": {
+        "SettlementOutcome": {}
+      }
+    },
+    "workers/mp-api/src/roomTicketClaims.ts": {
+      "exports": {
+        "ROOM_TICKET_CLAIMS_QUERY": {},
+        "TICKET_DISPLAY_NAME_MAX": {}
+      }
+    },
+    "workers/mp-rooms/src/roomOutbox.ts": {
+      "exports": {
+        "ROOM_OUTBOX_INPUT_BYTES_BUDGET": {},
+        "ROOM_OUTBOX_ROW_BYTES_BUDGET": {},
+        "roomEffectSeq": {},
+        "roomOutboxCoalesceKey": {}
+      }
+    },
+    "workers/mp-rooms/src/roomRuntime.ts": {
+      "types": {
+        "RoomRefusal": {}
+      }
+    },
+    "workers/mp-rooms/src/roomSockets.ts": {
+      "exports": {
+        "ROOM_UPGRADE_CLIENTS_MAX": {}
+      },
+      "types": {
+        "RoomSocketPhase": {}
+      }
+    }
+  }
+}

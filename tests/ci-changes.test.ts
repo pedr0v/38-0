@@ -352,7 +352,7 @@ describe('ci-changes: this repository', () => {
     expect(build).toMatch(/^ {8}env:\n(?: {10}\S.*\n)* {10}CI_TYPES_CHECKED: '1'\n/m)
   })
 
-  it('restores the npm and ESLint caches in the check jobs, and saves them only from the lint job', () => {
+  it('restores the npm, ESLint and Knip caches in the check jobs, and saves them only from the lint job', () => {
     const jobs = workflowJobs()
     for (const job of CHECK_PARTS) {
       const steps = stepsOf(jobs[job])
@@ -372,6 +372,12 @@ describe('ci-changes: this repository', () => {
     expect(scripts.lint).toBe('eslint . --max-warnings 0 --cache --cache-location node_modules/.cache/eslint/')
     expect(lint[at('run: npm run lint')]).toBe('run: npm run lint -- --cache-strategy content\n\n')
     expect(at('actions/cache/save@')).toBeGreaterThan(at('run: npm run lint'))
+    // The same for the Knip cache of the dead code check, at the path scripts/dead-code.mjs gives Knip.
+    expect(at('id: knip-cache')).toBeGreaterThan(at('run: npm ci '))
+    expect(lint[at('id: knip-cache')]).toContain('path: node_modules/.cache/knip\n')
+    expect(at('npm run dead-code -- --base')).toBeGreaterThan(at('id: knip-cache'))
+    expect(readFileSync(resolve(root, 'scripts/dead-code.mjs'), 'utf8')).toContain("'--cache', '--cache-location', 'node_modules/.cache/knip'")
+    expect(scripts['dead-code']).toBe('node scripts/dead-code.mjs')
   })
 
   // Measured on this suite: the 2 CPUs of the x64 runner are the 2 threads of one core, and a second
@@ -409,8 +415,8 @@ describe('ci-changes: this repository', () => {
     // Each concurrency group of a manual run is its own run id: never a PR number or a commit of main.
     expect(text).toContain("github.event_name == 'workflow_dispatch' && format('ci-dispatch-{0}', github.run_id)")
     const saves = text.split('\n').flatMap((line, i, lines) => (lines[i + 1]?.includes('actions/cache/save@') ? [line] : []))
-    // Two for the Deno modules of functions and db, two for npm and ESLint in lint.
-    expect(saves).toHaveLength(4)
+    // Two for the Deno modules of functions and db, three for npm, ESLint and Knip in lint.
+    expect(saves).toHaveLength(5)
     for (const line of saves) expect(line).toMatch(/^ {6}- if: github\.event_name == 'push' && /)
   })
 })

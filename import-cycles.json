@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "cycles": [
+    "src/dailyLeaderboard.ts -> src/persistence.ts -> src/dailyLeaderboard.ts",
+    "supabase/functions/_shared/asaasPayments.ts -> supabase/functions/_shared/asaasPromoInvoice.ts -> supabase/functions/_shared/asaasPayments.ts"
+  ]
+}

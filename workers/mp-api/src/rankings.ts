@@ -20,6 +20,7 @@ import { readFlags } from './flags.ts'
 import { corsHeaders, errorJson, json } from './http.ts'
 import { boardSeason, readSeasonPage, readSeasonRowOf, SEASON_PAGE_COUNT, SEASON_PAGE_SIZE } from './seasonRanking.ts'
 import type { SeasonBoard, SeasonInfo } from './seasonRanking.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type ReadDeps = AuthDeps & {
   /** Database client for one request (tests pass a fake). */
@@ -92,7 +93,7 @@ class ReadUnavailable extends Error {
 function readFailure(request: Request, env: Env, route: ReadRoute, error: unknown): Response {
   if (error instanceof ReadUnavailable) return errorJson(request, env, 'db-unavailable', 503)
   // The error class only: a database error message may quote a parameter.
-  console.error(JSON.stringify({ evt: 'mp-api-read-error', route, error: error instanceof Error ? error.name : 'unknown' }))
+  console.error(JSON.stringify({ evt: 'mp-api-read-error', route, error: errorName(error) }))
   return errorJson(request, env, 'db-error', 503)
 }
 
@@ -146,7 +147,7 @@ export async function handleReadRoute(
       if (hit) return cachedJson(request, env, await hit.text(), 'hit')
     } catch (error) {
       // A cache failure is a miss.
-      console.warn(JSON.stringify({ evt: 'mp-api-cache-read-error', route: 'rankings', error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-read-error', route: 'rankings', error: errorName(error) }))
     }
   }
 
@@ -173,7 +174,7 @@ export async function handleReadRoute(
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${SEASON_PAGE_MAX_AGE_S}` },
     })
     const write = cache.put(key, stored).catch((error: unknown) => {
-      console.warn(JSON.stringify({ evt: 'mp-api-cache-write-error', route: 'rankings', error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-write-error', route: 'rankings', error: errorName(error) }))
     })
     if (deps.waitUntil) deps.waitUntil(write)
     else await write

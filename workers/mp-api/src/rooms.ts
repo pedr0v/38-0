@@ -48,6 +48,7 @@ import {
   signRoomTicket,
 } from '../../../supabase/functions/_shared/mpCore/roomTicket.ts'
 import { ROOM_FORMATION_IDS } from '../../../supabase/functions/_shared/mpCore/room.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type RoomRoute = 'room-ticket' | 'room-ws'
 
@@ -199,7 +200,7 @@ export async function roomSeatHeld(env: Env, code: string, userId: string, timeo
     if (answer === 'timeout') return failed('timeout')
     return typeof answer === 'boolean' ? answer : failed('bad-answer')
   } catch (error) {
-    return failed(error instanceof Error ? error.name : 'unknown')
+    return failed(errorName(error))
   } finally {
     if (timer !== null) clearTimeout(timer)
   }
@@ -242,7 +243,7 @@ export async function handleRoomTicket(request: Request, env: Env, deps: RoomRou
     read = await readRoomTicket(db.sql, auth.user.userId, code)
   } catch (error) {
     // The error class only: a database error message may quote the user id.
-    console.error(JSON.stringify({ evt: 'mp-api-ticket-claims-error', error: error instanceof Error ? error.name : 'unknown' }))
+    console.error(JSON.stringify({ evt: 'mp-api-ticket-claims-error', error: errorName(error) }))
     return errorJson(request, env, 'db-error', 503)
   } finally {
     const closing = db.close()
@@ -301,7 +302,7 @@ export async function handleRoomSocket(request: Request, env: Env, code: string,
   try {
     return await env.ROOMS.getByName(code).fetch(request)
   } catch (error) {
-    console.error(JSON.stringify({ evt: 'mp-api-room-forward-error', error: error instanceof Error ? error.name : 'unknown' }))
+    console.error(JSON.stringify({ evt: 'mp-api-room-forward-error', error: errorName(error) }))
     return errorJson(request, env, 'room-runtime-unavailable', 503)
   }
 }

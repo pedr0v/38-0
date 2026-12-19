@@ -25,6 +25,7 @@ import type { BillingDbClient } from './billing.ts'
 import { brCardSubscriptionPlan, brPlanFromKey, type BrCheckoutPlan } from './brPlans.ts'
 import type { RailDeps } from './membershipRails.ts'
 import { closePromoCharge, type OpenPromoCharge } from './promoCharges.ts'
+import { errorMessage } from './errorLabel.ts'
 
 /** The account has a card checkout that could not be closed: the new one is not opened (409). */
 export const CARD_CHECKOUT_PENDING = 'billing-card-checkout-pending'
@@ -109,7 +110,7 @@ export async function closeOpenCardCheckouts(
     open = await openCardCheckouts(db, input.userId, input.now)
   } catch (error) {
     console.error('[card-checkout] open checkouts not read, checkout opened without the check',
-      error instanceof Error ? error.message : 'unknown-error')
+      errorMessage(error))
     return true
   }
   for (const checkout of open) {
@@ -141,7 +142,7 @@ export async function otherOpenCardCheckout(
     return open.find((checkout) => checkout.attemptKey !== input.own) ?? null
   } catch (error) {
     console.error('[card-checkout] open checkouts not read after the checkout opened',
-      error instanceof Error ? error.message : 'unknown-error')
+      errorMessage(error))
     return null
   }
 }

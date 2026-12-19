@@ -28,6 +28,7 @@ import { MP_STANDINGS_WRITE, standingsWriteMode } from '../_shared/mpSettlement/
 import { settlementSql } from '../_shared/mpSettlement/postgres.ts'
 import { sweepSettlements } from '../_shared/mpSettlement/sweep.ts'
 import { record } from '../_shared/rowValues.ts'
+import { errorMessage } from '../_shared/errorLabel.ts'
 
 function authorized(req: Request): boolean {
   const secret = Deno.env.get('MP_SETTLEMENT_CRON_SECRET')?.trim() ?? ''
@@ -55,7 +56,7 @@ Deno.serve(async (req) => {
     console.log('mp-settlement-sweep', JSON.stringify({ mode, ...counts }))
     return json({ ok: true, mode, ...counts })
   } catch (error) {
-    console.error('mp-settlement-sweep-failed', error instanceof Error ? error.message.slice(0, 300) : 'unknown')
+    console.error('mp-settlement-sweep-failed', errorMessage(error).slice(0, 300))
     return json({ ok: false, error: 'sweep-failed' }, 500)
   }
 })

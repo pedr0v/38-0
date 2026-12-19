@@ -21,6 +21,7 @@
 // (default https://us.i.posthog.com).
 
 import { keepAlive } from './background.ts'
+import { errorName } from './errorLabel.ts'
 
 export const POSTHOG_TIMEOUT_MS = 1500
 export const POSTHOG_DEFAULT_HOST = 'https://us.i.posthog.com'
@@ -168,7 +169,7 @@ async function send(
     })
     if (!res.ok) console.warn('[posthog] capture failed', event, res.status)
   } catch (e) {
-    console.warn('[posthog] capture failed', event, e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[posthog] capture failed', event, errorName(e))
   } finally {
     clearTimeout(timeout)
   }
@@ -179,7 +180,7 @@ async function send(
  * caller wait for it. The task must already swallow its own errors; a rejection is only logged.
  */
 export function runInBackground(task: Promise<unknown>): void {
-  keepAlive(task.catch((e) => console.warn('[posthog] background task failed', e instanceof Error ? e.name : 'unknown-error')))
+  keepAlive(task.catch((e) => console.warn('[posthog] background task failed', errorName(e))))
 }
 
 /**
@@ -207,7 +208,7 @@ function capture(
     }
     return send(apiKey, url, event, distinctId, props, options)
   } catch (e) {
-    console.warn('[posthog] capture failed', event, e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[posthog] capture failed', event, errorName(e))
     return Promise.resolve()
   }
 }
@@ -286,7 +287,7 @@ export async function analyticsConsent(
       }
     } catch (e) {
       failed = true
-      console.warn(`[${logTag}] opt-out read failed; accounts skipped`, e instanceof Error ? e.name : 'unknown-error', chunk.length)
+      console.warn(`[${logTag}] opt-out read failed; accounts skipped`, errorName(e), chunk.length)
     } finally {
       if (timer !== undefined) clearTimeout(timer)
     }
@@ -334,9 +335,9 @@ export function captureForUsers(
       if (options.dryRun) return summary
       await Promise.all(allowed.map((c) => analyticsDistinctId(c.userId)
         .then((distinctId) => capture(c.event, distinctId, c.properties ?? {}, { uuidSeed: c.uuidSeed, timestamp: c.timestamp }))
-        .catch((e) => console.warn('[posthog] capture failed', c.event, e instanceof Error ? e.name : 'unknown-error'))))
+        .catch((e) => console.warn('[posthog] capture failed', c.event, errorName(e)))))
     } catch (e) {
-      console.warn('[posthog] capture failed', e instanceof Error ? e.name : 'unknown-error')
+      console.warn('[posthog] capture failed', errorName(e))
     }
     return summary
   })()

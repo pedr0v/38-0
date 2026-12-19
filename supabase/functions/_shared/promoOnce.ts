@@ -5,6 +5,7 @@
 // the payment's audit row so it can be found and refunded by hand.
 import type { BillingDbClient } from './billing.ts'
 import { brPromoOnceKey, brPromoOncePlanKeys } from './brPlans.ts'
+import { errorMessage } from './errorLabel.ts'
 
 /** Audit evidence on a promotional payment of an offer the account had already paid. */
 export const PROMO_REPEAT = 'promo-repeat'
@@ -48,7 +49,7 @@ export async function promoRepeatPayment(
       JSON.stringify({ offer: onceKey, plan: input.plan, payment: input.paymentId ?? null, checkout: input.checkoutId ?? null, earlier: text(other.attempt_key) ?? null }))
     return true
   } catch (error) {
-    console.warn('[promo-once] purchase lookup failed', error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[promo-once] purchase lookup failed', errorMessage(error))
     return false
   }
 }

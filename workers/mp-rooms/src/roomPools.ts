@@ -29,6 +29,7 @@ import {
   readReplayPoolFile,
   type RoomReplayPool,
 } from '../../../supabase/functions/_shared/multiplayerAutoDrafts.ts'
+import { errorName, NOT_AN_ERROR } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 // What the cache reads of an R2 object. `text` is missing on the answer to a conditional read
 // whose etag still matches (R2 returns the object without its body).
@@ -79,8 +80,9 @@ interface PoolRead {
 
 const TIMED_OUT = Symbol('timed-out')
 
-function errorName(error: unknown): string {
-  return error instanceof Error && /^[A-Za-z0-9]{1,40}$/.test(error.name) ? error.name : 'unknown'
+function poolErrorName(error: unknown): string {
+  const name = errorName(error)
+  return /^[A-Za-z0-9-]{1,40}$/.test(name) ? name : NOT_AN_ERROR
 }
 
 // Whether a pool is the file of this competition and engine version.
@@ -220,7 +222,7 @@ export class ReplayPoolCache {
       if (known && known.pool.contentHash !== pool.contentHash) log({ level: 'info', message: 'replay-pool-replaced', data: { path } })
       return pool
     } catch (error) {
-      return failed('warn', 'replay-pool-read-failed', { error: errorName(error) })
+      return failed('warn', 'replay-pool-read-failed', { error: poolErrorName(error) })
     }
   }
 }

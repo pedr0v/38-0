@@ -13,6 +13,7 @@
 import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { stripeRenewalCancelable } from '../_shared/stripeRenewal.ts'
+import { NOT_AN_ERROR } from '../_shared/errorLabel.ts'
 
 const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY')
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, { apiVersion: '2024-06-20' }) : null
@@ -47,7 +48,7 @@ async function subscriptionsToCancel(client: Stripe, customer: string): Promise<
 }
 
 function failure(error: unknown): string {
-  if (!(error instanceof Error)) return 'unknown-error'
+  if (!(error instanceof Error)) return NOT_AN_ERROR
   const status = (error as { statusCode?: unknown }).statusCode
   return typeof status === 'number' ? `${status} ${error.message}` : error.message
 }

@@ -14,6 +14,7 @@ import { recordBillingAttempt, resolveBillingPlan, type AttemptRow } from '../_s
 import { memberTrialDepsFromEnv, refusedTrialOfCheckout, startCardTrial, trialCheckoutLookup, trialOf } from '../_shared/memberTrial.ts'
 import { railDepsFromEnv } from '../_shared/membershipRails.ts'
 import { retryRailReplacementsInBackground } from '../_shared/railReplacementRetry.ts'
+import { errorMessage } from '../_shared/errorLabel.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
 // The rails a plan this account paid for was to stop (its card subscription, its Pix mandate) and
@@ -112,7 +113,7 @@ Deno.serve(async (req) => {
         } catch (error) {
           // A failed or slow lookup must not stop the read of an older checkout that is paid. The
           // checkout gets no NO_PAYMENT row: nobody knows yet whether it was paid.
-          console.warn('[asaas-reconcile] trial checkout not read', error instanceof Error ? error.message : 'unknown-error')
+          console.warn('[asaas-reconcile] trial checkout not read', errorMessage(error))
           unread = true
           if (checkoutSession !== checkoutSessions[0]) continue
           // Only a refusal whose subscription Asaas removed is final. Asaas can still charge one it

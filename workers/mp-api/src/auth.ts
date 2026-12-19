@@ -1,3 +1,4 @@
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 // Supabase JWT check, done locally (issue #1, "Auth"; decision 3 of the refactor plan).
 //
 // Supabase Auth signs access tokens with ES256 and publishes the public keys at
@@ -138,7 +139,7 @@ async function importKeys(body: unknown): Promise<Map<string, CryptoKey>> {
       keys.set(jwk.kid, key)
     } catch (error) {
       // A malformed key is skipped; the others still load.
-      console.warn(JSON.stringify({ evt: 'mp-api-jwk-skipped', kid: jwk.kid, error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-jwk-skipped', kid: jwk.kid, error: errorName(error) }))
     }
   }
   return keys

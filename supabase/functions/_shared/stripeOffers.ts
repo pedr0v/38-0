@@ -17,6 +17,7 @@
 import type { BillingDbClient, ExpectedStripePrice, StripePriceLike } from './billing.ts'
 import { isExpectedStripePrice } from './billing.ts'
 import { PROMO_REPEAT } from './promoOnce.ts'
+import { errorMessage } from './errorLabel.ts'
 
 export type StripeOfferPlanKey =
   | 'black-2026-member-annual-usd'
@@ -421,7 +422,7 @@ export async function stripePromoRepeat(
       JSON.stringify({ plan: input.plan, checkout: input.checkoutId, earlier: text(other.attempt_key) ?? null }))
     return true
   } catch (error) {
-    console.warn('[stripe-offers] purchase lookup failed', error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[stripe-offers] purchase lookup failed', errorMessage(error))
     return false
   }
 }
@@ -485,7 +486,7 @@ async function resolveStripeReplacePending(db: BillingDbClient, input: StripeRep
     }
   } catch (error) {
     // The subscriptions are ended: a database that cannot take the note never fails the webhook.
-    console.warn(`${STRIPE_CANCEL_OLD_LOG} pending row not closed`, error instanceof Error ? error.message.slice(0, 120) : 'unknown-error')
+    console.warn(`${STRIPE_CANCEL_OLD_LOG} pending row not closed`, errorMessage(error).slice(0, 120))
   }
 }
 
@@ -571,7 +572,7 @@ export async function replaceStripeSubscriptions(
       if (auditError) console.warn(`${STRIPE_CANCEL_OLD_LOG} pending row not saved`, auditError.code ?? 'unknown')
     } catch (auditError) {
       // The resent event is what runs the step again; the row is only where a person finds it.
-      console.warn(`${STRIPE_CANCEL_OLD_LOG} pending row not saved`, auditError instanceof Error ? auditError.message.slice(0, 120) : 'unknown-error')
+      console.warn(`${STRIPE_CANCEL_OLD_LOG} pending row not saved`, errorMessage(auditError).slice(0, 120))
     }
     return 'failed'
   }

@@ -26,6 +26,7 @@
 // relative imports only, no Worker, Node or npm import.
 import type { EffectDb } from './roomEffects.ts'
 import { ROOM_CODE, UUID, errorClass, sqlState } from './effectValues.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 /** Rows one run claims (the function takes at most 100). */
 export const ROOM_DELETION_BATCH = 50
@@ -188,7 +189,7 @@ export async function deliverAccountDeletions(deps: RoomDeletionDeps): Promise<R
     })
   } finally {
     const closing = db.close().catch((error: unknown) => {
-      console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: errorName(error) }))
     })
     if (deps.waitUntil) deps.waitUntil(closing)
     else await closing

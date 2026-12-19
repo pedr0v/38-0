@@ -52,6 +52,7 @@ import {
   type ReplacedRail,
 } from './membershipRails.ts'
 import { wooviApiBaseUrl, WooviApiError, wooviApiRequest, wooviText } from './woovi.ts'
+import { errorMessage } from './errorLabel.ts'
 
 // How many pending rows one round looks at, and how many the maintenance report reads at the providers.
 const RETRY_SCAN = 100
@@ -313,7 +314,7 @@ export async function retryRailReplacements(
       outcomes.push({ attemptKey: step.attemptKey, rail: step.rail, result })
     }
   } catch (error) {
-    console.error(`[membership-rails] ${name} retry stopped`, error instanceof Error ? error.message : 'unknown-error')
+    console.error(`[membership-rails] ${name} retry stopped`, errorMessage(error))
   }
   const left = Math.max(0, due - outcomes.length)
   if (due) console.log(`[membership-rails] ${name} retry round`, JSON.stringify({ due, ran: outcomes.length, left }))

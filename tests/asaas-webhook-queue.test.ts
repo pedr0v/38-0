@@ -34,6 +34,7 @@ import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
 import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import { loadEdgeFunction } from './edge-function'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 type Row = Record<string, unknown>
 
@@ -233,6 +234,7 @@ function webhook(db: Db) {
 /** The webhook on a client of its own: `supabase(db)`, or the real supabase-js over `fetch`. */
 function webhookOn(client: Record<string, unknown>, env: Record<string, string>) {
   const call = loadEdgeFunction('asaas-webhook', {
+    '../_shared/errorLabel.ts': errorLabel,
     ...client,
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,

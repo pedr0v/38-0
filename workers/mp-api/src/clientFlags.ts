@@ -10,6 +10,7 @@
 // that does not parse or a KV error answer the last value this isolate read, else epoch 0 with
 // nothing off: the route never answers 5xx because of the store. A missing key is epoch 0.
 import type { Env } from './env.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export const CLIENT_FLAGS_KEY = 'CLIENT_FLAGS_EPOCH'
 export const CLIENT_FLAGS_FRESH_MS = 30_000
@@ -57,7 +58,7 @@ export async function readClientFlags(env: Env, now: number = Date.now()): Promi
     cached = { flags: flags ?? last, readAt: now }
   } catch (error) {
     // The retry waits for the next window, so an outage does not add a failing read to each request.
-    console.warn(JSON.stringify({ evt: 'mp-client-flags-unavailable', error: error instanceof Error ? error.name : 'unknown' }))
+    console.warn(JSON.stringify({ evt: 'mp-client-flags-unavailable', error: errorName(error) }))
     cached = { flags: last, readAt: now }
   }
   return cached.flags

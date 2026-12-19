@@ -4,6 +4,7 @@
 // keep charging next to a website plan. The Pix claim reads the same SQL rules itself, and the card
 // offers (Black Friday, the annual Patrono plan) get them from `membership_card_offer`.
 import type { BillingDbClient } from './billing.ts'
+import { errorMessage } from './errorLabel.ts'
 
 /**
  * Asks the database before a provider checkout opens. A failed check never blocks the checkout
@@ -23,7 +24,7 @@ export async function checkoutIneligibility(
     }
     return typeof data === 'string' && data.trim() ? data.trim() : null
   } catch (error) {
-    console.warn(`[${source}] checkout eligibility check failed`, error instanceof Error ? error.message.slice(0, 80) : 'unknown')
+    console.warn(`[${source}] checkout eligibility check failed`, errorMessage(error).slice(0, 80))
     return null
   }
 }

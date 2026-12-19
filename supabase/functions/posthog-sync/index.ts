@@ -26,6 +26,7 @@ import {
   readAllPages,
   type ScheduledPosthogEvent,
 } from '../_shared/posthogSync.ts'
+import { errorMessage } from '../_shared/errorLabel.ts'
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -60,7 +61,7 @@ Deno.serve(async (req) => {
     events.push(...divisionChangeEvents(rows))
   } catch (e) {
     errors.push('divisions')
-    console.warn('[posthog-sync] series read failed', e instanceof Error ? e.message : 'unknown-error')
+    console.warn('[posthog-sync] series read failed', errorMessage(e))
   }
 
   try {
@@ -81,7 +82,7 @@ Deno.serve(async (req) => {
     events.push(...expiredMembershipEvents(rows, fromMs, toMs))
   } catch (e) {
     errors.push('expiries')
-    console.warn('[posthog-sync] expiry read failed', e instanceof Error ? e.message : 'unknown-error')
+    console.warn('[posthog-sync] expiry read failed', errorMessage(e))
   }
 
   const counts = {

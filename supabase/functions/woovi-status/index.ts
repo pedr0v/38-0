@@ -20,6 +20,7 @@ import {
 } from '../_shared/woovi.ts'
 import { processWooviPayment } from '../_shared/wooviBilling.ts'
 import { patronUpgradeHandler } from '../_shared/patronUpgrade.ts'
+import { NOT_AN_ERROR } from '../_shared/errorLabel.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -102,7 +103,7 @@ Deno.serve(async (req) => {
         .catch((error: unknown) => {
           if (!closed) throw error
           console.log('[woovi-status] closed promo claim, charge read failed',
-            closed.reason ?? closed.status, error instanceof WooviApiError ? error.diagnostic : 'unknown-error')
+            closed.reason ?? closed.status, error instanceof WooviApiError ? error.diagnostic : NOT_AN_ERROR)
           return null
         })
       if (payload) {

@@ -103,6 +103,11 @@ export const RUNTIME_BRIDGES = [
     because: 'The room protocol and reducer run unchanged in Deno, Workers, Node and the browser bundle (mpCore/protocol.ts).',
   },
   {
+    from: ['src/**', 'workers/**'],
+    to: [`${SHARED}/errorLabel.ts`],
+    because: 'One label for a thrown value that is not an Error, so the logs of every runtime read the same (errorLabel.ts).',
+  },
+  {
     from: ['workers/**'],
     to: [
       `${SHARED}/multiplayerAutoDrafts.ts`, `${SHARED}/multiplayerConfirmDraft.ts`, `${SHARED}/multiplayerLiveRound.ts`,

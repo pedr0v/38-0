@@ -190,6 +190,7 @@ import {
   multiplayerRequestLog,
   type MultiplayerRequestCounts,
 } from '../_shared/multiplayerRequestLog.ts'
+import { errorMessage } from '../_shared/errorLabel.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -2146,7 +2147,7 @@ async function settleMultiplayerRoom(
   } catch (error) {
     console.error('mp-settlement-results-failed', JSON.stringify({
       room_id: built.roomId,
-      error: error instanceof Error ? error.message.slice(0, 300) : 'unknown',
+      error: errorMessage(error).slice(0, 300),
     }))
     return null
   }

@@ -37,6 +37,7 @@ import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
 import { fakeStripe, STRIPE_REFUSAL } from './stripe-rail-fake'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 const { applyAsaasPayment } = asaasPayments
 const { BR_CHECKOUT_PLANS, brAccessPeriodMs, brPlanEndsStripeRail } = brPlans
@@ -170,6 +171,7 @@ const openCardCheckout = (db: MemoryDb, plan: string, extra: Row = {}) => checko
 
 function pixCheckoutHandler(db: MemoryDb) {
   return loadEdgeFunction('woovi-checkout', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/billing.ts': billing,
     '../_shared/brPlans.ts': brPlans,
@@ -1037,6 +1039,7 @@ describe('a pending step is run again by the scheduled billing worker', () => {
 
 function asaasWebhookHandler(db: MemoryDb) {
   return loadEdgeFunction('asaas-webhook', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/billing.ts': billing,
@@ -1065,6 +1068,7 @@ function stripeWebhookHandler(db: MemoryDb, stripe: ReturnType<typeof fakeStripe
     charges = { retrieve: async () => null }
   }
   return loadEdgeFunction('stripe-webhook', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/stripe@14.25.0?target=deno': { __esModule: true, default: FakeStripeSdk },
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/billing.ts': billing,

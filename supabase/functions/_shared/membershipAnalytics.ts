@@ -24,6 +24,7 @@
 // profiles.analytics_opt_out is true or could not be read.
 
 import { type AnalyticsConsentDb, captureForUser, factTimestamp } from './posthog.ts'
+import { errorName } from './errorLabel.ts'
 
 export type MembershipLifecycleEventName = 'membership_activated' | 'membership_renewed' | 'membership_ended'
 
@@ -200,6 +201,6 @@ export async function reportMembershipChange(
     const timestamp = membershipEventTimestamp(event.event, options.timestamp, after)
     await captureForUser(db, event.event, input.userId, event.properties, { uuidSeed: event.uuidSeed, timestamp })
   } catch (e) {
-    console.warn('[posthog] membership event skipped', e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[posthog] membership event skipped', errorName(e))
   }
 }

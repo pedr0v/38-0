@@ -1417,3 +1417,31 @@ describe('room sockets: the deletion of an account', () => {
     expect(runtime.state()!.connections).toEqual([])
   })
 })
+
+describe('room sockets: failed sends', () => {
+  // A socket whose connection is gone before the runtime tells the room: send throws, but the
+  // socket is still in the list and its close event has not come yet.
+  function breakSend(socket: FakeSocket) {
+    socket.send = () => {
+      throw new Error('gone')
+    }
+  }
+
+  it('logs a socket whose sends fail once, with its id, not once per frame', async () => {
+    const watcher = open()
+    await hub.message(watcher, hello())
+    const other = open()
+    await hub.message(other, hello())
+    breakSend(watcher)
+    breakSend(other)
+    const ana = await player('ana')
+    expect(await send(ana, 'join_seat')).toMatchObject({ type: 'ack', ok: true })
+    const bia = await player('bia')
+    expect(await send(bia, 'join_seat')).toMatchObject({ type: 'ack', ok: true })
+    const failed = logs.filter((entry) => entry.message === 'socket-send-failed')
+    expect(failed).toEqual([
+      { level: 'info', message: 'socket-send-failed', data: { socketId: watcher.attachment()!.socketId } },
+      { level: 'info', message: 'socket-send-failed', data: { socketId: other.attachment()!.socketId } },
+    ])
+  })
+})

@@ -5,6 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as stripeRenewal from '../supabase/functions/_shared/stripeRenewal'
 import { loadEdgeFunction } from './edge-function'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 type Row = Record<string, unknown>
 interface Subscription { id: string; customer: string; status: string; cancel_at_period_end: boolean }
@@ -122,6 +123,7 @@ function createClient(_url: string, key: string, options?: { global?: { headers?
 
 function stripeCancel(env: Record<string, string | undefined> = ENV) {
   return loadEdgeFunction('stripe-cancel', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/stripe@14.25.0?target=deno': { __esModule: true, default: FakeStripe },
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient },
     '../_shared/stripeRenewal.ts': stripeRenewal,

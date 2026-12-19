@@ -32,6 +32,7 @@ import {
   stripePromoRepeat,
   stripeSubscriptionReplaced,
 } from '../_shared/stripeOffers.ts'
+import { errorName } from '../_shared/errorLabel.ts'
 
 const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY')
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, { apiVersion: '2024-06-20' }) : null
@@ -417,7 +418,7 @@ Deno.serve(async (req) => {
           try {
             current = await stripe.subscriptions.retrieve(sub.id)
           } catch (error) {
-            console.warn('[stripe-webhook] subscription not re-read; the signed event payload applies', sub.id, error instanceof Error ? error.name : 'unknown')
+            console.warn('[stripe-webhook] subscription not re-read; the signed event payload applies', sub.id, errorName(error))
           }
           // A subscription a paid Black Friday offer replaced (0188): its last events say nothing about
           // the membership, which the offer's own subscription now carries. Audit row only.

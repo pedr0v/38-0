@@ -19,6 +19,7 @@ import * as promoCharges from '../supabase/functions/_shared/promoCharges'
 import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as stripeOffers from '../supabase/functions/_shared/stripeOffers'
 import * as woovi from '../supabase/functions/_shared/woovi'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 type Row = Record<string, unknown>
 type RpcAnswer = { data: unknown; error: { code: string; message: string } | null }
@@ -166,6 +167,7 @@ function pixCheckout(db: unknown, apiRequest: unknown) {
     '../_shared/membershipRails.ts': membershipRails,
     '../_shared/promoCharges.ts': promoCharges,
     '../_shared/roomGift.ts': roomGift,
+    '../_shared/errorLabel.ts': errorLabel,
     '../_shared/woovi.ts': { ...woovi, wooviApiRequest: apiRequest },
   })
 }

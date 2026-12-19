@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from 'react'
 import { L } from '../../i18n'
 import { useNativeBackHandler } from '../../nativeBack'
 import { ImpactStyle, nativeImpact } from '../../nativeFeedback'
+import { usePageScrollLock } from '../../pageScrollLock'
 import './Onboarding.css'
 
 interface Props {
@@ -27,6 +28,7 @@ export function OnboardingInvite({ onInvite, onLater, busy = false, behind = fal
     dialogRef.current?.focus({ preventScroll: true })
   }, [])
   useNativeBackHandler(true, onLater)
+  usePageScrollLock()
 
   return (
     <section className={`onb onb-invite${behind ? ' is-behind' : ''}`} ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={titleId}>

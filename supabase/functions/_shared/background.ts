@@ -17,5 +17,10 @@ interface EdgeRuntimeLike {
  */
 export function keepAlive(task: Promise<unknown>): void {
   const edgeRuntime = (globalThis as typeof globalThis & { EdgeRuntime?: EdgeRuntimeLike }).EdgeRuntime
-  try { edgeRuntime?.waitUntil?.(task) } catch { /* the task still runs */ }
+  try {
+    edgeRuntime?.waitUntil?.(task)
+  } catch (error) {
+    // The task still runs; only the runtime may end before it does.
+    console.warn('[background] waitUntil refused the task', error instanceof Error ? error.name : 'unknown')
+  }
 }

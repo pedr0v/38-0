@@ -37,8 +37,9 @@ function open(connectionString: string): { sql: unknown; close: () => Promise<vo
     close: async () => {
       try {
         await sql.end({ timeout: 1 })
-      } catch {
+      } catch (error) {
         // The answer is already out; a failed close only loses this client.
+        console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: error instanceof Error ? error.name : 'unknown' }))
       }
     },
   }

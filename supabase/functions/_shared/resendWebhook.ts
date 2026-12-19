@@ -229,7 +229,7 @@ async function readBoundedBody(req: Request, maxBytes: number): Promise<Uint8Arr
     if (done) break
     total += value.length
     if (total > maxBytes) {
-      await reader.cancel().catch(() => {})
+      await reader.cancel().catch(() => console.warn('[resend-webhook] body over the size limit: reader not cancelled'))
       return null
     }
     chunks.push(value)

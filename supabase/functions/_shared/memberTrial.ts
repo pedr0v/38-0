@@ -166,7 +166,7 @@ async function asaasRead(path: string, deps: MemberTrialDeps): Promise<Record<st
     signal: AbortSignal.timeout(providerTimeLeft(deps)),
   })
   if (!response.ok) {
-    await response.body?.cancel().catch(() => {})
+    await response.body?.cancel().catch(() => console.warn('[member-trial] Asaas response body not cancelled'))
     return null
   }
   return record(await response.json().catch(() => ({})))
@@ -190,7 +190,7 @@ export async function removeAsaasSubscription(subscriptionId: string, deps: Rail
       signal: AbortSignal.timeout(providerTimeLeft(deps)),
     })
     if (response.ok || response.status === 404) {
-      await response.body?.cancel().catch(() => {})
+      await response.body?.cancel().catch(() => console.warn('[member-trial] Asaas response body not cancelled'))
       return { removed: true }
     }
     const detail = await asaasErrorDetail(response.clone())

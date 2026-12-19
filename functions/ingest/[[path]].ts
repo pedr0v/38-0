@@ -131,7 +131,7 @@ async function readLimited(stream: ReadableStream<Uint8Array> | null, limit: num
     if (done) break
     total += value.byteLength
     if (total > limit) {
-      await reader.cancel().catch(() => {})
+      await reader.cancel().catch(() => console.warn('[ingest] body over the size limit: reader not cancelled'))
       throw new TooLarge()
     }
     chunks.push(value)

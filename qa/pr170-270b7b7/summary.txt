@@ -1,0 +1,120 @@
+code-foot-back-in-1366x460-chromium          main: +2.89 mv  +1         pr: +2.89 mv  +1          
+code-foot-back-in-1366x460-firefox           main: +1.87 mv  +0         pr: +1.87 mv  +0          
+code-foot-back-in-1366x460-webkit            main: +1.89 mv  +0         pr: +1.89 mv  +0          
+code-foot-back-in-390x460-chromium           main: +2.78 mv  +1         pr: +2.78 mv  +1          
+code-foot-back-in-390x460-firefox            main: +1.77 mv  +0         pr: +1.77 mv  +0          
+code-foot-back-in-390x460-webkit             main: +1.78 mv  +0         pr: +1.78 mv  +0          
+code-foot-back-part-1366x460-chromium        main: +2.89 mv +22         pr: +2.89 mv +22          
+code-foot-back-part-1366x460-firefox         main: +2.87 mv +22         pr: +2.87 mv +22          
+code-foot-back-part-1366x460-webkit          main: +2.89 mv +22         pr: +2.89 mv +22          
+code-foot-back-part-390x460-chromium         main: +2.78 mv +22         pr: +2.78 mv +22          
+code-foot-back-part-390x460-firefox          main: +2.77 mv +22         pr: +2.77 mv +22          
+code-foot-back-part-390x460-webkit           main: +2.78 mv +22         pr: +2.78 mv +22          
+code-foot-tab-in-1366x460-chromium           main: +2.89 mv  +1         pr: +2.89 mv  +1          
+code-foot-tab-in-1366x460-firefox            main: +1.87 mv  +0         pr: +1.87 mv  +0          
+code-foot-tab-in-1366x460-webkit             main: +1.89 mv  +0         pr: +1.89 mv  +0          
+code-foot-tab-in-390x460-chromium            main: +2.78 mv  +1         pr: +2.78 mv  +1          
+code-foot-tab-in-390x460-firefox             main: +1.77 mv  +0         pr: +1.77 mv  +0          
+code-foot-tab-in-390x460-webkit              main: +1.78 mv  +0         pr: +1.78 mv  +0          
+code-foot-tab-part-1366x460-chromium         main: +2.89 mv +22         pr: +2.89 mv +22          
+code-foot-tab-part-1366x460-firefox          main: +2.87 mv +22         pr: +2.87 mv +22          
+code-foot-tab-part-1366x460-webkit           main: +2.89 mv +22         pr: +2.89 mv +22          
+code-foot-tab-part-390x460-chromium          main: +2.78 mv +22         pr: +2.78 mv +22          
+code-foot-tab-part-390x460-firefox           main: +2.77 mv +22         pr: +2.77 mv +22          
+code-foot-tab-part-390x460-webkit            main: +2.78 mv +22         pr: +2.78 mv +22          
+code-head-back-part-1366x460-chromium        main: +3.11 mv -22         pr: +3.11 mv -22          
+code-head-back-part-1366x460-firefox         main: +3.13 mv -22         pr: +3.13 mv -22          
+code-head-back-part-1366x460-webkit          main: +3.11 mv -22         pr: +3.11 mv -22          
+code-head-back-part-390x460-chromium         main: +3.22 mv -22         pr: +3.22 mv -22          
+code-head-back-part-390x460-firefox          main: +3.23 mv -22         pr: +3.23 mv -22          
+code-head-back-part-390x460-webkit           main: +3.22 mv -22         pr: +3.22 mv -22          
+code-head-tab-part-1366x460-chromium         main: +3.11 mv -22         pr: +3.11 mv -22          
+code-head-tab-part-1366x460-firefox          main: +3.13 mv -22         pr: +3.13 mv -22          
+code-head-tab-part-1366x460-webkit           main: +3.11 mv -22         pr: +3.11 mv -22          
+code-head-tab-part-390x460-chromium          main: +3.22 mv -22         pr: +3.22 mv -22          
+code-head-tab-part-390x460-firefox           main: +3.23 mv -22         pr: +3.23 mv -22          
+code-head-tab-part-390x460-webkit            main: +3.22 mv -22         pr: +3.22 mv -22          
+email-foot-back-in-1366x460-chromium         main: +1.69 mv  +0         pr: +1.69 mv  +0          
+email-foot-back-in-1366x460-firefox          main: +1.67 mv  +0         pr: +1.67 mv  +0          
+email-foot-back-in-1366x460-webkit           main: +1.69 mv  +0         pr: +1.69 mv  +0          
+email-foot-back-in-390x460-chromium          main: +1.78 mv  +0         pr: +1.78 mv  +0          
+email-foot-back-in-390x460-firefox           main: +1.77 mv  +0         pr: +1.77 mv  +0          
+email-foot-back-in-390x460-webkit            main: +1.78 mv  +0         pr: +1.78 mv  +0          
+email-foot-back-part-1366x460-chromium       main: -0.31 mv +19         pr: +2.69 mv +22          
+email-foot-back-part-1366x460-firefox        main: +2.67 mv +22         pr: +2.67 mv +22          
+email-foot-back-part-1366x460-webkit         main: +2.69 mv +22         pr: +2.69 mv +22          
+email-foot-back-part-390x460-chromium        main: -0.22 mv +19         pr: +2.78 mv +22          
+email-foot-back-part-390x460-firefox         main: +2.77 mv +22         pr: +2.77 mv +22          
+email-foot-back-part-390x460-webkit          main: +2.78 mv +22         pr: +2.78 mv +22          
+email-foot-tab-in-1366x460-chromium          main: +1.69 mv  +0         pr: +1.69 mv  +0          
+email-foot-tab-in-1366x460-firefox           main: +1.67 mv  +0         pr: +1.67 mv  +0          
+email-foot-tab-in-1366x460-webkit            main: +1.69 mv  +0         pr: +1.69 mv  +0          
+email-foot-tab-in-390x460-chromium           main: +1.78 mv  +0         pr: +1.78 mv  +0          
+email-foot-tab-in-390x460-firefox            main: +1.77 mv  +0         pr: +1.77 mv  +0          
+email-foot-tab-in-390x460-webkit             main: +1.78 mv  +0         pr: +1.78 mv  +0          
+email-foot-tab-part-1366x460-chromium        main: -0.31 mv +19         pr: +2.69 mv +22          
+email-foot-tab-part-1366x460-firefox         main: +2.67 mv +22         pr: +2.67 mv +22          
+email-foot-tab-part-1366x460-webkit          main: +2.69 mv +22         pr: +2.69 mv +22          
+email-foot-tab-part-390x460-chromium         main: -0.22 mv +19         pr: +2.78 mv +22          
+email-foot-tab-part-390x460-firefox          main: +2.77 mv +22         pr: +2.77 mv +22          
+email-foot-tab-part-390x460-webkit           main: +2.78 mv +22         pr: +2.78 mv +22          
+email-head-back-part-1366x460-chromium       main: +3.31 mv -22         pr: +3.31 mv -22          
+email-head-back-part-1366x460-firefox        main: +3.33 mv -22         pr: +3.33 mv -22          
+email-head-back-part-1366x460-webkit         main: +3.31 mv -22         pr: +3.31 mv -22          
+email-head-back-part-390x460-chromium        main: +3.22 mv -22         pr: +3.22 mv -22          
+email-head-back-part-390x460-firefox         main: +3.23 mv -22         pr: +3.23 mv -22          
+email-head-back-part-390x460-webkit          main: +3.22 mv -22         pr: +3.22 mv -22          
+email-head-tab-part-1366x460-chromium        main: +3.31 mv -22         pr: +3.31 mv -22          
+email-head-tab-part-1366x460-firefox         main: +3.33 mv -22         pr: +3.33 mv -22          
+email-head-tab-part-1366x460-webkit          main: +3.31 mv -22         pr: +3.31 mv -22          
+email-head-tab-part-390x460-chromium         main: +3.22 mv -22         pr: +3.22 mv -22          
+email-head-tab-part-390x460-firefox          main: +3.23 mv -22         pr: +3.23 mv -22          
+email-head-tab-part-390x460-webkit           main: +3.22 mv -22         pr: +3.22 mv -22          
+win-button-bottom-tab-out-1366x460-chromium  main:+207.02 mv+266        pr:+207.02 mv+266         
+win-button-bottom-tab-out-1366x460-firefox   main:+207.00 mv+266        pr:+207.00 mv+266         
+win-button-bottom-tab-out-1366x460-webkit    main:+207.02 mv+267        pr:+207.02 mv+267         
+win-button-bottom-tab-out-390x460-chromium   main:+150.41 mv+209        pr:+150.41 mv+209         
+win-button-bottom-tab-out-390x460-firefox    main:+150.40 mv+209        pr:+150.40 mv+209         
+win-button-bottom-tab-out-390x460-webkit     main: +6.41 mv +66         pr: +6.41 mv +66          
+win-button-bottom-tab-part-1366x460-chromium main: +6.02 mv +21         pr: +6.02 mv +21          
+win-button-bottom-tab-part-1366x460-firefox  main: +6.00 mv +21         pr: +6.00 mv +21          
+win-button-bottom-tab-part-1366x460-webkit   main: +6.02 mv +22         pr: +6.02 mv +22          
+win-button-bottom-tab-part-390x460-chromium  main: +6.41 mv +21         pr: +6.41 mv +21          
+win-button-bottom-tab-part-390x460-firefox   main: +4.40 mv +19         pr: +4.40 mv +19          
+win-button-bottom-tab-part-390x460-webkit    main: +6.41 mv +22         pr: +6.41 mv +22          
+win-button-top-back-out-1366x460-chromium    main:+196.98 mv-256        pr:+196.98 mv-256         
+win-button-top-back-out-1366x460-firefox     main:+197.00 mv-256        pr:+197.00 mv-256         
+win-button-top-back-out-1366x460-webkit      main: +0.98 mv -59         pr: +0.98 mv -59          
+win-button-top-back-out-390x460-chromium     main:+149.59 mv-209        pr:+149.59 mv-209         
+win-button-top-back-out-390x460-firefox      main:+149.60 mv-209        pr:+149.60 mv-209         
+win-button-top-back-out-390x460-webkit       main: +5.59 mv -64         pr: +5.59 mv -64          
+win-button-top-back-part-1366x460-chromium   main: +0.98 mv -16         pr: +0.98 mv -16          
+win-button-top-back-part-1366x460-firefox    main: +0.00 mv -15         pr: +0.00 mv -15          
+win-button-top-back-part-1366x460-webkit     main: +0.98 mv -15         pr: +0.98 mv -15          
+win-button-top-back-part-390x460-chromium    main: +5.59 mv -21         pr: +5.59 mv -21          
+win-button-top-back-part-390x460-firefox     main: +3.60 mv -19         pr: +3.60 mv -19          
+win-button-top-back-part-390x460-webkit      main: +5.59 mv -20         pr: +5.59 mv -20          
+win-input-bottom-tab-out-1366x460-chromium   main:+203.02 mv+266        pr:+203.02 mv+266         
+win-input-bottom-tab-out-1366x460-firefox    main:+203.00 mv+266        pr:+203.00 mv+266         
+win-input-bottom-tab-out-1366x460-webkit     main: +4.02 mv +68         pr: +4.02 mv +68          
+win-input-bottom-tab-out-390x460-chromium    main:+146.41 mv+209        pr:+146.41 mv+209         
+win-input-bottom-tab-out-390x460-firefox     main:+146.40 mv+209        pr:+146.40 mv+209         
+win-input-bottom-tab-out-390x460-webkit      main: +2.41 mv +66         pr: +2.41 mv +66          
+win-input-bottom-tab-part-1366x460-chromium  main: +2.02 mv +21         pr: +2.02 mv +21          
+win-input-bottom-tab-part-1366x460-firefox   main: +5.00 mv +24         pr: +5.00 mv +24          
+win-input-bottom-tab-part-1366x460-webkit    main: +4.02 mv +24         pr: +4.02 mv +24          
+win-input-bottom-tab-part-390x460-chromium   main: +2.41 mv +21         pr: +2.41 mv +21          
+win-input-bottom-tab-part-390x460-firefox    main: +3.40 mv +22         pr: +3.40 mv +22          
+win-input-bottom-tab-part-390x460-webkit     main: +2.41 mv +22         pr: +2.41 mv +22          
+win-input-top-back-out-1366x460-chromium     main:+192.98 mv-256        pr:+192.98 mv-256         
+win-input-top-back-out-1366x460-firefox      main:+193.00 mv-256        pr:+193.00 mv-256         
+win-input-top-back-out-1366x460-webkit       main: +0.98 mv -63         pr: +0.98 mv -63          
+win-input-top-back-out-390x460-chromium      main:+145.59 mv-209        pr:+145.59 mv-209         
+win-input-top-back-out-390x460-firefox       main:+145.60 mv-209        pr:+145.60 mv-209         
+win-input-top-back-out-390x460-webkit        main: +3.59 mv -66         pr: +3.59 mv -66          
+win-input-top-back-part-1366x460-chromium    main: +0.98 mv -20         pr: +0.98 mv -20          
+win-input-top-back-part-1366x460-firefox     main: +0.00 mv -19         pr: +0.00 mv -19          
+win-input-top-back-part-1366x460-webkit      main: +0.98 mv -19         pr: +0.98 mv -19          
+win-input-top-back-part-390x460-chromium     main: +1.59 mv -21         pr: +1.59 mv -21          
+win-input-top-back-part-390x460-firefox      main: +2.60 mv -22         pr: +2.60 mv -22          
+win-input-top-back-part-390x460-webkit       main: +3.59 mv -22         pr: +3.59 mv -22          

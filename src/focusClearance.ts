@@ -38,7 +38,8 @@
 // `scroll-padding-bottom` (src/index.css), and Firefox scrolls nothing for a control partly in view,
 // so its ring stayed cut by the edge, up to 11px. The Ranking's phone bar raises that padding above
 // itself, and Firefox left a control that peeked above the bar, or sat wholly under it, up to 55px
-// under it.
+// under it. The top of the window counts the same way for Shift+Tab: Chromium and WebKit stop a
+// control flush with it, its ring cut, and Firefox left a "Jogar" button of the Passaporte 15.6px over it.
 
 import { matchesFocusVisible } from './focusVisible'
 
@@ -322,10 +323,10 @@ function underPinnedBox(target: HTMLElement, rect: DOMRect, reach: number): bool
 /**
  * Brings a control of the page whose ring the bottom of the window cuts, or that a fixed bar of the
  * page covers, up to the room the page keeps there, `scroll-padding-bottom`, as Chromium and WebKit
- * bring it. A ring the edge does not cut by a whole pixel stays where it is, so this does nothing
+ * bring it, and one the top of the window cuts down to `scroll-padding-top`. A ring the edge does not cut by a whole pixel stays where it is, so this does nothing
  * after those browsers scrolled. A control taller than the window keeps its top in view.
  */
-function clearWindowBottom(target: HTMLElement): void {
+function clearWindowEdges(target: HTMLElement): void {
   const page = pageArea()
   if (!page || target === page || target === document.body) return
   // Tab stops only on a control of the tab order. A box with tabIndex -1 gets the focus from a
@@ -342,6 +343,18 @@ function clearWindowBottom(target: HTMLElement): void {
   // A control wholly below the window is on its way in: a smooth scrollIntoView (the Home's
   // keyboard menu) is still running, and scrolling here would stop it short.
   if (rect.top - reach >= view.bottom) return
+  // The same at the top, for Shift+Tab: a control wholly above the window is on its way in, and one the
+  // top edge cuts comes down to the room the page keeps there, `scroll-padding-top` (the Passaporte's
+  // "Jogar" buttons, up to 20.6px over the edge in Firefox), or to its ring where it keeps none.
+  if (rect.bottom + reach <= view.top) return
+  // Firefox leaves a control it already shows where it is, and a member's "Jogar" button stayed with
+  // 0.6px of its ring over the edge: a cut under a pixel counts too. The offset is floored, as the
+  // browser rounds the one it scrolls to and left the Ranking's "Minhas ligas" ring 0.45px short.
+  if (view.top - (rect.top - reach) > 0.1) {
+    const down = rect.top - view.top - Math.max(view.held, Math.ceil(reach))
+    if (down < -0.1) scrollAreaBy(page, Math.min(Math.floor(page.scrollTop + down) - page.scrollTop, -1))
+    return
+  }
   if (rect.bottom + reach - view.bottom < 1 && !underPinnedBox(target, rect, reach)) return
   const room = Math.max(view.heldBottom, Math.ceil(reach))
   const delta = Math.min(rect.bottom - (view.bottom - room), rect.top - reach - view.held)
@@ -355,7 +368,7 @@ export function clearFocusedControl(target: HTMLElement): void {
   // The page box itself (focused by a skip link or a screen change) is not a control to bring into view.
   if (dialog === target) return
   if (!dialog) {
-    clearWindowBottom(target)
+    clearWindowEdges(target)
     return
   }
   const area = scrollAreaOf(target, dialog) ?? (dialog.matches('[aria-modal="true"]') ? null : pageArea())

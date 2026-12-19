@@ -160,3 +160,30 @@ it('leaves the phone padding alone on a screen without a bar', () => {
   expect(rootPadding(null, false)).toBe('10px')
   expect(rootPadding(null, true)).toBe('calc(var(--shell-tabbar-h) + env(safe-area-inset-bottom, 0px) + 10px)')
 })
+
+// Shift+Tab brought a "Jogar" button of the Passaporte back flush with the top of the window, its ring cut
+// (4.6px in Chromium, 5.25px in WebKit at 390 × 844). The classic page keeps a ring and 5px there, at every
+// width; the app shell keeps its own room under its header.
+describe('room for the focus ring under the top of the window on the Passaporte', () => {
+  const topPadding = (screen: string, shell: boolean, rules: CssRule[]) => {
+    document.documentElement.className = shell ? 'app-shell' : ''
+    document.body.innerHTML = `<div class="${shell ? 'app app-shell-on' : 'app'}"><main class="${screen}"></main></div>`
+    return cascade(rules, document.documentElement, ['scroll-padding-top'])?.value
+  }
+
+  for (const [width, rules] of [['phone', PHONE_RULES], ['wide', WIDE_RULES]] as const) {
+    it(`starts the scrollport a ring and a gap below the top of the window (${width})`, () => {
+      const padding = topPadding('passport-screen', false, rules)
+      expect(padding).toBeDefined()
+      expect(px(padding!, 0)).toBeGreaterThanOrEqual(RING_AND_GAP)
+    })
+  }
+
+  it("keeps the app shell's padding under its header", () => {
+    expect(topPadding('passport-screen', true, PHONE_RULES)).toBe('calc(env(safe-area-inset-top, 0px) + var(--shell-header-h) + 10px)')
+  })
+
+  it('leaves the top of the Ranking as it was', () => {
+    expect(topPadding('ranking-screen', false, PHONE_RULES)).toBeUndefined()
+  })
+})

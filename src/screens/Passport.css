@@ -9,6 +9,13 @@
   --passport-gold: #9a6d00;
   padding: 4px 0 48px;
 }
+
+/* Shift+Tab brought a "Jogar" button back only until its box met the top of the window, which cut its ring
+   (3px + 2px offset) in Chromium and WebKit. The scrollport starts a ring and 5px below that edge, as it ends
+   above the bottom. The app shell keeps its own padding under its header. */
+html:not(.app-shell):has(.passport-screen) {
+  scroll-padding-top: 10px;
+}
 :root[data-theme='dark'] .passport-screen {
   --passport-shadow: rgba(0, 0, 0, 0.72);
   --passport-gold: var(--yellow);

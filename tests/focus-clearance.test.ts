@@ -567,6 +567,7 @@ describe('clearFocusedControl on the page of the app shell', () => {
     delete (document.documentElement as { clientHeight?: unknown }).clientHeight
     document.documentElement.classList.remove('app-shell', 'app-shell-rail')
     document.documentElement.style.removeProperty('scroll-padding-bottom')
+    document.documentElement.style.removeProperty('scroll-padding-top')
   })
 
   it.each([
@@ -743,6 +744,78 @@ describe('clearFocusedControl on the page of the app shell', () => {
     page.control.focus()
     clearFocusedControl(page.control)
     expect(page.control.getBoundingClientRect().top).toBe(SHELL_RING)
+  })
+
+  // The Passaporte keeps 10px under the top of the window on the classic page (src/screens/Passport.css).
+  // Shift+Tab brought its "Jogar Copa do Mundo de Clubes" button back flush with the edge, its ring cut
+  // 4.6px (Chromium) or 5.25px (WebKit) at 390 × 844 with no such room, and Firefox, which scrolls nothing
+  // for a control partly in view, left the member's button 15.6px over the edge, its ring 20.6px.
+  const PAGE_TOP = 10
+
+  it.each([
+    { where: 'flush with the top of the window', top: 0.38, room: PAGE_TOP },
+    { where: '15.6px over the top of the window', top: -15.6, room: PAGE_TOP },
+    { where: 'with its ring alone over the top of the window', top: SHELL_RING - 2, room: PAGE_TOP },
+    { where: 'with 0.6px of its ring over the top of the window', top: SHELL_RING - 0.6, room: PAGE_TOP },
+    { where: '15.6px over the top of a page that keeps no room there', top: -15.6, room: 0 },
+  ])('brings down a control of the classic page $where, as Shift+Tab leaves it', ({ top, room }) => {
+    const page = buildShell({ shell: false })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    if (room) page.root.style.setProperty('scroll-padding-top', `${room}px`)
+    page.place(top)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    const at = page.control.getBoundingClientRect().top
+    expect(at).toBeGreaterThanOrEqual(Math.max(room, SHELL_RING))
+    expect(at).toBeLessThan(Math.max(room, SHELL_RING) + 1)
+  })
+
+  it('brings a ring cut under a pixel wholly under the top of a page that keeps no room there', () => {
+    const page = buildShell({ shell: false })
+    page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+    page.place(SHELL_RING - 0.6)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    const top = page.control.getBoundingClientRect().top
+    expect(top).toBeGreaterThanOrEqual(SHELL_RING)
+    expect(top).toBeLessThanOrEqual(SHELL_RING + 1)
+  })
+
+  it('brings down a control that Shift+Tab leaves over the top of the window beside the desktop rail', () => {
+    const page = buildShell({ shell: true, rail: true })
+    page.place(-15.6)
+    page.control.focus()
+    clearFocusedControl(page.control)
+    const at = page.control.getBoundingClientRect().top
+    expect(at).toBeGreaterThanOrEqual(SHELL_RING)
+    expect(at).toBeLessThan(SHELL_RING + 1)
+  })
+
+  it.each([
+    { where: 'as Chromium and WebKit bring it', top: PAGE_TOP },
+    { where: 'with a whole ring 1px under the edge', top: SHELL_RING + 1 },
+  ])('leaves a control at the top of the classic page $where', ({ top }) => {
+    const page = buildShell({ shell: false })
+    page.root.style.setProperty('scroll-padding-top', `${PAGE_TOP}px`)
+    page.place(top)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
+  })
+
+  it.each([
+    { what: 'a control wholly above the window, on its way in', tabIndex: 0, top: -CONTROL - SHELL_RING - 40 },
+    { what: 'a box with tabIndex -1 that peeks in at the top', tabIndex: -1, top: -20 },
+  ])('does not scroll for $what', ({ tabIndex, top }) => {
+    const page = buildShell({ shell: false })
+    page.root.style.setProperty('scroll-padding-top', `${PAGE_TOP}px`)
+    page.control.tabIndex = tabIndex
+    page.place(top)
+    const at = page.root.scrollTop
+    page.control.focus()
+    clearFocusedControl(page.control)
+    expect(page.root.scrollTop).toBe(at)
   })
 
   it('does not scroll for the page box itself', () => {

@@ -14,6 +14,7 @@
 //     MP_SCORING_FORMULA_VERSION (scripts/mp-refactor/standings-backfill.ts --rescore N).
 // Fail-open: callers log and swallow errors; the sweeper retries (multiplayer-settlement).
 
+import { errorName } from '../errorLabel.ts'
 import { seasonWindowAt, type SeasonWindow, type WeekendEventWindow } from '../mpScoring/index.ts'
 import {
   MP_SCORING_FORMULA_VERSION,
@@ -608,7 +609,7 @@ export async function applyRoomStandings(sql: SqlClient, roomId: string, options
       update public.multiplayer_room_settlements
       set standings_attempts = standings_attempts + 1, last_error = $2
       where room_id = $1::uuid`, [roomId, errorText(error)]).then(() => undefined, (recordError: unknown) => {
-      console.warn('[mp-settlement] standings attempt not recorded', recordError instanceof Error ? recordError.name : 'unknown')
+      console.warn('[mp-settlement] standings attempt not recorded', errorName(recordError))
     })
     throw error
   }

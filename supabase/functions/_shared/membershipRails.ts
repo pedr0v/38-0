@@ -46,7 +46,7 @@ import {
   type MembershipTier,
 } from './brPlans.ts'
 import { wooviApiBaseUrl, WooviApiError, wooviApiRequest, wooviText } from './woovi.ts'
-import { errorMessage } from './errorLabel.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
 
 const ASAAS_API = 'https://api.asaas.com/v3'
 const PROVIDER_TIMEOUT_MS = 15_000
@@ -158,7 +158,7 @@ export function railDepsFromEnv(): RailDeps {
     try {
       return (globalThis as { Deno?: { env: { get: (key: string) => string | undefined } } }).Deno?.env.get(name)
     } catch (error) {
-      console.warn('[membership-rails] env not read', name, error instanceof Error ? error.name : 'unknown')
+      console.warn('[membership-rails] env not read', name, errorName(error))
       return undefined
     }
   }

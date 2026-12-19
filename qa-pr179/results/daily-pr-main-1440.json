@@ -1,0 +1,198 @@
+{
+ "tag": "pr-main-1440",
+ "endUrl": "/play",
+ "submits": [
+  {
+   "action": "client_probe"
+  },
+  {
+   "key": "2026-12-19:ch",
+   "points": 25,
+   "pool": "ch"
+  }
+ ],
+ "steps": [
+  {
+   "i": 35,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar Oitavas — volta",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 36,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 37,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar Quartas — ida",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 38,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 39,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar Quartas — volta",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 40,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 41,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar Semifinal — ida",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 42,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 43,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar Semifinal — volta",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 44,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 45,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "close-paper|✕ ver a tabela",
+    "btn green share-primary|⚔️ Manda pra quem acha que faz melhor✔ C",
+    "btn|💾 Salvar manchete",
+    "btn social-btn social-wa|WhatsApp",
+    "btn social-btn social-x|",
+    "btn social-btn social-ig|Instagram",
+    "btn social-btn social-fb|Facebook",
+    "btn ghost|Novo draft",
+    "btn green|Ver benefícios de membro →",
+    "member-offer-x|✕"
+   ]
+  },
+  {
+   "i": 45,
+   "end": true,
+   "url": "/play"
+  }
+ ],
+ "errors": [],
+ "blocked": 0,
+ "homeOwnRows": [
+  "|1QA 219525 pts"
+ ],
+ "submitsAfterHome": 2,
+ "scoreSubmitsAfterHome": 1
+}

@@ -1,0 +1,89 @@
+{
+ "tag": "pr-future-1440-chromium",
+ "steps": [
+  {
+   "name": "main-start",
+   "t": "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   "at": 1797716862307
+  },
+  {
+   "name": "main-end",
+   "t": "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   "at": 1797716900692
+  },
+  {
+   "name": "extra-start",
+   "t": "jogar-hero-duel|Sepp Maier × Adelardo",
+   "at": 1797716906312
+  },
+  {
+   "name": "extra-end",
+   "t": "jogar-hero-duel|Sepp Maier × Adelardo",
+   "at": 1797716944181
+  }
+ ],
+ "mainTimeline": [
+  [
+   915,
+   "none",
+   1803751200915
+  ],
+  [
+   1181,
+   "jogar-hero-duel|Premier League ×",
+   1803751201181
+  ],
+  [
+   1326,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751201326
+  ]
+ ],
+ "all": [
+  [
+   915,
+   "none",
+   1803751200915
+  ],
+  [
+   1181,
+   "jogar-hero-duel|Premier League ×",
+   1803751201181
+  ],
+  [
+   1326,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751201326
+  ],
+  [
+   609263,
+   "jogar-hero-duel|Champions League ×",
+   1803751809263
+  ],
+  [
+   609722,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751809722
+  ]
+ ],
+ "changesDuringMainWatch": 0,
+ "changesDuringExtraWatch": 0,
+ "pendingEver": 0,
+ "pool": [
+  {
+   "t": 1797716856054,
+   "u": "data/squadsData.english.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797716856056,
+   "u": "data/squadsData.brasileirao2026.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797716900829,
+   "u": "data/squadsData.champions.ts?squad-lang=pt"
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": []
+}

@@ -1,0 +1,198 @@
+{
+ "tag": "pr-extra-1440",
+ "endUrl": "/play",
+ "submits": [
+  {
+   "action": "client_probe"
+  },
+  {
+   "key": "2026-12-19:en:x",
+   "points": 29,
+   "pool": "en"
+  }
+ ],
+ "steps": [
+  {
+   "i": 83,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar rodada 34",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 84,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 85,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar rodada 35",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 86,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 87,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar rodada 36",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 88,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 89,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar rodada 37",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 90,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 91,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn green play-primary|Jogar rodada 38",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 92,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "btn mini|⏸ Pausar",
+    "btn mini|⏭ Pular pro fim",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 93,
+   "url": "/play",
+   "b": [
+    "app-rail-skip|Pular para o conteúdo",
+    "app-rail-item app-rail-notices|Avisos1",
+    "app-rail-account|Qqa-2195Conta grátis",
+    "app-page-back|Sair da campanha",
+    "close-paper|✕ ver a tabela",
+    "btn green share-primary|⚔️ Manda pra quem acha que faz melhor✔ C",
+    "btn|💾 Salvar manchete",
+    "btn social-btn social-wa|WhatsApp",
+    "btn social-btn social-x|",
+    "btn social-btn social-ig|Instagram",
+    "btn social-btn social-fb|Facebook",
+    "btn ghost|Novo draft",
+    "btn green|Ver benefícios de membro →",
+    "member-offer-x|✕"
+   ]
+  },
+  {
+   "i": 93,
+   "end": true,
+   "url": "/play"
+  }
+ ],
+ "errors": [],
+ "blocked": 0,
+ "homeOwnRows": [
+  "|1QA 219529 pts"
+ ],
+ "submitsAfterHome": 2,
+ "scoreSubmitsAfterHome": 1
+}

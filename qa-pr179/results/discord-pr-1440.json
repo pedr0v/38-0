@@ -1,0 +1,16 @@
+{
+ "url": "/?play=world-cup",
+ "state": null,
+ "len": 3,
+ "panels": [
+  "app-rail-account :: Q qa-2195 Conta grátis",
+  "app-rail-account-text :: qa-2195 Conta grátis",
+  "overlay-sheet-panel overlay-sheet-panel--footer account-draw :: SUA CONTA ✕ Q QA-2195 qa-2195@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E",
+  "account-sheet :: SUA CONTA ✕ Q QA-2195 qa-2195@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E",
+  "account-sheet-head :: SUA CONTA ✕"
+ ],
+ "lenBefore": 2,
+ "afterEsc": "/?play=world-cup",
+ "afterBack": "/?play=world-cup",
+ "errors": []
+}

@@ -1,0 +1,74 @@
+{
+ "tag": "main-real-1440-chromium",
+ "steps": [
+  {
+   "name": "main-start",
+   "t": "jogar-hero-duel|Ederson × Denzel Dumfries",
+   "at": 1797717239876
+  },
+  {
+   "name": "main-end",
+   "t": "jogar-hero-duel|Ederson × Denzel Dumfries",
+   "at": 1797717420297
+  },
+  {
+   "name": "extra-start",
+   "t": "jogar-hero-duel|Rodri × Martin Odegaard",
+   "at": 1797717425903
+  },
+  {
+   "name": "extra-end",
+   "t": "jogar-hero-duel|Rodri × Martin Odegaard",
+   "at": 1797717606213
+  }
+ ],
+ "mainTimeline": [
+  [
+   1020,
+   "none",
+   1797717231929
+  ],
+  [
+   1605,
+   "jogar-hero-duel|Ederson × Denzel Dumfries",
+   1797717232514
+  ]
+ ],
+ "all": [
+  [
+   1020,
+   "none",
+   1797717231929
+  ],
+  [
+   1605,
+   "jogar-hero-duel|Ederson × Denzel Dumfries",
+   1797717232514
+  ],
+  [
+   189467,
+   "jogar-hero-duel|Rodri × Martin Odegaard",
+   1797717420376
+  ]
+ ],
+ "changesDuringMainWatch": 0,
+ "changesDuringExtraWatch": 0,
+ "pendingEver": 0,
+ "pool": [
+  {
+   "t": 1797717232574,
+   "u": "data/squadsData.champions.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797717232574,
+   "u": "data/squadsData.english.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797717232575,
+   "u": "data/squadsData.brasileirao.ts?squad-lang=pt"
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": []
+}

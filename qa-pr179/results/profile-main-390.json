@@ -1,0 +1,58 @@
+{
+ "tag": "main-390",
+ "steps": [
+  {
+   "step": "gamma loaded",
+   "url": "/multi/user/gamma",
+   "loading": false,
+   "h1": [
+    "Gama QA"
+   ],
+   "body": "COPIAR LINK GA TÉCNICO GAMA QA @gamma QA bio Gama QA — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MED"
+  },
+  {
+   "step": "switched to beta",
+   "url": "/multi/user/beta",
+   "loading": false,
+   "h1": [
+    "Beta QA"
+   ],
+   "body": "COPIAR LINK BE TÉCNICO BETA QA @beta MEMBRO QA bio Beta QA — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUIST"
+  },
+  {
+   "step": "alpha in flight",
+   "url": "/multi/user/alpha",
+   "loading": true,
+   "h1": [],
+   "body": "Carregando perfil..."
+  },
+  {
+   "step": "beta after racing alpha",
+   "url": "/multi/user/beta",
+   "loading": false,
+   "h1": [
+    "Beta QA"
+   ],
+   "body": "COPIAR LINK BE TÉCNICO BETA QA @beta MEMBRO QA bio Beta QA — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUIST"
+  },
+  {
+   "step": "back to alpha",
+   "url": "/multi/user/alpha",
+   "loading": false,
+   "h1": [
+    "Alfa QA"
+   ],
+   "body": "COPIAR LINK AL TÉCNICO ALFA QA @alpha QA bio Alfa QA — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MED"
+  }
+ ],
+ "calls": [
+  "gamma",
+  "gamma",
+  "beta",
+  "alpha",
+  "beta",
+  "alpha"
+ ],
+ "errors": [],
+ "unhandled": []
+}

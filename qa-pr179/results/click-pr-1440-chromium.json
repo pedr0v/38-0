@@ -1,0 +1,58 @@
+{
+ "tag": "pr-1440-chromium",
+ "cases": {
+  "free-card-then-roll": {
+   "afterPick": {
+    "dialogs": [],
+    "summary": "ROLAR O SORTEIO →"
+   },
+   "draft": {
+    "url": "/play",
+    "stickers": 14,
+    "league": "copaamerica",
+    "mode": "copaamerica"
+   },
+   "errors": [],
+   "unhandled": []
+  },
+  "options-sheet-start": {
+   "sheet": [
+    "new-game-sheet home-config-sheet is-focus-format is-more-open :: FICHA DA CAMPANHA COPA AMÉRICA FECHAR FORMATO COPA AMÉRICA 16 seleções, 4 grupos + mata-mata MENOS OPÇÕES 4-3-"
+   ],
+   "sheetButtons": [
+    "option  | DefensivoSofre menos, marca menos.",
+    "option active | EquilibradoJoga o que o elenco permite.",
+    "option  | OfensivoGoleia mais, fica exposto.",
+    "option active | CartolaEscala 11 fixos e assiste à campa",
+    "option  | TécnicoElenco de 22, lesões e cartões.",
+    "btn green | ROLAR O SORTEIO →"
+   ],
+   "draft": {
+    "url": "/play",
+    "stickers": 22
+   },
+   "errors": [],
+   "unhandled": []
+  },
+  "member-card": {
+   "before": "ROLAR O SORTEIO →",
+   "dialogs": [
+    "overlay-sheet-panel overlay-sheet-panel--footer member-offer :: ★ MEMBRO 38-0 ✕ TODAS AS TEMPORADAS E ELENCOS LIBERADOS. Temporada Brasileira, Temporada Inglesa, Euro e o Ban"
+   ],
+   "after": "ROLAR O SORTEIO →",
+   "draftUrl": "/",
+   "errors": [],
+   "unhandled": []
+  },
+  "locked-deeplink-roll": {
+   "before": "ROLAR O SORTEIO →",
+   "dialogs": [
+    "overlay-sheet-panel overlay-sheet-panel--footer member-offer :: ★ MEMBRO 38-0 ✕ LIBERTADORES, COPA SUL-AMERICANA E EUROCOPA LIBERADAS PRA JOGAR SOZINHO. As copas de Membro, d"
+   ],
+   "url": "/?play=libertadores",
+   "stickers": 0,
+   "errors": [],
+   "unhandled": []
+  }
+ }
+}

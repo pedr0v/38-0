@@ -1,0 +1,4380 @@
+{
+ "tag": "mut-future-1440-chromium",
+ "steps": [
+  {
+   "name": "main-start",
+   "t": "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   "at": 1797717188198
+  },
+  {
+   "name": "main-end",
+   "t": "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   "at": 1797717200645
+  },
+  {
+   "name": "extra-start",
+   "t": "jogar-hero-duel|Sepp Maier × Adelardo",
+   "at": 1797717206019
+  },
+  {
+   "name": "extra-end",
+   "t": "jogar-hero-duel|Sepp Maier × Adelardo",
+   "at": 1797717220401
+  }
+ ],
+ "mainTimeline": [
+  [
+   5838,
+   "none",
+   1803751205838
+  ],
+  [
+   6410,
+   "jogar-hero-duel|Premier League ×",
+   1803751206410
+  ],
+  [
+   6602,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751206602
+  ],
+  [
+   6982,
+   "jogar-hero-duel|Premier League ×",
+   1803751206982
+  ],
+  [
+   6992,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751206992
+  ],
+  [
+   7079,
+   "jogar-hero-duel|Premier League ×",
+   1803751207079
+  ],
+  [
+   7083,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751207083
+  ],
+  [
+   7086,
+   "jogar-hero-duel|Premier League ×",
+   1803751207086
+  ],
+  [
+   7089,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751207089
+  ],
+  [
+   7967,
+   "jogar-hero-duel|Premier League ×",
+   1803751207967
+  ],
+  [
+   7971,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751207971
+  ],
+  [
+   8967,
+   "jogar-hero-duel|Premier League ×",
+   1803751208967
+  ],
+  [
+   8970,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751208970
+  ],
+  [
+   9092,
+   "jogar-hero-duel|Premier League ×",
+   1803751209092
+  ],
+  [
+   9096,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751209096
+  ],
+  [
+   9100,
+   "jogar-hero-duel|Premier League ×",
+   1803751209100
+  ],
+  [
+   9104,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751209104
+  ],
+  [
+   9967,
+   "jogar-hero-duel|Premier League ×",
+   1803751209967
+  ],
+  [
+   9970,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751209970
+  ],
+  [
+   10967,
+   "jogar-hero-duel|Premier League ×",
+   1803751210967
+  ],
+  [
+   10972,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751210972
+  ],
+  [
+   11968,
+   "jogar-hero-duel|Premier League ×",
+   1803751211968
+  ],
+  [
+   11975,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751211975
+  ],
+  [
+   12976,
+   "jogar-hero-duel|Premier League ×",
+   1803751212976
+  ],
+  [
+   13963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751213963
+  ],
+  [
+   14963,
+   "jogar-hero-duel|Premier League ×",
+   1803751214963
+  ],
+  [
+   15963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751215963
+  ],
+  [
+   15963,
+   "jogar-hero-duel|Premier League ×",
+   1803751215963
+  ],
+  [
+   16963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751216963
+  ],
+  [
+   26963,
+   "jogar-hero-duel|Premier League ×",
+   1803751226963
+  ],
+  [
+   26963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751226963
+  ],
+  [
+   35963,
+   "jogar-hero-duel|Premier League ×",
+   1803751235963
+  ],
+  [
+   35963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751235963
+  ],
+  [
+   35963,
+   "jogar-hero-duel|Premier League ×",
+   1803751235963
+  ],
+  [
+   36963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751236963
+  ],
+  [
+   37963,
+   "jogar-hero-duel|Premier League ×",
+   1803751237963
+  ],
+  [
+   37963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751237963
+  ],
+  [
+   48963,
+   "jogar-hero-duel|Premier League ×",
+   1803751248963
+  ],
+  [
+   48963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751248963
+  ],
+  [
+   59096,
+   "jogar-hero-duel|Premier League ×",
+   1803751259096
+  ],
+  [
+   59246,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751259246
+  ],
+  [
+   65962,
+   "jogar-hero-duel|Premier League ×",
+   1803751265962
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751265963
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Premier League ×",
+   1803751265963
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751265963
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Premier League ×",
+   1803751265963
+  ],
+  [
+   66070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751266070
+  ],
+  [
+   67963,
+   "jogar-hero-duel|Premier League ×",
+   1803751267963
+  ],
+  [
+   67963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751267963
+  ],
+  [
+   67963,
+   "jogar-hero-duel|Premier League ×",
+   1803751267963
+  ],
+  [
+   68963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751268963
+  ],
+  [
+   68963,
+   "jogar-hero-duel|Premier League ×",
+   1803751268963
+  ],
+  [
+   69096,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751269096
+  ],
+  [
+   73963,
+   "jogar-hero-duel|Premier League ×",
+   1803751273963
+  ],
+  [
+   74963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751274963
+  ],
+  [
+   74963,
+   "jogar-hero-duel|Premier League ×",
+   1803751274963
+  ],
+  [
+   75963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751275963
+  ],
+  [
+   76963,
+   "jogar-hero-duel|Premier League ×",
+   1803751276963
+  ],
+  [
+   76963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751276963
+  ],
+  [
+   95963,
+   "jogar-hero-duel|Premier League ×",
+   1803751295963
+  ],
+  [
+   95963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751295963
+  ],
+  [
+   95963,
+   "jogar-hero-duel|Premier League ×",
+   1803751295963
+  ],
+  [
+   96963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751296963
+  ],
+  [
+   125962,
+   "jogar-hero-duel|Premier League ×",
+   1803751325962
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751325963
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Premier League ×",
+   1803751325963
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751325963
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Premier League ×",
+   1803751325963
+  ],
+  [
+   126070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751326070
+  ],
+  [
+   127963,
+   "jogar-hero-duel|Premier League ×",
+   1803751327963
+  ],
+  [
+   127963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751327963
+  ],
+  [
+   127963,
+   "jogar-hero-duel|Premier League ×",
+   1803751327963
+  ],
+  [
+   128963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751328963
+  ],
+  [
+   128963,
+   "jogar-hero-duel|Premier League ×",
+   1803751328963
+  ],
+  [
+   129963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751329963
+  ],
+  [
+   133963,
+   "jogar-hero-duel|Premier League ×",
+   1803751333963
+  ],
+  [
+   134963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751334963
+  ],
+  [
+   134963,
+   "jogar-hero-duel|Premier League ×",
+   1803751334963
+  ],
+  [
+   135963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751335963
+  ],
+  [
+   136963,
+   "jogar-hero-duel|Premier League ×",
+   1803751336963
+  ],
+  [
+   136963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751336963
+  ],
+  [
+   155963,
+   "jogar-hero-duel|Premier League ×",
+   1803751355963
+  ],
+  [
+   155963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751355963
+  ],
+  [
+   155963,
+   "jogar-hero-duel|Premier League ×",
+   1803751355963
+  ],
+  [
+   156963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751356963
+  ],
+  [
+   156963,
+   "jogar-hero-duel|Premier League ×",
+   1803751356963
+  ],
+  [
+   157963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751357963
+  ],
+  [
+   185962,
+   "jogar-hero-duel|Premier League ×",
+   1803751385962
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751385963
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Premier League ×",
+   1803751385963
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751385963
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Premier League ×",
+   1803751385963
+  ],
+  [
+   186070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751386070
+  ],
+  [
+   187963,
+   "jogar-hero-duel|Premier League ×",
+   1803751387963
+  ],
+  [
+   187963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751387963
+  ],
+  [
+   187963,
+   "jogar-hero-duel|Premier League ×",
+   1803751387963
+  ],
+  [
+   188963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751388963
+  ],
+  [
+   188963,
+   "jogar-hero-duel|Premier League ×",
+   1803751388963
+  ],
+  [
+   189963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751389963
+  ],
+  [
+   193963,
+   "jogar-hero-duel|Premier League ×",
+   1803751393963
+  ],
+  [
+   194963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751394963
+  ],
+  [
+   194963,
+   "jogar-hero-duel|Premier League ×",
+   1803751394963
+  ],
+  [
+   195963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751395963
+  ],
+  [
+   196963,
+   "jogar-hero-duel|Premier League ×",
+   1803751396963
+  ],
+  [
+   196963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751396963
+  ],
+  [
+   215963,
+   "jogar-hero-duel|Premier League ×",
+   1803751415963
+  ],
+  [
+   215963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751415963
+  ],
+  [
+   215963,
+   "jogar-hero-duel|Premier League ×",
+   1803751415963
+  ],
+  [
+   216963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751416963
+  ],
+  [
+   245962,
+   "jogar-hero-duel|Premier League ×",
+   1803751445962
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751445963
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Premier League ×",
+   1803751445963
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751445963
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Premier League ×",
+   1803751445963
+  ],
+  [
+   246070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751446070
+  ],
+  [
+   247963,
+   "jogar-hero-duel|Premier League ×",
+   1803751447963
+  ],
+  [
+   247963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751447963
+  ],
+  [
+   247963,
+   "jogar-hero-duel|Premier League ×",
+   1803751447963
+  ],
+  [
+   248963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751448963
+  ],
+  [
+   248963,
+   "jogar-hero-duel|Premier League ×",
+   1803751448963
+  ],
+  [
+   249963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751449963
+  ],
+  [
+   253963,
+   "jogar-hero-duel|Premier League ×",
+   1803751453963
+  ],
+  [
+   254963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751454963
+  ],
+  [
+   254963,
+   "jogar-hero-duel|Premier League ×",
+   1803751454963
+  ],
+  [
+   255963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751455963
+  ],
+  [
+   256963,
+   "jogar-hero-duel|Premier League ×",
+   1803751456963
+  ],
+  [
+   256963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751456963
+  ],
+  [
+   275963,
+   "jogar-hero-duel|Premier League ×",
+   1803751475963
+  ],
+  [
+   275963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751475963
+  ],
+  [
+   275963,
+   "jogar-hero-duel|Premier League ×",
+   1803751475963
+  ],
+  [
+   276963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751476963
+  ],
+  [
+   305962,
+   "jogar-hero-duel|Premier League ×",
+   1803751505962
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751505963
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Premier League ×",
+   1803751505963
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751505963
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Premier League ×",
+   1803751505963
+  ],
+  [
+   306436,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751506436
+  ],
+  [
+   307963,
+   "jogar-hero-duel|Premier League ×",
+   1803751507963
+  ],
+  [
+   307963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751507963
+  ],
+  [
+   307963,
+   "jogar-hero-duel|Premier League ×",
+   1803751507963
+  ],
+  [
+   308963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751508963
+  ],
+  [
+   308963,
+   "jogar-hero-duel|Premier League ×",
+   1803751508963
+  ],
+  [
+   309963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751509963
+  ],
+  [
+   309963,
+   "jogar-hero-duel|Premier League ×",
+   1803751509963
+  ],
+  [
+   310963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751510963
+  ],
+  [
+   311963,
+   "jogar-hero-duel|Premier League ×",
+   1803751511963
+  ],
+  [
+   312963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751512963
+  ],
+  [
+   313963,
+   "jogar-hero-duel|Premier League ×",
+   1803751513963
+  ],
+  [
+   314963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751514963
+  ],
+  [
+   314963,
+   "jogar-hero-duel|Premier League ×",
+   1803751514963
+  ],
+  [
+   315963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751515963
+  ],
+  [
+   316963,
+   "jogar-hero-duel|Premier League ×",
+   1803751516963
+  ],
+  [
+   316963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751516963
+  ],
+  [
+   335963,
+   "jogar-hero-duel|Premier League ×",
+   1803751535963
+  ],
+  [
+   335963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751535963
+  ],
+  [
+   336963,
+   "jogar-hero-duel|Premier League ×",
+   1803751536963
+  ],
+  [
+   336963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751536963
+  ],
+  [
+   365952,
+   "jogar-hero-duel|Premier League ×",
+   1803751565952
+  ],
+  [
+   365962,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751565962
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Premier League ×",
+   1803751565963
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751565963
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Premier League ×",
+   1803751565963
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751565963
+  ],
+  [
+   366070,
+   "jogar-hero-duel|Premier League ×",
+   1803751566070
+  ],
+  [
+   366436,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751566436
+  ],
+  [
+   367963,
+   "jogar-hero-duel|Premier League ×",
+   1803751567963
+  ],
+  [
+   367963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751567963
+  ],
+  [
+   368963,
+   "jogar-hero-duel|Premier League ×",
+   1803751568963
+  ],
+  [
+   368963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751568963
+  ],
+  [
+   373963,
+   "jogar-hero-duel|Premier League ×",
+   1803751573963
+  ],
+  [
+   374963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751574963
+  ],
+  [
+   374963,
+   "jogar-hero-duel|Premier League ×",
+   1803751574963
+  ],
+  [
+   375963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751575963
+  ],
+  [
+   376963,
+   "jogar-hero-duel|Premier League ×",
+   1803751576963
+  ],
+  [
+   376963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751576963
+  ],
+  [
+   395963,
+   "jogar-hero-duel|Premier League ×",
+   1803751595963
+  ],
+  [
+   395963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751595963
+  ],
+  [
+   396963,
+   "jogar-hero-duel|Premier League ×",
+   1803751596963
+  ],
+  [
+   396963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751596963
+  ],
+  [
+   425962,
+   "jogar-hero-duel|Premier League ×",
+   1803751625962
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751625963
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Premier League ×",
+   1803751625963
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751625963
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Premier League ×",
+   1803751625963
+  ],
+  [
+   426436,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751626436
+  ],
+  [
+   427963,
+   "jogar-hero-duel|Premier League ×",
+   1803751627963
+  ],
+  [
+   427963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751627963
+  ],
+  [
+   427963,
+   "jogar-hero-duel|Premier League ×",
+   1803751627963
+  ],
+  [
+   428963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751628963
+  ],
+  [
+   428963,
+   "jogar-hero-duel|Premier League ×",
+   1803751628963
+  ],
+  [
+   429963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751629963
+  ],
+  [
+   433982,
+   "jogar-hero-duel|Premier League ×",
+   1803751633982
+  ],
+  [
+   433993,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751633993
+  ],
+  [
+   434963,
+   "jogar-hero-duel|Premier League ×",
+   1803751634963
+  ],
+  [
+   435963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751635963
+  ],
+  [
+   435963,
+   "jogar-hero-duel|Premier League ×",
+   1803751635963
+  ],
+  [
+   436963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751636963
+  ],
+  [
+   437963,
+   "jogar-hero-duel|Premier League ×",
+   1803751637963
+  ],
+  [
+   437963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751637963
+  ],
+  [
+   455963,
+   "jogar-hero-duel|Premier League ×",
+   1803751655963
+  ],
+  [
+   455963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751655963
+  ],
+  [
+   455963,
+   "jogar-hero-duel|Premier League ×",
+   1803751655963
+  ],
+  [
+   456963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751656963
+  ],
+  [
+   485962,
+   "jogar-hero-duel|Premier League ×",
+   1803751685962
+  ],
+  [
+   485963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751685963
+  ],
+  [
+   485963,
+   "jogar-hero-duel|Premier League ×",
+   1803751685963
+  ],
+  [
+   485963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751685963
+  ],
+  [
+   486963,
+   "jogar-hero-duel|Premier League ×",
+   1803751686963
+  ],
+  [
+   486963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751686963
+  ],
+  [
+   487963,
+   "jogar-hero-duel|Premier League ×",
+   1803751687963
+  ],
+  [
+   487963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751687963
+  ],
+  [
+   488963,
+   "jogar-hero-duel|Premier League ×",
+   1803751688963
+  ],
+  [
+   488963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751688963
+  ],
+  [
+   494963,
+   "jogar-hero-duel|Premier League ×",
+   1803751694963
+  ],
+  [
+   495963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751695963
+  ],
+  [
+   495963,
+   "jogar-hero-duel|Premier League ×",
+   1803751695963
+  ],
+  [
+   496963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751696963
+  ],
+  [
+   497963,
+   "jogar-hero-duel|Premier League ×",
+   1803751697963
+  ],
+  [
+   497963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751697963
+  ],
+  [
+   515963,
+   "jogar-hero-duel|Premier League ×",
+   1803751715963
+  ],
+  [
+   515963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751715963
+  ],
+  [
+   515963,
+   "jogar-hero-duel|Premier League ×",
+   1803751715963
+  ],
+  [
+   516963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751716963
+  ],
+  [
+   545962,
+   "jogar-hero-duel|Premier League ×",
+   1803751745962
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751745963
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Premier League ×",
+   1803751745963
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751745963
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Premier League ×",
+   1803751745963
+  ],
+  [
+   546070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751746070
+  ],
+  [
+   547963,
+   "jogar-hero-duel|Premier League ×",
+   1803751747963
+  ],
+  [
+   547963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751747963
+  ],
+  [
+   547963,
+   "jogar-hero-duel|Premier League ×",
+   1803751747963
+  ],
+  [
+   548963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751748963
+  ],
+  [
+   548963,
+   "jogar-hero-duel|Premier League ×",
+   1803751748963
+  ],
+  [
+   549963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751749963
+  ],
+  [
+   554963,
+   "jogar-hero-duel|Premier League ×",
+   1803751754963
+  ],
+  [
+   555963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751755963
+  ],
+  [
+   555963,
+   "jogar-hero-duel|Premier League ×",
+   1803751755963
+  ],
+  [
+   556963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751756963
+  ],
+  [
+   557963,
+   "jogar-hero-duel|Premier League ×",
+   1803751757963
+  ],
+  [
+   557963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751757963
+  ],
+  [
+   575963,
+   "jogar-hero-duel|Premier League ×",
+   1803751775963
+  ],
+  [
+   575963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751775963
+  ],
+  [
+   575963,
+   "jogar-hero-duel|Premier League ×",
+   1803751775963
+  ],
+  [
+   576963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751776963
+  ],
+  [
+   605962,
+   "jogar-hero-duel|Premier League ×",
+   1803751805962
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751805963
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Premier League ×",
+   1803751805963
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751805963
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Premier League ×",
+   1803751805963
+  ],
+  [
+   606070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751806070
+  ],
+  [
+   607963,
+   "jogar-hero-duel|Premier League ×",
+   1803751807963
+  ],
+  [
+   607963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751807963
+  ],
+  [
+   607963,
+   "jogar-hero-duel|Premier League ×",
+   1803751807963
+  ],
+  [
+   608963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751808963
+  ],
+  [
+   608963,
+   "jogar-hero-duel|Premier League ×",
+   1803751808963
+  ],
+  [
+   609963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751809963
+  ]
+ ],
+ "all": [
+  [
+   5838,
+   "none",
+   1803751205838
+  ],
+  [
+   6410,
+   "jogar-hero-duel|Premier League ×",
+   1803751206410
+  ],
+  [
+   6602,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751206602
+  ],
+  [
+   6982,
+   "jogar-hero-duel|Premier League ×",
+   1803751206982
+  ],
+  [
+   6992,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751206992
+  ],
+  [
+   7079,
+   "jogar-hero-duel|Premier League ×",
+   1803751207079
+  ],
+  [
+   7083,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751207083
+  ],
+  [
+   7086,
+   "jogar-hero-duel|Premier League ×",
+   1803751207086
+  ],
+  [
+   7089,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751207089
+  ],
+  [
+   7967,
+   "jogar-hero-duel|Premier League ×",
+   1803751207967
+  ],
+  [
+   7971,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751207971
+  ],
+  [
+   8967,
+   "jogar-hero-duel|Premier League ×",
+   1803751208967
+  ],
+  [
+   8970,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751208970
+  ],
+  [
+   9092,
+   "jogar-hero-duel|Premier League ×",
+   1803751209092
+  ],
+  [
+   9096,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751209096
+  ],
+  [
+   9100,
+   "jogar-hero-duel|Premier League ×",
+   1803751209100
+  ],
+  [
+   9104,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751209104
+  ],
+  [
+   9967,
+   "jogar-hero-duel|Premier League ×",
+   1803751209967
+  ],
+  [
+   9970,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751209970
+  ],
+  [
+   10967,
+   "jogar-hero-duel|Premier League ×",
+   1803751210967
+  ],
+  [
+   10972,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751210972
+  ],
+  [
+   11968,
+   "jogar-hero-duel|Premier League ×",
+   1803751211968
+  ],
+  [
+   11975,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751211975
+  ],
+  [
+   12976,
+   "jogar-hero-duel|Premier League ×",
+   1803751212976
+  ],
+  [
+   13963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751213963
+  ],
+  [
+   14963,
+   "jogar-hero-duel|Premier League ×",
+   1803751214963
+  ],
+  [
+   15963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751215963
+  ],
+  [
+   15963,
+   "jogar-hero-duel|Premier League ×",
+   1803751215963
+  ],
+  [
+   16963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751216963
+  ],
+  [
+   26963,
+   "jogar-hero-duel|Premier League ×",
+   1803751226963
+  ],
+  [
+   26963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751226963
+  ],
+  [
+   35963,
+   "jogar-hero-duel|Premier League ×",
+   1803751235963
+  ],
+  [
+   35963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751235963
+  ],
+  [
+   35963,
+   "jogar-hero-duel|Premier League ×",
+   1803751235963
+  ],
+  [
+   36963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751236963
+  ],
+  [
+   37963,
+   "jogar-hero-duel|Premier League ×",
+   1803751237963
+  ],
+  [
+   37963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751237963
+  ],
+  [
+   48963,
+   "jogar-hero-duel|Premier League ×",
+   1803751248963
+  ],
+  [
+   48963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751248963
+  ],
+  [
+   59096,
+   "jogar-hero-duel|Premier League ×",
+   1803751259096
+  ],
+  [
+   59246,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751259246
+  ],
+  [
+   65962,
+   "jogar-hero-duel|Premier League ×",
+   1803751265962
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751265963
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Premier League ×",
+   1803751265963
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751265963
+  ],
+  [
+   65963,
+   "jogar-hero-duel|Premier League ×",
+   1803751265963
+  ],
+  [
+   66070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751266070
+  ],
+  [
+   67963,
+   "jogar-hero-duel|Premier League ×",
+   1803751267963
+  ],
+  [
+   67963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751267963
+  ],
+  [
+   67963,
+   "jogar-hero-duel|Premier League ×",
+   1803751267963
+  ],
+  [
+   68963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751268963
+  ],
+  [
+   68963,
+   "jogar-hero-duel|Premier League ×",
+   1803751268963
+  ],
+  [
+   69096,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751269096
+  ],
+  [
+   73963,
+   "jogar-hero-duel|Premier League ×",
+   1803751273963
+  ],
+  [
+   74963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751274963
+  ],
+  [
+   74963,
+   "jogar-hero-duel|Premier League ×",
+   1803751274963
+  ],
+  [
+   75963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751275963
+  ],
+  [
+   76963,
+   "jogar-hero-duel|Premier League ×",
+   1803751276963
+  ],
+  [
+   76963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751276963
+  ],
+  [
+   95963,
+   "jogar-hero-duel|Premier League ×",
+   1803751295963
+  ],
+  [
+   95963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751295963
+  ],
+  [
+   95963,
+   "jogar-hero-duel|Premier League ×",
+   1803751295963
+  ],
+  [
+   96963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751296963
+  ],
+  [
+   125962,
+   "jogar-hero-duel|Premier League ×",
+   1803751325962
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751325963
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Premier League ×",
+   1803751325963
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751325963
+  ],
+  [
+   125963,
+   "jogar-hero-duel|Premier League ×",
+   1803751325963
+  ],
+  [
+   126070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751326070
+  ],
+  [
+   127963,
+   "jogar-hero-duel|Premier League ×",
+   1803751327963
+  ],
+  [
+   127963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751327963
+  ],
+  [
+   127963,
+   "jogar-hero-duel|Premier League ×",
+   1803751327963
+  ],
+  [
+   128963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751328963
+  ],
+  [
+   128963,
+   "jogar-hero-duel|Premier League ×",
+   1803751328963
+  ],
+  [
+   129963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751329963
+  ],
+  [
+   133963,
+   "jogar-hero-duel|Premier League ×",
+   1803751333963
+  ],
+  [
+   134963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751334963
+  ],
+  [
+   134963,
+   "jogar-hero-duel|Premier League ×",
+   1803751334963
+  ],
+  [
+   135963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751335963
+  ],
+  [
+   136963,
+   "jogar-hero-duel|Premier League ×",
+   1803751336963
+  ],
+  [
+   136963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751336963
+  ],
+  [
+   155963,
+   "jogar-hero-duel|Premier League ×",
+   1803751355963
+  ],
+  [
+   155963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751355963
+  ],
+  [
+   155963,
+   "jogar-hero-duel|Premier League ×",
+   1803751355963
+  ],
+  [
+   156963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751356963
+  ],
+  [
+   156963,
+   "jogar-hero-duel|Premier League ×",
+   1803751356963
+  ],
+  [
+   157963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751357963
+  ],
+  [
+   185962,
+   "jogar-hero-duel|Premier League ×",
+   1803751385962
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751385963
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Premier League ×",
+   1803751385963
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751385963
+  ],
+  [
+   185963,
+   "jogar-hero-duel|Premier League ×",
+   1803751385963
+  ],
+  [
+   186070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751386070
+  ],
+  [
+   187963,
+   "jogar-hero-duel|Premier League ×",
+   1803751387963
+  ],
+  [
+   187963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751387963
+  ],
+  [
+   187963,
+   "jogar-hero-duel|Premier League ×",
+   1803751387963
+  ],
+  [
+   188963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751388963
+  ],
+  [
+   188963,
+   "jogar-hero-duel|Premier League ×",
+   1803751388963
+  ],
+  [
+   189963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751389963
+  ],
+  [
+   193963,
+   "jogar-hero-duel|Premier League ×",
+   1803751393963
+  ],
+  [
+   194963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751394963
+  ],
+  [
+   194963,
+   "jogar-hero-duel|Premier League ×",
+   1803751394963
+  ],
+  [
+   195963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751395963
+  ],
+  [
+   196963,
+   "jogar-hero-duel|Premier League ×",
+   1803751396963
+  ],
+  [
+   196963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751396963
+  ],
+  [
+   215963,
+   "jogar-hero-duel|Premier League ×",
+   1803751415963
+  ],
+  [
+   215963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751415963
+  ],
+  [
+   215963,
+   "jogar-hero-duel|Premier League ×",
+   1803751415963
+  ],
+  [
+   216963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751416963
+  ],
+  [
+   245962,
+   "jogar-hero-duel|Premier League ×",
+   1803751445962
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751445963
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Premier League ×",
+   1803751445963
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751445963
+  ],
+  [
+   245963,
+   "jogar-hero-duel|Premier League ×",
+   1803751445963
+  ],
+  [
+   246070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751446070
+  ],
+  [
+   247963,
+   "jogar-hero-duel|Premier League ×",
+   1803751447963
+  ],
+  [
+   247963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751447963
+  ],
+  [
+   247963,
+   "jogar-hero-duel|Premier League ×",
+   1803751447963
+  ],
+  [
+   248963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751448963
+  ],
+  [
+   248963,
+   "jogar-hero-duel|Premier League ×",
+   1803751448963
+  ],
+  [
+   249963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751449963
+  ],
+  [
+   253963,
+   "jogar-hero-duel|Premier League ×",
+   1803751453963
+  ],
+  [
+   254963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751454963
+  ],
+  [
+   254963,
+   "jogar-hero-duel|Premier League ×",
+   1803751454963
+  ],
+  [
+   255963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751455963
+  ],
+  [
+   256963,
+   "jogar-hero-duel|Premier League ×",
+   1803751456963
+  ],
+  [
+   256963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751456963
+  ],
+  [
+   275963,
+   "jogar-hero-duel|Premier League ×",
+   1803751475963
+  ],
+  [
+   275963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751475963
+  ],
+  [
+   275963,
+   "jogar-hero-duel|Premier League ×",
+   1803751475963
+  ],
+  [
+   276963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751476963
+  ],
+  [
+   305962,
+   "jogar-hero-duel|Premier League ×",
+   1803751505962
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751505963
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Premier League ×",
+   1803751505963
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751505963
+  ],
+  [
+   305963,
+   "jogar-hero-duel|Premier League ×",
+   1803751505963
+  ],
+  [
+   306436,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751506436
+  ],
+  [
+   307963,
+   "jogar-hero-duel|Premier League ×",
+   1803751507963
+  ],
+  [
+   307963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751507963
+  ],
+  [
+   307963,
+   "jogar-hero-duel|Premier League ×",
+   1803751507963
+  ],
+  [
+   308963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751508963
+  ],
+  [
+   308963,
+   "jogar-hero-duel|Premier League ×",
+   1803751508963
+  ],
+  [
+   309963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751509963
+  ],
+  [
+   309963,
+   "jogar-hero-duel|Premier League ×",
+   1803751509963
+  ],
+  [
+   310963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751510963
+  ],
+  [
+   311963,
+   "jogar-hero-duel|Premier League ×",
+   1803751511963
+  ],
+  [
+   312963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751512963
+  ],
+  [
+   313963,
+   "jogar-hero-duel|Premier League ×",
+   1803751513963
+  ],
+  [
+   314963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751514963
+  ],
+  [
+   314963,
+   "jogar-hero-duel|Premier League ×",
+   1803751514963
+  ],
+  [
+   315963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751515963
+  ],
+  [
+   316963,
+   "jogar-hero-duel|Premier League ×",
+   1803751516963
+  ],
+  [
+   316963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751516963
+  ],
+  [
+   335963,
+   "jogar-hero-duel|Premier League ×",
+   1803751535963
+  ],
+  [
+   335963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751535963
+  ],
+  [
+   336963,
+   "jogar-hero-duel|Premier League ×",
+   1803751536963
+  ],
+  [
+   336963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751536963
+  ],
+  [
+   365952,
+   "jogar-hero-duel|Premier League ×",
+   1803751565952
+  ],
+  [
+   365962,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751565962
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Premier League ×",
+   1803751565963
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751565963
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Premier League ×",
+   1803751565963
+  ],
+  [
+   365963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751565963
+  ],
+  [
+   366070,
+   "jogar-hero-duel|Premier League ×",
+   1803751566070
+  ],
+  [
+   366436,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751566436
+  ],
+  [
+   367963,
+   "jogar-hero-duel|Premier League ×",
+   1803751567963
+  ],
+  [
+   367963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751567963
+  ],
+  [
+   368963,
+   "jogar-hero-duel|Premier League ×",
+   1803751568963
+  ],
+  [
+   368963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751568963
+  ],
+  [
+   373963,
+   "jogar-hero-duel|Premier League ×",
+   1803751573963
+  ],
+  [
+   374963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751574963
+  ],
+  [
+   374963,
+   "jogar-hero-duel|Premier League ×",
+   1803751574963
+  ],
+  [
+   375963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751575963
+  ],
+  [
+   376963,
+   "jogar-hero-duel|Premier League ×",
+   1803751576963
+  ],
+  [
+   376963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751576963
+  ],
+  [
+   395963,
+   "jogar-hero-duel|Premier League ×",
+   1803751595963
+  ],
+  [
+   395963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751595963
+  ],
+  [
+   396963,
+   "jogar-hero-duel|Premier League ×",
+   1803751596963
+  ],
+  [
+   396963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751596963
+  ],
+  [
+   425962,
+   "jogar-hero-duel|Premier League ×",
+   1803751625962
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751625963
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Premier League ×",
+   1803751625963
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751625963
+  ],
+  [
+   425963,
+   "jogar-hero-duel|Premier League ×",
+   1803751625963
+  ],
+  [
+   426436,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751626436
+  ],
+  [
+   427963,
+   "jogar-hero-duel|Premier League ×",
+   1803751627963
+  ],
+  [
+   427963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751627963
+  ],
+  [
+   427963,
+   "jogar-hero-duel|Premier League ×",
+   1803751627963
+  ],
+  [
+   428963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751628963
+  ],
+  [
+   428963,
+   "jogar-hero-duel|Premier League ×",
+   1803751628963
+  ],
+  [
+   429963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751629963
+  ],
+  [
+   433982,
+   "jogar-hero-duel|Premier League ×",
+   1803751633982
+  ],
+  [
+   433993,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751633993
+  ],
+  [
+   434963,
+   "jogar-hero-duel|Premier League ×",
+   1803751634963
+  ],
+  [
+   435963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751635963
+  ],
+  [
+   435963,
+   "jogar-hero-duel|Premier League ×",
+   1803751635963
+  ],
+  [
+   436963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751636963
+  ],
+  [
+   437963,
+   "jogar-hero-duel|Premier League ×",
+   1803751637963
+  ],
+  [
+   437963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751637963
+  ],
+  [
+   455963,
+   "jogar-hero-duel|Premier League ×",
+   1803751655963
+  ],
+  [
+   455963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751655963
+  ],
+  [
+   455963,
+   "jogar-hero-duel|Premier League ×",
+   1803751655963
+  ],
+  [
+   456963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751656963
+  ],
+  [
+   485962,
+   "jogar-hero-duel|Premier League ×",
+   1803751685962
+  ],
+  [
+   485963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751685963
+  ],
+  [
+   485963,
+   "jogar-hero-duel|Premier League ×",
+   1803751685963
+  ],
+  [
+   485963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751685963
+  ],
+  [
+   486963,
+   "jogar-hero-duel|Premier League ×",
+   1803751686963
+  ],
+  [
+   486963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751686963
+  ],
+  [
+   487963,
+   "jogar-hero-duel|Premier League ×",
+   1803751687963
+  ],
+  [
+   487963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751687963
+  ],
+  [
+   488963,
+   "jogar-hero-duel|Premier League ×",
+   1803751688963
+  ],
+  [
+   488963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751688963
+  ],
+  [
+   494963,
+   "jogar-hero-duel|Premier League ×",
+   1803751694963
+  ],
+  [
+   495963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751695963
+  ],
+  [
+   495963,
+   "jogar-hero-duel|Premier League ×",
+   1803751695963
+  ],
+  [
+   496963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751696963
+  ],
+  [
+   497963,
+   "jogar-hero-duel|Premier League ×",
+   1803751697963
+  ],
+  [
+   497963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751697963
+  ],
+  [
+   515963,
+   "jogar-hero-duel|Premier League ×",
+   1803751715963
+  ],
+  [
+   515963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751715963
+  ],
+  [
+   515963,
+   "jogar-hero-duel|Premier League ×",
+   1803751715963
+  ],
+  [
+   516963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751716963
+  ],
+  [
+   545962,
+   "jogar-hero-duel|Premier League ×",
+   1803751745962
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751745963
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Premier League ×",
+   1803751745963
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751745963
+  ],
+  [
+   545963,
+   "jogar-hero-duel|Premier League ×",
+   1803751745963
+  ],
+  [
+   546070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751746070
+  ],
+  [
+   547963,
+   "jogar-hero-duel|Premier League ×",
+   1803751747963
+  ],
+  [
+   547963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751747963
+  ],
+  [
+   547963,
+   "jogar-hero-duel|Premier League ×",
+   1803751747963
+  ],
+  [
+   548963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751748963
+  ],
+  [
+   548963,
+   "jogar-hero-duel|Premier League ×",
+   1803751748963
+  ],
+  [
+   549963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751749963
+  ],
+  [
+   554963,
+   "jogar-hero-duel|Premier League ×",
+   1803751754963
+  ],
+  [
+   555963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751755963
+  ],
+  [
+   555963,
+   "jogar-hero-duel|Premier League ×",
+   1803751755963
+  ],
+  [
+   556963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751756963
+  ],
+  [
+   557963,
+   "jogar-hero-duel|Premier League ×",
+   1803751757963
+  ],
+  [
+   557963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751757963
+  ],
+  [
+   575963,
+   "jogar-hero-duel|Premier League ×",
+   1803751775963
+  ],
+  [
+   575963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751775963
+  ],
+  [
+   575963,
+   "jogar-hero-duel|Premier League ×",
+   1803751775963
+  ],
+  [
+   576963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751776963
+  ],
+  [
+   605962,
+   "jogar-hero-duel|Premier League ×",
+   1803751805962
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751805963
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Premier League ×",
+   1803751805963
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751805963
+  ],
+  [
+   605963,
+   "jogar-hero-duel|Premier League ×",
+   1803751805963
+  ],
+  [
+   606070,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751806070
+  ],
+  [
+   607963,
+   "jogar-hero-duel|Premier League ×",
+   1803751807963
+  ],
+  [
+   607963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751807963
+  ],
+  [
+   607963,
+   "jogar-hero-duel|Premier League ×",
+   1803751807963
+  ],
+  [
+   608963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751808963
+  ],
+  [
+   608963,
+   "jogar-hero-duel|Premier League ×",
+   1803751808963
+  ],
+  [
+   609963,
+   "jogar-hero-duel|Frank Lampard × Wayne Rooney",
+   1803751809963
+  ],
+  [
+   614865,
+   "jogar-hero-duel|Champions League ×",
+   1803751814865
+  ],
+  [
+   615210,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751815210
+  ],
+  [
+   615224,
+   "jogar-hero-duel|Champions League ×",
+   1803751815224
+  ],
+  [
+   615239,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751815239
+  ],
+  [
+   615247,
+   "jogar-hero-duel|Champions League ×",
+   1803751815247
+  ],
+  [
+   615272,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751815272
+  ],
+  [
+   615970,
+   "jogar-hero-duel|Champions League ×",
+   1803751815970
+  ],
+  [
+   615977,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751815977
+  ],
+  [
+   616980,
+   "jogar-hero-duel|Champions League ×",
+   1803751816980
+  ],
+  [
+   616993,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751816993
+  ],
+  [
+   617969,
+   "jogar-hero-duel|Champions League ×",
+   1803751817969
+  ],
+  [
+   617974,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751817974
+  ],
+  [
+   618971,
+   "jogar-hero-duel|Champions League ×",
+   1803751818971
+  ],
+  [
+   618978,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751818978
+  ],
+  [
+   619968,
+   "jogar-hero-duel|Champions League ×",
+   1803751819968
+  ],
+  [
+   619975,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751819975
+  ],
+  [
+   620963,
+   "jogar-hero-duel|Champions League ×",
+   1803751820963
+  ],
+  [
+   621963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751821963
+  ],
+  [
+   621963,
+   "jogar-hero-duel|Champions League ×",
+   1803751821963
+  ],
+  [
+   622963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751822963
+  ],
+  [
+   623963,
+   "jogar-hero-duel|Champions League ×",
+   1803751823963
+  ],
+  [
+   623963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751823963
+  ],
+  [
+   635963,
+   "jogar-hero-duel|Champions League ×",
+   1803751835963
+  ],
+  [
+   635963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751835963
+  ],
+  [
+   636963,
+   "jogar-hero-duel|Champions League ×",
+   1803751836963
+  ],
+  [
+   636963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751836963
+  ],
+  [
+   665962,
+   "jogar-hero-duel|Champions League ×",
+   1803751865962
+  ],
+  [
+   665963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751865963
+  ],
+  [
+   665963,
+   "jogar-hero-duel|Champions League ×",
+   1803751865963
+  ],
+  [
+   665963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751865963
+  ],
+  [
+   666070,
+   "jogar-hero-duel|Champions League ×",
+   1803751866070
+  ],
+  [
+   666963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751866963
+  ],
+  [
+   667963,
+   "jogar-hero-duel|Champions League ×",
+   1803751867963
+  ],
+  [
+   668963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751868963
+  ],
+  [
+   668963,
+   "jogar-hero-duel|Champions League ×",
+   1803751868963
+  ],
+  [
+   669963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751869963
+  ],
+  [
+   680963,
+   "jogar-hero-duel|Champions League ×",
+   1803751880963
+  ],
+  [
+   681963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751881963
+  ],
+  [
+   681963,
+   "jogar-hero-duel|Champions League ×",
+   1803751881963
+  ],
+  [
+   682963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751882963
+  ],
+  [
+   683963,
+   "jogar-hero-duel|Champions League ×",
+   1803751883963
+  ],
+  [
+   683963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751883963
+  ],
+  [
+   696963,
+   "jogar-hero-duel|Champions League ×",
+   1803751896963
+  ],
+  [
+   696963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751896963
+  ],
+  [
+   697963,
+   "jogar-hero-duel|Champions League ×",
+   1803751897963
+  ],
+  [
+   697963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751897963
+  ],
+  [
+   725952,
+   "jogar-hero-duel|Champions League ×",
+   1803751925952
+  ],
+  [
+   725962,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751925962
+  ],
+  [
+   725962,
+   "jogar-hero-duel|Champions League ×",
+   1803751925962
+  ],
+  [
+   725963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751925963
+  ],
+  [
+   725963,
+   "jogar-hero-duel|Champions League ×",
+   1803751925963
+  ],
+  [
+   725963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751925963
+  ],
+  [
+   725963,
+   "jogar-hero-duel|Champions League ×",
+   1803751925963
+  ],
+  [
+   726070,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751926070
+  ],
+  [
+   726963,
+   "jogar-hero-duel|Champions League ×",
+   1803751926963
+  ],
+  [
+   727963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751927963
+  ],
+  [
+   727963,
+   "jogar-hero-duel|Champions League ×",
+   1803751927963
+  ],
+  [
+   727963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751927963
+  ],
+  [
+   728963,
+   "jogar-hero-duel|Champions League ×",
+   1803751928963
+  ],
+  [
+   728963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751928963
+  ],
+  [
+   740963,
+   "jogar-hero-duel|Champions League ×",
+   1803751940963
+  ],
+  [
+   741963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751941963
+  ],
+  [
+   741963,
+   "jogar-hero-duel|Champions League ×",
+   1803751941963
+  ],
+  [
+   742963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751942963
+  ],
+  [
+   743963,
+   "jogar-hero-duel|Champions League ×",
+   1803751943963
+  ],
+  [
+   743963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751943963
+  ],
+  [
+   755963,
+   "jogar-hero-duel|Champions League ×",
+   1803751955963
+  ],
+  [
+   755963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751955963
+  ],
+  [
+   756963,
+   "jogar-hero-duel|Champions League ×",
+   1803751956963
+  ],
+  [
+   756963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751956963
+  ],
+  [
+   785962,
+   "jogar-hero-duel|Champions League ×",
+   1803751985962
+  ],
+  [
+   785963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751985963
+  ],
+  [
+   785963,
+   "jogar-hero-duel|Champions League ×",
+   1803751985963
+  ],
+  [
+   785963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751985963
+  ],
+  [
+   785963,
+   "jogar-hero-duel|Champions League ×",
+   1803751985963
+  ],
+  [
+   786070,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751986070
+  ],
+  [
+   786963,
+   "jogar-hero-duel|Champions League ×",
+   1803751986963
+  ],
+  [
+   787963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751987963
+  ],
+  [
+   787963,
+   "jogar-hero-duel|Champions League ×",
+   1803751987963
+  ],
+  [
+   787963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751987963
+  ],
+  [
+   788963,
+   "jogar-hero-duel|Champions League ×",
+   1803751988963
+  ],
+  [
+   788963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803751988963
+  ],
+  [
+   800963,
+   "jogar-hero-duel|Champions League ×",
+   1803752000963
+  ],
+  [
+   801963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752001963
+  ],
+  [
+   801963,
+   "jogar-hero-duel|Champions League ×",
+   1803752001963
+  ],
+  [
+   802963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752002963
+  ],
+  [
+   803963,
+   "jogar-hero-duel|Champions League ×",
+   1803752003963
+  ],
+  [
+   803963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752003963
+  ],
+  [
+   815963,
+   "jogar-hero-duel|Champions League ×",
+   1803752015963
+  ],
+  [
+   816963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752016963
+  ],
+  [
+   816963,
+   "jogar-hero-duel|Champions League ×",
+   1803752016963
+  ],
+  [
+   817963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752017963
+  ],
+  [
+   817963,
+   "jogar-hero-duel|Champions League ×",
+   1803752017963
+  ],
+  [
+   818963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752018963
+  ],
+  [
+   845962,
+   "jogar-hero-duel|Champions League ×",
+   1803752045962
+  ],
+  [
+   845963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752045963
+  ],
+  [
+   845963,
+   "jogar-hero-duel|Champions League ×",
+   1803752045963
+  ],
+  [
+   845963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752045963
+  ],
+  [
+   845963,
+   "jogar-hero-duel|Champions League ×",
+   1803752045963
+  ],
+  [
+   846436,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752046436
+  ],
+  [
+   847963,
+   "jogar-hero-duel|Champions League ×",
+   1803752047963
+  ],
+  [
+   847963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752047963
+  ],
+  [
+   848963,
+   "jogar-hero-duel|Champions League ×",
+   1803752048963
+  ],
+  [
+   848963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752048963
+  ],
+  [
+   860963,
+   "jogar-hero-duel|Champions League ×",
+   1803752060963
+  ],
+  [
+   861963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752061963
+  ],
+  [
+   861963,
+   "jogar-hero-duel|Champions League ×",
+   1803752061963
+  ],
+  [
+   862963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752062963
+  ],
+  [
+   863963,
+   "jogar-hero-duel|Champions League ×",
+   1803752063963
+  ],
+  [
+   863963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752063963
+  ],
+  [
+   875963,
+   "jogar-hero-duel|Champions League ×",
+   1803752075963
+  ],
+  [
+   875963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752075963
+  ],
+  [
+   875963,
+   "jogar-hero-duel|Champions League ×",
+   1803752075963
+  ],
+  [
+   876963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752076963
+  ],
+  [
+   876963,
+   "jogar-hero-duel|Champions League ×",
+   1803752076963
+  ],
+  [
+   877963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752077963
+  ],
+  [
+   905962,
+   "jogar-hero-duel|Champions League ×",
+   1803752105962
+  ],
+  [
+   905963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752105963
+  ],
+  [
+   905963,
+   "jogar-hero-duel|Champions League ×",
+   1803752105963
+  ],
+  [
+   905963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752105963
+  ],
+  [
+   905963,
+   "jogar-hero-duel|Champions League ×",
+   1803752105963
+  ],
+  [
+   906070,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752106070
+  ],
+  [
+   906963,
+   "jogar-hero-duel|Champions League ×",
+   1803752106963
+  ],
+  [
+   907963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752107963
+  ],
+  [
+   907963,
+   "jogar-hero-duel|Champions League ×",
+   1803752107963
+  ],
+  [
+   907963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752107963
+  ],
+  [
+   908963,
+   "jogar-hero-duel|Champions League ×",
+   1803752108963
+  ],
+  [
+   908963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752108963
+  ],
+  [
+   920979,
+   "jogar-hero-duel|Champions League ×",
+   1803752120979
+  ],
+  [
+   921963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752121963
+  ],
+  [
+   922963,
+   "jogar-hero-duel|Champions League ×",
+   1803752122963
+  ],
+  [
+   923963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752123963
+  ],
+  [
+   923963,
+   "jogar-hero-duel|Champions League ×",
+   1803752123963
+  ],
+  [
+   924963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752124963
+  ],
+  [
+   924963,
+   "jogar-hero-duel|Champions League ×",
+   1803752124963
+  ],
+  [
+   925963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752125963
+  ],
+  [
+   935963,
+   "jogar-hero-duel|Champions League ×",
+   1803752135963
+  ],
+  [
+   935963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752135963
+  ],
+  [
+   935963,
+   "jogar-hero-duel|Champions League ×",
+   1803752135963
+  ],
+  [
+   936963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752136963
+  ],
+  [
+   965962,
+   "jogar-hero-duel|Champions League ×",
+   1803752165962
+  ],
+  [
+   965963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752165963
+  ],
+  [
+   965963,
+   "jogar-hero-duel|Champions League ×",
+   1803752165963
+  ],
+  [
+   965963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752165963
+  ],
+  [
+   965963,
+   "jogar-hero-duel|Champions League ×",
+   1803752165963
+  ],
+  [
+   966070,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752166070
+  ],
+  [
+   967963,
+   "jogar-hero-duel|Champions League ×",
+   1803752167963
+  ],
+  [
+   967963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752167963
+  ],
+  [
+   967963,
+   "jogar-hero-duel|Champions League ×",
+   1803752167963
+  ],
+  [
+   968963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752168963
+  ],
+  [
+   968963,
+   "jogar-hero-duel|Champions League ×",
+   1803752168963
+  ],
+  [
+   969963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752169963
+  ],
+  [
+   981963,
+   "jogar-hero-duel|Champions League ×",
+   1803752181963
+  ],
+  [
+   982963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752182963
+  ],
+  [
+   982963,
+   "jogar-hero-duel|Champions League ×",
+   1803752182963
+  ],
+  [
+   983963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752183963
+  ],
+  [
+   984963,
+   "jogar-hero-duel|Champions League ×",
+   1803752184963
+  ],
+  [
+   984963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752184963
+  ],
+  [
+   995963,
+   "jogar-hero-duel|Champions League ×",
+   1803752195963
+  ],
+  [
+   995963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752195963
+  ],
+  [
+   995963,
+   "jogar-hero-duel|Champions League ×",
+   1803752195963
+  ],
+  [
+   996963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752196963
+  ],
+  [
+   1025962,
+   "jogar-hero-duel|Champions League ×",
+   1803752225962
+  ],
+  [
+   1025963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752225963
+  ],
+  [
+   1025963,
+   "jogar-hero-duel|Champions League ×",
+   1803752225963
+  ],
+  [
+   1025963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752225963
+  ],
+  [
+   1025963,
+   "jogar-hero-duel|Champions League ×",
+   1803752225963
+  ],
+  [
+   1026436,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752226436
+  ],
+  [
+   1027963,
+   "jogar-hero-duel|Champions League ×",
+   1803752227963
+  ],
+  [
+   1027963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752227963
+  ],
+  [
+   1027963,
+   "jogar-hero-duel|Champions League ×",
+   1803752227963
+  ],
+  [
+   1028963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752228963
+  ],
+  [
+   1028963,
+   "jogar-hero-duel|Champions League ×",
+   1803752228963
+  ],
+  [
+   1029963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752229963
+  ],
+  [
+   1041963,
+   "jogar-hero-duel|Champions League ×",
+   1803752241963
+  ],
+  [
+   1042963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752242963
+  ],
+  [
+   1042963,
+   "jogar-hero-duel|Champions League ×",
+   1803752242963
+  ],
+  [
+   1043963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752243963
+  ],
+  [
+   1044963,
+   "jogar-hero-duel|Champions League ×",
+   1803752244963
+  ],
+  [
+   1044963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752244963
+  ],
+  [
+   1055963,
+   "jogar-hero-duel|Champions League ×",
+   1803752255963
+  ],
+  [
+   1055963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752255963
+  ],
+  [
+   1056963,
+   "jogar-hero-duel|Champions League ×",
+   1803752256963
+  ],
+  [
+   1056963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752256963
+  ],
+  [
+   1085952,
+   "jogar-hero-duel|Champions League ×",
+   1803752285952
+  ],
+  [
+   1085962,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752285962
+  ],
+  [
+   1085963,
+   "jogar-hero-duel|Champions League ×",
+   1803752285963
+  ],
+  [
+   1085963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752285963
+  ],
+  [
+   1085963,
+   "jogar-hero-duel|Champions League ×",
+   1803752285963
+  ],
+  [
+   1085963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752285963
+  ],
+  [
+   1086070,
+   "jogar-hero-duel|Champions League ×",
+   1803752286070
+  ],
+  [
+   1086436,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752286436
+  ],
+  [
+   1087963,
+   "jogar-hero-duel|Champions League ×",
+   1803752287963
+  ],
+  [
+   1087963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752287963
+  ],
+  [
+   1088963,
+   "jogar-hero-duel|Champions League ×",
+   1803752288963
+  ],
+  [
+   1088963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752288963
+  ],
+  [
+   1101963,
+   "jogar-hero-duel|Champions League ×",
+   1803752301963
+  ],
+  [
+   1102963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752302963
+  ],
+  [
+   1103963,
+   "jogar-hero-duel|Champions League ×",
+   1803752303963
+  ],
+  [
+   1104963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752304963
+  ],
+  [
+   1115963,
+   "jogar-hero-duel|Champions League ×",
+   1803752315963
+  ],
+  [
+   1115963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752315963
+  ],
+  [
+   1115963,
+   "jogar-hero-duel|Champions League ×",
+   1803752315963
+  ],
+  [
+   1116963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752316963
+  ],
+  [
+   1116963,
+   "jogar-hero-duel|Champions League ×",
+   1803752316963
+  ],
+  [
+   1117963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752317963
+  ],
+  [
+   1145962,
+   "jogar-hero-duel|Champions League ×",
+   1803752345962
+  ],
+  [
+   1145963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752345963
+  ],
+  [
+   1145963,
+   "jogar-hero-duel|Champions League ×",
+   1803752345963
+  ],
+  [
+   1145963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752345963
+  ],
+  [
+   1145963,
+   "jogar-hero-duel|Champions League ×",
+   1803752345963
+  ],
+  [
+   1146070,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752346070
+  ],
+  [
+   1146963,
+   "jogar-hero-duel|Champions League ×",
+   1803752346963
+  ],
+  [
+   1147963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752347963
+  ],
+  [
+   1147963,
+   "jogar-hero-duel|Champions League ×",
+   1803752347963
+  ],
+  [
+   1148963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752348963
+  ],
+  [
+   1161963,
+   "jogar-hero-duel|Champions League ×",
+   1803752361963
+  ],
+  [
+   1162963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752362963
+  ],
+  [
+   1163963,
+   "jogar-hero-duel|Champions League ×",
+   1803752363963
+  ],
+  [
+   1164963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752364963
+  ],
+  [
+   1175963,
+   "jogar-hero-duel|Champions League ×",
+   1803752375963
+  ],
+  [
+   1175963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752375963
+  ],
+  [
+   1175963,
+   "jogar-hero-duel|Champions League ×",
+   1803752375963
+  ],
+  [
+   1176963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752376963
+  ],
+  [
+   1205962,
+   "jogar-hero-duel|Champions League ×",
+   1803752405962
+  ],
+  [
+   1205963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752405963
+  ],
+  [
+   1205963,
+   "jogar-hero-duel|Champions League ×",
+   1803752405963
+  ],
+  [
+   1205963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752405963
+  ],
+  [
+   1205963,
+   "jogar-hero-duel|Champions League ×",
+   1803752405963
+  ],
+  [
+   1206070,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752406070
+  ],
+  [
+   1206963,
+   "jogar-hero-duel|Champions League ×",
+   1803752406963
+  ],
+  [
+   1207963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752407963
+  ],
+  [
+   1207963,
+   "jogar-hero-duel|Champions League ×",
+   1803752407963
+  ],
+  [
+   1208963,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752408963
+  ],
+  [
+   1221981,
+   "jogar-hero-duel|Champions League ×",
+   1803752421981
+  ],
+  [
+   1222005,
+   "jogar-hero-duel|Sepp Maier × Adelardo",
+   1803752422005
+  ]
+ ],
+ "changesDuringMainWatch": 234,
+ "changesDuringExtraWatch": 220,
+ "pendingEver": 0,
+ "pool": [
+  {
+   "t": 1797717181670,
+   "u": "data/squadsData.english.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797717181671,
+   "u": "data/squadsData.brasileirao2026.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797717200802,
+   "u": "data/squadsData.champions.ts?squad-lang=pt"
+  }
+ ],
+ "unhandled": [],
+ "errors": [
+  {
+   "t": 1797717181962,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182078,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182414,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182516,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182606,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182693,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182777,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182860,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717182987,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183085,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183297,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183377,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183455,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183532,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183608,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183685,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183761,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183839,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717183922,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184005,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184084,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184318,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184448,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184540,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184659,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184745,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184832,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184910,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717184991,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185076,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185198,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185318,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185405,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185501,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185621,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185749,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185851,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717185940,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186027,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186121,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186332,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186439,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186554,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186651,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186763,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186877,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717186983,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187098,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187378,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187504,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187618,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187714,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187803,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717187888,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717188013,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717189264,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717190015,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717191300,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717191697,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717192326,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717193405,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717193934,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717194665,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717196244,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717197459,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717198933,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717200039,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717200434,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717200548,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717200702,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717201362,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717201493,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717201640,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717201765,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717202080,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717202183,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717202380,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717202540,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717202687,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717202817,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717203175,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717203289,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717203395,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717203525,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717203654,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717203783,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717204120,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717204242,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717204388,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717204576,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717204691,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717204812,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717205139,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717205271,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717205413,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717205542,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717205670,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717205807,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717206699,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717207489,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717208251,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717208703,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717209430,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717211105,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717211739,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717212530,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717213001,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717213707,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717214175,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717214858,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717215380,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717216051,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717216697,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717217545,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717218155,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  },
+  {
+   "t": 1797717218851,
+   "type": "error",
+   "text": "Maximum update depth exceeded. This can happen when a component calls setState inside useEffect, but useEffect either doesn't have a dependency array, or one of the dependencies changes on every render."
+  }
+ ],
+ "blocked": []
+}

@@ -210,6 +210,22 @@ describe('clearFocusedControl with the ring drawn around the control', () => {
     expect(ownClearance).toBe(FOCUS_CLEARANCE_GAP - REACH)
     expect(clearance).toBe(ownClearance)
   })
+
+  // A `:focus-within` ring on the scroll area or on the sheet frames the whole sheet, not the field:
+  // the search stops below the scroll area, and the field that draws no ring is measured itself.
+  it.each([
+    { what: 'the scroll area', host: (sheet: Sheet) => sheet.area },
+    { what: 'the dialog', host: (sheet: Sheet) => sheet.dialog },
+  ])('measures the field, not $what, when only $what draws a ring', ({ host }) => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 130)
+    const field = sheet.buttons[8]
+    field.style.outlineStyle = 'none'
+    withRing(host(sheet) as HTMLButtonElement)
+    field.focus()
+    clearFocusedControl(field)
+    expect(field.getBoundingClientRect().top).toBe(HEAD.bottom + FOCUS_CLEARANCE_GAP)
+  })
 })
 
 // A part of a page that asks for the same (`data-focus-clearance`): the club editor on a 390x664
@@ -931,6 +947,87 @@ describe('clearFocusedControl on the page of the app shell', () => {
     page.app.focus()
     clearFocusedControl(page.app)
     expect(page.control.getBoundingClientRect().top).toBe(HEADER.bottom - 10)
+  })
+
+  // The same ring drawn on a row around the control (`:has(input:focus-visible)`, 3px + 2px outside
+  // the row's 3px border), on the classic page: the edges of the window measure the row and its ring.
+  describe('with the ring drawn around the control', () => {
+    const BORDER = 3
+
+    function ringOnRow(control: HTMLButtonElement, outline: { style: string; width?: string; offset?: string }): HTMLElement {
+      const row = document.createElement('div')
+      control.replaceWith(row)
+      row.append(control)
+      control.style.outlineStyle = 'none'
+      row.style.outlineStyle = outline.style
+      if (outline.width) row.style.outlineWidth = outline.width
+      if (outline.offset) row.style.outlineOffset = outline.offset
+      row.getBoundingClientRect = () => {
+        const box = control.getBoundingClientRect()
+        return rect(box.top - BORDER, box.bottom + BORDER)
+      }
+      return row
+    }
+
+    const SOLID = { style: 'solid', width: '3px', offset: '2px' }
+
+    it.each([
+      { edge: 'bottom', rowTop: VIEW - CONTROL - 2 * BORDER - SHELL_RING + 2 },
+      { edge: 'top', rowTop: SHELL_RING - 3 },
+    ])('brings a row whose ring the $edge of the window cuts by 2-3px wholly inside it', ({ edge, rowTop }) => {
+      const page = buildShell({ shell: false })
+      const row = ringOnRow(page.control, SOLID)
+      page.place(rowTop + BORDER)
+      page.control.focus()
+      clearFocusedControl(page.control)
+      const box = row.getBoundingClientRect()
+      if (edge === 'bottom') expect(box.bottom).toBe(VIEW - SHELL_RING)
+      else expect(box.top).toBe(SHELL_RING)
+    })
+
+    // A part of the row itself, pinned beside the field (a sticky suffix), is not a cover over it: a
+    // row whose ring clears the bottom of the window stays where it is, inside the room the page keeps.
+    it('leaves a row whose ring clears the bottom of the window where it is, with a pinned part of the row over the field', () => {
+      const page = buildShell({ shell: false })
+      page.root.style.setProperty('scroll-padding-bottom', `${PAGE_ROOM}px`)
+      const row = ringOnRow(page.control, SOLID)
+      const suffix = document.createElement('span')
+      suffix.style.position = 'sticky'
+      row.append(suffix)
+      page.place(VIEW - SHELL_RING - 3 - BORDER - CONTROL)
+      const below = document.elementFromPoint
+      document.elementFromPoint = (x: number, y: number) => {
+        const box = row.getBoundingClientRect()
+        return y >= box.top && y < box.bottom ? suffix : below.call(document, x, y)
+      }
+      const at = page.root.scrollTop
+      page.control.focus()
+      clearFocusedControl(page.control)
+      expect(page.root.scrollTop).toBe(at)
+    })
+
+    it.each([
+      { what: "the browser's own ring", outline: { style: 'auto' }, top: AUTO_RING_REACH },
+      { what: 'no ring (solid, 0px wide)', outline: { style: 'solid', width: '0px', offset: '2px' }, top: 1 },
+    ])('measures a row that draws $what over the top of the window by what it draws', ({ outline, top }) => {
+      const page = buildShell({ shell: false })
+      const row = ringOnRow(page.control, outline)
+      page.place(1 + BORDER)
+      page.control.focus()
+      clearFocusedControl(page.control)
+      expect(row.getBoundingClientRect().top).toBe(top)
+    })
+
+    it('measures the control, not the body, when only the body draws a ring', () => {
+      const page = buildShell({ shell: false })
+      page.control.style.outlineStyle = 'none'
+      withRing(document.body as HTMLButtonElement)
+      page.place(-2)
+      page.control.focus()
+      clearFocusedControl(page.control)
+      document.body.removeAttribute('style')
+      expect(page.control.getBoundingClientRect().top).toBe(0)
+    })
   })
 })
 

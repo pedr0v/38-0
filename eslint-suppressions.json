@@ -462,9 +462,6 @@
     },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 4
-    },
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
     }
   },
   "src/multiplayerSeries.ts": {
@@ -632,11 +629,6 @@
       "count": 1
     }
   },
-  "supabase/functions/leaderboard-verify/index.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "supabase/functions/multiplayer-room/index.ts": {
     "local/import-boundary": {
       "count": 1
@@ -650,44 +642,14 @@
       "count": 1
     }
   },
-  "tests/auth-isolation.test.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 2
-    }
-  },
-  "tests/daily-home.test.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 2
-    }
-  },
   "tests/engineBundleDrift.test.ts": {
     "preserve-caught-error": {
       "count": 1
     }
   },
-  "tests/favorite-club-modal.test.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 3
-    }
-  },
-  "tests/ota.test.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 2
-    }
-  },
   "tests/overallRanking.test.ts": {
     "no-regex-spaces": {
       "count": 1
-    }
-  },
-  "tests/woovi-account.test.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
-  "tests/woovi-checkout-integrity.test.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 4
     }
   },
   "workers/mp-api/src/probe.ts": {

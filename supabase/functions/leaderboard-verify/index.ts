@@ -33,8 +33,6 @@ import {
   verifyDailyChallengeReplay,
 } from '../_shared/engineBundle.mjs'
 
-type Row = Record<string, unknown>
-
 const DAY_MS = 24 * 3_600_000
 const ROLLOVER_MS = 3 * 3_600_000
 const REPLAY_POOLS_BUCKET = 'replay-pools'

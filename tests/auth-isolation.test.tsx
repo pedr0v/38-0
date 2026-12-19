@@ -128,8 +128,8 @@ describe('AuthProvider identity isolation', () => {
     const rpc = vi.fn(async (_name: string, input: { p_flow: string }) => ({
       data: { status: 'issued', token: `${input.p_flow}-intent`, expires_at: new Date(Date.now() + 60_000).toISOString() }, error: null,
     }))
-    const signInWithOtp = vi.fn(async (_input: unknown) => ({ error: null }))
-    const signInWithOAuth = vi.fn(async (_input: unknown) => ({ data: { url: 'https://auth.example' }, error: null }))
+    const signInWithOtp = vi.fn<(input: unknown) => Promise<{ error: null }>>(async () => ({ error: null }))
+    const signInWithOAuth = vi.fn<(input: unknown) => Promise<{ data: { url: string }; error: null }>>(async () => ({ data: { url: 'https://auth.example' }, error: null }))
     mocks.getSupabase.mockResolvedValue({
       rpc,
       auth: {

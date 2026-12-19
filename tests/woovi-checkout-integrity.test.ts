@@ -123,7 +123,7 @@ describe('PIX checkout to settlement integrity', () => {
   it('persists the exact discounted charge and grants it once despite newer polling audit rows', async () => {
     const db = database()
     const charge = { correlationID, globalID: 'charge-discounted', value: 2280, status: 'ACTIVE', brCode: 'test-bank-code' }
-    const provider = vi.fn(async (_url: string, _appId: string, _path: string, _options: RequestInit) => ({ charge }))
+    const provider = vi.fn<(url: string, appId: string, path: string, options: RequestInit) => Promise<{ charge: typeof charge }>>(async () => ({ charge }))
     const response = await checkoutHandler(db, provider)(new Request('https://example.invalid/checkout', {
       method: 'POST', body: JSON.stringify({ plan: 'patron-pix', attemptId }),
     }))

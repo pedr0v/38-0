@@ -607,7 +607,9 @@ export async function applyRoomStandings(sql: SqlClient, roomId: string, options
     await sql.unsafe(`
       update public.multiplayer_room_settlements
       set standings_attempts = standings_attempts + 1, last_error = $2
-      where room_id = $1::uuid`, [roomId, errorText(error)]).then(() => undefined, () => undefined)
+      where room_id = $1::uuid`, [roomId, errorText(error)]).then(() => undefined, (recordError: unknown) => {
+      console.warn('[mp-settlement] standings attempt not recorded', recordError instanceof Error ? recordError.name : 'unknown')
+    })
     throw error
   }
 }

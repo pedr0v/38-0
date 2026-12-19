@@ -1,11 +1,13 @@
 import { ESLint } from 'eslint'
+import tseslint from 'typescript-eslint'
 import { describe, expect, it } from 'vitest'
 import { flagMetadataErrors } from '../scripts/flag-lint.mjs'
 import { flagMetadata } from '../src/flags/metadata'
 import { flagRegistry, REMOTE_FLAG_KEYS } from '../src/flags/registry'
 import { createConfig } from '../eslint.config.js'
 
-const eslint = new ESLint()
+// The sources below are not files on disk, so no tsconfig project can give them types.
+const eslint = new ESLint({ overrideConfig: tseslint.configs.disableTypeChecked })
 
 async function lint(source: string, filePath = 'src/flag-consumer.ts') {
   const [result] = await eslint.lintText(source, { filePath })

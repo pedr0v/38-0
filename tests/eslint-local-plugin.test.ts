@@ -45,6 +45,10 @@ tester.run('local/import-boundary', rules['import-boundary'], {
     // Tests and scripts sit outside every runtime folder.
     { filename: file('tests/a.test.ts'), code: "import { a } from '../src/a'\nimport { w } from '../workers/w/src/w'", options },
     { filename: file('scripts/build.mjs'), code: "import { e } from '../supabase/functions/_shared/e.ts'", options },
+    // A type import inside its own folder, of a package or through an allow entry.
+    { filename: file('src/App.tsx'), code: "let load: Promise<typeof import('./career/runtime')> | undefined", options },
+    { filename: file('src/nativeBilling.ts'), code: "type P = typeof import('capacitor-plugin-cdv-purchase')", options },
+    { filename: file('workers/mp-rooms/src/a.ts'), code: "type R = import('../../../supabase/functions/_shared/mpCore/room.ts').Room", options },
   ],
   invalid: [
     {
@@ -82,6 +86,16 @@ tester.run('local/import-boundary', rules['import-boundary'], {
       ].join('\n'),
       options,
       errors: Array.from({ length: 6 }, () => ({ messageId: 'crossing' })),
+    },
+    {
+      // A type import loads no code, but the folders still ship apart.
+      filename: file('src/a.ts'),
+      code: "type W = typeof import('../workers/w/src/w')\ntype E = import('../workers/w/src/env').Env",
+      options,
+      errors: [
+        { messageId: 'crossing', data: { from: 'src', to: 'workers', fromRuntime: zones.src, toRuntime: zones.workers, target: 'workers/w/src/w' } },
+        { messageId: 'crossing', data: { from: 'src', to: 'workers', fromRuntime: zones.src, toRuntime: zones.workers, target: 'workers/w/src/env' } },
+      ],
     },
     {
       // Vite resolves /path from the root and loads a file behind a query.
@@ -132,16 +146,36 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     "p.catch(() => ({ ok: false, reason: 'read-failed' }))",
     'p.catch(console.error)',
     "p.catch(() => { logWarning('p failed') })",
+    "try { a() } catch (error) { console.warn('a failed', error); return undefined }",
+    "p.then(onOk, error => console.warn('p failed', error))",
+    // The first argument of .then handles success, so it may yield nothing.
+    'p.then(() => undefined)',
+    "p.then(() => {}, () => ({ ok: false }))",
+    'p.then(onOk)',
   ].map(code => ({ code: `function f() { ${code} }` })),
   invalid: [
     'try { a() } catch {}',
     'try { a() } catch { /* the task still runs */ }',
     'try { a() } catch (error) { return }',
+    // An explicit undefined is the value of a call that found nothing, so it hides the failure on both sides.
+    'try { a() } catch { return undefined }',
+    'try { a() } catch { return void 0 }',
+    // Naming the error only quiets the unused variable.
+    'try { a() } catch (e) { void e }',
+    'try { a() } catch (error) { error }',
+    'try { a() } catch (error) { void error; return }',
+    'try { a() } catch (error) { return void error }',
     'p.catch(() => {})',
     'p.catch(function () {})',
     'p.catch(() => undefined)',
     'p.catch(() => void 0)',
+    'p.catch(error => void error)',
     'p.catch(noop)',
+    'p.then(onOk, () => {})',
+    'p.then(onOk, () => undefined)',
+    'p.then(undefined, function (error) { void error })',
+    'p.then(onOk, ignore)',
+    'p?.then(onOk, () => {})',
   ].map(code => ({ code: `function f() { ${code} }`, errors: [{ messageId: 'silent' as const }] })),
 })
 
@@ -157,6 +191,7 @@ describe('eslint.config.js', () => {
     expect(await ruleIds("export { L } from '../src/i18n'\n", 'functions/_probe.ts')).toContain('local/import-boundary')
     expect(await ruleIds("export { x } from '../../../src/i18n'\n", 'workers/mp-api/src/probe2.ts')).toContain('local/import-boundary')
     expect(await ruleIds("export { x } from '../workers/mp-api/src/env.ts'\n", 'src/probe.ts')).toContain('local/import-boundary')
+    expect(await ruleIds("export type X = typeof import('../workers/mp-api/src/env.ts')\n", 'src/probe.ts')).toContain('local/import-boundary')
     expect(await ruleIds("export { x } from '../../../supabase/functions/_shared/mpCore/room.ts'\n", 'workers/mp-api/src/probe2.ts'))
       .not.toContain('local/import-boundary')
   })

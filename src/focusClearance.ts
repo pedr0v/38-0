@@ -308,8 +308,13 @@ function overlapOf(control: HTMLElement, area: HTMLElement, dialog: Element): nu
   // A control of a sticky head, like the close button of the account sheet, stays where it is
   // however far the area scrolls, wherever it sits in the head: scrolling would only move the content.
   if (pinnedInArea(target, area)) return 0
-  if (top - (rect.top - reach) >= 1) return rect.top - top - gap
-  if (rect.bottom + reach - bottom >= 1) return rect.bottom - bottom + gap
+  // A ring drawn on a box around the control is past the reach of the browser, which brings only the
+  // control in: Chromium left the account sheet's e-mail field 7.7px from the bottom edge, and the
+  // row's 3px border and 5px ring then ran 0.2-0.3px past it. There a tenth of a pixel scrolls, as at
+  // the top of the window.
+  const cut = target === control ? 1 : 0.1
+  if (top - (rect.top - reach) >= cut) return rect.top - top - gap
+  if (rect.bottom + reach - bottom >= cut) return rect.bottom - bottom + gap
   return 0
 }
 

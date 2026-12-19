@@ -1569,6 +1569,58 @@ describe('clearFocusedControl with the focus ring at an edge of the scroll area'
     expect(area.scrollTop).toBe(215)
   })
 
+  // The account sheet draws the ring of its e-mail field on the row around it (3px border, then a
+  // 3px outline 2px out). Chromium brought the field 7.7px from the bottom edge, and the row's ring
+  // ran 0.22px (390x460) or 0.31px (1366x460) past it, where the code field, which draws its own, kept 3px.
+  describe('drawn on a row around the control', () => {
+    const BORDER = 3
+
+    function ringOnRow(sheet: ReturnType<typeof buildAccountSheet>): HTMLElement {
+      const row = document.createElement('div')
+      row.style.outlineStyle = 'solid'
+      row.style.outlineWidth = '3px'
+      row.style.outlineOffset = '2px'
+      sheet.action.replaceWith(row)
+      row.append(sheet.action)
+      row.getBoundingClientRect = () => {
+        const box = sheet.action.getBoundingClientRect()
+        return rect(box.top - BORDER, box.bottom + BORDER)
+      }
+      return row
+    }
+
+    it.each([0.22, 0.31])('brings up a row whose ring the bottom edge cuts by %spx, as far as the code field', (cut) => {
+      const sheet = buildAccountSheet(0, false)
+      const row = ringOnRow(sheet)
+      sheet.placeUnder(cut - RING - BORDER)
+      sheet.action.focus()
+      clearFocusedControl(sheet.action)
+      expect(row.getBoundingClientRect().bottom).toBeCloseTo(ACCOUNT.bottom - FOCUS_CLEARANCE_GAP)
+      expect(sheet.area.scrollTop).toBeCloseTo(300 + cut - RING + FOCUS_CLEARANCE_GAP)
+    })
+
+    it('brings down a row whose ring the top edge cuts by 0.2px', () => {
+      const sheet = buildAccountSheet(300 + ACCOUNT.top + BORDER + RING - 0.2, false)
+      const row = ringOnRow(sheet)
+      sheet.area.scrollTop = 300
+      sheet.action.focus()
+      clearFocusedControl(sheet.action)
+      expect(row.getBoundingClientRect().top).toBeCloseTo(ACCOUNT.top + FOCUS_CLEARANCE_GAP)
+    })
+
+    it('leaves a row whose ring stays inside the edge, or is cut by less than a tenth of a pixel', () => {
+      for (const cut of [-3, 0, 0.05]) {
+        const sheet = buildAccountSheet(0, false)
+        ringOnRow(sheet)
+        sheet.placeUnder(cut - RING - BORDER)
+        sheet.action.focus()
+        clearFocusedControl(sheet.action)
+        expect(sheet.area.scrollTop).toBe(300)
+        document.body.replaceChildren()
+      }
+    })
+  })
+
   it('keeps the gap at least as wide as a ring wider than it', () => {
     const { area, action, placeUnder } = buildAccountSheet(0)
     action.style.outlineWidth = '6px'

@@ -280,6 +280,24 @@ describe('main', () => {
     expect(result).toMatchObject({ failed: false, notice: true })
   })
 
+  it('counts a package.json edit as a config change, with a notice', () => {
+    const cwd = repo()
+    writeFileSync(join(cwd, 'package.json'), '{ "name": "app" }\n')
+    git(cwd, 'add', '.')
+    git(cwd, 'commit', '-q', '-m', 'manifest')
+    writeFileSync(join(cwd, 'package.json'), '{ "name": "app", "scripts": { "start": "node src/main.ts" } }\n')
+    freezeKnip(cwd, ['src/old.ts', 'exports', 'old'])
+    const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(result).toMatchObject({ failed: false, notice: true })
+    expect(result.text).toContain('Allowed, because this change edits knip.jsonc, package.json or package-lock.json: 1 new entries')
+
+    // The manifest is a file the change edits: a dependency it adds and freezes still fails.
+    freezeKnip(cwd, ['src/old.ts', 'exports', 'old'], ['package.json', 'devDependencies', 'left-pad'])
+    const dependency = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(dependency.failed).toBe(true)
+    expect(dependency.text).toContain(`in files this change adds or edits:\n  ${KNIP_SUPPRESSIONS}: devDependencies  package.json  left-pad`)
+  })
+
   it('names a new file with non-ASCII characters as the frozen list does', () => {
     const cwd = configChange()
     writeFileSync(join(cwd, 'src/ação.ts'), 'export const acao = 1\n')

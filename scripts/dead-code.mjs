@@ -5,7 +5,7 @@
 //   node scripts/dead-code.mjs --base <rev>  check, against one commit (the lint job of CI)
 //   node scripts/dead-code.mjs --prune       drop fixed findings from both frozen lists
 //   node scripts/dead-code.mjs --freeze      freeze every current finding: only in a change that
-//                                            edits knip.jsonc or package-lock.json
+//                                            edits a file of CONFIG_FILES
 //
 // The check has three parts:
 //   1. Knip (knip.jsonc) finds unused files, exports, types and dependencies. The findings that
@@ -15,13 +15,13 @@
 //      a module before the other has loaded. The existing cycles are frozen in import-cycles.json,
 //      with the same rules.
 //   3. Neither frozen list may have an entry that the base does not have. A change that edits
-//      knip.jsonc or package-lock.json (a new entry point, a new tool version) may add entries,
+//      a file of CONFIG_FILES (a new entry point, a new tool version) may add entries,
 //      listed for the review, but only in files that the change does not add or edit: a config
 //      change cannot explain a finding in code that the same change writes.
 //   4. Knip does not report an export with one of the JSDoc tags in TAGS below, used or not. No
 //      such tag may occur more often than in the base.
 //   5. Knip reads only knip.jsonc. Another Knip config file or a `knip` key in package.json fails
-//      the check: Knip would read it too, and the diff of the config files would not show it.
+//      the check: Knip would read it too, and it could hide new dead code outside knip.jsonc.
 //
 // Exit 0: all passed. Exit 1: a check failed. Exit 2: a tool or git failed.
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -32,7 +32,9 @@ import { fileURLToPath } from 'node:url'
 
 export const KNIP_SUPPRESSIONS = '.knip-suppressions.json'
 export const CYCLES_FILE = 'import-cycles.json'
-export const CONFIG_FILES = ['knip.jsonc', 'package-lock.json']
+// package.json too: its scripts are Knip entries, and its dependencies are what Knip checks.
+export const CONFIG_FILES = ['knip.jsonc', 'package.json', 'package-lock.json']
+const CONFIG_NAMES = `${CONFIG_FILES.slice(0, -1).join(', ')} or ${CONFIG_FILES.at(-1)}`
 // KNIP_CONFIG_LOCATIONS of Knip (dist/constants.js). Without --config, Knip reads the first of
 // these that it finds, and it always merges package.json#knip under it.
 export const KNIP_CONFIG_LOCATIONS = [
@@ -196,14 +198,14 @@ export function formatGrowth(baseLabel, growth, configChanged, touched = new Set
     listGrowth(lines, blocked)
     lines.push(
       '',
-      `This change edits ${CONFIG_FILES.join(' or ')}, but that cannot explain a finding in code that the`,
+      `This change edits ${CONFIG_NAMES}, but that cannot explain a finding in code that the`,
       'same change writes.',
       ...FIX_IN_CODE,
     )
   }
   if (sizeOf(allowed)) {
     if (lines.length) lines.push('')
-    lines.push(`Allowed, because this change edits ${CONFIG_FILES.join(' or ')}: ${sizeOf(allowed)} new entries in files it does not touch.`)
+    lines.push(`Allowed, because this change edits ${CONFIG_NAMES}: ${sizeOf(allowed)} new entries in files it does not touch.`)
     listGrowth(lines, allowed)
     lines.push(
       'The review must check that every one comes from that edit (a changed entry point, a new',
@@ -239,8 +241,8 @@ export function formatStrayConfigs(found) {
       ...found.map(file => `  ${file}`),
       '',
       'How to fix it: move these settings into knip.jsonc, then delete the file or the `knip`',
-      'key of package.json. Knip reads them too, and this check does not count a change to them',
-      'as a config change, so they can hide new dead code.',
+      'key of package.json. Knip reads them too, so they can hide new dead code where neither',
+      'this check nor the review looks for Knip settings.',
     ],
   }
 }
@@ -442,7 +444,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     // In GitHub Actions, put the result on the run's summary page too.
     if (process.env.GITHUB_STEP_SUMMARY && (failed || notice)) {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Dead code\n\n\`\`\`\n${text}\n\`\`\`\n`)
-      if (notice) console.log('::warning title=Frozen dead code lists grew::This change adds entries with a knip.jsonc or lockfile change, in files it does not touch. Check the list in the log.')
+      if (notice) console.log('::warning title=Frozen dead code lists grew::This change adds entries with a change to knip.jsonc, package.json or the lockfile, in files it does not touch. Check the list in the log.')
     }
     process.exitCode = failed ? 1 : 0
   } catch (error) {

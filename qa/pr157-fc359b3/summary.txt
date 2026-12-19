@@ -1,0 +1,137 @@
+136 runs
+main covered      chromium 1366 en key   no-field       focus=BODY scroll 208->208 clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main covered      chromium 1366 en mouse no-field       focus=BODY scroll 208->208 clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main covered      chromium 390  en key   no-field       focus=BODY scroll 156->156 clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main covered      chromium 390  en mouse no-field       focus=BODY scroll 156->156 clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main covered      webkit   1366 en key   no-field       focus=BODY scroll 208->208 clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main covered      webkit   1366 en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 208->208 clearTop=-83 msg=Invalid or expired code. Try again. pageerr=0 
+main covered      webkit   390  en key   no-field       focus=BODY scroll 156->156 clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main covered      webkit   390  en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 156->156 clearTop=-60 msg=Invalid or expired code. Try again. pageerr=0 
+main covered-send chromium 1366 en key   no-field       focus=BODY scroll 240->240 clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError (http://127.
+main covered-send chromium 1366 en mouse no-field       focus=BODY scroll 257->257 clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError (http://127.
+main covered-send chromium 390  en key   no-field       focus=BODY scroll 230->230 clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError (http://127.
+main covered-send chromium 390  en mouse no-field       focus=BODY scroll 247->247 clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError (http://127.
+main covered-send webkit   1366 en key   no-field       focus=BODY scroll 240->240 clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+main covered-send webkit   1366 en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 257->257 clearTop=-83 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+main covered-send webkit   390  en key   no-field       focus=BODY scroll 247->247 clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+main covered-send webkit   390  en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 247->247 clearTop=-60 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+main moved        firefox  390  en key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+main race         chromium 1366 pt key   SIGNED-NO-NOTE deadline-focus=BODY c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+main race         chromium 390  pt key   SIGNED-NO-NOTE deadline-focus=BODY c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+main race         firefox  390  en key   SIGNED-NO-NOTE deadline-focus=BODY c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+main race         webkit   1366 pt key   SIGNED-NO-NOTE deadline-focus=BODY c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+main race         webkit   390  pt key   SIGNED-NO-NOTE deadline-focus=BODY c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+main refused      chromium 1366 pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      chromium 1366 pt mouse no-field       focus=BODY scroll None->None clearTop=None msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      chromium 390  pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      chromium 390  pt mouse no-field       focus=BODY scroll None->None clearTop=None msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      firefox  390  en key   no-field       focus=BODY scroll None->None clearTop=None msg=Invalid or expired code. Try again. pageerr=0 
+main refused      webkit   1366 pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      webkit   1366 pt mouse no-field       focus=DIV.overlay-sheet-scroll scroll None->None clearTop=-83 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      webkit   390  pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main refused      webkit   390  pt mouse no-field       focus=DIV.overlay-sheet-scroll scroll None->None clearTop=-60 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+main send429      chromium 1366 pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError (http://1
+main send429      chromium 390  pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError (http://1
+main send429      firefox  390  en key   no-field       focus=BODY scroll None->None clearTop=None msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: Error']
+main send429      webkit   1366 pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+main send429      webkit   390  pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+main timeout      chromium 1366 pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+main timeout      chromium 390  pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+main timeout      webkit   1366 pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+main timeout      webkit   390  pt key   no-field       focus=BODY scroll None->None clearTop=None msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+pr   covered      chromium 1366 en key   FIELD          focus=INPUT.account-code scroll 208->188 clearTop=3.1 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      chromium 1366 en mouse FIELD          focus=INPUT.account-code scroll 208->188 clearTop=3.1 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      chromium 390  en key   FIELD          focus=INPUT.account-code scroll 156->136 clearTop=3.2 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      chromium 390  en mouse FIELD          focus=INPUT.account-code scroll 156->136 clearTop=3.2 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      webkit   1366 en key   FIELD          focus=INPUT.account-code scroll 208->188 clearTop=3.1 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      webkit   1366 en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 208->208 clearTop=-83 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      webkit   390  en key   FIELD          focus=INPUT.account-code scroll 156->136 clearTop=3.2 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered      webkit   390  en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 156->156 clearTop=-60 msg=Invalid or expired code. Try again. pageerr=0 
+pr   covered-send chromium 1366 en key   FIELD          focus=INPUT[type=email] scroll 240->240 clearTop=0.3 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError 
+pr   covered-send chromium 1366 en mouse FIELD          focus=INPUT[type=email] scroll 257->240 clearTop=0.3 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError 
+pr   covered-send chromium 390  en key   FIELD          focus=INPUT[type=email] scroll 230->230 clearTop=0.2 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError 
+pr   covered-send chromium 390  en mouse FIELD          focus=INPUT[type=email] scroll 247->230 clearTop=0.2 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleError 
+pr   covered-send webkit   1366 en key   FIELD          focus=INPUT[type=email] scroll 240->240 clearTop=0.3 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   covered-send webkit   1366 en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 257->257 clearTop=-83 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   covered-send webkit   390  en key   FIELD          focus=INPUT[type=email] scroll 230->230 clearTop=0.2 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   covered-send webkit   390  en mouse no-field       focus=DIV.overlay-sheet-scroll scroll 247->247 clearTop=-60 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   moved        chromium 1366 en mouse KEPT           moved-to=BUTTON.link-btn.account-back[type=button] after=BUTTON.link-btn.account-back[type=button] pageerr=0 
+pr   moved        chromium 1366 es key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        chromium 1366 pt key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        chromium 390  en mouse KEPT           moved-to=BUTTON.link-btn.account-back[type=button] after=BUTTON.link-btn.account-back[type=button] pageerr=0 
+pr   moved        chromium 390  es key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        chromium 390  pt key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        firefox  390  en key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        webkit   1366 en mouse KEPT           moved-to=BUTTON.link-btn.account-back[type=button] after=BUTTON.link-btn.account-back[type=button] pageerr=0 
+pr   moved        webkit   1366 es key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        webkit   1366 pt key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        webkit   390  en mouse KEPT           moved-to=BUTTON.link-btn.account-back[type=button] after=BUTTON.link-btn.account-back[type=button] pageerr=0 
+pr   moved        webkit   390  es key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   moved        webkit   390  pt key   KEPT           moved-to=BUTTON.account-sheet-close[type=button] after=BUTTON.account-sheet-close[type=button] pageerr=0 
+pr   race         chromium 1366 es key   SIGNED-NO-NOTE deadline-focus=INPUT.account-code c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+pr   race         chromium 390  es key   SIGNED-NO-NOTE deadline-focus=INPUT.account-code c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+pr   race         firefox  390  en key   SIGNED-NO-NOTE deadline-focus=INPUT.account-code c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+pr   race         webkit   1366 es key   SIGNED-NO-NOTE deadline-focus=INPUT.account-code c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+pr   race         webkit   390  es key   SIGNED-NO-NOTE deadline-focus=INPUT.account-code c4=signedIn,BODY,[] c5=signedIn,BODY,[] pageerr=0 
+pr   refused      chromium 1366 en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Invalid or expired code. Try again. pageerr=0 
+pr   refused      chromium 1366 es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Código inválido o vencido. Intenta otra vez. pageerr=0 
+pr   refused      chromium 1366 pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      chromium 1366 pt mouse FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      chromium 390  en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=Invalid or expired code. Try again. pageerr=0 
+pr   refused      chromium 390  es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=Código inválido o vencido. Intenta otra vez. pageerr=0 
+pr   refused      chromium 390  pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=160.2 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      chromium 390  pt mouse FIELD          focus=INPUT.account-code scroll None->None clearTop=160.2 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      firefox  390  en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=141.2 msg=Invalid or expired code. Try again. pageerr=0 
+pr   refused      webkit   1366 en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Invalid or expired code. Try again. pageerr=0 
+pr   refused      webkit   1366 es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Código inválido o vencido. Intenta otra vez. pageerr=0 
+pr   refused      webkit   1366 pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      webkit   1366 pt mouse no-field       focus=DIV.overlay-sheet-scroll scroll None->None clearTop=-83 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      webkit   390  en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=Invalid or expired code. Try again. pageerr=0 
+pr   refused      webkit   390  es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=Código inválido o vencido. Intenta otra vez. pageerr=0 
+pr   refused      webkit   390  pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=160.2 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   refused      webkit   390  pt mouse no-field       focus=DIV.overlay-sheet-scroll scroll None->None clearTop=-60 msg=Código inválido ou expirado. Tenta de novo. pageerr=0 
+pr   send429      chromium 1366 en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleEr
+pr   send429      chromium 1366 es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Demasiados pedidos de código seguidos. Espera pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleE
+pr   send429      chromium 1366 pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleE
+pr   send429      chromium 390  en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleEr
+pr   send429      chromium 390  es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Demasiados pedidos de código seguidos. Espera pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleE
+pr   send429      chromium 390  pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded\n    at handleE
+pr   send429      firefox  390  en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: Error']
+pr   send429      webkit   1366 en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   send429      webkit   1366 es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Demasiados pedidos de código seguidos. Espera pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   send429      webkit   1366 pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   send429      webkit   390  en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Too many code requests in a row. Wait a bit a pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   send429      webkit   390  es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Demasiados pedidos de código seguidos. Espera pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   send429      webkit   390  pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Muitos pedidos de código seguidos. Espere um  pageerr=0 ['[auth] signInWithOtp failed: AuthApiError: email rate limit exceeded']
+pr   send500      chromium 1366 en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Couldn't send the code. The connection or the pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http://
+pr   send500      chromium 1366 es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=No pude enviar el código. Falló la conexión o pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http
+pr   send500      chromium 1366 pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http
+pr   send500      chromium 1366 pt mouse FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http
+pr   send500      chromium 390  en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Couldn't send the code. The connection or the pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http://
+pr   send500      chromium 390  es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=No pude enviar el código. Falló la conexión o pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http
+pr   send500      chromium 390  pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http
+pr   send500      chromium 390  pt mouse FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}\n    at handleError (http
+pr   send500      webkit   1366 en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Couldn't send the code. The connection or the pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   1366 es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=No pude enviar el código. Falló la conexión o pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   1366 pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=240.3 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   1366 pt mouse no-field       focus=DIV.overlay-sheet-scroll scroll None->None clearTop=-83 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   390  en key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Couldn't send the code. The connection or the pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   390  es key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=No pude enviar el código. Falló la conexión o pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   390  pt key   FIELD          focus=INPUT[type=email] scroll None->None clearTop=230.2 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   send500      webkit   390  pt mouse no-field       focus=DIV.overlay-sheet-scroll scroll None->None clearTop=-60 msg=Não consegui enviar o código. A conexão ou o  pageerr=0 ['[auth] signInWithOtp failed: AuthRetryableFetchError: {}']
+pr   success      chromium 1366 en key   SIGNED         focus=BODY msg=[] pageerr=0 
+pr   success      chromium 390  en key   SIGNED         focus=BODY msg=[] pageerr=0 
+pr   success      webkit   1366 en key   SIGNED         focus=BODY msg=[] pageerr=0 
+pr   success      webkit   390  en key   SIGNED         focus=BODY msg=[] pageerr=0 
+pr   timeout      chromium 1366 en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Couldn't confirm it right now. Your code may  pageerr=0 
+pr   timeout      chromium 1366 es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=No se pudo confirmar ahora. Tu código puede e pageerr=0 
+pr   timeout      chromium 1366 pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+pr   timeout      chromium 390  en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=Couldn't confirm it right now. Your code may  pageerr=0 
+pr   timeout      chromium 390  es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=No se pudo confirmar ahora. Tu código puede e pageerr=0 
+pr   timeout      chromium 390  pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=160.2 msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+pr   timeout      webkit   1366 en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Couldn't confirm it right now. Your code may  pageerr=0 
+pr   timeout      webkit   1366 es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=No se pudo confirmar ahora. Tu código puede e pageerr=0 
+pr   timeout      webkit   1366 pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=191.1 msg=Não deu para confirmar agora. Seu código pode pageerr=0 
+pr   timeout      webkit   390  en key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=Couldn't confirm it right now. Your code may  pageerr=0 
+pr   timeout      webkit   390  es key   FIELD          focus=INPUT.account-code scroll None->None clearTop=139.2 msg=No se pudo confirmar ahora. Tu código puede e pageerr=0 
+pr   timeout      webkit   390  pt key   FIELD          focus=INPUT.account-code scroll None->None clearTop=160.2 msg=Não deu para confirmar agora. Seu código pode pageerr=0 

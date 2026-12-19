@@ -129,14 +129,36 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The dead code check below compares with the first parent: the base
-          # of a pull request's merge commit, or main before a push.
+          # The suppression and dead code checks below compare with the first
+          # parent: the base of a pull request's merge commit, or main before a
+          # push.
           fetch-depth: 2
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+
+      # No rule may have more suppressions (eslint-suppressions.json,
+      # eslint-disable comments, inline rule config) than the base. It needs only git and Node, so it
+      # runs before the install and fails fast. A push of several commits and a
+      # manual run compare with the commit before the push and with main.
+      - name: Lint suppressions only go down
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            base=HEAD^1
+          elif [[ "$GITHUB_EVENT_NAME" == push && -n "$PUSH_BEFORE" && "$(git rev-parse --verify HEAD^1 2>/dev/null)" == "$PUSH_BEFORE" ]]; then
+            base=HEAD^1
+          elif [[ "$GITHUB_EVENT_NAME" == push && -n "$PUSH_BEFORE" && ! "$PUSH_BEFORE" =~ ^0+$ ]]; then
+            git fetch --quiet --no-tags --depth=1 origin "$PUSH_BEFORE"
+            base=FETCH_HEAD
+          else
+            git fetch --quiet --no-tags --depth=1 origin main
+            base=FETCH_HEAD
+          fi
+          node scripts/lint-baseline.mjs --base "$base"
 
       # npm's download cache, keyed by the lockfile: every job of check restores
       # it, and only a push to main saves it (in the lint job).
@@ -197,7 +219,8 @@ jobs:
 
       # Pre-existing violations are frozen in eslint-suppressions.json; any new
       # error fails the job. Fixing a suppressed one requires
-      # `npx eslint . --prune-suppressions` in the same PR.
+      # `npx eslint . --prune-suppressions` in the same PR. The suppression check
+      # above keeps the file from growing.
       # The lint script already turns the cache on at node_modules/.cache/eslint/.
       - run: npm run lint -- --cache-strategy content
 

@@ -14,6 +14,7 @@ import {
 } from '../nativeBilling'
 import { accountDeletionFailure, accountDeletionQuestion } from '../accountDeletion'
 import { useConfirmedAction } from '../useConfirmedAction'
+import { useLostFocusReturn } from '../useLostFocusReturn'
 import { useMemberTrialIntro } from '../useMemberTrialIntro'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../nativeFeedback'
@@ -400,6 +401,15 @@ export function AccountModal({
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
   const confirmedAction = useConfirmedAction(auth.userId)
+  // A code request or a confirmation that leaves the player on the same step gives the focus to the field
+  // to correct: its button was disabled while it ran, and the browser dropped the focus to the page.
+  const returnLostFocus = useLostFocusReturn()
+  const emailInputRef = useRef<HTMLInputElement>(null)
+  const sendButtonRef = useRef<HTMLButtonElement>(null)
+  const codeInputRef = useRef<HTMLInputElement>(null)
+  const confirmButtonRef = useRef<HTMLButtonElement>(null)
+  const returnToEmail = () => returnLostFocus(emailInputRef.current, sendButtonRef.current)
+  const returnToCode = () => returnLostFocus(codeInputRef.current, confirmButtonRef.current)
   // The sheet between a trial intent and the Asaas page. It closes with the drawer.
   const trialIntro = useMemberTrialIntro(open ? auth.userId : null)
   const setMsg = (text: string | null) => setNotice(text ? { text, tone: 'error' } : null)
@@ -712,6 +722,7 @@ export function AccountModal({
       trackEvent('auth_code_failed', { surface: 'account_modal', stage: 'request_code', reason: r.reason ?? 'other' })
       void nativeNotify(NotificationType.Error)
       setMsg(sendCodeFailureMessage(r.reason, r.error))
+      returnToEmail()
     }
   }
 
@@ -740,6 +751,7 @@ export function AccountModal({
       trackEvent('auth_failed', { surface: 'account_modal', method: 'email_code', stage: 'verify_code', reason: 'timeout' })
       void nativeNotify(NotificationType.Error)
       setMsg(verifyCodeFailureMessage('timeout'))
+      returnToCode()
       // The code may have been spent by this request: a success that comes late still signs in, without the
       // note above. A late refusal says nothing new.
       void pending.then((late) => {
@@ -754,6 +766,7 @@ export function AccountModal({
       trackEvent('auth_failed', { surface: 'account_modal', method: 'email_code', stage: 'verify_code', reason: r.reason ?? 'other' })
       void nativeNotify(NotificationType.Error)
       setMsg(verifyCodeFailureMessage(r.reason, r.error))
+      returnToCode()
     }
     // On success, onAuthStateChange swaps this modal to the signed-in view automatically.
   }
@@ -1452,6 +1465,7 @@ export function AccountModal({
               <label className="account-email-field">
                 <span className="account-visually-hidden">{L('E-mail', 'Email', 'Correo')}</span>
                 <input
+                  ref={emailInputRef}
                   type="email" inputMode="email" autoComplete="email"
                   placeholder={L('seu@email.com', 'you@email.com', 'tu@email.com')}
                   value={email}
@@ -1460,6 +1474,7 @@ export function AccountModal({
                 />
               </label>
               <button
+                ref={sendButtonRef}
                 type="button"
                 className="account-send"
                 disabled={busy || !email.trim() || (captchaRequired && !captchaToken)}
@@ -1531,6 +1546,7 @@ export function AccountModal({
           <label className="account-field">
             <span>{L('Código', 'Code', 'Código')}</span>
             <input
+              ref={codeInputRef}
               className="account-code"
               inputMode="numeric" autoComplete="one-time-code" maxLength={10}
               placeholder={L('código', 'code', 'código')}
@@ -1540,7 +1556,7 @@ export function AccountModal({
               autoFocus
             />
           </label>
-          <button type="button" className="account-confirm" disabled={busy || code.trim().length < 6} onClick={verify}>
+          <button ref={confirmButtonRef} type="button" className="account-confirm" disabled={busy || code.trim().length < 6} onClick={verify}>
             {busy ? L('Conferindo…', 'Checking…', 'Verificando…') : L('Confirmar', 'Confirm', 'Confirmar')}
           </button>
           {statusLine}

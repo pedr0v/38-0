@@ -149,11 +149,9 @@ const TYPE_ONLY = new Set(['TSAsExpression', 'TSNonNullExpression', 'TSSatisfies
 const unwrap = node => (TYPE_ONLY.has(node.type) ? unwrap(node.expression) : node)
 
 /** True when an expression only yields undefined: `undefined`, `void 0`, `void error` or `void (error, 0)`. */
-const isUndefined = (expression) => {
-  const node = unwrap(expression)
-  return (node.type === 'Identifier' && node.name === 'undefined')
-    || (node.type === 'UnaryExpression' && node.operator === 'void' && isInert(node.argument))
-}
+// Its callers unwrap the node first.
+const isUndefined = node => (node.type === 'Identifier' && node.name === 'undefined')
+  || (node.type === 'UnaryExpression' && node.operator === 'void' && isInert(node.argument))
 
 /** True when an expression has no effect: `error`, `0`, `void error`. It only quiets an unused variable. */
 const isInert = (expression) => {
@@ -170,13 +168,16 @@ const yieldsNothing = (expression) => {
 }
 
 /**
- * True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`, or a block of
- * those. A `continue` or a `break` in a catch skips the failed item or ends the loop as quietly as
- * a `return` without a value ends the function.
+ * True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`, or a block,
+ * a label or an `if` on an inert test around those. A `continue` or a `break` in a catch skips the
+ * failed item or ends the loop as quietly as a `return` without a value ends the function.
  */
 const isNothing = statement => statement.type === 'EmptyStatement'
   || statement.type === 'ContinueStatement' || statement.type === 'BreakStatement'
   || (statement.type === 'BlockStatement' && statement.body.every(isNothing))
+  || (statement.type === 'LabeledStatement' && isNothing(statement.body))
+  || (statement.type === 'IfStatement' && isInert(statement.test)
+    && isNothing(statement.consequent) && (!statement.alternate || isNothing(statement.alternate)))
   || (statement.type === 'ExpressionStatement' && isInert(statement.expression))
   || (statement.type === 'ReturnStatement' && (!statement.argument || yieldsNothing(statement.argument)))
 

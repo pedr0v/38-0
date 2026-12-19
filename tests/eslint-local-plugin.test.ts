@@ -160,6 +160,10 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     // Type syntax around a value that is not inert keeps it a value.
     'p.catch(error => (error, null as unknown))',
     'p.catch(error => fallback(error) as unknown)',
+    'try { a() } catch (error) { if (error) { report(error) } }',
+    'try { a() } catch (error) { if (retry(error)) {} }',
+    'try { a() } catch (error) { if (error) {} else { report(error) } }',
+    'try { a() } catch (error) { l: { report(error); break l } }',
   ].map(code => ({ code: `function f() { ${code} }` })),
   invalid: [
     'try { a() } catch {}',
@@ -184,6 +188,9 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     'for (const a of as) { try { a() } catch { break } }',
     'outer: for (const a of as) { for (const b of a) { try { b() } catch { break outer } } }',
     'for (const a of as) { try { a() } catch { { continue } } }',
+    'try { a() } catch { l: { break l } }',
+    'try { a() } catch (error) { if (error) {} }',
+    'try { a() } catch (error) { if (error) { void error } else return }',
     // Type syntax changes nothing at run time.
     'try { a() } catch (error) { error as unknown }',
     'try { a() } catch (error) { return (error!, undefined) }',
@@ -201,6 +208,8 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     'p.catch(error => (error satisfies unknown, undefined))',
     'p.catch(error => (<unknown>error, undefined))',
     'p.catch(error => undefined as unknown)',
+    'p.catch(error => ((error as unknown)!, undefined))',
+    'p.catch(error => (error, undefined) as unknown)',
     'p.catch(error => void (error, 0))',
     'p.catch(noop)',
     'p.then(onOk, () => {})',

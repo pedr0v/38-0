@@ -1,0 +1,74 @@
+{
+ "tag": "pr-real-390-chromium-shelloff",
+ "steps": [
+  {
+   "name": "main-start",
+   "t": "daily-comp is-duel |Ederson × Denzel Dumfries",
+   "at": 1797722442524
+  },
+  {
+   "name": "main-end",
+   "t": "daily-comp is-duel |Ederson × Denzel Dumfries",
+   "at": 1797722562707
+  },
+  {
+   "name": "extra-start",
+   "t": "daily-comp is-duel |Rodri × Martin Odegaard",
+   "at": 1797722568265
+  },
+  {
+   "name": "extra-end",
+   "t": "daily-comp is-duel |Rodri × Martin Odegaard",
+   "at": 1797722688512
+  }
+ ],
+ "mainTimeline": [
+  [
+   1059,
+   "none",
+   1797722434890
+  ],
+  [
+   1924,
+   "daily-comp is-duel |Ederson × Denzel Dumfries",
+   1797722435755
+  ]
+ ],
+ "all": [
+  [
+   1059,
+   "none",
+   1797722434890
+  ],
+  [
+   1924,
+   "daily-comp is-duel |Ederson × Denzel Dumfries",
+   1797722435755
+  ],
+  [
+   129089,
+   "daily-comp is-duel |Rodri × Martin Odegaard",
+   1797722562921
+  ]
+ ],
+ "changesDuringMainWatch": 0,
+ "changesDuringExtraWatch": 0,
+ "pendingEver": 0,
+ "pool": [
+  {
+   "t": 1797722435570,
+   "u": "data/squadsData.champions.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797722435572,
+   "u": "data/squadsData.english.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797722435574,
+   "u": "data/squadsData.brasileirao.ts?squad-lang=pt"
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": []
+}

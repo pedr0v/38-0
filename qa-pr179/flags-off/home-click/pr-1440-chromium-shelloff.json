@@ -1,0 +1,51 @@
+{
+ "tag": "pr-1440-chromium-shelloff",
+ "cases": {
+  "free-card-sheet-start": {
+   "dialogs": [
+    "new-game-sheet home-config-sheet is-focus-format :: FICHA DA CAMPANHA COPA AMÉRICA FECHAR FORMATO COPA AMÉRICA 16 seleções, 4 grupos + mata-mata MAIS OPÇÕES 4-3-3"
+   ],
+   "selected": "COPA AMÉRICA 16 seleções, 4 grupos + mat",
+   "draft": {
+    "url": "/play",
+    "stickers": 19,
+    "league": "copaamerica",
+    "mode": "copaamerica"
+   },
+   "errors": [],
+   "unhandled": []
+  },
+  "member-card": {
+   "before": "COPA DO MUNDO Clássica ou 2026",
+   "dialogs": [
+    "overlay-sheet-panel overlay-sheet-panel--footer member-offer :: ★ MEMBRO 38-0 ✕ TODAS AS TEMPORADAS E ELENCOS LIBERADOS. Temporada Brasileira, Temporada Inglesa, Euro e o Ban"
+   ],
+   "after": "COPA DO MUNDO Clássica ou 2026",
+   "url": "/",
+   "errors": [],
+   "unhandled": []
+  },
+  "roll-free": {
+   "before": "COPA DO MUNDO Clássica ou 2026",
+   "dialogs": [],
+   "draft": {
+    "url": "/play?play=world-cup",
+    "stickers": 23,
+    "league": "selecoes"
+   },
+   "errors": [],
+   "unhandled": []
+  },
+  "locked-deeplink-roll": {
+   "before": "LIBERTADORES ★ MEMBRO os maiores campeõe",
+   "ficha": "ROLAR O SORTEIO → melhor: ainda sem campanha",
+   "dialogs": [
+    "overlay-sheet-panel overlay-sheet-panel--footer member-offer :: ★ MEMBRO 38-0 ✕ LIBERTADORES, COPA SUL-AMERICANA E EUROCOPA LIBERADAS PRA JOGAR SOZINHO. As copas de Membro, d"
+   ],
+   "url": "/?play=libertadores",
+   "stickers": 0,
+   "errors": [],
+   "unhandled": []
+  }
+ }
+}

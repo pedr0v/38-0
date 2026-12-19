@@ -1,0 +1,209 @@
+{
+ "tag": "pr-main-1440-shelloff",
+ "endUrl": "/play",
+ "submits": [
+  {
+   "action": "client_probe"
+  },
+  {
+   "key": "2026-12-19:ch",
+   "points": 25,
+   "pool": "ch"
+  }
+ ],
+ "steps": [
+  {
+   "i": 35,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn green play-primary|Jogar Oitavas — volta",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 36,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn mini|⏸ Pausar",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊",
+    "btn mini|⏭ Pular pro fim"
+   ]
+  },
+  {
+   "i": 37,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn green play-primary|Jogar Quartas — ida",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 38,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn mini|⏸ Pausar",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊",
+    "btn mini|⏭ Pular pro fim"
+   ]
+  },
+  {
+   "i": 39,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn green play-primary|Jogar Quartas — volta",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 40,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn mini|⏸ Pausar",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊",
+    "btn mini|⏭ Pular pro fim"
+   ]
+  },
+  {
+   "i": 41,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn green play-primary|Jogar Semifinal — ida",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 42,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn mini|⏸ Pausar",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊",
+    "btn mini|⏭ Pular pro fim"
+   ]
+  },
+  {
+   "i": 43,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn green play-primary|Jogar Semifinal — volta",
+    "btn ghost mini|Direto ao fim ⏭",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊"
+   ]
+  },
+  {
+   "i": 44,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-member member-chip|★ Seja membro · US$5/mêsMembro",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "btn mini|⏸ Pausar",
+    "chip |📻 normal",
+    "chip active|⚡ rápido",
+    "chip|🔊",
+    "btn mini|⏭ Pular pro fim"
+   ]
+  },
+  {
+   "i": 45,
+   "url": "/play",
+   "b": [
+    "site-header-logo|38–0",
+    "|← Início",
+    "site-header-account|Qqa-2195",
+    "site-header-menu-button|≡",
+    "close-paper|✕ ver a tabela",
+    "btn green share-primary|⚔️ Manda pra quem acha que faz melhor✔ C",
+    "btn|💾 Salvar manchete",
+    "btn social-btn social-wa|WhatsApp",
+    "btn social-btn social-x|",
+    "btn social-btn social-ig|Instagram",
+    "btn social-btn social-fb|Facebook",
+    "btn ghost|Novo draft",
+    "btn green|Ver benefícios de membro →",
+    "member-offer-x|✕"
+   ]
+  },
+  {
+   "i": 45,
+   "end": true,
+   "url": "/play"
+  }
+ ],
+ "errors": [],
+ "blocked": 0,
+ "homeOwnRows": [
+  "daily-ranking-row daily-ranking-top-row |#1QA 2195Ederson— 25 pts · +14 saldo · 7-4-3",
+  "daily-ranking-name|QA 2195Ederson"
+ ],
+ "submitsAfterHome": 2,
+ "scoreSubmitsAfterHome": 1
+}

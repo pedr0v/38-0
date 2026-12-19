@@ -1,0 +1,70 @@
+{
+ "tag": "main-sched-1440-chromium",
+ "steps": [
+  {
+   "name": "main-start",
+   "t": "jogar-hero-duel|Dida × Bobô",
+   "at": 1797721166181
+  },
+  {
+   "name": "main-end",
+   "t": "jogar-hero-duel|Dida × Bobô",
+   "at": 1797721184484
+  },
+  {
+   "name": "extra-start",
+   "t": "jogar-hero-duel|Les Ferdinand × Mohamed Salah",
+   "at": 1797721189766
+  },
+  {
+   "name": "extra-end",
+   "t": "jogar-hero-duel|Les Ferdinand × Mohamed Salah",
+   "at": 1797721209100
+  }
+ ],
+ "mainTimeline": [
+  [
+   414,
+   "none",
+   1787508000414
+  ],
+  [
+   639,
+   "jogar-hero-duel|Dida × Bobô",
+   1787508000639
+  ]
+ ],
+ "all": [
+  [
+   414,
+   "none",
+   1787508000414
+  ],
+  [
+   639,
+   "jogar-hero-duel|Dida × Bobô",
+   1787508000639
+  ],
+  [
+   307873,
+   "jogar-hero-duel|Les Ferdinand × Mohamed Salah",
+   1787508307873
+  ]
+ ],
+ "changesDuringMainWatch": 0,
+ "changesDuringExtraWatch": 0,
+ "pendingEver": 0,
+ "pool": [
+  {
+   "t": 1797721160002,
+   "u": "data/squadsData.libertadores.v7.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797721160002,
+   "u": "data/squadsData.brasileirao.v7.ts?squad-lang=pt"
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": []
+}

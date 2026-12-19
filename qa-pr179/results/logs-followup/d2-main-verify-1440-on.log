@@ -1,0 +1,11 @@
+main-verify-1440 errA 0 errB 0
+  home      /?play=world-cup       len 2 sheet false home true null
+  landed    /?play=world-cup       len 3 sheet true home true null
+  closed    /?play=world-cup       len 3 sheet false home true null
+  back      /?play=world-cup       len 3 sheet false home true null
+  forward   /?play=world-cup       len 3 sheet false home true null
+  reload    /?play=world-cup       len 3 sheet false home true null
+  home      /?play=world-cup       len 2 sheet false home true null
+  landed    /?play=world-cup       len 3 sheet true home true null
+  back-open /?play=world-cup       len 3 sheet false home true null
+  back2     blank                  len 3 sheet false home false null

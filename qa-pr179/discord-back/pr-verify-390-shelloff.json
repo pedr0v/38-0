@@ -1,0 +1,89 @@
+{
+ "tag": "pr-verify-390-shelloff",
+ "A": [
+  {
+   "step": "home",
+   "url": "/?play=world-cup",
+   "len": 2,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  },
+  {
+   "step": "landed",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": true,
+   "home": true
+  },
+  {
+   "step": "closed",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  },
+  {
+   "step": "back",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  },
+  {
+   "step": "forward",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  },
+  {
+   "step": "reload",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  }
+ ],
+ "B": [
+  {
+   "step": "home",
+   "url": "/?play=world-cup",
+   "len": 2,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  },
+  {
+   "step": "landed",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": true,
+   "home": true
+  },
+  {
+   "step": "back-open",
+   "url": "/?play=world-cup",
+   "len": 3,
+   "state": "null",
+   "sheet": false,
+   "home": true
+  },
+  {
+   "step": "back2",
+   "url": "blank",
+   "len": 3,
+   "state": "null",
+   "sheet": false,
+   "home": false
+  }
+ ],
+ "errorsA": [],
+ "errorsB": []
+}

@@ -1,0 +1,89 @@
+{
+ "tag": "pr-future-1440-chromium-shelloff",
+ "steps": [
+  {
+   "name": "main-start",
+   "t": "daily-comp is-duel |Frank Lampard × Wayne Rooney",
+   "at": 1797721007223
+  },
+  {
+   "name": "main-end",
+   "t": "daily-comp is-duel |Frank Lampard × Wayne Rooney",
+   "at": 1797721074986
+  },
+  {
+   "name": "extra-start",
+   "t": "daily-comp is-duel |Sepp Maier × Adelardo",
+   "at": 1797721080353
+  },
+  {
+   "name": "extra-end",
+   "t": "daily-comp is-duel |Sepp Maier × Adelardo",
+   "at": 1797721146354
+  }
+ ],
+ "mainTimeline": [
+  [
+   596,
+   "none",
+   1803751200596
+  ],
+  [
+   1152,
+   "daily-comp is-duel is-pending|Premier League ×",
+   1803751201152
+  ],
+  [
+   1278,
+   "daily-comp is-duel |Frank Lampard × Wayne Rooney",
+   1803751201278
+  ]
+ ],
+ "all": [
+  [
+   596,
+   "none",
+   1803751200596
+  ],
+  [
+   1152,
+   "daily-comp is-duel is-pending|Premier League ×",
+   1803751201152
+  ],
+  [
+   1278,
+   "daily-comp is-duel |Frank Lampard × Wayne Rooney",
+   1803751201278
+  ],
+  [
+   609527,
+   "daily-comp is-duel is-pending|Champions League ×",
+   1803751809527
+  ],
+  [
+   609746,
+   "daily-comp is-duel |Sepp Maier × Adelardo",
+   1803751809746
+  ]
+ ],
+ "changesDuringMainWatch": 0,
+ "changesDuringExtraWatch": 0,
+ "pendingEver": 2,
+ "pool": [
+  {
+   "t": 1797721000613,
+   "u": "data/squadsData.english.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797721000613,
+   "u": "data/squadsData.brasileirao2026.ts?squad-lang=pt"
+  },
+  {
+   "t": 1797721075109,
+   "u": "data/squadsData.champions.ts?squad-lang=pt"
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": []
+}

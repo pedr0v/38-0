@@ -47,6 +47,7 @@ import * as wooviCron from '../supabase/functions/_shared/wooviCron'
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 const {
   BR_CHECKOUT_PLANS, brOfferCardPlanFromRequest, brPlanFromRequest, brPlanReplacesRails, brPlanSwitchesRail, brRailSwitchEnds,
@@ -300,6 +301,7 @@ function checkoutHandler(db: MemoryDb) {
 
 function webhookHandler(db: MemoryDb) {
   return loadEdgeFunction('asaas-webhook', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/billing.ts': billing,

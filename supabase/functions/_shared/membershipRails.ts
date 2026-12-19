@@ -46,6 +46,7 @@ import {
   type MembershipTier,
 } from './brPlans.ts'
 import { wooviApiBaseUrl, WooviApiError, wooviApiRequest, wooviText } from './woovi.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
 
 const ASAAS_API = 'https://api.asaas.com/v3'
 const PROVIDER_TIMEOUT_MS = 15_000
@@ -157,7 +158,7 @@ export function railDepsFromEnv(): RailDeps {
     try {
       return (globalThis as { Deno?: { env: { get: (key: string) => string | undefined } } }).Deno?.env.get(name)
     } catch (error) {
-      console.warn('[membership-rails] env not read', name, error instanceof Error ? error.name : 'unknown')
+      console.warn('[membership-rails] env not read', name, errorName(error))
       return undefined
     }
   }
@@ -803,7 +804,7 @@ export async function reopenRenewalPriceStep(
       .in('provider_status', [RAIL_STEP_CLOSED, RAIL_STEP_WAITING])
     if (error) console.warn('[membership-rails] closed renewal-price step not reopened', error.code ?? 'unknown')
   } catch (error) {
-    console.warn('[membership-rails] closed renewal-price step not reopened', error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[membership-rails] closed renewal-price step not reopened', errorMessage(error))
   }
 }
 
@@ -870,7 +871,7 @@ export async function retryRenewalPriceSteps(
       outcomes.push({ userId: step.userId, plan: step.plan.key, subscriptionId, result })
     }
   } catch (error) {
-    console.error('[membership-rails] renewal-price retry stopped', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[membership-rails] renewal-price retry stopped', errorMessage(error))
   }
   const left = Math.max(0, due - outcomes.length)
   if (due) {

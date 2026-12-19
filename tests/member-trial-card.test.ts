@@ -33,6 +33,7 @@ import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 const { trialOf, trialPayerHash } = memberTrial
 
@@ -349,6 +350,7 @@ function checkoutHandler(db: MemoryDb) {
 
 function webhookHandler(db: MemoryDb) {
   return loadEdgeFunction('asaas-webhook', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/billing.ts': billing,
@@ -367,6 +369,7 @@ async function reconcile(db: MemoryDb): Promise<Response> {
   const background: Promise<unknown>[] = []
   vi.stubGlobal('EdgeRuntime', { waitUntil: (task: Promise<unknown>) => { background.push(task) } })
   const handler = loadEdgeFunction('asaas-reconcile', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/asaasPromoInvoice.ts': asaasPromoInvoice,

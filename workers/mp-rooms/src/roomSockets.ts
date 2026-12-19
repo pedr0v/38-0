@@ -103,6 +103,7 @@ import {
   type RoomTicketClaims,
 } from '../../../supabase/functions/_shared/mpCore/roomTicket.ts'
 import { roomCmdInput, type RoomApplied, type RoomAuthAnswer, type RoomAuthVersion, type RoomConnected, type RoomRuntime } from './roomRuntime.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 // issue #1: `hello` first, within 5 s.
 export const ROOM_SOCKET_HELLO_MS = 5_000
@@ -275,6 +276,9 @@ export class RoomSocketHub {
   readonly #buckets = new Map<string, { at: number; tokens: number }>()
   // When each spectator socket last read the whole room (memory only, like the frame counters).
   readonly #resyncs = new Map<string, number>()
+  // The sockets whose failed send is already in the log: a room publishes each event to every
+  // socket, so a socket that died between its close and its close event would log once per frame.
+  readonly #sendFailed = new Set<string>()
   // The upgrade bucket of each client address (key: roomClientKey), in the order last seen.
   // `trusted`: a socket of the address brought a ticket the room took (the hello pool keeps those).
   readonly #upgrades = new Map<string, { at: number; tokens: number; refused: boolean; trusted: boolean }>()
@@ -436,7 +440,7 @@ export class RoomSocketHub {
       asking = this.#ask([claims.userId], ROOM_AUTH_ADMIT_TIMEOUT_MS, 'auth-admit-unverified').then(
         () => undefined,
         (error: unknown) => {
-          this.#deps.log({ level: 'warn', message: 'auth-admit-failed', data: { reason: error instanceof Error ? error.name : 'unknown' } })
+          this.#deps.log({ level: 'warn', message: 'auth-admit-failed', data: { reason: errorName(error) } })
         },
       )
       this.#admitting.set(claims.userId, asking)
@@ -536,6 +540,7 @@ export class RoomSocketHub {
     this.#frames.delete(attachment.socketId)
     this.#buckets.delete(attachment.socketId)
     this.#resyncs.delete(attachment.socketId)
+    this.#sendFailed.delete(attachment.socketId)
     const wasPlayer = attachment.phase === 'open' && attachment.claims != null
     this.#attach(socket, { ...attachment, phase: 'closed' })
     if (wasPlayer) this.publish(this.#deps.runtime().input({ type: 'disconnect', socketId: attachment.socketId }, this.#deps.clock()))
@@ -695,7 +700,7 @@ export class RoomSocketHub {
       answer = await Promise.race([this.#deps.subscribeReport(room.id, userId), timeout])
     } catch (error) {
       // A missing or failed writer is not proof the account is alive or deleted.
-      this.#deps.log({ level: 'warn', message: 'report-auth-check-failed', data: { error: error instanceof Error ? error.name : 'unknown' } })
+      this.#deps.log({ level: 'warn', message: 'report-auth-check-failed', data: { error: errorName(error) } })
     } finally {
       if (timer !== undefined) clearTimeout(timer)
     }
@@ -834,7 +839,12 @@ export class RoomSocketHub {
       socket.send(frame)
     } catch {
       // A socket that closed meanwhile; its close event follows.
-      this.#deps.log({ level: 'info', message: 'socket-send-failed', data: {} })
+      const socketId = socket.attachment()?.socketId ?? null
+      if (socketId != null) {
+        if (this.#sendFailed.has(socketId)) return
+        this.#sendFailed.add(socketId)
+      }
+      this.#deps.log({ level: 'info', message: 'socket-send-failed', data: { socketId } })
     }
   }
 

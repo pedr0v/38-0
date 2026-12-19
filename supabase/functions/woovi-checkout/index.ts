@@ -51,6 +51,7 @@ import {
   type WooviRecord,
   type WooviRecurringStart,
 } from '../_shared/woovi.ts'
+import { errorMessage } from '../_shared/errorLabel.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -159,7 +160,7 @@ Deno.serve(async (req) => {
         try {
           takeover = await pixMandateTakeoverAllowed(asBillingDbClient(admin), { userId: user.id, mandate: activeMandate, plan })
         } catch (error) {
-          console.error('[woovi-checkout] mandate tier not read', error instanceof Error ? error.message : 'unknown')
+          console.error('[woovi-checkout] mandate tier not read', errorMessage(error))
           return json({ error: 'woovi-attempt-read-failed' }, 500)
         }
         if (!takeover) return json({ error: 'woovi-active-subscription' }, 409)

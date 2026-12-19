@@ -32,6 +32,7 @@ import {
   type WooviPaymentResult,
   type WooviRecord,
 } from './woovi.ts'
+import { errorMessage } from './errorLabel.ts'
 
 export interface WooviProcessResult {
   state: 'paid' | 'duplicate' | 'pending' | 'failed'
@@ -410,7 +411,7 @@ export async function processWooviPayment(
       await options.onPatronUpgrade({ userId, upgradeFrom, plan: plan.key })
     } catch (error) {
       console.error('[woovi] patron upgrade rail update failed',
-        error instanceof Error ? error.message : 'unknown-error')
+        errorMessage(error))
       const { error: targetError } = await db.rpc('upsert_woovi_reconcile_target', {
         p_correlation_id: proof.correlationId,
         p_user_id: userId,
@@ -557,7 +558,7 @@ export async function repairWooviRenewalGaps(db: BillingDbClient, limit = 50): P
     }
     return repaired
   } catch (error) {
-    console.error('[woovi-renewal-gap] guard failed', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[woovi-renewal-gap] guard failed', errorMessage(error))
     return []
   }
 }

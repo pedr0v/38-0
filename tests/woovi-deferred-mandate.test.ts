@@ -40,6 +40,7 @@ import { processWooviPayment } from '../supabase/functions/_shared/wooviBilling'
 import { PIX_AUTO_GRACE_DAYS, PIX_AUTO_MIN_LEAD_DAYS, pixAutoFirstChargeAt } from '../src/pixAutoRenewal'
 import { loadEdgeFunction } from './edge-function'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 ;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
@@ -272,6 +273,7 @@ const sharedModules = {
   '../_shared/railReplacementRetry.ts': railReplacementRetry,
   '../_shared/roomGift.ts': roomGift,
   '../_shared/stripeMemberRail.ts': stripeMemberRail,
+  '../_shared/errorLabel.ts': errorLabel,
   '../_shared/woovi.ts': woovi,
   '../_shared/wooviBilling.ts': wooviBilling,
   '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,

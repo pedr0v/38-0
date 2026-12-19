@@ -24,6 +24,7 @@ import { handleRoomList, type RoomListRoute } from './roomListRoutes.ts'
 import { handleRoomSocket, handleRoomTicket, roomPathOf } from './rooms.ts'
 import type { RoomRoute } from './rooms.ts'
 import { limited } from './limits.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type HandlerDeps = RoomCreateDeps
 
@@ -94,7 +95,7 @@ export async function handleRequest(request: Request, env: Env, deps: HandlerDep
     response = await route(request, env, deps, name, roomCode, url, now)
   } catch (error) {
     // The error class only: a message may quote input.
-    console.error(JSON.stringify({ evt: 'mp-api-error', route: name, error: error instanceof Error ? error.name : 'unknown' }))
+    console.error(JSON.stringify({ evt: 'mp-api-error', route: name, error: errorName(error) }))
     response = errorJson(request, env, 'internal', 500)
   }
 
@@ -104,7 +105,7 @@ export async function handleRequest(request: Request, env: Env, deps: HandlerDep
     env.METRICS?.writeDataPoint({ blobs: [name, request.method, String(response.status)], doubles: [latencyMs], indexes: [name] })
   } catch (error) {
     // Metrics never fail a request.
-    console.warn(JSON.stringify({ evt: 'mp-api-metrics-error', route: name, error: error instanceof Error ? error.name : 'unknown' }))
+    console.warn(JSON.stringify({ evt: 'mp-api-metrics-error', route: name, error: errorName(error) }))
   }
   return response
 }

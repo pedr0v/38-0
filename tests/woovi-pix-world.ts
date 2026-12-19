@@ -10,6 +10,7 @@ import * as promoCharges from '../supabase/functions/_shared/promoCharges'
 import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as woovi from '../supabase/functions/_shared/woovi'
 import { loadEdgeFunction } from './edge-function'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 ;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
@@ -152,6 +153,7 @@ export function pixWorld() {
 
   const db = { from, rpc, auth: { getUser: async () => ({ data: { user: { id: user, email: 'player@example.invalid' } } }) } }
   const handler = loadEdgeFunction('woovi-checkout', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/billing.ts': billing,
     '../_shared/brPlans.ts': brPlans,

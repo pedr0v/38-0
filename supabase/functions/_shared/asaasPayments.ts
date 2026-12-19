@@ -33,6 +33,7 @@ import { factTimestamp, runInBackground } from './posthog.ts'
 import { PROMO_REPEAT, promoRepeatPayment } from './promoOnce.ts'
 import { recordReferralPayment } from './referralBilling.ts'
 import { replaceStripeRail } from './stripeMemberRail.ts'
+import { errorMessage } from './errorLabel.ts'
 
 export type AsaasPayment = Record<string, unknown>
 export const ASAAS_PAID_STATUSES = new Set(['CONFIRMED', 'RECEIVED', 'RECEIVED_IN_CASH'])
@@ -201,7 +202,7 @@ async function closePaidInvoiceAttempt(db: BillingDbClient, subscriptionId: stri
     }).eq('provider', 'asaas').eq('attempt_key', `checkout:${subscriptionId}`).in('status', ['started'])
     if (error) console.warn('[asaas] paid invoice attempt not closed', error.code ?? 'unknown')
   } catch (error) {
-    console.warn('[asaas] paid invoice attempt not closed', error instanceof Error ? error.message : 'unknown-error')
+    console.warn('[asaas] paid invoice attempt not closed', errorMessage(error))
   }
 }
 
@@ -285,7 +286,7 @@ async function afterOfferGrant(
       }
     }
   } catch (error) {
-    console.error('[asaas] offer follow-up failed', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[asaas] offer follow-up failed', errorMessage(error))
   }
 }
 

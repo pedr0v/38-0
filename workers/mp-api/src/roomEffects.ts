@@ -48,6 +48,7 @@ import { applyChatModerate, applyChatReport, parseChatEffect, staleModeration, t
 import { applyGiftSync, type GiftSyncEffect, type GiftSyncResult } from './roomGifts.ts'
 import { applyNameReset, parseNameResetEffect, staleNameReset, type NameResetEffect, type NameResetRefusal, type NameResetResult, type NameResetRetry } from './roomNameReset.ts'
 import { applyRoomResults, applyRoundPlayed, parseGameEffect, type GameEffect, type GameEffectError } from './roomSettlement.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 /** The part of postgres.js the sink uses: sql.unsafe with $n parameters, and sql.begin for the settlement. */
 export type EffectSql = SqlClient
@@ -410,7 +411,7 @@ export async function applyRoomEffect(value: unknown, deps: RoomEffectDeps): Pro
     return retry('db-error', { errorClass: errorClass(error) })
   } finally {
     const closing = db.close().catch((error: unknown) => {
-      console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: errorName(error) }))
     })
     if (deps.waitUntil) deps.waitUntil(closing)
     else await closing

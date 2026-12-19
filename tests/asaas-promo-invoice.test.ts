@@ -25,6 +25,7 @@ import { moveToRenewalPrice } from '../supabase/functions/_shared/membershipRail
 import { PROMO_INVOICE_TTL_MS, sweepPromoInvoices } from '../supabase/functions/_shared/promoCharges'
 import { fakeAsaasInvoices, PAID_INVOICE_REFUSAL } from './asaas-invoice-fake'
 import { loadEdgeFunction } from './edge-function'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 type Row = Record<string, unknown>
 type FakeDb = { attempt: (key: string) => Row | undefined }
@@ -686,6 +687,7 @@ describe('the monthly upgrade is born with the invoice of the second month too',
     const [first, second] = invoicesOf(provider)
     provider.pay(String(first.id))
     const reconcile = loadEdgeFunction('asaas-reconcile', {
+      '../_shared/errorLabel.ts': errorLabel,
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
       '../_shared/asaasPayments.ts': asaasPayments,
       '../_shared/asaasPromoInvoice.ts': asaasPromoInvoice,
@@ -866,6 +868,7 @@ describe('the payment of the invoice (webhook, reconcile) and the renewal price 
   it('grants a paid invoice from asaas-reconcile, by the subscription, and closes its attempt', async () => {
     const { db, provider, subscriptionId, paymentId } = await sold()
     const reconcile = loadEdgeFunction('asaas-reconcile', {
+      '../_shared/errorLabel.ts': errorLabel,
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
       '../_shared/asaasPayments.ts': asaasPayments,
       '../_shared/asaasPromoInvoice.ts': asaasPromoInvoice,

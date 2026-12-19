@@ -58,6 +58,7 @@ import * as wooviCron from '../supabase/functions/_shared/wooviCron'
 import { doubleChargeProviders } from './double-charge-providers'
 import { loadEdgeFunction } from './edge-function'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 const { applyAsaasPayment } = asaasPayments
 const { BR_CHECKOUT_PLANS, BR_RAIL_REPLACING_PLAN_KEYS, brPlanKeepsRail, brPlanReplacesRails, brPlanSwitchesRail, brRailSwitchEnds } = brPlans
@@ -326,6 +327,7 @@ function checkoutHandler(db: MemoryDb) {
 
 function webhookHandler(db: MemoryDb) {
   return loadEdgeFunction('asaas-webhook', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/billing.ts': billing,
@@ -2083,6 +2085,7 @@ describe('a rail a paid plan could not stop is stopped by the billing workers', 
     vi.stubGlobal('EdgeRuntime', { waitUntil: (task: Promise<unknown>) => { background.push(task) } })
     const client = { ...db, auth: { getUser: async () => ({ data: { user: caller ? { id: caller, email } : null } }) } }
     const handler = loadEdgeFunction('asaas-reconcile', {
+      '../_shared/errorLabel.ts': errorLabel,
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => client },
       '../_shared/asaasPayments.ts': asaasPayments,
       '../_shared/asaasPromoInvoice.ts': asaasPromoInvoice,
@@ -2543,6 +2546,7 @@ function installmentPaid(correlationID: string, mandate: string, cents: number, 
 
 function pixCheckoutHandler(db: MemoryDb) {
   return loadEdgeFunction('woovi-checkout', {
+    '../_shared/errorLabel.ts': errorLabel,
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
     '../_shared/billing.ts': billing,
     '../_shared/brPlans.ts': brPlans,

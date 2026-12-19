@@ -1417,3 +1417,54 @@ describe('room sockets: the deletion of an account', () => {
     expect(runtime.state()!.connections).toEqual([])
   })
 })
+
+describe('room sockets: failed sends', () => {
+  // A socket whose connection is gone before the runtime tells the room: send throws, but the
+  // socket is still in the list and its close event has not come yet.
+  function breakSend(socket: FakeSocket) {
+    socket.send = () => {
+      throw new Error('gone')
+    }
+  }
+
+  it('logs a socket whose sends fail once, with its id, not once per frame', async () => {
+    const watcher = open()
+    await hub.message(watcher, hello())
+    const other = open()
+    await hub.message(other, hello())
+    breakSend(watcher)
+    breakSend(other)
+    const ana = await player('ana')
+    expect(await send(ana, 'join_seat')).toMatchObject({ type: 'ack', ok: true })
+    const bia = await player('bia')
+    expect(await send(bia, 'join_seat')).toMatchObject({ type: 'ack', ok: true })
+    const failed = logs.filter((entry) => entry.message === 'socket-send-failed')
+    expect(failed).toEqual([
+      { level: 'info', message: 'socket-send-failed', data: { socketId: watcher.attachment()!.socketId } },
+      { level: 'info', message: 'socket-send-failed', data: { socketId: other.attachment()!.socketId } },
+    ])
+  })
+
+  it('forgets a socket at its close, so a later socket with the same id logs its failed send again', async () => {
+    const watcher = open()
+    await hub.message(watcher, hello())
+    breakSend(watcher)
+    const ana = await player('ana')
+    expect(await send(ana, 'join_seat')).toMatchObject({ type: 'ack', ok: true })
+    const attachment = watcher.attachment()!
+    hub.closed(watcher)
+    // The hub keeps nothing of a closed socket: a socket that comes back with its id (a restarted
+    // room counts its ids again) is a new socket, and its first failed send is logged.
+    const reused = new FakeSocket()
+    sockets.push(reused)
+    reused.attach({ ...attachment, phase: 'open' })
+    breakSend(reused)
+    const bia = await player('bia')
+    expect(await send(bia, 'join_seat')).toMatchObject({ type: 'ack', ok: true })
+    const failed = logs.filter((entry) => entry.message === 'socket-send-failed')
+    expect(failed).toEqual([
+      { level: 'info', message: 'socket-send-failed', data: { socketId: attachment.socketId } },
+      { level: 'info', message: 'socket-send-failed', data: { socketId: attachment.socketId } },
+    ])
+  })
+})

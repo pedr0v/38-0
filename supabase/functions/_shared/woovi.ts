@@ -1,5 +1,6 @@
 import { BR_CHECKOUT_PLANS, brPlanList, type BrCheckoutPlan } from './brPlans.ts'
 import { payerNameComplete } from './payerName.ts'
+import { NOT_AN_ERROR, errorMessage } from './errorLabel.ts'
 
 /** Every plan Woovi charges. PIX is the only method Woovi handles. */
 export type WooviPlanKey =
@@ -468,7 +469,7 @@ export async function bindDeferredWooviMandate(
     }
     return 'bound'
   } catch (error) {
-    console.error('[woovi-deferred-mandate] bind failed', error instanceof Error ? error.message : 'unknown-error')
+    console.error('[woovi-deferred-mandate] bind failed', errorMessage(error))
     return 'failed'
   }
 }
@@ -508,7 +509,7 @@ export async function closeStaleWooviMandate(
     if (known) await wooviApiRequest(apiUrl, appId, `${path}/cancel`, { method: 'PUT' }, fetchImpl)
   } catch (error) {
     console.error('[woovi-deferred-mandate] stale mandate not closed',
-      error instanceof WooviApiError ? error.diagnostic : 'unknown-error')
+      error instanceof WooviApiError ? error.diagnostic : NOT_AN_ERROR)
     return { outcome: 'failed' }
   }
   const now = new Date().toISOString()

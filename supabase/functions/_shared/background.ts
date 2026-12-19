@@ -1,3 +1,4 @@
+import { errorName } from './errorLabel.ts'
 // Work an Edge Function leaves running after its answer.
 //
 // Neutral on purpose: billing (the rail replacement rounds) and analytics (PostHog, GA4) both need
@@ -21,6 +22,6 @@ export function keepAlive(task: Promise<unknown>): void {
     edgeRuntime?.waitUntil?.(task)
   } catch (error) {
     // The task still runs; only the runtime may end before it does.
-    console.warn('[background] waitUntil refused the task', error instanceof Error ? error.name : 'unknown')
+    console.warn('[background] waitUntil refused the task', errorName(error))
   }
 }

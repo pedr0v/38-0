@@ -17,6 +17,7 @@ import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as wooviBilling from '../supabase/functions/_shared/wooviBilling'
 import { processWooviPayment } from '../supabase/functions/_shared/wooviBilling'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
 ;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 const userId = '00000000-0000-4000-8000-000000000001'
@@ -49,6 +50,7 @@ function checkoutHandler(db: unknown, apiRequest: unknown, env: Record<string, s
     '../_shared/membershipRails.ts': membershipRails,
     '../_shared/promoCharges.ts': promoCharges,
     '../_shared/roomGift.ts': roomGift,
+    '../_shared/errorLabel.ts': errorLabel,
     '../_shared/woovi.ts': { ...woovi, wooviApiRequest: apiRequest },
   }, env)
 }
@@ -683,6 +685,7 @@ describe('Woovi status poll of a Black Friday claim (0178)', () => {
       '../_shared/brPlans.ts': brPlans,
       '../_shared/billingAudit.ts': billingAudit,
       '../_shared/promoCharges.ts': promoCharges,
+      '../_shared/errorLabel.ts': errorLabel,
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: apiRequest },
       '../_shared/wooviBilling.ts': { processWooviPayment },
       '../_shared/patronUpgrade.ts': patronUpgrade,
@@ -785,6 +788,7 @@ describe('Woovi reconcile: the renewal guard (0182)', () => {
       '../_shared/memberTrial.ts': memberTrial,
       '../_shared/promoCharges.ts': promoCharges,
       '../_shared/stripeMemberRail.ts': stripeMemberRail,
+      '../_shared/errorLabel.ts': errorLabel,
       '../_shared/woovi.ts': { ...woovi, wooviApiRequest: () => { throw new Error('unexpected Woovi call') } },
       '../_shared/wooviBilling.ts': wooviBilling,
       '../_shared/patronUpgrade.ts': patronUpgrade,

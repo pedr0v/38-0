@@ -23,6 +23,7 @@ import { readFlags } from './flags.ts'
 import { corsHeaders, errorJson, json } from './http.ts'
 import type { ReadDeps } from './rankings.ts'
 import { readMyRoomList, readPublicRoomList } from './roomLists.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type RoomListRoute = 'room-list-public' | 'room-list-mine'
 
@@ -68,7 +69,7 @@ async function withDb<T>(env: Env, deps: ReadDeps, run: (db: ReadDb) => Promise<
 function listFailure(request: Request, env: Env, route: RoomListRoute, error: unknown): Response {
   if (error instanceof ListUnavailable) return errorJson(request, env, 'db-unavailable', 503)
   // The error class only: a database error message may quote a parameter.
-  console.error(JSON.stringify({ evt: 'mp-api-room-list-error', route, error: error instanceof Error ? error.name : 'unknown' }))
+  console.error(JSON.stringify({ evt: 'mp-api-room-list-error', route, error: errorName(error) }))
   return errorJson(request, env, 'db-error', 503)
 }
 
@@ -107,7 +108,7 @@ export async function handleRoomList(request: Request, env: Env, deps: ReadDeps,
       if (hit) return cachedJson(request, env, await hit.text(), 'hit')
     } catch (error) {
       // A cache failure is a miss.
-      console.warn(JSON.stringify({ evt: 'mp-api-cache-read-error', route: 'room-list', error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-read-error', route: 'room-list', error: errorName(error) }))
     }
   }
   let load = inflight
@@ -132,7 +133,7 @@ export async function handleRoomList(request: Request, env: Env, deps: ReadDeps,
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${ROOM_PUBLIC_LIST_MAX_AGE_S}` },
     })
     const write = cache.put(key, stored).catch((error: unknown) => {
-      console.warn(JSON.stringify({ evt: 'mp-api-cache-write-error', route: 'room-list', error: error instanceof Error ? error.name : 'unknown' }))
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-write-error', route: 'room-list', error: errorName(error) }))
     })
     if (deps.waitUntil) deps.waitUntil(write)
     else await write

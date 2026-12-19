@@ -12,6 +12,7 @@ import type { ReadDb } from './db.ts'
 import type { Env } from './env.ts'
 import { readRoomAuthStates, ROOM_AUTH_STATE_MAX } from './roomTicketClaims.ts'
 import type { RoomAccountAuth } from '../../../supabase/functions/_shared/mpCore/roomTicket.ts'
+import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 
 export type RoomAuthDeps = {
   openDb?: (env: Env) => ReadDb | null
@@ -37,7 +38,7 @@ export async function roomAccountAuth(env: Env, userIds: unknown, deps: RoomAuth
     return await readRoomAuthStates(db.sql, userIds as string[])
   } catch (error) {
     // The error class only: a database message may quote an account id.
-    console.error(JSON.stringify({ evt: 'mp-api-room-auth-error', error: error instanceof Error ? error.name : 'unknown', accounts: userIds.length }))
+    console.error(JSON.stringify({ evt: 'mp-api-room-auth-error', error: errorName(error), accounts: userIds.length }))
     throw new Error('room-auth: failed', { cause: error })
   } finally {
     const closing = db.close()

@@ -14,6 +14,7 @@
 // provider payment id (`ga4TransactionId`).
 
 import { analyticsConsent, ANALYTICS_CONSENT_TIMEOUT_MS, type AnalyticsConsentDb, runInBackground, sha256Hex } from './posthog.ts'
+import { errorName } from './errorLabel.ts'
 
 const GA4_ENDPOINT = 'https://www.google-analytics.com/mp/collect'
 export const GA4_TIMEOUT_MS = 1500
@@ -90,7 +91,7 @@ async function postGa4Purchase(measurementId: string, apiSecret: string, args: G
     if (!res.ok) console.warn('[ga4] purchase send failed', res.status)
   } catch (e) {
     // The name only: a fetch error message can carry the request URL, and with it the API secret.
-    console.warn('[ga4] purchase send failed', e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[ga4] purchase send failed', errorName(e))
   } finally {
     if (timeout !== undefined) clearTimeout(timeout)
   }
@@ -109,7 +110,7 @@ async function sendIfAllowed(
     if (!consent.allowed.has(args.userId)) return
     await postGa4Purchase(measurementId, apiSecret, args)
   } catch (e) {
-    console.warn('[ga4] purchase skipped', e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[ga4] purchase skipped', errorName(e))
   }
 }
 
@@ -128,7 +129,7 @@ export function sendGa4Purchase(db: AnalyticsConsentDb, args: Ga4PurchaseArgs): 
     runInBackground(task)
     return task
   } catch (e) {
-    console.warn('[ga4] purchase skipped', e instanceof Error ? e.name : 'unknown-error')
+    console.warn('[ga4] purchase skipped', errorName(e))
     return Promise.resolve()
   }
 }

@@ -184,13 +184,31 @@ describe('the pull gesture', () => {
     }
   })
 
-  it('a failed refresh ends the spinner all the same', async () => {
-    const onRefresh = vi.fn(async () => { throw new Error('offline') })
+  it('a failed refresh logs why and ends the spinner all the same, ready for the next pull', async () => {
+    const reason = new Error('offline')
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const onRefresh = vi.fn(async () => { throw reason })
     mountChip(onRefresh)
     drag(0, finger(PULL_ARM_PX + 10))
     release()
     expect(chip()?.className).toBe('app-ptr is-refreshing')
     await waitFor(() => expect(chip()?.className).toBe('app-ptr is-idle'))
+    expect(warn).toHaveBeenCalledWith('[pull-to-refresh] refresh failed:', reason)
+    drag(0, finger(PULL_ARM_PX + 10))
+    release()
+    expect(onRefresh).toHaveBeenCalledTimes(2)
+    await waitFor(() => expect(chip()?.className).toBe('app-ptr is-idle'))
+  })
+
+  it('a refresh that throws before it returns a promise ends the spinner all the same', async () => {
+    const reason = new Error('no loader')
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mountChip(() => { throw reason })
+    drag(0, finger(PULL_ARM_PX + 10))
+    release()
+    expect(chip()?.className).toBe('app-ptr is-refreshing')
+    await waitFor(() => expect(chip()?.className).toBe('app-ptr is-idle'))
+    expect(warn).toHaveBeenCalledWith('[pull-to-refresh] refresh failed:', reason)
   })
 
   it('a cancelled touch springs back without refreshing', () => {

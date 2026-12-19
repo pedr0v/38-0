@@ -54,6 +54,31 @@ it('keeps failed declines visible and reports errors', async () => {
   await screen.findByRole('alert')
   expect(screen.getByText('Liga do bairro')).toBeTruthy()
 })
+it('logs why the invitations failed to reload on focus, warns, and stops loading', async () => {
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+  try {
+    const reason = new Error('offline')
+    state.list.mockRejectedValue(reason)
+    render(<NotificationCenter {...props()} />)
+    expect(screen.getByText('Buscando convites…')).toBeTruthy()
+    await screen.findByRole('alert')
+    expect(warn).toHaveBeenCalledWith('[notifications] league invitations failed:', reason)
+    expect(screen.queryByText('Buscando convites…')).toBeNull()
+    state.list.mockResolvedValue([{ id: 'invite', leagueKey: 'ABCDEFGH', leagueName: 'Liga do bairro', createdAt: '2026-09-28' }])
+    fireEvent.focus(window)
+    await screen.findByText('Liga do bairro')
+    expect(screen.queryByRole('alert')).toBeNull()
+    const again = new Error('timeout')
+    state.list.mockRejectedValue(again)
+    fireEvent.focus(window)
+    await screen.findByRole('alert')
+    expect(state.list).toHaveBeenCalledTimes(3)
+    expect(warn).toHaveBeenLastCalledWith('[notifications] league invitations failed:', again)
+    expect(screen.getByText('Liga do bairro')).toBeTruthy()
+  } finally {
+    warn.mockRestore()
+  }
+})
 it('does not show web billing and installation announcements inside native apps', async () => {
   state.native = true
   render(<NotificationCenter {...props()} />)

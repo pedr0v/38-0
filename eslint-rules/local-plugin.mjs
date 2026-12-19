@@ -142,24 +142,41 @@ const importBoundary = {
 // A handler that only names nothing to do: .catch(noop), .catch(ignore).
 const NOOP = /^(?:noop|ignore|ignoreErrors?|swallow)$/i
 
-/** True when an expression only yields undefined: `undefined`, `void 0` or `void error`. */
-const isUndefined = node => (node.type === 'Identifier' && node.name === 'undefined')
-  || (node.type === 'UnaryExpression' && node.operator === 'void'
-    && (node.argument.type === 'Literal' || node.argument.type === 'Identifier'))
+// Type syntax that changes nothing at run time: `error as unknown`, `error!`, `error satisfies Error`, `<unknown>error`.
+const TYPE_ONLY = new Set(['TSAsExpression', 'TSNonNullExpression', 'TSSatisfiesExpression', 'TSTypeAssertion'])
+
+/** The expression under any type syntax around it: `(error as unknown)!` is `error` at run time. */
+const unwrap = node => (TYPE_ONLY.has(node.type) ? unwrap(node.expression) : node)
+
+/** True when an expression only yields undefined: `undefined`, `void 0`, `void error` or `void (error, 0)`. */
+const isUndefined = (expression) => {
+  const node = unwrap(expression)
+  return (node.type === 'Identifier' && node.name === 'undefined')
+    || (node.type === 'UnaryExpression' && node.operator === 'void' && isInert(node.argument))
+}
 
 /** True when an expression has no effect: `error`, `0`, `void error`. It only quiets an unused variable. */
-const isInert = node => node.type === 'Identifier' || node.type === 'Literal' || isUndefined(node)
-  || (node.type === 'SequenceExpression' && node.expressions.every(isInert))
+const isInert = (expression) => {
+  const node = unwrap(expression)
+  return node.type === 'Identifier' || node.type === 'Literal' || isUndefined(node)
+    || (node.type === 'SequenceExpression' && node.expressions.every(isInert))
+}
 
 /** True when an expression yields undefined and has no effect: `undefined`, `void 0`, `(error, undefined)`. */
-const yieldsNothing = node => isUndefined(node)
-  || (node.type === 'SequenceExpression' && node.expressions.every(isInert) && yieldsNothing(node.expressions.at(-1)))
+const yieldsNothing = (expression) => {
+  const node = unwrap(expression)
+  return isUndefined(node)
+    || (node.type === 'SequenceExpression' && node.expressions.every(isInert) && yieldsNothing(node.expressions.at(-1)))
+}
 
 /**
- * True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`. A
- * `continue` in a catch skips the failed item, so the loop drops the failure as quietly.
+ * True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`, or a block of
+ * those. A `continue` or a `break` in a catch skips the failed item or ends the loop as quietly as
+ * a `return` without a value ends the function.
  */
-const isNothing = statement => statement.type === 'EmptyStatement' || statement.type === 'ContinueStatement'
+const isNothing = statement => statement.type === 'EmptyStatement'
+  || statement.type === 'ContinueStatement' || statement.type === 'BreakStatement'
+  || (statement.type === 'BlockStatement' && statement.body.every(isNothing))
   || (statement.type === 'ExpressionStatement' && isInert(statement.expression))
   || (statement.type === 'ReturnStatement' && (!statement.argument || yieldsNothing(statement.argument)))
 

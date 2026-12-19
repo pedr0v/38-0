@@ -156,7 +156,10 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     'p.catch(error => (error, null))',
     "p.catch(error => (console.warn('p failed', error), undefined))",
     "for (const a of as) { try { a() } catch (error) { console.warn('a failed', error); continue } }",
-    'for (const a of as) { try { a() } catch { break } }',
+    "for (const a of as) { try { a() } catch (error) { console.warn('a failed', error); break } }",
+    // Type syntax around a value that is not inert keeps it a value.
+    'p.catch(error => (error, null as unknown))',
+    'p.catch(error => fallback(error) as unknown)',
   ].map(code => ({ code: `function f() { ${code} }` })),
   invalid: [
     'try { a() } catch {}',
@@ -177,6 +180,14 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     // Skipping the failed item drops the failure as quietly as an empty catch.
     'for (const a of as) { try { a() } catch { continue } }',
     'while (next()) { try { a() } catch (error) { void error; continue } }',
+    // Ending the loop drops the failure as quietly as a return without a value.
+    'for (const a of as) { try { a() } catch { break } }',
+    'outer: for (const a of as) { for (const b of a) { try { b() } catch { break outer } } }',
+    'for (const a of as) { try { a() } catch { { continue } } }',
+    // Type syntax changes nothing at run time.
+    'try { a() } catch (error) { error as unknown }',
+    'try { a() } catch (error) { return (error!, undefined) }',
+    'try { a() } catch (error) { void (error, 0) }',
     'p.catch(() => {})',
     'p.catch(function () {})',
     'p.catch(() => undefined)',
@@ -185,6 +196,12 @@ tester.run('local/no-silent-catch', rules['no-silent-catch'], {
     'p.catch(error => (error, undefined))',
     'p.catch(error => (error, void 0))',
     'p.then(onOk, error => (error, 0, undefined))',
+    'p.catch(error => (error as unknown, undefined))',
+    'p.catch(error => (error!, undefined))',
+    'p.catch(error => (error satisfies unknown, undefined))',
+    'p.catch(error => (<unknown>error, undefined))',
+    'p.catch(error => undefined as unknown)',
+    'p.catch(error => void (error, 0))',
     'p.catch(noop)',
     'p.then(onOk, () => {})',
     'p.then(onOk, () => undefined)',

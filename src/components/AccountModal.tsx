@@ -20,7 +20,7 @@ import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../na
 import { useNativeBackHandler } from '../nativeBack'
 import { nativeOffline } from '../network'
 import { failureMessage } from '../backendStatus'
-import { sendCodeFailureMessage, thrownSignInFailure, verifyCodeFailureMessage } from '../signInFailure'
+import { VERIFY_CODE_DEADLINE_MS, sendCodeFailureMessage, thrownSignInFailure, verifyCodeFailureMessage } from '../signInFailure'
 import {
   CAPTCHA_BRIDGE_READY_TIMEOUT_MS, captchaBridgeUrl, loadTurnstile, readCaptchaBridgeMessage, resetCaptchaBridge,
   turnstileSiteKey,
@@ -394,6 +394,9 @@ export function AccountModal({
   const activeUserIdRef = useRef(auth.userId)
   // `busy` only holds from the next render on, and two Enter can land before it.
   const verifyingRef = useRef(false)
+  // Sign-ins this drawer completed. A confirmation that sees it move since it started has been overtaken by
+  // another one (a late success during a retry), and its own outcome is dropped.
+  const signInsRef = useRef(0)
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
   const confirmedAction = useConfirmedAction(auth.userId)
@@ -717,14 +720,36 @@ export function AccountModal({
     verifyingRef.current = true
     void nativeImpact(ImpactStyle.Light)
     setBusy(true); setMsg(null)
-    const r = await auth.verifyEmailCode(email.trim(), code.trim()).catch(thrownSignInFailure)
+    const signIns = signInsRef.current
+    const overtaken = () => signInsRef.current !== signIns
+    const pending = auth.verifyEmailCode(email.trim(), code.trim()).catch(thrownSignInFailure)
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const deadline = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), VERIFY_CODE_DEADLINE_MS) })
+    const r = await Promise.race([pending, deadline])
+    clearTimeout(timer)
     verifyingRef.current = false
     setBusy(false)
-    if (r.ok) {
+    const completed = (late: { isNewAccount?: boolean }) => {
+      signInsRef.current += 1
       // is_new_account goes to PostHog only (3rd argument): the GA4 payload stays the same.
-      trackEvent('auth_completed', { surface: 'account_modal', method: 'email_code' }, { is_new_account: r.isNewAccount })
+      trackEvent('auth_completed', { surface: 'account_modal', method: 'email_code' }, { is_new_account: late.isNewAccount })
       void nativeNotify(NotificationType.Success)
     }
+    if (overtaken()) return
+    if (!r) {
+      trackEvent('auth_failed', { surface: 'account_modal', method: 'email_code', stage: 'verify_code', reason: 'timeout' })
+      void nativeNotify(NotificationType.Error)
+      setMsg(verifyCodeFailureMessage('timeout'))
+      // The code may have been spent by this request: a success that comes late still signs in, without the
+      // note above. A late refusal says nothing new.
+      void pending.then((late) => {
+        if (!late.ok || overtaken()) return
+        completed(late)
+        setMsg(null)
+      })
+      return
+    }
+    if (r.ok) completed(r)
     else {
       trackEvent('auth_failed', { surface: 'account_modal', method: 'email_code', stage: 'verify_code', reason: r.reason ?? 'other' })
       void nativeNotify(NotificationType.Error)

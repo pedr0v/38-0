@@ -5,7 +5,11 @@ import { failureMessage, isBackendUnavailableError } from './backendStatus'
 import { L } from './i18n'
 import { isStaleChunkLoadError } from './lazyScreen'
 
-export type SignInFailure = 'wrong_code' | 'rate_limit' | 'unavailable' | 'captcha' | 'other'
+export type SignInFailure = 'wrong_code' | 'rate_limit' | 'unavailable' | 'captcha' | 'timeout' | 'other'
+
+/** How long the drawer waits for the confirmation of a code before it lets the player try again. The request
+ *  goes on: a code is good once, so an answer that comes later may still have signed the player in. */
+export const VERIFY_CODE_DEADLINE_MS = 20_000
 
 // The codes of Supabase Auth (auth-js, lib/error-codes.ts). Auth answers otp_expired both to a wrong
 // code and to an expired one.
@@ -99,6 +103,13 @@ export function verifyCodeFailureMessage(reason: SignInFailure | undefined, caus
       'Muitas tentativas seguidas. Espere um pouco antes de tentar de novo.',
       'Too many attempts in a row. Wait a bit before you try again.',
       'Demasiados intentos seguidos. Espera un poco antes de intentar otra vez.',
+    )
+  }
+  if (reason === 'timeout') {
+    return L(
+      'Não deu para confirmar agora. Seu código pode estar certo. A conexão está demorando para responder. Tente de novo daqui a pouco.',
+      'Couldn\'t confirm it right now. Your code may be right. The connection is taking too long to answer. Try again in a moment.',
+      'No se pudo confirmar ahora. Tu código puede estar bien. La conexión está tardando en responder. Inténtalo de nuevo en un rato.',
     )
   }
   if (reason === 'unavailable') {

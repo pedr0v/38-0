@@ -611,7 +611,7 @@ export function createSimClient(options: SimClientOptions): SimClient {
     if (supabase) {
       await supabase.auth.stopAutoRefresh().catch(() => {})
       await supabase.removeAllChannels().catch(() => {})
-      supabase.realtime.disconnect()
+      void supabase.realtime.disconnect()
     }
   }
 

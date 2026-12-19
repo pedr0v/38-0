@@ -16,7 +16,7 @@ function media(query: string): MediaQueryList | null {
 
 function widthStore(query: string) {
   return {
-    subscribe(listener: () => void): () => void {
+    subscribe: (listener: () => void): (() => void) => {
       const list = media(query)
       if (!list || typeof list.addEventListener !== 'function') return () => {}
       list.addEventListener('change', listener)

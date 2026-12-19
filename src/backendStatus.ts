@@ -256,14 +256,23 @@ function probe(reason: string): Promise<boolean> {
  */
 function probeOrAbort(answer: Promise<boolean>, signal: AbortSignal | null | undefined): Promise<boolean> {
   if (!signal) return answer
-  if (signal.aborted) return Promise.reject(signal.reason)
-  return new Promise<boolean>((resolve, reject) => {
-    const onAbort = () => reject(signal.reason)
+  if (signal.aborted) return abortedBy(signal)
+  // Settled by adopting a promise, so a rejection keeps whatever reason it had.
+  return new Promise<boolean>((resolve) => {
+    const onAbort = () => resolve(abortedBy(signal))
     signal.addEventListener('abort', onAbort, { once: true })
-    void answer.then(
-      (ok) => { signal.removeEventListener('abort', onAbort); resolve(ok) },
-      (error: unknown) => { signal.removeEventListener('abort', onAbort); reject(error) },
-    )
+    const settle = () => {
+      signal.removeEventListener('abort', onAbort)
+      resolve(answer)
+    }
+    void answer.then(settle, settle)
+  })
+}
+
+/** Rejects with the signal's own reason, as fetch does, whatever the caller aborted with. */
+function abortedBy(signal: AbortSignal): Promise<never> {
+  return new Promise<never>(() => {
+    throw signal.reason
   })
 }
 

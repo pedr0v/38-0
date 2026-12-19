@@ -26,15 +26,7 @@
       "count": 4
     }
   },
-  "scripts/mp-refactor/room-load/sim-client.ts": {
-    "@typescript-eslint/no-floating-promises": {
-      "count": 1
-    }
-  },
   "src/App.tsx": {
-    "@typescript-eslint/await-thenable": {
-      "count": 1
-    },
     "local/import-boundary": {
       "count": 2
     },
@@ -79,11 +71,6 @@
       "count": 13
     }
   },
-  "src/backendStatus.ts": {
-    "@typescript-eslint/prefer-promise-reject-errors": {
-      "count": 3
-    }
-  },
   "src/billing.ts": {
     "@typescript-eslint/no-unsafe-argument": {
       "count": 7
@@ -116,9 +103,6 @@
     }
   },
   "src/catalogPools.ts": {
-    "@typescript-eslint/unbound-method": {
-      "count": 2
-    },
     "local/import-boundary": {
       "count": 1
     }
@@ -248,9 +232,6 @@
   "src/dailyLeaderboard.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 4
-    },
-    "@typescript-eslint/restrict-template-expressions": {
-      "count": 1
     }
   },
   "src/data/catalogAdmission.ts": {
@@ -364,9 +345,6 @@
   "src/mpRoomCreateRequest.ts": {
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
-    },
-    "@typescript-eslint/prefer-promise-reject-errors": {
-      "count": 2
     }
   },
   "src/multiplayer.ts": {
@@ -395,9 +373,6 @@
   "src/multiplayerClient.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
-    },
-    "@typescript-eslint/unbound-method": {
-      "count": 1
     },
     "local/import-boundary": {
       "count": 1
@@ -565,11 +540,6 @@
       "count": 2
     }
   },
-  "src/usePhoneLayout.ts": {
-    "@typescript-eslint/unbound-method": {
-      "count": 2
-    }
-  },
   "src/wooviBilling.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 3
@@ -616,16 +586,6 @@
   },
   "supabase/functions/woovi-status/index.ts": {
     "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    }
-  },
-  "tests/engineBundleDrift.test.ts": {
-    "preserve-caught-error": {
-      "count": 1
-    }
-  },
-  "tests/overallRanking.test.ts": {
-    "no-regex-spaces": {
       "count": 1
     }
   },

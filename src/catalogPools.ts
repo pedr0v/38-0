@@ -30,7 +30,7 @@ export function createCatalogPoolReader(loadRevision?: CatalogPoolLoader) {
   }
 
   return {
-    async loadCatalogPool(league: League, isCup: boolean, engineVersion: number, catalogRevision?: string): Promise<Squad[]> {
+    loadCatalogPool: async (league: League, isCup: boolean, engineVersion: number, catalogRevision?: string): Promise<Squad[]> => {
       if (isBundled(engineVersion, catalogRevision)) return loadPool(league, isCup, engineVersion)
       if (!loadRevision || catalogRevision === undefined) throw new CatalogPoolUnavailable()
       const key = revisionPoolKey(league, isCup, engineVersion, catalogRevision)
@@ -53,7 +53,7 @@ export function createCatalogPoolReader(loadRevision?: CatalogPoolLoader) {
       return request
     },
 
-    getCatalogPool(league: League, isCup: boolean, engineVersion: number, catalogRevision?: string): Squad[] {
+    getCatalogPool: (league: League, isCup: boolean, engineVersion: number, catalogRevision?: string): Squad[] => {
       if (isBundled(engineVersion, catalogRevision)) return getPool(league, isCup, engineVersion)
       if (catalogRevision === undefined) throw new CatalogPoolUnavailable()
       const pool = loaded.get(revisionPoolKey(league, isCup, engineVersion, catalogRevision))

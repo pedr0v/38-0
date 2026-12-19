@@ -261,7 +261,7 @@ const SCREEN_CODE: Record<Exclude<Screen, 'careerHub'>, readonly object[]> = {
 function screenCodeReady(screen: Screen, move: ShellMove): Promise<unknown> | null {
   if (move === 'none') return null
   if (screen === 'careerHub') return loadCareerRuntime().then(({ CareerHub }) => preloadLazy(CareerHub), () => {})
-  const pending = SCREEN_CODE[screen].map(preloadLazy).filter(Boolean)
+  const pending = SCREEN_CODE[screen].map(preloadLazy).filter((load) => load !== undefined)
   return pending.length ? Promise.all(pending) : null
 }
 

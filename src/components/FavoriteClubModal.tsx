@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { useAuth } from '../authContext'
 import { shouldPromptFavoriteClub } from '../favoriteClub'
 import { L } from '../i18n'
+import { usePageScrollLock } from '../pageScrollLock'
 import { ClubPicker } from './ClubPicker'
 
 // The one-time favorite club prompt for a registered player.
@@ -18,8 +19,10 @@ export function FavoriteClubModal() {
   // A skip closes the prompt at once. A failed skip RPC must not trap the player.
   const [skipped, setSkipped] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const open = !skipped && shouldPromptFavoriteClub(auth)
+  usePageScrollLock(open)
 
-  if (skipped || !shouldPromptFavoriteClub(auth)) return null
+  if (!open) return null
 
   const choose = async () => {
     if (!clubId || busy) return

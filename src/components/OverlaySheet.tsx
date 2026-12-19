@@ -12,6 +12,7 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { NATIVE_BACK_REQUEST } from '../native'
+import { lockPageScroll } from '../pageScrollLock'
 import { unwatchSheetFields, watchSheetFields } from '../sheetPageHold'
 import './OverlaySheet.css'
 
@@ -57,8 +58,6 @@ const DRAG_CLOSE_MAX_PX = 140
 // Sheets can stack (for example an offer above the account drawer). Only the newest open sheet
 // reacts to the keyboard and to the Android back button.
 const openSheets: symbol[] = []
-let scrollLocks = 0
-let savedBodyOverflow = ''
 
 // A browser gives every rendered node a client rect. jsdom has no layout and gives none, so the
 // rect filter applies only when some node has a rect.
@@ -138,11 +137,7 @@ export function OverlaySheet({
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     sheetIdRef.current = id
     openSheets.push(id)
-    if (scrollLocks === 0) {
-      savedBodyOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-    }
-    scrollLocks += 1
+    const releasePage = lockPageScroll()
     // Before the focus below: the first node of a sheet can be a text field.
     watchSheetFields()
     // The first focusable node takes the focus, or the one the content marks with
@@ -183,8 +178,7 @@ export function OverlaySheet({
       if (sheetIdRef.current === id) sheetIdRef.current = null
       // Before the body gets its overflow back: a held page restores the lock's own value.
       unwatchSheetFields()
-      scrollLocks = Math.max(0, scrollLocks - 1)
-      if (scrollLocks === 0) document.body.style.overflow = savedBodyOverflow
+      releasePage()
       // A click beside a popover may have put the focus on what was clicked: it stays there.
       const clickedBeside = clickedBesideRef.current
       clickedBesideRef.current = false

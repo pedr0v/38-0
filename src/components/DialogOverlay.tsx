@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react'
+import { usePageScrollLock } from '../pageScrollLock'
 
 const FOCUSABLE = [
   'button:not([disabled])',
@@ -38,6 +39,7 @@ export function DialogOverlay({
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
   const dialogId = useRef(Symbol('dialog-overlay'))
+  usePageScrollLock()
 
   useEffect(() => {
     closeRef.current = onClose

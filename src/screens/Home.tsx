@@ -97,6 +97,7 @@ import { freeDraftName } from '../practiceRun'
 import { HomeJogar } from './HomeJogar'
 import type { CareerCompetition, CareerCompetitionResult } from '../career/types'
 import { jogarStreak } from './jogarData'
+import { usePageScrollLock } from '../pageScrollLock'
 import type { DailyRematchRun, DailyReplayKind } from '../dailyReplayRun'
 import './Home.css'
 
@@ -587,6 +588,7 @@ export function Home({
     return () => window.removeEventListener(RECORDS_CHANGED, refresh)
   }, [auth.userId, language])
   const [mobileConfigOpen, setMobileConfigOpen] = useState(false)
+  usePageScrollLock(mobileConfigOpen)
   const [configFocus, setConfigFocus] = useState<'format' | 'formation' | 'role' | 'edition'>('format')
   const [configMoreOpen, setConfigMoreOpen] = useState(false)
   const configSheetRef = useRef<HTMLElement | null>(null)

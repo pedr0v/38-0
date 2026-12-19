@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type PointerEvent } from 'react'
 import { L } from '../../i18n'
 import { useNativeBackHandler } from '../../nativeBack'
 import { ImpactStyle, nativeImpact } from '../../nativeFeedback'
+import { usePageScrollLock } from '../../pageScrollLock'
 import { trackOnboardingStep } from '../../shellEvents'
 import './Onboarding.css'
 
@@ -103,6 +104,7 @@ export function OnboardingIntro({ onPlay, onSignIn, behind = false }: Props) {
   // The system back steps back through the slides; on the first one it does nothing (the flow has
   // no screen behind it).
   useNativeBackHandler(true, () => { if (slide > 0) go(slide - 1) })
+  usePageScrollLock()
 
   const play = (action: 'done' | 'skipped') => {
     trackOnboardingStep('slide', action, slide + 1)

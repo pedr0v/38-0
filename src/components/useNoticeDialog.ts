@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { lockPageScroll } from '../pageScrollLock'
 
 /**
  * Opens a club notice `<dialog>` as a modal while `open`, locks the page scroll under it and gives
@@ -11,10 +12,9 @@ export function useNoticeDialog(open: boolean) {
     const node = dialog.current
     if (!open || !node) return
     const previous = document.activeElement as HTMLElement | null
-    const overflow = document.body.style.overflow
     node.showModal()
-    document.body.style.overflow = 'hidden'
-    return () => { node.close(); document.body.style.overflow = overflow; previous?.focus() }
+    const releasePage = lockPageScroll()
+    return () => { node.close(); releasePage(); previous?.focus() }
   }, [open])
   return dialog
 }

@@ -20,7 +20,7 @@ import { canListPrivateMultiplayerRooms } from '../../supabase/functions/_shared
 import { canHostMultiplayerVisibility } from '../../supabase/functions/_shared/multiplayerPrivateRooms'
 import { multiplayerCreateUpsellSurface, privateRoomInviteCopy } from '../membershipCopy'
 import { App as CapacitorApp } from '@capacitor/app'
-import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
+import { Fragment, useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { Draft } from './Draft'
 import { LiveDraft } from './LiveDraft'
@@ -2493,7 +2493,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // (MultiplayerLobby.css), and a lock without the price promises none.
   const createLockReasonRef = useRef<HTMLSpanElement | null>(null)
   const weekendLeague = useWeekendLeague()
-  const initialMultiplayerPreferences = useRef(loadMultiplayerPreferences(auth.userId)).current
+  const [initialMultiplayerPreferences] = useState(() => loadMultiplayerPreferences(auth.userId))
   const [displayName, setDisplayName] = useState('')
   const [profileNameNextAt, setProfileNameNextAt] = useState<string | null>(null)
   const [visibility, setVisibility] = useState<MultiplayerVisibility>('public')
@@ -2948,6 +2948,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const selectedPlayerActionsUserKey = roomPlayerActionsSelection?.userKey ?? null
   const selectedChatAuthor = roomPlayerActionsSelection?.author ?? null
   const selectedChatReportMessage = roomPlayerActionsSelection?.reportMessage ?? null
+  // The challenge object is new at every render; its key, the account and the room's status say
+  // when the status is read again.
+  const fetchDailyStatus = useEffectEvent(() => fetchMultiplayerDailyStatus(dailyChallenge))
   useEffect(() => {
     let active = true
     if (!auth.isRegistered) {
@@ -2956,7 +2959,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       return () => { active = false }
     }
     setDailyStatusState('loading')
-    void fetchMultiplayerDailyStatus(dailyChallenge).then((result) => {
+    void fetchDailyStatus().then((result) => {
       if (!active) return
       setDailyStatus(result.status)
       setDailyStatusState(result.ok || result.error === 'cloud-disabled' ? 'ready' : 'error')
@@ -3388,12 +3391,15 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView?.({ block: 'start', behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
   }
   const confirmedRoomPlayers = players.filter((player) => player.draft_status === 'confirmed').length
-  const railRoundCount = useMemo(() => room && roomRotationFormat === 'league16'
-    ? Math.max(room.current_round, WEEKEND_FORMAT_ROUNDS.league16)
-    : room && isRoundRobinMultiplayerCompetition(room.competition) && confirmedRoomPlayers >= 2 && confirmedRoomPlayers % 2 === 0
-      ? Math.max(room.current_round, doubleRoundRobin(confirmedRoomPlayers).length)
-      : Math.max(1, (room?.current_round ?? 0) + (liveComplete && finalLiveRound ? 0 : 1)),
-  [room?.competition, room?.current_round, roomRotationFormat, confirmedRoomPlayers, liveComplete, finalLiveRound])
+  const railCompetition = room?.competition
+  const railCurrentRound = room?.current_round
+  const railRoundCount = useMemo(() => railCurrentRound !== undefined && roomRotationFormat === 'league16'
+    ? Math.max(railCurrentRound, WEEKEND_FORMAT_ROUNDS.league16)
+    : railCurrentRound !== undefined && railCompetition !== undefined && isRoundRobinMultiplayerCompetition(railCompetition) &&
+      confirmedRoomPlayers >= 2 && confirmedRoomPlayers % 2 === 0
+      ? Math.max(railCurrentRound, doubleRoundRobin(confirmedRoomPlayers).length)
+      : Math.max(1, (railCurrentRound ?? 0) + (liveComplete && finalLiveRound ? 0 : 1)),
+  [railCompetition, railCurrentRound, roomRotationFormat, confirmedRoomPlayers, liveComplete, finalLiveRound])
   const nextOpponent = nextMultiplayerOpponent(room, players, isSpectating ? undefined : me?.id, { revealKnockout: room?.status !== 'live' || liveComplete })
   const nextRoundFixtures = useMemo(
     () => multiplayerNextRoundFixtures(room, players, room?.status !== 'live' || liveComplete),
@@ -3482,11 +3488,14 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // What a player line is to the viewer, by the account that wrote it, whoever holds its seat row
   // now: the viewer's own, a line of an account the viewer muted, or a line of somebody else. The
   // chat hides a muted line, and only a line of somebody else counts as unread.
+  // The mutes live in storage, read when a line is weighed. The scope is new when the account
+  // changes or the viewer mutes or unmutes someone, so whatever weighs the lines weighs them again.
+  const muteScope = useMemo(() => ({ userId: auth.userId, revision: muteRevision }), [auth.userId, muteRevision])
   const chatLineStanding = useCallback((message: ChatTimelineMessage, atMs: number): 'own' | 'muted' | 'other' => {
     const author = chatLineAuthor(players, message)
     if (ownChatLine(author)) return 'own'
-    return author.userKey && isMuted(auth.userId, author.userKey, atMs) ? 'muted' : 'other'
-  }, [auth.userId, ownChatLine, players])
+    return author.userKey && isMuted(muteScope.userId, author.userKey, atMs) ? 'muted' : 'other'
+  }, [muteScope, ownChatLine, players])
   // The connection of the room keeps the appender of the render that opened it: the appender reads
   // the players and the mutes of now through this ref.
   const chatLineStandingRef = useRef(chatLineStanding)
@@ -3705,7 +3714,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // A mute is of an account: it hides the lines that account wrote, whoever holds their seat now.
   const chatTimeline = useMemo(
     () => fullChatTimeline.filter((message) => message.system || chatLineStanding(message, nowMs) !== 'muted'),
-    [chatLineStanding, fullChatTimeline, muteRevision, nowMs],
+    [chatLineStanding, fullChatTimeline, nowMs],
   )
 
   const saveProfileName = async () => {
@@ -4064,8 +4073,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     }
   }, [room?.id, room?.code, session?.playerId, session?.playerToken, liveDraftRoom]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const connectionSeated = connectionSession !== null
   useEffect(() => {
-    if (!connectionSession) return
+    if (!connectionSeated) return
     window.addEventListener('pointerdown', markPlayerActive)
     window.addEventListener('pointermove', markPlayerActive)
     window.addEventListener('keydown', markPlayerActive)
@@ -4076,16 +4086,42 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       window.removeEventListener('keydown', markPlayerActive)
       window.removeEventListener('scroll', markPlayerActive)
     }
-  }, [connectionSession?.playerId, connectionSession?.playerToken, markPlayerActive])
+  }, [connectionSeated, markPlayerActive])
 
+  // The connection of the room opens again only when the room or the seat changes. What it reads
+  // later (the seat it opens with, the account, how a draft abandonment is shown) is that of the
+  // latest render, never of the render that opened it.
+  const connectionRoomId = room?.id
+  const connectionRoomCode = room?.code
+  const connectionPlayerId = connectionSession?.playerId
+  const connectionPlayerToken = connectionSession?.playerToken
+  const readConnectionSession = useEffectEvent(() => connectionSession ?? undefined)
+  const recoverConnectionError = useEffectEvent(async (
+    roomId: string,
+    roomCode: string,
+    playerToken: string | null,
+    error: Error,
+    cancelled: () => boolean,
+  ) => {
+    if (isDraftAbandonmentError(error.message)) {
+      showDraftAbandonment(roomCode)
+      return
+    }
+    if (!isExpiredMultiplayerSessionError(error.message)) return
+    await recoverExpiredSeatRef.current(
+      { ownerId: auth.userId, roomCode, roomId, playerToken },
+      error.message,
+      cancelled,
+    )
+  })
   useEffect(() => {
-    if (!room) return
+    if (connectionRoomId === undefined || connectionRoomCode === undefined) return
     let cancelled = false
     let connection: Awaited<ReturnType<typeof connectMultiplayerRoom>> | null = null
     void connectMultiplayerRoom({
-      roomId: room.id,
-      code: room.code,
-      session: connectionSession ?? undefined,
+      roomId: connectionRoomId,
+      code: connectionRoomCode,
+      session: readConnectionSession(),
       getCachedSnapshot: () => snapshotRef.current,
       getIdleState: () => {
         const idleForMs = playerIdleForMs()
@@ -4099,25 +4135,16 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
         setCatalogReadBlockedRoomId(null)
         setSnapshot(next)
       },
-      onChat: (messages, incoming) => appendChatMessages(room.id, messages, incoming),
-      onChatHistory: (messages) => keepChatMessages(room.id, messages),
+      onChat: (messages, incoming) => appendChatMessages(connectionRoomId, messages, incoming),
+      onChatHistory: (messages) => keepChatMessages(connectionRoomId, messages),
       onError: async (error, requestClass) => {
         if (cancelled) return
         if (error.message === MULTIPLAYER_CATALOG_UNAVAILABLE) {
-          if (requestClass === 'get_room' || requestClass === 'heartbeat') setCatalogReadBlockedRoomId(room.id)
+          if (requestClass === 'get_room' || requestClass === 'heartbeat') setCatalogReadBlockedRoomId(connectionRoomId)
           return
         }
         if (requestClass !== 'heartbeat') return
-        if (isDraftAbandonmentError(error.message)) {
-          showDraftAbandonment(room.code)
-          return
-        }
-        if (!isExpiredMultiplayerSessionError(error.message)) return
-        await recoverExpiredSeatRef.current(
-          { ownerId: auth.userId, roomCode: room.code, roomId: room.id, playerToken: connectionSession?.playerToken ?? null },
-          error.message,
-          () => cancelled,
-        )
+        await recoverConnectionError(connectionRoomId, connectionRoomCode, connectionPlayerToken ?? null, error, () => cancelled)
       },
     }).then((nextConnection) => {
       if (cancelled) nextConnection.dispose()
@@ -4132,10 +4159,14 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       connection?.dispose()
     }
   }, [
-    room?.id,
-    room?.code,
-    connectionSession?.playerId,
-    connectionSession?.playerToken,
+    connectionRoomId,
+    connectionRoomCode,
+    connectionPlayerId,
+    connectionPlayerToken,
+    appendChatMessages,
+    keepChatMessages,
+    markPlayerActive,
+    playerIdleForMs,
   ])
 
   useEffect(() => {
@@ -5089,14 +5120,15 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // The toggle mirrors the room's host-owned speed setting, so it survives reloads and every seat
   // (host included) sees the speed the next round will actually use.
   const roomRoundSpeed = room?.settings?.roundSpeed
+  const roundSpeedRoomId = room?.id
   useEffect(() => {
     if (roomRoundSpeed === 'fast' || roomRoundSpeed === 'normal') {
       setLiveSpeed(roomRoundSpeed)
-    } else if (room) {
+    } else if (roundSpeedRoomId !== undefined) {
       // Rooms created before the host-owned setting keep the server's legacy fallback.
       setLiveSpeed('normal')
     }
-  }, [room?.id, roomRoundSpeed])
+  }, [roundSpeedRoomId, roomRoundSpeed])
 
   const markRoundReady = async (force = false): Promise<boolean> => {
     if (!room || !session || liveReady) return true

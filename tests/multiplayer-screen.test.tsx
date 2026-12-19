@@ -7059,6 +7059,40 @@ describe('Multiplayer screen', () => {
     expect(room.requests('admin_reset_name')).toEqual([])
   })
 
+  // The connection of the room is opened by an early render and lives through every later one. A
+  // mute the viewer makes after it opened still hides what that same connection delivers next, and
+  // neither the new snapshots nor the mute open the connection again.
+  it('hides a line delivered after a mute on the connection opened before it, and opens that connection once', async () => {
+    const lobby = reusedSeatLobby()
+    const room = renderChatHistoryRoom(lobby, [lineOfA(AUTHOR_A_KEY), lineOfB(OCCUPANT_B_KEY)])
+    const chat = await room.openChat()
+    await waitFor(() => expect(room.lines(chat)).toHaveLength(2))
+    expect(multiplayerMocks.connect).toHaveBeenCalledTimes(1)
+
+    // Each snapshot is a new room object with the same id, code and seat.
+    for (let minute = 1; minute <= 3; minute++) {
+      room.pushSnapshot({ ...lobby, room: { ...lobby.room, updated_at: `2026-07-02T10:0${minute}:00.000Z` } })
+    }
+
+    fireEvent.click(lineActions(room.line(chat, 'written by A before leaving'))!)
+    const sheet = await screen.findByRole('dialog', { name: 'Actions for Autora A' })
+    fireEvent.click(within(sheet).getByRole('button', { name: '1h' }))
+    expect(await within(sheet).findByText('Autora A was muted.')).toBeTruthy()
+    await waitFor(() => expect(room.lines(chat)).toEqual([['Ocupante B', 'written by B on the same row']]))
+
+    room.deliverLate([
+      chatLine('msg-a2', 'p2', 'Autora A', 'written by A after the mute', 3, AUTHOR_A_KEY),
+      chatLine('msg-b2', 'p2', 'Ocupante B', 'written by B after the mute', 4, OCCUPANT_B_KEY, true),
+    ])
+    await waitFor(() => expect(room.lines(chat)).toEqual([
+      ['Ocupante B', 'written by B on the same row'],
+      ['Ocupante B', 'written by B after the mute'],
+    ]))
+    expect(multiplayerMocks.connect).toHaveBeenCalledTimes(1)
+    expect(multiplayerMocks.watch).toHaveBeenCalledTimes(1)
+    expect(room.historyReads()).toBe(1)
+  })
+
   it('bans and resets the name of the holder of a seat row naming the seat and the account', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     try {

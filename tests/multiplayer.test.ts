@@ -2203,7 +2203,7 @@ describe('multiplayer rules', () => {
     expect(client).toContain('chatCursor?: MultiplayerChatCursor')
     expect(client).toContain('...(chatCursor ? { chatCursor } : {})')
     expect(client).toContain('handlers.onChat(messages, requestIncoming)')
-    expect(screen).toContain('onChat: (messages, incoming) => appendChatMessages(room.id, messages, incoming)')
+    expect(screen).toContain('onChat: (messages, incoming) => appendChatMessages(connectionRoomId, messages, incoming)')
   })
 
   it('returns only public-room summary fields consumed by the lobby board', () => {
@@ -3253,7 +3253,7 @@ describe('multiplayer rules', () => {
     expect(screen).not.toContain('window.setInterval(() => { void refresh() }')
     expect(screen).toContain('clientRequestId')
     expect(screen).toContain('clientMessageId: clientRequestId')
-    expect(screen).toContain('onChat: (messages, incoming) => appendChatMessages(room.id, messages, incoming)')
+    expect(screen).toContain('onChat: (messages, incoming) => appendChatMessages(connectionRoomId, messages, incoming)')
     expect(screen).toContain("onTraceReroll={() => draftSyncRef.current?.record(['r'])}")
     expect(screen).toContain("onTracePick={(playerIndex, slotIndex) => draftSyncRef.current?.record(['p', playerIndex, slotIndex])}")
     expect(screen).toContain('const draftOps = draftSyncRef.current?.operations() ?? []')

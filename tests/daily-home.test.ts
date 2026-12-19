@@ -173,7 +173,9 @@ describe('Daily Home snapshot', () => {
   })
 
   it('keeps an older snapshot without the new keys readable', async () => {
-    const { month_champion: _month, club_top: _clubs, ...older } = response()
+    const older: Record<string, unknown> = response()
+    delete older.month_champion
+    delete older.club_top
     const rpc = vi.fn(async () => ({ data: older, error: null }))
     mockedGetSupabase.mockResolvedValue({ rpc } as never)
     const snapshot = await loadDailyHomeSnapshot(USER_ID, DAY_KEY)

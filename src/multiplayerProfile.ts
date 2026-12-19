@@ -1,16 +1,7 @@
 import { getSupabase } from './lib/supabase'
 import { highestMilestoneAwards, milestoneSourceSeasonNumber } from './milestoneFrames'
 
-const MULTIPLAYER_PROFILE_THEME_KEYS = [
-  'classic',
-  'stadium',
-  'midnight',
-  'gold',
-  'neon',
-  'aurora',
-] as const
-
-export type MultiplayerProfileTheme = (typeof MULTIPLAYER_PROFILE_THEME_KEYS)[number]
+export type MultiplayerProfileTheme = 'classic' | 'stadium' | 'midnight' | 'gold' | 'neon' | 'aurora'
 
 export interface MultiplayerProfileThemeMeta {
   key: MultiplayerProfileTheme

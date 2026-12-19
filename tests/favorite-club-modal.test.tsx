@@ -5,8 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
   auth: {} as Record<string, unknown>,
-  setFavoriteClub: vi.fn(async (_clubId: string | null) => ({ ok: true })),
-  rpc: vi.fn(async (_name: string, _args: unknown) => ({ data: true, error: null as { message: string } | null })),
+  setFavoriteClub: vi.fn<(clubId: string | null) => Promise<{ ok: boolean }>>(async () => ({ ok: true })),
+  rpc: vi.fn<(name: string, args: unknown) => Promise<{ data: boolean; error: { message: string } | null }>>(async () => ({ data: true, error: null })),
 }))
 vi.mock('../src/i18n', () => ({ L: (pt: string) => pt }))
 vi.mock('../src/authContext', () => ({ useAuth: () => mocks.auth }))

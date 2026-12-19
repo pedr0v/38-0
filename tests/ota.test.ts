@@ -10,7 +10,7 @@ const updaterMocks = vi.hoisted(() => ({
   reset: vi.fn(async () => {}),
   getLatest: vi.fn(),
   download: vi.fn(),
-  addListener: vi.fn(async (_event: string, _listener: (state: { bundle: { id: string; version: string } }) => void) => ({ remove: vi.fn() })),
+  addListener: vi.fn<(event: string, listener: (state: { bundle: { id: string; version: string } }) => void) => Promise<{ remove: () => void }>>(async () => ({ remove: vi.fn() })),
 }))
 
 vi.mock('../src/native', () => ({

@@ -187,7 +187,9 @@ export async function deliverAccountDeletions(deps: RoomDeletionDeps): Promise<R
       ...(unreadable > 0 ? { unreadable } : {}),
     })
   } finally {
-    const closing = db.close().catch(() => {})
+    const closing = db.close().catch((error: unknown) => {
+      console.warn(JSON.stringify({ evt: 'mp-api-db-close-error', error: error instanceof Error ? error.name : 'unknown' }))
+    })
     if (deps.waitUntil) deps.waitUntil(closing)
     else await closing
   }

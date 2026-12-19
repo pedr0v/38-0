@@ -144,8 +144,9 @@ export async function handleReadRoute(
     try {
       const hit = await cache.match(key)
       if (hit) return cachedJson(request, env, await hit.text(), 'hit')
-    } catch {
+    } catch (error) {
       // A cache failure is a miss.
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-read-error', route: 'rankings', error: error instanceof Error ? error.name : 'unknown' }))
     }
   }
 
@@ -156,7 +157,8 @@ export async function handleReadRoute(
       return JSON.stringify(pageBody(query.board, season, query.page, rows, now))
     })
     inflight.set(key, load)
-    const settled = load.finally(() => inflight.delete(key)).catch(() => {})
+    // The request that awaits the load logs its failure. This only waits for it to settle.
+    const settled = Promise.allSettled([load]).then(() => { inflight.delete(key) })
     if (deps.waitUntil) deps.waitUntil(settled)
   }
   let body: string
@@ -170,7 +172,9 @@ export async function handleReadRoute(
     const stored = new Response(body, {
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${SEASON_PAGE_MAX_AGE_S}` },
     })
-    const write = cache.put(key, stored).catch(() => {})
+    const write = cache.put(key, stored).catch((error: unknown) => {
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-write-error', route: 'rankings', error: error instanceof Error ? error.name : 'unknown' }))
+    })
     if (deps.waitUntil) deps.waitUntil(write)
     else await write
   }

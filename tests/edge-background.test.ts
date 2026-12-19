@@ -41,8 +41,17 @@ describe('keepAlive', () => {
   })
 
   it.each(NO_RUNTIME)('does not throw when %s', (_name, install) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
     install()
     expect(() => keepAlive(Promise.resolve())).not.toThrow()
+  })
+
+  it('logs a fixed reason when the runtime refuses the task', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    NO_RUNTIME[2][1]()
+    keepAlive(Promise.resolve())
+    // The name of the error only: its message is the runtime's, not ours.
+    expect(warn.mock.calls).toEqual([['[background] waitUntil refused the task', 'Error']])
   })
 })
 
@@ -101,11 +110,14 @@ describe('runInBackground (analytics tasks)', () => {
     expect(warn.mock.calls).toEqual([['[posthog] background task failed', 'TypeError']])
   })
 
-  it.each(NO_RUNTIME)('still swallows a failed task when %s', async (_name, install) => {
+  it.each(NO_RUNTIME)('still swallows a failed task when %s', async (name, install) => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     install()
     expect(() => runInBackground(Promise.reject('not an error'))).not.toThrow()
-    await vi.waitFor(() => expect(warn.mock.calls).toEqual([['[posthog] background task failed', 'unknown-error']]))
+    const refused = name === 'waitUntil throws' ? [['[background] waitUntil refused the task', 'Error']] : []
+    await vi.waitFor(() =>
+      expect(warn.mock.calls).toEqual([...refused, ['[posthog] background task failed', 'unknown-error']]),
+    )
   })
 })
 

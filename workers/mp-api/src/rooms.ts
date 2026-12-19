@@ -96,7 +96,7 @@ export async function smallBody(request: Request, max: number = ROOM_TICKET_BODY
     if (done) break
     size += value.byteLength
     if (size > max) {
-      await reader.cancel().catch(() => {})
+      await reader.cancel().catch(() => console.warn(JSON.stringify({ evt: 'mp-api-body-cancel-error' })))
       throw new BadBody()
     }
     chunks.push(value)

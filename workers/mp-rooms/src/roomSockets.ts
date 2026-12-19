@@ -691,8 +691,9 @@ export class RoomSocketHub {
     try {
       const timeout = new Promise<null>((done) => { timer = setTimeout(() => done(null), ROOM_AUTH_ADMIT_TIMEOUT_MS) })
       answer = await Promise.race([this.#deps.subscribeReport(room.id, userId), timeout])
-    } catch {
+    } catch (error) {
       // A missing or failed writer is not proof the account is alive or deleted.
+      this.#deps.log({ level: 'warn', message: 'report-auth-check-failed', data: { error: error instanceof Error ? error.name : 'unknown' } })
     } finally {
       if (timer !== undefined) clearTimeout(timer)
     }
@@ -822,6 +823,7 @@ export class RoomSocketHub {
       socket.attach(value)
     } catch {
       // The socket is already gone; its close event (or the sweep) finishes it.
+      this.#deps.log({ level: 'info', message: 'socket-attach-failed', data: {} })
     }
   }
 
@@ -830,6 +832,7 @@ export class RoomSocketHub {
       socket.send(frame)
     } catch {
       // A socket that closed meanwhile; its close event follows.
+      this.#deps.log({ level: 'info', message: 'socket-send-failed', data: {} })
     }
   }
 
@@ -843,6 +846,7 @@ export class RoomSocketHub {
       socket.close(code, reason)
     } catch {
       // Already closed.
+      this.#deps.log({ level: 'info', message: 'socket-close-failed', data: { code } })
     }
   }
 }

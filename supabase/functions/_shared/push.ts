@@ -307,15 +307,18 @@ function jsonFromSecret(value: string | undefined): Record<string, unknown> | nu
   const raw = value?.trim()
   if (!raw) return null
   for (const candidate of [raw, base64Decode(raw)]) {
-    if (!candidate) continue
-    try {
-      const parsed = JSON.parse(candidate)
-      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Record<string, unknown>
-    } catch {
-      // try the next form
-    }
+    const parsed = candidate ? jsonOrNull(candidate) : null
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed as Record<string, unknown>
   }
   return null
+}
+
+function jsonOrNull(text: string): unknown {
+  try {
+    return JSON.parse(text)
+  } catch {
+    return null
+  }
 }
 
 /**

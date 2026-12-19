@@ -414,8 +414,11 @@ Deno.serve(async (req) => {
           // Re-query current provider state so a delayed active payload cannot resurrect a canceled
           // subscription even before the database event-order guard runs.
           let current = sub
-          try { current = await stripe.subscriptions.retrieve(sub.id) }
-          catch { /* use the signed event payload if the provider no longer returns the object */ }
+          try {
+            current = await stripe.subscriptions.retrieve(sub.id)
+          } catch (error) {
+            console.warn('[stripe-webhook] subscription not re-read; the signed event payload applies', sub.id, error instanceof Error ? error.name : 'unknown')
+          }
           // A subscription a paid Black Friday offer replaced (0188): its last events say nothing about
           // the membership, which the offer's own subscription now carries. Audit row only.
           if (stripeSubscriptionReplaced(sub) || stripeSubscriptionReplaced(current)) {

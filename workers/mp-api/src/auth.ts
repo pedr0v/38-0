@@ -136,8 +136,9 @@ async function importKeys(body: unknown): Promise<Map<string, CryptoKey>> {
         ['verify'],
       )
       keys.set(jwk.kid, key)
-    } catch {
+    } catch (error) {
       // A malformed key is skipped; the others still load.
+      console.warn(JSON.stringify({ evt: 'mp-api-jwk-skipped', kid: jwk.kid, error: error instanceof Error ? error.name : 'unknown' }))
     }
   }
   return keys

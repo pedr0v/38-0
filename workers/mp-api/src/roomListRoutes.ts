@@ -105,17 +105,19 @@ export async function handleRoomList(request: Request, env: Env, deps: ReadDeps,
     try {
       const hit = await cache.match(key)
       if (hit) return cachedJson(request, env, await hit.text(), 'hit')
-    } catch {
+    } catch (error) {
       // A cache failure is a miss.
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-read-error', route: 'room-list', error: error instanceof Error ? error.name : 'unknown' }))
     }
   }
   let load = inflight
   if (!load) {
     load = withDb(env, deps, async (db) => JSON.stringify({ ok: true, ...await readPublicRoomList(db.sql), generatedAt: new Date(now).toISOString() }))
     inflight = load
-    const settled = load.finally(() => {
+    // The request that awaits the load logs its failure. This only waits for it to settle.
+    const settled = Promise.allSettled([load]).then(() => {
       if (inflight === load) inflight = null
-    }).catch(() => {})
+    })
     if (deps.waitUntil) deps.waitUntil(settled)
   }
   let body: string
@@ -129,7 +131,9 @@ export async function handleRoomList(request: Request, env: Env, deps: ReadDeps,
     const stored = new Response(body, {
       headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': `public, max-age=${ROOM_PUBLIC_LIST_MAX_AGE_S}` },
     })
-    const write = cache.put(key, stored).catch(() => {})
+    const write = cache.put(key, stored).catch((error: unknown) => {
+      console.warn(JSON.stringify({ evt: 'mp-api-cache-write-error', route: 'room-list', error: error instanceof Error ? error.name : 'unknown' }))
+    })
     if (deps.waitUntil) deps.waitUntil(write)
     else await write
   }

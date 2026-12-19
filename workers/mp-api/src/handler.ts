@@ -102,8 +102,9 @@ export async function handleRequest(request: Request, env: Env, deps: HandlerDep
   console.log(JSON.stringify({ evt: 'mp-api-request', route: name, method: request.method, status: response.status, latency_ms: latencyMs }))
   try {
     env.METRICS?.writeDataPoint({ blobs: [name, request.method, String(response.status)], doubles: [latencyMs], indexes: [name] })
-  } catch {
+  } catch (error) {
     // Metrics never fail a request.
+    console.warn(JSON.stringify({ evt: 'mp-api-metrics-error', route: name, error: error instanceof Error ? error.name : 'unknown' }))
   }
   return response
 }

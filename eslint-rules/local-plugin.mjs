@@ -151,10 +151,17 @@ const isUndefined = node => (node.type === 'Identifier' && node.name === 'undefi
 const isInert = node => node.type === 'Identifier' || node.type === 'Literal' || isUndefined(node)
   || (node.type === 'SequenceExpression' && node.expressions.every(isInert))
 
-/** True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`. */
-const isNothing = statement => statement.type === 'EmptyStatement'
+/** True when an expression yields undefined and has no effect: `undefined`, `void 0`, `(error, undefined)`. */
+const yieldsNothing = node => isUndefined(node)
+  || (node.type === 'SequenceExpression' && node.expressions.every(isInert) && yieldsNothing(node.expressions.at(-1)))
+
+/**
+ * True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`. A
+ * `continue` in a catch skips the failed item, so the loop drops the failure as quietly.
+ */
+const isNothing = statement => statement.type === 'EmptyStatement' || statement.type === 'ContinueStatement'
   || (statement.type === 'ExpressionStatement' && isInert(statement.expression))
-  || (statement.type === 'ReturnStatement' && (!statement.argument || isUndefined(statement.argument)))
+  || (statement.type === 'ReturnStatement' && (!statement.argument || yieldsNothing(statement.argument)))
 
 /**
  * True when a catch body or handler does nothing with the failure. A body that only holds a
@@ -166,10 +173,10 @@ const isNothing = statement => statement.type === 'EmptyStatement'
  */
 function doesNothing(body) {
   if (body.type === 'BlockStatement') return body.body.every(isNothing)
-  return isUndefined(body)
+  return yieldsNothing(body)
 }
 
-/** True when a rejection handler does nothing: `noop`, `() => {}`, `function () {}`, `() => undefined`. */
+/** True when a rejection handler does nothing: `noop`, `() => {}`, `function () {}`, `() => undefined`, `e => (e, undefined)`. */
 function isSilentHandler(handler) {
   if (handler?.type === 'Identifier') return NOOP.test(handler.name)
   return (handler?.type === 'ArrowFunctionExpression' || handler?.type === 'FunctionExpression') && doesNothing(handler.body)

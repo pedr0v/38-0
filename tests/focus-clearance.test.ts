@@ -211,6 +211,25 @@ describe('clearFocusedControl with the ring drawn around the control', () => {
     expect(clearance).toBe(ownClearance)
   })
 
+  // A control that draws its own ring inside a box that draws one too (a `:focus-within` card around
+  // it) shows its focus with its own: the card's ring, 40px out, would scroll the sheet by that much.
+  it('measures a field that draws its own ring, not a box around it that draws one too', () => {
+    const sheet = buildSheet()
+    placeButton(sheet, 8, 130)
+    const field = ringOnField(sheet, 8)
+    const card = document.createElement('div')
+    field.replaceWith(card)
+    card.append(field)
+    withRing(card as HTMLButtonElement)
+    card.getBoundingClientRect = () => {
+      const box = field.getBoundingClientRect()
+      return rect(box.top - 40, box.bottom + 40)
+    }
+    field.focus()
+    clearFocusedControl(field)
+    expect(field.getBoundingClientRect().top).toBe(HEAD.bottom + FOCUS_CLEARANCE_GAP)
+  })
+
   // A `:focus-within` ring on the scroll area or on the sheet frames the whole sheet, not the field:
   // the search stops below the scroll area, and the field that draws no ring is measured itself.
   it.each([

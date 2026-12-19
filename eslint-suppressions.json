@@ -1,4 +1,19 @@
 {
+  "functions/_document-head.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "functions/_share-document.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "functions/ingest/[[path]].ts": {
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
   "scripts/mp-refactor/engine-cpu-bench.ts": {
     "@typescript-eslint/no-unsafe-argument": {
       "count": 8
@@ -24,6 +39,9 @@
   "src/App.tsx": {
     "@typescript-eslint/await-thenable": {
       "count": 1
+    },
+    "local/import-boundary": {
+      "count": 2
     },
     "react-hooks/exhaustive-deps": {
       "count": 1
@@ -84,6 +102,11 @@
       "count": 1
     }
   },
+  "src/career/appActions.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
   "src/career/fixtures.ts": {
     "@typescript-eslint/no-unsafe-argument": {
       "count": 2
@@ -100,6 +123,14 @@
   "src/catalogPools.ts": {
     "@typescript-eslint/unbound-method": {
       "count": 2
+    },
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "src/clubIdentity.ts": {
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "src/clubProfile.ts": {
@@ -201,6 +232,11 @@
       "count": 1
     }
   },
+  "src/components/WooviPixCheckout.tsx": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
   "src/components/appShell/pullGesture.ts": {
     "@typescript-eslint/no-misused-promises": {
       "count": 4
@@ -235,11 +271,19 @@
       "count": 1
     }
   },
+  "src/data/catalogAdmission.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
   "src/data/squads.ts": {
     "@typescript-eslint/only-throw-error": {
       "count": 1
     },
     "@typescript-eslint/switch-exhaustiveness-check": {
+      "count": 1
+    },
+    "local/import-boundary": {
       "count": 1
     }
   },
@@ -286,9 +330,19 @@
       "count": 1
     }
   },
+  "src/engine/positionCatalog.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
   "src/friends.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
+    }
+  },
+  "src/gameFlow.ts": {
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "src/leagueInvites.ts": {
@@ -341,11 +395,24 @@
   "src/multiplayer.ts": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
+    },
+    "local/import-boundary": {
+      "count": 2
     }
   },
   "src/multiplayerAchievements.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
+    }
+  },
+  "src/multiplayerAnalytics.ts": {
+    "local/import-boundary": {
+      "count": 2
+    }
+  },
+  "src/multiplayerCatalog.ts": {
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "src/multiplayerClient.ts": {
@@ -354,10 +421,16 @@
     },
     "@typescript-eslint/unbound-method": {
       "count": 1
+    },
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "src/multiplayerDaily.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "local/import-boundary": {
       "count": 1
     }
   },
@@ -393,6 +466,11 @@
       "count": 1
     }
   },
+  "src/multiplayerPresentation.ts": {
+    "local/import-boundary": {
+      "count": 2
+    }
+  },
   "src/multiplayerProfile.ts": {
     "@typescript-eslint/no-base-to-string": {
       "count": 5
@@ -406,6 +484,11 @@
   },
   "src/multiplayerSeries.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/nameFilter.ts": {
+    "local/import-boundary": {
       "count": 1
     }
   },
@@ -435,11 +518,19 @@
   "src/persistence.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 3
+    },
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "src/posthogEvents.ts": {
     "@typescript-eslint/no-unsafe-return": {
       "count": 3
+    }
+  },
+  "src/profanity.ts": {
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "src/publicMemberCount.ts": {
@@ -476,6 +567,9 @@
     }
   },
   "src/screens/Multiplayer.tsx": {
+    "local/import-boundary": {
+      "count": 2
+    },
     "react-hooks/exhaustive-deps": {
       "count": 6
     },
@@ -495,6 +589,9 @@
     }
   },
   "src/screens/Season.tsx": {
+    "local/import-boundary": {
+      "count": 1
+    },
     "react-hooks/exhaustive-deps": {
       "count": 1
     }
@@ -522,6 +619,11 @@
       "count": 1
     }
   },
+  "supabase/functions/_shared/background.ts": {
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
   "supabase/functions/_shared/clubIdentity.ts": {
     "no-control-regex": {
       "count": 1
@@ -532,8 +634,23 @@
       "count": 1
     }
   },
+  "supabase/functions/_shared/memberTrial.ts": {
+    "local/no-silent-catch": {
+      "count": 2
+    }
+  },
   "supabase/functions/_shared/multiplayerLiveDraft.ts": {
     "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "supabase/functions/_shared/push.ts": {
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "supabase/functions/_shared/resendWebhook.ts": {
+    "local/no-silent-catch": {
       "count": 1
     }
   },
@@ -556,7 +673,15 @@
     }
   },
   "supabase/functions/multiplayer-room/index.ts": {
+    "local/import-boundary": {
+      "count": 1
+    },
     "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "supabase/functions/stripe-webhook/index.ts": {
+    "local/no-silent-catch": {
       "count": 1
     }
   },
@@ -605,17 +730,91 @@
       "count": 4
     }
   },
+  "workers/mp-api/src/auth.ts": {
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/db.ts": {
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/handler.ts": {
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/probe.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/rankings.ts": {
+    "local/no-silent-catch": {
+      "count": 3
+    }
+  },
+  "workers/mp-api/src/roomChat.ts": {
+    "local/import-boundary": {
+      "count": 2
+    }
+  },
+  "workers/mp-api/src/roomCreate.ts": {
+    "local/import-boundary": {
+      "count": 4
+    }
+  },
   "workers/mp-api/src/roomDeletions.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
     },
     "@typescript-eslint/no-unsafe-return": {
       "count": 1
+    },
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/roomEffects.ts": {
+    "local/import-boundary": {
+      "count": 1
+    },
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/roomGifts.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/roomListRoutes.ts": {
+    "local/no-silent-catch": {
+      "count": 3
+    }
+  },
+  "workers/mp-api/src/roomLists.ts": {
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "workers/mp-api/src/roomNameReset.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
+    },
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/roomSettlement.ts": {
+    "local/import-boundary": {
+      "count": 5
+    }
+  },
+  "workers/mp-api/src/roomTicketClaims.ts": {
+    "local/import-boundary": {
+      "count": 2
     }
   },
   "workers/mp-api/src/rooms.ts": {
@@ -627,11 +826,34 @@
     },
     "@typescript-eslint/no-unsafe-member-access": {
       "count": 1
+    },
+    "local/no-silent-catch": {
+      "count": 1
+    }
+  },
+  "workers/mp-api/src/seasonRanking.ts": {
+    "local/import-boundary": {
+      "count": 2
+    }
+  },
+  "workers/mp-rooms/src/roomDeps.ts": {
+    "local/import-boundary": {
+      "count": 1
     }
   },
   "workers/mp-rooms/src/roomOutbox.ts": {
     "@typescript-eslint/no-base-to-string": {
       "count": 1
+    }
+  },
+  "workers/mp-rooms/src/roomPools.ts": {
+    "local/import-boundary": {
+      "count": 1
+    }
+  },
+  "workers/mp-rooms/src/roomSockets.ts": {
+    "local/no-silent-catch": {
+      "count": 4
     }
   }
 }

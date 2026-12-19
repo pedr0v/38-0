@@ -24,7 +24,10 @@ Issues, pull requests, commits, reviews and replies are written in English.
    migration of its own with the line
    `-- contract: expand=<the expand migration>.sql unused-since=#<the pull request in production that stopped using it>`
    as a comment line of its own, outside any `DO` block or function body.
-   `npm run db:verify` refuses a contraction without it. The migrations listed in
+   `npm run db:verify` refuses a contraction without it. A function renamed and
+   then created again under its old name with the same arguments, later in the
+   same migration, keeps its callers working and is not a contraction. The
+   migrations listed in
    `scripts/migration-contraction-baseline.json` predate the rule; never add to
    that list.
 6. Say in the pull request what changed and which commands you ran, with their

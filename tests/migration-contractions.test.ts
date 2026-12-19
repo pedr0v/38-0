@@ -75,6 +75,49 @@ describe('contractions', () => {
     ].join('\n'))).toEqual([])
   })
 
+  it('lets a function be renamed and wrapped by a new one with the old name and arguments', () => {
+    const wrap = 'create or replace function public.claim(p_room uuid, p_seat int4) returns integer language sql as $$ select 1 $$;'
+    expect(kinds([
+      'alter function public.claim(uuid, integer) rename to claim_impl;',
+      wrap,
+    ].join('\n'))).toEqual([])
+    expect(kinds(`alter function public.claim(uuid, int) rename to claim_impl; ${wrap}`)).toEqual([])
+    // The pattern of 0101 and 0105: the rename is guarded in a DO block, the wrapper comes after it.
+    expect(kinds([
+      'do $$',
+      'begin',
+      '  if to_regprocedure(\'public.claim(uuid, integer)\') is not null then',
+      '    alter function public.claim(uuid, integer)',
+      '      rename to claim_impl;',
+      '  end if;',
+      'end;',
+      '$$;',
+      wrap,
+    ].join('\n'))).toEqual([])
+    const previousReturns = new Map([['claim(uuid,integer)', 'integer']])
+    expect(findContractions(`alter function public.claim(uuid, integer) rename to claim_impl;\n${wrap}`, { previousReturns })).toEqual([])
+    expect(findContractions(`alter function public.claim(uuid, integer) rename to claim_impl;\n${wrap}`, {
+      previousReturns: new Map([['claim(uuid,integer)', 'table(points bigint)']]),
+    })).toEqual([{ kind: 'change the return type of function', object: 'claim(uuid, integer)', line: 1 }])
+  })
+
+  it('still counts a rename the migration does not wrap with the same arguments', () => {
+    const rename = 'alter function public.claim(uuid, integer) rename to claim_impl;'
+    expect(kinds(rename)).toEqual(['rename function claim'])
+    expect(kinds(`${rename}\ncreate function public.claim(p_room uuid) returns integer language sql as $$ select 1 $$;`))
+      .toEqual(['rename function claim'])
+    expect(kinds(`${rename}\ncreate function public.claim_v2(p_room uuid, p_seat integer) returns integer language sql as $$ select 1 $$;`))
+      .toEqual(['rename function claim'])
+    // A function created before the rename is the one renamed away.
+    expect(kinds(`create or replace function public.claim(p_room uuid, p_seat integer) returns integer language sql as $$ select 1 $$; ${rename}`))
+      .toEqual(['rename function claim'])
+    // Without an argument list the renamed signature is unknown.
+    expect(kinds('alter function public.claim rename to claim_impl;\ncreate function public.claim() returns integer language sql as $$ select 1 $$;'))
+      .toEqual(['rename function claim'])
+    expect(kinds('alter function public.claim(uuid, integer) set schema private;\ncreate function public.claim(a uuid, b integer) returns integer language sql as $$ select 1 $$;'))
+      .toEqual(['move function claim'])
+  })
+
   it('reads nothing as a contraction that keeps the old shape working', () => {
     expect(kinds([
       'alter table public.profiles add column display_name text;',
@@ -152,6 +195,9 @@ describe('contractions', () => {
     expect(kinds('alter table "public"."Profiles" drop column "Nick";')).toEqual(['drop column profiles.nick'])
     expect(kinds('alter table "public".profiles drop column nick;')).toEqual(['drop column profiles.nick'])
     expect(kinds('create table "public"."Foo" (id int);\ndrop table "public"."Foo";')).toEqual([])
+    // A doubled quote is one quote of the name, not its end, and a ; in a name ends no statement.
+    expect(kinds('drop table "public"."a""b";')).toEqual(['drop table a_b'])
+    expect(kinds('drop table "a"";drop table b";')).toEqual(['drop table a__drop_table_b'])
     expect(findContractions('select 1;\nalter table "public"."Profiles"\n  drop column "Nick";')).toEqual([
       { kind: 'drop column', object: 'profiles.nick', line: 2 },
     ])

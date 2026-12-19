@@ -76,8 +76,12 @@ function scan(sql, { plpgsql, lineComments }) {
         else cursor += 1
       }
       // A quoted identifier stays, unquoted and without padding, so "public"."Profiles" still
-      // reads as public.profiles. It holds no newline, so line numbers still match.
-      out += quote === '"' ? sql.slice(index + 1, cursor - 1).replaceAll('""', '"').toLowerCase() : blank(sql.slice(index, cursor))
+      // reads as public.profiles. Each character of the name that is not a letter, a digit, _ or $
+      // becomes _, so a ; or a space in it does not end the statement. Newlines stay, so line
+      // numbers still match.
+      out += quote === '"'
+        ? sql.slice(index + 1, cursor - 1).replaceAll('""', '"').toLowerCase().replace(/[^\w$\n]/g, '_')
+        : blank(sql.slice(index, cursor))
       index = cursor
     } else if (plpgsql && !/[\w$]/.test(sql[index - 1] ?? '') && (match = PLPGSQL_BREAK.exec(rest))) {
       out += separator(match[0])
@@ -107,7 +111,8 @@ function topLevelParts(text) {
   return parts.filter(Boolean)
 }
 
-// The statements of the migration with the line each starts on, lowercased, whitespace collapsed.
+// The statements of the migration, in order, with the line each starts on, lowercased, whitespace
+// collapsed.
 function statements(sql) {
   const code = sqlCode(sql)
   const result = []
@@ -119,7 +124,7 @@ function statements(sql) {
       if (text) {
         const lead = raw.length - raw.trimStart().length
         const line = code.slice(0, start + lead).split('\n').length
-        result.push({ text, line })
+        result.push({ text, line, index: result.length })
       }
       start = index + 1
     }
@@ -195,11 +200,12 @@ function keepsReturnShape(before, after) {
   return topLevelParts(old[2]).every((column) => nextColumns.has(column))
 }
 
-// The functions and procedures a migration creates: [{ name, args, returns }].
+// The functions and procedures a migration creates: [{ name, args, returns, index }], where index is
+// the place of the statement in the migration.
 export function functionDefinitions(sql) {
-  return statements(sql).flatMap(({ text }) => {
+  return statements(sql).flatMap(({ text, index }) => {
     const match = new RegExp(`^create (?:or replace )?(?:function|procedure) (${NAME})\\s*\\((.*?)\\)\\s*((?:returns|language|as|security|set|stable|immutable|volatile)\\b.*|$)`).exec(text)
-    return match ? [{ name: unqualified(match[1]), args: argumentTypes(match[2]), returns: returnsClause(match[3]) }] : []
+    return match ? [{ name: unqualified(match[1]), args: argumentTypes(match[2]), returns: returnsClause(match[3]), index }] : []
   })
 }
 
@@ -240,7 +246,7 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
 
   const found = []
   const add = (kind, object, line) => found.push({ kind, object, line })
-  for (const { text, line } of list) {
+  for (const { text, line, index } of list) {
     let match
     if ((match = /^drop (table|view|materialized view|type|sequence|domain|schema) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
       const [, what, names] = match
@@ -293,7 +299,20 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
     } else if ((match = new RegExp(`^alter type (${NAME}) (rename|drop attribute|alter attribute|set schema)`).exec(text))) {
       const type = unqualified(match[1])
       if (!createdTypes.has(type)) add(`alter type (${match[2]})`, type, line)
-    } else if ((match = new RegExp(`^alter (function|procedure) (${NAME})\\s*(\\(.*?\\))? (rename to|set schema) `).exec(text))) {
+    } else if ((match = new RegExp(`^alter (function|procedure) (${NAME})\\s*(?:\\((.*?)\\))? (rename to|set schema) `).exec(text))) {
+      const renamed = { name: unqualified(match[2]), args: match[3] === undefined ? null : argumentTypes(match[3]) }
+      // Rename and wrap: a later statement creates the old name again with the same arguments, so the
+      // callers still find it. Without an argument list the signature is unknown, so it still counts.
+      const wrapper = match[4] === 'rename to'
+        ? createdFunctions.find((created) => created.index > index && sameSignature(renamed, created))
+        : undefined
+      if (wrapper) {
+        const before = previousReturns.get(signatureKey(wrapper))
+        if (before !== undefined && !keepsReturnShape(before, wrapper.returns)) {
+          add(`change the return type of ${match[1]}`, `${wrapper.name}(${wrapper.args.join(', ')})`, line)
+        }
+        continue
+      }
       add(`${match[4] === 'rename to' ? 'rename' : 'move'} ${match[1]}`, unqualified(match[2]), line)
     } else if ((match = new RegExp(`^alter (view|materialized view) (?:if exists )?(${NAME}) (rename|set schema)`).exec(text))) {
       const view = unqualified(match[2])

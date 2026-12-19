@@ -151,4 +151,31 @@ describe('RootErrorBoundary', () => {
     ))).toBeTruthy()
     expect(view.getByText((text) => text.includes(`${error.name}: ${error.message}`))).toBeTruthy()
   })
+
+  it.each([
+    ['a plain object', { code: 7 }, 'Error: [object Object]'],
+    ['an Error with no message', new RangeError(''), 'RangeError: RangeError'],
+    ['a string', 'disk full', 'disk full'],
+    ['a number', 0, '0'],
+    ['undefined', undefined, 'Unknown error'],
+    ['a symbol', Symbol('boom'), 'Symbol(boom)'],
+  ])('writes the technical details of %s', (_kind, error, details) => {
+    const view = render(
+      <RootErrorBoundary reloadPage={vi.fn()} chunkReloadStorage={storageMock().storage}>
+        <Throws error={error as Error} />
+      </RootErrorBoundary>,
+    )
+    expect(view.getByText((text) => text.startsWith(details))).toBeTruthy()
+  })
+
+  it('writes the tag, not its own toString, for a thrown object with no message', () => {
+    const thrown = { toString: () => 'custom failure text' }
+    const view = render(
+      <RootErrorBoundary reloadPage={vi.fn()} chunkReloadStorage={storageMock().storage}>
+        <Throws error={thrown as unknown as Error} />
+      </RootErrorBoundary>,
+    )
+    expect(view.getByText((text) => text.startsWith('Error: [object Object]'))).toBeTruthy()
+    expect(view.queryByText((text) => text.includes('custom failure text'))).toBeNull()
+  })
 })

@@ -414,6 +414,32 @@ describe('multiplayer public profile client', () => {
     expect(odd?.currentSeason).toMatchObject({ passportMiles: 440, passportLevel: 0, passportAllCompetitions: false })
   })
 
+  it('reads profile text of the wrong shape as empty instead of "[object Object]"', () => {
+    const profile = multiplayerPublicProfileFromRow({
+      ...profileRow,
+      display_name: { name: 'Craque 10' },
+      medals: [{ ...profileRow.medals[0], awarded_at: {} }],
+      current_season: { ...profileRow.current_season, display_name: ['Craque 10'], season_key: 20260806, season_ends_at: {} },
+    })
+    expect(profile?.displayName).toBe('')
+    expect(profile?.medals[0]?.awardedAt).toBe('')
+    expect(profile?.currentSeason).toMatchObject({ displayName: '', seasonKey: '20260806', seasonEndsAt: '' })
+  })
+
+  it('reads a current season key of the wrong shape as empty', () => {
+    const objectKey = multiplayerPublicProfileFromRow({
+      ...profileRow,
+      current_season: { ...profileRow.current_season, season_key: { year: 2026 } },
+    })
+    const arrayKey = multiplayerPublicProfileFromRow({
+      ...profileRow,
+      current_season: { ...profileRow.current_season, season_key: ['2026-08'] },
+    })
+    expect(objectKey?.currentSeason?.seasonKey).toBe('')
+    expect(arrayKey?.currentSeason?.seasonKey).toBe('')
+    expect(multiplayerPublicProfileFromRow(profileRow)?.currentSeason?.seasonKey).toBe('2026-08-06')
+  })
+
   it('fetches the first public row by slug and preserves a missing profile as null', async () => {
     const rpc = vi.fn()
       .mockResolvedValueOnce({ data: [profileRow], error: null })

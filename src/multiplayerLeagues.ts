@@ -4,6 +4,7 @@ import { trackPosthogEvent } from './analytics'
 import { isProfaneDisplayName } from './profanity'
 import { offerPushOptIn } from './pushMoments'
 import { siteUrl } from './share'
+import { scalarText } from './scalarText'
 
 // Ligas: private leagues, a benefit of the Patrono tier. A Patrono creates one, anyone joins it by
 // link for free. A league scores only while its owner is a Patrono; otherwise it is frozen: it stays
@@ -212,7 +213,7 @@ export function leagueSummaryFromRow(value: unknown): MultiplayerLeagueSummary |
   if (!row || !isValidLeagueKey(row.key)) return null
   return {
     key: row.key,
-    name: String(row.name ?? ''),
+    name: scalarText(row.name) ?? '',
     role: leagueRole(row.role),
     memberCount: count(row.member_count),
     ownerDisplayName: nullableText(row.owner_display_name),
@@ -244,7 +245,7 @@ export function leaguePublicFromRow(value: unknown): MultiplayerLeaguePublic | n
   if (!row || !isValidLeagueKey(row.key)) return null
   return {
     key: row.key,
-    name: String(row.name ?? ''),
+    name: scalarText(row.name) ?? '',
     ownerDisplayName: nullableText(row.owner_display_name),
     ownerUserKey: userKeyOrNull(row.owner_user_key),
     memberCount: count(row.member_count),

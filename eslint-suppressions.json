@@ -241,9 +241,6 @@
     }
   },
   "src/dailyHome.ts": {
-    "@typescript-eslint/no-base-to-string": {
-      "count": 5
-    },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
     }
@@ -344,11 +341,6 @@
       "count": 1
     }
   },
-  "src/main.tsx": {
-    "@typescript-eslint/no-base-to-string": {
-      "count": 2
-    }
-  },
   "src/memberTrial.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
@@ -420,9 +412,6 @@
     }
   },
   "src/multiplayerLeagues.ts": {
-    "@typescript-eslint/no-base-to-string": {
-      "count": 2
-    },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 5
     }
@@ -433,9 +422,6 @@
     }
   },
   "src/multiplayerMedals.ts": {
-    "@typescript-eslint/no-base-to-string": {
-      "count": 4
-    },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 5
     },
@@ -457,9 +443,6 @@
     }
   },
   "src/multiplayerProfile.ts": {
-    "@typescript-eslint/no-base-to-string": {
-      "count": 5
-    },
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 4
     }
@@ -726,11 +709,6 @@
   },
   "workers/mp-rooms/src/roomDeps.ts": {
     "local/import-boundary": {
-      "count": 1
-    }
-  },
-  "workers/mp-rooms/src/roomOutbox.ts": {
-    "@typescript-eslint/no-base-to-string": {
       "count": 1
     }
   },

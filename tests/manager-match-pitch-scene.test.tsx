@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { StrictMode } from 'react'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { Component, StrictMode, type ReactNode } from 'react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import ManagerMatchPitchScene from '../src/components/ManagerMatchPitchScene'
 import { FORMATIONS } from '../src/engine/formations'
@@ -21,7 +21,13 @@ vi.mock('three', async (importOriginal) => ({
     setClearColor() {}
     setPixelRatio() {}
     dispose() {}
-    forceContextLoss() { contexts.lost.add(this.canvas) }
+    // A browser queues `webglcontextlost` as a task when a context is forced lost: a listener
+    // removed in the same task, before or after the call, never receives it.
+    forceContextLoss() {
+      const canvas = this.canvas
+      contexts.lost.add(canvas)
+      setTimeout(() => canvas.dispatchEvent(new Event('webglcontextlost')))
+    }
   },
 }))
 
@@ -60,4 +66,36 @@ it('releases the WebGL context of every scene that leaves the page', () => {
   expect(contexts.lost.has(last)).toBe(false)
   unmount()
   expect(contexts.lost.has(last)).toBe(true)
+})
+
+// ManagerMatchPitch wraps the scene in a boundary that drops the 3D view when the scene throws.
+class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+
+  render() {
+    return this.state.failed ? <p role="alert">3D failed</p> : this.props.children
+  }
+}
+
+// "Ocultar 3D" releases the scene's context, and the browser reports that loss a task later. By then
+// the scene must have stopped listening, or it takes its own release for a crash and drops the view.
+it('has stopped listening when the browser reports the loss of the context it released', async () => {
+  render(<Boundary>{scene}</Boundary>)
+  const toggle = screen.getAllByRole('button')[0]
+  for (let cycle = 0; cycle < 3; cycle += 1) {
+    const canvas = screen.getByRole('region').querySelector('canvas')!
+    const fired = vi.fn()
+    canvas.addEventListener('webglcontextlost', fired)
+    fireEvent.click(toggle)
+    await act(() => new Promise((resolve) => setTimeout(resolve)))
+    expect(fired).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.getByRole('region').querySelector('canvas')).toBeNull()
+    fireEvent.click(toggle)
+  }
+  expect(screen.getByRole('region').querySelector('canvas')).toBeInstanceOf(HTMLCanvasElement)
 })

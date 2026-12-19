@@ -26,8 +26,10 @@ Issues, pull requests, commits, reviews and replies are written in English.
    as a comment line of its own, outside any `DO` block or function body.
    `npm run db:verify` refuses a contraction without it. A function renamed and
    then created again under its old name with the same arguments, later in the
-   same migration, keeps its callers working and is not a contraction. The
-   migrations listed in
+   same migration, keeps its callers working and is not a contraction, as long
+   as it also keeps the shape of what it returns: the same `RETURNS`, or a
+   `RETURNS TABLE` that only adds columns. A changed return type is a
+   contraction. The migrations listed in
    `scripts/migration-contraction-baseline.json` predate the rule; never add to
    that list.
 6. Say in the pull request what changed and which commands you ran, with their

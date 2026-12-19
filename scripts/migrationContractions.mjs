@@ -17,11 +17,22 @@ import { migrationVersion } from './migrationVersions.mjs'
 
 const blank = (text) => text.replace(/[^\n]/g, ' ')
 const separator = (text) => `;${' '.repeat(text.length - 1)}`
+
+// A character of a quoted name that an unquoted name can't hold (a -, a ; or a space) is written as
+// its code between two marks of the Unicode private use area, so "a-b" stays apart from a_b and from
+// "a;b". The marks count as part of a word everywhere below; a report shows each such character as _.
+const OPEN = '\uE000'
+const CLOSE = '\uE001'
+const WORD = String.raw`\w$${OPEN}${CLOSE}`
+const quotedName = (name) => name.replace(/[^\w$\n]/gu, (char) => `${OPEN}${char.codePointAt(0).toString(16)}${CLOSE}`)
+const WORD_CHAR = new RegExp(`[${WORD}]`)
+const shown = (object) => object.replace(new RegExp(`${OPEN}[0-9a-f]+${CLOSE}`, 'g'), '_')
+
 // A dollar-quoted body right after DO runs when the migration runs. A function body runs only when
 // something calls the function.
-const DO_BEFORE_BODY = /(?:^|[^\w$])do\s*(?:language\s+[\w$]+\s*)?$/i
+const DO_BEFORE_BODY = new RegExp(`(?:^|[^${WORD}])do\\s*(?:language\\s+[${WORD}]+\\s*)?$`, 'i')
 // In a DO body, these PL/pgSQL words start a new statement: `if … then alter table …`.
-const PLPGSQL_BREAK = /^(?:begin|declare|then|else|loop|exception)(?![\w$])/i
+const PLPGSQL_BREAK = new RegExp(`^(?:begin|declare|then|else|loop|exception)(?![${WORD}])`, 'i')
 
 // Comments, string literals and dollar-quoted bodies become spaces, newlines kept: a DROP inside a
 // function body or a comment is not a statement of the migration, and line numbers still match.
@@ -76,12 +87,15 @@ function scan(sql, { plpgsql, lineComments }) {
         else cursor += 1
       }
       // A quoted identifier stays, unquoted and without padding, so "public"."Profiles" still
-      // reads as public.profiles. Each character of the name that is not a letter, a digit, _ or $
-      // becomes _, so a ; or a space in it does not end the statement. Newlines stay, so line
-      // numbers still match.
-      out += quote === '"'
-        ? sql.slice(index + 1, cursor - 1).replaceAll('""', '"').toLowerCase().replace(/[^\w$\n]/g, '_')
-        : blank(sql.slice(index, cursor))
+      // reads as public.profiles. Its other characters go through quotedName, so a ; or a space in
+      // it does not end the statement. Newlines stay, so line numbers still match. A word written
+      // against the quote (drop table"Rooms") stays a word of its own.
+      if (quote === '"') {
+        out += `${WORD_CHAR.test(out.at(-1) ?? '') ? ' ' : ''}${quotedName(sql.slice(index + 1, cursor - 1).replaceAll('""', '"').toLowerCase())}`
+        if (WORD_CHAR.test(sql[cursor] ?? '')) out += ' '
+      } else {
+        out += blank(sql.slice(index, cursor))
+      }
       index = cursor
     } else if (plpgsql && !/[\w$]/.test(sql[index - 1] ?? '') && (match = PLPGSQL_BREAK.exec(rest))) {
       out += separator(match[0])
@@ -132,7 +146,8 @@ function statements(sql) {
   return result
 }
 
-const NAME = String.raw`[a-z_][\w$]*(?:\.[a-z_][\w$]*)?`
+const NAME = String.raw`[a-z_${OPEN}${CLOSE}][${WORD}]*(?:\.[a-z_${OPEN}${CLOSE}][${WORD}]*)?`
+const COLUMN = `[${WORD}]+`
 const unqualified = (name) => name.replace(/^public\./, '')
 
 const TYPE_ALIASES = new Map([
@@ -245,7 +260,7 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
   }
 
   const found = []
-  const add = (kind, object, line) => found.push({ kind, object, line })
+  const add = (kind, object, line) => found.push({ kind, object: shown(object), line })
   for (const { text, line, index } of list) {
     let match
     if ((match = /^drop (table|view|materialized view|type|sequence|domain|schema) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
@@ -270,26 +285,26 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
       if (createdTables.has(table)) continue
       const actions = topLevelParts(match[2])
       const defaults = new Set(actions.flatMap((action) =>
-        /^alter (?:column )?([\w$]+) set default\b/.exec(action)?.slice(1) ?? []))
+        new RegExp(`^alter (?:column )?(${COLUMN}) set default\\b`).exec(action)?.slice(1) ?? []))
       for (const statement of list) {
-        const other = new RegExp(`^alter table (?:if exists )?(?:only )?${match[1].replace('.', '\\.')} alter (?:column )?([\\w$]+) set default\\b`).exec(statement.text)
+        const other = new RegExp(`^alter table (?:if exists )?(?:only )?${match[1].replace('.', '\\.')} alter (?:column )?(${COLUMN}) set default\\b`).exec(statement.text)
         if (other) defaults.add(other[1])
       }
       for (const action of actions) {
         let part
-        if ((part = /^drop (?!constraint |default|not null|identity|expression)(?:column )?(?:if exists )?([\w$]+)/.exec(action))) {
+        if ((part = new RegExp(`^drop (?!constraint |default|not null|identity|expression)(?:column )?(?:if exists )?(${COLUMN})`).exec(action))) {
           add('drop column', `${table}.${part[1]}`, line)
-        } else if ((part = /^rename (?!constraint )(?:column )?([\w$]+) to ([\w$]+)/.exec(action))) {
+        } else if ((part = new RegExp(`^rename (?!constraint )(?:column )?(${COLUMN}) to (${COLUMN})`).exec(action))) {
           add('rename column', `${table}.${part[1]}`, line)
-        } else if ((part = /^rename to ([\w$.]+)/.exec(action))) {
+        } else if (/^rename to /.test(action)) {
           add('rename table', table, line)
         } else if (/^set schema /.test(action)) {
           add('move table to another schema', table, line)
-        } else if ((part = /^alter (?:column )?([\w$]+) (?:set data )?type /.exec(action))) {
+        } else if ((part = new RegExp(`^alter (?:column )?(${COLUMN}) (?:set data )?type `).exec(action))) {
           add('change column type', `${table}.${part[1]}`, line)
-        } else if ((part = /^alter (?:column )?([\w$]+) set not null/.exec(action))) {
+        } else if ((part = new RegExp(`^alter (?:column )?(${COLUMN}) set not null`).exec(action))) {
           if (!defaults.has(part[1])) add('set not null without default', `${table}.${part[1]}`, line)
-        } else if ((part = /^add (?!constraint )(?:column )?(?:if not exists )?([\w$]+) (.*)$/.exec(action))) {
+        } else if ((part = new RegExp(`^add (?!constraint )(?:column )?(?:if not exists )?(${COLUMN}) (.*)$`).exec(action))) {
           const definition = part[2]
           if (/\bnot null\b|\bprimary key\b/.test(definition) && !/\bdefault\b|\bgenerated\b/.test(definition)) {
             add('add not null column without default', `${table}.${part[1]}`, line)

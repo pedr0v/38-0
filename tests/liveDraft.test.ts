@@ -41,6 +41,7 @@ import {
 } from '../src/multiplayerLiveDraft'
 import { LIVE_DRAFT_PRIORITY_TABLES } from '../src/multiplayerLiveDraftOrder'
 import { LIVE_DRAFT_STAR_SQUAD_IDS } from '../src/multiplayerLiveDraftStars'
+import { ENGINE_VERSION } from '../src/engine/engineVersion'
 
 const T = LIVE_DRAFT_TIMING
 const T0 = 1_800_000_000_000
@@ -960,7 +961,7 @@ describe('live draft over the real Weekend League pool', () => {
   let pool: Squad[] = []
 
   beforeAll(async () => {
-    parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(({ league, isCup }) => loadPool(league, isCup)))
+    parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(({ league, isCup }) => loadPool(league, isCup, ENGINE_VERSION)))
     pool = combineWeekendPools(parts)
   }, 60_000)
 

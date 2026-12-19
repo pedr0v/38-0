@@ -7,7 +7,7 @@
 import './dom-setup'
 import { createHash, webcrypto } from 'node:crypto'
 import { TextEncoder } from 'node:util'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest'
 import { ANALYTICS_OPT_OUT_KEY } from '../src/posthogCommon'
 
 const KEY = 'phc_testKey1234567890'
@@ -30,8 +30,8 @@ vi.mock('@capacitor/core', async (importOriginal) => {
 // The store plugin and Supabase, for the purchase events.
 const store = vi.hoisted(() => ({
   handlers: {} as { approved?: (t: unknown) => void; verified?: (r: { finish: () => Promise<void> }) => void },
-  order: null as unknown as ReturnType<typeof vi.fn>,
-  invoke: null as unknown as ReturnType<typeof vi.fn>,
+  order: null as unknown as Mock<(...args: unknown[]) => unknown>,
+  invoke: null as unknown as Mock<(...args: unknown[]) => unknown>,
 }))
 
 vi.mock('capacitor-plugin-cdv-purchase', () => {

@@ -67,7 +67,7 @@ function authValue(over: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...over,
-  }
+  } as AuthValue
 }
 
 function rankingRow(over: Partial<DailyChallengeOverallRankingRow> = {}): DailyChallengeOverallRankingRow {

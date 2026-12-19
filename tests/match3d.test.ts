@@ -2,9 +2,14 @@ import { describe, expect, it } from 'vitest'
 import type { GoalEvent } from '../src/engine/season'
 import { BALL_RADIUS, createBallPhysics, FIXED_DT, launchBallToTarget, launchGroundPass, stepBallPhysics } from '../src/match3d/physics'
 import { buildMatchVisualScript, scoreFromGoalEvents } from '../src/match3d/script'
-import { createSim3DState, stepSim3D, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty } from '../src/match3d/sim3d'
+import { createSim3DState, stepSim3D, type Sim3DAction, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty, type Sim3DState } from '../src/match3d/sim3d'
 import { createPeriodEnding, periodClock, stepPeriodEnding } from '../src/match3d/period'
 import { broadcastCameraTarget, isWebGLAvailable, PENALTY_ARC_ANGLE, PITCH_LENGTH_M, PITCH_WIDTH_M, pitchToWorld } from '../src/match3d/support'
+
+// Set through a call, so TypeScript does not narrow `sim.action` to this value while stepSim3D changes it.
+function setAction(sim: Sim3DState, action: Sim3DAction): void {
+  sim.action = action
+}
 
 describe('3D match simulation and viewer', () => {
   const sampleEvents: GoalEvent[] = [
@@ -140,7 +145,7 @@ describe('3D match simulation and viewer', () => {
   it('keeps the ball on the spot after a goal until the kickoff taker can reach it', () => {
     const sim = createSim3DState(true, 17)
     const goal: Sim3DGoal = { event: { minute: 44, team: 'user', scorer: 'Scorer' }, index: 0, ready: true }
-    sim.action = 'dribble'
+    setAction(sim, 'dribble')
     sim.ballState = 'carried'
     sim.carrierIndex = 9
     sim.players[9].x = 35
@@ -419,7 +424,7 @@ describe('3D match simulation and viewer', () => {
       card: 'yellow',
       ready: true,
     }
-    sim.action = 'short-pass'
+    setAction(sim, 'short-pass')
     sim.ballState = 'in-flight'
     sim.flightTimer = 2
     stepSim3D(sim, 17, 90, null, FIXED_DT, foul)
@@ -461,7 +466,7 @@ describe('3D match simulation and viewer', () => {
       const dir = attackingSide === 'left' ? 1 : -1
 
       // 1. Midfield / defensive-half free kick goes forward toward attacking teammates (never back to defense)
-      sim.action = 'free-kick'
+      setAction(sim, 'free-kick')
       sim.ballState = 'carried'
       sim.possession = attackingSide
       sim.carrierIndex = (attackingSide === 'left' ? 0 : 11) + 5
@@ -509,7 +514,7 @@ describe('3D match simulation and viewer', () => {
   it('connects crosses to a jumping teammate before launching the header', () => {
     for (const home of [true, false]) {
       const sim = createSim3DState(home, 101)
-      sim.action = 'dribble'
+      setAction(sim, 'dribble')
       sim.carrierIndex = 8
       sim.holdTimer = 0
       sim.players[8].x = 33
@@ -540,7 +545,7 @@ describe('3D match simulation and viewer', () => {
 
   it('keeps the defending back line compact while the attacking team uses both wings', () => {
     const sim = createSim3DState(true, 12)
-    sim.action = 'dribble'
+    setAction(sim, 'dribble')
     sim.carrierIndex = 5
     sim.holdTimer = 100
     sim.players[5].x = 10
@@ -567,7 +572,7 @@ describe('3D match simulation and viewer', () => {
   it('plays added time and finishes the last delivery before either period whistle', () => {
     for (const minute of [45, 90] as const) {
       const sim = createSim3DState(true, 18)
-      sim.action = 'cross'
+      setAction(sim, 'cross')
       sim.ballState = 'in-flight'
       const request = { minute, index: 2, addedMinutes: 3 }
       const period = createPeriodEnding(request, sim)
@@ -576,7 +581,7 @@ describe('3D match simulation and viewer', () => {
         expect(stepPeriodEnding(period, sim, FIXED_DT)).toBe(false)
       }
       expect(periodClock(period, period.elapsed)).toBe(`${minute}+3′`)
-      sim.action = 'save'
+      setAction(sim, 'save')
       sim.ballState = 'carried'
       expect(stepPeriodEnding(period, sim, FIXED_DT)).toBe(true)
       expect(sim.action).toBe(minute === 45 ? 'halftime' : 'fulltime')
@@ -610,7 +615,7 @@ describe('3D match simulation and viewer', () => {
 
   it('whistles offside when an attacker receives a forward pass beyond the second-last opponent and restarts forward', () => {
     const sim = createSim3DState(true, 15)
-    sim.action = 'dribble'
+    setAction(sim, 'dribble')
     sim.possession = 'left'
     sim.carrierIndex = 6
     sim.holdTimer = 0
@@ -658,7 +663,7 @@ describe('3D match simulation and viewer', () => {
 
   it('disallows offside goals even when a goal is ready and restarts on the offside line', () => {
     const sim = createSim3DState(true, 15)
-    sim.action = 'dribble'
+    setAction(sim, 'dribble')
     sim.possession = 'left'
     sim.carrierIndex = 6
     sim.holdTimer = 0.05
@@ -684,7 +689,7 @@ describe('3D match simulation and viewer', () => {
     sim.targetPlayerIndex = 9
     sim.passerIndex = 6
     sim.ballState = 'in-flight'
-    sim.action = 'through-ball'
+    setAction(sim, 'through-ball')
     sim.queuedGoal = { ...pendingGoal, key: '26:0', side: 'left' }
     // Simulate a pass launched directly while #9 is offside past the 2nd-last defender (x=24)
     sim.offsideLineX = 24
@@ -720,7 +725,7 @@ describe('3D match simulation and viewer', () => {
       const dir = side === 'left' ? 1 : -1
       const goal: Sim3DGoal = { event: { minute: 55, team: 'user', scorer: 'Zico' }, index: 0, ready: true }
 
-      sim.action = 'free-kick'
+      setAction(sim, 'free-kick')
       sim.ballState = 'carried'
       sim.possession = side
       sim.carrierIndex = (side === 'left' ? 0 : 11) + 9
@@ -832,7 +837,7 @@ describe('3D match simulation and viewer', () => {
       ['yellow', 'opp', 8] as const,
       ['red', 'user', 4] as const,
     ]) {
-      const sim = createSim3DState(true, 137 + slotIndex, '4-3-3', 'high_press')
+      const sim = createSim3DState(true, 137 + slotIndex, '4-3-3', 'balanced')
       const foul: Sim3DFoul = {
         incident: { minute: 24, icon: card === 'red' ? '🟥' : '🟨', text: 'Falta tática' },
         index: 0,

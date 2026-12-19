@@ -253,7 +253,7 @@ describe('Weekend queue feedback', () => {
   it('switches from joining to watching while a room is running, even after entries close', () => {
     setLang('pt')
     const onWatch = vi.fn(), onJoin = vi.fn()
-    render(<WeekendLeagueCard busy={false} onJoin={onJoin} onWatch={onWatch} league={{ event, rows: [], error: false, loaded: true, open: false, watchCode: 'RUN123' }} queue={{ loaded: true, error: false, humans: null, capacity: 16, timer: '' }} />)
+    render(<WeekendLeagueCard busy={false} onJoin={onJoin} onWatch={onWatch} league={{ event, rows: [], error: false, loaded: true, open: false, watchCode: 'RUN123', rotation: null }} queue={{ loaded: true, error: false, humans: null, capacity: 16, timer: '' }} />)
     fireEvent.click(screen.getByRole('button', { name: 'Sala em andamento — Assistir →' }))
     expect(onWatch).toHaveBeenCalledOnce()
     expect(onJoin).not.toHaveBeenCalled()
@@ -263,7 +263,7 @@ describe('Weekend queue feedback', () => {
 
   it('distinguishes loading, failure, waiting, and countdown updates', () => {
     setLang('pt')
-    const league = { event, rows: [], error: false, loaded: true, open: true, watchCode: null }
+    const league = { event, rows: [], error: false, loaded: true, open: true, watchCode: null, rotation: null }
     const props = { busy: false, onJoin: vi.fn(), league }
     const queue = { loaded: false, error: false, humans: null, capacity: 16, timer: '' }
     const { rerender } = render(<WeekendLeagueCard {...props} queue={queue} />)

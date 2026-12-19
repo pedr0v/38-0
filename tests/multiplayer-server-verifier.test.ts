@@ -43,6 +43,7 @@ const room: MultiplayerRoom = {
 const player: MultiplayerPlayer = {
   id: 'player-1',
   room_id: room.id,
+  user_key: null,
   slot_number: 1,
   display_name: 'Player',
   formation_id: '4-3-3',
@@ -60,8 +61,8 @@ let ops: MultiplayerDraftTraceOp[]
 let xi: { pos: string; name: string; overall: number }[]
 
 beforeAll(async () => {
-  await loadPool('brasileirao', false)
-  const pool = getPool('brasileirao', false)
+  await loadPool('brasileirao', false, ENGINE_VERSION)
+  const pool = getPool('brasileirao', false, ENGINE_VERSION)
   replayPools = {
     engineVersion: ENGINE_VERSION,
     pool: 'multi',
@@ -124,8 +125,8 @@ describe('multiplayer server draft replay', () => {
   })
 
   it('replays Copa do Brasil drafts from the cup pool instead of the Brasileirão base pool', async () => {
-    await loadPool('brasileirao', true)
-    const cupPool = getPool('brasileirao', true)
+    await loadPool('brasileirao', true, ENGINE_VERSION)
+    const cupPool = getPool('brasileirao', true, ENGINE_VERSION)
     const copaRoom: MultiplayerRoom = {
       ...room,
       competition: 'copadobrasil',
@@ -188,7 +189,7 @@ describe('multiplayer draft ops lock (F5 exploit)', () => {
     const formation = FORMATIONS.find((item) => item.id === player.formation_id)!
     const budget = rerollBudget(false, false)
     return startDraft(
-      getPool('brasileirao', false),
+      getPool('brasileirao', false, ENGINE_VERSION),
       formation,
       mulberry32(deriveMultiplayerDraftSeed(room.seed, player.slot_number)),
       budget.total,
@@ -263,7 +264,7 @@ describe('moves of a signed player in a room draft trace', () => {
   const freshDraft = () => {
     const budget = rerollBudget(false, false)
     return startDraft(
-      getPool('brasileirao', false),
+      getPool('brasileirao', false, ENGINE_VERSION),
       formation,
       mulberry32(deriveMultiplayerDraftSeed(room.seed, player.slot_number)),
       budget.total,

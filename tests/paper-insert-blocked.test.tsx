@@ -8,7 +8,7 @@ import { AuthCtx, type AuthValue } from '../src/authContext'
 import { PaperInsert } from '../src/components/PaperInsert'
 import { setLang } from '../src/i18n'
 
-const freeAuth: AuthValue = {
+const freeAuth = {
   ready: true,
   paidResolved: true,
   session: null,
@@ -33,7 +33,7 @@ const freeAuth: AuthValue = {
   deleteAccount: async () => ({ ok: false }),
   refreshProfile: async () => false,
   updateDisplayName: async () => ({ ok: false }),
-}
+} as unknown as AuthValue
 
 beforeEach(() => {
   // WHY: a local .env with VITE_ASAAS_ENABLED=1 flips the CTA to BRL copy. Pin the USD path.

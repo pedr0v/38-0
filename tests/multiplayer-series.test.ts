@@ -95,6 +95,7 @@ function standing(over: Partial<MultiplayerSeriesStanding> = {}): MultiplayerSer
     movement: null,
     previousSeries: null,
     seasonNumber: 4,
+    totalPoints: 10,
     pointsToPromotion: null,
     ...over,
   }
@@ -467,7 +468,7 @@ describe('multiplayer divisão labels', () => {
 describe('divisão status', () => {
   const base = {
     series: 'B' as const, position: 3, size: 30, zone: null, movement: null, previousSeries: null,
-    seasonNumber: 4, pointsToPromotion: 12,
+    seasonNumber: 4, totalPoints: 10, pointsToPromotion: 12,
   }
 
   it('names the title, the zones and mid-table', () => {

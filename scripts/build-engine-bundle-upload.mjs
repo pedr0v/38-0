@@ -185,6 +185,8 @@ function isPinnedAliasOfA(body, group, digest) {
  * Checks the local export before Storage access. Reads all v8 aliases before writing any objects;
  * only missing aliases are inserted. The other versions are uploaded as before, without a read.
  * storage.read returns null only if the object is missing. Returns the paths actually written.
+ * @param {*} exports
+ * @param {{ digests: *, storage: *, log?: (line: string) => void }} options
  */
 export async function uploadReplayPoolExports(exports, { digests, storage, log = () => {} }) {
   assertPinnedAliasUnchanged(exports, digests)

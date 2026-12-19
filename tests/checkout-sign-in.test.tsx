@@ -795,7 +795,7 @@ describe('the stored purchase (src/checkoutSignIn.ts)', () => {
     const intent = (method: 'card' | 'pix' | 'pix-recurring', cycle: 'monthly' | 'annual' = 'monthly') =>
       ({ kind: 'intent', intent: { method, cycle } }) as const
     const plan = (key: string) => ({ kind: 'plan', request: { plan: key as never } }) as const
-    const owned = (waiting: Parameters<typeof checkoutAlreadyOwned>[0], account: typeof free) => checkoutAlreadyOwned(waiting, account, NOW)
+    const owned = (waiting: Parameters<typeof checkoutAlreadyOwned>[0], account: Parameters<typeof checkoutAlreadyOwned>[1]) => checkoutAlreadyOwned(waiting, account, NOW)
 
     // A free account buys anything.
     for (const waiting of [intent('card'), intent('pix', 'annual'), plan('patron-card'), plan('lifetime-member'), plan('black-2026-member-annual-pix')]) {

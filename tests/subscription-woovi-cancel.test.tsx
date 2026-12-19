@@ -116,7 +116,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
 function renderPage(auth: Partial<AuthValue> = {}) {
   return render(
     <AuthCtx.Provider value={authValue(auth)}>
-      <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} />
+      <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} onCheckoutPlan={() => {}} />
     </AuthCtx.Provider>,
   )
 }

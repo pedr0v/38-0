@@ -283,7 +283,8 @@ describe('web billing by visitor country', () => {
     expect((await createWooviCheckout({ plan: 'pix', attemptId: 'pending' })).ok).toBe(false)
     expect(mocks.invoke).not.toHaveBeenCalled()
     mocks.invoke.mockResolvedValue({ data: { ok: true, status: 'paid' }, error: null })
-    expect((await getWooviCheckoutStatus('pending')).paid).toBe(true)
+    const status = await getWooviCheckoutStatus('pending')
+    expect(status.ok && status.paid).toBe(true)
     expect(mocks.invoke).toHaveBeenCalledWith('woovi-status', { body: { attemptId: 'pending' } })
   })
   it('retries an unknown country and requires review before creating checkout', async () => {

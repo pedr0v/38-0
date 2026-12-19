@@ -123,7 +123,7 @@ tester.run('local/import-boundary', rules['import-boundary'], {
 describe('local/import-boundary options', () => {
   const lint = (allow: unknown[]) => new Linter().verify('export {}', {
     files: ['**/*.ts'],
-    plugins: { local },
+    plugins: { local: { ...local, rules } },
     rules: { 'local/import-boundary': ['error', { zones, allow }] },
   }, 'src/a.ts')
 

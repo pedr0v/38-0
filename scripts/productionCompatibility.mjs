@@ -127,6 +127,10 @@ function probeRequest(target, anonKey, expected) {
   }]
 }
 
+/**
+ * @param {{ supabaseUrl: string, anonKey: string, expected: object, mpApiUrl?: string | null,
+ *   fetchImpl?: (url: string, init: RequestInit) => Promise<{ status: number, json(): Promise<unknown> }> }} options
+ */
 export async function probeProductionCompatibility({
   supabaseUrl,
   anonKey,

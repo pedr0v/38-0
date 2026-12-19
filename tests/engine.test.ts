@@ -10,7 +10,6 @@ import { mulberry32 } from '../src/engine/rng'
 import {
   DAILY_DUEL_CUTOVER_DAY_INDEX,
   DAILY_DUEL_FORMATION_IDS,
-  DAILY_DUEL_FORMATION_V2_DAY_INDEX,
   DAILY_GROUPS,
   DAILY_MODIFIER_FIRST_DAY_INDEX,
   dailyChallengeFor,
@@ -68,7 +67,7 @@ import { BR_WINS_TIEBREAK_FROM_ENGINE_VERSION, ENGINE_VERSION, PREVIOUS_ENGINE_V
 import { championsClubYearKey } from '../src/data/championsPool'
 import { EUROPEAN_LEAGUE_POOLS, EUROPEAN_LEAGUES, type EuropeanLeague } from '../src/data/europeanLeagues'
 import { AMERICAS_LEAGUE_POOLS, ARGENTINE_LEAGUE_CHAMPIONS } from '../src/data/americasLeagues'
-import { DAILY_DUEL_POOLS, DAILY_DUEL_POOLS_V2, DAILY_DUEL_RIVALRIES, DAILY_DUEL_RIVALRIES_V2, dailyDuelDayIndexForDate, dailyDuelPoolForDay } from '../src/data/dailyDuels'
+import { DAILY_DUEL_FORMATION_V2_DAY_INDEX, DAILY_DUEL_POOLS, DAILY_DUEL_POOLS_V2, DAILY_DUEL_RIVALRIES, DAILY_DUEL_RIVALRIES_V2, dailyDuelDayIndexForDate, dailyDuelPoolForDay } from '../src/data/dailyDuels'
 import { DAILY_DUEL_CALENDAR } from '../src/data/dailyDuelCalendar'
 import type { Player, Pos, Squad } from '../src/data/types'
 
@@ -770,9 +769,9 @@ describe('Daily Duel invariants', () => {
     // After it, any of the nine shapes may come up and the guarantee moves to the pair: whatever is
     // drawn, both duel players must have a natural slot in it. That is the property that actually
     // matters — a shape nobody can be fielded in is the only real failure.
-    const pool = POOLS.brasileirao()
     for (let dayIndex = DAILY_DUEL_FORMATION_V2_DAY_INDEX; dayIndex < DAILY_DUEL_FORMATION_V2_DAY_INDEX + 60; dayIndex++) {
       const config = dailyChallengeFor('br', dayIndex)
+      const pool = POOLS[dailyDuelPoolForDay(dayIndex)]()
       const positions = FORMATIONS.find((formation) => formation.id === config.formationId)
       expect(positions, `unknown formation ${config.formationId}`).toBeDefined()
       const slots = new Set(positions!.slots.map((slot) => slot.pos))
@@ -1215,8 +1214,9 @@ describe('season mode calendar', () => {
       opponent: 1,
       home: true,
       score: { homeGoals: 0, awayGoals: 1 },
-      goalsFor: [],
-      goalsAgainst: [],
+      scorers: [],
+      oppScorers: [],
+      events: [],
       label: 'Copa do Brasil · FINAL',
       tieOutcome: 'eliminated',
     }
@@ -2242,8 +2242,8 @@ describe('Libertadores: group stage → two-legged knockout, single final', () =
 // final at a neutral ground. Fourth place is out.
 describe('Copa Sudamericana: groups, play-off for runners-up and thirds, two-legged knockout, single final', () => {
   it('loads the 48 campaign squads with unique ids and accurate statistics', async () => {
-    const pool = await loadPool('sudamericana', false)
-    expect(getPool('sudamericana', false)).toEqual(pool)
+    const pool = await loadPool('sudamericana', false, ENGINE_VERSION)
+    expect(getPool('sudamericana', false, ENGINE_VERSION)).toEqual(pool)
     expect(pool.map((squad) => squad.id).sort()).toEqual(POOLS.sudamericana().map((squad) => squad.id).sort())
     expect(pool).toHaveLength(SUDAMERICANA_SQUAD_COUNT)
     expect(SUDAMERICANA_SQUAD_COUNT).toBe(48)
@@ -2252,7 +2252,7 @@ describe('Copa Sudamericana: groups, play-off for runners-up and thirds, two-leg
       squads: pool.length, players: pool.reduce((total, squad) => total + squad.players.length, 0),
     })
     // The Libertadores pool does not change: the new chunk is read only by the Sudamericana.
-    expect((await loadPool('libertadores', false)).some((squad) => squad.id.endsWith('-sula'))).toBe(false)
+    expect((await loadPool('libertadores', false, ENGINE_VERSION)).some((squad) => squad.id.endsWith('-sula'))).toBe(false)
   })
 
   it('plays the real path: group winners skip the play-off, 2nd and 3rd play it, 4th is out', () => {
@@ -3049,9 +3049,9 @@ describe.each([
   { mode: 'clubworldcup' as const, groups: 8, stages: ['round16', 'quarterfinals', 'semifinals', 'final'], counts: [8, 4, 2, 1] },
 ])('$mode tournament invariants', ({ mode, groups, stages, counts }) => {
   it('loads the complete pool with unique ids and accurate statistics', async () => {
-    const [pool, concurrent] = await Promise.all([loadPool(mode, false), loadPool(mode, false)])
+    const [pool, concurrent] = await Promise.all([loadPool(mode, false, ENGINE_VERSION), loadPool(mode, false, ENGINE_VERSION)])
     expect(concurrent).toEqual(pool)
-    expect(getPool(mode, false)).toEqual(pool)
+    expect(getPool(mode, false, ENGINE_VERSION)).toEqual(pool)
     expect(pool.map((squad) => squad.id).sort()).toEqual(POOLS[mode]().map((squad) => squad.id).sort())
     expect(new Set(pool.map((squad) => squad.id)).size).toBe(pool.length)
     expect(poolStatsFor(mode, false)).toEqual({
@@ -3215,19 +3215,19 @@ describe('league table (src/engine/leagues.ts)', () => {
     }
   }
 
-  const pools = { pool: (league: League, isCup: boolean) => getPool(league, isCup) }
+  const pools = { pool: (league: League, isCup: boolean) => getPool(league, isCup, ENGINE_VERSION) }
   const configFor = (league: League, mode: Mode) => ({
     league, mode, formationId: '4-3-3', style: 'balanced' as const, teamName: 'Table', encyclopedia: false, manager: false, stars: false,
   })
 
   it('a league row of 18 clubs plays an 18-club, 34-round league', async () => {
-    await loadPool('brasileirao2026', false)
+    await loadPool('brasileirao2026', false, ENGINE_VERSION)
     const { table, sim, replay } = await engineWithRows({ brasileirao2026: { roundRobinTeams: 18 } })
     expect(table.LEAGUES).not.toBe(LEAGUES)
     expect(sim.teamsFor('brasileirao2026', 'roundRobin')).toBe(18)
     expect(sim.maxGamesFor('brasileirao2026', 'roundRobin')).toBe(34)
     const cfg = configFor('brasileirao2026', 'roundRobin')
-    const xi = draftXI(getPool('brasileirao2026', false), mulberry32(18))
+    const xi = draftXI(getPool('brasileirao2026', false, ENGINE_VERSION), mulberry32(18))
     const { season } = replay.buildSeasonFromConfig(cfg, replay.buildUserTeam(cfg, xi), xi, mulberry32(19), null, pools)
     expect(season.teams).toHaveLength(18)
     expect(season.fixtures).toHaveLength(34)
@@ -3243,10 +3243,10 @@ describe('league table (src/engine/leagues.ts)', () => {
       if (LEAGUES[league].modes.includes('season')) expect(seasonCalendarCompetitionsFor(league), league).toBe(seasonCompetitionsFor(league))
     }
 
-    for (const isCup of [false, true]) await loadPool('brasileirao', isCup)
-    await loadPool('libertadores', false)
-    await loadPool('wc2026', false)
-    const xi = draftXI(getPool('brasileirao', false), mulberry32(7))
+    for (const isCup of [false, true]) await loadPool('brasileirao', isCup, ENGINE_VERSION)
+    await loadPool('libertadores', false, ENGINE_VERSION)
+    await loadPool('wc2026', false, ENGINE_VERSION)
+    const xi = draftXI(getPool('brasileirao', false, ENGINE_VERSION), mulberry32(7))
     const seasonOf = (engine: { buildSeasonFromConfig: typeof buildSeasonFromConfig; buildUserTeam: typeof buildUserTeam }, league: League) => {
       const cfg = configFor(league, 'season')
       return engine.buildSeasonFromConfig(cfg, engine.buildUserTeam(cfg, xi), xi, mulberry32(8), null, pools).season

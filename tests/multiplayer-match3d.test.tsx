@@ -230,7 +230,8 @@ it('preserves the room snapshot and radio through extra time, penalties and the 
     players: [],
     room: {
       id: 'fixture-room', code: 'ABC123', visibility: 'private', competition: 'worldcup',
-      league: 'worldcup', mode: 'worldcup', capacity: 2, status: 'live', seed: 21,
+      // 'worldcup' is a mode, not a League; the broadcast never reads the league of the room.
+      league: 'worldcup' as never, mode: 'worldcup', capacity: 2, status: 'live', seed: 21,
       host_player_id: fixture.homePlayerId, current_round: 1,
       created_at: now, updated_at: now, started_at: now,
       live_state: {

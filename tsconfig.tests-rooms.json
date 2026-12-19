@@ -1,0 +1,27 @@
+// The tests that reach workers/mp-rooms/src/roomDeps.ts: like tsconfig.workers.json, without allowJs, so
+// its import of the engine bundle stays untyped.
+{
+  "extends": "./tsconfig.tests-workers.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tests-rooms.tsbuildinfo",
+    "allowJs": false,
+    "checkJs": false
+  },
+  "include": [
+    "tests/fixtures/mp-room-workerd/index.ts",
+    "tests/mp-api-settlement.test.ts",
+    "tests/mp-core-room-rounds.test.ts",
+    "tests/mp-core-room-store.test.ts",
+    "tests/mp-room-auto-drafts.test.ts",
+    "tests/mp-room-confirm-draft.test.ts",
+    "tests/mp-room-engine-rounds.test.ts",
+    "tests/mp-room-full-league.test.ts",
+    "tests/mp-room-runtime.test.ts",
+    "tests/mp-room-storage.test.ts",
+    "tests/mp-workers-runtime.test.ts",
+    "tests/mpRoomFull.ts",
+    "tests/multiplayer-zone-table.test.tsx",
+    "tests/types",
+    "src/vite-env.d.ts"
+  ]
+}

@@ -69,6 +69,7 @@ const noop = () => {}
 function registeredAuth(): AuthValue {
   return {
     ready: true,
+    paidResolved: true,
     session: null,
     userId: 'account-1',
     email: 'craque@test.local',
@@ -76,11 +77,16 @@ function registeredAuth(): AuthValue {
     paid: true,
     renewsAt: null,
     paidUntil: null,
+    patron: false,
+    lifetimeMember: false,
+    lifetimePatron: false,
     provider: null,
     subscriptionActive: true,
     discordId: null,
     displayName: 'Craque 10',
     displayNameChangedAt: null,
+    favoriteClub: null,
+    favoriteClubPrompted: true,
     cloudEnabled: true,
     wakeAuth: noop,
     signInWithEmail: async () => ({ ok: false }),
@@ -91,6 +97,7 @@ function registeredAuth(): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
+    setFavoriteClub: async () => ({ ok: false }),
   }
 }
 

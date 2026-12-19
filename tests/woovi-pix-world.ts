@@ -12,7 +12,7 @@ import * as woovi from '../supabase/functions/_shared/woovi'
 import { loadEdgeFunction } from './edge-function'
 import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
 export type Row = Record<string, unknown>
 export const account = '00000000-0000-4000-8000-000000000001'

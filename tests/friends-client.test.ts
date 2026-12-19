@@ -103,7 +103,7 @@ describe('friends store ownership', () => {
 
   it('runs one fallback poll for three subscribers after three realtime failures', async () => {
     vi.useFakeTimers()
-    const channels: Array<ReturnType<typeof failedChannel>> = []
+    const channels: object[] = []
     function failedChannel() {
       const nextChannel = {
         on: vi.fn(() => nextChannel),
@@ -441,7 +441,7 @@ describe('DM realtime invalidations', () => {
 
   it('falls back to polling and stops realtime retries after repeated subscription failures', async () => {
     vi.useFakeTimers()
-    const channels: Array<ReturnType<typeof failedChannel>> = []
+    const channels: object[] = []
     function failedChannel() {
       const channel = {
         on: vi.fn(() => channel),

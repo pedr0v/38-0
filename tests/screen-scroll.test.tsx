@@ -65,7 +65,7 @@ function guest(): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 /** A page whose scroll the test reads and moves, as the player's finger would. */

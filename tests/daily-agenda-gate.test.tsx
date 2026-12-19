@@ -15,7 +15,7 @@ vi.mock('../src/dailyLeaderboard', async (importOriginal) => ({
   fetchDailyDuelResult: vi.fn(async () => ({ ok: false as const, error: 'offline' })),
 }))
 
-const agendaMocks = vi.hoisted(() => ({ dailyAgendaConflict: vi.fn(() => false) }))
+const agendaMocks = vi.hoisted(() => ({ dailyAgendaConflict: vi.fn<(slot: string, local: Record<string, unknown>) => boolean>(() => false) }))
 vi.mock('../src/dailyAgenda', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/dailyAgenda')>()),
   dailyAgendaConflict: agendaMocks.dailyAgendaConflict,
@@ -53,7 +53,7 @@ function authValue(over: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...over,
-  }
+  } as AuthValue
 }
 
 function renderHome(onStart: () => void) {

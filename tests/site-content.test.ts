@@ -24,7 +24,7 @@ import { CLUB_WORLD_CUP_CAMPAIGNS } from '../src/data/clubWorldCupPool'
 import { getPool } from '../src/data/squads'
 import { competitionAccess, dailyChallengeAccess } from '../src/entitlements'
 import { DAILY_GROUPS, DAILY_MODIFIER_FIRST_DAY_INDEX, dailyChallengeFor } from '../src/engine/daily'
-import { ENGINE_VERSION_STARTS_AT_MS } from '../src/engine/engineVersion'
+import { ENGINE_VERSION, ENGINE_VERSION_STARTS_AT_MS } from '../src/engine/engineVersion'
 import { buildUserTeam, draftPoolForConfig } from '../src/engine/dailyReplay'
 import { splitPots } from '../src/engine/draft'
 import type { League, Mode } from '../src/engine/sim'
@@ -324,7 +324,7 @@ describe('guide sentences that follow the code', () => {
   async function soloFields(league: League, mode: Mode, seed: number) {
     const base = { league, mode, formationId: '4-3-3', style: 'balanced' as const, teamName: 'Guide', encyclopedia: false, manager: false, seed }
     await preloadPoolForConfig({ ...base, stars: false })
-    const pool = draftPoolForConfig(base, { pool: getPool })
+    const pool = draftPoolForConfig(base, { pool: (league, isCup) => getPool(league, isCup, ENGINE_VERSION) })
     const quarters = splitPots(pool)
     const xi = xiEntries(pool[0])
     const opponents = async (stars: boolean) => {

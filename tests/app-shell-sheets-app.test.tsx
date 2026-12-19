@@ -109,7 +109,7 @@ function guest(): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 // The width of the window: `phone` answers the 640px query of usePhoneLayout and of the flags.

@@ -89,6 +89,7 @@ function snapshot(): MultiplayerSnapshot {
     players: [{
       id: 'p1',
       room_id: 'room-1',
+      user_key: null,
       slot_number: 1,
       display_name: 'Host',
       draft_status: 'confirmed',

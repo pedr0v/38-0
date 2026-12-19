@@ -7,7 +7,7 @@
 // "outside the app shell" block reads it.
 import './dom-setup'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
-import { createElement, StrictMode, type ReactElement } from 'react'
+import { createElement, StrictMode, type ComponentProps, type ReactElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const harness = vi.hoisted(() => ({
@@ -746,7 +746,7 @@ describe('a match in the app shell: manager mode', () => {
 describe('a dialog of the season that only its own buttons close', () => {
   const required = (shell: boolean) => render(createElement(AppShellProvider, { value: shell }, createElement(SeasonDialog, {
     sheet: 'club_recap', titleId: 'season-recap-title', ariaLabel: 'Balanço do clube', panelClassName: 'nag-box', closeOnBackdrop: false,
-  }, createElement('h2', { id: 'season-recap-title' }, 'BALANÇO DO CLUBE'), createElement('button', { type: 'button' }, 'Seguir'))))
+  } as ComponentProps<typeof SeasonDialog>, createElement('h2', { id: 'season-recap-title' }, 'BALANÇO DO CLUBE'), createElement('button', { type: 'button' }, 'Seguir'))))
   const hardwareBack = () => {
     const request = new Event(NATIVE_BACK_REQUEST, { cancelable: true })
     act(() => { window.dispatchEvent(request) })

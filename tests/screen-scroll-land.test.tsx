@@ -474,7 +474,7 @@ function guest(): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 async function renderApp(path: string, flags?: Record<string, boolean>) {

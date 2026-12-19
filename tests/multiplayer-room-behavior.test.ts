@@ -83,6 +83,8 @@ type Scenario = {
   racing?: Record<string, Row[]>
   // The first answers of an RPC, in order (then the one of `rpc`).
   rpcQueue?: Record<string, { status?: number; body: unknown; tables?: Record<string, Row[]> }[]>
+  // The first POSTs to a table take these answers in order.
+  postQueue?: Record<string, { status?: number; body: unknown; tables?: Record<string, Row[]> }[]>
 }
 type StepResult = { status: number; body: Row; logs: Row[]; warns: string[]; errors: string[]; calls: string[]; selects: string[]; rpcCalls: { name: string; args: Row | null }[]; writes: { method: string; table: string; body: Row | null }[] }
 
@@ -1635,7 +1637,7 @@ describe.skipIf(!denoAvailable)('The author of a chat message is the account sto
   const authorId = '77777777-7777-4777-8777-777777777777'
   // The public key of an account: what a seat carries as user_key (publicUserKey of the router).
   const userKeyOf = (authUserId: string) => createHash('sha256').update(`38-0:moderation:${authUserId}`).digest('hex')
-  const message = (extra: Row) => ({
+  const message = <T extends Row>(extra: T) => ({
     room_id: roomId,
     player_id: targetId,
     display_name: 'Autora A',
@@ -2170,8 +2172,8 @@ describe.skipIf(!denoAvailable)('the replay pool of a room (Deno)', () => {
   const sha256 = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex')
 
   beforeAll(async () => {
-    await loadPool('brasileirao', false)
-    const pool = getPool('brasileirao', false)
+    await loadPool('brasileirao', false, ENGINE_VERSION)
+    const pool = getPool('brasileirao', false, ENGINE_VERSION)
     dir = mkdtempSync(join(tmpdir(), 'mp-replay-pool-hash-'))
     poolFile = writeBrasileiraoReplayPool(dir)
     poolHash = sha256(JSON.parse(readFileSync(poolFile, 'utf8')).pools)
@@ -2333,7 +2335,7 @@ describe.skipIf(!denoAvailable)('the replay pool of a room (Deno)', () => {
     const reports = runRoom(room, [progress(compiledBuild), progress(otherBuild), progress(clientA)])
     expect(reports.map((step) => step.body.ok)).toEqual([true, true, false])
     expect(reports[2].body.error).toBe('app-update-required')
-    expect(reports.map((step) => step.rpcCalls.find((call) => call.name === 'record_multiplayer_draft_progress')?.args.p_draft_ops))
+    expect(reports.map((step) => step.rpcCalls.find((call) => call.name === 'record_multiplayer_draft_progress')?.args!.p_draft_ops))
       .toEqual([ops.slice(0, 3), ops.slice(0, 3), undefined])
     const [accepted, outdated] = runRoom(room, [confirmWith(otherBuild), confirmWith(clientA)])
     expect(accepted.body).toMatchObject({ ok: true, snapshot: { room: { catalogRevision: ref.revision } } })
@@ -2466,7 +2468,7 @@ describe.skipIf(!denoAvailable)('the replay pool of a room (Deno)', () => {
       const join = { auth: true, body: { action: 'join_room', code: roomCode, playerId: seatId, playerToken: seatToken, clientBuildId: CLIENT_BUILD_ID, ...capable } }
       for (const status of ['drafting', 'ready', 'live', 'finished']) {
         for (const [name, row] of [['unknown revision', unknownPin()], ['other hash', otherHash()]] as [string, Row][]) {
-          const seated = { ...row, status }
+          const seated: Row = { ...row, status }
           const seat = (seated.players as Row[]).find((player) => player.id === seatId)!
           const [step] = run({
             now: fixed(), user, tables: { multiplayer_rooms: [seated] },
@@ -3208,7 +3210,7 @@ describe.skipIf(!denoAvailable)('the catalog a new room is admitted on (Deno)', 
   const readsBC = { ...capable, catalogRevisionCapabilities: [POSITION_CATALOG_REVISION, BUNDESLIGA_HISTORY_CATALOG_REVISION] }
   const patron = { id: userId, paid: true, paid_until: null, patron_until: '2099-01-01T00:00:00Z', display_name: 'Patrono' }
   const requestId = 'create-ligue1-0001'
-  const create = (extra: Row = {}) => ({ auth: true, body: {
+  const create = (extra: Row = {}): { auth: boolean; body: Row } => ({ auth: true, body: {
     action: 'create_room', competition: 'ligue1', visibility: 'private', capacity: 18,
     clientBuildId: CLIENT_BUILD_ID, clientRequestId: requestId, ...capable, ...extra,
   } })
@@ -3907,8 +3909,8 @@ describe.skipIf(!denoAvailable)('confirm_draft after the draft deadline (Deno)',
   let xi: { pos: string; name: string; overall: number }[] = []
 
   beforeAll(async () => {
-    await loadPool('brasileirao', false)
-    const pool = getPool('brasileirao', false)
+    await loadPool('brasileirao', false, ENGINE_VERSION)
+    const pool = getPool('brasileirao', false, ENGINE_VERSION)
     dir = mkdtempSync(join(tmpdir(), 'mp-confirm-deadline-'))
     poolFile = writeBrasileiraoReplayPool(dir)
     // The player's own draft on slot 1, as the app draws it.
@@ -5238,7 +5240,7 @@ describe.skipIf(!denoAvailable)('"Jogar agora": the Bundesliga lobby on E (Deno)
 
   describe('a lobby that exists keeps the catalog it was born with', () => {
     it.each(APPS_WITHOUT_E)('a lobby born on E with people in it: an app without E (%s) takes no seat and opens no other lobby, in its slot and after it', (name, app) => {
-      for (const [when, policyRows] of [[AT, [policy(true)]], [NEXT, [policy(true)]], [NEXT, [policy(false, 8)]]] as const) {
+      for (const [when, policyRows] of [[AT, [policy(true)]], [NEXT, [policy(true)]], [NEXT, [policy(false, 8)]]] as [string, Row[]][]) {
         const born = lobby(when, 'QBUNDE', 'quick-e', 3, E)
         const [step] = run({ now: when, user, filterTables: true, unique: UNIQUE, storage: eStorage, rpc: queueOpen, tables: { profiles: [profile()], ...roomsAndSeats([born]), [POLICY]: policyRows }, requests: [enterQuick(app)] })
         refusedWithNothingWritten(step, `${name} at ${when}`)
@@ -5246,7 +5248,7 @@ describe.skipIf(!denoAvailable)('"Jogar agora": the Bundesliga lobby on E (Deno)
     })
 
     it('a lobby born on E takes an app that reads E, also after the slot turned and with the policy off', () => {
-      for (const [when, policyRows] of [[AT, [policy(true)]], [NEXT, [policy(false, 8)]]] as const) {
+      for (const [when, policyRows] of [[AT, [policy(true)]], [NEXT, [policy(false, 8)]]] as [string, Row[]][]) {
         const born = lobby(when, 'QBUNDE', 'quick-e', 3, E)
         const [step] = run({ now: when, user, filterTables: true, unique: UNIQUE, ...seatIn(born, when), tables: { profiles: [profile()], ...roomsAndSeats([born]), [POLICY]: policyRows }, requests: [enterQuick(readsE)] })
         expect(step.body, when).toMatchObject({ ok: true, session: { roomCode: 'QBUNDE' }, snapshot: { room: { competition: 'bundesliga', catalogAdmission: E } } })

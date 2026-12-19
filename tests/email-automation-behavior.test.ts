@@ -320,7 +320,8 @@ describe.skipIf(!denoAvailable)('email-automation runner', () => {
     })
     // Without the secret, and with a secret that is not a domain of ours, the reminder still goes
     // out, from the domain the emails leave today.
-    for (const env of [{}, { EMAIL_MARKETING_DOMAIN: '' }, { EMAIL_MARKETING_DOMAIN: 'news.38zer0.com.br' }]) {
+    const envs: Record<string, string>[] = [{}, { EMAIL_MARKETING_DOMAIN: '' }, { EMAIL_MARKETING_DOMAIN: 'news.38zer0.com.br' }]
+    for (const env of envs) {
       expect(senders(env), JSON.stringify(env)).toEqual({
         domain: '38zero.com.br',
         from: ['38-0 <naoresponda@38zero.com.br>', '38-0 <noreply@38zero.com.br>'],

@@ -95,12 +95,11 @@ describe('optional mp-api probe', () => {
     status: 200,
     json: async () => (new URL(url).pathname === '/v1/probe' ? mpApiAnswer : current),
   }))
-  // The script types fetchImpl as the global fetch; this stand-in only answers status and json().
   const probe = (fetchImpl: ReturnType<typeof answering>, mpApiUrl?: string | null) => probeProductionCompatibility({
     supabaseUrl,
     anonKey,
     expected: current,
-    fetchImpl: fetchImpl as unknown as typeof fetch,
+    fetchImpl,
     mpApiUrl,
   })
   // What the gate sent before mp-api existed. It must stay like this while MP_API_URL is not set.

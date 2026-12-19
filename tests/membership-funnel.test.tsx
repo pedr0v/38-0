@@ -134,7 +134,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...overrides,
-  }
+  } as AuthValue
 }
 
 function installGtag() {
@@ -503,7 +503,7 @@ describe('membership funnel', () => {
   it('uses the Benefits intent to start signed-out checkout after OTP verification', async () => {
     const gtag = installGtag()
     const signInWithEmail = vi.fn(async () => ({ ok: true }))
-    const verifyEmailCode = vi.fn(async () => ({ ok: true }))
+    const verifyEmailCode = vi.fn<AuthValue['verifyEmailCode']>(async () => ({ ok: true }))
 
     function Harness() {
       const [registered, setRegistered] = useState(false)
@@ -575,7 +575,7 @@ describe('membership funnel', () => {
 
   it('starts the in-place offer checkout after sign-in, through the same account flow as the page', async () => {
     const gtag = installGtag()
-    const verifyEmailCode = vi.fn(async () => ({ ok: true }))
+    const verifyEmailCode = vi.fn<AuthValue['verifyEmailCode']>(async () => ({ ok: true }))
 
     function Harness() {
       const [registered, setRegistered] = useState(false)

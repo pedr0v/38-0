@@ -56,6 +56,7 @@ import { loadPool } from '../src/data/squads'
 import { competitionName, isCupMode } from '../src/engine/sim'
 import { declarations, parseRules } from './css-rules'
 import { scopedStorageKey } from '../src/storageScope'
+import { ENGINE_VERSION } from '../src/engine/engineVersion'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
 const noop = () => {}
@@ -77,6 +78,7 @@ function intersectionEntry(target: Element, isIntersecting = true): Intersection
 class MockIntersectionObserver implements IntersectionObserver {
   readonly root: Element | Document | null = null
   readonly rootMargin: string
+  readonly scrollMargin: string = '0px'
   readonly thresholds: ReadonlyArray<number> = []
 
   constructor(private readonly callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
@@ -119,7 +121,7 @@ function authValue(over: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...over,
-  }
+  } as AuthValue
 }
 
 const row = (over: Partial<DailyChallengeScoreRow> = {}): DailyChallengeScoreRow => ({
@@ -144,13 +146,15 @@ const row = (over: Partial<DailyChallengeScoreRow> = {}): DailyChallengeScoreRow
   ...over,
 })
 
+type ListRange = () => Promise<{ data: DailyChallengeScoreRow[] | null; error: { message: string } | null }>
+
 function listBuilder(data: DailyChallengeScoreRow[]) {
   const builder = {
     select: vi.fn(() => builder),
     eq: vi.fn(() => builder),
     or: vi.fn(() => builder),
     order: vi.fn(() => builder),
-    range: vi.fn(async () => ({ data, error: null })),
+    range: vi.fn<ListRange>(async () => ({ data, error: null })),
   }
   return builder
 }
@@ -589,7 +593,7 @@ describe('Home Daily Challenge leaderboard', () => {
   })
 
   it('replaces the rows with the unavailable line when the leaderboard fails', async () => {
-    const failing = { ...listBuilder([]), range: vi.fn(async () => ({ data: null, error: { message: 'boom' } })) }
+    const failing = { ...listBuilder([]), range: vi.fn<ListRange>(async () => ({ data: null, error: { message: 'boom' } })) }
     failing.select.mockReturnValue(failing)
     failing.eq.mockReturnValue(failing)
     failing.or.mockReturnValue(failing)
@@ -992,7 +996,7 @@ describe('Home Daily Duel hero: names that land after mount', () => {
     await waitFor(() => expect(title.classList.contains('is-pending')).toBe(false))
     expect(container.querySelector('.h1a-daily-played')).toBe(played)
 
-    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode))
+    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode), ENGINE_VERSION)
     const duel = resolveDailyDuel(challenge.dayIndex, squads)
     expect(title.className.split(/\s+/).filter(Boolean)).toEqual(['daily-comp', 'is-duel'])
     expect(title.textContent).toBe(`${duel.A.playerName} × ${duel.B.playerName}`)
@@ -1124,7 +1128,7 @@ describe('Home Daily Duel hero: names from the table of the build', () => {
     expect(scheduledDailyDuelNames(challenge)).toBeNull()
     const competition = competitionName(challenge.league, challenge.mode)
     // What the pool gives for the day, read before the pool is held.
-    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode))
+    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode), ENGINE_VERSION)
     const duel = resolveDailyDuel(challenge.dayIndex, squads)
     const names = `${duel.A.playerName} × ${duel.B.playerName}`
     duelNamesTable.value = await buildDailyDuelNamesTable(challenge.dayIndex - 1, 3)
@@ -1163,7 +1167,7 @@ describe('Home Daily Duel hero: names from the table of the build', () => {
   it('lets the squad pool have the last word when it disagrees with the table', async () => {
     vi.spyOn(Date, 'now').mockReturnValue(unscheduledNow)
     const challenge = todaysChallenge('br', unscheduledNow)
-    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode))
+    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode), ENGINE_VERSION)
     const duel = resolveDailyDuel(challenge.dayIndex, squads)
     duelNamesTable.value = { from: challenge.dayIndex, main: [['Nome Antigo', 'Outro Nome']], extra: [null] }
     const pool = holdPool(challenge.duel!.pool)
@@ -1206,7 +1210,7 @@ describe('Home Daily Duel hero: names from the table of the build', () => {
     const extra = dailyExtraChallengeFor(extraChallengeDayIndex(now))!
     expect(extra.duel).toBeDefined()
     expect(scheduledDailyDuelNames(extra, 'extra')).toBeNull()
-    const squads = await loadPool(extra.duel!.pool, extra.mode === 'season' ? false : isCupMode(extra.mode))
+    const squads = await loadPool(extra.duel!.pool, extra.mode === 'season' ? false : isCupMode(extra.mode), ENGINE_VERSION)
     const duel = resolveDailyExtraDuel(extra.dayIndex, squads)
     duelNamesTable.value = await buildDailyDuelNamesTable(main.dayIndex - 1, 3)
     const [mainA, mainB] = duelNamesTable.value.main[1]!
@@ -1231,7 +1235,7 @@ describe('Home Daily Duel hero: names from the table of the build', () => {
     vi.spyOn(Date, 'now').mockReturnValue(unscheduledNow)
     const challenge = todaysChallenge('br', unscheduledNow)
     const competition = competitionName(challenge.league, challenge.mode)
-    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode))
+    const squads = await loadPool(challenge.duel!.pool, challenge.mode === 'season' ? false : isCupMode(challenge.mode), ENGINE_VERSION)
     const duel = resolveDailyDuel(challenge.dayIndex, squads)
 
     // A bundle built more than two months ago, one built for later days, and a day the build left out.

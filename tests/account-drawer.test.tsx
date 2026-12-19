@@ -30,13 +30,13 @@ const mocks = vi.hoisted(() => ({
   patronCard: false,
   nativePatron: false,
   startCheckout: vi.fn(),
-  manageSubscription: vi.fn(async () => ({ ok: true })),
+  manageSubscription: vi.fn<() => Promise<{ ok: boolean; error?: string }>>(async () => ({ ok: true })),
   startNativeCheckout: vi.fn(async () => ({ ok: true })),
   syncNativePurchases: vi.fn(async () => ({ ok: true })),
-  restoreNativePurchases: vi.fn(async () => ({ ok: true })),
+  restoreNativePurchases: vi.fn<() => Promise<{ ok: boolean; error?: string }>>(async () => ({ ok: true })),
   // Our validator (native-store-validate) refused a receipt during the action.
   validationFailed: false,
-  nativePriceLabel: vi.fn(async (cycle: string) => cycle === 'annual' ? 'R$ 89,90' : 'R$ 9,90'),
+  nativePriceLabel: vi.fn<(cycle: string) => Promise<string>>(async (cycle) => cycle === 'annual' ? 'R$ 89,90' : 'R$ 9,90'),
   trackEvent: vi.fn(),
   trackPosthogEvent: vi.fn(),
   trackMembershipPurchasedOnce: vi.fn(),
@@ -289,9 +289,10 @@ describe('account drawer · player card', () => {
   it('draws a Patrono frame and its displayed medal with the room seat classes, and the season stats', async () => {
     mocks.snapshot = {
       profile: profile({ isMember: true, isPatron: true, equippedFrameKey: 'patron_relva', equippedMedalKey: 'v3_champion' }),
-      series: { series: 'B', position: 1, size: 30, zone: 'promotion', movement: 'seeded', previousSeries: null, seasonNumber: 4, pointsToPromotion: null },
+      series: { series: 'B', position: 1, size: 30, zone: 'promotion', movement: 'seeded', previousSeries: null, seasonNumber: 4, totalPoints: 0, pointsToPromotion: null },
       titles: 3,
       passport: { stamps: 14, total: 36 },
+      passLevel: null,
     }
     renderDrawer(patron({ displayName: 'Craque 10' }), { onPlayerProfile: () => {} })
 
@@ -357,7 +358,7 @@ describe('account drawer · player card', () => {
   })
 
   it('keeps the member frame for a member without a stored frame, and a still medal frame for a free player', async () => {
-    mocks.snapshot = { ...EMPTY_SNAPSHOT, profile: profile({ isMember: true }), series: { series: 'D', position: null, size: null, zone: null, movement: null, previousSeries: null, seasonNumber: 4, pointsToPromotion: null }, titles: 0, passport: { stamps: 0, total: 36 } }
+    mocks.snapshot = { ...EMPTY_SNAPSHOT, profile: profile({ isMember: true }), series: { series: 'D', position: null, size: null, zone: null, movement: null, previousSeries: null, seasonNumber: 4, totalPoints: 0, pointsToPromotion: null }, titles: 0, passport: { stamps: 0, total: 36 } }
     const view = renderDrawer(member())
     await waitFor(() => expect(hasSeatFrame('member', { isMember: true })).toBe(true))
     expect(frameOf().classList.contains('is-member-frame')).toBe(true)
@@ -2081,7 +2082,6 @@ describe('an action refused while the server is down', () => {
   const SENTENCE = 'O servidor está indisponível no momento. Tente de novo daqui a pouco.'
   const storeMember = () => member({ provider: 'apple', subscriptionActive: true, renewsAt: '2031-10-27T12:00:00Z', paidUntil: '2031-10-27T12:00:00Z' })
   const pausedCard = () => member({
-    provider: 'asaas',
     renewsAt: '2031-10-27T12:00:00Z',
     paidUntil: '2031-10-27T12:00:00Z',
     ...billingStateFromProfile({ asaas_customer_id: 'cus_a', asaas_subscription_id: 'sub_a', asaas_canceled: true }, true),

@@ -172,7 +172,7 @@ describe('normalized billing events', () => {
     updateError: { code?: string; message?: string } | null = null,
   ) {
     const attemptUpsert = vi.fn(async () => ({ error: null }))
-    const profileUpsert = vi.fn(async () => ({ error: null }))
+    const profileUpsert = vi.fn<(row: Record<string, unknown>, options?: object) => Promise<{ error: null }>>(async () => ({ error: null }))
     const updateEq = vi.fn(async () => ({ error: updateError }))
     const profileUpdate = vi.fn(() => ({ eq: updateEq }))
     const maybeSingle = vi.fn(async () => ({ data: profile, error: null }))

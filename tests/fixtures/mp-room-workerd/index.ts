@@ -85,6 +85,7 @@ export default {
     if (room === 'pool' && request.method === 'PUT') {
       // A replay pool file put where RoomDO looks for it: /pool/v<engine>/<group>.json.
       const stored = await env.REPLAY_POOLS.put(new URL(request.url).pathname.slice('/pool/'.length), await request.text())
+      if (!stored) return new Response('replay pool put refused', { status: 500 })
       return Response.json({ etag: stored.etag, size: stored.size })
     }
     if (room === 'engine-round' && request.method === 'POST') {

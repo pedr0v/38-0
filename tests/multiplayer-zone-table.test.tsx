@@ -273,7 +273,9 @@ describe('the zone table of an Argentina or MLS room', () => {
       for (const row of table.rows) expect(row.w + row.d + row.l, row.name).toBe(ROUND)
 
       // The other zone, through the selector: its 15 clubs.
-      const select = screen.getByLabelText('View zone') as HTMLSelectElement
+      // The global Element of @cloudflare/workers-types merges into the DOM one, so its
+      // HTMLSelectElement no longer overlaps HTMLElement.
+      const select = screen.getByLabelText('View zone') as unknown as HTMLSelectElement
       expect(Array.from(select.options).map((option) => option.textContent)).toEqual(['Zone A', 'Zone B'])
       fireEvent.change(select, { target: { value: 'A' } })
       const other = shownTable()

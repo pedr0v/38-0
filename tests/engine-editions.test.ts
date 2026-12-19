@@ -264,7 +264,7 @@ describe('the v7 squads, frozen in src/data/v7', () => {
     expect(startHash).not.toBe(usedHash)
     const judged = judgeOnRecordedPool(replayed, startHash, usedHash)
     expect(judged.status).toBe('indeterminate')
-    expect(judged.reason).toMatch(/^replay-pool-changed:/)
+    expect('reason' in judged ? judged.reason : undefined).toMatch(/^replay-pool-changed:/)
     // A day with no recorded pool (the record failed) is not judged either.
     expect(judgeOnRecordedPool(replayed, null, usedHash).status).toBe('indeterminate')
   })

@@ -588,7 +588,7 @@ it('persists a starter sale with a vacant slot and preserves the rest of the lin
   const expectedLineup = before.lineup!.map((index) => index === soldIndex ? null : index === null ? null : before.roster![index].name)
   const fee = Math.round(player.marketValue * 0.65 / 10_000) * 10_000
   const dialog = await screen.findByRole('dialog', { name: /Squad/ })
-  const row = within(dialog).getByRole('rowheader', { name: starter.name, exact: true }).closest('tr')!
+  const row = within(dialog).getByRole('rowheader', { name: starter.name }).closest('tr')!
   const sell = within(row).getByRole('button', { name: 'Sell' })
   const checkpointKey = '38-0:career-season:v1'
   const staleCheckpoint = localStorage.getItem(checkpointKey)!
@@ -601,7 +601,7 @@ it('persists a starter sale with a vacant slot and preserves the rest of the lin
   expect(updated.squad.some((entry) => entry.id === player.id)).toBe(false)
   expect(updated.finances.cash).toBe(career.finances.cash + fee)
   expect(updated.news.filter((item) => item.kind === 'transfer-out')).toHaveLength(1)
-  expect(within(dialog).queryByRole('rowheader', { name: player.name, exact: true })).toBeNull()
+  expect(within(dialog).queryByRole('rowheader', { name: player.name })).toBeNull()
   expect(screen.getByRole('heading', { name: /Dressing room/ })).toBeTruthy()
   expect(starters(loadCareerSeason(null)!)).toEqual(expectedLineup)
   for (const [key, value] of writes.mock.calls) {

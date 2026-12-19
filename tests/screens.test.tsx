@@ -244,7 +244,7 @@ function authValue(paid: boolean): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => paid,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 function authValueWith(overrides: Partial<AuthValue>): AuthValue {
@@ -292,9 +292,9 @@ function competitionButton(view: ReturnType<typeof render>, id: string): HTMLBut
 }
 
 function campaignChip(view: ReturnType<typeof render>, index: number): HTMLButtonElement {
-  const chips = view.container.querySelector('.home-campaign-chips')
+  const chips = view.container.querySelector<HTMLElement>('.home-campaign-chips')
   if (!chips) throw new Error('campaign chips not rendered')
-  return within(chips).getAllByRole('button')[index]
+  return within(chips).getAllByRole<HTMLButtonElement>('button')[index]
 }
 
 function configSheet(view: ReturnType<typeof render>) {
@@ -2311,7 +2311,7 @@ describe('Standalone screens mount', () => {
         manager: true,
         stars: true,
       }))
-      let started: GameConfig | null = null
+      let started = null as GameConfig | null
       const view = render(createElement(AuthCtx.Provider, { value: authValue(true) }, createElement(Home, {
         onStart: (config: GameConfig) => { started = config },
         onContinue: noop,

@@ -111,7 +111,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...overrides,
-  }
+  } as AuthValue
 }
 
 function installSupabase(rows = []) {

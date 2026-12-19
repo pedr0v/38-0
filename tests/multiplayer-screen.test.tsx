@@ -22,6 +22,7 @@ import {
   multiplayerLiveTickMs,
   type MultiplayerDraftTraceOp,
   type MultiplayerPlayer,
+  type MultiplayerRoomSettings,
   type MultiplayerRoomSummary,
   type MultiplayerSnapshot,
   type MultiplayerSession,
@@ -222,7 +223,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...overrides,
-  }
+  } as AuthValue
 }
 
 function friendshipProfile(userKey: string, relation: 'self' | 'none' | 'outgoing' | 'incoming' | 'friends' | 'blocked') {
@@ -370,7 +371,7 @@ function publicSummary(snapshot: MultiplayerSnapshot): MultiplayerRoomSummary {
   const humans = snapshot.players.filter((player) => !player.is_cpu && player.draft_status !== 'left')
   const host = humans.find((player) => player.id === snapshot.room.host_player_id) ?? null
   return {
-    room: { ...snapshot.room, live_state: null },
+    room: { ...snapshot.room, live_state: null } as MultiplayerRoomSummary['room'],
     humanCount: humans.length,
     onlineHumans: humans.length,
     confirmedHumans: humans.filter((player) => player.draft_status === 'confirmed').length,
@@ -857,7 +858,7 @@ beforeEach(() => {
         playerToken: options.session.playerToken,
         idle: idleState.idle,
         idleForMs: idleState.idle ? idleState.idleForMs : 0,
-      }).then((response) => {
+      }).then((response: { ok: boolean; error?: string }) => {
         if (!disposed && !response.ok) {
           void handlers.onError?.(new Error(response.error ?? 'heartbeat-failed'), 'heartbeat')
         }
@@ -917,7 +918,7 @@ describe('Multiplayer screen', () => {
 
   it('shows 16 seats and the 5 minute lobby timer for a live draft Weekend room', async () => {
     const snapshot = liveSnapshot()
-    snapshot.room = { ...snapshot.room, competition: 'weekend', visibility: 'public', status: 'lobby', capacity: 32, live_state: null, settings: { lobbyReadyAt: new Date(Date.now() - 60000).toISOString(), liveDraft: 1 } }
+    snapshot.room = { ...snapshot.room, competition: 'weekend', visibility: 'public', status: 'lobby', capacity: 32, live_state: null, settings: { lobbyReadyAt: new Date(Date.now() - 60000).toISOString(), liveDraft: 1 } as MultiplayerRoomSettings }
     const summary = { ...publicSummary(snapshot), onlineHumans: 9, humanCount: 9 }
     multiplayerMocks.request.mockImplementation(async (action: string) => {
       if (action === 'weekend_status') return { ok: true, event: { id: 'weekend-001', starts_at: '2026-10-02T18:00:00Z', ends_at: '2099-10-05T00:00:00Z', patron_cutoff_at: '2026-10-03T18:00:00Z', points_multiplier: 1.5, multiplier_starts_at: '2026-10-02T18:00:00Z', settled_at: null }, ranking: [] }
@@ -1019,7 +1020,7 @@ describe('Multiplayer screen', () => {
 
   it('shows the 16 human cap in the lobby of a live draft Weekend room', async () => {
     const snapshot = liveSnapshot()
-    snapshot.room = { ...snapshot.room, competition: 'weekend', mode: 'copadobrasil', league: 'brasileirao', status: 'lobby', capacity: 32, current_round: 0, live_state: null, settings: { weekendEventId: 'weekend-001', lobbyReadyAt: new Date().toISOString(), liveDraft: 1 } }
+    snapshot.room = { ...snapshot.room, competition: 'weekend', mode: 'copadobrasil', league: 'brasileirao', status: 'lobby', capacity: 32, current_round: 0, live_state: null, settings: { weekendEventId: 'weekend-001', lobbyReadyAt: new Date().toISOString(), liveDraft: 1 } as MultiplayerRoomSettings }
     snapshot.players = snapshot.players.map(player => ({ ...player, draft_status: 'joined', picks_count: 0, xi: null }))
     const session = { roomCode: 'ABC123', playerId: 'p1', playerToken: 'token-1' }
     multiplayerMocks.request.mockImplementation(async (action: string) => {
@@ -1597,11 +1598,11 @@ describe('Multiplayer screen', () => {
 
     // A brasileirao room in the draft. The server holds three signings of the seat.
     async function seatFixture() {
-      await loadPool('brasileirao', false)
+      await loadPool('brasileirao', false, ENGINE_VERSION)
       const formation = FORMATIONS.find((f) => f.id === '4-3-3')!
       const budget = rerollBudget(false, false)
       const seed = 515151
-      let expected = startDraft(getPool('brasileirao', false), formation, mulberry32(deriveMultiplayerDraftSeed(seed, 1)),
+      let expected = startDraft(getPool('brasileirao', false, ENGINE_VERSION), formation, mulberry32(deriveMultiplayerDraftSeed(seed, 1)),
         budget.total, false, potPicksFor('roundRobin'), budget.adGated)
       const storedOps: MultiplayerDraftTraceOp[] = []
       const storedNames: string[] = []
@@ -2652,7 +2653,7 @@ describe('Multiplayer screen', () => {
       settings: { lobbyReadyAt: null, quickPlay: { key: 'quick:2026-11-19T12:00:00.000Z', version: 1, competition: 'brasileirao' } } as MultiplayerRoomSummary['room']['settings'],
     },
     humanCount: humans, onlineHumans: humans, memberRoom: false, hostName: 'Host', hostIsMember: false, hostIsAdmin: false,
-  } as MultiplayerRoomSummary)
+  } as unknown as MultiplayerRoomSummary)
 
   it('puts "Jogar agora" first in the lobby and enters the single queue, picking no competition', async () => {
     setLang('pt')
@@ -7862,8 +7863,8 @@ describe('Multiplayer screen', () => {
   })
 
   it('does not confirm a completed draft when progress cannot flush', async () => {
-    await loadPool('brasileirao', false)
-    const pool = getPool('brasileirao', false)
+    await loadPool('brasileirao', false, ENGINE_VERSION)
+    const pool = getPool('brasileirao', false, ENGINE_VERSION)
     const formation = FORMATIONS.find((f) => f.id === '4-3-3')!
     const budget = rerollBudget(false, false)
     const seed = 424242
@@ -8320,11 +8321,11 @@ describe('Multiplayer screen', () => {
     // The seat's draft up to the first pair of signed players who can change places, then that
     // pair changing places `exchanges` times, as the ledger of the server holds it.
     async function openDraftWithMoves(exchanges: number) {
-      await loadPool('brasileirao', false)
+      await loadPool('brasileirao', false, ENGINE_VERSION)
       const formation = FORMATIONS.find((f) => f.id === '4-3-3')!
       const budget = rerollBudget(false, false)
       const seed = 424242
-      let expected = startDraft(getPool('brasileirao', false), formation, mulberry32(deriveMultiplayerDraftSeed(seed, 1)),
+      let expected = startDraft(getPool('brasileirao', false, ENGINE_VERSION), formation, mulberry32(deriveMultiplayerDraftSeed(seed, 1)),
         budget.total, false, potPicksFor('roundRobin'), budget.adGated)
       const storedOps: MultiplayerDraftTraceOp[] = []
       const exchange = () => offeredMoves(expected).find(([, to]) => expected.picks[to] !== null)
@@ -8465,8 +8466,8 @@ describe('Multiplayer screen', () => {
   ])('only requests and displays private lobbies for %s', async (email, includePrivate) => {
     setLang('pt')
     const base = liveSnapshot()
-    const privateRoom = liveSnapshot({ room: { ...base.room, id: 'private-room', code: 'OWN777', status: 'lobby', visibility: 'private', settings: { ...base.room.settings, waitUntilFull: true } }, me: null })
-    const publicRoom = liveSnapshot({ room: { ...base.room, id: 'public-room', code: 'PUB777', status: 'lobby', visibility: 'public', settings: { ...base.room.settings, waitUntilFull: true } }, me: null })
+    const privateRoom = liveSnapshot({ room: { ...base.room, id: 'private-room', code: 'OWN777', status: 'lobby', visibility: 'private', settings: { ...base.room.settings, waitUntilFull: true } as MultiplayerRoomSettings } })
+    const publicRoom = liveSnapshot({ room: { ...base.room, id: 'public-room', code: 'PUB777', status: 'lobby', visibility: 'public', settings: { ...base.room.settings, waitUntilFull: true } as MultiplayerRoomSettings } })
     multiplayerMocks.request.mockImplementation(async (action: string) => {
       if (action === 'list_public') return { ok: true, rooms: [publicSummary(privateRoom), publicSummary(publicRoom)], activeRooms: [] }
       return { ok: true, rooms: [] }
@@ -8598,11 +8599,11 @@ describe('Room draft · the clock reaches zero with the player on the screen', (
   // A room in the draft whose clock has 10 s left at T0: the viewer's seat with three signings,
   // nobody touching the screen. `answerConfirm` is the server's answer to the app's own confirm.
   async function openDraftNearZero(answerConfirm: (payload: Row, snapshot: MultiplayerSnapshot) => unknown) {
-    await loadPool('brasileirao', false)
+    await loadPool('brasileirao', false, ENGINE_VERSION)
     const formation = FORMATIONS.find((f) => f.id === '4-3-3')!
     const budget = rerollBudget(false, false)
     const seed = 424242
-    let expected = startDraft(getPool('brasileirao', false), formation, mulberry32(deriveMultiplayerDraftSeed(seed, 1)),
+    let expected = startDraft(getPool('brasileirao', false, ENGINE_VERSION), formation, mulberry32(deriveMultiplayerDraftSeed(seed, 1)),
       budget.total, false, potPicksFor('roundRobin'), budget.adGated)
     const storedOps: MultiplayerDraftTraceOp[] = []
     for (let i = 0; i < 3; i++) {

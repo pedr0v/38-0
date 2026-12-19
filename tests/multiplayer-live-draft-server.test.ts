@@ -124,14 +124,14 @@ function fakeDb() {
       if (!stored) return
       const heavy = structuredClone(stored.heavy) as LiveDraftHeavy
       delete heavy.streams
-      const core = { ...structuredClone(stored.core), seed } as LiveDraftCore
+      const core = { ...structuredClone(stored.core as LiveDraftCore), seed }
       delete core.id
       stored = { ...stored, core, heavy }
     },
     // Turns the stored draft into a rules 2 draft: a draft that started before the rules 3 deploy.
     useRules2() {
       if (!stored) return
-      stored = { ...stored, core: { ...structuredClone(stored.core), rules: 2 } as LiveDraftCore }
+      stored = { ...stored, core: { ...structuredClone(stored.core as LiveDraftCore), rules: 2 } as LiveDraftCore }
     },
   }
 }

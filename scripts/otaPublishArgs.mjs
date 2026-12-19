@@ -162,6 +162,9 @@ export function checkBundleMajor({ version, channelBundle, args = [] }) {
   ].join('\n'))
 }
 
+/**
+ * @param {{ stamp: *, channel?: string, rolloutRaw: *, explicitVersion?: string | null, acceptedNativeChange?: string[] }} options
+ */
 export function buildCapgoUploadArgs({ stamp, channel = 'production', rolloutRaw, explicitVersion, acceptedNativeChange = [] }) {
   const normalizedChannel = String(channel).trim()
   if (!normalizedChannel) throw new Error('--channel must not be empty.')

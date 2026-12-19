@@ -14,7 +14,7 @@ import * as posthog from '../supabase/functions/_shared/posthog'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import { loadEdgeFunction } from './edge-function'
 
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 
 export type Row = Record<string, unknown>
 

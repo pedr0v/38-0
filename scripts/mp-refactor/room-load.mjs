@@ -122,6 +122,7 @@ export function assertStagingRef(stagingRef) {
  * The API this run may talk to. `local` (the default) is assertLocalApi, as before. `staging` takes
  * exactly https://<staging ref>.supabase.co, and returns its origin, the only value used afterwards.
  * Nothing here touches the network.
+ * @param {{ apiUrl?: string, target?: string, stagingRef?: string }} [options]
  */
 export function legacyTarget({ apiUrl, target = 'local', stagingRef } = {}) {
   if (target !== 'local' && target !== 'staging') throw new Error('--target is local or staging')
@@ -229,6 +230,9 @@ export class StagingSqlError extends Error {
 /**
  * The staging database, checked before it is opened: the file is chmod 600 and its URL is the
  * staging one. `connect` is the `postgres` package (a double in the tests).
+ * @param {string} file
+ * @param {string} stagingRef
+ * @param {{ stat?: typeof statSync, read?: typeof readFileSync, connect?: (options: object) => any }} [deps]
  */
 export async function openStagingSql(file, stagingRef, { stat = statSync, read = readFileSync, connect } = {}) {
   const problem = secretFileProblem(stat(file), 'the database URL file')
@@ -784,6 +788,8 @@ export function resetStatements(probe) {
 /**
  * What the run reads beside the API on a local stack: the Docker containers of `supabase start`.
  * `runImpl` is execFile (a double in the tests).
+ * @param {string} projectId
+ * @param {(file: string, args: string[], options?: object) => Promise<{ stdout: string, stderr: string }>} [runImpl]
  */
 export function localProbe(projectId, runImpl = run) {
   const containers = Object.fromEntries(SERVICES.map((service) => [service, `supabase_${service}_${projectId}`]))
@@ -840,6 +846,8 @@ const STATEMENTS_SQL = `select coalesce(json_agg(t), '[]') from (select r.rolnam
 /**
  * The server side of a run, after the players stopped. On a local stack, what it always read; on
  * staging, the SQL reads only, and every other figure is null with its reason in `notMeasured`.
+ * @param {any} probe
+ * @param {{ startedIso: string, marks: { phase: string, at: number }[], stoppedAt: number, cpuSamples: object[], roomId: string | null, kongConnections?: number | null, statementsReset?: boolean }} run
  */
 export async function collectServerSide(probe, { startedIso, marks, stoppedAt, cpuSamples, roomId, kongConnections = null, statementsReset = true }) {
   const notMeasured = {}

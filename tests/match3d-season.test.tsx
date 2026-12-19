@@ -146,12 +146,12 @@ it('keeps the real home strip on the host at a neutral venue while putting the u
   ])
 })
 
-it.each([{ practice: true }, { manager: false }])('offers 3D in a solo run with %j', async (config) => {
+it.each<Partial<GameConfig>>([{ practice: true }, { manager: false }])('offers 3D in a solo run with %j', async (config) => {
   start(config)
   expect(await choosePitch()).toBeTruthy()
 })
 
-it.each([
+it.each<Partial<GameConfig>>([
   { daily: 321, manager: false },
   { practice: true },
   { manager: false },

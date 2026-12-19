@@ -74,8 +74,8 @@ describe('mp room reducer: account deletion in the lobby', () => {
     const anaSeat = room.seat('ana')!.id
     const anaLine = say(room, 'ana', 'oi pessoal')
     const biaLine = say(room, 'bia', 'oi ana')
-    room.cmd('bia', 'chat_report', { messageId: anaLine, reason: 'spam', reasonDetail: null })
-    room.cmd('ana', 'chat_report', { messageId: biaLine, reason: 'spam', reasonDetail: null })
+    room.cmd('bia', 'chat_report', { messageId: anaLine, reason: 'spam' })
+    room.cmd('ana', 'chat_report', { messageId: biaLine, reason: 'spam' })
     expect(room.state.reports.map((report) => report.reporterUserId).sort()).toEqual([U.ana, U.bia].sort())
     const seqBefore = room.state.seq
     expect(stateText(room)).toContain(U.ana)
@@ -146,7 +146,7 @@ describe('mp room reducer: account deletion in the lobby', () => {
     room.connect('mod')
     room.cmd('mod', 'join_seat', {})
     const anaSeat = room.seat('ana')!.id
-    const ban = room.cmd('mod', 'chat_moderate', { action: 'ban', targetPlayerId: anaSeat, banHours: 1, reason: 'spam' })
+    const ban = room.cmd('mod', 'chat_moderate', { targetPlayerId: anaSeat, banHours: 1, reason: 'spam' })
     const reset = room.cmd('mod', 'name_reset', { targetPlayerId: anaSeat, kind: 'display_name' })
     const banEffect = ban.effects.find((effect) => effect.kind === 'chat_moderate')!
     const resetEffect = reset.effects.find((effect) => effect.kind === 'name_reset')!

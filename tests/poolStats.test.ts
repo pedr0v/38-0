@@ -4,6 +4,7 @@ import { poolStatsFor, SQUAD_COLLECTION } from '../src/data/poolStats'
 import { loadPool } from '../src/data/squads'
 import { POOLS } from './harness'
 import type { League } from '../src/engine/sim'
+import { ENGINE_VERSION } from '../src/engine/engineVersion'
 
 describe('pool stats manifest', () => {
   for (const c of [
@@ -36,13 +37,13 @@ describe('pool stats manifest', () => {
   }
 
   it('loads the brasileirao2026 lazy pool', async () => {
-    const pool = await loadPool('brasileirao2026', false)
+    const pool = await loadPool('brasileirao2026', false, ENGINE_VERSION)
     expect(pool).toHaveLength(20)
     expect(pool.reduce((total, squad) => total + squad.players.length, 0)).toBe(518)
   })
 
   it('loads the sourced Euro lazy pool', async () => {
-    const pool = await loadPool('euro', false)
+    const pool = await loadPool('euro', false, ENGINE_VERSION)
     expect(pool).toHaveLength(124)
     expect(pool.reduce((total, squad) => total + squad.players.length, 0)).toBe(2807)
   })

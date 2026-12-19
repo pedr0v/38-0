@@ -577,7 +577,7 @@ describe('the store builds leave the move back to Membro to the website', () => 
     manageMocks.scheduleDowngrade.mockResolvedValue(mandateAnswer)
     const page = () => (
       <AuthCtx.Provider value={authValue({ patron: true, provider: 'woovi' })}>
-        <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} />
+        <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} onCheckoutPlan={() => {}} />
       </AuthCtx.Provider>
     )
     const { container, rerender } = render(page())

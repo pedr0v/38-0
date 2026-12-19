@@ -95,7 +95,7 @@ function leagueState(table: MultiplayerTableRow[], roundNumber: number): Multipl
 // the last round of a round-robin room: phase 'finished', tournamentComplete and the top row of
 // rankedLeagueTableRows as champion, with no eliminatedPlayerIds.
 function completedLikeTheServer(state: MultiplayerLiveState, players: MultiplayerPlayer[]): MultiplayerLiveState {
-  const championPlayerId = String(rankedLeagueTableRows(state as unknown as Row)[0]?.playerId)
+  const championPlayerId = String(rankedLeagueTableRows(state as unknown as Row, {})[0]?.playerId)
   return {
     ...state,
     phase: 'finished',

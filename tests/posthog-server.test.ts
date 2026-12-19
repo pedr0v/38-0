@@ -47,7 +47,7 @@ const env: Record<string, string | undefined> = {}
 type DenoShim = { env: { get: (name: string) => string | undefined } }
 
 function installDeno() {
-  ;(globalThis as typeof globalThis & { Deno?: DenoShim }).Deno = { env: { get: (name) => env[name] } }
+  ;(globalThis as { Deno?: DenoShim }).Deno = { env: { get: (name) => env[name] } }
 }
 
 function sentBodies(fetchMock: ReturnType<typeof vi.fn>): Array<Record<string, unknown>> {
@@ -223,7 +223,7 @@ describe('PostHog capture helper', () => {
 
   it('posts to the capture endpoint with the key and only the hash of the account', async () => {
     env.POSTHOG_KEY = 'phc_test'
-    const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }))
+    const fetchMock = vi.fn<typeof fetch>(async () => new Response('{}', { status: 200 }))
     vi.stubGlobal('fetch', fetchMock)
     await captureForUser(consentDb().db, 'membership_activated', USER_ID, { provider: 'woovi' }, { uuidSeed: 'seed', timestamp: '2026-10-01T12:00:00Z' })
     expect(fetchMock.mock.calls[0][0]).toBe('https://us.i.posthog.com/i/v0/e/')

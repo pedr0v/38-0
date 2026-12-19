@@ -18,7 +18,7 @@ import type { AuthValue } from '../src/authContext'
 const nativeBillingMocks = vi.hoisted(() => ({
   nativeBillingConfigured: vi.fn(() => true),
   nativePatronBillingConfigured: vi.fn(() => false),
-  nativePriceLabel: vi.fn(async (cycle: string) => cycle === 'annual' ? 'R$ 89,90' : 'R$ 9,90'),
+  nativePriceLabel: vi.fn<(cycle: string) => Promise<string>>(async (cycle) => cycle === 'annual' ? 'R$ 89,90' : 'R$ 9,90'),
   restoreNativePurchases: vi.fn(async () => ({ ok: true })),
   startNativeCheckout: vi.fn(async () => ({ ok: true })),
   syncNativePurchases: vi.fn(async () => ({ ok: true })),
@@ -95,7 +95,7 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
     ...overrides,
-  }
+  } as AuthValue
 }
 
 // The account drawer renders in a portal on document.body, so the checks read the whole body.

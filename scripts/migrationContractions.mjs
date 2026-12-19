@@ -411,6 +411,9 @@ export function addedMigrations(git, env = {}) {
 // added: the names this change adds, or null when that is unknown (an expand migration added in
 // the same change is then not caught).
 // Why db:verify must refuse the migrations, or null.
+/**
+ * @param {{ migrations: { name: string, sql: string }[], baseline: Set<string>, added?: Set<string> | null }} input
+ */
 export function migrationContractionError({ migrations, baseline, added = null }) {
   const names = new Set(migrations.map(({ name }) => name))
   const problems = []

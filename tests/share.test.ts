@@ -38,7 +38,7 @@ vi.mock('../src/native', () => ({
 }))
 
 const setNavigatorShare = (canShare: boolean) => {
-  const share = vi.fn(() => Promise.resolve())
+  const share = vi.fn<(data?: ShareData) => Promise<void>>(() => Promise.resolve())
   Object.defineProperty(navigator, 'canShare', { configurable: true, value: vi.fn(() => canShare) })
   Object.defineProperty(navigator, 'share', { configurable: true, value: share })
   return share

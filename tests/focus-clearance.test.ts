@@ -220,7 +220,7 @@ describe('clearFocusedControl with the ring drawn around the control', () => {
     const card = document.createElement('div')
     field.replaceWith(card)
     card.append(field)
-    withRing(card as HTMLButtonElement)
+    withRing(card)
     card.getBoundingClientRect = () => {
       const box = field.getBoundingClientRect()
       return rect(box.top - 40, box.bottom + 40)
@@ -1375,7 +1375,7 @@ function buildGiftSheet(codeTopAtRest: number) {
 // The campaign ticket at 360x640 with the sheet scrolled to its top: Tab from CLÁSSICO focuses
 // ENCICLOPÉDIA, whose box ends 0.4px over the sticky foot in Firefox (11.4px in Chromium). None of
 // the box's own points is under the foot, but its ring (3px + 2px offset) is, 4.6px of it.
-function withRing(button: HTMLButtonElement, width = 3, offset = 2): HTMLButtonElement {
+function withRing<T extends HTMLElement>(button: T, width = 3, offset = 2): T {
   button.style.outlineStyle = 'solid'
   button.style.outlineWidth = `${width}px`
   button.style.outlineOffset = `${offset}px`

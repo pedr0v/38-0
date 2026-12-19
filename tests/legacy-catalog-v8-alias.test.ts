@@ -178,7 +178,7 @@ describe('the upload of the v8 alias', () => {
     const drifted = withOtherSquads(v8, 'multi-ligue1').find((item) => item.objectPath === path)!.body
     const samePools = JSON.parse(v8.find((item) => item.objectPath === path)!.body)
     for (const body of [drifted, JSON.stringify({ ...samePools, pool: 'multi-english' }), '{', new Error('storage timeout')]) {
-      const remote = { ...uploadedEarlier(v8), [path]: body }
+      const remote: Record<string, string | Error> = { ...uploadedEarlier(v8), [path]: body }
       delete remote['v8/br.json']
       const { reads, writes, storage } = recordingStorage(remote)
       await expect(uploadReplayPoolExports([...v7, ...v8], { digests: LEGACY_V8_DIGESTS, storage }))

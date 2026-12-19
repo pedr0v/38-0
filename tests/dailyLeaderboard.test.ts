@@ -111,6 +111,10 @@ function singleBuilder(data: DailyChallengeScoreRow | null, error: { message: st
   return builder
 }
 
+// What the code under test passes to supabase.functions.invoke.
+type InvokeOptions = { body: Record<string, unknown> }
+type Invoke = (name: string, options: InvokeOptions) => Promise<{ data: unknown; error: unknown }>
+
 function authenticatedClient(invoke: ReturnType<typeof vi.fn>, from?: ReturnType<typeof vi.fn>, userId = 'user-1') {
   return {
     auth: { getSession: vi.fn(async () => ({ data: { session: { user: { id: userId } } }, error: null })) },
@@ -479,7 +483,7 @@ describe('daily leaderboard submission', () => {
     })
 
     expect(queuePendingDailySubmission(input)).toBe(true)
-    expect(pendingDailySubmissions(input.userId)[0]?.trace.f).toBe('5-4-1')
+    expect(pendingDailySubmissions(input.userId)[0]?.trace?.f).toBe('5-4-1')
     expect(formationAllowlist('../supabase/functions/daily-challenge-submit/index.ts', 'VALID_FORMATIONS'))
       .toContain('5-4-1')
   })
@@ -925,7 +929,7 @@ describe('daily leaderboard submission', () => {
     stored.engineVersion = 1
     delete stored.engineFingerprint
     localStorage.setItem(key, JSON.stringify(stored))
-    const invoke = vi.fn(async () => ({ data: { ok: true, row: row({ points: 10, verified: null }) }, error: null }))
+    const invoke = vi.fn<Invoke>(async () => ({ data: { ok: true, row: row({ points: 10, verified: null }) }, error: null }))
     mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
 
     expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
@@ -946,7 +950,7 @@ describe('daily leaderboard submission', () => {
     const originalFingerprint = 'a'.repeat(64)
     stored.engineFingerprint = originalFingerprint
     localStorage.setItem(key, JSON.stringify(stored))
-    const invoke = vi.fn(async () => ({ data: { ok: true, row: row({ points: 10, verified: null }) }, error: null }))
+    const invoke = vi.fn<Invoke>(async () => ({ data: { ok: true, row: row({ points: 10, verified: null }) }, error: null }))
     mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
 
     expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
@@ -993,7 +997,7 @@ describe('daily leaderboard submission', () => {
     vi.setSystemTime(new Date('2026-11-30T03:01:00Z'))
     expect(PREVIOUS_ENGINE_VERSION).not.toBe(ENGINE_VERSION)
     const input = submission()
-    const lostInvoke = vi.fn(async () => ({ data: null, error: new Error('network unavailable') }))
+    const lostInvoke = vi.fn<Invoke>(async () => ({ data: null, error: new Error('network unavailable') }))
     mockedGetSupabase.mockResolvedValue(authenticatedClient(lostInvoke) as never)
     expect((await submitDailyChallengeScoreWithRetry(input, [], PREVIOUS_ENGINE_VERSION)).ok).toBe(false)
     expect(lostInvoke.mock.calls[0][1].body.engineVersion).toBe(PREVIOUS_ENGINE_VERSION)
@@ -1006,7 +1010,7 @@ describe('daily leaderboard submission', () => {
     })
 
     vi.setSystemTime(new Date('2026-11-30T03:07:00Z'))
-    const invoke = vi.fn(async () => ({ data: { ok: true, row: row({ points: 10 }) }, error: null }))
+    const invoke = vi.fn<Invoke>(async () => ({ data: { ok: true, row: row({ points: 10 }) }, error: null }))
     mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
     expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
     expect(invoke).toHaveBeenCalledOnce()
@@ -1038,7 +1042,7 @@ describe('daily leaderboard submission', () => {
     expect(nextPendingDailyRecoveryDelay('user-1')).toBe(5 * 60_000)
 
     vi.setSystemTime(new Date('2026-07-10T12:06:00Z'))
-    const invoke = vi.fn(async () => ({ data: { ok: true, row: row({ points: 10 }) }, error: null }))
+    const invoke = vi.fn<Invoke>(async () => ({ data: { ok: true, row: row({ points: 10 }) }, error: null }))
     mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
     const [left, right] = await Promise.all([
       recoverPendingDailySubmission('user-1'),

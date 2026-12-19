@@ -37,7 +37,7 @@ function authValue(): AuthValue {
     deleteAccount: async () => ({ ok: false }),
     refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 // App reads the URL at module load, so each test sets the URL first and imports a fresh App.

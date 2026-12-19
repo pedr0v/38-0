@@ -103,6 +103,7 @@ function moveFile(from, to) {
 /**
  * The steps of the activation PR that this script does not take. `identityRefs` (of the plan) adds
  * the references of the draft identity maps to fix, before the step that builds the engine bundle.
+ * @param {{ chunk: string, newChunk: boolean, identityRefs?: *[] }} plan
  */
 export function followUpSteps({ chunk, newChunk, identityRefs = [] }) {
   const wiring = newChunk

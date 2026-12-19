@@ -89,7 +89,7 @@ function cache(flags: Record<string, boolean | string>, at = Date.now(), asked =
   localStorage.setItem(CACHE_KEY, JSON.stringify({ v: 1, at, asked, flags, careerAt: at }))
 }
 
-function kept(): { v: number; at: number; asked: number; flags: Record<string, boolean | string> } {
+function kept(): { v: number; at: number; careerAt: number; asked: number; flags: Record<string, boolean | string>; forced?: string[]; epoch?: number } {
   return JSON.parse(localStorage.getItem(CACHE_KEY)!)
 }
 

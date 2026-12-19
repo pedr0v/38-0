@@ -98,7 +98,7 @@ function authValue(): AuthValue {
     signInWithGoogle: async () => ({ ok: false }), signInWithApple: async () => ({ ok: false }),
     signOut: async () => {}, deleteAccount: async () => ({ ok: false }), refreshProfile: async () => false,
     updateDisplayName: async () => ({ ok: false }),
-  }
+  } as unknown as AuthValue
 }
 
 // A short fast round whose room clock is already over: without the broadcast, its actions are open.

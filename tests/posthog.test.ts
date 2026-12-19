@@ -194,19 +194,21 @@ describe('URL and payload sanitizing (before_send)', () => {
 
   it('replay mask: sanitizes the page URL, never empty, and drops every network request', async () => {
     const { maskReplayRequest } = await import('../src/posthog')
-    expect(maskReplayRequest({ name: 'https://38zero.com.br/multi/ROOM42?invite=x#access_token=y' }))
+    // The recorder hands the mask partial entries (a page has only its name), so the fixtures are partial too.
+    const mask = (request: Partial<Parameters<typeof maskReplayRequest>[0]>) => maskReplayRequest(request as Parameters<typeof maskReplayRequest>[0])
+    expect(mask({ name: 'https://38zero.com.br/multi/ROOM42?invite=x#access_token=y' }))
       .toEqual({ name: 'https://38zero.com.br/multi/:code' })
     // The iOS app page (capacitor://localhost) is our own origin and keeps its masked URL; another
     // capacitor host falls back to the masked path instead of '' (the recorder would drop the meta event).
-    expect(maskReplayRequest({ name: 'capacitor://localhost/liga/ABCD2345?invite=x' })).toEqual({ name: 'capacitor://localhost/liga/:key' })
-    expect(maskReplayRequest({ name: 'capacitor://evil/liga/ABCD2345?invite=x' })).toEqual({ name: '/liga/:key' })
-    expect(maskReplayRequest({ name: 'javascript:alert(1)' })).toEqual({ name: '/' })
+    expect(mask({ name: 'capacitor://localhost/liga/ABCD2345?invite=x' })).toEqual({ name: 'capacitor://localhost/liga/:key' })
+    expect(mask({ name: 'capacitor://evil/liga/ABCD2345?invite=x' })).toEqual({ name: '/liga/:key' })
+    expect(mask({ name: 'javascript:alert(1)' })).toEqual({ name: '/' })
     // Network plugin requests always carry more than the name.
     const url = 'https://abc.supabase.co/rest/v1/multiplayer_rooms?code=eq.ROOM42'
-    expect(maskReplayRequest({ name: url, method: undefined, initiatorType: 'fetch', entryType: 'resource' })).toBeNull()
-    expect(maskReplayRequest({ name: url, method: 'GET' })).toBeNull()
-    expect(maskReplayRequest({ name: url, entryType: 'serverTiming' })).toBeNull()
-    expect(maskReplayRequest({ name: url, isInitial: true })).toBeNull()
+    expect(mask({ name: url, method: undefined, initiatorType: 'fetch', entryType: 'resource' })).toBeNull()
+    expect(mask({ name: url, method: 'GET' })).toBeNull()
+    expect(mask({ name: url, entryType: 'serverTiming' })).toBeNull()
+    expect(mask({ name: url, isInitial: true })).toBeNull()
   })
 
   it('keeps the SDK $direct referrer sentinel instead of turning it into a path', () => {

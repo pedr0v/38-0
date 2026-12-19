@@ -19,7 +19,7 @@ import { processWooviPayment } from '../supabase/functions/_shared/wooviBilling'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 
-;(globalThis as typeof globalThis & { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
+;(globalThis as { Deno?: unknown }).Deno ??= { env: { get: () => undefined } }
 const userId = '00000000-0000-4000-8000-000000000001'
 const attemptId = '00000000-0000-4000-8000-000000000002'
 const correlationID = `${userId}:${attemptId}`
@@ -234,7 +234,7 @@ describe('PIX Automático: the payer Woovi gets, and a request it refuses', () =
    */
   function wooviSubscriptions(answer: (body: Row) => Response) {
     const created: Row[] = []
-    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) => {
       if (init?.method !== 'POST') return Response.json({ error: 'Assinatura não encontrada' }, { status: 400 })
       const body = JSON.parse(String(init.body)) as Row
       created.push(body)
@@ -799,7 +799,7 @@ describe('Woovi reconcile: the renewal guard (0182)', () => {
 
   it('runs the guard on every run, before the queue, and logs each repair with its tag', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const rpc = vi.fn(async (name: string) => ({
+    const rpc = vi.fn<(name: string, args?: object) => Promise<{ data: unknown[]; error: null }>>(async (name) => ({
       data: name === 'repair_woovi_renewal_gaps' ? [repair] : [],
       error: null,
     }))

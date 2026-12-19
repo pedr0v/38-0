@@ -9,10 +9,11 @@ import { draftPoolForConfig, requiredPoolsFor, replayPoolKey } from '../src/engi
 import { buildCpuAutoDraftsFromPool } from '../src/multiplayerDraft'
 import { buildAuthoritativeMultiplayerAutoDrafts, verifyMultiplayerDraftTrace } from '../supabase/functions/_shared/engineBundle.mjs'
 import type { MultiplayerRoom } from '../src/multiplayer'
+import { ENGINE_VERSION } from '../src/engine/engineVersion'
 
 describe('Weekend League mixed draft pool', () => {
   it('includes every competition, deduplicates overlaps and preserves server draft order', async () => {
-    const parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(({ league, isCup }) => loadPool(league, isCup)))
+    const parts = await Promise.all(WEEKEND_POOL_REQUIREMENTS.map(({ league, isCup }) => loadPool(league, isCup, ENGINE_VERSION)))
     const pool = combineWeekendPools(parts)
     expect(new Set(pool.map((s) => s.id)).size).toBe(pool.length)
     for (const part of parts) for (const squad of part) expect(pool.some((s) => s.id === squad.id)).toBe(true)

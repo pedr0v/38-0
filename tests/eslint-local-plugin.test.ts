@@ -1,0 +1,182 @@
+import { globSync } from 'node:fs'
+import path from 'node:path'
+import { ESLint, Linter, RuleTester, type Rule } from 'eslint'
+import tseslint from 'typescript-eslint'
+import { describe, expect, it } from 'vitest'
+import local from '../eslint-rules/local-plugin.mjs'
+import { RUNTIME_BRIDGES, RUNTIME_ZONES } from '../eslint.config.js'
+
+// A busy machine can take seconds to load the parser, so each case gets 30 s.
+const CASE_TIMEOUT_MS = 30_000
+RuleTester.describe = (name: string, run: () => void) => describe(name, { timeout: CASE_TIMEOUT_MS }, run)
+RuleTester.it = it
+RuleTester.itOnly = it.only
+
+// The rules read paths relative to the lint root, which is the working directory of Vitest.
+const root = process.cwd()
+const file = (relative: string) => path.join(root, relative)
+const rules = local.rules as Record<string, Rule.RuleModule>
+const tester = new RuleTester({ languageOptions: { parser: tseslint.parser } })
+
+const zones = {
+  src: 'the browser app (Vite)',
+  'supabase/functions': 'Deno (Supabase Edge Functions)',
+  functions: 'Cloudflare Pages Functions',
+  workers: 'Cloudflare Workers',
+}
+const options = [{
+  zones,
+  allow: [
+    { from: ['workers/**'], to: ['supabase/functions/_shared/mpCore/**'], because: 'The room reducer runs in every runtime.' },
+    { from: ['functions/**'], to: ['src/shareLinks.ts'], because: 'The Pages Functions read a share link as the app does.' },
+  ],
+}]
+
+tester.run('local/import-boundary', rules['import-boundary'], {
+  valid: [
+    { filename: file('src/a.ts'), code: "import { b } from './b'", options },
+    { filename: file('src/a.ts'), code: "import { useState } from 'react'", options },
+    { filename: file('src/a.ts'), code: 'const messages = await import(`./i18n/${lang}.json`)', options },
+    { filename: file('supabase/functions/room/index.ts'), code: "import { c } from '../_shared/c.ts'", options },
+    { filename: file('supabase/functions/room/index.ts'), code: "import { z } from 'npm:zod'", options },
+    { filename: file('workers/mp-rooms/src/a.ts'), code: "import { room } from '../../../supabase/functions/_shared/mpCore/room.ts'", options },
+    // An import without an extension matches the allow entry of its file.
+    { filename: file('functions/s/[code].ts'), code: "import { parse } from '../../src/shareLinks'", options },
+    // Tests and scripts sit outside every runtime folder.
+    { filename: file('tests/a.test.ts'), code: "import { a } from '../src/a'\nimport { w } from '../workers/w/src/w'", options },
+    { filename: file('scripts/build.mjs'), code: "import { e } from '../supabase/functions/_shared/e.ts'", options },
+  ],
+  invalid: [
+    {
+      filename: file('functions/_document-head.ts'),
+      code: "import { L } from '../src/i18n'",
+      options,
+      errors: [{
+        messageId: 'crossing',
+        data: { from: 'functions', to: 'src', fromRuntime: zones.functions, toRuntime: zones.src, target: 'src/i18n' },
+      }],
+    },
+    {
+      // supabase/functions is its own folder, not a part of functions.
+      filename: file('supabase/functions/_shared/a.ts'),
+      code: "import { b } from '../../../src/b.ts'",
+      options,
+      errors: [{ messageId: 'crossing', data: { from: 'supabase/functions', to: 'src', fromRuntime: zones['supabase/functions'], toRuntime: zones.src, target: 'src/b.ts' } }],
+    },
+    {
+      // An allow entry holds only for the folders it names in from.
+      filename: file('src/mpRoomSocket.ts'),
+      code: "import { decode } from '../supabase/functions/_shared/mpCore/protocol.ts'",
+      options,
+      errors: [{ messageId: 'crossing' }],
+    },
+    {
+      filename: file('src/a.ts'),
+      code: [
+        "export * from '../workers/w/src/a'",
+        "export { b } from '../workers/w/src/b'",
+        "const c = await import('../workers/w/src/c')",
+        "const d = require('../workers/w/src/d')",
+        "const e = new URL('../workers/w/src/e.ts', import.meta.url)",
+        "import f = require('../workers/w/src/f')",
+      ].join('\n'),
+      options,
+      errors: Array.from({ length: 6 }, () => ({ messageId: 'crossing' })),
+    },
+    {
+      // Vite resolves /path from the root and loads a file behind a query.
+      filename: file('src/a.ts'),
+      code: "import w from '/workers/w/src/w.ts?raw'",
+      options,
+      errors: [{ messageId: 'crossing', data: { from: 'src', to: 'workers', fromRuntime: zones.src, toRuntime: zones.workers, target: 'workers/w/src/w.ts' } }],
+    },
+    {
+      filename: file('src/a.ts'),
+      code: 'const mod = await import(name)',
+      options,
+      errors: [{ messageId: 'unknown' }],
+    },
+    {
+      // A template loads from the folder before its first value.
+      filename: file('src/a.ts'),
+      code: 'const a = await import(`../workers/w/src/${name}.ts`)\nconst b = await import(`../${name}`)\nconst c = await import(`${name}.ts`)',
+      options,
+      errors: [{ messageId: 'crossing', data: { from: 'src', to: 'workers', fromRuntime: zones.src, toRuntime: zones.workers, target: 'workers/w/src' } }, { messageId: 'unknown' }, { messageId: 'unknown' }],
+    },
+  ],
+})
+
+describe('local/import-boundary options', () => {
+  const lint = (allow: unknown[]) => new Linter().verify('export {}', {
+    files: ['**/*.ts'],
+    plugins: { local },
+    rules: { 'local/import-boundary': ['error', { zones, allow }] },
+  }, 'src/a.ts')
+
+  it('refuses an allow entry without its reason', () => {
+    expect(() => lint([{ from: ['src/**'], to: ['workers/**'] }])).toThrow(/because/)
+    expect(() => lint([{ from: ['src/**'], to: ['workers/**'], because: 'shared' }])).toThrow(/shorter than 20/)
+  })
+})
+
+tester.run('local/no-silent-catch', rules['no-silent-catch'], {
+  valid: [
+    "try { a() } catch (error) { console.warn('a failed', error) }",
+    "try { a() } catch { console.error('a failed') }",
+    "try { a() } catch { throw new Error('a failed') }",
+    'try { a() } catch { return null }',
+    "try { a() } catch { failed = true }",
+    'try { a() } catch (error) { return { ok: false, error } }',
+    'p.catch(error => reject(error))',
+    'p.catch(() => null)',
+    "p.catch(() => ({ ok: false, reason: 'read-failed' }))",
+    'p.catch(console.error)',
+    "p.catch(() => { logWarning('p failed') })",
+  ].map(code => ({ code: `function f() { ${code} }` })),
+  invalid: [
+    'try { a() } catch {}',
+    'try { a() } catch { /* the task still runs */ }',
+    'try { a() } catch (error) { return }',
+    'p.catch(() => {})',
+    'p.catch(function () {})',
+    'p.catch(() => undefined)',
+    'p.catch(() => void 0)',
+    'p.catch(noop)',
+  ].map(code => ({ code: `function f() { ${code} }`, errors: [{ messageId: 'silent' as const }] })),
+})
+
+describe('eslint.config.js', () => {
+  // The sources below are not files on disk, so no tsconfig project can give them types.
+  const eslint = new ESLint({ overrideConfig: tseslint.configs.disableTypeChecked })
+  const ruleIds = async (source: string, filePath: string) => {
+    const [result] = await eslint.lintText(source, { filePath })
+    return result.messages.map(({ ruleId }) => ruleId)
+  }
+
+  it('checks every runtime folder for imports of another', async () => {
+    expect(await ruleIds("export { L } from '../src/i18n'\n", 'functions/_probe.ts')).toContain('local/import-boundary')
+    expect(await ruleIds("export { x } from '../../../src/i18n'\n", 'workers/mp-api/src/probe2.ts')).toContain('local/import-boundary')
+    expect(await ruleIds("export { x } from '../workers/mp-api/src/env.ts'\n", 'src/probe.ts')).toContain('local/import-boundary')
+    expect(await ruleIds("export { x } from '../../../supabase/functions/_shared/mpCore/room.ts'\n", 'workers/mp-api/src/probe2.ts'))
+      .not.toContain('local/import-boundary')
+  })
+
+  it('checks catches in server code only', async () => {
+    const source = 'export const f = (p: Promise<void>) => p.catch(() => {})\n'
+    expect(await ruleIds(source, 'supabase/functions/_shared/probe.ts')).toContain('local/no-silent-catch')
+    expect(await ruleIds(source, 'workers/mp-api/src/probe2.ts')).toContain('local/no-silent-catch')
+    expect(await ruleIds(source, 'functions/_probe.ts')).toContain('local/no-silent-catch')
+    expect(await ruleIds(source, 'src/probe.ts')).not.toContain('local/no-silent-catch')
+  })
+
+  it('names files that exist in every allow entry, each with its reason', () => {
+    const folders = Object.keys(RUNTIME_ZONES)
+    for (const entry of RUNTIME_BRIDGES) {
+      expect(entry.because.length).toBeGreaterThanOrEqual(20)
+      for (const pattern of [...entry.from, ...entry.to]) {
+        expect(globSync(pattern, { cwd: root }), pattern).not.toHaveLength(0)
+        expect(folders.some(folder => pattern.startsWith(`${folder}/`)), pattern).toBe(true)
+      }
+    }
+  })
+})

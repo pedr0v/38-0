@@ -131,7 +131,7 @@ describe('formatReport', () => {
     const allowed = formatReport('main', base, frozen, { configChanged: true })
     expect(allowed).toMatchObject({ failed: false, notice: true })
     expect(allowed.text).toContain('  new-rule: 0 -> 5')
-    expect(allowed.text).toContain('Allowed: this change edits eslint.config.js or package-lock.json, and the new entries in')
+    expect(allowed.text).toContain('Allowed: this change edits eslint.config.js, eslint-rules or package-lock.json, and the new entries in')
     expect(formatReport('main', base, frozen).failed).toBe(true)
 
     const comment = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2 } }), [['src/b.ts', `x() // ${D}-line no-alert\ny() // ${D}-line no-alert`]])
@@ -222,6 +222,18 @@ describe('the script on a git repository', () => {
     const allowed = run(dir, '--base', 'HEAD')
     expect(allowed.status).toBe(0)
     expect(allowed.out).toContain('Allowed: this change edits eslint.config.js')
+  })
+
+  it('counts a change to the local plugin as a lint config change', () => {
+    const dir = repo()
+    mkdirSync(join(dir, 'eslint-rules'))
+    writeFileSync(join(dir, 'eslint-rules/plugin.mjs'), 'export default { rules: {} }\n')
+    git(dir, 'add', '-A')
+    git(dir, 'commit', '--quiet', '-m', 'plugin')
+    writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2, 'local/new-rule': 1 } }))
+    expect(run(dir, '--base', 'HEAD').status).toBe(1)
+    writeFileSync(join(dir, 'eslint-rules/plugin.mjs'), 'export default { rules: { "new-rule": {} } }\n')
+    expect(run(dir, '--base', 'HEAD').status).toBe(0)
   })
 
   it('fails on an inline config comment and on a block directive with a newline after the comment start', () => {

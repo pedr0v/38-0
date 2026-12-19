@@ -184,8 +184,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/eslint
-          key: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-
+          key: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'eslint-rules/**', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: eslint-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json', 'eslint.config.js', 'eslint-rules/**', 'tsconfig*.json', 'src/**', 'workers/*/src/**', 'vite.*.ts', 'scripts/mp-refactor/**', 'scripts/*.d.mts', 'supabase/functions/_shared/**') }}-
 
       # Knip's cache of each file's parse, keyed by content. Any earlier cache of
       # the same lockfile and knip.jsonc helps; only a push to main saves one.

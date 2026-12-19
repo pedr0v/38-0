@@ -23,8 +23,9 @@ import { fileURLToPath } from 'node:url'
 export const SUPPRESSIONS_FILE = 'eslint-suppressions.json'
 // The rule of a directive that names no rule: it turns off every rule.
 export const EVERY_RULE = '(every rule)'
-// A change to one of these may freeze existing errors (see formatReport).
-export const CONFIG_FILES = ['eslint.config.js', 'package-lock.json']
+// A change to one of these may freeze existing errors (see formatReport). eslint-rules is the
+// folder of the local plugin.
+export const CONFIG_FILES = ['eslint.config.js', 'eslint-rules', 'package-lock.json']
 const CODE_PATHSPECS = ['*.ts', '*.tsx', '*.mts', '*.cts', '*.js', '*.jsx', '*.mjs', '*.cjs']
 // The globalIgnores of eslint.config.js that git can track.
 const IGNORED_PATHSPECS = [':!dist/**', ':!android/app/src/main/assets/public/**', ':!ios/App/App/public/**']
@@ -156,7 +157,7 @@ export function formatReport(baseLabel, base, current, { configChanged = false, 
       describeRaise(lines, baseLabel, all)
       lines.push(
         '',
-        `Allowed: this change edits ${CONFIG_FILES.join(' or ')}, and the new entries in`,
+        `Allowed: this change edits ${CONFIG_FILES.slice(0, -1).join(', ')} or ${CONFIG_FILES.at(-1)}, and the new entries in`,
         `${SUPPRESSIONS_FILE} are all in files it does not add or edit. The review must check`,
         'that they come from that edit (a rule turned on, more files linted, a new plugin',
         'version).',

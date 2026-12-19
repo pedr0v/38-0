@@ -7,6 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import { REMOTE_FLAG_KEYS } from './src/flags/registry.ts'
 import { flagMetadata } from './src/flags/metadata.ts'
 import { flagMetadataErrors, metadataImportRule } from './scripts/flag-lint.mjs'
+import localPlugin from './eslint-rules/local-plugin.mjs'
 
 const readers = ['remoteFlag', 'remoteFlagUnexposed', 'remoteFlagVariant']
 const sdkRead = '/^(isFeatureEnabled|getFeatureFlag|getFeatureFlagResult|getFeatureFlagPayloads?|onFeatureFlags|featureFlags)$/'
@@ -57,6 +58,71 @@ const flagReads = [
 ]
 
 const flagsPlugin = { rules: { 'no-metadata-import': metadataImportRule } }
+
+// Each folder ships to its own runtime. local/import-boundary keeps one from importing another.
+export const RUNTIME_ZONES = {
+  src: 'the browser app (Vite)',
+  'supabase/functions': 'Deno (Supabase Edge Functions)',
+  functions: 'Cloudflare Pages Functions',
+  workers: 'Cloudflare Workers',
+}
+const ZONE_FILES = Object.keys(RUNTIME_ZONES).map(zone => `${zone}/**/*.{ts,tsx,js,jsx,mjs,cjs}`)
+const SHARED = 'supabase/functions/_shared'
+
+// The imports across runtime folders that exist by design. Every other one is a finding.
+// A new entry names the modules one by one and says why, in a PR of its own.
+export const RUNTIME_BRIDGES = [
+  {
+    from: [`${SHARED}/engineBundle.entry.ts`],
+    to: ['src/**'],
+    because: 'The entry of the generated engine bundle: the server replays the engine of src/ (AGENTS.md rule 3).',
+  },
+  {
+    from: ['workers/**'],
+    to: [`${SHARED}/engineBundle.mjs`, `${SHARED}/engineBundle.d.ts`],
+    because: 'The generated engine bundle that the Durable Object rooms run (AGENTS.md rule 3).',
+  },
+  {
+    from: ['supabase/functions/**', 'workers/**'],
+    to: ['src/clientBuild.ts', 'src/engine/engineVersion.ts', 'src/engine/engineFingerprint.generated.ts', 'src/engine/engineCompatibility.ts'],
+    because: 'The version gate: the server checks a client against the build and engine constants that the client ships.',
+  },
+  {
+    from: ['supabase/functions/**'],
+    to: ['src/multiplayerLiveDraft.ts', 'src/multiplayerLiveDraftStars.ts', 'src/weekendRotation.ts'],
+    because: 'Import-free modules that the Edge Functions read straight from src/, so the room and the lobby draw the same draft and rotation.',
+  },
+  {
+    from: ['functions/**'],
+    to: ['src/shareLinks.ts', 'src/shareMeta.ts', 'src/roomShareMeta.ts'],
+    because: 'Share links and their previews: the app and the Pages Functions read a link the same way (src/shareLinks.ts).',
+  },
+  {
+    from: ['src/**', 'workers/**'],
+    to: [`${SHARED}/mpCore/**`],
+    because: 'The room protocol and reducer run unchanged in Deno, Workers, Node and the browser bundle (mpCore/protocol.ts).',
+  },
+  {
+    from: ['workers/**'],
+    to: [
+      `${SHARED}/multiplayerAutoDrafts.ts`, `${SHARED}/multiplayerConfirmDraft.ts`, `${SHARED}/multiplayerLiveRound.ts`,
+      `${SHARED}/multiplayerRoomCreate.ts`, `${SHARED}/multiplayerRoomLimits.ts`,
+    ],
+    because: 'Room rules shared by the two room runtimes, the Edge Function and the Durable Object rooms (issue #1).',
+  },
+  {
+    from: ['src/**'],
+    to: [
+      `${SHARED}/competitionLaunch.ts`, `${SHARED}/multiplayerAmericasLeagues.ts`, `${SHARED}/multiplayerEuropeanLeagues.ts`,
+      `${SHARED}/multiplayerPassportBonus.ts`, `${SHARED}/multiplayerQuickPlay.ts`, `${SHARED}/multiplayerDraftDeadline.ts`,
+      `${SHARED}/multiplayerCreateLock.ts`, `${SHARED}/multiplayerPassMiles.ts`,
+    ],
+    because: 'Dependency-free rule tables that the client and the Edge Functions both read, so the lobby shows what the server enforces.',
+  },
+]
+
+// Server code where a catch that does nothing hides why a call failed (AGENTS.md rule 5).
+const SERVER_FILES = ['supabase/functions', 'functions', 'workers'].map(zone => `${zone}/**/*.{ts,tsx,js,jsx,mjs,cjs}`)
 
 // Every file here is in a project of tsconfig.json, so the project service gives it types.
 const TYPED_FILES = [
@@ -148,6 +214,22 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
       rules: {
         'no-restricted-syntax': ['error', ...flagReads],
         'flags/no-metadata-import': 'error',
+      },
+    },
+    {
+      files: ZONE_FILES,
+      plugins: { local: localPlugin },
+      rules: {
+        'local/import-boundary': ['error', { zones: RUNTIME_ZONES, allow: RUNTIME_BRIDGES }],
+      },
+    },
+    {
+      files: SERVER_FILES,
+      // The engine bundle is built from src/engine, client code that this rule does not cover.
+      ignores: [`${SHARED}/engineBundle.mjs`],
+      plugins: { local: localPlugin },
+      rules: {
+        'local/no-silent-catch': 'error',
       },
     },
     ...(metadataErrors.length ? [{

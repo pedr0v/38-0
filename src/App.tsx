@@ -11,7 +11,7 @@ import { MemberTrialCheckoutNotice, MemberTrialNotice } from './components/Membe
 import { settleCheckoutTrial, useMemberTrialReminder, type CheckoutTrialNotice } from './memberTrialStatus'
 import { useLibertadoresMemberNotice } from './libertadoresMemberNotice'
 import { useScreenScroll } from './screenScroll'
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import type { DraftState, RosterDraftState, PickedPlayer } from './engine/draft'
 import type { Squad } from './data/types'
@@ -1525,6 +1525,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // Discord deep links from the server button (?discord=verify) and OAuth callback
   // (?discord=linked/error) open the account panel. Successful returns refresh the profile so the
   // connected state appears without a reload.
+  const readHistoryState = useEffectEvent(() => appHistoryState(navigationIndexRef.current, screen))
   useEffect(() => {
     if (typeof location === 'undefined' || handledDiscordReturnRef.current) return
     const params = new URLSearchParams(location.search)
@@ -1541,7 +1542,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       const url = new URL(location.href)
       url.searchParams.delete('discord')
       url.searchParams.delete('reason')
-      history.replaceState(appHistoryState(navigationIndexRef.current, screen), '', url.pathname + url.search)
+      history.replaceState(readHistoryState(), '', url.pathname + url.search)
     }
   }, [auth, wakeAuth])
 

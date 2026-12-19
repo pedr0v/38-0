@@ -15,10 +15,17 @@ export function scheduledDailyDuelNames(
   challenge: DailyChallenge,
   slot: DailyChallengeSlot = 'main',
 ): DailyDuelNames | null {
-  const scheduled = challenge.duel?.scheduled
+  return scheduledDuelNames(challenge.duel?.scheduled, challenge.dayIndex, slot)
+}
+
+export function scheduledDuelNames(
+  scheduled: NonNullable<DailyChallenge['duel']>['scheduled'],
+  dayIndex: number,
+  slot: DailyChallengeSlot = 'main',
+): DailyDuelNames | null {
   return scheduled
     ? {
-        dayIndex: challenge.dayIndex,
+        dayIndex,
         slot,
         A: scheduled.A.flag ? `${scheduled.A.flag} ${scheduled.A.playerName}` : scheduled.A.playerName,
         B: scheduled.B.flag ? `${scheduled.B.playerName} ${scheduled.B.flag}` : scheduled.B.playerName,

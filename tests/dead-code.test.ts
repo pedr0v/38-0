@@ -1,15 +1,19 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import {
   CYCLES_FILE, DeadCodeError, KNIP_SUPPRESSIONS, compareCycles, cycleEntries, cycleKey, cycleKeys, cyclesText,
-  formatCycles, formatGrowth, frozenGrowth, knipEntries, main,
+  formatCycles, formatGrowth, formatTags, frozenGrowth, knipEntries, main, splitGrowth, tagCounts,
 } from '../scripts/dead-code.mjs'
 
 // scripts/dead-code.mjs fails the lint job on new dead code or a new import cycle. Knip and dpdm
 // are replaced here by stubs: their own tests cover what they find.
+// The JSDoc tags are built from parts: written whole, the script would count this file too.
+const PUBLIC = '@' + 'public'
+const BETA = '@' + 'beta'
+const ALIAS = '@' + 'alias'
 
 const suppressions = (entries: Array<[file: string, type: string, name: string]>) => {
   const out: Record<string, Record<string, Record<string, object>>> = {}
@@ -96,6 +100,57 @@ describe('reports', () => {
     const growth = frozenGrowth({ knip: ['x'], cycles: ['y'] }, { knip: [], cycles: [] })
     expect(formatGrowth('main', growth, false)).toEqual({ failed: false, notice: false, lines: [] })
   })
+
+  it('does not let a config change explain new entries in files the change adds or edits', () => {
+    const growth = {
+      knip: ['exports  src/new.ts  foo', 'types  src/old.ts  Bar', 'devDependencies  package.json  left-pad'],
+      cycles: ['src/new.ts -> src/x.ts -> src/new.ts', 'src/p.ts -> src/q.ts -> src/p.ts'],
+    }
+    const touched = new Set(['src/new.ts', 'package.json'])
+    expect(splitGrowth(growth, touched)).toEqual({
+      allowed: { knip: ['types  src/old.ts  Bar'], cycles: ['src/p.ts -> src/q.ts -> src/p.ts'] },
+      blocked: {
+        knip: ['exports  src/new.ts  foo', 'devDependencies  package.json  left-pad'],
+        cycles: ['src/new.ts -> src/x.ts -> src/new.ts'],
+      },
+    })
+    const report = formatGrowth('main', growth, true, touched)
+    expect(report).toMatchObject({ failed: true, notice: true })
+    const text = report.lines.join('\n')
+    expect(text).toMatch(/in files this change adds or edits:\n {2}\.knip-suppressions\.json: exports {2}src\/new\.ts {2}foo\n/)
+    expect(text).toContain(`${CYCLES_FILE}: src/new.ts -> src/x.ts -> src/new.ts`)
+    expect(text).toMatch(/Allowed, .*: 2 new entries in files it does not touch\.\n {2}\.knip-suppressions\.json: types {2}src\/old\.ts {2}Bar\n/)
+  })
+
+  it('matches a Knip entry by its whole file name', () => {
+    const { blocked } = splitGrowth({ knip: ['exports  src/a.tsx  foo', 'exports  src/a.ts  bar'], cycles: [] }, new Set(['src/a.ts']))
+    expect(blocked.knip).toEqual(['exports  src/a.ts  bar'])
+  })
+
+  it('counts the tags that hide an export from Knip, per file', () => {
+    const output = [
+      `src/a.ts\0${PUBLIC} `,
+      `src/a.ts\0${PUBLIC}`,
+      `src/ação.ts\0${BETA}\n`,
+      'src/b.ts\0@internal ',
+    ].join('\n')
+    expect(tagCounts(output)).toEqual(new Map([['src/a.ts\0public', 2], ['src/ação.ts\0beta', 1]]))
+    expect(tagCounts(`abc123:src/c.ts\0${ALIAS}`, 'abc123:')).toEqual(new Map([['src/c.ts\0alias', 1]]))
+  })
+
+  it('fails when a tag occurs more often than in the base, and teaches the fix', () => {
+    const base = new Map([['src/a.ts\0public', 1]])
+    const moved = formatTags('main', base, new Map([['src/b.ts\0public', 1]]))
+    expect(moved).toEqual({ failed: false, lines: [] })
+
+    const report = formatTags('main', base, new Map([['src/a.ts\0public', 1], ['src/b.ts\0public', 1], ['src/b.ts\0beta', 2]]))
+    expect(report.failed).toBe(true)
+    const text = report.lines.join('\n')
+    expect(text).toContain(`  ${PUBLIC}: 1 -> 2\n  ${BETA}: 0 -> 2`)
+    expect(text).toContain(`  src/b.ts  ${BETA}  +2\n  src/b.ts  ${PUBLIC}  +1`)
+    expect(text).not.toContain('src/a.ts')
+    expect(text).toContain('Delete the tag')
+  })
 })
 
 describe('main', () => {
@@ -169,6 +224,85 @@ describe('main', () => {
     main(['--prune'], { cwd, knip, cycles: () => ['c -> d -> c', 'e -> f -> e'] })
     expect(cycleEntries(readFileSync(join(cwd, CYCLES_FILE), 'utf8'))).toEqual(['c -> d -> c'])
     expect(calls).toEqual([['--suppress-all'], ['--prune-suppressions']])
+  })
+
+  /** `repo()` with src/old.ts committed, then a knip.jsonc edit in the working tree. */
+  const configChange = () => {
+    const cwd = repo()
+    mkdirSync(join(cwd, 'src'))
+    writeFileSync(join(cwd, 'src/old.ts'), 'export const old = 1\n')
+    git(cwd, 'add', '.')
+    git(cwd, 'commit', '-q', '-m', 'old')
+    writeFileSync(join(cwd, 'knip.jsonc'), '{ "entry": ["src/main.ts"] }\n')
+    return cwd
+  }
+  const freezeKnip = (cwd: string, ...extra: Array<[string, string, string]>) =>
+    writeFileSync(join(cwd, KNIP_SUPPRESSIONS), suppressions([['src/a.ts', 'exports', 'foo'], ...extra]))
+
+  it('fails a config change that freezes a finding in a file it adds, edits or renames', () => {
+    const cwd = configChange()
+    writeFileSync(join(cwd, 'src/zzDead.ts'), 'export const zzDead = 1\n')
+    freezeKnip(cwd, ['src/zzDead.ts', 'exports', 'zzDead'])
+    const added = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(added.failed).toBe(true)
+    expect(added.text).toContain(`in files this change adds or edits:\n  ${KNIP_SUPPRESSIONS}: exports  src/zzDead.ts  zzDead`)
+
+    // The same once committed, and for a file the change only edits.
+    git(cwd, 'add', '.')
+    git(cwd, 'commit', '-q', '-m', 'dead')
+    expect(main(['--base', 'HEAD^'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(true)
+    writeFileSync(join(cwd, 'src/old.ts'), 'export const old = 2\n')
+    writeFileSync(join(cwd, 'knip.jsonc'), '{ "entry": ["src/other.ts"] }\n')
+    freezeKnip(cwd, ['src/zzDead.ts', 'exports', 'zzDead'], ['src/old.ts', 'exports', 'old'])
+    const edited = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(edited.failed).toBe(true)
+    expect(edited.text).toContain(`${KNIP_SUPPRESSIONS}: exports  src/old.ts  old`)
+
+    const renamed = configChange()
+    git(renamed, 'mv', 'src/old.ts', 'src/moved.ts')
+    freezeKnip(renamed, ['src/moved.ts', 'exports', 'old'])
+    expect(main(['--base', 'HEAD'], { cwd: renamed, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(true)
+  })
+
+  it('fails a config change that freezes a cycle through a file it adds or edits', () => {
+    const cwd = configChange()
+    writeFileSync(join(cwd, 'src/old.ts'), "import './new.ts'\nexport const old = 1\n")
+    writeFileSync(join(cwd, CYCLES_FILE), cyclesText(['a -> b -> a', 'src/new.ts -> src/old.ts -> src/new.ts']))
+    const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a', 'src/new.ts -> src/old.ts -> src/new.ts'] })
+    expect(result.failed).toBe(true)
+    expect(result.text).toContain(`in files this change adds or edits:\n  ${CYCLES_FILE}: src/new.ts -> src/old.ts -> src/new.ts`)
+  })
+
+  it('still allows a config change to freeze findings in files it does not touch', () => {
+    const cwd = configChange()
+    freezeKnip(cwd, ['src/old.ts', 'exports', 'old'])
+    const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(result).toMatchObject({ failed: false, notice: true })
+  })
+
+  it('names a new file with non-ASCII characters as the frozen list does', () => {
+    const cwd = configChange()
+    writeFileSync(join(cwd, 'src/ação.ts'), 'export const acao = 1\n')
+    freezeKnip(cwd, ['src/ação.ts', 'exports', 'acao'])
+    expect(main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(true)
+    git(cwd, 'add', '.')
+    git(cwd, 'commit', '-q', '-m', 'acao')
+    expect(main(['--base', 'HEAD^'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(true)
+  })
+
+  it('fails when a tag that hides an export from Knip is added, also with a config change', () => {
+    const cwd = configChange()
+    writeFileSync(join(cwd, 'src/ação.ts'), `/**\n * Kept for later.\n * ${PUBLIC}\n */\nexport const acao = 1\n`)
+    const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(result.failed).toBe(true)
+    expect(result.text).toContain(`  ${PUBLIC}: 0 -> 1`)
+    expect(result.text).toContain(`  src/ação.ts  ${PUBLIC}  +1`)
+
+    // A tag already in the base may stay, and a word that only starts like a tag does not count.
+    git(cwd, 'add', '.')
+    git(cwd, 'commit', '-q', '-m', 'tag')
+    writeFileSync(join(cwd, 'src/old.ts'), `// ${PUBLIC}-ish, ${BETA}ta\nexport const old = 1\n`)
+    expect(main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] }).failed).toBe(false)
   })
 
   it('rejects a base that is not a commit', () => {

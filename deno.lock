@@ -2942,7 +2942,7 @@
         "npm:@types/three@0.187",
         "npm:@vitejs/plugin-react@^6.0.1",
         "npm:capacitor-plugin-cdv-purchase@^13.17.2",
-        "npm:dpdm@^5.0.0",
+        "npm:dpdm@^4.3.0",
         "npm:eslint-plugin-react-hooks@^7.1.1",
         "npm:eslint-plugin-react-refresh@~0.5.2",
         "npm:eslint@^10.3.0",

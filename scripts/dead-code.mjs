@@ -14,9 +14,12 @@
 //   2. dpdm finds import cycles. Type-only imports and dynamic import() do not count: neither runs
 //      a module before the other has loaded. The existing cycles are frozen in import-cycles.json,
 //      with the same rules.
-//   3. Neither frozen list may have an entry that the base does not have, unless the change edits
-//      knip.jsonc or package-lock.json (a new entry point, a new tool version). Then the new
-//      entries are listed for the review.
+//   3. Neither frozen list may have an entry that the base does not have. A change that edits
+//      knip.jsonc or package-lock.json (a new entry point, a new tool version) may add entries,
+//      listed for the review, but only in files that the change does not add or edit: a config
+//      change cannot explain a finding in code that the same change writes.
+//   4. Knip does not report an export with one of the JSDoc tags in TAGS below, used or not. No
+//      such tag may occur more often than in the base.
 //
 // Exit 0: all passed. Exit 1: a check failed. Exit 2: a tool or git failed.
 import { execFileSync, spawnSync } from 'node:child_process'
@@ -35,6 +38,12 @@ const CYCLE_SOURCES = [
   'functions/**/*.ts',
   'scripts/**/*.{mjs,ts}',
 ]
+// The JSDoc tags that make Knip skip an export. Kept without the @ so that this file does not
+// count as a use.
+export const TAGS = ['public', 'beta', 'alias']
+const TAG_PATTERN = `@(${TAGS.join('|')})([^[:alnum:]_-]|$)`
+const CODE_PATHSPECS = ['*.ts', '*.tsx', '*.mts', '*.cts', '*.js', '*.jsx', '*.mjs', '*.cjs']
+const IGNORED_PATHSPECS = [':!dist/**', ':!android/app/src/main/assets/public/**', ':!ios/App/App/public/**']
 
 export class DeadCodeError extends Error {}
 
@@ -137,27 +146,111 @@ export function formatCycles({ added, fixed }) {
   return { failed: added.length + fixed.length > 0, lines }
 }
 
-/** The growth part of the report. `configChanged` allows growth, with a notice for the review. */
-export function formatGrowth(baseLabel, growth, configChanged) {
-  const count = growth.knip.length + growth.cycles.length
-  if (!count) return { failed: false, notice: false, lines: [] }
-  const lines = [`The frozen lists have ${count} entries that ${baseLabel} does not have:`]
+/** The file of a Knip entry ("type  file  name") is one of `files`. */
+const knipEntryIn = (entry, files) => {
+  const [type] = entry.split('  ', 1)
+  return [...files].some(file => entry.startsWith(`${type}  ${file}  `))
+}
+const cycleThrough = (cycle, files) => cycle.split(' -> ').some(file => files.has(file))
+
+/** Splits new entries into those a config change may explain and those in files the change adds or edits. */
+export function splitGrowth(growth, touched) {
+  return {
+    allowed: { knip: growth.knip.filter(e => !knipEntryIn(e, touched)), cycles: growth.cycles.filter(c => !cycleThrough(c, touched)) },
+    blocked: { knip: growth.knip.filter(e => knipEntryIn(e, touched)), cycles: growth.cycles.filter(c => cycleThrough(c, touched)) },
+  }
+}
+
+const listGrowth = (lines, growth) => {
   for (const entry of growth.knip) lines.push(`  ${KNIP_SUPPRESSIONS}: ${entry}`)
   for (const entry of growth.cycles) lines.push(`  ${CYCLES_FILE}: ${entry}`)
-  lines.push('')
-  if (configChanged) {
+}
+const sizeOf = growth => growth.knip.length + growth.cycles.length
+const FIX_IN_CODE = [
+  'The frozen lists only get shorter. Fix the new finding in the code (see the help',
+  'above) and take its entry out of the list.',
+]
+
+/**
+ * The growth part of the report. With `configChanged`, new entries pass with a notice for the
+ * review, except those in `touched`: the files that the change adds or edits.
+ */
+export function formatGrowth(baseLabel, growth, configChanged, touched = new Set()) {
+  if (!sizeOf(growth)) return { failed: false, notice: false, lines: [] }
+  if (!configChanged) {
+    const lines = [`The frozen lists have ${sizeOf(growth)} entries that ${baseLabel} does not have:`]
+    listGrowth(lines, growth)
+    return { failed: true, notice: false, lines: [...lines, '', ...FIX_IN_CODE] }
+  }
+  const { allowed, blocked } = splitGrowth(growth, touched)
+  const lines = []
+  if (sizeOf(blocked)) {
+    lines.push(`The frozen lists have ${sizeOf(blocked)} entries that ${baseLabel} does not have, in files this change adds or edits:`)
+    listGrowth(lines, blocked)
     lines.push(
-      `Allowed: this change edits ${CONFIG_FILES.join(' or ')}. The review must check that every`,
-      'new entry comes from that edit (a changed entry point, a new tool version) and not',
-      'from new code.',
+      '',
+      `This change edits ${CONFIG_FILES.join(' or ')}, but that cannot explain a finding in code that the`,
+      'same change writes.',
+      ...FIX_IN_CODE,
     )
-    return { failed: false, notice: true, lines }
+  }
+  if (sizeOf(allowed)) {
+    if (lines.length) lines.push('')
+    lines.push(`Allowed, because this change edits ${CONFIG_FILES.join(' or ')}: ${sizeOf(allowed)} new entries in files it does not touch.`)
+    listGrowth(lines, allowed)
+    lines.push(
+      'The review must check that every one comes from that edit (a changed entry point, a new',
+      'tool version) and not from new code.',
+    )
+  }
+  return { failed: sizeOf(blocked) > 0, notice: sizeOf(allowed) > 0, lines }
+}
+
+/** "file\0tag" -> count, from `git grep -z -o` output (each line "path\0match", the path after `prefix`). */
+export function tagCounts(output, prefix = '') {
+  const counts = new Map()
+  for (const line of output.split('\n')) {
+    const at = line.indexOf('\0')
+    if (at === -1) continue
+    const file = line.slice(0, at).slice(prefix.length)
+    const tag = /@([a-z]+)/.exec(line.slice(at + 1))?.[1]
+    if (!tag || !TAGS.includes(tag)) continue
+    const key = `${file}\0${tag}`
+    counts.set(key, (counts.get(key) ?? 0) + 1)
+  }
+  return counts
+}
+
+const totals = counts => {
+  const out = Object.fromEntries(TAGS.map(tag => [tag, 0]))
+  for (const [key, count] of counts) out[key.split('\0')[1]] += count
+  return out
+}
+
+/** The tag part of the report: fails when a tag occurs more often than in the base. */
+export function formatTags(baseLabel, base, current) {
+  const before = totals(base)
+  const after = totals(current)
+  const grown = TAGS.filter(tag => after[tag] > before[tag])
+  if (!grown.length) return { failed: false, lines: [] }
+  const lines = [`Knip skips exports with these JSDoc tags, and they now occur more often than in ${baseLabel}:`]
+  for (const tag of grown) lines.push(`  @${tag}: ${before[tag]} -> ${after[tag]}`)
+  lines.push('', 'Where the count went up:')
+  for (const [key, count] of [...current].sort()) {
+    const [file, tag] = key.split('\0')
+    const more = count - (base.get(key) ?? 0)
+    if (grown.includes(tag) && more > 0) lines.push(`  ${file}  @${tag}  +${more}`)
   }
   lines.push(
-    'The frozen lists only get shorter. Fix the new finding in the code (see the help',
-    'above) and take its entry out of the list.',
+    '',
+    'How to fix it:',
+    '  1. Delete the tag. If Knip then reports the export as unused, delete the export, or drop',
+    '     the `export` keyword if its own file still uses it.',
+    '  2. If something outside the import graph uses it (a script run by hand, a file read by',
+    '     path), add that file to `entry` in knip.jsonc and say what loads it.',
+    'Do not add these tags: they hide dead code from this check.',
   )
-  return { failed: true, notice: false, lines }
+  return { failed: true, lines }
 }
 
 function run(cwd, command, args, { allowExit1 = false, inherit = false } = {}) {
@@ -174,12 +267,37 @@ function run(cwd, command, args, { allowExit1 = false, inherit = false } = {}) {
   throw new DeadCodeError(`${command} ${args.join(' ')} exited ${result.status}${detail ? `: ${detail}` : ''}`)
 }
 
-const git = (cwd, args) => {
+// core.quotePath=false: paths with non-ASCII characters come out as stored, like the keys of the
+// frozen lists.
+const git = (cwd, args, { allowExit1 = false } = {}) => {
   try {
-    return execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, LC_ALL: 'C' }, stdio: ['ignore', 'pipe', 'pipe'] })
+    return execFileSync('git', ['-c', 'core.quotePath=false', ...args], {
+      cwd, encoding: 'utf8', env: { ...process.env, LC_ALL: 'C' }, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
+    })
   } catch (error) {
+    if (allowExit1 && error.status === 1 && !String(error.stderr ?? '').trim()) return String(error.stdout ?? '')
     throw new DeadCodeError(`git ${args.join(' ')} failed: ${String(error.stderr ?? '').trim() || error.message}`)
   }
+}
+
+const nulPaths = text => text.split('\0').filter(Boolean)
+
+/** The files that the working tree adds or edits against `commit`, untracked ones included. */
+export function touchedFiles(cwd, commit) {
+  // --no-renames lists a renamed file under its new name too, so its entries count as new.
+  return new Set([
+    ...nulPaths(git(cwd, ['diff', '--name-only', '-z', '--no-renames', '--diff-filter=AM', commit])),
+    ...nulPaths(git(cwd, ['ls-files', '-z', '--others', '--exclude-standard'])),
+  ])
+}
+
+const tagGrep = ['grep', '-z', '-o', '-I', '-E', '-e', TAG_PATTERN]
+const tagPathspecs = ['--', ...CODE_PATHSPECS, ...IGNORED_PATHSPECS]
+
+/** The JSDoc tags of TAGS in the working tree (`rev` null) or in a commit. */
+export function treeTags(cwd, rev = null) {
+  if (rev === null) return tagCounts(git(cwd, [...tagGrep, '--untracked', ...tagPathspecs], { allowExit1: true }))
+  return tagCounts(git(cwd, [...tagGrep, rev, ...tagPathspecs], { allowExit1: true }), `${rev}:`)
 }
 
 const readOrNull = path => {
@@ -262,10 +380,13 @@ export function main(argv, { cwd = process.cwd(), knip = runKnip, cycles = findC
     cycles: frozenCycles,
   })
   const configChanged = git(cwd, ['diff', '--name-only', commit, '--', ...CONFIG_FILES]).trim() !== ''
-  const growthReport = formatGrowth(baseLabel, growth, configChanged)
+  const growthReport = formatGrowth(baseLabel, growth, configChanged, configChanged ? touchedFiles(cwd, commit) : new Set())
   if (growthReport.lines.length) out.push('', ...growthReport.lines)
 
-  const failed = !knipPassed || cycleReport.failed || growthReport.failed
+  const tagReport = formatTags(baseLabel, treeTags(cwd, commit), treeTags(cwd))
+  if (tagReport.lines.length) out.push('', ...tagReport.lines)
+
+  const failed = !knipPassed || cycleReport.failed || growthReport.failed || tagReport.failed
   if (!failed) {
     const against = growthReport.notice ? `new frozen entries allowed by the config change above` : `nothing new against ${baseLabel}`
     out.push(`Dead code check passed: no new Knip finding, ${currentCycles.length} frozen import cycles, ${against}.`)
@@ -280,7 +401,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     // In GitHub Actions, put the result on the run's summary page too.
     if (process.env.GITHUB_STEP_SUMMARY && (failed || notice)) {
       appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### Dead code\n\n\`\`\`\n${text}\n\`\`\`\n`)
-      if (notice) console.log('::warning title=Frozen dead code lists grew::This change adds entries with a knip.jsonc or lockfile change. Check the list in the log.')
+      if (notice) console.log('::warning title=Frozen dead code lists grew::This change adds entries with a knip.jsonc or lockfile change, in files it does not touch. Check the list in the log.')
     }
     process.exitCode = failed ? 1 : 0
   } catch (error) {

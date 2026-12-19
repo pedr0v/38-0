@@ -8,6 +8,7 @@ import { EVERY_RULE, compareCounts, directiveRules, formatReport, suppressionEnt
 // scripts/lint-baseline.mjs fails the lint job when a rule has more suppressions than main.
 // The directives below are built from parts: written whole, the script would count this file too.
 const D = 'eslint-' + 'disable'
+const C = '/' + '* eslint'
 const root = resolve(import.meta.dirname, '..')
 
 const json = (counts: Record<string, Record<string, number>>) => JSON.stringify(Object.fromEntries(
@@ -38,6 +39,34 @@ describe('directiveRules', () => {
   it('ignores eslint-enable, prose and look-alike words', () => {
     expect(directiveRules(`/* ${D} no-var */ /* eslint-enable no-var */\n// do not ${D} rules\n// ${D}d-thing`)).toEqual(['no-var'])
   })
+
+  it('reads a block directive with a newline after the comment start', () => {
+    expect(directiveRules(`/*\n ${D} @typescript-eslint/no-explicit-any\n*/\n/*\n\t${D}-next-line no-var */`))
+      .toEqual(['@typescript-eslint/no-explicit-any', 'no-var'])
+  })
+
+  it('ends the rule list at two or more dashes, as ESLint does', () => {
+    expect(directiveRules(`x() // ${D}-line no-console --- why\n/* ${D} no-var ---- why */`)).toEqual(['no-console', 'no-var'])
+  })
+
+  it('counts a rule that an inline config comment turns off or gives options', () => {
+    const text = [
+      `${C} @typescript-eslint/no-explicit-any: "off" */`,
+      `${C} no-console: 0, no-alert: ["off"], max-lines: ["error", { max: 9999, skipBlankLines: true }] -- why */`,
+      `${C}\n  "no-var": 'off'\n*/`,
+    ].join('\n')
+    expect(directiveRules(text).sort()).toEqual(['@typescript-eslint/no-explicit-any', 'max-lines', 'no-alert', 'no-console', 'no-var'])
+  })
+
+  it('does not count inline config that only turns a rule on, other eslint comments or line comments', () => {
+    const text = [
+      `${C} eqeqeq: "error", no-var: 2, no-alert: ["warn"] */`,
+      '/' + '*eslint-env node*/',
+      '/' + '* eslint-enable no-var */',
+      '// eslint no-console: "off"',
+    ].join('\n')
+    expect(directiveRules(text)).toEqual([])
+  })
 })
 
 describe('formatReport', () => {
@@ -46,7 +75,7 @@ describe('formatReport', () => {
   it('passes when every rule stays the same or goes down, and says how many fewer', () => {
     const same = formatReport('main', base, base)
     expect(same.failed).toBe(false)
-    expect(same.text).toContain('Lint suppressions: 3 (2 in eslint-suppressions.json, 1 in eslint-disable comments); main has 3.')
+    expect(same.text).toContain('Lint suppressions: 3 (2 in eslint-suppressions.json, 1 in eslint comments); main has 3.')
     const fewer = formatReport('main', base, suppressionEntries(json({ 'src/a.ts': { 'no-var': 1 } }), []))
     expect(fewer).toMatchObject({ failed: false, notice: false })
     expect(fewer.text).toContain('2 fewer than the base.')
@@ -60,7 +89,7 @@ describe('formatReport', () => {
     const report = formatReport('main', base, current)
     expect(report.failed).toBe(true)
     expect(report.text).toContain('  no-alert: 1 -> 2')
-    expect(report.text).toContain('  src/c.ts  no-alert  +1 (eslint-disable comment)')
+    expect(report.text).toContain('  src/c.ts  no-alert  +1 (eslint comment)')
     expect(report.text).toContain('Fix the code so the rule passes.')
     expect(report.text).toContain('npx eslint . --prune-suppressions')
   })
@@ -89,11 +118,27 @@ describe('formatReport', () => {
     const allowed = formatReport('main', base, frozen, { configChanged: true })
     expect(allowed).toMatchObject({ failed: false, notice: true })
     expect(allowed.text).toContain('  new-rule: 0 -> 5')
-    expect(allowed.text).toContain('Allowed: this change edits eslint.config.js or package-lock.json.')
+    expect(allowed.text).toContain('Allowed: this change edits eslint.config.js or package-lock.json, and the new entries in')
     expect(formatReport('main', base, frozen).failed).toBe(true)
 
     const comment = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2 } }), [['src/b.ts', `x() // ${D}-line no-alert\ny() // ${D}-line no-alert`]])
     expect(formatReport('main', base, comment, { configChanged: true }).failed).toBe(true)
+  })
+
+  it('fails a lint config change that adds to eslint-suppressions.json in files it adds or edits', () => {
+    const grown = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2 }, 'src/zznew.ts': { 'no-var': 3 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
+    const added = formatReport('main', base, grown, { configChanged: true, changedFiles: ['package-lock.json', 'src/zznew.ts'] })
+    expect(added.failed).toBe(true)
+    expect(added.text).toContain('  src/zznew.ts  no-var  +3 (eslint-suppressions.json)')
+
+    const edited = suppressionEntries(json({ 'src/a.ts': { 'no-var': 3 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
+    expect(formatReport('main', base, edited, { configChanged: true, changedFiles: ['eslint.config.js', 'src/a.ts'] }).failed).toBe(true)
+    expect(formatReport('main', base, edited, { configChanged: true, changedFiles: ['eslint.config.js'] }).failed).toBe(false)
+  })
+
+  it('lets a file that a lint config change renames keep its entries', () => {
+    const renamed = suppressionEntries(json({ 'src/renamed.ts': { 'no-var': 2 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
+    expect(formatReport('main', base, renamed, { configChanged: true, changedFiles: ['eslint.config.js', 'src/a.ts', 'src/renamed.ts'] }).failed).toBe(false)
   })
 
   it('lists each place once, only for the rules that went up', () => {
@@ -138,13 +183,13 @@ describe('the script on a git repository', () => {
   it('compares the working tree with the base and skips documents', () => {
     const dir = repo()
     expect(run(dir, '--base', 'HEAD')).toMatchObject({ status: 0 })
-    expect(run(dir, '--base', 'HEAD').out).toContain('Lint suppressions: 3 (2 in eslint-suppressions.json, 1 in eslint-disable comments)')
+    expect(run(dir, '--base', 'HEAD').out).toContain('Lint suppressions: 3 (2 in eslint-suppressions.json, 1 in eslint comments)')
 
     // An untracked file counts too: a local run sees a new file before it is committed.
     writeFileSync(join(dir, 'src/new.ts'), `y() // ${D}-line no-alert\n`)
     const raised = run(dir, '--base', 'HEAD')
     expect(raised.status).toBe(1)
-    expect(raised.out).toContain('src/new.ts  no-alert  +1 (eslint-disable comment)')
+    expect(raised.out).toContain('src/new.ts  no-alert  +1 (eslint comment)')
   })
 
   it('reads the base from git and passes once the new comment is committed and removed again', () => {
@@ -166,6 +211,38 @@ describe('the script on a git repository', () => {
     expect(allowed.out).toContain('Allowed: this change edits eslint.config.js')
   })
 
+  it('fails on an inline config comment and on a block directive with a newline after the comment start', () => {
+    const dir = repo()
+    writeFileSync(join(dir, 'src/b.ts'), `${C} @typescript-eslint/no-explicit-any: "off" */\nexport const x: any = 1\n`)
+    const config = run(dir, '--base', 'HEAD')
+    expect(config.status).toBe(1)
+    expect(config.out).toContain('src/b.ts  @typescript-eslint/no-explicit-any  +1 (eslint comment)')
+
+    writeFileSync(join(dir, 'src/b.ts'), `/*\n ${D} @typescript-eslint/no-explicit-any\n*/\nexport const x: any = 1\n`)
+    const block = run(dir, '--base', 'HEAD')
+    expect(block.status).toBe(1)
+    expect(block.out).toContain('src/b.ts  @typescript-eslint/no-explicit-any  +1 (eslint comment)')
+  })
+
+  it('fails a lockfile edit that adds entries for a new file, and allows entries for files it does not touch', () => {
+    const dir = repo()
+    writeFileSync(join(dir, 'package-lock.json'), '{}\n')
+    git(dir, 'add', '-A')
+    git(dir, 'commit', '--quiet', '-m', 'lockfile')
+    writeFileSync(join(dir, 'package-lock.json'), '{}\n\n')
+    writeFileSync(join(dir, 'src/zznew.ts'), 'export const x: any = 1\n')
+    writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2 }, 'src/zznew.ts': { '@typescript-eslint/no-explicit-any': 3 } }))
+    const newFile = run(dir, '--base', 'HEAD')
+    expect(newFile.status).toBe(1)
+    expect(newFile.out).toContain('src/zznew.ts  @typescript-eslint/no-explicit-any  +3 (eslint-suppressions.json)')
+
+    rmSync(join(dir, 'src/zznew.ts'))
+    writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2, '@typescript-eslint/no-explicit-any': 3 } }))
+    expect(run(dir, '--base', 'HEAD').status).toBe(0)
+    writeFileSync(join(dir, 'src/a.ts'), `var a = 1\nvar b = 2\nx() // ${D}-line no-alert\nexport {}\n`)
+    expect(run(dir, '--base', 'HEAD').status).toBe(1)
+  })
+
   it('exits 2 when the base is not there', () => {
     const missing = run(repo(), '--base', 'no-such-commit')
     expect(missing.status).toBe(2)
@@ -174,6 +251,6 @@ describe('the script on a git repository', () => {
 
   it('runs on this repository', () => {
     const result = run(root, '--base', 'HEAD')
-    expect(result.out).toMatch(/^Lint suppressions: \d+ \(\d+ in eslint-suppressions\.json, \d+ in eslint-disable comments\)/)
+    expect(result.out).toMatch(/^Lint suppressions: \d+ \(\d+ in eslint-suppressions\.json, \d+ in eslint comments\)/)
   })
 })

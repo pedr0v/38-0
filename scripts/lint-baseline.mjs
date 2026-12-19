@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lint suppressions may only go down. This script counts, per rule, the suppressed errors in
-// eslint-suppressions.json and the eslint-disable comments in the code, and fails when a rule has
+// eslint-suppressions.json and the eslint comments in the code, and fails when a rule has
 // more than on the base commit.
 //
 //   node scripts/lint-baseline.mjs               locally: against the merge base with origin/main
@@ -9,6 +9,8 @@
 //
 // The current side is the working tree, so a local run also counts changes not yet committed.
 // The count is per rule, not per file: a moved or renamed file keeps its suppressions.
+// Inline rule config counts as well: a rule set in a block comment that starts with `eslint ` is a
+// suppression of that rule, unless the comment only turns it on (error or warn, no options).
 // A directive inside a string counts too, because a plain text search cannot tell strings from
 // comments. A test that needs one builds it from parts.
 //
@@ -26,20 +28,43 @@ export const CONFIG_FILES = ['eslint.config.js', 'package-lock.json']
 const CODE_PATHSPECS = ['*.ts', '*.tsx', '*.mts', '*.cts', '*.js', '*.jsx', '*.mjs', '*.cjs']
 // The globalIgnores of eslint.config.js that git can track.
 const IGNORED_PATHSPECS = [':!dist/**', ':!android/app/src/main/assets/public/**', ':!ios/App/App/public/**']
-const LINE_DIRECTIVE = /\/\/[ \t]*eslint-disable(?:-next-line|-line)?(?![\w-])([^\n]*)/g
-const BLOCK_DIRECTIVE = /\/\*[ \t]*eslint-disable(?:-next-line|-line)?(?![\w-])([\s\S]*?)\*\//g
+// ESLint trims a comment before it reads the directive, so whitespace (newlines too) may come first.
+const LINE_DIRECTIVE = /\/\/\s*eslint-disable(?:-next-line|-line)?(?![\w-])([^\n]*)/g
+const BLOCK_DIRECTIVE = /\/\*\s*eslint-disable(?:-next-line|-line)?(?![\w-])([\s\S]*?)\*\//g
+// ESLint reads rule config only from block comments.
+const CONFIG_COMMENT = /\/\*\s*eslint(?=\s)([\s\S]*?)\*\//g
+// ESLint ends the directive at the first run of two or more dashes with whitespace on both sides.
+const DESCRIPTION = /\s-{2,}(?:\s|$)/
+// One `rule: value` pair of a config comment, after the braces in its values are collapsed.
+const CONFIG_ENTRY = /(["']?)([@\w][\w@/.-]*)\1\s*:\s*(\[[^\]]*\]|"[^"]*"|'[^']*'|[^\s,]+)/g
+// A value that only turns a rule on. Anything else (off, 0, options) weakens or ends it.
+const TURNS_ON = /^\[?\s*(["']?)(?:error|warn|1|2)\1\s*\]?$/
+
+/** The rules that an inline config comment sets to off or to other options. */
+function configRules(body) {
+  let collapsed = body
+  for (let previous = ''; previous !== collapsed;) {
+    previous = collapsed
+    collapsed = collapsed.replace(/\{[^{}]*\}/g, '{}')
+  }
+  return [...collapsed.matchAll(CONFIG_ENTRY)].filter(entry => !TURNS_ON.test(entry[3])).map(entry => entry[2])
+}
 
 export class BaselineError extends Error {}
 
-/** The rules that each eslint-disable directive of a source turns off, one item per rule. */
+/**
+ * The rules that the eslint-disable directives and the inline rule config of a source turn off or
+ * weaken, one item per rule.
+ */
 export function directiveRules(text) {
   const rules = []
   for (const pattern of [LINE_DIRECTIVE, BLOCK_DIRECTIVE]) {
     for (const match of text.matchAll(pattern)) {
-      const names = match[1].split(/\s--\s|\s--$/)[0].split(',').map(name => name.trim()).filter(Boolean)
+      const names = match[1].split(DESCRIPTION)[0].split(',').map(name => name.trim()).filter(Boolean)
       rules.push(...(names.length ? names : [EVERY_RULE]))
     }
   }
+  for (const match of text.matchAll(CONFIG_COMMENT)) rules.push(...configRules(match[1].split(DESCRIPTION)[0]))
   return rules
 }
 
@@ -98,7 +123,7 @@ export function compareCounts(base, current) {
 
 const bySource = entries => {
   const json = entries.filter(entry => entry.source === 'json').reduce((n, entry) => n + entry.count, 0)
-  return `${json} in ${SUPPRESSIONS_FILE}, ${entries.reduce((n, entry) => n + entry.count, 0) - json} in eslint-disable comments`
+  return `${json} in ${SUPPRESSIONS_FILE}, ${entries.reduce((n, entry) => n + entry.count, 0) - json} in eslint comments`
 }
 
 function describeRaise(lines, baseLabel, { raised, places }) {
@@ -106,7 +131,7 @@ function describeRaise(lines, baseLabel, { raised, places }) {
   for (const { rule, base: before, current: after } of raised) lines.push(`  ${rule}: ${before} -> ${after}`)
   lines.push('', 'Where the count went up:')
   for (const { file, rule, source, added } of places.slice(0, 30)) {
-    lines.push(`  ${file}  ${rule}  +${added} (${source === 'json' ? SUPPRESSIONS_FILE : 'eslint-disable comment'})`)
+    lines.push(`  ${file}  ${rule}  +${added} (${source === 'json' ? SUPPRESSIONS_FILE : 'eslint comment'})`)
   }
   if (places.length > 30) lines.push(`  ...and ${places.length - 30} more`)
 }
@@ -114,22 +139,25 @@ function describeRaise(lines, baseLabel, { raised, places }) {
 /**
  * The text the script prints, and whether the check failed. `configChanged` is true when the
  * change edits the lint configuration or the lockfile: a rule turned on, a wider set of files or
- * a new plugin version may then freeze its existing errors in eslint-suppressions.json. An
- * eslint-disable comment never may.
+ * a new plugin version may then freeze existing errors in eslint-suppressions.json, but only in
+ * files the change does not add or edit. `changedFiles` lists the files the change adds, edits,
+ * deletes or renames (both names). A new eslint comment never passes.
  */
-export function formatReport(baseLabel, base, current, { configChanged = false } = {}) {
+export function formatReport(baseLabel, base, current, { configChanged = false, changedFiles = [] } = {}) {
   const all = compareCounts(base, current)
-  const comments = entries => entries.filter(entry => entry.source === 'comment')
-  const failing = configChanged ? compareCounts(comments(base), comments(current)) : all
+  const changed = new Set(changedFiles)
+  const mayNotGrow = entries => entries.filter(entry => entry.source === 'comment' || changed.has(entry.file))
+  const failing = configChanged ? compareCounts(mayNotGrow(base), mayNotGrow(current)) : all
   const lines = [`Lint suppressions: ${all.currentTotal} (${bySource(current)}); ${baseLabel} has ${all.baseTotal}.`]
   if (!failing.raised.length) {
     if (all.raised.length) {
       describeRaise(lines, baseLabel, all)
       lines.push(
         '',
-        `Allowed: this change edits ${CONFIG_FILES.join(' or ')}. The review must check that every`,
-        `new entry in ${SUPPRESSIONS_FILE} comes from that edit (a rule turned on, more files`,
-        'linted, a new plugin version) and not from new code.',
+        `Allowed: this change edits ${CONFIG_FILES.join(' or ')}, and the new entries in`,
+        `${SUPPRESSIONS_FILE} are all in files it does not add or edit. The review must check`,
+        'that they come from that edit (a rule turned on, more files linted, a new plugin',
+        'version).',
       )
       return { failed: false, notice: true, text: lines.join('\n') }
     }
@@ -141,13 +169,14 @@ export function formatReport(baseLabel, base, current, { configChanged = false }
     '',
     'How to fix it:',
     '  1. Fix the code so the rule passes. Do not add the error to',
-    `     ${SUPPRESSIONS_FILE} (eslint --suppress-all or --suppress-rule) and do not`,
-    '     put an eslint-disable comment on it.',
+    `     ${SUPPRESSIONS_FILE} (eslint --suppress-all or --suppress-rule), do not`,
+    '     put an eslint-disable comment on it and do not turn the rule off in an',
+    '     eslint config comment.',
     '  2. If you fixed a suppressed error, run `npx eslint . --prune-suppressions` in the',
     `     same change, so ${SUPPRESSIONS_FILE} gets smaller.`,
     '  3. If the rule is wrong for this code, change eslint.config.js in a pull request',
     `     of its own and say why there. Only such a change may add to ${SUPPRESSIONS_FILE},`,
-    '     and never an eslint-disable comment.',
+    '     only in files it does not add or edit, and never an eslint comment.',
     'The count is per rule, so a moved or renamed file keeps its suppressions.',
   )
   return { failed: true, notice: false, text: lines.join('\n') }
@@ -170,7 +199,8 @@ function git(cwd, args, { allowExit1 = false } = {}) {
   }
 }
 
-const grepArgs = ['grep', '-l', '-I', '--fixed-strings', '-e', 'eslint-disable']
+// Files with an eslint-disable directive or a word `eslint` that may start an inline rule config.
+const grepArgs = ['grep', '-l', '-I', '-E', '-e', 'eslint-disable', '-e', 'eslint([[:space:]]|$)']
 const pathspecs = ['--', ...CODE_PATHSPECS, ...IGNORED_PATHSPECS]
 const lines = text => text.split('\n').filter(Boolean)
 
@@ -203,7 +233,12 @@ export function main(argv, cwd = process.cwd()) {
   const label = at === -1 ? `the merge base with origin/main (${base.slice(0, 7)})` : `the base ${base}`
   const baseEntries = commitEntries(cwd, base)
   const configChanged = git(cwd, ['diff', '--name-only', base, '--', ...CONFIG_FILES]).trim() !== ''
-  return formatReport(label, baseEntries, workingTreeEntries(cwd), { configChanged })
+  // --no-renames lists both names of a renamed file, so its entries move with it.
+  const changedFiles = [
+    ...lines(git(cwd, ['diff', '--name-only', '--no-renames', base])),
+    ...lines(git(cwd, ['ls-files', '--others', '--exclude-standard'])),
+  ]
+  return formatReport(label, baseEntries, workingTreeEntries(cwd), { configChanged, changedFiles })
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

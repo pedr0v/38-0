@@ -138,8 +138,8 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
 
-      # No rule may have more suppressions (eslint-suppressions.json and
-      # eslint-disable comments) than the base. It needs only git and Node, so it
+      # No rule may have more suppressions (eslint-suppressions.json,
+      # eslint-disable comments, inline rule config) than the base. It needs only git and Node, so it
       # runs before the install and fails fast. A push of several commits and a
       # manual run compare with the commit before the push and with main.
       - name: Lint suppressions only go down

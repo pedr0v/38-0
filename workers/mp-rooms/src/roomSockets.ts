@@ -435,7 +435,9 @@ export class RoomSocketHub {
     if (!asking) {
       asking = this.#ask([claims.userId], ROOM_AUTH_ADMIT_TIMEOUT_MS, 'auth-admit-unverified').then(
         () => undefined,
-        () => undefined,
+        (error: unknown) => {
+          this.#deps.log({ level: 'warn', message: 'auth-admit-failed', data: { reason: error instanceof Error ? error.name : 'unknown' } })
+        },
       )
       this.#admitting.set(claims.userId, asking)
       void asking.finally(() => this.#admitting.delete(claims.userId))

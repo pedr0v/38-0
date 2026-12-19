@@ -124,6 +124,11 @@ const importBoundary = {
       TSExternalModuleReference(node) {
         check(node, node.expression)
       },
+      // A type import loads no code at run time, but it ties the folders together all the same:
+      // a move or a rename on one side breaks the build of the other.
+      TSImportType(node) {
+        check(node, node.source ?? node.argument?.literal)
+      },
       CallExpression(node) {
         if (node.callee.type === 'Identifier' && node.callee.name === 'require') check(node, node.arguments[0])
       },
@@ -137,22 +142,37 @@ const importBoundary = {
 // A handler that only names nothing to do: .catch(noop), .catch(ignore).
 const NOOP = /^(?:noop|ignore|ignoreErrors?|swallow)$/i
 
-/** True when a statement does nothing: `;` or a bare `return`. */
-const isNothing = statement => statement.type === 'EmptyStatement'
-  || (statement.type === 'ReturnStatement' && !statement.argument)
-
-/** True when an expression only yields undefined: `undefined` or `void 0`. */
+/** True when an expression only yields undefined: `undefined`, `void 0` or `void error`. */
 const isUndefined = node => (node.type === 'Identifier' && node.name === 'undefined')
-  || (node.type === 'UnaryExpression' && node.operator === 'void' && node.argument.type === 'Literal')
+  || (node.type === 'UnaryExpression' && node.operator === 'void'
+    && (node.argument.type === 'Literal' || node.argument.type === 'Identifier'))
+
+/** True when an expression has no effect: `error`, `0`, `void error`. It only quiets an unused variable. */
+const isInert = node => node.type === 'Identifier' || node.type === 'Literal' || isUndefined(node)
+  || (node.type === 'SequenceExpression' && node.expressions.every(isInert))
+
+/** True when a statement does nothing: `;`, `void error;`, `return`, `return undefined`. */
+const isNothing = statement => statement.type === 'EmptyStatement'
+  || (statement.type === 'ExpressionStatement' && isInert(statement.expression))
+  || (statement.type === 'ReturnStatement' && (!statement.argument || isUndefined(statement.argument)))
 
 /**
  * True when a catch body or handler does nothing with the failure. A body that only holds a
  * comment counts as nothing: the comment says why, but the logs never do. A body that returns a
  * fallback, sets a flag or calls something decides what the failure means, so it passes.
+ * `return undefined` in a catch and `() => undefined` in a handler both count as nothing: the
+ * caller gets the same undefined as from a call that found no value, so it cannot tell that the
+ * call failed. Log why first, as the env read in supabase/functions/_shared/membershipRails.ts does.
  */
 function doesNothing(body) {
   if (body.type === 'BlockStatement') return body.body.every(isNothing)
   return isUndefined(body)
+}
+
+/** True when a rejection handler does nothing: `noop`, `() => {}`, `function () {}`, `() => undefined`. */
+function isSilentHandler(handler) {
+  if (handler?.type === 'Identifier') return NOOP.test(handler.name)
+  return (handler?.type === 'ArrowFunctionExpression' || handler?.type === 'FunctionExpression') && doesNothing(handler.body)
 }
 
 const noSilentCatch = {
@@ -172,13 +192,10 @@ const noSilentCatch = {
       CatchClause(node) {
         if (doesNothing(node.body)) context.report({ node, messageId: 'silent' })
       },
-      'CallExpression[callee.type="MemberExpression"][callee.property.name="catch"]'(node) {
-        const handler = node.arguments[0]
-        if (!handler) return
-        const silent = handler.type === 'Identifier'
-          ? NOOP.test(handler.name)
-          : (handler.type === 'ArrowFunctionExpression' || handler.type === 'FunctionExpression') && doesNothing(handler.body)
-        if (silent) context.report({ node: handler, messageId: 'silent' })
+      // .catch(handler) and .then(onFulfilled, handler) take the rejection handler at different places.
+      'CallExpression[callee.type="MemberExpression"][callee.property.name=/^(?:catch|then)$/]'(node) {
+        const handler = node.arguments[node.callee.property.name === 'catch' ? 0 : 1]
+        if (isSilentHandler(handler)) context.report({ node: handler, messageId: 'silent' })
       },
     }
   },

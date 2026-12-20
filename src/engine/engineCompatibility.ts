@@ -54,8 +54,9 @@ export const MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
   // D readers keep the same A–D pools and rules. This bridge does not grant E capability.
   '339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20',
   // The build of main at c73472f. The lint cleanup after it only adds type arguments, drops an
-  // unused parameter and adds an empty default to the engine graph's sources: the bundle it emits
-  // is the same but for this fingerprint, so that client replays and plays every room as before.
+  // unused parameter, adds an empty default and turns two never-reassigned `let` into `const` in the
+  // engine graph's sources: the code it runs is the same, so that client replays and plays every
+  // room as before.
   '357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077',
 ] as const
 

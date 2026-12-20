@@ -14213,7 +14213,7 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "0b16982de19111f2b7e87787153302c30b6b3183eb535d8946163de8aa9932b6";
+var ENGINE_FINGERPRINT = "6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -15919,8 +15919,8 @@ function buildLeagueKnockoutRound(room, participants, speed, roundNumber, shape)
 		const fixtures = leagueKnockoutPairings(room, participants, schedule).map((pair, index) => fixtureFor(room, roundNumber, pair, index));
 		let table = room.live_state?.table?.length ? room.live_state.table : emptyMultiplayerRows(ids);
 		for (const fixture of fixtures) table = applyFixtureRows(ids, table, fixture, room.league, room.engine_version);
-		let scorers = updateScorers(room.live_state?.scorers, fixtures);
-		let assists = updateAssists(room.live_state?.assists, fixtures);
+		const scorers = updateScorers(room.live_state?.scorers, fixtures);
+		const assists = updateAssists(room.live_state?.assists, fixtures);
 		const seedOrder = room.current_round === shape.leagueRounds - 1 ? leagueKnockoutSeedOrder(room, participants, shape, schedule, table) : void 0;
 		const advancingPlayerIds = seedOrder?.slice(0, shape.qualifiers);
 		const eliminatedPlayerIds = advancingPlayerIds ? table.map((row) => row.playerId).filter((id) => !advancingPlayerIds.includes(id)) : void 0;

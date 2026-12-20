@@ -301,11 +301,6 @@
       "count": 1
     }
   },
-  "src/multiplayerLive.ts": {
-    "prefer-const": {
-      "count": 2
-    }
-  },
   "src/multiplayerPass.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1

@@ -9,23 +9,6 @@
       "count": 1
     }
   },
-  "scripts/mp-refactor/engine-cpu-bench.ts": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 8
-    },
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 13
-    },
-    "@typescript-eslint/no-unsafe-call": {
-      "count": 2
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 9
-    },
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 4
-    }
-  },
   "src/App.tsx": {
     "local/import-boundary": {
       "count": 2

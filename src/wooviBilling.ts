@@ -1,6 +1,7 @@
 import { billingCountry, billingRegionPayload } from './billingRegion'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { nativeStoreProvider } from './native'
+import { hasJsonBody } from './rpcAnswer'
 import { L } from './i18n'
 import { clearWooviAttempt, replaceWooviAttempt } from './wooviAttempt'
 import { isOfferErrorCode, offerErrorMessage, STORE_SUBSCRIPTION_ACTIVE } from './offerErrors'
@@ -204,15 +205,16 @@ async function invoke(name: WooviEndpoint, body: Record<string, unknown>): Promi
   try {
     const { data: auth } = await sb.auth.getSession()
     if (!auth.session) return { ok: false, error: errorMessage('not-authenticated') }
-    const { data, error } = await sb.functions.invoke(name, { body })
+    const answer: InvokeAnswer = await sb.functions.invoke(name, { body })
+    const { data, error } = answer
     if (error) {
       try {
-        const response = await (error as { context?: Response }).context?.json()
+        const response: unknown = hasJsonBody(error.context) ? await error.context.json() : undefined
         return failureFromResponse(response, body.plan)
       } catch { /* Network errors may have no JSON response. */ }
       return failureFromResponse(null)
     }
-    if (!data || typeof data !== 'object' || data.ok !== true) {
+    if (!data || typeof data !== 'object' || !('ok' in data) || data.ok !== true) {
       return failureFromResponse(data, body.plan)
     }
     return data as Record<string, unknown>

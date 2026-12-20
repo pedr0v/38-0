@@ -303,6 +303,16 @@ describe('Woovi authenticated adapter', () => {
     // An answer whose `error` is no text carries no code either.
     mocks.invoke.mockResolvedValueOnce({ data: { ok: false, error: { message: 'boom' } }, error: null })
     expect(await createWooviCheckout({ plan: 'pix', attemptId: 'attempt-1' })).toEqual(NO_ANSWER)
+    // An error whose context holds no body to read, or a body that is no object, carries no code.
+    for (const context of [{ status: 500 }, { json: 'not-a-function' }, { json: async () => 'woovi-unavailable' }, { json: async () => null }]) {
+      mocks.invoke.mockResolvedValueOnce({ data: null, error: { message: 'non-2xx', context } })
+      expect(await createWooviCheckout({ plan: 'pix', attemptId: 'attempt-1' })).toEqual(NO_ANSWER)
+    }
+    // A success body is only one whose `ok` is true itself: any other shape is the same failure.
+    for (const data of ['ok', 1, [], {}, { ok: 'true' }, { ok: 1 }]) {
+      mocks.invoke.mockResolvedValueOnce({ data, error: null })
+      expect(await createWooviCheckout({ plan: 'pix', attemptId: 'attempt-1' })).toEqual(NO_ANSWER)
+    }
     mocks.getSession.mockResolvedValue({ data: { session: null } })
     expect(await createWooviCheckout({ plan: 'pix', attemptId: 'attempt-1' })).toEqual({ ok: false, error: 'Entre na sua conta para continuar.' })
   })

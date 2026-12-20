@@ -8,6 +8,14 @@ const WINDOW_MS = 7 * 24 * 60 * 60 * 1000
 let landingPending = false
 let current: { token: string; capturedAt: number } | null = null
 
+// What localStorage kept, when it is still a token and the moment it was captured; anything else is none.
+function storedAttribution(stored: unknown): { token: string; capturedAt: number } | null {
+  if (typeof stored !== 'object' || stored === null || !('token' in stored) || !('capturedAt' in stored)) return null
+  const { token, capturedAt } = stored
+  return typeof token === 'string' && TOKEN.test(token) && typeof capturedAt === 'number' && Number.isFinite(capturedAt)
+    ? { token, capturedAt } : null
+}
+
 export function captureEmailAttribution(): void {
   try {
     const url = new URL(location.href)
@@ -25,8 +33,8 @@ export function captureEmailAttribution(): void {
       }
     }
     if (!current) {
-      const stored = JSON.parse(localStorage.getItem(KEY) ?? 'null')
-      if (stored && TOKEN.test(stored.token) && Number.isFinite(stored.capturedAt)) current = stored
+      const stored: unknown = JSON.parse(localStorage.getItem(KEY) ?? 'null')
+      current = storedAttribution(stored)
     }
     if (current && (Date.now() - current.capturedAt > WINDOW_MS || current.capturedAt > Date.now())) {
       current = null

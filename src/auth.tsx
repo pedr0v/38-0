@@ -30,6 +30,11 @@ import { onTabReturn } from './tabReturn'
 // this account because App Review cannot access our mailbox. The longer code is verified server-side.
 const STORE_REVIEW_EMAIL = 'review@38zero.com.br'
 
+// The profiles table has no generated types, so its row is read as unknown.
+type ProfileAnswer = { data: unknown; error: { code?: string } | null }
+// A function's error is a FunctionsError: a message, and the Response in its context.
+type InvokeAnswer<T> = { data: T | null; error: { message: string; context?: unknown } | null }
+
 function paramsFromUrl(url: string): URLSearchParams {
   const u = new URL(url)
   return new URLSearchParams(u.search)
@@ -201,50 +206,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const request = ++profileRequestRef.current
     const supabase = await getSupabase()
     if (!supabase) return false
-    const { data, error } = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle()
+    const answer: ProfileAnswer = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle()
+    const { data, error } = answer
     // Never let a slow request for account A commit profile/entitlement data after account B signs in.
     if (identityRef.current !== uid || profileGenerationRef.current !== generation || request < appliedProfileRequestRef.current) return false
     setPaidResolved(true)
-    if (error || !data) {
-      console.warn('[auth] profile unavailable:', error?.code ?? 'missing-profile')
+    if (error || !data || typeof data !== 'object') {
+      console.warn('[auth] profile unavailable:', error?.code ?? (data ? 'malformed-profile' : 'missing-profile'))
       return paidRef.current
     }
+    const row = data as Record<string, unknown>
     // Membership is time-boxed (paid_until): a member only counts as paid while it's in the future.
     // Stripe members have no paid_until (null → never expires here), so they're unaffected.
     appliedProfileRequestRef.current = request
     // Before migration 0172 the column does not exist: unknown.
-    analyticsOptOutRef.current = typeof data.analytics_opt_out === 'boolean' ? data.analytics_opt_out : undefined
-    const until = (data?.paid_until as string | null) ?? null
-    const isPaid = !!data?.paid && (!until || new Date(until).getTime() > Date.now())
+    analyticsOptOutRef.current = typeof row.analytics_opt_out === 'boolean' ? row.analytics_opt_out : undefined
+    const until = (row.paid_until as string | null) ?? null
+    const isPaid = !!row.paid && (!until || new Date(until).getTime() > Date.now())
     setPaid(isPaid)
     paidRef.current = isPaid
     setMembershipReady(true)
-    setRenewsAt((data?.renews_at as string | null) ?? until)
+    setRenewsAt((row.renews_at as string | null) ?? until)
     setPaidUntil(until)
     // Patrono is a second, additive clock: active only while patron_until is in the future.
-    const patronAt = (data?.patron_until as string | null) ?? null
+    const patronAt = (row.patron_until as string | null) ?? null
     const isPatron = isPaid && !!patronAt && new Date(patronAt).getTime() > Date.now()
     setPatron(isPatron)
     setPatronUntil(patronAt)
-    setDiscordId((data?.discord_id as string | null) ?? null)
-    setDisplayName((data?.display_name as string | null) ?? null)
-    setDisplayNameChangedAt((data?.display_name_changed_at as string | null) ?? null)
+    setDiscordId((row.discord_id as string | null) ?? null)
+    setDisplayName((row.display_name as string | null) ?? null)
+    setDisplayNameChangedAt((row.display_name_changed_at as string | null) ?? null)
     // Before migration 0120 the columns do not exist. Then the app does not ask.
     if (!favoriteClubAnsweredRef.current) {
-      setFavoriteClubState((data?.favorite_club as string | null) ?? null)
-      setFavoriteClubPrompted(!('favorite_club_prompted_at' in data) || !!data.favorite_club_prompted_at)
+      setFavoriteClubState((row.favorite_club as string | null) ?? null)
+      setFavoriteClubPrompted(!('favorite_club_prompted_at' in row) || !!row.favorite_club_prompted_at)
     }
     const billing = billingStateFromProfile(
-      data as Record<string, unknown>,
+      row,
       isPaid,
-      data?.native_subscription_renews !== false,
+      row.native_subscription_renews !== false,
     )
     setProvider(billing.provider)
     setSubscriptionActive(billing.subscriptionActive)
     setSubscriptionCanceled(billing.subscriptionCanceled)
     setSubscriptionReactivatable(billing.subscriptionReactivatable)
-    setStoreRenews(storeSubscriptionRenews(data as Record<string, unknown>, isPaid))
-    setStorePatronUntil(storePatronPeriodEnd(data as Record<string, unknown>))
+    setStoreRenews(storeSubscriptionRenews(row, isPaid))
+    setStorePatronUntil(storePatronPeriodEnd(row))
     return isPaid
   }
 
@@ -489,7 +496,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!isReviewCredential) {
       ({ data, error } = await supabase.auth.verifyOtp({ email, token: credential, type: 'email' }))
     } else {
-      const review = await supabase.functions.invoke<{ token_hash?: string }>('review-login', {
+      const review: InvokeAnswer<{ token_hash?: string }> = await supabase.functions.invoke<{ token_hash?: string }>('review-login', {
         body: { email, code: credential },
       })
       const tokenHash = review.data?.token_hash
@@ -588,10 +595,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.warn('[auth] delete-account refused: the session is over')
       return { ok: false, error: 'session-ended' }
     }
-    const { error } = await supabase.functions.invoke('delete-account', {
+    const deletion: InvokeAnswer<unknown> = await supabase.functions.invoke('delete-account', {
       body: {},
       headers: { Authorization: `Bearer ${current.access_token}` },
     })
+    const { error } = deletion
     if (error) return { ok: false, error: failureCause(error) }
     await leaveDeletedAccount(account)
     return { ok: true }
@@ -630,7 +638,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const updateDisplayName = async (nextDisplayName: string) => {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
-    const { data, error } = await supabase.functions.invoke('profile-name', { body: { displayName: nextDisplayName } })
+    const answer: InvokeAnswer<unknown> = await supabase.functions.invoke('profile-name', { body: { displayName: nextDisplayName } })
+    const { data, error } = answer
     if (error) return { ok: false, error: error.message }
     const payload = (data && typeof data === 'object') ? data as {
       ok?: boolean

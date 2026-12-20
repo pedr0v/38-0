@@ -398,7 +398,7 @@ function startDraftInternal(
   // Stars mode: a single unique deck from the two strongest pots. Classic: scheduled picks across
   // all pots, in a shuffled order.
   const pots = stars ? [buildStarsDeck(tiers, rng, n)] : tiers
-  const potSchedule = stars ? new Array(n).fill(0) : buildPotSchedule(rng, potPicks)
+  const potSchedule = stars ? new Array<number>(n).fill(0) : buildPotSchedule(rng, potPicks)
   const picks = formation.slots.map(() => null)
   const skipped: string[] = []
   const potPos = stars ? [-1] : [-1, -1, -1, -1]
@@ -676,7 +676,7 @@ export function startRosterDraft(
   const edition = { engineVersion, ...(catalogRevision !== undefined ? { catalogRevision } : {}) }
   const tiers = splitPots(squads).map((p) => shuffle(p, rng))
   const pots = stars ? [buildStarsDeck(tiers, rng, Math.ceil(ROSTER_TARGET / PICKS_PER_SQUAD))] : tiers
-  const potSchedule = stars ? new Array(Math.ceil(ROSTER_TARGET / PICKS_PER_SQUAD)).fill(0) : buildPotSchedule(rng, potPicks)
+  const potSchedule = stars ? new Array<number>(Math.ceil(ROSTER_TARGET / PICKS_PER_SQUAD)).fill(0) : buildPotSchedule(rng, potPicks)
   const potPos = stars ? [-1] : [-1, -1, -1, -1]
   const scheduledPot = potSchedule[0] ?? 0
   let pot = scheduledPot

@@ -26,16 +26,16 @@ export function maximumWeightAssignment(
   )
 
   // Hungarian algorithm for a rectangular matrix with rows <= columns (1-indexed internally).
-  const rowPotential = new Array(slotCount + 1).fill(0)
-  const columnPotential = new Array(columnCount + 1).fill(0)
-  const matchedRow = new Array(columnCount + 1).fill(0)
-  const previousColumn = new Array(columnCount + 1).fill(0)
+  const rowPotential = new Array<number>(slotCount + 1).fill(0)
+  const columnPotential = new Array<number>(columnCount + 1).fill(0)
+  const matchedRow = new Array<number>(columnCount + 1).fill(0)
+  const previousColumn = new Array<number>(columnCount + 1).fill(0)
 
   for (let row = 1; row <= slotCount; row++) {
     matchedRow[0] = row
     let column = 0
-    const minimum = new Array(columnCount + 1).fill(Infinity)
-    const used = new Array(columnCount + 1).fill(false)
+    const minimum = new Array<number>(columnCount + 1).fill(Infinity)
+    const used = new Array<boolean>(columnCount + 1).fill(false)
 
     do {
       used[column] = true
@@ -72,7 +72,7 @@ export function maximumWeightAssignment(
     } while (column !== 0)
   }
 
-  const result: (number | null)[] = new Array(slotCount).fill(null)
+  const result: (number | null)[] = new Array<number | null>(slotCount).fill(null)
   for (let column = 1; column <= columnCount; column++) {
     const row = matchedRow[column]
     const candidate = column - 1

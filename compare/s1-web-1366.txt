@@ -1,0 +1,37 @@
+
+===== s1 web-1366  main=ok pr=ok
+  midseason_draft_opened                        main=1                            pr=1
+  midseason_draft_completed                     main=1                            pr=1
+  match_played                                  main=6                            pr=6
+  season_completed                              main=1                            pr=1
+  daily_completed                               main=0                            pr=0
+  share_link_created                            main=1                            pr=1
+  campaign save (carreira/campanhas writes)     main=(2, 1)                       pr=(2, 1)
+  card toBlob 1080x1350                         main=2                            pr=2
+  create_share_link rpc                         main=1                            pr=1
+  daily submits (non-probe)                     main=0                            pr=0
+  daily_retry_auto offers                       main=[]                           pr=[]
+  offer delay after season_completed (s)        main=None                         pr=None
+  midseason opened at match #                   main=None                         pr=None
+  errors                                        main=0                            pr=0
+  unhandled                                     main=0                            pr=0
+  blocked                                       main=0                            pr=0
+  supabase requests                             main=21                           pr=21
+  odds sequences equal: True (7 entries)
+  lineup odds main: {'before': 'Próximo jogo · 📍 São Paulovs Arábia Saudita 1994vitória 90%empate 8%derrota 2%', 'changed': 'Próximo jogo · 📍 São Paulovs Arábia Saudita 1994vitória 90%empate 8%derrota 2%', 'restored': 'Próximo jogo · 📍 São Paulovs Arábia Saudita 1994vitória 90%empate 8%derrota 2%'}
+  lineup odds pr  : {'before': 'Próximo jogo · 📍 São Paulovs Arábia Saudita 1994vitória 90%empate 8%derrota 2%', 'changed': 'Próximo jogo · 📍 São Paulovs Arábia Saudita 1994vitória 90%empate 8%derrota 2%', 'restored': 'Próximo jogo · 📍 São Paulovs Arábia Saudita 1994vitória 90%empate 8%derrota 2%'}
+  broadcasts: main=6 pr=6
+   #1 main [AO VIVO · Grupos · 1ª rodada · 📍 São Paulo · 89′] 3 × 1 prog 0..99 drops=[] dur=20.1s
+      pr   [AO VIVO · Grupos · 1ª rodada · 📍 São Paulo · 89′] 3 × 1 prog 0..99 drops=[] dur=18.5s SAME
+   #2 main [AO VIVO · Grupos · 2ª rodada · 📍 Mexico City · 89′] 0 × 3 prog 0..99 drops=[] dur=15.3s
+      pr   [AO VIVO · Grupos · 2ª rodada · 📍 Mexico City · 89′] 0 × 3 prog 0..99 drops=[] dur=13.4s SAME
+   #3 main [AO VIVO · Grupos · 3ª rodada · 📍 Colombes · 89′] 3 × 0 prog 0..99 drops=[] dur=15.3s
+      pr   [AO VIVO · Grupos · 3ª rodada · 📍 Colombes · 90′] 3 × 0 prog 0..100 drops=[] dur=11.9s SAME
+   #4 main [AO VIVO · 16 avos · 📍 Saint-Denis · 89′] 0 × 3 prog 0..99 drops=[] dur=14.8s
+      pr   [AO VIVO · 16 avos · 📍 Saint-Denis · 89′] 0 × 3 prog 0..99 drops=[] dur=13.4s SAME
+   #5 main [AO VIVO · Oitavas · 📍 São Paulo · 89′] 1 × 4 prog 0..99 drops=[] dur=17.1s
+      pr   [AO VIVO · Oitavas · 📍 São Paulo · 89′] 1 × 4 prog 0..99 drops=[] dur=14.4s SAME
+   #6 main [AO VIVO · Quartas · 📍 Viña del Mar · 89′] 2 × 2 prog 0..99 drops=[] dur=16.8s
+      pr   [AO VIVO · Quartas · 📍 Viña del Mar · 89′] 2 × 2 prog 0..99 drops=[] dur=14.7s SAME
+  request counts per path differ: none
+  errors main: []  pr: []

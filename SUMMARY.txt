@@ -1,0 +1,15 @@
+QA evidence for pedr0v/38-0 PR #186 (fix/season-broadcast-hooks-deps)
+Tested head: 3bbf10403076aae38d025be927a1e71e9400d1cf  vs  main 8a3dae2
+Build: npm run build:graph + vite preview (prod build), Playwright Chromium.
+Backend: local fake Supabase (Playwright route handler on a .invalid host); every other origin blocked. No official services were called.
+Determinism: Math.random and crypto.getRandomValues seeded identically on both sides.
+
+Runs (main vs PR, same seed):
+  s7   World Cup Classic, manager mode, seed 7  - web 1366x900 and webapp 390x844, full live broadcasts, video
+  s1   same flow, seed 1                         - web 1366x900
+  dly  Daily challenge, flag daily_retry_offer_v2 at default (no arm) - web 1366 and webapp 390, video
+  dctl Daily challenge, flag override daily_retry_offer_v2=control    - web 1366
+
+compare/*.txt  side-by-side counts, odds sequences, broadcast segments (one per match), request counts per path
+shots/<run>/   home, config, season start, lineup change (5-4-1), one broadcast frame, mid-season draft, end, paper/offer
+videos/<run>.webm  full recording of each run

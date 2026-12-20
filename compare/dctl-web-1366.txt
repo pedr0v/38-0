@@ -1,0 +1,33 @@
+
+===== dctl web-1366  main=ok pr=ok
+  midseason_draft_opened                        main=0                            pr=0
+  midseason_draft_completed                     main=0                            pr=0
+  match_played                                  main=4                            pr=4
+  season_completed                              main=1                            pr=1
+  daily_completed                               main=1                            pr=1
+  share_link_created                            main=0                            pr=0
+  campaign save (carreira/campanhas writes)     main=(2, 1)                       pr=(2, 1)
+  card toBlob 1080x1350                         main=1                            pr=1
+  create_share_link rpc                         main=0                            pr=0
+  daily submits (non-probe)                     main=1                            pr=1
+  daily_retry_auto offers                       main=[(30.95, 'daily_retry_auto')] pr=[(29.89, 'daily_retry_auto')]   <-- DIFF
+  offer delay after season_completed (s)        main=1.51                         pr=1.58   <-- DIFF
+  midseason opened at match #                   main=None                         pr=None
+  errors                                        main=0                            pr=0
+  unhandled                                     main=0                            pr=0
+  blocked                                       main=0                            pr=0
+  supabase requests                             main=16                           pr=16
+  odds sequences equal: True (4 entries)
+  lineup odds main: {'before': 'Próximo jogo · 📍 Seoulvs Áustria 1954', 'changed': 'Próximo jogo · 📍 Seoulvs Áustria 1954', 'restored': 'Próximo jogo · 📍 Seoulvs Áustria 1954'}
+  lineup odds pr  : {'before': 'Próximo jogo · 📍 Seoulvs Áustria 1954', 'changed': 'Próximo jogo · 📍 Seoulvs Áustria 1954', 'restored': 'Próximo jogo · 📍 Seoulvs Áustria 1954'}
+  broadcasts: main=4 pr=4
+   #1 main [AO VIVO · Grupos · 1ª rodada · 📍 Seoul · 14′] 0 × 0 prog 0..16 drops=[] dur=1.4s
+      pr   [AO VIVO · Grupos · 1ª rodada · 📍 Seoul · 16′] 0 × 0 prog 0..18 drops=[] dur=1.4s SAME
+   #2 main [AO VIVO · Grupos · 2ª rodada · 📍 Viña del Mar · 13′] 0 × 0 prog 0..14 drops=[] dur=1.3s
+      pr   [AO VIVO · Grupos · 2ª rodada · 📍 Viña del Mar · 14′] 0 × 0 prog 0..16 drops=[] dur=1.3s SAME
+   #3 main [AO VIVO · Grupos · 3ª rodada · 📍 Durban · 13′] 0 × 0 prog 0..14 drops=[] dur=1.2s
+      pr   [AO VIVO · Grupos · 3ª rodada · 📍 Durban · 15′] 0 × 0 prog 0..17 drops=[] dur=1.3s SAME
+   #4 main [AO VIVO · 16 avos · 📍 Bern · 15′] 0 × 0 prog 0..17 drops=[] dur=1.3s
+      pr   [AO VIVO · 16 avos · 📍 Bern · 13′] 0 × 0 prog 0..14 drops=[] dur=1.3s SAME
+  request counts per path differ: none
+  errors main: []  pr: []

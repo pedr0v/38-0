@@ -1,0 +1,37 @@
+
+===== s7 webapp-390  main=ok pr=ok
+  midseason_draft_opened                        main=1                            pr=1
+  midseason_draft_completed                     main=1                            pr=1
+  match_played                                  main=6                            pr=6
+  season_completed                              main=1                            pr=1
+  daily_completed                               main=0                            pr=0
+  share_link_created                            main=1                            pr=1
+  campaign save (carreira/campanhas writes)     main=(2, 1)                       pr=(2, 1)
+  card toBlob 1080x1350                         main=2                            pr=2
+  create_share_link rpc                         main=1                            pr=1
+  daily submits (non-probe)                     main=0                            pr=0
+  daily_retry_auto offers                       main=[]                           pr=[]
+  offer delay after season_completed (s)        main=None                         pr=None
+  midseason opened at match #                   main=None                         pr=None
+  errors                                        main=0                            pr=0
+  unhandled                                     main=0                            pr=0
+  blocked                                       main=0                            pr=0
+  supabase requests                             main=21                           pr=21
+  odds sequences equal: True (8 entries)
+  lineup odds main: {'before': 'Próximo jogo · 📍 Turinvs Marrocos 1986vitória 89%empate 9%derrota 2%', 'changed': 'Próximo jogo · 📍 Turinvs Marrocos 1986vitória 90%empate 8%derrota 2%', 'restored': 'Próximo jogo · 📍 Turinvs Marrocos 1986vitória 89%empate 9%derrota 2%'}
+  lineup odds pr  : {'before': 'Próximo jogo · 📍 Turinvs Marrocos 1986vitória 89%empate 9%derrota 2%', 'changed': 'Próximo jogo · 📍 Turinvs Marrocos 1986vitória 90%empate 8%derrota 2%', 'restored': 'Próximo jogo · 📍 Turinvs Marrocos 1986vitória 89%empate 9%derrota 2%'}
+  broadcasts: main=6 pr=6
+   #1 main [AO VIVO · Grupos · 1ª rodada · 📍 Turin · 89′] 3 × 1 prog 0..99 drops=[] dur=13.4s
+      pr   [AO VIVO · Grupos · 1ª rodada · 📍 Turin · 88′] 3 × 1 prog 0..98 drops=[] dur=11.3s SAME
+   #2 main [AO VIVO · Grupos · 2ª rodada · 📍 Mexico City · 88′ · jogando com 10] 1 × 1 prog 0..98 drops=[] dur=16.4s
+      pr   [AO VIVO · Grupos · 2ª rodada · 📍 Mexico City · 88′ · jogando com 10] 1 × 1 prog 0..98 drops=[] dur=13.6s SAME
+   #3 main [AO VIVO · Grupos · 3ª rodada · 📍 Seville · 89′ · jogando com 10] 1 × 0 prog 1..99 drops=[] dur=11.9s
+      pr   [AO VIVO · Grupos · 3ª rodada · 📍 Seville · 89′ · jogando com 10] 1 × 0 prog 0..99 drops=[] dur=10.4s SAME
+   #4 main [AO VIVO · 16 avos · 📍 Liverpool · 89′ · jogando com 10] 0 × 0 prog 0..99 drops=[] dur=11.3s
+      pr   [AO VIVO · 16 avos · 📍 Liverpool · 89′ · jogando com 10] 0 × 0 prog 1..99 drops=[] dur=9.0s SAME
+   #5 main [AO VIVO · Oitavas · 📍 Madrid · 89′] 2 × 3 prog 0..99 drops=[] dur=21.6s
+      pr   [AO VIVO · Oitavas · 📍 Madrid · 87′] 2 × 3 prog 0..97 drops=[] dur=19.1s SAME
+   #6 main [AO VIVO · Quartas · 📍 Al Khor · 89′] 2 × 1 prog 0..99 drops=[] dur=17.1s
+      pr   [AO VIVO · Quartas · 📍 Al Khor · 89′] 2 × 1 prog 0..99 drops=[] dur=15.7s SAME
+  request counts per path differ: none
+  errors main: []  pr: []

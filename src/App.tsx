@@ -1087,6 +1087,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const handledShareRouteRef = useRef(false)
   const shortChallengeRequestRef = useRef(0)
   const [storageOwner, setStorageOwner] = useState<string | null | undefined>(auth.ready ? auth.userId : undefined)
+  // The signed-in account of the last owner change, read by the next one: a room code in the address
+  // is that account's room, never the next owner's.
+  const registeredOwnerRef = useRef<string | null>(auth.ready && auth.isRegistered ? auth.userId : null)
 
   // Invalidate even when A signs out and signs back in before a request finishes.
   const careerOwnerLifetime = useRef<AbortController | null>(null)
@@ -1383,6 +1386,14 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       restoredDraft ? 'draft' : 'home',
       careerEnabled,
     )
+    // A room's seat belongs to the account that took it, and the screen drops the room when the
+    // owner changes: the address leaves /multi/<code> with it. Signing in from no account (or from an
+    // anonymous one) leaves the address as it is.
+    if (nextScreen === 'multiplayer' && previousOwner && previousOwner === registeredOwnerRef.current && multiplayerCodeFromUrl(currentUrl.href)) {
+      currentUrl.pathname = '/multi'
+      currentUrl.searchParams.delete('via')
+      history.replaceState(history.state, '', `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`)
+    }
     setConfig(restoredDraft?.config ?? restoredGame?.config ?? null)
     setDraft(restoredDraft?.draft ?? null)
     setRosterDraft(restoredDraft?.rosterDraft ?? null)
@@ -1409,6 +1420,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       setScreen(nextScreen)
     }
   }, [auth.ready, auth.userId, storageOwner, adoptingAnonymousCareer, careerApi, careerRuntimeFailed]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (auth.ready) registeredOwnerRef.current = auth.isRegistered ? auth.userId : null
+  }, [auth.ready, auth.isRegistered, auth.userId])
 
   // Fetch the published Daily data once per boot.
   //

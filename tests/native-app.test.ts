@@ -806,7 +806,7 @@ describe('native app configuration', () => {
     expect(account).toContain('const renewalDays = !appStoreBilling && auth.paid')
     expect(account).toContain('disabled={appStoreBilling && !monthlyPrice}')
     expect(account).toContain('Subscribe in app')
-    expect(auth).toContain("data?.native_subscription_renews !== false")
+    expect(auth).toContain("row.native_subscription_renews !== false")
     expect(account).toContain('export function accountPlanStatus(auth: PlanClocks)')
     expect(account).toContain('const manageAction: ReactNode = nativeExternalProvider')
     expect(account).not.toContain('{(auth.paid || auth.provider) && !nativeExternalProvider && (')

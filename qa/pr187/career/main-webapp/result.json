@@ -1,0 +1,1142 @@
+[
+ {
+  "step": "club-created",
+  "url": "/carreira",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/carreira",
+    null
+   ],
+   [
+    "replace",
+    "/carreira",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.088966678519579510.958641157951352": 1,
+   "rm lswt-0.088966678519579510.958641157951352": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:career",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "MANAGER MODE · CONTINUOUS CAREER CAREER Draft a 22-player squad and manage tactics, scouts, youth academy, finances and the dressing room every matchday. SEASON 1 · Brazil · Div. A QA Club Manager: Ana QA QAC Season competitions Div. A · Copa do Brasil In the top flight, 1st–6th qualify for Libertad"
+ },
+ {
+  "step": "drafted",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/carreira",
+    null
+   ],
+   [
+    "replace",
+    "/carreira",
+    null
+   ],
+   [
+    "push",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.088966678519579510.958641157951352": 1,
+   "rm lswt-0.088966678519579510.958641157951352": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career": 2,
+   "set 38-0:career-draft": 23
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:career",
+   "38-0:career-draft",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "QA CLUB · Div. A · SQUAD DRAFT 22-MAN SQUAD COMPLETE! Free choice: pick starters, backups and prospects however you want. Don’t forget key positions — playing out of position heavily drops OVR! ← CAREER Monthly wage bill R$220,000 / R$950,000 GOL 4 DEF 11 MEI 3 ATA 4 Avg 70 Squad ready for kick-off!"
+ },
+ {
+  "step": "season",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/carreira",
+    null
+   ],
+   [
+    "replace",
+    "/carreira",
+    null
+   ],
+   [
+    "push",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.088966678519579510.958641157951352": 1,
+   "rm lswt-0.088966678519579510.958641157951352": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career": 3,
+   "set 38-0:career-draft": 23,
+   "set 38-0:career-season:v1": 2,
+   "rm 38-0:career-draft": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:career",
+   "38-0:career-season:v1",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "DIV. A QA CLUB · DIV. A · 4-3-3 · MANAGER ALL SET KICK-OFF AWAITS 20 clubs, one goal: win them all. NEXT MATCH · HOME VS PALMEIRAS 2023 win 3% draw 11% loss 86% Div. A · S1 · MATCH 1 FM Manager Desk — Ana QA 🪟 Window Open Cash · Transfer budget R$9,500,000 Budget: R$3,200,000 Wages / Cap R$220,000 "
+ },
+ {
+  "step": "round1",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/carreira",
+    null
+   ],
+   [
+    "replace",
+    "/carreira",
+    null
+   ],
+   [
+    "push",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.088966678519579510.958641157951352": 1,
+   "rm lswt-0.088966678519579510.958641157951352": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 2,
+   "set 38-0:career": 5,
+   "set 38-0:career-draft": 23,
+   "set 38-0:career-season:v1": 5,
+   "rm 38-0:career-draft": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:career",
+   "38-0:career-season:v1",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "DIV. A QA CLUB · DIV. A · 4-3-3 · MANAGER ROUND 1 · DIV. A LOSS! QA Club home 1 × 4 Palmeiras 2023 away ⚽ Paulinho 74′ 🥅 theirs: Endrick 7′ (Raphael Veiga) · Gabriel Menino 46′ · Gustavo Gómez 61′ · Raphael Veiga 78′ (Rony) 23′ 🟨 Cléo Hickman booked (1/3) 66′ 🟨 Manoel booked (1/3) 0 W 0 D 1 L NEX"
+ },
+ {
+  "step": "signed-in-A",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/carreira",
+    null
+   ],
+   [
+    "replace",
+    "/carreira",
+    null
+   ],
+   [
+    "push",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "push",
+    "/multi/profile",
+    null
+   ],
+   [
+    "push",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.088966678519579510.958641157951352": 1,
+   "rm lswt-0.088966678519579510.958641157951352": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 2,
+   "set 38-0:career": 5,
+   "set 38-0:career-draft": 23,
+   "set 38-0:career-season:v1": 5,
+   "rm 38-0:career-draft": 2,
+   "set 38-0:carreira": 1,
+   "set sb-127-auth-token": 1,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 2,
+   "set 38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 2,
+   "rm 38-0:career": 1,
+   "rm 38-0:career-season:v1": 1,
+   "set 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1,
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 2
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "DIV. A QA CLUB · DIV. A · 4-3-3 · MANAGER ROUND 1 · DIV. A LOSS! QA Club home 1 × 4 Palmeiras 2023 away ⚽ Paulinho 74′ 🥅 theirs: Endrick 7′ (Raphael Veiga) · Gabriel Menino 46′ · Gustavo Gómez 61′ · Raphael Veiga 78′ (Rony) 23′ 🟨 Cléo Hickman booked (1/3) 66′ 🟨 Manoel booked (1/3) 0 W 0 D 1 L NEX"
+ },
+ {
+  "step": "reload-resume",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.34264394517261620.8970952207144874": 1,
+   "rm lswt-0.34264394517261620.8970952207144874": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1,
+   "POST /rest/v1/rpc/membership_my_gifts A": 2,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 2,
+   "GET /rest/v1/profiles A": 2,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 2,
+   "POST /functions/v1/multiplayer-room A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 3
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 2,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "DIV. A QA CLUB · DIV. A · 4-3-3 · MANAGER ROUND 1 · DIV. A LOSS! QA Club home 1 × 4 Palmeiras 2023 away ⚽ Paulinho 74′ 🥅 theirs: Endrick 7′ (Raphael Veiga) · Gabriel Menino 46′ · Gustavo Gómez 61′ · Raphael Veiga 78′ (Rony) 23′ 🟨 Cléo Hickman booked (1/3) 66′ 🟨 Manoel booked (1/3) 0 W 0 D 1 L NEX"
+ },
+ {
+  "step": "season-end",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.34264394517261620.8970952207144874": 1,
+   "rm lswt-0.34264394517261620.8970952207144874": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 3,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1,
+   "POST /rest/v1/rpc/membership_my_gifts A": 2,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 2,
+   "GET /rest/v1/profiles A": 2,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 2,
+   "POST /functions/v1/multiplayer-room A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 3
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 2,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "DIV. A QA CLUB · DIV. A · 4-3-3 · MANAGER ROUND 38 · DIV. A LOSS! São Caetano 2002 home 2 × 1 QA Club away ⚽ Caio 76′ (pen.) 🥅 theirs: Marcos Senna 25′ (Aílton) · Robert 47′ (Aílton) ✅ Edson Silva has served the suspension and is back 4′ 🟨 Beretta booked (1/3) 68′ 🟨 Marinho booked — his 3rd, susp"
+ },
+ {
+  "step": "signed-out",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.34264394517261620.8970952207144874": 1,
+   "rm lswt-0.34264394517261620.8970952207144874": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 3,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 8,
+   "rm ph_phc_qa2290localonlyfake_posthog": 6,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "rm sb-127-auth-token": 1,
+   "rm __ph_opt_in_out_phc_qa2290localonlyfake": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__flags": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__surveys": 1,
+   "rm 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:flags:id:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 2,
+   "POST /rest/v1/rpc/membership_my_gifts A": 2,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 2,
+   "GET /rest/v1/profiles A": 2,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 2,
+   "POST /functions/v1/multiplayer-room A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 3
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 2,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "MANAGER MODE · CONTINUOUS CAREER CAREER Draft a 22-player squad and manage tactics, scouts, youth academy, finances and the dressing room every matchday. Manager name Club name Career country Brazil Spain England Italy Germany France Argentina Mexico United States Starting division Div. A · Larger b"
+ },
+ {
+  "step": "signed-in-B",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.34264394517261620.8970952207144874": 1,
+   "rm lswt-0.34264394517261620.8970952207144874": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 3,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 12,
+   "rm ph_phc_qa2290localonlyfake_posthog": 6,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "rm sb-127-auth-token": 1,
+   "rm __ph_opt_in_out_phc_qa2290localonlyfake": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__flags": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__surveys": 1,
+   "rm 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set sb-127-auth-token": 1,
+   "set 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:carreira:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 2,
+   "set 38-0:campanhas:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1,
+   "set 38-0:daily-streak:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1,
+   "set 38-0:daily-played:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 2,
+   "POST /rest/v1/rpc/membership_my_gifts A": 2,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 2,
+   "GET /rest/v1/profiles A": 2,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/membership_my_gifts B": 1,
+   "POST /rest/v1/rpc/league_invites_list B": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot B": 1,
+   "GET /rest/v1/profiles B": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat B": 1,
+   "POST /rest/v1/trophy_room B": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 2,
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends B": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 4
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 2,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:campanhas:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "MANAGER MODE · CONTINUOUS CAREER CAREER Draft a 22-player squad and manage tactics, scouts, youth academy, finances and the dressing room every matchday. Manager name Club name Career country Brazil Spain England Italy Germany France Argentina Mexico United States Starting division Div. A · Larger b"
+ },
+ {
+  "step": "B-career",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.34264394517261620.8970952207144874": 1,
+   "rm lswt-0.34264394517261620.8970952207144874": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 3,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 12,
+   "rm ph_phc_qa2290localonlyfake_posthog": 6,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "rm sb-127-auth-token": 1,
+   "rm __ph_opt_in_out_phc_qa2290localonlyfake": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__flags": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__surveys": 1,
+   "rm 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set sb-127-auth-token": 1,
+   "set 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:carreira:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 2,
+   "set 38-0:campanhas:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1,
+   "set 38-0:daily-streak:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1,
+   "set 38-0:daily-played:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 2,
+   "POST /rest/v1/rpc/membership_my_gifts A": 2,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 2,
+   "GET /rest/v1/profiles A": 2,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/membership_my_gifts B": 1,
+   "POST /rest/v1/rpc/league_invites_list B": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot B": 1,
+   "GET /rest/v1/profiles B": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat B": 1,
+   "POST /rest/v1/trophy_room B": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 2,
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends B": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 4
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 2,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:campanhas:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "MANAGER MODE · CONTINUOUS CAREER CAREER Draft a 22-player squad and manage tactics, scouts, youth academy, finances and the dressing room every matchday. Manager name Club name Career country Brazil Spain England Italy Germany France Argentina Mexico United States Starting division Div. A · Larger b"
+ },
+ {
+  "step": "A-again",
+  "url": "/carreira/jogo",
+  "history": [
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ],
+   [
+    "replace",
+    "/carreira/jogo",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.34264394517261620.8970952207144874": 1,
+   "rm lswt-0.34264394517261620.8970952207144874": 1,
+   "set 38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 2,
+   "set 38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 2,
+   "set 38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 2,
+   "set 38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 2,
+   "set 38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 3,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 19,
+   "rm ph_phc_qa2290localonlyfake_posthog": 8,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2": 1,
+   "rm sb-127-auth-token": 2,
+   "rm __ph_opt_in_out_phc_qa2290localonlyfake": 2,
+   "rm ph_phc_qa2290localonlyfake_posthog__flags": 2,
+   "rm ph_phc_qa2290localonlyfake_posthog__surveys": 2,
+   "rm 38-0:analytics:posthog-identity:v1": 2,
+   "set 38-0:flags:id:v1": 4,
+   "set sb-127-auth-token": 2,
+   "set 38-0:analytics:posthog-identity:v1": 2,
+   "set 38-0:carreira:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 2,
+   "set 38-0:campanhas:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1,
+   "set 38-0:daily-streak:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1,
+   "set 38-0:daily-played:user:de3eafa1-3161-44e2-9a37-e84005af6a69": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 2,
+   "POST /rest/v1/rpc/membership_my_gifts A": 3,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 3,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 2,
+   "GET /rest/v1/profiles A": 3,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 3,
+   "POST /rest/v1/rpc/club_profile A": 1,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/membership_my_gifts B": 1,
+   "POST /rest/v1/rpc/league_invites_list B": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot B": 1,
+   "GET /rest/v1/profiles B": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat B": 1,
+   "POST /rest/v1/trophy_room B": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1,
+   "POST /functions/v1/friends A": 3,
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends B": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 5
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 2,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:campanhas:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:career-season:v1:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:career:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira",
+   "38-0:carreira:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:carreira:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:daily-played:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-played:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:daily-streak:user:a0541397-9fec-4a21-b7e1-63c9efef63d2",
+   "38-0:daily-streak:user:de3eafa1-3161-44e2-9a37-e84005af6a69",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "MANAGER MODE · CONTINUOUS CAREER CAREER Draft a 22-player squad and manage tactics, scouts, youth academy, finances and the dressing room every matchday. SEASON 1 · Brazil · Div. A QA Club Manager: Ana QA QAC Season competitions Div. A · Copa do Brasil In the top flight, 1st–6th qualify for Libertad"
+ }
+]

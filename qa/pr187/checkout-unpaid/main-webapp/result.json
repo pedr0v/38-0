@@ -1,0 +1,240 @@
+[
+ {
+  "step": "return",
+  "url": "/?play=world-cup",
+  "history": [
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/?play=world-cup",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.97817255899188860.21906219289809137": 1,
+   "rm lswt-0.97817255899188860.21906219289809137": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:58968886-9b69-431d-bd7b-d768420bc4f8": 2,
+   "set 38-0:campanhas:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:daily-streak:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:daily-played:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:last-config:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:duel-result:v2:20807:main": 1,
+   "set 38-0:duel-result:v2:20806:main": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:analytics:posthog-identity:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 3,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/daily_duel_result A": 2,
+   "GET /rest/v1/daily_challenge_scores A": 2,
+   "POST /rest/v1/rpc/daily_challenge_attempts_used A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1,
+   "POST /functions/v1/asaas-reconcile A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:carreira",
+   "38-0:carreira:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:daily-played:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:daily-streak:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:duel-result:v2:20806:main",
+   "38-0:duel-result:v2:20807:main",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:last-config:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "38–0 1 38–0 PLAY SUNDAY · DEC 20, 2026 EDITION NO. 188 TODAY DAILY CHALLENGE #188 new in 19:10:51 DIDI × JOSEF MASOPUST No one is ranked yet. M T W T F S S 0 DAYS PLAY THE CHALLENGE → 1 attempt today Extra challenge #187 Premier League Top 3, leaderboard and how it works Classic World Cup · Armchair"
+ },
+ {
+  "step": "poll-done",
+  "url": "/?play=world-cup",
+  "history": [
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/?play=world-cup",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.97817255899188860.21906219289809137": 1,
+   "rm lswt-0.97817255899188860.21906219289809137": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:58968886-9b69-431d-bd7b-d768420bc4f8": 2,
+   "set 38-0:campanhas:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:daily-streak:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:daily-played:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:last-config:user:58968886-9b69-431d-bd7b-d768420bc4f8": 1,
+   "set 38-0:duel-result:v2:20807:main": 1,
+   "set 38-0:duel-result:v2:20806:main": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:analytics:posthog-identity:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 7,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/daily_duel_result A": 2,
+   "GET /rest/v1/daily_challenge_scores A": 2,
+   "POST /rest/v1/rpc/daily_challenge_attempts_used A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 2,
+   "POST /functions/v1/friends A": 1,
+   "POST /functions/v1/asaas-reconcile A": 5
+  },
+  "auth": {
+   "GET /auth/v1/health": 2
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:carreira",
+   "38-0:carreira:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:daily-played:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:daily-streak:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:duel-result:v2:20806:main",
+   "38-0:duel-result:v2:20807:main",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:last-config:user:58968886-9b69-431d-bd7b-d768420bc4f8",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "38–0 1 38–0 PLAY SUNDAY · DEC 20, 2026 EDITION NO. 188 TODAY DAILY CHALLENGE #188 new in 19:09:36 DIDI × JOSEF MASOPUST No one is ranked yet. M T W T F S S 0 DAYS PLAY THE CHALLENGE → 1 attempt today Extra challenge #187 Premier League Top 3, leaderboard and how it works Classic World Cup · Armchair"
+ },
+ {
+  "step": "reconcile-calls",
+  "n": 5
+ }
+]

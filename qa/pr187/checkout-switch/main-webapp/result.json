@@ -1,0 +1,238 @@
+[
+ {
+  "step": "return",
+  "url": "/trophies",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.69563343821070890.9212986092329429": 1,
+   "rm lswt-0.69563343821070890.9212986092329429": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 2,
+   "set 38-0:campanhas:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 1,
+   "set 38-0:daily-streak:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 1,
+   "set 38-0:daily-played:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:analytics:posthog-identity:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 3,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 2
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:carreira",
+   "38-0:carreira:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:daily-played:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:daily-streak:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "Passport TROPHIES TROPHY ROOM The cabinet is still empty. Build a squad and come win your first trophy. 🏆 PLAY CAREER MULTI PASSPORT PROFILE YOUR ACCOUNT ✕ Q QA2C8XQICR0 coswitchmainwebappr1@qa2290.example.com FREE DIVISION — PASSPORT Level 0 TITLES 0 FRAMES AND MEDALS no frame → PROFILE AND CUSTOM"
+ },
+ {
+  "step": "after-switch",
+  "url": "/trophies",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 3,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.69563343821070890.9212986092329429": 1,
+   "rm lswt-0.69563343821070890.9212986092329429": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 2,
+   "set 38-0:campanhas:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 1,
+   "set 38-0:daily-streak:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 1,
+   "set 38-0:daily-played:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 19,
+   "rm ph_phc_qa2290localonlyfake_posthog": 6,
+   "rm 38-0:flags:exposure:v1": 1,
+   "set 38-0:analytics:posthog-identity:v1": 2,
+   "set sb-127-auth-token": 1,
+   "rm __ph_opt_in_out_phc_qa2290localonlyfake": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__flags": 1,
+   "rm ph_phc_qa2290localonlyfake_posthog__surveys": 1,
+   "set 38-0:carreira:user:010d9c19-b668-4c1a-93cc-b221a37f9805": 2,
+   "set 38-0:campanhas:user:010d9c19-b668-4c1a-93cc-b221a37f9805": 1,
+   "set 38-0:daily-streak:user:010d9c19-b668-4c1a-93cc-b221a37f9805": 1,
+   "set 38-0:daily-played:user:010d9c19-b668-4c1a-93cc-b221a37f9805": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 3,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/membership_my_gifts B": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile B": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status B": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status B": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table B": 1,
+   "POST /rest/v1/rpc/league_invites_list B": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot B": 1,
+   "GET /rest/v1/profiles B": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat B": 2,
+   "POST /rest/v1/trophy_room B": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1,
+   "POST /functions/v1/friends B": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 3
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:010d9c19-b668-4c1a-93cc-b221a37f9805",
+   "38-0:campanhas:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:carreira",
+   "38-0:carreira:user:010d9c19-b668-4c1a-93cc-b221a37f9805",
+   "38-0:carreira:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:daily-played:user:010d9c19-b668-4c1a-93cc-b221a37f9805",
+   "38-0:daily-played:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:daily-streak:user:010d9c19-b668-4c1a-93cc-b221a37f9805",
+   "38-0:daily-streak:user:ba5579ed-1f63-4c85-a43f-b507ee9b8019",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "Passport TROPHIES TROPHY ROOM The cabinet is still empty. Build a squad and come win your first trophy. 🏆 PLAY CAREER MULTI PASSPORT PROFILE YOUR ACCOUNT ✕ Q QA6E8LLCQ17 cobswitchmainwebappr1@qa2290.example.com FREE DIVISION — PASSPORT Level 0 TITLES 0 FRAMES AND MEDALS no frame → PROFILE AND CUSTO"
+ },
+ {
+  "step": "reconcile-calls",
+  "n": 0
+ }
+]

@@ -1,0 +1,210 @@
+[
+ {
+  "step": "return",
+  "url": "/trophies",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.77042708907185860.2769267493150477": 1,
+   "rm lswt-0.77042708907185860.2769267493150477": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 2,
+   "set 38-0:campanhas:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 1,
+   "set 38-0:daily-streak:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 1,
+   "set 38-0:daily-played:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:analytics:posthog-identity:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 3,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56912/assets/dist-OYLBGeUo.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:carreira",
+   "38-0:carreira:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:daily-played:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:daily-streak:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "Skip to content 38–0 PLAY CAREER MULTI PASSPORT PROFILE ALERTS 1 Q QA2g4tv68p0 Free account Passport TROPHY ROOM The cabinet is still empty. Build a squad and come win your first trophy. 🏆 38-0 · a fan game · players and clubs named belong to their owners About · Terms of Use · Privacy Policy · X ·"
+ },
+ {
+  "step": "poll-done",
+  "url": "/trophies",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies?account=1",
+    null
+   ],
+   [
+    "replace",
+    "/trophies",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.77042708907185860.2769267493150477": 1,
+   "rm lswt-0.77042708907185860.2769267493150477": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 2,
+   "set 38-0:campanhas:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 1,
+   "set 38-0:daily-streak:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 1,
+   "set 38-0:daily-played:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:analytics:posthog-identity:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 2,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "GET /rest/v1/profiles A": 7,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 2,
+   "POST /rest/v1/trophy_room A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56912/assets/dist-OYLBGeUo.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:carreira",
+   "38-0:carreira:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:daily-played:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:daily-streak:user:9ca3694d-ebae-40dc-b80e-2a63b9e05fea",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "Skip to content 38–0 PLAY CAREER MULTI PASSPORT PROFILE ALERTS 1 Q QA2g4tv68p0 Free account Passport TROPHY ROOM The cabinet is still empty. Build a squad and come win your first trophy. 🏆 38-0 · a fan game · players and clubs named belong to their owners About · Terms of Use · Privacy Policy · X ·"
+ },
+ {
+  "step": "reconcile-calls",
+  "n": 0
+ }
+]

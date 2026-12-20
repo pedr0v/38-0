@@ -1,0 +1,81 @@
+[
+ {
+  "step": "cold",
+  "url": "/play",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/play",
+    null
+   ],
+   [
+    "replace",
+    "/play",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "set 38-0:save": 2,
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 1,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.0588290845626945340.33194673623623705": 1,
+   "rm lswt-0.0588290845626945340.33194673623623705": 1,
+   "rm 38-0:draft-progress": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56912/assets/dist-OYLBGeUo.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:save",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "PREMIER LEAGUE BOOT FC · PREMIER LEAGUE · 4-3-3 ALL SET KICK-OFF AWAITS 2 clubs, one goal: win them all. NEXT MATCH · HOME VS OPPONENT win 35% draw 27% loss 38% PLAY ROUND 1 STRAIGHT TO THE END ⏭ 📻 normal ⚡ fast 🔊 TABLE # CLUB PT W D L GD 1 Boot FC 0 0 0 0 0 2 Opponent 0 0 0 0 0 MEMBER 👑 BECOME A"
+ }
+]

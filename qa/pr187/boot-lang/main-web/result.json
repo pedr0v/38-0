@@ -1,0 +1,87 @@
+[
+ {
+  "step": "cold",
+  "url": "/?play=world-cup",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/?play=world-cup",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "pt-BR",
+   "pt-BR"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:flags:exposure:v1": 3,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.11062758015194230.046528548402849146": 1,
+   "rm lswt-0.11062758015194230.046528548402849146": 1,
+   "set 38-0:last-config": 1,
+   "set 38-0:duel-result:v2:20806:main": 1,
+   "set 38-0:duel-result:v2:20807:main": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "rm 38-0:flags:exposure:v1": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot anon": 1,
+   "POST /rest/v1/rpc/daily_duel_result anon": 2,
+   "GET /rest/v1/daily_challenge_scores anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:duel-result:v2:20806:main",
+   "38-0:duel-result:v2:20807:main",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:last-config",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "Pular para o conteúdo 38–0 JOGAR CARREIRA MULTI PASSAPORTE PERFIL AVISOS 1 Entrar JOGAR DOMINGO, 20 DE DEZEMBRO DE 2026 · EDIÇÃO Nº 188 1.400+ ELENCOS · 1916–2026 HOJE DESAFIO DO DIA #188 novo em 19:29:10 DIDI × JOSEF MASOPUST Mesmo sorteio pra todo mundo Copa do Mundo Clássica · Cartola · 3-5-2 · E"
+ }
+]

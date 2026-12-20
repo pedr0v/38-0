@@ -1,0 +1,172 @@
+[
+ {
+  "step": "cold",
+  "url": "/trophies",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/trophies",
+    null
+   ],
+   [
+    "replace",
+    "/trophies",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.66660636792763080.22229206290080028": 1,
+   "rm lswt-0.66660636792763080.22229206290080028": 1,
+   "set 38-0:carreira": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 0,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:carreira",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "Skip to content 38–0 PLAY CAREER MULTI PASSPORT PROFILE ALERTS 1 Sign in Passport TROPHY ROOM The cabinet is still empty. Build a squad and come win your first trophy. 🏆 38-0 · a fan game · players and clubs named belong to their owners About · Terms of Use · Privacy Policy · X · @jogue38zero · Dis"
+ },
+ {
+  "step": "back",
+  "url": "/?play=world-cup",
+  "history": [
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "push",
+    "/trophies",
+    null
+   ],
+   [
+    "replace",
+    "/trophies",
+    null
+   ],
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/?play=world-cup",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 1,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.66660636792763080.22229206290080028": 1,
+   "rm lswt-0.66660636792763080.22229206290080028": 1,
+   "set 38-0:carreira": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 7,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:last-config": 1,
+   "set 38-0:duel-result:v2:20806:main": 1,
+   "set 38-0:duel-result:v2:20807:main": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/daily_agenda_for anon": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot anon": 1,
+   "POST /rest/v1/rpc/daily_duel_result anon": 2,
+   "GET /rest/v1/daily_challenge_scores anon": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room anon": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56911/assets/dist-BeET-KRO.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:carreira",
+   "38-0:duel-result:v2:20806:main",
+   "38-0:duel-result:v2:20807:main",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:last-config",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog"
+  ],
+  "text": "Skip to content 38–0 PLAY CAREER MULTI PASSPORT PROFILE ALERTS 1 Sign in PLAY SUNDAY, DECEMBER 20, 2026 · EDITION NO. 188 1,400+ SQUADS · 1916–2026 TODAY DAILY CHALLENGE #188 new in 19:29:36 DIDI × JOSEF MASOPUST Same draw for everyone Classic World Cup · Armchair boss · 3-5-2 · Balanced · ⭐ Stars ·"
+ }
+]

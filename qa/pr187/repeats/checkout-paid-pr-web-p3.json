@@ -1,0 +1,234 @@
+[
+ {
+  "step": "return",
+  "url": "/?play=world-cup",
+  "history": [
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/?play=world-cup",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.76142865448491760.6524922179608353": 1,
+   "rm lswt-0.76142865448491760.6524922179608353": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:f06c727c-0854-4498-9248-82cede5a72ce": 2,
+   "set 38-0:campanhas:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set 38-0:daily-streak:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set 38-0:daily-played:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:analytics:posthog-identity:v1": 1,
+   "set 38-0:last-config:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set 38-0:duel-result:v2:20806:main": 1,
+   "set 38-0:duel-result:v2:20807:main": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "GET /rest/v1/profiles A": 2,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 1,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 1,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 1,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/daily_duel_result A": 2,
+   "GET /rest/v1/daily_challenge_scores A": 2,
+   "POST /rest/v1/rpc/daily_challenge_attempts_used A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1,
+   "POST /functions/v1/asaas-reconcile A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56912/assets/dist-OYLBGeUo.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:carreira",
+   "38-0:carreira:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:daily-played:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:daily-streak:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:duel-result:v2:20806:main",
+   "38-0:duel-result:v2:20807:main",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:last-config:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "Skip to content 38–0 PLAY CAREER MULTI PASSPORT PROFILE ALERTS 1 Q QAfknk5t33o Free account PLAY SUNDAY, DECEMBER 20, 2026 · EDITION NO. 188 1,400+ SQUADS · 1916–2026 TODAY DAILY CHALLENGE #188 new in 19:18:02 DIDI × JOSEF MASOPUST Same draw for everyone Classic World Cup · Armchair boss · 3-5-2 · B"
+ },
+ {
+  "step": "after-paid",
+  "url": "/?play=world-cup",
+  "history": [
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/?paid=1",
+    null
+   ],
+   [
+    "replace",
+    "/",
+    null
+   ],
+   [
+    "replace",
+    "/?play=world-cup",
+    null
+   ]
+  ],
+  "lang": [
+   "attr:en",
+   "en",
+   "en"
+  ],
+  "title": 2,
+  "storageSets": {
+   "rm 38-0:flags:v2": 1,
+   "set 38-0:analytics:seen:v1": 1,
+   "set 38-0:first-seen": 1,
+   "set 38-0:analytics:first-open:v1": 1,
+   "set 38-0:flags:id:v1": 2,
+   "set 38-0:flags:v3": 2,
+   "set 38-0:theme": 1,
+   "set 38-0:lang": 1,
+   "set lswt-0.76142865448491760.6524922179608353": 1,
+   "rm lswt-0.76142865448491760.6524922179608353": 1,
+   "set 38-0:carreira": 1,
+   "set 38-0:carreira:user:f06c727c-0854-4498-9248-82cede5a72ce": 2,
+   "set 38-0:campanhas:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set 38-0:daily-streak:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set 38-0:daily-played:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set __mplssupport__": 1,
+   "rm __mplssupport__": 1,
+   "rm ph_debug": 1,
+   "set ph_phc_qa2290localonlyfake_posthog": 11,
+   "rm ph_phc_qa2290localonlyfake_posthog": 4,
+   "set 38-0:analytics:posthog-identity:v1": 2,
+   "set 38-0:last-config:user:f06c727c-0854-4498-9248-82cede5a72ce": 1,
+   "set 38-0:duel-result:v2:20806:main": 1,
+   "set 38-0:duel-result:v2:20807:main": 1
+  },
+  "rest": {
+   "POST /rest/v1/rpc/membership_my_gifts A": 1,
+   "POST /rest/v1/rpc/league_invites_list A": 1,
+   "POST /rest/v1/rpc/daily_home_snapshot A": 1,
+   "POST /rest/v1/rpc/friend_presence_heartbeat A": 1,
+   "GET /rest/v1/profiles A": 3,
+   "POST /rest/v1/rpc/multiplayer_my_public_profile A": 2,
+   "POST /rest/v1/rpc/multiplayer_passport_status A": 2,
+   "POST /rest/v1/rpc/multiplayer_pass_status A": 2,
+   "POST /rest/v1/rpc/multiplayer_series_table A": 2,
+   "POST /rest/v1/trophy_room A": 1,
+   "POST /rest/v1/rpc/daily_duel_result A": 2,
+   "GET /rest/v1/daily_challenge_scores A": 2,
+   "POST /rest/v1/rpc/daily_challenge_attempts_used A": 1
+  },
+  "fn": {
+   "POST /functions/v1/multiplayer-room A": 1,
+   "POST /functions/v1/friends A": 1,
+   "POST /functions/v1/asaas-reconcile A": 1
+  },
+  "auth": {
+   "GET /auth/v1/health": 1
+  },
+  "console": [
+   "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:56912/assets/dist-OYLBGeUo.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5691",
+   "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+   "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+   "error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector"
+  ],
+  "pageerror": [],
+  "official": 0,
+  "other": 1,
+  "keys": [
+   "38-0:analytics:first-open:v1",
+   "38-0:analytics:posthog-identity:v1",
+   "38-0:analytics:seen:v1",
+   "38-0:campanhas:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:carreira",
+   "38-0:carreira:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:daily-played:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:daily-streak:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:duel-result:v2:20806:main",
+   "38-0:duel-result:v2:20807:main",
+   "38-0:first-seen",
+   "38-0:flags:id:v1",
+   "38-0:flags:override:v1",
+   "38-0:flags:v3",
+   "38-0:lang",
+   "38-0:last-config:user:f06c727c-0854-4498-9248-82cede5a72ce",
+   "38-0:theme",
+   "ph_phc_qa2290localonlyfake_posthog",
+   "sb-127-auth-token"
+  ],
+  "text": "Skip to content 38–0 PLAY CAREER MULTI PASSPORT PROFILE ALERTS 1 Q QAfknk5t33o ★ MEMBER PLAY SUNDAY, DECEMBER 20, 2026 · EDITION NO. 188 1,400+ SQUADS · 1916–2026 TODAY DAILY CHALLENGE #188 new in 19:17:49 DIDI × JOSEF MASOPUST Same draw for everyone Classic World Cup · Armchair boss · 3-5-2 · Balan"
+ },
+ {
+  "step": "reconcile-calls",
+  "n": 1
+ }
+]

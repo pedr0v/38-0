@@ -192,7 +192,7 @@ const ENGLISH_SEASON_COMPETITIONS: SeasonCompetitions = {
   continental: CHAMPIONS,
 }
 
-const repeat = (count: number, pot: number): number[] => Array(count).fill(pot)
+const repeat = (count: number, pot: number): number[] => Array<number>(count).fill(pot)
 
 export const LEAGUES: Record<League, LeagueProfile> = {
   brasileirao: {

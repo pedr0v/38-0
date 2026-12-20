@@ -1359,8 +1359,8 @@ function buildLeagueKnockoutRound(
     const fixtures = leagueKnockoutPairings(room, participants, schedule).map((pair, index) => fixtureFor(room, roundNumber, pair, index))
     let table = room.live_state?.table?.length ? room.live_state.table : emptyMultiplayerRows(ids)
     for (const fixture of fixtures) table = applyFixtureRows(ids, table, fixture, room.league, room.engine_version)
-    let scorers = updateScorers(room.live_state?.scorers, fixtures)
-    let assists = updateAssists(room.live_state?.assists, fixtures)
+    const scorers = updateScorers(room.live_state?.scorers, fixtures)
+    const assists = updateAssists(room.live_state?.assists, fixtures)
     const leagueComplete = room.current_round === shape.leagueRounds - 1
     const seedOrder = leagueComplete ? leagueKnockoutSeedOrder(room, participants, shape, schedule, table) : undefined
     const advancingPlayerIds = seedOrder?.slice(0, shape.qualifiers)

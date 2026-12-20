@@ -77,7 +77,7 @@ export function multiplayerNextDeadlineDelayMs(room: MultiplayerPollRoom | null 
     // The server sweeps the seats that did not confirm a grace after the deadline the screen counts
     // down to (none in a live draft room): no request settles the room before that moment.
     if (Number.isFinite(startedAt)) {
-      deadline = startedAt + multiplayerDraftSweepAfterMs(liveDraftAwareDraftTimeoutMs(room, multiplayerDraftTimeoutMs(room)), isLiveDraftRoom(room))
+      deadline = startedAt + multiplayerDraftSweepAfterMs(liveDraftAwareDraftTimeoutMs(room, multiplayerDraftTimeoutMs()), isLiveDraftRoom(room))
     }
   } else if (room.status === 'ready') {
     const updatedAt = Date.parse(room.updated_at ?? '')

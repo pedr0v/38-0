@@ -261,6 +261,7 @@ async function loadSourceChunk(source: Source): Promise<{ SQUADS: Squad[] }> {
     case 'libertadores.v7': return import('./squadsData.libertadores.v7')
     case 'selecoes.v7': return import('./squadsData.selecoes.v7')
     case 'wc2026.v7': return import('./squadsData.wc2026.v7')
+    default: break
   }
   const chunk = source as Chunk
   return (

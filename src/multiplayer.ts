@@ -215,7 +215,7 @@ export const MULTIPLAYER_TIMING = {
   },
 } as const
 
-export function multiplayerDraftTimeoutMs(_room?: unknown): number {
+export function multiplayerDraftTimeoutMs(): number {
   return MULTIPLAYER_TIMING.draftTimeoutMs
 }
 

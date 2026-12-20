@@ -115,6 +115,138 @@ function ReferralSignupProbe() {
   </>
 }
 
+function ProfileProbe() {
+  const auth = useAuth()
+  const [nameResult, setNameResult] = useState('idle')
+  return <>
+    <span data-testid="profile-state">{[
+      auth.userId ?? 'none', String(auth.membershipReady), String(auth.paid), auth.paidUntil ?? 'none', auth.renewsAt ?? 'none',
+      auth.displayName ?? 'none', auth.displayNameChangedAt ?? 'none', auth.favoriteClub ?? 'none', String(auth.favoriteClubPrompted),
+    ].join('|')}</span>
+    <button onClick={() => void auth.refreshProfile()}>refresh</button>
+    <button onClick={() => void auth.updateDisplayName('New Name').then((next) => setNameResult(`${String(next.ok)}:${next.error ?? ''}:${next.nextDisplayNameChangeAt ?? ''}`))}>rename</button>
+    <span data-testid="name-result">{nameResult}</span>
+  </>
+}
+
+function profileClient(maybeSingle: ReturnType<typeof vi.fn>, signedIn: Session | null = session('player'), invoke = vi.fn()) {
+  return {
+    auth: {
+      getSession: vi.fn(async () => ({ data: { session: signedIn } })),
+      onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+    },
+    functions: { invoke },
+    from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+  }
+}
+
+describe('AuthProvider profile and function answers', () => {
+  const future = new Date(Date.now() + 30 * 86_400_000).toISOString()
+
+  beforeEach(() => {
+    localStorage.clear()
+    localStorage.setItem('sb-test-auth-token', '{}')
+    vi.clearAllMocks()
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mocks.nativeAppBuild = false
+  })
+
+  it('reads every field of a valid profile row of a signed-in account', async () => {
+    const maybeSingle = vi.fn().mockResolvedValue({
+      data: {
+        paid: true, paid_until: future, renews_at: null, display_name: 'Valid Name',
+        display_name_changed_at: '2026-11-01T00:00:00.000Z', favorite_club: 'club-x', favorite_club_prompted_at: '2026-11-02T00:00:00.000Z',
+      },
+      error: null,
+    })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    render(<AuthProvider><ProfileProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe(
+      `player|true|true|${future}|${future}|Valid Name|2026-11-01T00:00:00.000Z|club-x|true`,
+    ))
+  })
+
+  it('asks for the favorite club only when the row has the column and no answer', async () => {
+    const maybeSingle = vi.fn().mockResolvedValue({ data: { paid: false, favorite_club_prompted_at: null }, error: null })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    render(<AuthProvider><ProfileProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe('player|true|false|none|none|none|none|none|false'))
+  })
+
+  it('reads no profile when there is no session', async () => {
+    const maybeSingle = vi.fn()
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle, null))
+    render(<AuthProvider><ProfileProbe /></AuthProvider>)
+    // Signed out is a resolved free state: nothing to read.
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe('none|true|false|none|none|none|none|none|true'))
+    expect(maybeSingle).not.toHaveBeenCalled()
+  })
+
+  it('treats a malformed first profile answer like a missing profile: membership stays unknown and ads blocked', async () => {
+    const maybeSingle = vi.fn().mockResolvedValue({ data: 'not a row', error: null })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    const view = render(<AuthProvider><ProfileProbe /><MembershipProbe /></AuthProvider>)
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledOnce())
+    await act(async () => { await Promise.resolve() })
+    expect(screen.getByTestId('membership-state').textContent).toBe('false|false')
+    expect(view.container.querySelector('.ad-slot')).toBeNull()
+    expect(console.warn).toHaveBeenCalledWith('[auth] profile unavailable:', 'malformed-profile')
+  })
+
+  it('keeps a confirmed membership when a later profile answer is malformed (fail open)', async () => {
+    const maybeSingle = vi.fn().mockResolvedValueOnce({ data: { paid: true, display_name: 'Member' }, error: null })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    render(<AuthProvider><ProfileProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe('player|true|true|none|none|Member|none|none|true'))
+    maybeSingle.mockResolvedValueOnce({ data: 42, error: null })
+    fireEvent.click(screen.getAllByRole('button', { name: 'refresh' })[0])
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledTimes(2))
+    await act(async () => { await Promise.resolve() })
+    expect(screen.getByTestId('profile-state').textContent).toBe('player|true|true|none|none|Member|none|none|true')
+    expect(console.warn).toHaveBeenCalledWith('[auth] profile unavailable:', 'malformed-profile')
+  })
+
+  it('renames through profile-name and reads its answer, its error and a malformed body', async () => {
+    const maybeSingle = vi.fn().mockResolvedValue({ data: { paid: false, display_name: 'Old Name' }, error: null })
+    const invoke = vi.fn()
+      .mockResolvedValueOnce({ data: null, error: { message: 'Edge Function returned a non-2xx status code', context: {} } })
+      .mockResolvedValueOnce({ data: 'ok', error: null })
+      .mockResolvedValueOnce({ data: { ok: false, error: 'name-cooldown', nextDisplayNameChangeAt: future }, error: null })
+      .mockResolvedValueOnce({ data: { ok: true, displayName: 'New Name', displayNameChangedAt: '2026-12-20T00:00:00.000Z' }, error: null })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle, session('player'), invoke))
+    render(<AuthProvider><ProfileProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toContain('|Old Name|'))
+    const rename = async (expected: string) => {
+      fireEvent.click(screen.getByRole('button', { name: 'rename' }))
+      await waitFor(() => expect(screen.getByTestId('name-result').textContent).toBe(expected))
+    }
+    await rename('false:Edge Function returned a non-2xx status code:')
+    await rename('false:display-name-failed:')
+    await rename(`false:name-cooldown:${future}`)
+    expect(screen.getByTestId('profile-state').textContent).toContain('|Old Name|none|')
+    await rename('true::')
+    expect(screen.getByTestId('profile-state').textContent).toContain('|New Name|2026-12-20T00:00:00.000Z|')
+    expect(invoke).toHaveBeenCalledWith('profile-name', { body: { displayName: 'New Name' } })
+  })
+
+  it('reports a review-login error by its cause and an answer without a token as unavailable', async () => {
+    const verifyOtp = vi.fn()
+    const invoke = vi.fn()
+      .mockResolvedValueOnce({ data: null, error: { message: 'Failed to send a request to the Edge Function', context: new TypeError('Failed to fetch: backend unavailable') } })
+      .mockResolvedValueOnce({ data: {}, error: null })
+    mocks.getSupabase.mockResolvedValue({ ...profileClient(vi.fn(), null, invoke), auth: { ...profileClient(vi.fn(), null).auth, verifyOtp } })
+    render(<AuthProvider><EmailCredentialProbe token="12345678" /></AuthProvider>)
+    const verify = async (expected: string) => {
+      fireEvent.click(screen.getByRole('button', { name: 'verify' }))
+      await waitFor(() => expect(screen.getByTestId('email-credential-result').textContent).toBe(expected))
+    }
+    await verify('Failed to fetch: backend unavailable')
+    await verify('review-login-unavailable')
+    expect(invoke).toHaveBeenCalledTimes(2)
+    expect(verifyOtp).not.toHaveBeenCalled()
+  })
+})
+
 describe('AuthProvider identity isolation', () => {
   beforeEach(() => {
     localStorage.clear()

@@ -1,0 +1,282 @@
+{
+ "variant": "pr",
+ "shell": "web",
+ "finishedAt": 488.4,
+ "skewed": {
+  "host": 81,
+  "guest": 74,
+  "skewMs": 3000
+ },
+ "early": {
+  "host": 2,
+  "guest": 0
+ },
+ "resend": {
+  "minGap": 2,
+  "maxPerCluster": 2
+ },
+ "clusters": {
+  "host": [
+   {
+    "from": 372,
+    "n": 2,
+    "gaps": [
+     2.6
+    ],
+    "rounds": [
+     4
+    ]
+   },
+   {
+    "from": 408,
+    "n": 2,
+    "gaps": [
+     2
+    ],
+    "rounds": [
+     5
+    ]
+   },
+   {
+    "from": 445,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     6
+    ]
+   },
+   {
+    "from": 480.8,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     7
+    ]
+   }
+  ],
+  "guest": [
+   {
+    "from": 485.4,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     7
+    ]
+   }
+  ]
+ },
+ "readies": {
+  "host": [
+   {
+    "at": 372,
+    "resAt": 372.4,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 374.6,
+    "resAt": 375.25,
+    "round": 4,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 408,
+    "resAt": 408.69,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 410,
+    "resAt": 410.58,
+    "round": 5,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 445,
+    "resAt": 446.76,
+    "round": 6,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 480.8,
+    "resAt": 482.19,
+    "round": 7,
+    "st": "finished",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 485.4,
+    "resAt": 486.76,
+    "round": 7,
+    "st": "finished",
+    "ok": true
+   }
+  ]
+ },
+ "starts": {
+  "host": [
+   {
+    "at": 219.3,
+    "resAt": 219.85,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 262.5,
+    "resAt": 263.08,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 303.5,
+    "resAt": 304.25,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 345.5,
+    "resAt": 346.36,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 392.5,
+    "resAt": 393.09,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 427.7,
+    "resAt": 428.27,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 463.8,
+    "resAt": 465.3,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 219.3,
+    "resAt": 219.81,
+    "ok": false,
+    "err": "host-only"
+   },
+   {
+    "at": 261.4,
+    "resAt": 261.81,
+    "ok": false,
+    "err": "host-only"
+   },
+   {
+    "at": 303.5,
+    "resAt": 304.04,
+    "ok": false,
+    "err": "host-only"
+   },
+   {
+    "at": 345.7,
+    "resAt": 346.38,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 392.5,
+    "resAt": 393.05,
+    "ok": false,
+    "err": "host-only"
+   },
+   {
+    "at": 427.6,
+    "resAt": 428.12,
+    "ok": false,
+    "err": "host-only"
+   },
+   {
+    "at": 464.2,
+    "resAt": 465.68,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   }
+  ]
+ },
+ "checks": {
+  "guest joined": {
+   "ok": true
+  },
+  "resent readies of a round are >= 1 s apart": {
+   "ok": true,
+   "info": {
+    "minGap": 2,
+    "maxPerCluster": 2
+   }
+  },
+  "readies per round end are bounded (<= 5)": {
+   "ok": true,
+   "info": {
+    "minGap": 2,
+    "maxPerCluster": 2
+   }
+  },
+  "room reached finished with no clicks": {
+   "ok": true
+  },
+  "no mark_live_ready burst (two within 3 s) for either seat": {
+   "ok": false,
+   "info": {
+    "host": {
+     "readies": 6,
+     "burst": 2,
+     "perRound": {
+      "4:live": 1,
+      "4:ready": 1,
+      "5:live": 1,
+      "5:ready": 1,
+      "6:ready": 1,
+      "7:finished": 1
+     }
+    },
+    "guest": {
+     "readies": 1,
+     "burst": 0,
+     "perRound": {
+      "7:finished": 1
+     }
+    }
+   }
+  },
+  "one room channel at a time": {
+   "ok": true,
+   "info": {
+    "h": 1,
+    "g": 1
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  }
+ },
+ "pageerrors": {
+  "host": 0,
+  "guest": 0
+ }
+}

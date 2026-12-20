@@ -1,0 +1,305 @@
+{
+ "variant": "pr",
+ "shell": "web",
+ "finishedAt": 626.4,
+ "skewed": {
+  "host": 83,
+  "guest": 77,
+  "skewMs": 2500
+ },
+ "early": null,
+ "resend": {
+  "minGap": null,
+  "maxPerCluster": 1
+ },
+ "clusters": {
+  "host": [
+   {
+    "from": 296,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     1
+    ]
+   },
+   {
+    "from": 348.5,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     2
+    ]
+   },
+   {
+    "from": 412.6,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     3
+    ]
+   }
+  ],
+  "guest": [
+   {
+    "from": 292.7,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     1
+    ]
+   },
+   {
+    "from": 351.4,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     2
+    ]
+   },
+   {
+    "from": 408.8,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     3
+    ]
+   },
+   {
+    "from": 540.1,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     5
+    ]
+   },
+   {
+    "from": 572.7,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     6
+    ]
+   },
+   {
+    "from": 615.8,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     7
+    ]
+   }
+  ]
+ },
+ "readies": {
+  "host": [
+   {
+    "at": 296,
+    "round": 1,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 348.5,
+    "round": 2,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 412.6,
+    "round": 3,
+    "st": "ready",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 292.7,
+    "round": 1,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 351.4,
+    "round": 2,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 408.8,
+    "round": 3,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 540.1,
+    "round": 5,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 572.7,
+    "round": 6,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 615.8,
+    "round": 7,
+    "st": "finished",
+    "ok": true
+   }
+  ]
+ },
+ "starts": {
+  "host": [
+   {
+    "at": 254.6,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 311.3,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 373.8,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 433.9,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 492.2,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 553.4,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 597.6,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 255.5,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 312,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 370,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 431.2,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 493.9,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 554.1,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 597,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   }
+  ]
+ },
+ "checks": {
+  "guest joined": {
+   "ok": true
+  },
+  "resent readies of a round are >= 1 s apart": {
+   "ok": true,
+   "info": {
+    "minGap": null,
+    "maxPerCluster": 1
+   }
+  },
+  "readies per round end are bounded (<= 5)": {
+   "ok": true,
+   "info": {
+    "minGap": null,
+    "maxPerCluster": 1
+   }
+  },
+  "room reached finished with no clicks": {
+   "ok": true
+  },
+  "no mark_live_ready burst (two within 3 s) for either seat": {
+   "ok": true,
+   "info": {
+    "host": {
+     "readies": 3,
+     "burst": 0,
+     "perRound": {
+      "1:ready": 1,
+      "2:ready": 1,
+      "3:ready": 1
+     }
+    },
+    "guest": {
+     "readies": 6,
+     "burst": 0,
+     "perRound": {
+      "1:ready": 1,
+      "2:ready": 1,
+      "3:ready": 1,
+      "5:ready": 1,
+      "6:ready": 1,
+      "7:finished": 1
+     }
+    }
+   }
+  },
+  "one room channel at a time": {
+   "ok": true,
+   "info": {
+    "h": 1,
+    "g": 1
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  }
+ },
+ "pageerrors": {
+  "host": 0,
+  "guest": 0
+ }
+}

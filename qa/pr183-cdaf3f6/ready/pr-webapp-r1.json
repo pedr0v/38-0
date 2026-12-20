@@ -1,0 +1,208 @@
+{
+ "variant": "pr",
+ "shell": "webapp",
+ "finishedAt": 601.9,
+ "skewed": {
+  "host": 0,
+  "guest": 0,
+  "skewMs": 0
+ },
+ "early": null,
+ "resend": {
+  "minGap": null,
+  "maxPerCluster": 1
+ },
+ "clusters": {
+  "host": [],
+  "guest": [
+   {
+    "from": 558.4,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     7
+    ]
+   },
+   {
+    "from": 597.8,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     8
+    ]
+   }
+  ]
+ },
+ "readies": {
+  "host": [],
+  "guest": [
+   {
+    "at": 558.4,
+    "round": 7,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 597.8,
+    "round": 8,
+    "st": "finished",
+    "ok": true
+   }
+  ]
+ },
+ "starts": {
+  "host": [
+   {
+    "at": 226,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 269.9,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 312.8,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 355.9,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 422.4,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 472.7,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 520.7,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 581,
+    "round": 8,
+    "st": "live",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 225.7,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 269.9,
+    "ok": false,
+    "err": "host-only"
+   },
+   {
+    "at": 312.9,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 355.9,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 422.1,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 474.1,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 520.9,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 580.8,
+    "round": 8,
+    "st": "live",
+    "ok": true
+   }
+  ]
+ },
+ "checks": {
+  "guest joined": {
+   "ok": true
+  },
+  "resent readies of a round are >= 1 s apart": {
+   "ok": true,
+   "info": {
+    "minGap": null,
+    "maxPerCluster": 1
+   }
+  },
+  "readies per round end are bounded (<= 5)": {
+   "ok": true,
+   "info": {
+    "minGap": null,
+    "maxPerCluster": 1
+   }
+  },
+  "room reached finished with no clicks": {
+   "ok": true
+  },
+  "no mark_live_ready burst (two within 3 s) for either seat": {
+   "ok": true,
+   "info": {
+    "host": {
+     "readies": 0,
+     "burst": 0,
+     "perRound": {}
+    },
+    "guest": {
+     "readies": 2,
+     "burst": 0,
+     "perRound": {
+      "7:ready": 1,
+      "8:finished": 1
+     }
+    }
+   }
+  },
+  "one room channel at a time": {
+   "ok": true,
+   "info": {
+    "h": 1,
+    "g": 1
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  }
+ },
+ "pageerrors": {
+  "host": 0,
+  "guest": 0
+ }
+}

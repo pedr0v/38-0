@@ -1,0 +1,72 @@
+{
+ "checks": {
+  "A->B: room open for A": {
+   "ok": true,
+   "info": "/multi/5M67XK"
+  },
+  "A->B: address back to /multi": {
+   "ok": false,
+   "info": [
+    "/multi/5M67XK"
+   ]
+  },
+  "A->B: A's room not on B's screen (no seat, no room view)": {
+   "ok": true,
+   "info": {
+    "text": "Skip to content 38\u20130 PLAY MULTI PASSPORT PROFILE ALERTS 1 Q QASb8478 Free account MULTI Rooms Arena Weekend Chat 2 OPEN NOW THE ARENA OPENS AT 9:00 CREATE ROOM I HAVE A CODE \u26a1 Play now Next room: Brasileir\u00e3o \u00b7 2026 PLAY YOUR FORMATION IN ROOMS 4-3-3 4-4-2 4-2-",
+    "codeAppearsIn": []
+   }
+  },
+  "A->B: no seat of A's room saved for B, no room call with A's seat": {
+   "ok": true,
+   "info": {
+    "seats": [],
+    "reqs": []
+   }
+  },
+  "A->B: reload keeps B out of the room": {
+   "ok": true,
+   "info": {
+    "url": "/multi/5M67XK",
+    "seated": false
+   }
+  },
+  "A->nobody: room open for A": {
+   "ok": true,
+   "info": "/multi/7K6TD6"
+  },
+  "A->nobody: address back to /multi": {
+   "ok": false,
+   "info": [
+    "/multi/7K6TD6"
+   ]
+  },
+  "A->nobody: A's room not on screen": {
+   "ok": true,
+   "info": "Skip to content 38\u20130 PLAY MULTI PASSPORT PROFILE ALERTS 1 Sign in MULTI ROOMS \u00b7 ARENA \u00b7 WEEKEND LEAGUE BETA CREATE AN ACCOUNT TO PLAY ONLINE Multiplayer needs an account to keep your room, reconnect from links, and avoid abandoned anonymous rooms. SIGN IN OR C"
+  },
+  "visitor -> sign in: address stays /multi/<code>": {
+   "ok": true,
+   "info": {
+    "before": "/multi/L37A9P",
+    "samples": [
+     "/multi/L37A9P"
+    ]
+   }
+  },
+  "visitor -> sign in: the room of the link is on screen": {
+   "ok": true,
+   "info": {
+    "text": "Skip to content 38\u20130 PLAY MULTI PASSPORT PROFILE ALERTS 1 Q QASv8478 Free account MULTI Rooms Arena Weekend Chat 3 OPEN NOW THE ARENA OPENS AT 9:00 CREATE ROOM I HAVE A CODE \u26a1 Play now Next room: Brasileir\u00e3o \u00b7 2026 PLAY YOUR FORMATION IN ROOMS 4-3-3 4-4-2 4-2-",
+    "reqs": []
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  },
+  "no page error": {
+   "ok": true,
+   "info": []
+  }
+ }
+}

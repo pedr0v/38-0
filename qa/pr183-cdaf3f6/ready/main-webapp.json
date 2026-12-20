@@ -1,0 +1,155 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "finishedAt": 441.8,
+ "skewed": {
+  "host": 0,
+  "guest": 0,
+  "skewMs": 0
+ },
+ "early": null,
+ "resend": {
+  "minGap": null,
+  "maxPerCluster": 1
+ },
+ "clusters": {
+  "host": [
+   {
+    "from": 399.4,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     4
+    ]
+   },
+   {
+    "from": 440,
+    "n": 1,
+    "gaps": [],
+    "rounds": [
+     5
+    ]
+   }
+  ],
+  "guest": []
+ },
+ "readies": {
+  "host": [
+   {
+    "at": 399.4,
+    "round": 4,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 440,
+    "round": 5,
+    "st": "finished",
+    "ok": true
+   }
+  ],
+  "guest": []
+ },
+ "starts": {
+  "host": [
+   {
+    "at": 239.8,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 283,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 325.9,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 367.8,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 419.9,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 282.6,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 367.5,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   }
+  ]
+ },
+ "checks": {
+  "guest joined": {
+   "ok": true
+  },
+  "resent readies of a round are >= 1 s apart": {
+   "ok": true,
+   "info": {
+    "minGap": null,
+    "maxPerCluster": 1
+   }
+  },
+  "readies per round end are bounded (<= 5)": {
+   "ok": true,
+   "info": {
+    "minGap": null,
+    "maxPerCluster": 1
+   }
+  },
+  "room reached finished with no clicks": {
+   "ok": true
+  },
+  "no mark_live_ready burst (two within 3 s) for either seat": {
+   "ok": true,
+   "info": {
+    "host": {
+     "readies": 2,
+     "burst": 0,
+     "perRound": {
+      "4:ready": 1,
+      "5:finished": 1
+     }
+    },
+    "guest": {
+     "readies": 0,
+     "burst": 0,
+     "perRound": {}
+    }
+   }
+  },
+  "one room channel at a time": {
+   "ok": true,
+   "info": {
+    "h": 1,
+    "g": 1
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  }
+ },
+ "pageerrors": {
+  "host": 0,
+  "guest": 0
+ }
+}

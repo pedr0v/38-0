@@ -300,7 +300,7 @@ Deno.test({
           await addModerator(tx, moderator)
           const targetSeat = crypto.randomUUID()
           const room = await openRoom(tx, { [moderator]: crypto.randomUUID(), [target]: targetSeat })
-          const [before] = await tx.unsafe(`select coalesce((select version from public.mp_room_auth_versions where user_id = $1::uuid), 0)::int as v`, [target])
+          const before = await versionOf(tx, target)
           await asWriter(tx)
           const { apply, logs } = sink(tx)
           const envelope = moderate(room.roomId, 9, { actor: moderator, role: 'moderator', target, targetSeat, banHours: 2 })
@@ -327,7 +327,7 @@ Deno.test({
           }])
           // Every room of the target learns it through the authorization version (0245).
           const [after] = await tx.unsafe(`select version::int as v from public.mp_room_auth_versions where user_id = $1::uuid`, [target])
-          assertEquals(after.v, before.v + 1)
+          assertEquals(after.v, before + 1)
 
           // The same effect again, after a lost answer: the stored answer, nothing written again.
           await asWriter(tx)
@@ -336,7 +336,7 @@ Deno.test({
           const [counts] = await tx.unsafe(`
             select (select count(*)::int from public.multiplayer_chat_moderation_log where target_auth_user_id = $1::uuid) as logs,
               (select version::int from public.mp_room_auth_versions where user_id = $1::uuid) as version`, [target])
-          assertEquals(counts, { logs: 1, version: before.v + 1 })
+          assertEquals(counts, { logs: 1, version: before + 1 })
           assertEquals(logs.map((line) => line.outcome), ['banned', 'banned'])
           // No line of the sink names an account, a seat, a name or a text.
           const text = JSON.stringify(logs)
@@ -678,7 +678,9 @@ Deno.test({
           const [legacyAnswer] = await tx.unsafe(`
             select public.multiplayer_chat_moderator_ban($1::uuid, 'admin@example.invalid', $2::uuid, $3::uuid, null, null, true, null, now()) as answer`,
           [moderator, legacy, player])
-          assertEquals(legacyAnswer.answer.action, 'unban')
+          const answer = legacyAnswer.answer
+          assert(answer !== null && typeof answer === 'object' && 'action' in answer)
+          assertEquals(answer.action, 'unban')
           assertEquals(await versionOf(tx, target), before + 1)
           const seats = { [moderator]: crypto.randomUUID(), [target]: crypto.randomUUID() }
           const room = await openRoom(tx, seats)

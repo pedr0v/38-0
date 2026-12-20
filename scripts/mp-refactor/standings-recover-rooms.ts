@@ -66,7 +66,7 @@ export async function recoverRooms(
     const room: RecoveredRoom = {
       roomId,
       results: Number(state.results),
-      settlement: state.settlement ?? 'none',
+      settlement: state.settlement === 'pending' || state.settlement === 'applied' ? state.settlement : 'none',
       keys: keys.map(standingsKeyId),
       applied: false,
     }

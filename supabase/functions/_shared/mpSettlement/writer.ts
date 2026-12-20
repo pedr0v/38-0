@@ -34,8 +34,7 @@ import {
   type StoredResult,
 } from './compute.ts'
 
-// deno-lint-ignore no-explicit-any
-type SqlRow = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any -- untyped postgres.js rows
+type SqlRow = Record<string, unknown>
 
 /** The part of postgres.js that the writer uses (sql.unsafe with $n parameters, sql.begin). */
 export interface SqlTx {
@@ -69,8 +68,14 @@ const SEASON_ELIGIBLE = `r.server_verified is true and r.engine_version >= 2 and
 // and the level of the miles sets the bonus of the season total.
 const SEASON_PASS_ELIGIBLE = `r.server_verified is true and r.engine_version >= 2 and r.human_count >= 2`
 
+// RESULT_SELECT names every StoredResult column with its type, so its rows are read as is.
 function storedResult(row: SqlRow): StoredResult {
-  return row as StoredResult
+  return row as unknown as StoredResult
+}
+
+/** A weekend_league_events row (id, starts_at::text, ends_at::text; all not null). */
+function weekendWindow(row: SqlRow): WeekendEventWindow {
+  return { id: String(row.id), startsAt: String(row.starts_at), endsAt: String(row.ends_at) }
 }
 
 export interface WriterLog {
@@ -288,7 +293,10 @@ async function weekendEventWindows(tx: SqlTx, eventIds: string[]): Promise<Map<s
     select id, starts_at::text as starts_at, ends_at::text as ends_at
     from public.weekend_league_events
     where id = any(array(select jsonb_array_elements_text($1::text::jsonb)))`, [JSON.stringify([...new Set(eventIds)])])
-  for (const row of rows) events.set(row.id, { id: row.id, startsAt: row.starts_at, endsAt: row.ends_at })
+  for (const row of rows) {
+    const window = weekendWindow(row)
+    events.set(window.id, window)
+  }
   return events
 }
 
@@ -727,7 +735,7 @@ export async function backfillKeys(sql: SqlTx, now: string, scope: { seasons?: n
   for (const window of windows) keys.push({ kind: 'season', window }, { kind: 'arena', window })
   // Weekend: every event (the ranking page lists them all).
   const events = await sql.unsafe(`select id, starts_at::text as starts_at, ends_at::text as ends_at from public.weekend_league_events order by starts_at`)
-  for (const event of events) keys.push({ kind: 'weekend', event: { id: event.id, startsAt: event.starts_at, endsAt: event.ends_at } })
+  for (const event of events) keys.push({ kind: 'weekend', event: weekendWindow(event) })
   // Daily stats and competition weeks: all history (the 'all' period is all-time).
   const days = await sql.unsafe(`select distinct (created_at at time zone ${SP})::date::text as day_sp from public.multiplayer_results order by 1`)
   for (const day of days) keys.push({ kind: 'day', daySp: String(day.day_sp) })

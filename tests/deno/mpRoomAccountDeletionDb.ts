@@ -385,7 +385,7 @@ Deno.test({
           assertEquals(await claim(100), [])
           await asOwner(tx)
           const waits = async () => [...new Set((await tx.unsafe(`
-            select round(extract(epoch from next_at - now()))::int as wait from public.mp_room_account_deletions`)).map((row) => row.wait))]
+            select round(extract(epoch from next_at - now()))::int as wait from public.mp_room_account_deletions`)).map((row) => Number(row.wait)))]
           assertEquals(await waits(), [60])
           // Attempt after attempt: 2, 4, 8, 16, 32 min, then an hour, and never dropped.
           const seen: number[] = []

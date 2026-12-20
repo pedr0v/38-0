@@ -10,6 +10,7 @@
 --   3. A signup with a free default address keeps the 6-char address, and a slug given in the
 --      insert is kept as it is.
 --   4. Inserting an existing profile again (on conflict do nothing) changes nothing.
+--   5. The pair of #198 inserted in one statement, as the Deno suites do, goes through too.
 begin;
 
 create function pg_temp.check(ok boolean, label text) returns void language plpgsql as $$
@@ -169,6 +170,22 @@ select pg_temp.check(
     and pg_temp.slug_of('16f58442-1587-4597-a7e7-83bf381c21a7')
       = 'jogador-' || substr(pg_temp.key_of('16f58442-1587-4597-a7e7-83bf381c21a7'), 1, 8),
   'inserting the profiles again changes no address'
+);
+
+-- 5. The pair of #198 in one insert, as the Deno suites of db:verify create their accounts: each
+--    profile is its own insert of the auth.users trigger, so the second still sees the first.
+delete from auth.users
+where id in ('c9ef0580-774a-4f76-8b84-37465c8b3d2d', '16f58442-1587-4597-a7e7-83bf381c21a7');
+insert into auth.users (id)
+select account::uuid
+from jsonb_array_elements_text('["c9ef0580-774a-4f76-8b84-37465c8b3d2d", "16f58442-1587-4597-a7e7-83bf381c21a7"]'::jsonb) as account;
+select pg_temp.check(
+  (select count(distinct multiplayer_slug) = 2
+     and count(*) filter (where multiplayer_slug = 'jogador-f330ad') = 1
+     and bool_and(multiplayer_slug in ('jogador-f330ad', 'jogador-' || substr(pg_temp.key_of(id), 1, 8)))
+   from public.profiles
+   where id in ('c9ef0580-774a-4f76-8b84-37465c8b3d2d', '16f58442-1587-4597-a7e7-83bf381c21a7')),
+  'one insert of both accounts gives each its own address'
 );
 
 rollback;

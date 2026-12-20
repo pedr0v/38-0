@@ -1215,3 +1215,92 @@ describe('career foundation', () => {
     expect(reloaded.board.status).not.toBe('sacked')
   })
 })
+
+describe('isCareerCompetitionResults', () => {
+  const league = { competition: 'league', outcome: 'champion', matches: 38, position: 1 }
+  const cup = { competition: 'domesticCup', outcome: 'eliminated', matches: 4 }
+  const continental = { competition: 'champions', outcome: 'failed', matches: 6 }
+  const world = { competition: 'clubworldcup', outcome: 'champion', matches: 1 }
+
+  it('accepts a full season, each prefix of it and an empty list', () => {
+    const season = [league, cup, continental, world]
+    for (let length = 0; length <= season.length; length += 1) {
+      expect(isCareerCompetitionResults(season.slice(0, length))).toBe(true)
+    }
+    expect(isCareerCompetitionResults([{ ...league, matches: 1, position: 30 }, { ...cup, matches: 38 }])).toBe(true)
+  })
+
+  it('refuses a value that is not a list, or a list longer than four', () => {
+    for (const value of [undefined, null, 'league', 7, { 0: league }]) {
+      expect(isCareerCompetitionResults(value)).toBe(false)
+    }
+    expect(isCareerCompetitionResults([league, cup, continental, world, { ...world, competition: 'sudamericana' }])).toBe(false)
+  })
+
+  it('refuses an entry that is not an object', () => {
+    for (const entry of [null, undefined, 0, 'league', true]) {
+      expect(isCareerCompetitionResults([entry])).toBe(false)
+      expect(isCareerCompetitionResults([league, entry])).toBe(false)
+    }
+  })
+
+  it('still reads an array entry that carries the fields, as before', () => {
+    expect(isCareerCompetitionResults([Object.assign([], league)])).toBe(true)
+    expect(isCareerCompetitionResults([[]])).toBe(false)
+  })
+
+  it('refuses an entry with a field missing', () => {
+    const without = (entry: object, field: string) => Object.fromEntries(Object.entries(entry).filter(([key]) => key !== field))
+    for (const field of ['competition', 'outcome', 'matches']) {
+      expect(isCareerCompetitionResults([league, without(cup, field)])).toBe(false)
+    }
+    expect(isCareerCompetitionResults([without(league, 'position')])).toBe(false)
+  })
+
+  it('refuses a field of the wrong type or value', () => {
+    for (const entry of [
+      { ...league, competition: 'premier' },
+      { ...league, competition: 1 },
+      { ...league, outcome: 'won' },
+      { ...league, outcome: 1 },
+      { ...league, matches: '38' },
+      { ...league, matches: 12.5 },
+      { ...league, matches: Number.NaN },
+      { ...league, position: '1' },
+      { ...league, position: 1.5 },
+    ]) {
+      expect(isCareerCompetitionResults([entry])).toBe(false)
+    }
+  })
+
+  it('refuses the league anywhere but first and the domestic cup anywhere but second', () => {
+    expect(isCareerCompetitionResults([cup])).toBe(false)
+    expect(isCareerCompetitionResults([continental])).toBe(false)
+    expect(isCareerCompetitionResults([league, continental])).toBe(false)
+    expect(isCareerCompetitionResults([league, league])).toBe(false)
+    expect(isCareerCompetitionResults([league, cup, { ...league, position: undefined }])).toBe(false)
+  })
+
+  it('refuses a competition played twice', () => {
+    expect(isCareerCompetitionResults([league, cup, continental, continental])).toBe(false)
+    expect(isCareerCompetitionResults([league, cup, cup])).toBe(false)
+  })
+
+  it('takes matches only from 1 to 38', () => {
+    for (const matches of [0, -1, 39]) {
+      expect(isCareerCompetitionResults([league, { ...cup, matches }])).toBe(false)
+    }
+  })
+
+  it('takes a league position only from 1 to 30', () => {
+    for (const position of [0, -1, 31]) {
+      expect(isCareerCompetitionResults([{ ...league, position }])).toBe(false)
+    }
+  })
+
+  it('refuses a position on any competition but the league', () => {
+    expect(isCareerCompetitionResults([league, { ...cup, position: 1 }])).toBe(false)
+    expect(isCareerCompetitionResults([league, cup, { ...continental, position: 3 }])).toBe(false)
+    expect(isCareerCompetitionResults([league, { ...cup, position: undefined }])).toBe(true)
+  })
+})

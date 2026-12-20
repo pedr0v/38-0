@@ -168,6 +168,9 @@ afterEach(async () => {
   document.documentElement.className = ''
   await vi.dynamicImportSettled()
   vi.resetModules()
+  // resetModules keeps the module a mock factory returned: without a new registration the next
+  // test would get the previous test's Career runtime, bound to the confirm host of an unmounted App.
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
 })
 
 async function mount(path = '/', userId: string | null = null, layout: 'phone' | 'rail' | 'site' = 'phone', lang: 'pt' | 'en' | 'es' = 'en') {

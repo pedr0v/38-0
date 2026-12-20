@@ -33,6 +33,19 @@ const STORE_REVIEW_EMAIL = 'review@38zero.com.br'
 // The profiles table has no generated types, so its row is read as unknown.
 type ProfileAnswer = { data: unknown; error: { code?: string } | null }
 
+// A text column of the profile row. A value of another type reads as absent: the screens call string
+// methods on these, and one wrong value would otherwise take the whole app down after sign-in.
+function profileText(value: unknown): string | null {
+  return typeof value === 'string' ? value : null
+}
+
+// A date column of the profile row. Text that does not parse reads as absent too: an unreadable
+// paid_until must not take a member's access away (fail open), and no screen gets a date it cannot show.
+function profileDate(value: unknown): string | null {
+  const text = profileText(value)
+  return text !== null && Number.isFinite(Date.parse(text)) ? text : null
+}
+
 function paramsFromUrl(url: string): URLSearchParams {
   const u = new URL(url)
   return new URLSearchParams(u.search)
@@ -219,24 +232,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     appliedProfileRequestRef.current = request
     // Before migration 0172 the column does not exist: unknown.
     analyticsOptOutRef.current = typeof row.analytics_opt_out === 'boolean' ? row.analytics_opt_out : undefined
-    const until = (row.paid_until as string | null) ?? null
+    const until = profileDate(row.paid_until)
     const isPaid = !!row.paid && (!until || new Date(until).getTime() > Date.now())
     setPaid(isPaid)
     paidRef.current = isPaid
     setMembershipReady(true)
-    setRenewsAt((row.renews_at as string | null) ?? until)
+    setRenewsAt(profileDate(row.renews_at) ?? until)
     setPaidUntil(until)
     // Patrono is a second, additive clock: active only while patron_until is in the future.
-    const patronAt = (row.patron_until as string | null) ?? null
+    const patronAt = profileDate(row.patron_until)
     const isPatron = isPaid && !!patronAt && new Date(patronAt).getTime() > Date.now()
     setPatron(isPatron)
     setPatronUntil(patronAt)
-    setDiscordId((row.discord_id as string | null) ?? null)
-    setDisplayName((row.display_name as string | null) ?? null)
-    setDisplayNameChangedAt((row.display_name_changed_at as string | null) ?? null)
+    setDiscordId(profileText(row.discord_id))
+    setDisplayName(profileText(row.display_name))
+    setDisplayNameChangedAt(profileText(row.display_name_changed_at))
     // Before migration 0120 the columns do not exist. Then the app does not ask.
     if (!favoriteClubAnsweredRef.current) {
-      setFavoriteClubState((row.favorite_club as string | null) ?? null)
+      setFavoriteClubState(profileText(row.favorite_club))
       setFavoriteClubPrompted(!('favorite_club_prompted_at' in row) || !!row.favorite_club_prompted_at)
     }
     const billing = billingStateFromProfile(

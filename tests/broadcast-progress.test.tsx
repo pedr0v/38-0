@@ -153,3 +153,47 @@ it('falls back to the radio clock when a renderer stops acknowledging a goal', (
   view.unmount()
   vi.useRealTimers()
 })
+
+it('starts again from the starting point only for a new resetKey', () => {
+  const ticker = (resetKey: string, initialClock: number) => (
+    <MatchBroadcastTicker resetKey={resetKey} initialClock={initialClock} paused speed="normal" matchEnd={90}
+      holdMsAtMinute={() => 0}>
+      {(progress) => <output>{progress.clock}</output>}
+    </MatchBroadcastTicker>
+  )
+  const view = render(ticker('first', 10))
+  expect(screen.getByRole('status').textContent).toBe('10')
+  // A new starting point alone does not move a running broadcast.
+  view.rerender(ticker('first', 30))
+  expect(screen.getByRole('status').textContent).toBe('10')
+  view.rerender(ticker('second', 30))
+  expect(screen.getByRole('status').textContent).toBe('30')
+  view.unmount()
+})
+
+it('reports the progress when the clock moves, not on every render of the ticker', () => {
+  vi.useFakeTimers()
+  try {
+    const onProgress = vi.fn()
+    const ticker = (paused: boolean, label: string) => (
+      <MatchBroadcastTicker resetKey="match" initialClock={20} paused={paused} speed="normal" matchEnd={90}
+        holdMsAtMinute={() => 0} onProgress={onProgress}>
+        {(progress) => <output>{label} {progress.clock}</output>}
+      </MatchBroadcastTicker>
+    )
+    const view = render(ticker(true, 'a'))
+    expect(onProgress.mock.calls).toEqual([[{ clock: 20, kicksShown: 0, complete: false }]])
+    view.rerender(ticker(true, 'b'))
+    view.rerender(ticker(true, 'c'))
+    expect(onProgress).toHaveBeenCalledTimes(1)
+    view.rerender(ticker(false, 'c'))
+    act(() => { vi.advanceTimersByTime(240) })
+    expect(onProgress.mock.calls).toEqual([
+      [{ clock: 20, kicksShown: 0, complete: false }],
+      [{ clock: 21, kicksShown: 0, complete: false }],
+    ])
+    view.unmount()
+  } finally {
+    vi.useRealTimers()
+  }
+})

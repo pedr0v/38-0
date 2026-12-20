@@ -1033,6 +1033,36 @@ describe('the final paper of a lost Daily under the daily_retry_offer_v2 test', 
     forgetDevice()
   })
 
+  it('waits once from the end of the run: a parent that re-renders with a new callback does not restart the wait', () => {
+    setArm('control')
+    const built = dailyLoss
+    const config = cfgFor('english', 'roundRobin', { daily: 9_105 })
+    const first = vi.fn()
+    const second = vi.fn()
+    const tree = (onUpsell: (surface: string) => void) => createElement(AuthCtx.Provider, { value: free() }, createElement(Season, {
+      season: built.season,
+      config: { ...config },
+      picks: built.picks,
+      teamName: config.teamName,
+      encyclopedia: false,
+      rng: built.rng,
+      onChange: noop,
+      onHome: noop,
+      onRematch: noop,
+      onUpsell,
+    }))
+    const view = render(tree(first))
+    act(() => { vi.advanceTimersByTime(DAILY_RETRY_OFFER_DELAY_MS - 200) })
+    view.rerender(tree(second))
+    act(() => { vi.advanceTimersByTime(300) })
+    expect(first.mock.calls).toEqual([['daily_retry_auto']])
+    expect(second).not.toHaveBeenCalled()
+    act(() => { vi.advanceTimersByTime(DAILY_RETRY_OFFER_DELAY_MS + 3_000) })
+    expect(first).toHaveBeenCalledOnce()
+    expect(second).not.toHaveBeenCalled()
+    view.unmount()
+  })
+
   it.each([['no answer from PostHog', null], ['control', 'control']] as const)('%s: the offer opens by itself on every lost run, main and extra, and the paper keeps its card', (_name, arm) => {
     setArm(arm)
     const gtag = track()

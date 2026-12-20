@@ -1,6 +1,6 @@
 import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
@@ -368,6 +368,35 @@ function toSim3DFoul(
   }
 }
 
+// The XI a manager fields with a lineup, at a minute of the match (fatigue projected from each
+// player's entry), and the team it makes.
+function managerLineupXI(
+  manager: ManagerConfig, formation: Formation, season: SeasonState,
+  l: (number | null)[], minute: number, entryMinutes: Record<number, number>,
+): XIEntry[] {
+  return formation.slots
+    .map((slot, si) => {
+      const idx = l[si]
+      if (idx === null || idx === undefined) return null
+      const p = manager.roster[idx]
+      const fat = projectedFatigue(p, minute - (entryMinutes[idx] ?? 0))
+      return {
+        pos: slot.pos,
+        name: p.name,
+        overall: Math.max(20, ratingInSlotWith(p, slot.pos, fat) + formBonus(season, p.name)),
+      }
+    })
+    .filter((x): x is XIEntry => x !== null)
+}
+
+function managerTeam(manager: ManagerConfig, formation: Formation, season: SeasonState, xi: XIEntry[]): TeamInfo {
+  return {
+    ...season.teams[season.userIndex],
+    ratings: ratingsFromXI(xi),
+    mods: combineMods(STYLE_MODS[manager.style], formationMods(formation)),
+  }
+}
+
 function cloneUserMatch(m: UserMatch): UserMatch {
   return {
     ...m,
@@ -710,7 +739,10 @@ export function Season({
     return () => { cancelled = true }
   }, [season.id])
 
-  useEffect(() => {
+  // Opened when the draft falls due or the manager appears, with the values of that render; a
+  // re-render while it loads starts no second draft.
+  const hasManager = manager !== undefined
+  const openMidSeasonDraft = useEffectEvent(() => {
     if (!manager || !midSeasonDue || midSeasonDraft || midSeasonLoading) return
     let cancelled = false
     queueMicrotask(() => {
@@ -733,7 +765,8 @@ export function Season({
         if (!cancelled) setMidSeasonLoading(false)
       })
     return () => { cancelled = true }
-  }, [midSeasonDue, manager !== undefined]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => openMidSeasonDraft(), [midSeasonDue, hasManager])
 
   const pickMidSeasonPlayer = (player: Parameters<typeof signMidSeasonPlayer>[1]) => {
     if (!midSeasonDraft || !manager) return
@@ -811,25 +844,9 @@ export function Season({
 
   // ───────── Manager Mode helpers ─────────
   const liveXI = (l: (number | null)[], minute: number, entryMinutes: Record<number, number>): XIEntry[] =>
-    formation.slots
-      .map((slot, si) => {
-        const idx = l[si]
-        if (idx === null || idx === undefined) return null
-        const p = manager!.roster[idx]
-        const fat = projectedFatigue(p, minute - (entryMinutes[idx] ?? 0))
-        return {
-          pos: slot.pos,
-          name: p.name,
-          overall: Math.max(20, ratingInSlotWith(p, slot.pos, fat) + formBonus(season, p.name)),
-        }
-      })
-      .filter((x): x is XIEntry => x !== null)
+    managerLineupXI(manager!, formation, season, l, minute, entryMinutes)
 
-  const liveTeam = (xi: XIEntry[]): TeamInfo => ({
-    ...season.teams[season.userIndex],
-    ratings: ratingsFromXI(xi),
-    mods: combineMods(STYLE_MODS[manager!.style], formationMods(formation)),
-  })
+  const liveTeam = (xi: XIEntry[]): TeamInfo => managerTeam(manager!, formation, season, xi)
 
   // Simulates a [from, to] segment with the current team (fatigue projected at the starting minute).
   const simulateMatchSegment = (
@@ -1309,10 +1326,10 @@ export function Season({
       nextIsSeasonWorldCup && season.worldCupTeam
         ? season.worldCupTeam
         : manager && !lineupIssues
-        ? liveTeam(liveXI(lineup, 0, {}))
+        ? managerTeam(manager, formation, season, managerLineupXI(manager, formation, season, lineup, 0, {}))
         : season.teams[season.userIndex]
     return matchOdds(user, season.teams[nextFixture.opp], nextFixture.home, nextFixture.neutral)
-  }, [nextFixture, season, manager, lineup, formation, lineupIssues]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [nextFixture, nextIsSeasonWorldCup, season, manager, lineup, formation, lineupIssues])
 
   const table = sortTable(season.table)
   // Rows of the league table that qualify for the knockout (of each zone, when there are zones).
@@ -1443,16 +1460,20 @@ export function Season({
   useEffect(() => {
     if (finishedDaily !== undefined) noteDailyChallengeFinished(finishedDaily)
   }, [finishedDaily])
-  useEffect(() => {
+  // Armed once per run and arm: a new upsell callback from the parent does not restart the wait.
+  const armDailyRetryOffer = useEffectEvent(() => {
     if (!dailyRetryRun || config.daily === undefined) return
     const run = { key: dailyRetryRun, day: config.daily, slot: dailyRetrySlot } as const
     const timer = window.setTimeout(() => {
       if (claimDailyRetryAutoOffer(run, dailyRetryArm)) onUpsell?.('daily_retry_auto')
     }, DAILY_RETRY_OFFER_DELAY_MS)
     return () => window.clearTimeout(timer)
-  }, [dailyRetryRun, dailyRetryArm]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => armDailyRetryOffer(), [dailyRetryRun, dailyRetryArm])
 
-  useEffect(() => {
+  // Checked when the campaign ends, its broadcast stops or its storage is known; the values it
+  // saves are those of that render.
+  const saveFinishedCampaign = useEffectEvent(() => {
     if (persistenceReady && isOver && !savedRef.current && !broadcasting) {
       savedRef.current = true
       // Career progress is handled by App and the dedicated autosave slot.
@@ -1525,7 +1546,8 @@ export function Season({
       if (challengeId && !config.daily) trackEvent('challenge_completed', { ...result, challenge_id: challengeId })
       if (config.challenge && !config.daily) trackEvent('friend_challenge_completed', result)
     }
-  }, [isOver, broadcasting, persistenceReady, persistenceScope]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => saveFinishedCampaign(), [isOver, broadcasting, persistenceReady, persistenceScope])
 
   useEffect(() => {
     if (!isOver || broadcasting || leaderboardSubmittedRef.current) return
@@ -1863,19 +1885,20 @@ export function Season({
   // (effect below), the card is built again: its footer bar prints the link. It is built again too
   // when the account turns out to be a Patrono, or stops being one.
   const terminal = season.phase === 'champion' || season.phase === 'eliminated' || season.phase === 'failed'
-  useEffect(() => {
+  const prebuildCard = useEffectEvent(() => {
     // The final papers for practice and Career have no share button.
     if (!terminal || !counts) return
     let alive = true
     const patron = auth.patron
     drawCard({ patron }).then((b) => { if (alive) setCard({ seasonId: season.id, patron, blob: b }) }).catch(() => {})
     return () => { alive = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [terminal, season.id, challengeShortLink?.id, auth.patron])
+  })
+  const shortLinkId = challengeShortLink?.id
+  useEffect(() => prebuildCard(), [terminal, season.id, shortLinkId, auth.patron])
 
   // The short link (/d/<id>) is prepared at the same moment and for the same reason: the share
   // buttons need it inside the tap. Until it exists, or when it fails, the long link is shared.
-  useEffect(() => {
+  const prepareShortLink = useEffectEvent(() => {
     if (!terminal || !challengeToken) return
     let alive = true
     const preview = challengeLinkOutcome({
@@ -1889,8 +1912,8 @@ export function Season({
       if (alive && link) setShortLink({ seasonId: season.id, link })
     })
     return () => { alive = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [terminal, season.id, challengeToken])
+  })
+  useEffect(() => prepareShortLink(), [terminal, season.id, challengeToken])
 
   // "Save the headline" — saves the card image (download). On mobile the user gets the file; on desktop
   // it downloads. Uses the pre-built blob so it's instant. The event goes out with the file: a tap

@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useEffectEvent,
   useLayoutEffect,
   useRef,
   useState,
@@ -291,7 +292,9 @@ export function MatchBroadcastTicker({
   const processedPresentationRef = useRef({ minute: initialClock, shown: 0 })
   const tickMs = speed === 'normal' ? 240 : 60
 
-  useEffect(() => {
+  // A new resetKey starts the ticker again from the starting point of that render; a new starting
+  // point alone does not move a running broadcast.
+  const restart = useEffectEvent(() => {
     setProgress({
       clock: initialClock, hold: 0, kicksShown: initialKicksShown, ended: false,
       presentation: null, presentationFailed: false, presentedAtClock: 0,
@@ -300,7 +303,8 @@ export function MatchBroadcastTicker({
     processedKicksRef.current = initialKicksShown
     finishedRef.current = false
     processedPresentationRef.current = { minute: initialClock, shown: 0 }
-  }, [resetKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { restart() }, [resetKey])
 
   useEffect(() => {
     if (paused || progress.ended) return
@@ -378,9 +382,10 @@ export function MatchBroadcastTicker({
     complete: progress.clock >= matchEnd && (!shootout?.length || progress.kicksShown >= shootout.length),
   }
 
-  useEffect(() => {
-    onProgress?.(publicProgress)
-  }, [progress.clock, progress.kicksShown, publicProgress.complete, onProgress]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Reported when the clock, the shootout or completion moves (or the listener changes), not on
+  // every render that builds a new progress object.
+  const reportProgress = useEffectEvent(() => { onProgress?.(publicProgress) })
+  useEffect(() => { reportProgress() }, [progress.clock, progress.kicksShown, publicProgress.complete, onProgress])
 
   useEffect(() => {
     if (!progress.ended || shootout?.length || !finishWithoutShootout || finishedRef.current) return

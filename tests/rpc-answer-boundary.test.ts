@@ -36,8 +36,15 @@ import {
 import {
   fetchDailyChallengeClubRanking,
   fetchDailyChallengeOverallRanking,
+  fetchMultiplayerAssistsRanking,
+  fetchMultiplayerClassicRanking,
+  fetchMultiplayerCompetitionRanking,
+  fetchMultiplayerDailyRanking,
+  fetchMultiplayerGoalsRanking,
   fetchMultiplayerHeadToHead,
   fetchMultiplayerPassport,
+  fetchMultiplayerPreviousSeasonRanking,
+  fetchMultiplayerSeasonRanking,
   fetchMultiplayerSeasonWindow,
 } from '../src/overallRanking'
 
@@ -92,6 +99,99 @@ describe('ranking RPCs read their body as unknown', () => {
     expect(result.rows.map((row) => row.user_id)).toEqual(['me'])
   })
 
+  // The bodies the QA of PR #189 injected: a record with nulls alone, and the same record among
+  // entries that are not rows.
+  const nullsRow = { rank: 1, user_id: null, display_name: 'Row with nulls' }
+  const QA_BODIES: unknown[] = [[nullsRow], [null, 'junk', 7, nullsRow]]
+  const boards = [
+    ['daily overall', () => fetchDailyChallengeOverallRanking('all', 'me', 20, 0)],
+    ['season', () => fetchMultiplayerSeasonRanking('me', 20, 0)],
+    ['previous season', () => fetchMultiplayerPreviousSeasonRanking('me', 20, 0)],
+    ['classic', () => fetchMultiplayerClassicRanking('me', 20, 0)],
+    ['arena', () => fetchMultiplayerDailyRanking('daily-1', 'me', 20, 0)],
+    ['goals', () => fetchMultiplayerGoalsRanking('all', 'me', 20, 0)],
+    ['assists', () => fetchMultiplayerAssistsRanking('all', 'me', 20, 0)],
+    ['competition', () => fetchMultiplayerCompetitionRanking('brasileirao', 'all', 'me', 20, 0)],
+  ] as const
+
+  it('drops a board row without a player id, so the QA bodies give an empty board', async () => {
+    for (const data of QA_BODIES) {
+      answering(data)
+      for (const [name, load] of boards) {
+        await expect(load(), `${name} ${JSON.stringify(data)}`).resolves.toEqual({ ok: true, rows: [], ownRow: null })
+      }
+      await expect(fetchMultiplayerHeadToHead('all'), JSON.stringify(data)).resolves.toEqual({ ok: true, rows: [] })
+    }
+  })
+
+  it('drops a board row without a finite place or score and keeps the valid rows', async () => {
+    const totalRow = { rank: 1, user_id: 'me', display_name: 'Ana', total: 4, rooms_played: 2 }
+    const partials = [
+      { ...rankingRow, user_id: '' },
+      { ...rankingRow, user_id: 7 },
+      { rank: 1, user_id: 'me', display_name: 'Ana' },
+      { ...rankingRow, rank: null },
+      { ...rankingRow, rank: '1' },
+      { ...rankingRow, total_points: Number.NaN },
+      { ...rankingRow, total_points: Number.POSITIVE_INFINITY },
+      { ...rankingRow, total_points: '30' },
+    ]
+    for (const partial of partials) {
+      answering([partial, { ...rankingRow, rank: 2, user_id: 'other' }])
+      for (const [name, load] of boards.filter(([name]) => !['goals', 'assists', 'competition'].includes(name))) {
+        const result = await load()
+        expect(result.rows.map((row) => row.user_id), `${name} ${JSON.stringify(partial)}`).toEqual(['other'])
+        expect(result.ownRow).toBeNull()
+      }
+    }
+    answering([totalRow, { ...totalRow, rank: 2, user_id: 'points-only', total: undefined, total_points: 9 }])
+    await expect(fetchMultiplayerGoalsRanking('all', 'me', 20, 0)).resolves.toEqual({
+      ok: true, rows: [{ rank: 1, user_id: 'me', display_name: 'Ana', total: 4, rooms_played: 2, userKey: null }], ownRow: null,
+    })
+  })
+
+  it('keeps a valid board row with its optional columns missing, as before', async () => {
+    const seasonRow = { ...rankingRow, titles: undefined, rooms_played: 3, season_key: 's9' }
+    answering([seasonRow])
+    await expect(fetchMultiplayerSeasonRanking('me', 20, 0)).resolves.toEqual({
+      ok: true,
+      rows: [{
+        rank: 1, user_id: 'me', display_name: 'Ana', total_points: 30, titles: undefined, rooms_played: 3,
+        season_key: 's9', userKey: USER_KEY,
+      }],
+      ownRow: null,
+    })
+  })
+
+  it('keeps a full head-to-head row as it was and drops one missing any count', async () => {
+    const rivalKey = 'b'.repeat(64)
+    const h2hRow = {
+      opponent_key: rivalKey, user_key: rivalKey, display_name: 'Rival', is_member: false,
+      encounters: 3, wins: 1, draws: 1, losses: 1, goals_for: 4, goals_against: 5,
+      last_played_at: '2026-12-01T12:00:00Z',
+    }
+    answering([null, 'junk', 7, nullsRow, h2hRow])
+    await expect(fetchMultiplayerHeadToHead('all')).resolves.toEqual({
+      ok: true,
+      rows: [{
+        opponent_key: rivalKey, userKey: rivalKey, display_name: 'Rival', is_member: false,
+        encounters: 3, wins: 1, draws: 1, losses: 1, goals_for: 4, goals_against: 5,
+        last_played_at: '2026-12-01T12:00:00Z',
+      }],
+    })
+    const counts = ['encounters', 'wins', 'draws', 'losses', 'goals_for', 'goals_against'] as const
+    for (const field of counts) {
+      for (const bad of [undefined, null, '3', Number.NaN]) {
+        answering([{ ...h2hRow, [field]: bad }])
+        await expect(fetchMultiplayerHeadToHead('all'), `${field}=${String(bad)}`).resolves.toEqual({ ok: true, rows: [] })
+      }
+    }
+    for (const opponentKey of [undefined, null, '', 9]) {
+      answering([{ ...h2hRow, opponent_key: opponentKey }])
+      await expect(fetchMultiplayerHeadToHead('all'), String(opponentKey)).resolves.toEqual({ ok: true, rows: [] })
+    }
+  })
+
   it('reads the season end only from a row that carries it as text', async () => {
     answering([{ season_end: '2026-09-06T03:00:00Z' }])
     await expect(fetchMultiplayerSeasonWindow()).resolves.toEqual({ ok: true, seasonEndsAt: '2026-09-06T03:00:00Z' })
@@ -141,6 +241,27 @@ describe('medal RPCs read their body as unknown', () => {
     }
     answering([null, medalRow])
     await expect(fetchMyMultiplayerMedals()).resolves.toEqual({ ok: true, medals: [shapeMultiplayerMedal(medalRow)] })
+  })
+
+  it('drops a medal row without its key or with a rank that is not a number', async () => {
+    const nullsRow = { rank: 1, user_id: null, display_name: 'Row with nulls' }
+    for (const data of [[nullsRow], [null, 'junk', 7, nullsRow]]) {
+      answering(data)
+      await expect(fetchMyMultiplayerMedals(), JSON.stringify(data)).resolves.toEqual({ ok: true, medals: [] })
+    }
+    for (const partial of [
+      { ...medalRow, medal_key: undefined },
+      { ...medalRow, medal_key: '' },
+      { ...medalRow, medal_key: 7 },
+      { ...medalRow, final_rank: 'first' },
+      { ...medalRow, final_rank: Number.NaN },
+    ]) {
+      answering([partial])
+      await expect(fetchMyMultiplayerMedals(), JSON.stringify(partial)).resolves.toEqual({ ok: true, medals: [] })
+    }
+    const unranked = { ...medalRow, final_rank: null }
+    answering([null, nullsRow, unranked])
+    await expect(fetchMyMultiplayerMedals()).resolves.toEqual({ ok: true, medals: [shapeMultiplayerMedal(unranked)] })
   })
 
   it('equips only on a literal true', async () => {

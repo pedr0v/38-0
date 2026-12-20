@@ -196,15 +196,51 @@ export interface DailyChallengeClassicChampionResult {
 
 const USER_KEY_PATTERN = /^[0-9a-f]{64}$/
 
-function parseRankingRows<T>(data: unknown): T[] {
+type RankingScoreField = 'total_points' | 'total'
+const HEAD_TO_HEAD_COUNTS = ['encounters', 'wins', 'draws', 'losses', 'goals_for', 'goals_against'] as const
+
+function withUserKey(rawRow: Record<string, unknown>): Record<string, unknown> {
+  const { user_key: rawUserKey, ...row } = rawRow
+  return {
+    ...row,
+    userKey: typeof rawUserKey === 'string' && USER_KEY_PATTERN.test(rawUserKey) ? rawUserKey : null,
+  }
+}
+
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value)
+}
+
+// A board row needs its player, its place and its score; the other columns print a dash when one
+// is missing. The server sends the rest of the row as it is, so only those three are checked.
+function isRankedRow<T extends OverallRankingBaseRow>(
+  row: Record<string, unknown>,
+  score: RankingScoreField,
+): row is Record<string, unknown> & T {
+  return typeof row.user_id === 'string' && row.user_id !== '' && isCount(row.rank) && isCount(row[score])
+}
+
+// The record prints every count, so a row missing one of them would break the screen.
+function isHeadToHeadRow(row: Record<string, unknown>): row is Record<string, unknown> & MultiplayerHeadToHeadRow {
+  return typeof row.opponent_key === 'string' && row.opponent_key !== ''
+    && HEAD_TO_HEAD_COUNTS.every((field) => isCount(row[field]))
+}
+
+function parseRankingRows<T extends OverallRankingBaseRow>(data: unknown, score: Extract<keyof T, RankingScoreField>): T[] {
   if (!Array.isArray(data)) return []
   return data.flatMap((rawRow: unknown) => {
     if (!isRecord(rawRow)) return []
-    const { user_key: rawUserKey, ...row } = rawRow
-    return [{
-      ...row,
-      userKey: typeof rawUserKey === 'string' && USER_KEY_PATTERN.test(rawUserKey) ? rawUserKey : null,
-    } as T]
+    const row = withUserKey(rawRow)
+    return isRankedRow<T>(row, score) ? [row] : []
+  })
+}
+
+function parseHeadToHeadRows(data: unknown): MultiplayerHeadToHeadRow[] {
+  if (!Array.isArray(data)) return []
+  return data.flatMap((rawRow: unknown) => {
+    if (!isRecord(rawRow)) return []
+    const row = withUserKey(rawRow)
+    return isHeadToHeadRow(row) ? [row] : []
   })
 }
 
@@ -308,7 +344,7 @@ export async function fetchDailyChallengeOverallRanking(
 
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
 
-  return splitRankingRows(parseRankingRows<DailyChallengeOverallRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<DailyChallengeOverallRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchDailyChallengeClubRanking(
@@ -361,7 +397,7 @@ export async function fetchMultiplayerSeasonRanking(
   })
   const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerSeasonWindow(): Promise<MultiplayerSeasonWindowResult> {
@@ -391,7 +427,7 @@ export async function fetchMultiplayerPreviousSeasonRanking(
   })
   const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerClassicRanking(
@@ -408,7 +444,7 @@ export async function fetchMultiplayerClassicRanking(
   })
   const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerOverallRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerOverallRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerDailyRanking(
@@ -427,7 +463,7 @@ export async function fetchMultiplayerDailyRanking(
   })
   const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerDailyRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerDailyRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerPassport(): Promise<MultiplayerPassportResult> {
@@ -478,7 +514,7 @@ async function fetchMultiplayerTotalRanking(
   const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
 
-  return splitRankingRows(parseRankingRows<MultiplayerTotalRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerTotalRankingRow>(data, 'total'), userId, limit, offset)
 }
 
 export function fetchMultiplayerGoalsRanking(
@@ -543,5 +579,5 @@ export async function fetchMultiplayerHeadToHead(
   })
   const { data, error } = answer
   if (error) return { ok: false, rows: [], error: error.message }
-  return { ok: true, rows: parseRankingRows<MultiplayerHeadToHeadRow>(data) }
+  return { ok: true, rows: parseHeadToHeadRows(data) }
 }

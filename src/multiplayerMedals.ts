@@ -762,8 +762,14 @@ export async function fetchMyMultiplayerMedals(): Promise<MultiplayerMedalsResul
   const { data, error } = answer
   if (error) return { ok: false, medals: [], error: error.message }
   const rows: unknown[] = Array.isArray(data) ? data : []
-  const medals = rows.flatMap((row) => isRecord(row) ? [shapeMultiplayerMedal(row)] : [])
+  const medals = rows.flatMap((row) => isMedalRow(row) ? [shapeMultiplayerMedal(row)] : [])
   return { ok: true, medals: highestMilestoneAwards(medals) }
+}
+
+// A row without its medal key would show as a generic "Multiplayer medal" the player never won.
+function isMedalRow(row: unknown): row is Record<string, unknown> {
+  if (!isRecord(row) || typeof row.medal_key !== 'string' || row.medal_key === '') return false
+  return row.final_rank == null || (typeof row.final_rank === 'number' && Number.isFinite(row.final_rank))
 }
 
 export async function equipMyMultiplayerMedal(awardId: string): Promise<{ ok: boolean; error?: string }> {

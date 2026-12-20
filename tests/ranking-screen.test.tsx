@@ -731,6 +731,31 @@ describe('Ranking screen', () => {
     expect(screen.getByText('4–6')).toBeTruthy()
   })
 
+  const partialHeadToHeadRow = { rank: 1, user_id: null, display_name: 'Row with nulls' }
+  it.each([
+    ['a record with nulls', [partialHeadToHeadRow]],
+    ['the record among entries that are not rows', [null, 'junk', 7, partialHeadToHeadRow]],
+    ['a rival without goal counts', [{
+      opponent_key: 'c'.repeat(64), display_name: 'No goals', encounters: 2, wins: 1, draws: 0, losses: 1,
+    }]],
+  ])('keeps the head-to-head tab up when the answer holds %s', async (_case, body) => {
+    const rpc = vi.fn(async (functionName: string) => ({
+      data: functionName === 'multiplayer_head_to_head' ? body : [],
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue({ rpc } as never)
+
+    renderRanking(authValue({ userId: 'me', isRegistered: true }))
+    expect(await screen.findByText('Ninguém entrou no ranking ainda.')).toBeTruthy()
+    fireEvent.click(modeTab('multiplayer'))
+    fireEvent.click(screen.getByRole('tab', { name: 'Retrospecto' }))
+
+    expect(await screen.findByText('Você ainda não enfrentou outro jogador humano neste período.')).toBeTruthy()
+    expect(screen.queryByRole('combobox', { name: 'Escolha um jogador' })).toBeNull()
+    expect(screen.queryByText('Row with nulls')).toBeNull()
+    expect(screen.queryByText('No goals', { exact: false })).toBeNull()
+  })
+
   it('loads the reusable opponent card with the snapshot public user key', async () => {
     const opponentKey = 'c'.repeat(64)
     const rpc = vi.fn(async () => ({

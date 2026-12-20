@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import type { Squad } from '../data/types'
 import { isDraftDone, type DraftState } from '../engine/draft'
 import {
@@ -47,15 +47,18 @@ export function FreeDraft({ draft, config, onChange, onDone }: Props) {
   const slotButtons = useRef<(HTMLButtonElement | null)[]>([])
 
   // The pool is a lazy chunk per competition: the same one the drawn draft of this config reads.
+  // Only the competition picks the pool, so a new config object with the same one keeps it.
+  const currentConfig = useEffectEvent(() => config)
   useEffect(() => {
+    const poolConfig = currentConfig()
     let alive = true
     setPoolFailed(false)
     void import('../gameFlow')
-      .then(({ freeDraftPoolFlow }) => freeDraftPoolFlow(config))
+      .then(({ freeDraftPoolFlow }) => freeDraftPoolFlow(poolConfig))
       .then((squads) => { if (alive) setPool(squads) })
       .catch(() => { if (alive) setPoolFailed(true) })
     return () => { alive = false }
-  }, [config.league, config.mode, config.engineVersion, poolAttempt]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [config.league, config.mode, config.engineVersion, poolAttempt])
 
   const done = isDraftDone(draft)
   const screenRef = useShowLineupWhenDone(done)

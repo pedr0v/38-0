@@ -1,4 +1,5 @@
-import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
+import { lazy, type LazyExoticComponent } from 'react'
+import type { LazyComponentType } from '../lazyScreen'
 
 // Forgets each failed import, so the next mount of its component imports it again.
 const failedImports = new Set<() => void>()
@@ -22,9 +23,7 @@ export function retryFailedImports() {
  * It never reloads the page or reverts an OTA bundle (`reloadForStaleChunk` is for screens): the
  * caller is in the middle of a match, and the stand-in lets it carry on.
  */
-// Match React.lazy's constraint so each component keeps its own inferred props.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function retryableLazy<T extends ComponentType<any>>(
+export function retryableLazy<T extends LazyComponentType>(
   load: () => Promise<T>,
   unavailable: T,
   warning: string,

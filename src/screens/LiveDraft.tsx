@@ -1,4 +1,4 @@
-import { Fragment, memo, useEffect, useMemo, useState } from 'react'
+import { Fragment, memo, useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { OverlaySheet } from '../components/OverlaySheet'
 import { L, posLabel, posList, teamLabel } from '../i18n'
 import {
@@ -422,9 +422,10 @@ export const LiveDraft = memo(function LiveDraft({ code, playerId, playerToken, 
   // The round of the last tap on a full list. It makes the hint of a full list louder.
   const [fullTapRound, setFullTapRound] = useState<number | null>(null)
 
+  const roomChanged = useEffectEvent(() => { onRoomChanged?.() })
   useEffect(() => {
-    if (roomStatus && roomStatus !== 'drafting') onRoomChanged?.()
-  }, [roomStatus]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (roomStatus && roomStatus !== 'drafting') roomChanged()
+  }, [roomStatus])
 
   const rows = useMemo(() => (view ? orderedSquad(view) : []), [view])
 

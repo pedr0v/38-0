@@ -1,4 +1,4 @@
-import { Children, isValidElement, useEffect, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
+import { Children, isValidElement, useEffect, useEffectEvent, useMemo, useRef, useState, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import {
   adminProviderPaymentMethod,
   compareMemberTableRows,
@@ -1271,19 +1271,24 @@ export function AdminDashboard({ onHome, onSignIn }: Props) {
     setNameResetLogVersion((version) => version + 1)
   }
 
+  // Each load runs when its own inputs change, never because a loader was redefined by a render.
+  const queueLoad = useEffectEvent(() => { queueMicrotask(() => { void load() }) })
+  const queueReports = useEffectEvent(() => { queueMicrotask(() => { void loadReports(false) }) })
+  const queueBans = useEffectEvent(() => { queueMicrotask(() => { void loadBans() }) })
+
   useEffect(() => {
-    queueMicrotask(() => { void load() })
-  }, [auth.isRegistered, auth.email]) // eslint-disable-line react-hooks/exhaustive-deps
+    queueLoad()
+  }, [auth.isRegistered, auth.email])
 
   useEffect(() => {
     if (activeTab !== 'reports') return
-    queueMicrotask(() => { void loadReports(false) })
-  }, [activeTab, reportFilter]) // eslint-disable-line react-hooks/exhaustive-deps
+    queueReports()
+  }, [activeTab, reportFilter])
 
   useEffect(() => {
     if (activeTab !== 'bans') return
-    queueMicrotask(() => { void loadBans() })
-  }, [activeTab]) // eslint-disable-line react-hooks/exhaustive-deps
+    queueBans()
+  }, [activeTab])
 
   const analytics = data?.analytics as ExtendedAnalytics | undefined
   const memberRows = useMemo(() => {

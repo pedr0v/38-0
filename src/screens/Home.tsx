@@ -615,10 +615,10 @@ export function Home({
     seenCompetitionLaunch.current = competitionLaunch
     setNow(Date.now())
   }, [competitionLaunch])
-  // The menu opens the Daily card or the solo grid: scroll there once, then report back.
-  useEffect(() => {
-    if (!focusSection) return
-    const frame = window.requestAnimationFrame(() => {
+  // The menu opens the Daily card or the solo grid: scroll there once per request, then report back.
+  const scheduleFocusSection = useEffectEvent((): number | null => {
+    if (!focusSection) return null
+    return window.requestAnimationFrame(() => {
       const target = document.getElementById(focusSection.section === 'daily' ? 'home-daily' : 'campeonatos')
       if (target) {
         if (typeof target.scrollIntoView === 'function') target.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -626,8 +626,13 @@ export function Home({
       }
       onFocusSectionHandled?.()
     })
+  })
+  const focusNonce = focusSection?.nonce
+  useEffect(() => {
+    const frame = scheduleFocusSection()
+    if (frame == null) return
     return () => window.cancelAnimationFrame(frame)
-  }, [focusSection?.nonce]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [focusNonce])
   const dailyGroup = groupForDaily(league, mode)
   const mainChallenge = launchVisibleDailyChallenge(todaysChallenge(dailyGroup, now))
   const extraDayIndex = extraChallengeDayIndex(now)
@@ -964,11 +969,12 @@ export function Home({
   }
   // The first open asks for today's Daily (the main one) once per request.
   const handledDailyRequest = useRef<number | null>(null)
+  const startRequestedDaily = useEffectEvent(() => { onDailyRequestHandled?.(playDaily('main')) })
   useEffect(() => {
     if (dailyRequest == null || handledDailyRequest.current === dailyRequest) return
     handledDailyRequest.current = dailyRequest
-    onDailyRequestHandled?.(playDaily('main'))
-  }, [dailyRequest]) // eslint-disable-line react-hooks/exhaustive-deps
+    startRequestedDaily()
+  }, [dailyRequest])
 
   // Choosing a format records it for the current league.
   const pickMode = (m: Mode) => {

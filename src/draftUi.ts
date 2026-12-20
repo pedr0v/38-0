@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, type RefObject } from 'react'
 import type { Pos } from './data/types'
 import { rerollBudget } from './engine/draft'
 import { useAuth } from './authContext'
@@ -56,11 +56,13 @@ export function useMemberRerollGrant<T extends { rerolls: number; rerollsTotal: 
   enabled = true,
 ): void {
   const { paid } = useAuth()
-  useEffect(() => {
+  // Reads the draft of the render that flipped `paid` or `enabled`; a later pick never re-grants.
+  const grant = useEffectEvent(() => {
     if (enabled && paid && draft.rerollsTotal === baseRerollCount(encyclopedia)) {
       onChange({ ...draft, rerolls: draft.rerolls + 1, rerollsTotal: draft.rerollsTotal + 1 })
     }
-  }, [paid, enabled]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { grant() }, [paid, enabled])
 }
 
 /**

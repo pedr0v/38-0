@@ -30,6 +30,7 @@ import {
 import { confirmThen } from '../confirm'
 import { blockPlayerQuestion, removeFriendQuestion } from '../friendConfirm'
 import { L } from '../i18n'
+import { INVALID_RPC_RESPONSE } from '../rpcAnswer'
 import type { PatronCustomizerSurface } from '../patronOffer'
 import { passportSeasonCompetitionCount } from '../multiplayerPassport'
 import {
@@ -205,6 +206,9 @@ export function MultiplayerProfile({ slug = null, userKey = null, myUserKey = nu
       if (result.profile.isOwner) {
         const medals = await fetchMyMultiplayerMedals()
         if (request !== profileRequest.current) return
+        // The medal editor must not open over medals that never loaded: saving there would
+        // overwrite what the player equipped.
+        if (!medals.ok && medals.error === INVALID_RPC_RESPONSE) throw new Error(medals.error)
         if (medals.ok) setPrivateMedals(medals.medals)
       }
       const club = await fetchClubProfile(result.profile.slug, requestedUserKey).catch(() => null)

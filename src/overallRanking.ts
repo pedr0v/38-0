@@ -1,7 +1,8 @@
 import { leagueIsLive } from './competitionLaunch'
 import { clubById } from './data/clubs'
-import { L } from './i18n'
+import { fmtNum, L } from './i18n'
 import { getSupabase, type RpcAnswer } from './lib/supabase'
+import { INVALID_RPC_RESPONSE } from './rpcAnswer'
 import type { MultiplayerCompetition } from './multiplayer'
 import { isRecord } from './shareMeta'
 
@@ -226,22 +227,29 @@ function isHeadToHeadRow(row: Record<string, unknown>): row is Record<string, un
     && HEAD_TO_HEAD_COUNTS.every((field) => isCount(row[field]))
 }
 
-function parseRankingRows<T extends OverallRankingBaseRow>(data: unknown, score: Extract<keyof T, RankingScoreField>): T[] {
+// A list with some readable rows keeps those. A list where no entry is readable is a broken answer,
+// shown as unavailable like the crash the old cast gave; no list at all stays an empty board.
+function readRows<T>(data: unknown, read: (row: Record<string, unknown>) => T | null): T[] | null {
   if (!Array.isArray(data)) return []
-  return data.flatMap((rawRow: unknown) => {
+  const rows = data.flatMap((rawRow: unknown) => {
     if (!isRecord(rawRow)) return []
-    const row = withUserKey(rawRow)
-    return isRankedRow<T>(row, score) ? [row] : []
+    const row = read(withUserKey(rawRow))
+    return row === null ? [] : [row]
   })
+  return data.length > 0 && rows.length === 0 ? null : rows
 }
 
-function parseHeadToHeadRows(data: unknown): MultiplayerHeadToHeadRow[] {
-  if (!Array.isArray(data)) return []
-  return data.flatMap((rawRow: unknown) => {
-    if (!isRecord(rawRow)) return []
-    const row = withUserKey(rawRow)
-    return isHeadToHeadRow(row) ? [row] : []
-  })
+function parseRankingRows<T extends OverallRankingBaseRow>(data: unknown, score: Extract<keyof T, RankingScoreField>): T[] | null {
+  return readRows(data, (row) => isRankedRow<T>(row, score) ? row : null)
+}
+
+function parseHeadToHeadRows(data: unknown): MultiplayerHeadToHeadRow[] | null {
+  return readRows(data, (row) => isHeadToHeadRow(row) ? row : null)
+}
+
+/** A number as fmtNum prints it, or a dash when the value is missing or not a finite number. */
+export function fmtNumOrDash(value: number | null | undefined): string {
+  return typeof value === 'number' && Number.isFinite(value) ? fmtNum(value) : '—'
 }
 
 /** A number, or a numeric string, as a finite number. Anything else is null. */
@@ -314,7 +322,8 @@ function splitRankingRows<T extends OverallRankingBaseRow>(
   limit: number,
   offset: number,
 ): OverallRankingResult<T> {
-  const allRows = data ?? []
+  if (data === null) return { ok: false, rows: [], ownRow: null, error: INVALID_RPC_RESPONSE }
+  const allRows = data
   const lastRank = offset + limit
   return {
     ok: true,
@@ -474,12 +483,17 @@ export async function fetchMultiplayerPassport(): Promise<MultiplayerPassportRes
   if (error) return { ok: false, rows: [], error: error.message }
   // The server lists every page of the season from the day its migration lands. A page of a
   // competition before its date, or one this store app does not declare, is not shown.
-  return { ok: true, rows: (Array.isArray(data) ? data : []).filter(livePassportRow) }
+  if (data == null) return { ok: true, rows: [] }
+  // Anything but a list of pages is a broken answer: the Passport shows as unavailable, not blank.
+  if (!Array.isArray(data)) return { ok: false, rows: [], error: INVALID_RPC_RESPONSE }
+  const pages = data.filter(isPassportRow)
+  if (data.length > 0 && pages.length === 0) return { ok: false, rows: [], error: INVALID_RPC_RESPONSE }
+  return { ok: true, rows: pages.filter((row) => leagueIsLive(row.family)) }
 }
 
 // The server owns the fields of a Passport row; the client only reads its family.
-function livePassportRow(row: unknown): row is MultiplayerPassportRow {
-  return isRecord(row) && typeof row.family === 'string' && leagueIsLive(row.family)
+function isPassportRow(row: unknown): row is MultiplayerPassportRow {
+  return isRecord(row) && typeof row.family === 'string'
 }
 
 /** Each competition has three Passport styles: Normal, Encyclopedia and Stars. */
@@ -579,5 +593,6 @@ export async function fetchMultiplayerHeadToHead(
   })
   const { data, error } = answer
   if (error) return { ok: false, rows: [], error: error.message }
-  return { ok: true, rows: parseHeadToHeadRows(data) }
+  const rows = parseHeadToHeadRows(data)
+  return rows ? { ok: true, rows } : { ok: false, rows: [], error: INVALID_RPC_RESPONSE }
 }

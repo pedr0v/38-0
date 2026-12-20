@@ -1,5 +1,6 @@
 import { L } from './i18n'
 import { getSupabase, type RpcAnswer } from './lib/supabase'
+import { INVALID_RPC_RESPONSE } from './rpcAnswer'
 import { highestMilestoneAwards, milestoneFamilyDetail, milestoneFamilyIcon, milestoneFamilyLabel, milestoneMetalLabel, milestoneSourceSeasonNumber, milestoneTierLabel, parseMilestoneFrame } from './milestoneFrames'
 import './components/MilestoneFrames.css'
 import { passFrameKey, passTierLabel, type PassTier } from './multiplayerPass'
@@ -761,8 +762,11 @@ export async function fetchMyMultiplayerMedals(): Promise<MultiplayerMedalsResul
   const answer: RpcAnswer = await supabase.rpc('multiplayer_my_medals')
   const { data, error } = answer
   if (error) return { ok: false, medals: [], error: error.message }
-  const rows: unknown[] = Array.isArray(data) ? data : []
-  const medals = rows.flatMap((row) => isMedalRow(row) ? [shapeMultiplayerMedal(row)] : [])
+  if (data == null) return { ok: true, medals: [] }
+  // A body the client cannot read must not open the medal editor over medals that never loaded.
+  if (!Array.isArray(data)) return { ok: false, medals: [], error: INVALID_RPC_RESPONSE }
+  const medals = data.flatMap((row: unknown) => isMedalRow(row) ? [shapeMultiplayerMedal(row)] : [])
+  if (data.length > 0 && medals.length === 0) return { ok: false, medals: [], error: INVALID_RPC_RESPONSE }
   return { ok: true, medals: highestMilestoneAwards(medals) }
 }
 

@@ -13,7 +13,7 @@ import { L, setLang } from '../src/i18n'
 import { getSupabase } from '../src/lib/supabase'
 import { multiplayerCompetitionLabel } from '../src/multiplayer'
 import { multiplayerSeasonLastDay } from '../src/multiplayerSeries'
-import { MultiplayerHeadToHead } from '../src/components/MultiplayerHeadToHead'
+import { MultiplayerHeadToHead, MultiplayerHeadToHeadRecord } from '../src/components/MultiplayerHeadToHead'
 import { Ranking } from '../src/screens/Ranking'
 import { resetDailyHomeForTests } from '../src/dailyHome'
 import type {
@@ -732,13 +732,17 @@ describe('Ranking screen', () => {
   })
 
   const partialHeadToHeadRow = { rank: 1, user_id: null, display_name: 'Row with nulls' }
+  const fullHeadToHeadRow = {
+    opponent_key: 'd'.repeat(64), display_name: 'Full rival', is_member: false,
+    encounters: 5, wins: 3, draws: 1, losses: 1, goals_for: 9, goals_against: 4,
+  }
   it.each([
     ['a record with nulls', [partialHeadToHeadRow]],
     ['the record among entries that are not rows', [null, 'junk', 7, partialHeadToHeadRow]],
     ['a rival without goal counts', [{
       opponent_key: 'c'.repeat(64), display_name: 'No goals', encounters: 2, wins: 1, draws: 0, losses: 1,
     }]],
-  ])('keeps the head-to-head tab up when the answer holds %s', async (_case, body) => {
+  ])('shows the head-to-head as unavailable, without a crash, when the answer holds only %s', async (_case, body) => {
     const rpc = vi.fn(async (functionName: string) => ({
       data: functionName === 'multiplayer_head_to_head' ? body : [],
       error: null,
@@ -750,10 +754,45 @@ describe('Ranking screen', () => {
     fireEvent.click(modeTab('multiplayer'))
     fireEvent.click(screen.getByRole('tab', { name: 'Retrospecto' }))
 
-    expect(await screen.findByText('Você ainda não enfrentou outro jogador humano neste período.')).toBeTruthy()
+    expect(await screen.findByText('Retrospecto indisponível agora.')).toBeTruthy()
     expect(screen.queryByRole('combobox', { name: 'Escolha um jogador' })).toBeNull()
     expect(screen.queryByText('Row with nulls')).toBeNull()
     expect(screen.queryByText('No goals', { exact: false })).toBeNull()
+  })
+
+  it('lists only the full rival when the QA body comes with one', async () => {
+    const rpc = vi.fn(async (functionName: string) => ({
+      data: functionName === 'multiplayer_head_to_head' ? [null, 'junk', 7, partialHeadToHeadRow, fullHeadToHeadRow] : [],
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue({ rpc } as never)
+
+    renderRanking(authValue({ userId: 'me', isRegistered: true }))
+    expect(await screen.findByText('Ninguém entrou no ranking ainda.')).toBeTruthy()
+    fireEvent.click(modeTab('multiplayer'))
+    fireEvent.click(screen.getByRole('tab', { name: 'Retrospecto' }))
+
+    const selector = await screen.findByRole('combobox', { name: 'Escolha um jogador' }) as HTMLSelectElement
+    expect([...selector.options].map((option) => option.textContent)).toEqual(['Full rival · 5 confrontos'])
+    expect(screen.getByText('9–4')).toBeTruthy()
+    expect(screen.queryByText('Row with nulls')).toBeNull()
+  })
+
+  it('shows the board as unavailable when its answer is a list without a single row', async () => {
+    const rpc = vi.fn(async () => ({ data: [null, 'junk', 7, partialHeadToHeadRow], error: null }))
+    mockedGetSupabase.mockResolvedValue({ rpc } as never)
+
+    renderRanking(authValue({ userId: 'me', isRegistered: true }))
+
+    expect(await screen.findByText('Ranking indisponível agora.')).toBeTruthy()
+    expect(screen.queryByText('Row with nulls')).toBeNull()
+  })
+
+  it('prints a dash for a head-to-head count the record does not have', () => {
+    const row = { ...fullHeadToHeadRow, userKey: null, goals_for: undefined, last_played_at: null }
+    render(createElement(MultiplayerHeadToHeadRecord, { row: row as never }))
+    expect(screen.getByText('—–4')).toBeTruthy()
+    expect(screen.getByText('5')).toBeTruthy()
   })
 
   it('loads the reusable opponent card with the snapshot public user key', async () => {

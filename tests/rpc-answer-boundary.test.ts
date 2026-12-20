@@ -1,6 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn() }))
+// A family whose page the server lists before the app opens it.
+vi.mock('../src/competitionLaunch', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/competitionLaunch')>()
+  return { ...actual, leagueIsLive: (family: string) => family !== 'not-a-league' && actual.leagueIsLive(family) }
+})
 vi.mock('../src/analytics', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../src/analytics')>()),
   trackPosthogEvent: vi.fn(),
@@ -52,7 +57,11 @@ const mockedGetSupabase = vi.mocked(getSupabase)
 
 // Bodies an RPC must never be trusted to avoid: no body, a body of the wrong shape, and lists whose
 // entries are not rows.
-const MALFORMED: unknown[] = [null, undefined, {}, 'oops', 42, true, [null], ['oops'], [42]]
+const NO_BODY: unknown[] = [null, undefined]
+const NOT_A_LIST: unknown[] = [{}, 'oops', 42, true]
+const NO_ROWS: unknown[] = [[null], ['oops'], [42]]
+const MALFORMED: unknown[] = [...NO_BODY, ...NOT_A_LIST, ...NO_ROWS]
+const INVALID = 'invalid-response'
 
 function answering(data: unknown) {
   const rpc = vi.fn(async () => ({ data, error: null }))
@@ -82,13 +91,31 @@ describe('ranking RPCs read their body as unknown', () => {
     })
   })
 
-  it('falls back to an empty board for a malformed body', async () => {
-    for (const data of MALFORMED) {
+  // As on main: no list at all gave an empty board, and a list of entries that are not rows made
+  // the old cast throw, which the screen showed as an unavailable board.
+  it('gives an empty board for no body, a body that is not a list or an empty list', async () => {
+    for (const data of [...NO_BODY, ...NOT_A_LIST, []]) {
       answering(data)
       await expect(fetchDailyChallengeOverallRanking('all', 'me', 20, 0), String(data)).resolves.toEqual({
         ok: true, rows: [], ownRow: null,
       })
       await expect(fetchMultiplayerHeadToHead('all'), String(data)).resolves.toEqual({ ok: true, rows: [] })
+    }
+  })
+
+  it('reports a list without a single readable row as an invalid answer', async () => {
+    for (const data of NO_ROWS) {
+      answering(data)
+      await expect(fetchDailyChallengeOverallRanking('all', 'me', 20, 0), String(data)).resolves.toEqual({
+        ok: false, rows: [], ownRow: null, error: INVALID,
+      })
+      await expect(fetchMultiplayerHeadToHead('all'), String(data)).resolves.toEqual({ ok: false, rows: [], error: INVALID })
+    }
+  })
+
+  it('keeps the club board as it was for a malformed body', async () => {
+    for (const data of MALFORMED) {
+      answering(data)
       await expect(fetchDailyChallengeClubRanking('all'), String(data)).resolves.toEqual({ ok: true, rows: [] })
     }
   })
@@ -114,13 +141,28 @@ describe('ranking RPCs read their body as unknown', () => {
     ['competition', () => fetchMultiplayerCompetitionRanking('brasileirao', 'all', 'me', 20, 0)],
   ] as const
 
-  it('drops a board row without a player id, so the QA bodies give an empty board', async () => {
+  it('reports the QA bodies as an invalid answer on every board and on the head-to-head', async () => {
     for (const data of QA_BODIES) {
       answering(data)
       for (const [name, load] of boards) {
-        await expect(load(), `${name} ${JSON.stringify(data)}`).resolves.toEqual({ ok: true, rows: [], ownRow: null })
+        await expect(load(), `${name} ${JSON.stringify(data)}`).resolves.toEqual({
+          ok: false, rows: [], ownRow: null, error: INVALID,
+        })
       }
-      await expect(fetchMultiplayerHeadToHead('all'), JSON.stringify(data)).resolves.toEqual({ ok: true, rows: [] })
+      await expect(fetchMultiplayerHeadToHead('all'), JSON.stringify(data)).resolves.toEqual({
+        ok: false, rows: [], error: INVALID,
+      })
+    }
+  })
+
+  it('keeps only the valid rows when the QA bodies come with one', async () => {
+    for (const data of QA_BODIES) {
+      answering([...(Array.isArray(data) ? data : []), rankingRow])
+      for (const [name, load] of boards.filter(([name]) => !['goals', 'assists', 'competition'].includes(name))) {
+        const result = await load()
+        expect(result.ok, name).toBe(true)
+        expect(result.rows.map((row) => row.user_id), name).toEqual(['me'])
+      }
     }
   })
 
@@ -170,25 +212,25 @@ describe('ranking RPCs read their body as unknown', () => {
       encounters: 3, wins: 1, draws: 1, losses: 1, goals_for: 4, goals_against: 5,
       last_played_at: '2026-12-01T12:00:00Z',
     }
-    answering([null, 'junk', 7, nullsRow, h2hRow])
-    await expect(fetchMultiplayerHeadToHead('all')).resolves.toEqual({
-      ok: true,
-      rows: [{
-        opponent_key: rivalKey, userKey: rivalKey, display_name: 'Rival', is_member: false,
-        encounters: 3, wins: 1, draws: 1, losses: 1, goals_for: 4, goals_against: 5,
-        last_played_at: '2026-12-01T12:00:00Z',
-      }],
-    })
-    const counts = ['encounters', 'wins', 'draws', 'losses', 'goals_for', 'goals_against'] as const
-    for (const field of counts) {
-      for (const bad of [undefined, null, '3', Number.NaN]) {
-        answering([{ ...h2hRow, [field]: bad }])
-        await expect(fetchMultiplayerHeadToHead('all'), `${field}=${String(bad)}`).resolves.toEqual({ ok: true, rows: [] })
-      }
+    const parsed = {
+      opponent_key: rivalKey, userKey: rivalKey, display_name: 'Rival', is_member: false,
+      encounters: 3, wins: 1, draws: 1, losses: 1, goals_for: 4, goals_against: 5,
+      last_played_at: '2026-12-01T12:00:00Z',
     }
-    for (const opponentKey of [undefined, null, '', 9]) {
-      answering([{ ...h2hRow, opponent_key: opponentKey }])
-      await expect(fetchMultiplayerHeadToHead('all'), String(opponentKey)).resolves.toEqual({ ok: true, rows: [] })
+    answering([null, 'junk', 7, nullsRow, h2hRow])
+    await expect(fetchMultiplayerHeadToHead('all')).resolves.toEqual({ ok: true, rows: [parsed] })
+    const counts = ['encounters', 'wins', 'draws', 'losses', 'goals_for', 'goals_against'] as const
+    const partials = [
+      ...counts.flatMap((field) => [undefined, null, '3', Number.NaN].map((bad) => ({ ...h2hRow, [field]: bad }))),
+      ...[undefined, null, '', 9].map((opponentKey) => ({ ...h2hRow, opponent_key: opponentKey })),
+    ]
+    for (const partial of partials) {
+      answering([partial, h2hRow])
+      await expect(fetchMultiplayerHeadToHead('all'), JSON.stringify(partial)).resolves.toEqual({ ok: true, rows: [parsed] })
+      answering([partial])
+      await expect(fetchMultiplayerHeadToHead('all'), JSON.stringify(partial)).resolves.toEqual({
+        ok: false, rows: [], error: INVALID,
+      })
     }
   })
 
@@ -212,11 +254,27 @@ describe('ranking RPCs read their body as unknown', () => {
     })
   })
 
-  it('falls back to no Passport pages for a malformed body or a row without a family', async () => {
-    for (const data of [...MALFORMED, { family: 'brasileirao' }, [{ family: 7 }], [{}]]) {
+  it('gives no Passport pages for no body, an empty list or only pages that are not live yet', async () => {
+    expect(leagueIsLive('not-a-league')).toBe(false)
+    for (const data of [...NO_BODY, [], [{ family: 'not-a-league' }]]) {
       answering(data)
       await expect(fetchMultiplayerPassport(), JSON.stringify(data)).resolves.toEqual({ ok: true, rows: [] })
     }
+  })
+
+  // On main these bodies made the Passport throw, which its screen showed as unavailable.
+  it('reports a Passport body that is not a list of pages as an invalid answer', async () => {
+    for (const data of [...NOT_A_LIST, ...NO_ROWS, { family: 'brasileirao' }, [{ family: 7 }], [{}]]) {
+      answering(data)
+      await expect(fetchMultiplayerPassport(), JSON.stringify(data)).resolves.toEqual({ ok: false, rows: [], error: INVALID })
+    }
+  })
+
+  it('keeps the valid Passport pages of a list with bad entries', async () => {
+    const page = { family: 'brasileirao', best_points: 3, rooms_played: 1, season_key: 's9' }
+    expect(leagueIsLive(page.family)).toBe(true)
+    answering([null, { family: 7 }, {}, page])
+    await expect(fetchMultiplayerPassport()).resolves.toEqual({ ok: true, rows: [page] })
   })
 })
 
@@ -234,10 +292,18 @@ describe('medal RPCs read their body as unknown', () => {
     })
   })
 
-  it('falls back to no medals for a malformed body, and skips an entry that is not a row', async () => {
-    for (const data of MALFORMED) {
+  it('gives no medals for no body or an empty list', async () => {
+    for (const data of [...NO_BODY, []]) {
       answering(data)
       await expect(fetchMyMultiplayerMedals(), String(data)).resolves.toEqual({ ok: true, medals: [] })
+    }
+  })
+
+  // On main these bodies made the medal list throw, which the profile showed as a load error.
+  it('reports a malformed medal body as an invalid answer, and skips an entry that is not a row', async () => {
+    for (const data of [...NOT_A_LIST, ...NO_ROWS]) {
+      answering(data)
+      await expect(fetchMyMultiplayerMedals(), String(data)).resolves.toEqual({ ok: false, medals: [], error: INVALID })
     }
     answering([null, medalRow])
     await expect(fetchMyMultiplayerMedals()).resolves.toEqual({ ok: true, medals: [shapeMultiplayerMedal(medalRow)] })
@@ -247,8 +313,9 @@ describe('medal RPCs read their body as unknown', () => {
     const nullsRow = { rank: 1, user_id: null, display_name: 'Row with nulls' }
     for (const data of [[nullsRow], [null, 'junk', 7, nullsRow]]) {
       answering(data)
-      await expect(fetchMyMultiplayerMedals(), JSON.stringify(data)).resolves.toEqual({ ok: true, medals: [] })
+      await expect(fetchMyMultiplayerMedals(), JSON.stringify(data)).resolves.toEqual({ ok: false, medals: [], error: INVALID })
     }
+    const unranked = { ...medalRow, final_rank: null }
     for (const partial of [
       { ...medalRow, medal_key: undefined },
       { ...medalRow, medal_key: '' },
@@ -257,9 +324,12 @@ describe('medal RPCs read their body as unknown', () => {
       { ...medalRow, final_rank: Number.NaN },
     ]) {
       answering([partial])
-      await expect(fetchMyMultiplayerMedals(), JSON.stringify(partial)).resolves.toEqual({ ok: true, medals: [] })
+      await expect(fetchMyMultiplayerMedals(), JSON.stringify(partial)).resolves.toEqual({ ok: false, medals: [], error: INVALID })
+      answering([partial, unranked])
+      await expect(fetchMyMultiplayerMedals(), JSON.stringify(partial)).resolves.toEqual({
+        ok: true, medals: [shapeMultiplayerMedal(unranked)],
+      })
     }
-    const unranked = { ...medalRow, final_rank: null }
     answering([null, nullsRow, unranked])
     await expect(fetchMyMultiplayerMedals()).resolves.toEqual({ ok: true, medals: [shapeMultiplayerMedal(unranked)] })
   })

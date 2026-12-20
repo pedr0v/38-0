@@ -39,6 +39,13 @@ function profileText(value: unknown): string | null {
   return typeof value === 'string' ? value : null
 }
 
+// A date column of the profile row. Text that does not parse reads as absent too: an unreadable
+// paid_until must not take a member's access away (fail open), and no screen gets a date it cannot show.
+function profileDate(value: unknown): string | null {
+  const text = profileText(value)
+  return text !== null && Number.isFinite(Date.parse(text)) ? text : null
+}
+
 function paramsFromUrl(url: string): URLSearchParams {
   const u = new URL(url)
   return new URLSearchParams(u.search)
@@ -225,15 +232,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     appliedProfileRequestRef.current = request
     // Before migration 0172 the column does not exist: unknown.
     analyticsOptOutRef.current = typeof row.analytics_opt_out === 'boolean' ? row.analytics_opt_out : undefined
-    const until = profileText(row.paid_until)
+    const until = profileDate(row.paid_until)
     const isPaid = !!row.paid && (!until || new Date(until).getTime() > Date.now())
     setPaid(isPaid)
     paidRef.current = isPaid
     setMembershipReady(true)
-    setRenewsAt(profileText(row.renews_at) ?? until)
+    setRenewsAt(profileDate(row.renews_at) ?? until)
     setPaidUntil(until)
     // Patrono is a second, additive clock: active only while patron_until is in the future.
-    const patronAt = profileText(row.patron_until)
+    const patronAt = profileDate(row.patron_until)
     const isPatron = isPaid && !!patronAt && new Date(patronAt).getTime() > Date.now()
     setPatron(isPatron)
     setPatronUntil(patronAt)

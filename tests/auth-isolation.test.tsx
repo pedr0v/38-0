@@ -202,6 +202,32 @@ describe('AuthProvider profile and function answers', () => {
     expect(screen.getByTestId('trimmed').textContent).toBe('none|none|none|false')
   })
 
+  // A text that is no date must not cut a member's access (fail open), nor reach a screen as a date.
+  it.each(['not-a-date', '', '2026-13-45'])('reads date columns holding the unreadable text %j as absent, and keeps the paid access', async (unreadable) => {
+    const maybeSingle = vi.fn().mockResolvedValueOnce({
+      data: { paid: true, paid_until: unreadable, renews_at: unreadable, patron_until: unreadable },
+      error: null,
+    })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    function DateProbe() {
+      const auth = useAuth()
+      return <span data-testid="dates">{[String(auth.patron), auth.patronUntil ?? 'none', String(auth.lifetimeMember)].join('|')}</span>
+    }
+    render(<AuthProvider><ProfileProbe /><DateProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe('player|true|true|none|none|none|none|none|true'))
+    expect(screen.getByTestId('dates').textContent).toBe('false|none|false')
+    // One unreadable column does not take the readable ones with it.
+    maybeSingle.mockResolvedValueOnce({ data: { paid: true, paid_until: future, renews_at: unreadable, patron_until: future }, error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe(`player|true|true|${future}|${future}|none|none|none|true`))
+    expect(screen.getByTestId('dates').textContent).toBe(`true|${future}|false`)
+    // A readable end in the past still ends the access.
+    maybeSingle.mockResolvedValueOnce({ data: { paid: true, paid_until: '2020-01-01T00:00:00.000Z', patron_until: unreadable }, error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe('player|true|false|2020-01-01T00:00:00.000Z|2020-01-01T00:00:00.000Z|none|none|none|true'))
+    expect(screen.getByTestId('dates').textContent).toBe('false|none|false')
+  })
+
   it('keeps the good text columns of a row whose other columns have the wrong type', async () => {
     const maybeSingle = vi.fn().mockResolvedValue({
       data: { paid: false, display_name: 'Valid Name', display_name_changed_at: 5, favorite_club: 'club-x', favorite_club_prompted_at: null },

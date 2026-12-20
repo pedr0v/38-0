@@ -391,44 +391,8 @@
       "count": 2
     }
   },
-  "supabase/functions/_shared/clubIdentity.ts": {
-    "no-control-regex": {
-      "count": 1
-    }
-  },
-  "supabase/functions/_shared/friendsCore.ts": {
-    "no-control-regex": {
-      "count": 1
-    }
-  },
-  "supabase/functions/_shared/multiplayerLiveDraft.ts": {
-    "no-useless-assignment": {
-      "count": 1
-    }
-  },
-  "supabase/functions/admin-members/index.ts": {
-    "@typescript-eslint/no-explicit-any": {
-      "count": 1
-    },
-    "preserve-caught-error": {
-      "count": 1
-    }
-  },
-  "supabase/functions/friends/index.ts": {
-    "@typescript-eslint/no-empty-object-type": {
-      "count": 1
-    }
-  },
   "supabase/functions/multiplayer-room/index.ts": {
     "local/import-boundary": {
-      "count": 1
-    },
-    "preserve-caught-error": {
-      "count": 1
-    }
-  },
-  "supabase/functions/woovi-status/index.ts": {
-    "@typescript-eslint/no-explicit-any": {
       "count": 1
     }
   },

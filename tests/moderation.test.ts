@@ -75,7 +75,7 @@ describe('chat report reason controls', () => {
 
 describe('chat ban delivery', () => {
   it('includes the timed expiry while preserving the bare permanent-ban error', () => {
-    expect(multiplayerRoomSource).toContain("throw new Error(bannedUntil ? `chat_banned:${bannedUntil}` : 'chat_banned')")
+    expect(multiplayerRoomSource).toContain("throw new Error(bannedUntil ? `chat_banned:${bannedUntil}` : 'chat_banned', { cause: error })")
   })
 })
 

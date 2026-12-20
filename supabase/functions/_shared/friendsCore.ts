@@ -67,7 +67,7 @@ export function presenceFor(
 export function cleanDmBody(value: unknown): string | null {
   if (typeof value !== 'string') return null
   const body = value
-    .replace(/[\s\u0000-\u001f\u007f-\u009f]+/g, ' ')
+    .replace(/[\s\p{Cc}]+/gu, ' ')
     .trim()
     .slice(0, DM_MAX_LENGTH)
     .trim()

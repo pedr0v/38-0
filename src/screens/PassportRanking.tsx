@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { fmtNum, L } from '../i18n'
 import { AppEmpty, AppErrorCard, AppGroup, AppRow, AppSkeletonRows } from '../components/appShell/AppKit'
 import { MembershipBadge } from '../components/MembershipBadge'
-import { membershipTier } from '../components/membershipTier'
+import { membershipBadgeTier } from '../components/membershipBadgeTier'
 import { RankingAvatar } from '../components/RankingTable'
 import type { MultiplayerSeasonRankingRow } from '../overallRanking'
 import { PASSPORT_RANKING_DESK_TOP, passportRankingDeskRows, useSeasonRankingFeed } from '../passportRankingFeed'
@@ -39,7 +39,7 @@ function RankRow({
 }) {
   const identity = rankingIdentity(row, userId, true)
   const userKey = identity.userKey
-  const tier = membershipTier({ is_member: identity.isMember, is_patron: identity.isPatron })
+  const tier = membershipBadgeTier({ is_member: identity.isMember, is_patron: identity.isPatron })
   return (
     <AppRow
       className="pass-rank-row"

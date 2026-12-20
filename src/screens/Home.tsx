@@ -28,7 +28,7 @@ import {
 } from '../overallRanking'
 import { fmtNum, L, getLang } from '../i18n'
 import { MembershipBadge } from '../components/MembershipBadge'
-import { membershipTier } from '../components/membershipTier'
+import { membershipBadgeTier } from '../components/membershipBadgeTier'
 import {
   dailyChallengeFor,
   dailyExtraChallengeFor,
@@ -348,7 +348,7 @@ function DailyLeaderboardEntry({
         {sideTag && <span className={`daily-ranking-side is-${row.duel_side === 'A' ? 'a' : 'b'}`}>{sideTag}</span>}
         {isCurrentUser && <span className="daily-ranking-you">{L('você', 'you', 'tú')}</span>}
         {/* daily_challenge_scores rows carry is_member only; is_patron is missing there. */}
-        <MembershipBadge tier={membershipTier(row)} className="daily-ranking-member" crown />
+        <MembershipBadge tier={membershipBadgeTier(row)} className="daily-ranking-member" crown />
       </span>
       <span className="daily-ranking-score">
         <strong>{row.points}</strong> {L('pts', 'pts', 'pts')} · {signedGoalDiff(row.goal_difference)} {L('saldo', 'GD', 'dif.')} · {row.wins}-{row.draws}-{row.losses}
@@ -367,7 +367,7 @@ function DailyTopEntry({ row, rank, duelNames }: { row: DailyChallengeScoreRow; 
         {row.display_name}
         {sideTag && <span className={`daily-ranking-side is-${row.duel_side === 'A' ? 'a' : 'b'}`}>{sideTag}</span>}
         {/* daily_challenge_scores rows carry is_member only; is_patron is missing there. */}
-        <MembershipBadge tier={membershipTier(row)} className="daily-ranking-member" crown />
+        <MembershipBadge tier={membershipBadgeTier(row)} className="daily-ranking-member" crown />
       </span>
       <span className="daily-ranking-score">
         — <strong>{row.points}</strong> {L('pts', 'pts', 'pts')} · {signedGoalDiff(row.goal_difference)} {L('saldo', 'GD', 'dif.')} · {row.wins}-{row.draws}-{row.losses}

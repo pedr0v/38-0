@@ -224,7 +224,7 @@ import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
 import { headlineCardWaitingLabel, useHeadlineCardOnDemand } from '../useHeadlineCardOnDemand'
 import { MembershipBadge } from '../components/MembershipBadge'
-import { membershipTier } from '../components/membershipTier'
+import { membershipBadgeTier } from '../components/membershipBadgeTier'
 import { PlayerFrameIcon } from '../components/PlayerFrame'
 import { playerFrameClasses } from '../components/playerFrameClasses'
 import { MULTIPLAYER_POLLING, multiplayerJitteredDelay, multiplayerLobbyAutoStartKey } from '../multiplayerPolling'
@@ -1258,7 +1258,7 @@ function seatNameLabel(
       </span>
       {(showMemberBadge || player.is_admin || isHost) && (
         <span className="seat-badge-row">
-          {showMemberBadge && <MembershipBadge tier={membershipTier(player)} />}
+          {showMemberBadge && <MembershipBadge tier={membershipBadgeTier(player)} />}
           {player.is_admin && <span className="admin-badge">ADMIN</span>}
           {isHost && <span className="host-badge">HOST</span>}
         </span>
@@ -1286,7 +1286,7 @@ function largeDisplayNameLabel(
         <span className={`large-display-name-copy ${options.copyClassName}`}>{name}</span>
         {showMemberBadge && (
           <MembershipBadge
-            tier={membershipTier({ is_member: options.isMember, is_patron: options.isPatron })}
+            tier={membershipBadgeTier({ is_member: options.isMember, is_patron: options.isPatron })}
             className="large-display-badge"
           />
         )}

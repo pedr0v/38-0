@@ -1,4 +1,4 @@
-import { lazy, type ComponentType } from 'react'
+import { lazy } from 'react'
 import { isNativeApp } from './native'
 import { otaRevertToLastSuccessful } from './ota'
 
@@ -109,9 +109,11 @@ export function reloadForStaleChunk(
 // The code of a lazy component, by component: `preloadLazy` asks for it ahead of the render.
 const lazyLoads = new WeakMap<object, { loaded: () => boolean; preload: () => Promise<void> }>()
 
-// Match React.lazy’s constraint so every screen keeps its own inferred props.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function lazyWithChunkRecovery<T extends ComponentType<any>>(
+// The component types React.lazy accepts, read from its own signature so every screen keeps its
+// own inferred props.
+export type LazyComponentType = Awaited<ReturnType<Parameters<typeof lazy>[0]>>['default']
+
+export function lazyWithChunkRecovery<T extends LazyComponentType>(
   load: () => Promise<{ default: T }>,
 ) {
   let loaded: { default: T } | null = null

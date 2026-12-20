@@ -599,6 +599,31 @@ describe('the Jogar tab in the phone shell', () => {
     await waitFor(() => expect(onFocusSectionHandled).toHaveBeenCalledTimes(2))
     expect(document.activeElement).toBe(hero())
   })
+
+  it('scrolls once per menu request, not again when the parent re-renders with a new request object or callback', async () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    const view = renderHome('phone', authValue(), { focusSection: { section: 'solo', nonce: 1 }, onFocusSectionHandled: first })
+    await waitFor(() => expect(first).toHaveBeenCalledTimes(1))
+    view.rerender(tree('phone', authValue(), view.props, { focusSection: { section: 'solo', nonce: 1 }, onFocusSectionHandled: second }))
+    await act(async () => { await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined))) })
+    expect(first).toHaveBeenCalledTimes(1)
+    expect(second).not.toHaveBeenCalled()
+  })
+
+  it('starts the requested Daily once per request, not again when the parent passes a new callback', async () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    const view = renderHome('phone', authValue(), { dailyRequest: 1, onDailyRequestHandled: first })
+    await waitFor(() => expect(first).toHaveBeenCalledTimes(1))
+    view.rerender(tree('phone', authValue(), view.props, { dailyRequest: 1, onDailyRequestHandled: second }))
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)) })
+    expect(first).toHaveBeenCalledTimes(1)
+    expect(second).not.toHaveBeenCalled()
+    view.rerender(tree('phone', authValue(), view.props, { dailyRequest: 2, onDailyRequestHandled: second }))
+    await waitFor(() => expect(second).toHaveBeenCalledTimes(1))
+    expect(first).toHaveBeenCalledTimes(1)
+  })
 })
 
 // On the site the phone shell follows the width of the window (640px): a phone turned on its side

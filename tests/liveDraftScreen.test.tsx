@@ -217,6 +217,18 @@ describe('Live draft screen', () => {
     await waitFor(() => expect(onRoomChanged).toHaveBeenCalled())
   })
 
+  it('hands the room back once per room status, not again when the parent passes a new callback', async () => {
+    const first = vi.fn()
+    const second = vi.fn()
+    respondWith(view({ phase: 'done', done: true, phaseEndsAt: null, squad: null }), { roomStatus: 'ready' })
+    const screenView = render(<LiveDraft code="ROOM1" playerId="p1" playerToken="t1" onRoomChanged={first} />)
+    await waitFor(() => expect(first).toHaveBeenCalledTimes(1))
+    screenView.rerender(<LiveDraft code="ROOM1" playerId="p1" playerToken="t1" onRoomChanged={second} />)
+    await new Promise((resolve) => setTimeout(resolve, 20))
+    expect(first).toHaveBeenCalledTimes(1)
+    expect(second).not.toHaveBeenCalled()
+  })
+
   it('says it waits for the server when the phase clock reaches zero', async () => {
     respondWith(view({ phaseEndsAt: Date.now() - 500 }))
     render(<LiveDraft code="ROOM1" playerId="p1" playerToken="t1" />)

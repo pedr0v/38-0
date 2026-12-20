@@ -2,7 +2,7 @@ import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
 import { failureCause } from './backendStatus'
-import { cloudEnabled, getSupabase } from './lib/supabase'
+import { cloudEnabled, getSupabase, type InvokeAnswer, type RpcAnswer } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { manageNativeSubscription, NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
 import { L } from './i18n'
@@ -327,7 +327,8 @@ export function checkoutIntentForPlan(plan: CheckoutPlan): CheckoutIntent {
 export async function fetchMembershipPromoStatus(): Promise<MembershipPromoStatus[]> {
   const supabase = await getSupabase()
   if (!supabase) return []
-  const { data, error } = await supabase.rpc('membership_promo_status')
+  const answer: RpcAnswer = await supabase.rpc('membership_promo_status')
+  const { data, error } = answer
   if (error || !Array.isArray(data)) return []
   return data.flatMap((row): MembershipPromoStatus[] => {
     if (typeof row !== 'object' || row === null) return []
@@ -443,11 +444,26 @@ export function clearPendingAsaasCheckoutRecovery() {
   } catch { /* sessionStorage can be unavailable in embedded browsers */ }
 }
 
+// The fields of a function's answer body; anything that is not an object has none.
+function fieldsOf(body: unknown): object {
+  return typeof body === 'object' && body !== null ? body : {}
+}
+
+function hasJsonBody(context: unknown): context is { json: () => unknown } {
+  return typeof context === 'object' && context !== null && 'json' in context && typeof context.json === 'function'
+}
+
+// A fixed code for an answer's unusable URL: the log names its kind, never its value.
+function urlRefusal(url: unknown): 'missing' | 'empty' | 'not-a-string' {
+  if (url === undefined || url === null) return 'missing'
+  return url === '' ? 'empty' : 'not-a-string'
+}
+
 // Pulls the real provider error out of a FunctionsHttpError (whose top-level message is generic).
-async function detailOf(error: { message: string; context?: { json?: () => Promise<{ error?: string }> } }): Promise<string> {
+async function detailOf(error: NonNullable<InvokeAnswer['error']>): Promise<string> {
   try {
-    const body = await error.context?.json?.()
-    if (body?.error) return body.error
+    const { error: detail }: { error?: unknown } = fieldsOf(hasJsonBody(error.context) ? await error.context.json() : undefined)
+    if (typeof detail === 'string' && detail) return detail
   } catch { /* keep the generic message */ }
   return failureCause(error)
 }
@@ -575,7 +591,7 @@ export async function startCheckout(
   if (stripeOffer && !stripeCardOffersAvailable()) return { ok: false, error: offerErrorMessage('billing-plan-not-eligible') }
   const origin = location.origin
 
-  let res
+  let res: InvokeAnswer
   if (isRecurringCheckoutPlan(plan) && !pixRecurringAvailable()) return { ok: false, error: 'woovi-recurring-unavailable' }
   if (wooviPixAvailable() && plan === 'pix-annual') plan = 'pix'
   const provider = checkoutProvider(plan)
@@ -652,16 +668,19 @@ export async function startCheckout(
     if (trial && isTrialRefusal(detail)) return { ok: false, error: offerErrorMessage(detail), code: detail }
     return { ok: false, error: webOnly || stripeOffer ? offerErrorMessage(detail) : detail }
   }
-  const url = (res.data as { url?: string } | null)?.url
-  if (!url) return { ok: false, error: 'no-checkout-url' }
-  const started = trial ? (res.data as { trial?: { days?: unknown; firstChargeAt?: unknown } } | null)?.trial : undefined
+  const { url, trial: answeredTrial }: { url?: unknown; trial?: unknown } = fieldsOf(res.data)
+  if (typeof url !== 'string' || !url) {
+    console.error('[billing] checkout answered without a url:', urlRefusal(url))
+    return { ok: false, error: 'no-checkout-url' }
+  }
+  const started: { days?: unknown; firstChargeAt?: unknown } = trial ? fieldsOf(answeredTrial) : {}
   // A server that did not answer for the trial (one from before its rollout) opened a checkout that
   // charges today: the page promised nothing is charged today, so it does not go there.
-  if (trial && typeof started?.firstChargeAt !== 'string') {
+  if (trial && typeof started.firstChargeAt !== 'string') {
     console.error('[billing] checkout answered without the trial it was asked for')
     return { ok: false, error: offerErrorMessage('billing-trial-not-offered'), code: 'billing-trial-not-offered' }
   }
-  if (typeof started?.firstChargeAt === 'string' && options.confirmFirstCharge && !(await options.confirmFirstCharge(started.firstChargeAt))) {
+  if (typeof started.firstChargeAt === 'string' && options.confirmFirstCharge && !(await options.confirmFirstCharge(started.firstChargeAt))) {
     return { ok: false, code: CHECKOUT_LEFT }
   }
   let counted = false
@@ -683,7 +702,7 @@ export async function startCheckout(
   rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
   setPendingProvider(provider)
   location.href = url
-  return started && typeof started.firstChargeAt === 'string'
+  return typeof started.firstChargeAt === 'string'
     ? { ok: true, trial: { days: typeof started.days === 'number' ? started.days : 7, firstChargeAt: started.firstChargeAt } }
     : { ok: true }
 }
@@ -707,10 +726,11 @@ export async function syncPendingAsaasCheckout(): Promise<PendingCheckoutSyncRes
 
   const functionName = provider === 'abacatepay' ? 'abacatepay-reconcile' : 'asaas-reconcile'
   const reconcile = (async (): Promise<PendingCheckoutSyncResult> => {
-    const { data, error } = await supabase.functions.invoke(functionName, { body: {} })
+    const answer: InvokeAnswer = await supabase.functions.invoke(functionName, { body: {} })
+    const { data, error } = answer
     if (error) return { ok: false, error: await detailOf(error) }
-    const body = data as { paid?: boolean; trial?: unknown } | null
-    return { ok: true, paid: !!body?.paid, ...(body?.trial ? { trial: body.trial } : {}) }
+    const { paid, trial }: { paid?: unknown; trial?: unknown } = fieldsOf(data)
+    return { ok: true, paid: !!paid, ...(trial ? { trial } : {}) }
   })()
   pendingReconciles.set(reconcileKey, reconcile)
 
@@ -742,16 +762,18 @@ export async function manageSubscription(
   }
 
   if (provider === 'asaas') {
-    const { data, error } = await supabase.functions.invoke('asaas-cancel', { body: {} })
+    const answer: InvokeAnswer = await supabase.functions.invoke('asaas-cancel', { body: {} })
+    const { data, error } = answer
     if (error) return { ok: false, error: await detailOf(error) }
     // A running free trial is removed, not paused: `trial` says so, and the access ends at
     // `accessUntil` (the 7 days promised) with nothing charged and nothing to reactivate.
-    const body = data as { trial?: unknown; accessUntil?: unknown } | null
-    if (body?.trial === true) return { ok: true, canceled: true, trial: true, accessUntil: typeof body.accessUntil === 'string' ? body.accessUntil : null }
+    const { trial, accessUntil }: { trial?: unknown; accessUntil?: unknown } = fieldsOf(data)
+    if (trial === true) return { ok: true, canceled: true, trial: true, accessUntil: typeof accessUntil === 'string' ? accessUntil : null }
     return { ok: true, canceled: true }
   }
   if (provider === 'abacatepay') {
-    const { error } = await supabase.functions.invoke('abacatepay-cancel', { body: {} })
+    const cancel: InvokeAnswer = await supabase.functions.invoke('abacatepay-cancel', { body: {} })
+    const { error } = cancel
     if (error) return { ok: false, error: await detailOf(error) }
     return { ok: true, canceled: true }
   }
@@ -759,14 +781,19 @@ export async function manageSubscription(
   if (provider === 'stripe' && (isNativeExperience() || nativeStoreProvider())) {
     // The apps never open the portal: it can offer a plan change, and its way back leads to the site's
     // plans and checkout (App Store 3.1.1, Google Play payments). The renewal ends with the paid period.
-    const { error } = await supabase.functions.invoke('stripe-cancel', { body: {} })
+    const cancel: InvokeAnswer = await supabase.functions.invoke('stripe-cancel', { body: {} })
+    const { error } = cancel
     if (error) return { ok: false, error: await detailOf(error) }
     return { ok: true, canceled: true }
   }
-  const { data, error } = await supabase.functions.invoke('create-portal', { body: { origin: location.origin } })
+  const answer: InvokeAnswer = await supabase.functions.invoke('create-portal', { body: { origin: location.origin } })
+  const { data, error } = answer
   if (error) return { ok: false, error: await detailOf(error) }
-  const url = (data as { url?: string } | null)?.url
-  if (!url) return { ok: false, error: 'no-portal-url' }
+  const { url }: { url?: unknown } = fieldsOf(data)
+  if (typeof url !== 'string' || !url) {
+    console.error('[billing] portal answered without a url:', urlRefusal(url))
+    return { ok: false, error: 'no-portal-url' }
+  }
   location.href = url
   return { ok: true }
 }
@@ -775,7 +802,8 @@ export async function manageSubscription(
 export async function reactivateSubscription(): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { error } = await supabase.functions.invoke('asaas-reactivate', { body: {} })
+  const reactivation: InvokeAnswer = await supabase.functions.invoke('asaas-reactivate', { body: {} })
+  const { error } = reactivation
   if (error) return { ok: false, error: await detailOf(error) }
   return { ok: true }
 }

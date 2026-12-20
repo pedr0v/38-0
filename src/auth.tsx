@@ -3,7 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
 import { failureCause } from './backendStatus'
-import { cloudEnabled, getSupabase } from './lib/supabase'
+import { cloudEnabled, getSupabase, type InvokeAnswer } from './lib/supabase'
 import { syncTrophyRoom, pushTrophyRoom } from './cloud'
 import { RECORDS_CHANGED } from './records'
 import { AuthCtx, type AuthValue } from './authContext'
@@ -32,8 +32,6 @@ const STORE_REVIEW_EMAIL = 'review@38zero.com.br'
 
 // The profiles table has no generated types, so its row is read as unknown.
 type ProfileAnswer = { data: unknown; error: { code?: string } | null }
-// A function's error is a FunctionsError: a message, and the Response in its context.
-type InvokeAnswer<T> = { data: T | null; error: { message: string; context?: unknown } | null }
 
 function paramsFromUrl(url: string): URLSearchParams {
   const u = new URL(url)

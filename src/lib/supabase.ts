@@ -16,6 +16,15 @@ export interface RpcAnswer {
   error: { message: string } | null
 }
 
+/**
+ * The answer of a `supabase.functions.invoke` call, read as `unknown` (or as the `T` the caller
+ * asked for) so each caller narrows the body instead of trusting the function's shape.
+ */
+export interface InvokeAnswer<T = unknown> {
+  data: T | null
+  error: { message: string; context?: unknown } | null
+}
+
 export const cloudEnabled = !!(url && anon)
 
 let clientPromise: Promise<SupabaseClient | null> | null = null

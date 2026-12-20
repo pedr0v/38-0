@@ -435,3 +435,169 @@ describe('the card payer step of asaas-checkout', () => {
     })
   })
 })
+
+// The functions' answers are read as `unknown` and narrowed field by field. A body that is missing,
+// null or of the wrong type follows the same path a well-formed refusal or an empty answer follows:
+// a reconcile never invents a payment, a cancel still says it canceled, and no checkout or portal
+// opens without a URL.
+describe('a malformed function answer', () => {
+  const failed = (context: unknown) => ({ data: null, error: { message: 'Edge Function returned a non-2xx status code', context } })
+  const signedIn = () => supabaseMocks.getSession.mockResolvedValue({ data: { session: { user: { id: 'user-1' } } } })
+
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => {}).mockClear()
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+  })
+
+  it.each([
+    ['no body', null, 'missing'],
+    ['an empty object', {}, 'missing'],
+    ['a body that is not an object', 'https://checkout.example.test', 'missing'],
+    ['an empty url', { url: '' }, 'empty'],
+    ['a url that is a number', { url: 5 }, 'not-a-string'],
+    ['a url that is an object', { url: { href: 'https://checkout.example.test' } }, 'not-a-string'],
+  ])('does not open a checkout for %s, and logs why without the answer', async (_case, data, reason) => {
+    signedIn()
+    supabaseMocks.invoke.mockResolvedValue({ data, error: null })
+    const { startCheckout } = await import('../src/billing')
+    await expect(startCheckout('card')).resolves.toEqual({ ok: false, error: 'no-checkout-url' })
+    expect(console.error).toHaveBeenCalledTimes(1)
+    expect(console.error).toHaveBeenCalledWith('[billing] checkout answered without a url:', reason)
+  })
+
+  it.each([
+    ['no trial', { url: location.href }],
+    ['a null trial', { url: location.href, trial: null }],
+    ['a trial that is a string', { url: location.href, trial: '2026-12-27' }],
+    ['a trial without its first charge', { url: location.href, trial: { days: 7 } }],
+    ['a first charge that is a number', { url: location.href, trial: { days: 7, firstChargeAt: 20261227 } }],
+  ])('refuses a trial checkout answered with %s', async (_case, data) => {
+    vi.stubEnv('VITE_ASAAS_ENABLED', '1')
+    signedIn()
+    supabaseMocks.invoke.mockResolvedValue({ data, error: null })
+    const { startCheckout } = await import('../src/billing')
+    await expect(startCheckout('card', { trial: true })).resolves.toMatchObject({ ok: false, code: 'billing-trial-not-offered' })
+  })
+
+  it('keeps the seven promised days when the trial answers its days with a wrong type', async () => {
+    vi.stubEnv('VITE_ASAAS_ENABLED', '1')
+    signedIn()
+    supabaseMocks.invoke.mockResolvedValue({ data: { url: location.href, trial: { days: '7', firstChargeAt: '2026-12-27' } }, error: null })
+    const { startCheckout } = await import('../src/billing')
+    await expect(startCheckout('card', { trial: true })).resolves.toEqual({ ok: true, trial: { days: 7, firstChargeAt: '2026-12-27' } })
+  })
+
+  it('ignores a trial field on a checkout that did not ask for one', async () => {
+    signedIn()
+    supabaseMocks.invoke.mockResolvedValue({ data: { url: location.href, trial: { days: 7, firstChargeAt: '2026-12-27' } }, error: null })
+    const { startCheckout } = await import('../src/billing')
+    await expect(startCheckout('card')).resolves.toEqual({ ok: true })
+  })
+
+  it.each([
+    ['no body', null, { ok: true, paid: false }],
+    ['an empty object', {}, { ok: true, paid: false }],
+    ['a body that is not an object', 'paid', { ok: true, paid: false }],
+    ['a null paid', { paid: null }, { ok: true, paid: false }],
+    ['a paid that is a string', { paid: 'yes' }, { ok: true, paid: true }],
+    ['a null trial', { paid: true, trial: null }, { ok: true, paid: true }],
+    ['a trial of another type', { paid: true, trial: 'started' }, { ok: true, paid: true, trial: 'started' }],
+  ])('reads a reconcile answered with %s as before', async (_case, data, expected) => {
+    signedIn()
+    supabaseMocks.invoke.mockResolvedValue({ data, error: null })
+    const { syncPendingAsaasCheckout } = await import('../src/billing')
+    await expect(syncPendingAsaasCheckout()).resolves.toEqual(expected)
+  })
+
+  it.each([
+    ['no body', null, { ok: true, canceled: true }],
+    ['a body that is not an object', 'canceled', { ok: true, canceled: true }],
+    ['a trial that is a string', { trial: 'true', accessUntil: '2026-12-27' }, { ok: true, canceled: true }],
+    ['a null trial', { trial: null }, { ok: true, canceled: true }],
+    ['a trial without its end', { trial: true }, { ok: true, canceled: true, trial: true, accessUntil: null }],
+    ['an end that is a number', { trial: true, accessUntil: 5 }, { ok: true, canceled: true, trial: true, accessUntil: null }],
+    ['a null end', { trial: true, accessUntil: null }, { ok: true, canceled: true, trial: true, accessUntil: null }],
+  ])('still cancels an Asaas subscription answered with %s', async (_case, data, expected) => {
+    supabaseMocks.invoke.mockResolvedValue({ data, error: null })
+    const { manageSubscription } = await import('../src/billing')
+    await expect(manageSubscription('asaas')).resolves.toEqual(expected)
+  })
+
+  it.each([
+    ['no body', null, 'missing'],
+    ['an empty object', {}, 'missing'],
+    ['an empty url', { url: '' }, 'empty'],
+    ['a url that is a number', { url: 1 }, 'not-a-string'],
+    ['a url that is an object', { url: { href: 'https://portal.example.test' } }, 'not-a-string'],
+    ['a null url', { url: null }, 'missing'],
+  ])('does not open the portal for %s, and logs why without the answer', async (_case, data, reason) => {
+    supabaseMocks.invoke.mockResolvedValue({ data, error: null })
+    const { manageSubscription } = await import('../src/billing')
+    await expect(manageSubscription('stripe')).resolves.toEqual({ ok: false, error: 'no-portal-url' })
+    expect(console.error).toHaveBeenCalledTimes(1)
+    expect(console.error).toHaveBeenCalledWith('[billing] portal answered without a url:', reason)
+  })
+
+  it.each([
+    ['no context', undefined],
+    ['a context without a body', {}],
+    ['a json that is not a function', { json: 'not-a-function' }],
+    ['a body that does not parse', new Response('not json', { status: 500 })],
+    ['a json that throws', { json: () => { throw new Error('boom') } }],
+    ['a null body', { json: async () => null }],
+    ['a body that is not an object', { json: async () => 'refused' }],
+    ['a body without its error', { json: async () => ({}) }],
+    ['an empty error', { json: async () => ({ error: '' }) }],
+    ['a null error', { json: async () => ({ error: null }) }],
+    ['an error that is a number', { json: async () => ({ error: 409 }) }],
+    ['an error that is an object', { json: async () => ({ error: { code: 'refused' } }) }],
+  ])('keeps the generic message of a refusal with %s', async (_case, context) => {
+    supabaseMocks.invoke.mockResolvedValue(failed(context))
+    const { manageSubscription, reactivateSubscription, syncPendingAsaasCheckout } = await import('../src/billing')
+    const generic = 'Edge Function returned a non-2xx status code'
+    await expect(manageSubscription('asaas')).resolves.toEqual({ ok: false, error: generic })
+    await expect(manageSubscription('abacatepay')).resolves.toEqual({ ok: false, error: generic })
+    await expect(manageSubscription('stripe')).resolves.toEqual({ ok: false, error: generic })
+    await expect(reactivateSubscription()).resolves.toEqual({ ok: false, error: generic })
+    signedIn()
+    await expect(syncPendingAsaasCheckout()).resolves.toEqual({ ok: false, error: generic })
+    const { startCheckout } = await import('../src/billing')
+    await expect(startCheckout('card')).resolves.toEqual({ ok: false, error: generic })
+  })
+
+  it('passes the server code of a well-formed refusal through every call', async () => {
+    supabaseMocks.invoke.mockResolvedValue(failed({ json: async () => ({ error: 'asaas-subscription-missing' }) }))
+    const { manageSubscription, reactivateSubscription } = await import('../src/billing')
+    await expect(manageSubscription('asaas')).resolves.toEqual({ ok: false, error: 'asaas-subscription-missing' })
+    await expect(manageSubscription('abacatepay')).resolves.toEqual({ ok: false, error: 'asaas-subscription-missing' })
+    await expect(manageSubscription('stripe')).resolves.toEqual({ ok: false, error: 'asaas-subscription-missing' })
+    await expect(reactivateSubscription()).resolves.toEqual({ ok: false, error: 'asaas-subscription-missing' })
+  })
+
+  it.each([
+    ['no rows', null],
+    ['an object instead of rows', { key: 'black-2026-member-annual' }],
+    ['a string instead of rows', 'black-2026-member-annual'],
+  ])('reads no promo from a promo status with %s', async (_case, data) => {
+    supabaseMocks.rpc.mockResolvedValue({ data, error: null })
+    const { fetchMembershipPromoStatus } = await import('../src/billing')
+    await expect(fetchMembershipPromoStatus()).resolves.toEqual([])
+  })
+
+  it('skips promo rows that are null, not objects or without a string key', async () => {
+    supabaseMocks.rpc.mockResolvedValue({
+      data: [null, 'black-2026-member-annual', 7, { key: 5 }, { key: '' }, { tier: 'patron' }, { key: 'lifetime-member', amount_brl: '90', active: 'true' }],
+      error: null,
+    })
+    const { fetchMembershipPromoStatus } = await import('../src/billing')
+    await expect(fetchMembershipPromoStatus()).resolves.toEqual([
+      expect.objectContaining({ key: 'lifetime-member', tier: 'member', amountBrl: 0, remaining: 0, startsAt: null, endsAt: null, active: false }),
+    ])
+  })
+
+  it('reads no promo when the promo status fails', async () => {
+    supabaseMocks.rpc.mockResolvedValue({ data: [{ key: 'black-2026-member-annual' }], error: { message: 'boom' } })
+    const { fetchMembershipPromoStatus } = await import('../src/billing')
+    await expect(fetchMembershipPromoStatus()).resolves.toEqual([])
+  })
+})

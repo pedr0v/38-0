@@ -15,7 +15,7 @@ import {
   type PassRules,
 } from '../multiplayerPass'
 import { passSealLabel } from '../multiplayerPassLabels'
-import { clubTitle } from './ClubIdentity'
+import { clubTitle } from '../clubTitle'
 import { PlayerFrame } from './PlayerFrame'
 
 // The Passport of a season that counts miles (multiplayer season 7 on): the level and its bar, the

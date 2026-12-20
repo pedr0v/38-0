@@ -44,7 +44,7 @@ function parsedTime(value: string | null): number | null {
   return Number.isFinite(time) ? time : null
 }
 
-export function sortFriendsForDock(friends: FriendSummary[]): FriendSummary[] {
+function sortFriendsForDock(friends: FriendSummary[]): FriendSummary[] {
   return [...friends].sort((a, b) => {
     const presenceDifference = presenceOrder[a.presence] - presenceOrder[b.presence]
     if (presenceDifference !== 0) return presenceDifference

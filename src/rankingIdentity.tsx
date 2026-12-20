@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { PassLevelChip } from './components/PassLevelChip'
-import { rankingFrameIdentity, type RankingTableIdentity } from './components/RankingTable'
+import { rankingFrameIdentity, type RankingTableIdentity } from './components/rankingFrameIdentity'
 import { isValidUserKey } from './friends'
 import { passLevelShortLabel } from './multiplayerPassLabels'
 import { multiplayerSeriesLabel, multiplayerSeriesOrNull } from './multiplayerSeries'

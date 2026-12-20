@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { playerFrameClasses } from '../src/components/PlayerFrame'
+import { playerFrameClasses } from '../src/components/playerFrameClasses'
 import { setLang } from '../src/i18n'
 import {
   multiplayerFrameClass,

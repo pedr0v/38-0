@@ -140,8 +140,9 @@ vi.mock('../src/wooviBilling', () => ({
 }))
 vi.mock('qrcode', () => ({ toDataURL: vi.fn(async () => 'data:image/png;base64,cXI=') }))
 
-import { AccountModal, accountPlanStatus } from '../src/components/AccountModal'
-import { playerFrameClasses } from '../src/components/PlayerFrame'
+import { AccountModal } from '../src/components/AccountModal'
+import { accountPlanStatus } from '../src/components/accountPlanStatus'
+import { playerFrameClasses } from '../src/components/playerFrameClasses'
 import { setLang } from '../src/i18n'
 import { billingStateFromProfile, liveRecurringRail } from '../src/profileBilling'
 import { reactivateSubscription } from '../src/billing'

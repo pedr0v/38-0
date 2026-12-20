@@ -124,7 +124,7 @@ afterEach(() => {
 
 describe('the archive screen in App', () => {
   it('lives at /arquivo, with its name in the header path', async () => {
-    const { screenFromUrl, urlForScreen } = await import('../src/App')
+    const { screenFromUrl, urlForScreen } = await import('../src/appUrls')
     expect(screenFromUrl(new URL('https://38zero.com.br/arquivo'))).toBe('dailyArchive')
     expect(screenFromUrl(new URL('https://38zero.com.br/arquivo/'))).toBe('dailyArchive')
     expect(urlForScreen('dailyArchive')).toBe('/arquivo')

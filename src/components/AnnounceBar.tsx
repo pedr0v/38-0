@@ -5,7 +5,7 @@ import { isNativeExperience } from '../native'
 import { PIX_INSTABILITY_NOTICE } from '../billing'
 import { blackFridayAccount, blackFridayAccountKey, blackFridayCountdown, blackFridayMoney, useBlackFridayOffers, type BlackFridayOffer } from '../blackFriday'
 import { showAnnouncementForHost } from './announceLogic'
-import { pixNoticeText } from './PixNoticeBar'
+import { pixNoticeText } from './pixNoticeText'
 import './BlackFridayBand.css'
 
 // The top bar of the site. Add a notice here to show it. Without an active notice the bar does not

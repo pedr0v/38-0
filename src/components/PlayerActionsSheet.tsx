@@ -101,7 +101,7 @@ function presenceLabel(presence: FriendPresence): string {
   return L('Offline', 'Offline', 'Desconectado')
 }
 
-export function multiplayerModerationErrorMessage(error: unknown): string {
+function multiplayerModerationErrorMessage(error: unknown): string {
   const code = errorCode(error)
   if (code === 'forbidden') {
     return L('Sem permissão.', 'You do not have permission.', 'Sin permiso.')

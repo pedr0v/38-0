@@ -610,6 +610,7 @@ describe('native app configuration', () => {
     const turnstile = read('src/turnstile.ts')
     const auth = read('src/auth.tsx')
     const account = read('src/components/AccountModal.tsx')
+    const planStatus = read('src/components/accountPlanStatus.ts')
     // The legal document over the drawer lives in its own component.
     const legal = read('src/components/AccountLegalPanel.tsx')
     const css = read('src/index.css')
@@ -619,11 +620,13 @@ describe('native app configuration', () => {
     expect(turnstile).toContain('export const turnstileSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY')
     expect(turnstile).toContain("export const CAPTCHA_BRIDGE_ORIGIN = 'https://38zero.com.br'")
     expect(turnstile).not.toContain('isNativeExperience() ? undefined')
-    expect(account).toContain("import { isNativeExperience, nativeStoreProvider } from '../native'")
+    expect(planStatus).toContain("import { isNativeExperience, nativeStoreProvider } from '../native'")
+    expect(account).toContain("import { isNativeExperience } from '../native'")
     // The sign-in does not depend on the store. The store provider only takes part in the gate that
     // names a website plan inside the apps (the webBilling of Minha assinatura), once.
-    expect(account.match(/nativeStoreProvider\(\)/g)).toEqual(['nativeStoreProvider()'])
-    expect(account).toContain('const webBilling = !isNativeExperience() && !nativeStoreProvider()')
+    expect(planStatus.match(/nativeStoreProvider\(\)/g)).toEqual(['nativeStoreProvider()'])
+    expect(account).not.toContain('nativeStoreProvider')
+    expect(planStatus).toContain('const webBilling = !isNativeExperience() && !nativeStoreProvider()')
     expect(account).not.toContain('const nativeAuthOnly')
     expect(account).toContain('const captchaBridge = captchaRequired && isNativeExperience()')
     expect(account).toContain('{captchaRequired && !captchaBridge && <div ref={captchaRef} className="account-captcha" />}')
@@ -680,6 +683,7 @@ describe('native app configuration', () => {
     const migration = read('supabase/migrations/0013_native_app_billing.sql')
     const auth = read('src/auth.tsx')
     const account = read('src/components/AccountModal.tsx')
+    const planStatus = read('src/components/accountPlanStatus.ts')
     const setup = read('SETUP_MONETIZACAO.md')
     const nativeProducts = JSON.parse(read('src/nativeStoreProducts.json')) as {
       apple: { monthly: string, annual: string, patronMonthly: string, patronAnnual: string }
@@ -807,10 +811,10 @@ describe('native app configuration', () => {
     expect(account).toContain('disabled={appStoreBilling && !monthlyPrice}')
     expect(account).toContain('Subscribe in app')
     expect(auth).toContain("row.native_subscription_renews !== false")
-    expect(account).toContain('export function accountPlanStatus(auth: PlanClocks)')
+    expect(planStatus).toContain('export function accountPlanStatus(auth: PlanClocks)')
     expect(account).toContain('const manageAction: ReactNode = nativeExternalProvider')
     expect(account).not.toContain('{(auth.paid || auth.provider) && !nativeExternalProvider && (')
-    expect(account).toContain('Canceled — member until')
+    expect(planStatus).toContain('Canceled — member until')
     expect(appCheck).toContain("[':app:assembleDebug']")
     expect(appCheck).toContain("[':app:testDebugUnitTest']")
     expect(appCheck).toContain("[':app:bundleRelease']")

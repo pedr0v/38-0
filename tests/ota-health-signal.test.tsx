@@ -54,7 +54,7 @@ vi.mock('../src/native', async (importOriginal) => ({
   isNativeApp: nativeMocks.isNativeApp,
 }))
 
-import { reloadForStaleChunk, type ChunkReloadStorage } from '../src/App'
+import { reloadForStaleChunk, type ChunkReloadStorage } from '../src/lazyScreen'
 
 function storageMock() {
   const values = new Map<string, string>()

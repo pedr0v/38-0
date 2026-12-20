@@ -41,10 +41,10 @@ vi.mock('../src/nativeChrome', async (importOriginal) => ({
 
 import {
   CHUNK_RELOAD_STORAGE_KEY,
+  chunkReloadPageVersion,
   reloadForStaleChunk,
   type ChunkReloadStorage,
-} from '../src/App'
-import { chunkReloadPageVersion } from '../src/lazyScreen'
+} from '../src/lazyScreen'
 import { RootErrorBoundary } from '../src/main'
 import { L, setLang } from '../src/i18n'
 

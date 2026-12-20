@@ -135,7 +135,8 @@ describe('short links in the app', () => {
 
   it('treats /s/<code> as the invite link /multi/<code>?via=invite', async () => {
     window.history.replaceState(null, '', '/s/abc123')
-    const { screenFromUrl } = await import('../src/App')
+    await import('../src/App')
+    const { screenFromUrl } = await import('../src/appUrls')
 
     expect(window.location.pathname).toBe('/multi/ABC123')
     expect(new URLSearchParams(window.location.search).get('via')).toBe('invite')

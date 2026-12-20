@@ -25,7 +25,7 @@ it('keeps the first-edition copy and gives later editions their own number',()=>
  expect(multiplayerWeekendEditionMedal('weekend_02_champion')).toBeNull()
 })
 
-import {playerFrameClasses} from '../src/components/PlayerFrame'
+import { playerFrameClasses } from '../src/components/playerFrameClasses'
 it.each(['001','002','003','004','005','006','007','008','010'].flatMap(edition=>[`weekend_${edition}_champion`,`weekend_${edition}_participant`]))('animates %s for members and Patrons, retaining free ownership',key=>{
  expect(playerFrameClasses(key,{isMember:true})).toContain('is-member-tuned')
  expect(playerFrameClasses(key,{isMember:false,isPatron:true})).toContain('is-member-tuned')

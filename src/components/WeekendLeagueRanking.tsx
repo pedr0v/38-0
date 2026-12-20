@@ -2,7 +2,8 @@ import { L } from '../i18n'
 import { onWeekendPodium, useWeekendLeague } from '../weekendLeague'
 import type { WeekendRankingRow } from '../multiplayerClient'
 import { useReviewPromptMoment } from '../reviewPrompt'
-import { RankingPodium, RankingTable, type RankingTableIdentity } from './RankingTable'
+import { RankingPodium, RankingTable } from './RankingTable'
+import { type RankingTableIdentity } from './rankingFrameIdentity'
 import { AppLoadingNote } from './appShell/AppKit'
 
 export function WeekendLeagueRanking({ userId }: { userId: string | null }) {

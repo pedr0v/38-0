@@ -12,14 +12,9 @@ import { ClubCrest } from './ClubIdentity'
 import { MembershipBadge } from './MembershipBadge'
 import { patronNewsOn } from '../patronNewsWindow'
 import './PatronNewsNotice.css'
+import { isLastPromoDay } from './patronPromoDay'
 
 export const PATRON_NEWS_CAMPAIGN = 'patron-club-2026-10-05'
-
-export function isLastPromoDay(endsAt: string | null, now: number): boolean {
-  if (!endsAt || Date.parse(endsAt) <= now) return false
-  const day = (date: number) => new Date(date).toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' })
-  return day(Date.parse(endsAt) - 1) === day(now)
-}
 
 /** Shared production content, also rendered by the local visual QA fixture. */
 export function PatronNewsContent({ promos, now, onProfile, onBuy }: {

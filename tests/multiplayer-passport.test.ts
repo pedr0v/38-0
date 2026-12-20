@@ -551,7 +551,7 @@ describe('multiplayer season, Arena, and medal contracts', () => {
   })
 
   it('wires the unified profile and both lobby CTAs into SPA navigation', () => {
-    const app = read('src/App.tsx')
+    const app = `${read('src/App.tsx')}\n${read('src/appUrls.ts')}`
 
     expect(app).toContain("if (path === '/medals') return 'medals'")
     expect(app).toContain("case 'medals': url.pathname = '/medals'")

@@ -12,9 +12,6 @@
   "src/App.tsx": {
     "local/import-boundary": {
       "count": 2
-    },
-    "react-refresh/only-export-components": {
-      "count": 4
     }
   },
   "src/admin.ts": {
@@ -70,41 +67,6 @@
       "count": 2
     }
   },
-  "src/components/AccountModal.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/Broadcast.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/CampaignMembershipOffer.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/ClubEntrances.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/ClubIdentity.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 3
-    }
-  },
-  "src/components/FriendsDock.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/GiftNotice.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
   "src/components/MatchPitch3D.tsx": {
     "@typescript-eslint/no-unsafe-argument": {
       "count": 2
@@ -116,54 +78,14 @@
       "count": 1
     }
   },
-  "src/components/MembershipBadge.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
   "src/components/MultiplayerRoundRail.tsx": {
     "@typescript-eslint/no-unsafe-member-access": {
       "count": 3
     }
   },
-  "src/components/PatronNewsNotice.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/PixNoticeBar.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/PlayerActionsSheet.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
-  "src/components/PlayerFrame.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 3
-    }
-  },
-  "src/components/RankingTable.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 2
-    }
-  },
-  "src/components/TeamNameLabel.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
-    }
-  },
   "src/components/WooviPixCheckout.tsx": {
     "local/import-boundary": {
       "count": 1
-    }
-  },
-  "src/components/home/HomeAd.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 2
     }
   },
   "src/data/catalogAdmission.ts": {
@@ -321,14 +243,6 @@
   "src/screens/Multiplayer.tsx": {
     "local/import-boundary": {
       "count": 2
-    },
-    "react-refresh/only-export-components": {
-      "count": 2
-    }
-  },
-  "src/screens/MultiplayerProfile.tsx": {
-    "react-refresh/only-export-components": {
-      "count": 1
     }
   },
   "src/screens/Season.tsx": {

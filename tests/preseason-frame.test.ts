@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest'
 import {multiplayerFrameClass,multiplayerFrameLabel,multiplayerMedalDescription,multiplayerMedalIcon,multiplayerPlayerFrameKey} from '../src/multiplayerMedals'
-import {playerFrameClasses} from '../src/components/PlayerFrame'
+import { playerFrameClasses } from '../src/components/playerFrameClasses'
 import {setLang} from '../src/i18n'
 
 it('exposes the pre-season champion as a permanent art frame',()=>{

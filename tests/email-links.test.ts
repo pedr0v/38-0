@@ -333,7 +333,7 @@ describe('addEmailRefToBroadcastPayload', () => {
 
   it('lists only pages the app serves, never a static page', () => {
     const root = resolve(__dirname, '..')
-    const app = readFileSync(resolve(root, 'src/App.tsx'), 'utf8')
+    const app = ['src/App.tsx', 'src/appUrls.ts'].map((file) => readFileSync(resolve(root, file), 'utf8')).join('\n')
     const staticPages = new Set(
       readdirSync(resolve(root, 'public')).filter((name) => name.endsWith('.html')).map((name) => `/${name.slice(0, -5)}`),
     )

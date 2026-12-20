@@ -11,11 +11,6 @@
         "ws": {}
       }
     },
-    "src/App.tsx": {
-      "exports": {
-        "isStaleChunkLoadError": {}
-      }
-    },
     "src/adblock.ts": {
       "exports": {
         "openSupport": {}
@@ -137,16 +132,6 @@
         "BroadcastSpeed": {}
       }
     },
-    "src/components/FriendsDock.tsx": {
-      "exports": {
-        "sortFriendsForDock": {}
-      }
-    },
-    "src/components/GiftNotice.tsx": {
-      "exports": {
-        "giftNoticeText": {}
-      }
-    },
     "src/components/MemberOffer.tsx": {
       "exports": {
         "MEMBER_OFFER_VERSION": {}
@@ -167,20 +152,9 @@
         "PatronNewsContent": {}
       }
     },
-    "src/components/PlayerActionsSheet.tsx": {
-      "exports": {
-        "multiplayerModerationErrorMessage": {}
-      }
-    },
-    "src/components/PlayerFrame.tsx": {
-      "exports": {
-        "playerFrameTuneClass": {}
-      }
-    },
     "src/components/RankingTable.tsx": {
       "exports": {
-        "RankingIdentityName": {},
-        "rankingInitial": {}
+        "RankingIdentityName": {}
       }
     },
     "src/components/RenewalNotice.tsx": {

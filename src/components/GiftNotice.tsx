@@ -6,7 +6,7 @@ import { fetchMyGifts, markGiftSeen, type MembershipGift } from '../membershipGi
 // The recipient of a gift learns about it here. The bar shows one gift at a time and marks it seen
 // on dismiss, so the server never sends the same notice twice.
 
-export function giftNoticeText(gift: MembershipGift): string {
+function giftNoticeText(gift: MembershipGift): string {
   const tier = gift.tier === 'patron' ? L('Patrono', 'Patron', 'Patrono') : L('Membro', 'Member', 'Miembro')
   const days = gift.days > 0 ? gift.days : 30
   return L(

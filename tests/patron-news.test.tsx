@@ -2,7 +2,8 @@
 import { StrictMode } from 'react'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { PatronNewsNotice, isLastPromoDay } from '../src/components/PatronNewsNotice'
+import { PatronNewsNotice } from '../src/components/PatronNewsNotice'
+import { isLastPromoDay } from '../src/components/patronPromoDay'
 import { setLang } from '../src/i18n'
 const state = vi.hoisted(() => ({ native: false, now: Date.parse('2026-10-05T15:00:00Z'),
   auth: { userId: '', ready: true, paidResolved: true, lifetimeMember: false, lifetimePatron: false }, rpc: vi.fn() }))

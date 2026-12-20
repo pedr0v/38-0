@@ -194,13 +194,13 @@ describe('friends route mapping', () => {
     ['/u/not--a-valid-nick', 'home'],
     [`/u/${'A'.repeat(64)}`, 'home'],
   ] as const)('maps %s to %s', async (path, expectedScreen) => {
-    const { screenFromUrl } = await import('../src/App')
+    const { screenFromUrl } = await import('../src/appUrls')
     expect(screenFromUrl(new URL(path, 'https://38zero.com.br'))).toBe(expectedScreen)
   })
 
   it('maps the friends and profile screens back to canonical URLs', async () => {
     window.history.replaceState(null, '', '/')
-    const { urlForScreen } = await import('../src/App')
+    const { urlForScreen } = await import('../src/appUrls')
 
     expect(urlForScreen('friends')).toBe('/friends')
     expect(urlForScreen('profile', null, userKey)).toBe(`/u/${userKey}`)

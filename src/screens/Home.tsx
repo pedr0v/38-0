@@ -27,7 +27,8 @@ import {
   type DailyChallengeMonthChampionRow,
 } from '../overallRanking'
 import { fmtNum, L, getLang } from '../i18n'
-import { MembershipBadge, membershipTier } from '../components/MembershipBadge'
+import { MembershipBadge } from '../components/MembershipBadge'
+import { membershipTier } from '../components/membershipTier'
 import {
   dailyChallengeFor,
   dailyExtraChallengeFor,
@@ -86,7 +87,8 @@ import { adsAllowedOnHost } from '../ads'
 import { RankingExplainer } from '../components/RankingExplainer'
 import { CampaignCard, type CampaignChip } from '../components/home/CampaignCard'
 import { CompetitionsGrid, type HomeCompetitionCard } from '../components/home/CompetitionsGrid'
-import { HomeAd, homeAdLayoutAtMount, homeAdPlacements } from '../components/home/HomeAd'
+import { HomeAd } from '../components/home/HomeAd'
+import { homeAdLayoutAtMount, homeAdPlacements } from '../components/home/homeAdLayout'
 import { HomeFooter } from '../components/home/HomeFooter'
 import { MemberBand } from '../components/home/MemberBand'
 import type { MemberUpsell } from '../memberCallPrice'

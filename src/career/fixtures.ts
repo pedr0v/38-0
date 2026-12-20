@@ -75,16 +75,18 @@ export function isCareerCompetition(value: unknown): value is CareerCompetition 
 export function isCareerCompetitionResults(value: unknown): value is CareerCompetitionResult[] {
   if (!Array.isArray(value) || value.length > 4) return false
   const seen = new Set<CareerCompetition>()
-  return value.every((result, index) => {
-    if (!result || typeof result !== 'object' || !isCareerCompetition(result.competition) ||
-        seen.has(result.competition) ||
-        (index === 0 ? result.competition !== 'league' : index === 1 && result.competition !== 'domesticCup') ||
-        (result.outcome !== 'champion' && result.outcome !== 'eliminated' && result.outcome !== 'failed') ||
-        !Number.isInteger(result.matches) || result.matches < 1 || result.matches > 38) return false
-    seen.add(result.competition)
-    return result.competition === 'league'
-      ? Number.isInteger(result.position) && result.position >= 1 && result.position <= 30
-      : result.position === undefined
+  return value.every((result: unknown, index) => {
+    // A plain `typeof` check, not isRecord: an array carrying these fields was accepted before and still is.
+    if (typeof result !== 'object' || result === null) return false
+    const { competition, outcome, matches, position }: Partial<Record<keyof CareerCompetitionResult, unknown>> = result
+    if (!isCareerCompetition(competition) || seen.has(competition) ||
+        (index === 0 ? competition !== 'league' : index === 1 && competition !== 'domesticCup') ||
+        (outcome !== 'champion' && outcome !== 'eliminated' && outcome !== 'failed') ||
+        typeof matches !== 'number' || !Number.isInteger(matches) || matches < 1 || matches > 38) return false
+    seen.add(competition)
+    return competition === 'league'
+      ? typeof position === 'number' && Number.isInteger(position) && position >= 1 && position <= 30
+      : position === undefined
   })
 }
 

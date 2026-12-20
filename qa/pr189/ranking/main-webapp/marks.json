@@ -1,0 +1,655 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "ranking",
+ "fixtureHits": 4,
+ "marks": [
+  {
+   "step": "landing",
+   "url": "/ranking",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_passport_status 200",
+    "daily_challenge_overall_ranking 200",
+    "multiplayer_my_leagues 200",
+    "multiplayer_pass_status 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · MONTHLY\nhow does scoring work?\n1st\nQ\nQA Player 01\n669\n2nd\nQ\nQA Rival\n375\n👑\n3rd\nQ\nQA Player 02\n363\n#\nNAME\nPOINTS\n#4\nQ\nQA Player 03\n357\n#5\nQ\nQA Player 04\n351\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n345\n#7\nQ\nQA Player 06\n339\n#8\nQ\nQA Player 07\n333\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n327\n#10\nQ\nQA Player 09\n321\n#11\nQ\nQA Player 10\n315\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n309\n#13\nQ\nQA Player 12\n303\n#14\nQ\nQA Player 13\n297\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n291\n#16\nQ\nQA Player 15\n285\n#17\nQ\nQA Player 16\n279\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n273\n#19\nQ\nQA Player 18\n267\n#20\nQ\nQA Player 19\n261\nYour place\n#\nNAME\nPOINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Season/Current",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_current_season_window 200",
+    "multiplayer_season_ranking 200",
+    "multiplayer_series_table 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nMULTIPLAYER · SEASON\nhow does the season work?\n1st\nQ\nQA Rival\n1,180\n2nd\nQ\nQA Player 01\n1,160\n👑\n3rd\nQ\nQA Player 02\n1,140\n#\nNAME\nSEASON POINTS\n#4\nQ\nQA Player 03\n1,120\n#5\nQ\nQA Player 04\n1,100\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n1,080\n#7\nQ\nQA Player 06\n1,060\n#8\nQ\nQA Player 07\n1,040\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n1,020\n#10\nQ\nQA Player 09\n1,000\n#11\nQ\nQA Player 10\n980\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n960\n#13\nQ\nQA Player 12\n940\n#14\nQ\nQA Player 13\n920\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n900\n#16\nQ\nQA Player 15\n880\n#17\nQ\nQA Player 16\n860\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n840\n#19\nQ\nQA Player 18\n820\n#20\nQ\nQA Player 19\n800\nYour place\n#\nNAME\nSEASON POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n55\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n55 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 55\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Season/Closed",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_previous_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nSEASON CLOSED ON NOV 29.\nMULTIPLAYER · SEASON · CLOSED\nhow does the season work?\n👑\n1st\nQ\nQA Player 01\n2,000\n⚽\n2nd\nQ\nQA Player 02\n1,963\n3rd\nQ\nQA Player 03\n1,926\n#\nNAME\nSEASON POINTS\n#4\n👑\nQ\nQA Player 04\n👑 MEMBER\n1,889\n#5\nQ\nQA Player 05\n1,852\n#6\nQ\nQA Player 06\n1,815\n#7\n👑\nQ\nQA Player 07\n👑 MEMBER\n1,778\n#8\nQ\nQA Player 08\n1,741\n#9\nQ\nQA Player 09\n1,704\n#10\n👑\nQ\nQA Player 10\n👑 MEMBER\n1,667\n#11\nQ\nQA Player 11\n1,630\n#12\nQ\nQA Player 12\n1,593\n#13\n👑\nQ\nQA Player 13\n👑 MEMBER\n1,556\n#14\nQ\nQA Player 14\n1,519\n#15\nQ\nQA Player 15\n1,482\n#16\n👑\nQ\nQA Player 16\n👑 MEMBER\n1,445\n#17\nQ\nQA Player 17\n1,408\n#18\nQ\nQA Player 18\n1,371\n#19\n👑\nQ\nQA Player 19\n👑 MEMBER\n1,334\n#20\nQ\nQA Player 20\n1,297\nYour place\n#\nNAME\nSEASON POINTS\n#33\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n120\n← previous\npage 1\nnext →\nYOUR PLACE\n#33\n120 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#33 · 120\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Divisions",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSEASON 7\nDIVISIONS\nUNTIL 12/20\nTHE SEASON 7 DIVISIONS COME OUT RIGHT AFTER SEASON 6 CLOSES.\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Arena of the Day",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_daily_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\n⚡ Arena #137\nWorld Cup · Classic · 4-3-2-1 · daily best adds to the fortnight · 3 attempts, 5 for members\nWindows: 9:00–10:00 · 12:00–13:00 · 17:00–18:00 · 20:00–21:00 (Brasília time)\nMULTIPLAYER · ARENA OF THE DAY\nhow are points calculated?\nTODAY’S ARENA IS WAITING FOR ITS FIRST RESULT.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Weekend League",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "RANKING\nWEEKEND LEAGUE · OVERALL CHAMPION\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nWEEKEND LEAGUE\nLIVE RANKING · CUMULATIVE POINTS\nTIES: TITLES, FEWER GAMES, EARLIEST RESULT, THEN ACCOUNT ID.\nNO SCORING RESULTS YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200",
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · OVERALL\nhow does the season work?\nCHOOSE A PLAYER\nQA Rival · 3 matchups\nRECORD AGAINST QA RIVAL\nMATCHES WINS DRAWS LOSSES GOALS\n3 1 1 1 3–5\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · MONTHLY\nhow does the season work?\nCHOOSE A PLAYER\nQA Rival · 3 matchups\nRECORD AGAINST QA RIVAL\nMATCHES WINS DRAWS LOSSES GOALS\n3 1 1 1 3–5\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · WEEKLY\nhow does the season work?\nCHOOSE A PLAYER\nQA Rival · 3 matchups\nRECORD AGAINST QA RIVAL\nMATCHES WINS DRAWS LOSSES GOALS\n3 1 1 1 3–5\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · DAILY\nhow does the season work?\nYOU HAVE NOT FACED ANOTHER HUMAN PLAYER IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · OVERALL\nhow does the season work?\n1st\nQ\nQA Rival\n39\n2nd\nQ\nQA Player 01\n38\n3rd\nQ\nQA Player 02\n37\n#\nNAME\nGOALS\n#4\nQ\nQA Player 03\n36\n#5\nQ\nQA Player 04\n35\n#6\nQ\nQA Player 05\n34\n#7\nQ\nQA Player 06\n33\n#8\nQ\nQA Player 07\n32\n#9\nQ\nQA Player 08\n31\n#10\nQ\nQA Player 09\n30\n#11\nQ\nQA Player 10\n29\n#12\nQ\nQA Player 11\n28\n#13\nQ\nQA Player 12\n27\n#14\nQ\nQA Player 13\n26\n#15\nQ\nQA Player 14\n25\n#16\nQ\nQA Player 15\n24\n#17\nQ\nQA Player 16\n23\n#18\nQ\nQA Player 17\n22\n#19\nQ\nQA Player 18\n21\n#20\nQ\nQA Player 19\n20\nYour place\n#\nNAME\nGOALS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 goals\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · OVERALL\nhow does the season work?\n1st\nQ\nQA Rival\n34\n2nd\nQ\nQA Player 01\n33\n3rd\nQ\nQA Player 02\n32\n#\nNAME\nASSISTS\n#4\nQ\nQA Player 03\n31\n#5\nQ\nQA Player 04\n30\n#6\nQ\nQA Player 05\n29\n#7\nQ\nQA Player 06\n28\n#8\nQ\nQA Player 07\n27\n#9\nQ\nQA Player 08\n26\n#10\nQ\nQA Player 09\n25\n#11\nQ\nQA Player 10\n24\n#12\nQ\nQA Player 11\n23\n#13\nQ\nQA Player 12\n22\n#14\nQ\nQA Player 13\n21\n#15\nQ\nQA Player 14\n20\n#16\nQ\nQA Player 15\n19\n#17\nQ\nQA Player 16\n18\n#18\nQ\nQA Player 17\n17\n#19\nQ\nQA Player 18\n16\n#20\nQ\nQA Player 19\n15\nYour place\n#\nNAME\nASSISTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 assists\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\n1st\nQ\nQA Rival\n890\n2nd\nQ\nQA Player 01\n880\n👑\n3rd\nQ\nQA Player 02\n870\n#\nNAME\nFINAL POINTS\n#4\nQ\nQA Player 03\n860\n#5\nQ\nQA Player 04\n850\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n840\n#7\nQ\nQA Player 06\n830\n#8\nQ\nQA Player 07\n820\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n810\n#10\nQ\nQA Player 09\n800\n#11\nQ\nQA Player 10\n790\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n780\n#13\nQ\nQA Player 12\n770\n#14\nQ\nQA Player 13\n760\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n750\n#16\nQ\nQA Player 15\n740\n#17\nQ\nQA Player 16\n730\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n720\n#19\nQ\nQA Player 18\n710\n#20\nQ\nQA Player 19\n700\nYour place\n#\nNAME\nFINAL POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n10\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n10 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 10\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · OVERALL\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · MONTHLY\nhow does the season work?\n1st\nQ\nQA Rival\n39\n2nd\nQ\nQA Player 01\n38\n3rd\nQ\nQA Player 02\n37\n#\nNAME\nGOALS\n#4\nQ\nQA Player 03\n36\n#5\nQ\nQA Player 04\n35\n#6\nQ\nQA Player 05\n34\n#7\nQ\nQA Player 06\n33\n#8\nQ\nQA Player 07\n32\n#9\nQ\nQA Player 08\n31\n#10\nQ\nQA Player 09\n30\n#11\nQ\nQA Player 10\n29\n#12\nQ\nQA Player 11\n28\n#13\nQ\nQA Player 12\n27\n#14\nQ\nQA Player 13\n26\n#15\nQ\nQA Player 14\n25\n#16\nQ\nQA Player 15\n24\n#17\nQ\nQA Player 16\n23\n#18\nQ\nQA Player 17\n22\n#19\nQ\nQA Player 18\n21\n#20\nQ\nQA Player 19\n20\nYour place\n#\nNAME\nGOALS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 goals\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · MONTHLY\nhow does the season work?\n1st\nQ\nQA Rival\n34\n2nd\nQ\nQA Player 01\n33\n3rd\nQ\nQA Player 02\n32\n#\nNAME\nASSISTS\n#4\nQ\nQA Player 03\n31\n#5\nQ\nQA Player 04\n30\n#6\nQ\nQA Player 05\n29\n#7\nQ\nQA Player 06\n28\n#8\nQ\nQA Player 07\n27\n#9\nQ\nQA Player 08\n26\n#10\nQ\nQA Player 09\n25\n#11\nQ\nQA Player 10\n24\n#12\nQ\nQA Player 11\n23\n#13\nQ\nQA Player 12\n22\n#14\nQ\nQA Player 13\n21\n#15\nQ\nQA Player 14\n20\n#16\nQ\nQA Player 15\n19\n#17\nQ\nQA Player 16\n18\n#18\nQ\nQA Player 17\n17\n#19\nQ\nQA Player 18\n16\n#20\nQ\nQA Player 19\n15\nYour place\n#\nNAME\nASSISTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 assists\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\n1st\nQ\nQA Rival\n890\n2nd\nQ\nQA Player 01\n880\n👑\n3rd\nQ\nQA Player 02\n870\n#\nNAME\nFINAL POINTS\n#4\nQ\nQA Player 03\n860\n#5\nQ\nQA Player 04\n850\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n840\n#7\nQ\nQA Player 06\n830\n#8\nQ\nQA Player 07\n820\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n810\n#10\nQ\nQA Player 09\n800\n#11\nQ\nQA Player 10\n790\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n780\n#13\nQ\nQA Player 12\n770\n#14\nQ\nQA Player 13\n760\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n750\n#16\nQ\nQA Player 15\n740\n#17\nQ\nQA Player 16\n730\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n720\n#19\nQ\nQA Player 18\n710\n#20\nQ\nQA Player 19\n700\nYour place\n#\nNAME\nFINAL POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n10\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n10 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 10\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · MONTHLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · WEEKLY\nhow does the season work?\n1st\nQ\nQA Rival\n39\n2nd\nQ\nQA Player 01\n38\n3rd\nQ\nQA Player 02\n37\n#\nNAME\nGOALS\n#4\nQ\nQA Player 03\n36\n#5\nQ\nQA Player 04\n35\n#6\nQ\nQA Player 05\n34\n#7\nQ\nQA Player 06\n33\n#8\nQ\nQA Player 07\n32\n#9\nQ\nQA Player 08\n31\n#10\nQ\nQA Player 09\n30\n#11\nQ\nQA Player 10\n29\n#12\nQ\nQA Player 11\n28\n#13\nQ\nQA Player 12\n27\n#14\nQ\nQA Player 13\n26\n#15\nQ\nQA Player 14\n25\n#16\nQ\nQA Player 15\n24\n#17\nQ\nQA Player 16\n23\n#18\nQ\nQA Player 17\n22\n#19\nQ\nQA Player 18\n21\n#20\nQ\nQA Player 19\n20\nYour place\n#\nNAME\nGOALS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 goals\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · WEEKLY\nhow does the season work?\n1st\nQ\nQA Rival\n34\n2nd\nQ\nQA Player 01\n33\n3rd\nQ\nQA Player 02\n32\n#\nNAME\nASSISTS\n#4\nQ\nQA Player 03\n31\n#5\nQ\nQA Player 04\n30\n#6\nQ\nQA Player 05\n29\n#7\nQ\nQA Player 06\n28\n#8\nQ\nQA Player 07\n27\n#9\nQ\nQA Player 08\n26\n#10\nQ\nQA Player 09\n25\n#11\nQ\nQA Player 10\n24\n#12\nQ\nQA Player 11\n23\n#13\nQ\nQA Player 12\n22\n#14\nQ\nQA Player 13\n21\n#15\nQ\nQA Player 14\n20\n#16\nQ\nQA Player 15\n19\n#17\nQ\nQA Player 16\n18\n#18\nQ\nQA Player 17\n17\n#19\nQ\nQA Player 18\n16\n#20\nQ\nQA Player 19\n15\nYour place\n#\nNAME\nASSISTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 assists\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\n1st\nQ\nQA Rival\n890\n2nd\nQ\nQA Player 01\n880\n👑\n3rd\nQ\nQA Player 02\n870\n#\nNAME\nFINAL POINTS\n#4\nQ\nQA Player 03\n860\n#5\nQ\nQA Player 04\n850\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n840\n#7\nQ\nQA Player 06\n830\n#8\nQ\nQA Player 07\n820\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n810\n#10\nQ\nQA Player 09\n800\n#11\nQ\nQA Player 10\n790\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n780\n#13\nQ\nQA Player 12\n770\n#14\nQ\nQA Player 13\n760\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n750\n#16\nQ\nQA Player 15\n740\n#17\nQ\nQA Player 16\n730\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n720\n#19\nQ\nQA Player 18\n710\n#20\nQ\nQA Player 19\n700\nYour place\n#\nNAME\nFINAL POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n10\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n10 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 10\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · WEEKLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · DAILY\nhow does the season work?\n1st\nQ\nQA Rival\n39\n2nd\nQ\nQA Player 01\n38\n3rd\nQ\nQA Player 02\n37\n#\nNAME\nGOALS\n#4\nQ\nQA Player 03\n36\n#5\nQ\nQA Player 04\n35\n#6\nQ\nQA Player 05\n34\n#7\nQ\nQA Player 06\n33\n#8\nQ\nQA Player 07\n32\n#9\nQ\nQA Player 08\n31\n#10\nQ\nQA Player 09\n30\n#11\nQ\nQA Player 10\n29\n#12\nQ\nQA Player 11\n28\n#13\nQ\nQA Player 12\n27\n#14\nQ\nQA Player 13\n26\n#15\nQ\nQA Player 14\n25\n#16\nQ\nQA Player 15\n24\n#17\nQ\nQA Player 16\n23\n#18\nQ\nQA Player 17\n22\n#19\nQ\nQA Player 18\n21\n#20\nQ\nQA Player 19\n20\nYour place\n#\nNAME\nGOALS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 goals\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · DAILY\nhow does the season work?\n1st\nQ\nQA Rival\n34\n2nd\nQ\nQA Player 01\n33\n3rd\nQ\nQA Player 02\n32\n#\nNAME\nASSISTS\n#4\nQ\nQA Player 03\n31\n#5\nQ\nQA Player 04\n30\n#6\nQ\nQA Player 05\n29\n#7\nQ\nQA Player 06\n28\n#8\nQ\nQA Player 07\n27\n#9\nQ\nQA Player 08\n26\n#10\nQ\nQA Player 09\n25\n#11\nQ\nQA Player 10\n24\n#12\nQ\nQA Player 11\n23\n#13\nQ\nQA Player 12\n22\n#14\nQ\nQA Player 13\n21\n#15\nQ\nQA Player 14\n20\n#16\nQ\nQA Player 15\n19\n#17\nQ\nQA Player 16\n18\n#18\nQ\nQA Player 17\n17\n#19\nQ\nQA Player 18\n16\n#20\nQ\nQA Player 19\n15\nYour place\n#\nNAME\nASSISTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n1\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n1 assists\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 1\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\n1st\nQ\nQA Rival\n890\n2nd\nQ\nQA Player 01\n880\n👑\n3rd\nQ\nQA Player 02\n870\n#\nNAME\nFINAL POINTS\n#4\nQ\nQA Player 03\n860\n#5\nQ\nQA Player 04\n850\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n840\n#7\nQ\nQA Player 06\n830\n#8\nQ\nQA Player 07\n820\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n810\n#10\nQ\nQA Player 09\n800\n#11\nQ\nQA Player 10\n790\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n780\n#13\nQ\nQA Player 12\n770\n#14\nQ\nQA Player 13\n760\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n750\n#16\nQ\nQA Player 15\n740\n#17\nQ\nQA Player 16\n730\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n720\n#19\nQ\nQA Player 18\n710\n#20\nQ\nQA Player 19\n700\nYour place\n#\nNAME\nFINAL POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n10\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n10 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 10\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · DAILY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "daily_challenge_overall_ranking 200",
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · OVERALL\nhow does scoring work?\n1st\nQ\nQA Player 01\n669\n2nd\nQ\nQA Rival\n375\n👑\n3rd\nQ\nQA Player 02\n363\n#\nNAME\nPOINTS\n#4\nQ\nQA Player 03\n357\n#5\nQ\nQA Player 04\n351\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n345\n#7\nQ\nQA Player 06\n339\n#8\nQ\nQA Player 07\n333\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n327\n#10\nQ\nQA Player 09\n321\n#11\nQ\nQA Player 10\n315\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n309\n#13\nQ\nQA Player 12\n303\n#14\nQ\nQA Player 13\n297\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n291\n#16\nQ\nQA Player 15\n285\n#17\nQ\nQA Player 16\n279\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n273\n#19\nQ\nQA Player 18\n267\n#20\nQ\nQA Player 19\n261\nYour place\n#\nNAME\nPOINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · MONTHLY\nhow does scoring work?\n1st\nQ\nQA Player 01\n669\n2nd\nQ\nQA Rival\n375\n👑\n3rd\nQ\nQA Player 02\n363\n#\nNAME\nPOINTS\n#4\nQ\nQA Player 03\n357\n#5\nQ\nQA Player 04\n351\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n345\n#7\nQ\nQA Player 06\n339\n#8\nQ\nQA Player 07\n333\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n327\n#10\nQ\nQA Player 09\n321\n#11\nQ\nQA Player 10\n315\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n309\n#13\nQ\nQA Player 12\n303\n#14\nQ\nQA Player 13\n297\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n291\n#16\nQ\nQA Player 15\n285\n#17\nQ\nQA Player 16\n279\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n273\n#19\nQ\nQA Player 18\n267\n#20\nQ\nQA Player 19\n261\nYour place\n#\nNAME\nPOINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · WEEKLY\nhow does scoring work?\n1st\nQ\nQA Player 01\n669\n2nd\nQ\nQA Rival\n375\n👑\n3rd\nQ\nQA Player 02\n363\n#\nNAME\nPOINTS\n#4\nQ\nQA Player 03\n357\n#5\nQ\nQA Player 04\n351\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n345\n#7\nQ\nQA Player 06\n339\n#8\nQ\nQA Player 07\n333\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n327\n#10\nQ\nQA Player 09\n321\n#11\nQ\nQA Player 10\n315\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n309\n#13\nQ\nQA Player 12\n303\n#14\nQ\nQA Player 13\n297\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n291\n#16\nQ\nQA Player 15\n285\n#17\nQ\nQA Player 16\n279\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n273\n#19\nQ\nQA Player 18\n267\n#20\nQ\nQA Player 19\n261\nYour place\n#\nNAME\nPOINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · DAILY\nhow does scoring work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · OVERALL\nhow does scoring work?\n#\nNAME\nPOINTS\n#1\nCorinthians\n2,154\n#2\nPalmeiras\n2,121\n#3\nFlamengo\n1,833\n#4\nSantos\n1,818\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · MONTHLY\nhow does scoring work?\n#\nNAME\nPOINTS\n#1\nCorinthians\n2,154\n#2\nPalmeiras\n2,121\n#3\nFlamengo\n1,833\n#4\nSantos\n1,818\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · WEEKLY\nhow does scoring work?\n#\nNAME\nPOINTS\n#1\nCorinthians\n2,154\n#2\nPalmeiras\n2,121\n#3\nFlamengo\n1,833\n#4\nSantos\n1,818\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · DAILY\nhow does scoring work?\nNO CLUB HAS SCORED IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "daily-players-overall",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200",
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · OVERALL\nhow does scoring work?\n1st\nQ\nQA Player 01\n669\n2nd\nQ\nQA Rival\n375\n👑\n3rd\nQ\nQA Player 02\n363\n#\nNAME\nPOINTS\n#4\nQ\nQA Player 03\n357\n#5\nQ\nQA Player 04\n351\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n345\n#7\nQ\nQA Player 06\n339\n#8\nQ\nQA Player 07\n333\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n327\n#10\nQ\nQA Player 09\n321\n#11\nQ\nQA Player 10\n315\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n309\n#13\nQ\nQA Player 12\n303\n#14\nQ\nQA Player 13\n297\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n291\n#16\nQ\nQA Player 15\n285\n#17\nQ\nQA Player 16\n279\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n273\n#19\nQ\nQA Player 18\n267\n#20\nQ\nQA Player 19\n261\nYour place\n#\nNAME\nPOINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "daily-players-overall-page2",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · OVERALL\nhow does scoring work?\n#\nNAME\nPOINTS\n#21\n👑\nQ\nQA Player 20\n👑 MEMBER\n255\n#22\nQ\nQA Player 21\n249\n#23\nQ\nQA Player 22\n243\n#24\n👑\nQ\nQA Player 23\n👑 MEMBER\n237\n#25\nQ\nQA Player 24\n231\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 2\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "daily-players-overall-page1-again",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · OVERALL\nhow does scoring work?\n1st\nQ\nQA Player 01\n669\n2nd\nQ\nQA Rival\n375\n👑\n3rd\nQ\nQA Player 02\n363\n#\nNAME\nPOINTS\n#4\nQ\nQA Player 03\n357\n#5\nQ\nQA Player 04\n351\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n345\n#7\nQ\nQA Player 06\n339\n#8\nQ\nQA Player 07\n333\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n327\n#10\nQ\nQA Player 09\n321\n#11\nQ\nQA Player 10\n315\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n309\n#13\nQ\nQA Player 12\n303\n#14\nQ\nQA Player 13\n297\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n291\n#16\nQ\nQA Player 15\n285\n#17\nQ\nQA Player 16\n279\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n273\n#19\nQ\nQA Player 18\n267\n#20\nQ\nQA Player 19\n261\nYour place\n#\nNAME\nPOINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n51\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n51 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n#26 · 51\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "player-from-ranking",
+   "url": "/u/qa2309-p01",
+   "rpc": [
+    "multiplayer_public_profile_by_user_key 200",
+    "club_profile 200",
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "COPY LINK\nQA\nCOACH\nQA PLAYER 01\n@qa2309-p01\nLiving football across every era.\n#2\nRANKING POSITION\n1160\nPOINTS\n2\nTITLES\n3/20\nCOMPETITIONS\n7\nROOMS\nPASSPORT · LEVEL 3\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n0\nNo medals yet.\nCONNECTION\nADD FRIEND\nBlock\nFIRST MATCH AGAINST QA PLAYER 01.",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "multi-season-current",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_passport_status 200",
+    "daily_challenge_overall_ranking 200",
+    "multiplayer_pass_status 200",
+    "multiplayer_my_leagues 200",
+    "multiplayer_current_season_window 200",
+    "multiplayer_series_table 200",
+    "multiplayer_goals_ranking 200",
+    "multiplayer_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nMULTIPLAYER · SEASON\nhow does the season work?\n1st\nQ\nQA Rival\n1,180\n2nd\nQ\nQA Player 01\n1,160\n👑\n3rd\nQ\nQA Player 02\n1,140\n#\nNAME\nSEASON POINTS\n#4\nQ\nQA Player 03\n1,120\n#5\nQ\nQA Player 04\n1,100\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n1,080\n#7\nQ\nQA Player 06\n1,060\n#8\nQ\nQA Player 07\n1,040\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n1,020\n#10\nQ\nQA Player 09\n1,000\n#11\nQ\nQA Player 10\n980\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n960\n#13\nQ\nQA Player 12\n940\n#14\nQ\nQA Player 13\n920\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n900\n#16\nQ\nQA Player 15\n880\n#17\nQ\nQA Player 16\n860\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n840\n#19\nQ\nQA Player 18\n820\n#20\nQ\nQA Player 19\n800\nYour place\n#\nNAME\nSEASON POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n55\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n55 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 55\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "multi-season-current-page2",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nMULTIPLAYER · SEASON\nhow does the season work?\n#\nNAME\nSEASON POINTS\n#21\n👑\nQ\nQA Player 20\n👑 MEMBER\n780\n#22\nQ\nQA Player 21\n760\n#23\nQ\nQA Player 22\n740\n#24\n👑\nQ\nQA Player 23\n👑 MEMBER\n720\n#25\nQ\nQA Player 24\n700\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n55\n← previous\npage 2\nnext →\nYOUR PLACE\n#26\n55 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 55\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "multi-season-current-page1-again",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nMULTIPLAYER · SEASON\nhow does the season work?\n1st\nQ\nQA Rival\n1,180\n2nd\nQ\nQA Player 01\n1,160\n👑\n3rd\nQ\nQA Player 02\n1,140\n#\nNAME\nSEASON POINTS\n#4\nQ\nQA Player 03\n1,120\n#5\nQ\nQA Player 04\n1,100\n#6\n👑\nQ\nQA Player 05\n👑 MEMBER\n1,080\n#7\nQ\nQA Player 06\n1,060\n#8\nQ\nQA Player 07\n1,040\n#9\n👑\nQ\nQA Player 08\n👑 MEMBER\n1,020\n#10\nQ\nQA Player 09\n1,000\n#11\nQ\nQA Player 10\n980\n#12\n👑\nQ\nQA Player 11\n👑 MEMBER\n960\n#13\nQ\nQA Player 12\n940\n#14\nQ\nQA Player 13\n920\n#15\n👑\nQ\nQA Player 14\n👑 MEMBER\n900\n#16\nQ\nQA Player 15\n880\n#17\nQ\nQA Player 16\n860\n#18\n👑\nQ\nQA Player 17\n👑 MEMBER\n840\n#19\nQ\nQA Player 18\n820\n#20\nQ\nQA Player 19\n800\nYour place\n#\nNAME\nSEASON POINTS\n#26\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n55\n← previous\npage 1\nnext →\nYOUR PLACE\n#26\n55 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#26 · 55\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "multi-season-closed",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_previous_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nSEASON CLOSED ON NOV 29.\nMULTIPLAYER · SEASON · CLOSED\nhow does the season work?\n👑\n1st\nQ\nQA Player 01\n2,000\n⚽\n2nd\nQ\nQA Player 02\n1,963\n3rd\nQ\nQA Player 03\n1,926\n#\nNAME\nSEASON POINTS\n#4\n👑\nQ\nQA Player 04\n👑 MEMBER\n1,889\n#5\nQ\nQA Player 05\n1,852\n#6\nQ\nQA Player 06\n1,815\n#7\n👑\nQ\nQA Player 07\n👑 MEMBER\n1,778\n#8\nQ\nQA Player 08\n1,741\n#9\nQ\nQA Player 09\n1,704\n#10\n👑\nQ\nQA Player 10\n👑 MEMBER\n1,667\n#11\nQ\nQA Player 11\n1,630\n#12\nQ\nQA Player 12\n1,593\n#13\n👑\nQ\nQA Player 13\n👑 MEMBER\n1,556\n#14\nQ\nQA Player 14\n1,519\n#15\nQ\nQA Player 15\n1,482\n#16\n👑\nQ\nQA Player 16\n👑 MEMBER\n1,445\n#17\nQ\nQA Player 17\n1,408\n#18\nQ\nQA Player 18\n1,371\n#19\n👑\nQ\nQA Player 19\n👑 MEMBER\n1,334\n#20\nQ\nQA Player 20\n1,297\nYour place\n#\nNAME\nSEASON POINTS\n#33\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n120\n← previous\npage 1\nnext →\nYOUR PLACE\n#33\n120 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#33 · 120\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "multi-season-closed-page2",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_previous_season_ranking 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nSEASON CLOSED ON NOV 29.\nMULTIPLAYER · SEASON · CLOSED\nhow does the season work?\n#\nNAME\nSEASON POINTS\n#33\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n120\n← previous\npage 2\nnext →\nYOUR PLACE\n#33\n120 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#33 · 120\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "multi-season-closed-page1-again",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_previous_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nSEASON CLOSED ON NOV 29.\nMULTIPLAYER · SEASON · CLOSED\nhow does the season work?\n👑\n1st\nQ\nQA Player 01\n2,000\n⚽\n2nd\nQ\nQA Player 02\n1,963\n3rd\nQ\nQA Player 03\n1,926\n#\nNAME\nSEASON POINTS\n#4\n👑\nQ\nQA Player 04\n👑 MEMBER\n1,889\n#5\nQ\nQA Player 05\n1,852\n#6\nQ\nQA Player 06\n1,815\n#7\n👑\nQ\nQA Player 07\n👑 MEMBER\n1,778\n#8\nQ\nQA Player 08\n1,741\n#9\nQ\nQA Player 09\n1,704\n#10\n👑\nQ\nQA Player 10\n👑 MEMBER\n1,667\n#11\nQ\nQA Player 11\n1,630\n#12\nQ\nQA Player 12\n1,593\n#13\n👑\nQ\nQA Player 13\n👑 MEMBER\n1,556\n#14\nQ\nQA Player 14\n1,519\n#15\nQ\nQA Player 15\n1,482\n#16\n👑\nQ\nQA Player 16\n👑 MEMBER\n1,445\n#17\nQ\nQA Player 17\n1,408\n#18\nQ\nQA Player 18\n1,371\n#19\n👑\nQ\nQA Player 19\n👑 MEMBER\n1,334\n#20\nQ\nQA Player 20\n1,297\nYour place\n#\nNAME\nSEASON POINTS\n#33\n👑\nQ\nQA Me\nYOU\n💠 PATRON\n120\n← previous\npage 1\nnext →\nYOUR PLACE\n#33\n120 pts\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n#33 · 120\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

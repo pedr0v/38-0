@@ -1,0 +1,29 @@
+{
+ "variant": "main",
+ "shell": "web",
+ "scenario": "malformed-daily-list",
+ "fixtureHits": 3,
+ "marks": [
+  {
+   "step": "daily-landing",
+   "url": "/?play=world-cup",
+   "rpc": [
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "membership_my_gifts 200",
+    "daily_duel_result 200",
+    "daily_duel_result 200",
+    "daily_challenge_attempts_used 200",
+    "claim_account_notice 200"
+   ],
+   "text": "Skip to content\n38–0\nPLAY\nCAREER\nMULTI\nPASSPORT\nPROFILE\nALERTS\n1\nQ\nQA Me\nPATRON\nPLAY\nSUNDAY, DECEMBER 20, 2026 · EDITION NO. 188\n1,400+ SQUADS · 1916–2026\nTODAY\nDAILY CHALLENGE #188\nnew in 18:29:30\nDIDI × JOSEF MASOPUST\nSame draw for everyone\nClassic World Cup · Armchair boss · 3-5-2 · Balanced · ⭐ Stars · 📖 Encyclopedia\nM\nT\nW\nT\nF\nS\nS\n0 DAYS\nPLAY THE CHALLENGE\n→\n★ 2 attempts today\nTODAY'S TOP 3\nNo one is ranked yet.\nFull leaderboard →\nExtra challenge #187\nPremier League\nFull leaderboard and how it works\nChallenge archive\nplay the past Challenges, no ranking\nPATRON\nWITH FRIENDS\nSee rooms\n▶\nPlay now\nOne queue: the server picks the competition.\nCREATE ROOM\nI HAVE A CODE\nNEW CAMPAIGN\nPICK THE COMPETITION\nBRASILEIRÃO\n2026 or Classic · 3 formats\nLIBERTADORES\nthe greatest champions of the Americas\nCOPA SUDAMERICANA\nNEW\n32 clubs, groups + play-off\nPREMIER LEAGUE\nEnglish league, home and away\nBUNDESLIGA\nNEW\nGerman league, 18 clubs\nSERIE A\nNEW\nItalian league, 20 clubs\nLIGUE 1\nNEW\nFrench league, 18 clubs\nMLS\nNEW\nNorth American league, 30 clubs and play-offs\nLIGA MX\nNEW\nMexican league, 18 clubs and play-offs\nARGENTINE LEAGUE\nNEW\nArgentine league, 30 clubs in two zones\nWORLD CUP\nClassic or 2026\nCOPA DO BRASIL\nknockout, 2026 format\nFA CUP\nthe oldest cup in the world\nCHAMPIONS LEAGUE\n36 clubs, league phase\nCOPA AMÉRICA\n16 teams, four groups + knockouts\nCLUB WORLD CUP\n32 clubs, eight groups + knockouts\nUEFA EURO\n24 teams, six groups + knockouts\nBRAZILIAN SEASON\nleague + cups in one save\nENGLISH SEASON\nleague + cups in one save\nClassic World Cup\n4-3-3 · Armchair boss · Classic\nOptions\nROLL THE DRAFT\n→\nFree draft (practice)\nbuild any team, no draw\nPATRON\nHow to play\nCompetitions and formats\nHistoric squads\nFAQ\nBrasileirão Draft\nWorld Cup Draft\nPremier League Draft\nCopa do Brasil Draft\nFA Cup Draft\nFootball draft game\nMultiplayer football game\nAbout · Privacy · Terms · Contact · @jogue38zero · Discord",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

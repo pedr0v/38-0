@@ -1,0 +1,46 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "malformed-leagues-list",
+ "fixtureHits": 3,
+ "marks": [
+  {
+   "step": "leagues-landing",
+   "url": "/ligas",
+   "rpc": [
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "multiplayer_my_leagues 200"
+   ],
+   "text": "ROOMS\nLEAGUES\nNEW\nARENA\nRANKING\nYOUR LEAGUES\nMy leagues\nYou have no league yet.\nCreate a league or join with a friend’s code.\nYou are in 0 of 10 possible leagues.\nCREATE LEAGUE\n0 OF 3 OPEN\nCREATE LEAGUE →\nUp to 100 people. You get a link to send to the group.\nJOIN BY CODE\nPaste the 8-letter code or the invite link.\nJOIN",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "league-page",
+   "url": "/liga/ABCDEFGH",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_league_public 200",
+    "multiplayer_league_standings 200"
+   ],
+   "text": "LEAGUE NOT FOUND\nCheck the invite link with the player who called you.\nSEE MY LEAGUES →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

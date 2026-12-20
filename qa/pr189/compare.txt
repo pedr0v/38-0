@@ -1,0 +1,1567 @@
+## daily-home web: steps=1 fixtureHits main=0 pr=0 diffs=0 pr_pageerrors=[] official=0
+## daily-home webapp: steps=1 fixtureHits main=0 pr=0 diffs=0 pr_pageerrors=[] official=0
+## leagues web: steps=8 fixtureHits main=0 pr=0 diffs=6 pr_pageerrors=[] official=0
+  [after-create] text:
+    -QA LEAGUE MAIN WEB
+    +QA LEAGUE PR WEB
+    -H6ZFB2F9
+    +FP26VEGV
+  [my-leagues-one] text:
+    -QA LEAGUE MAIN WEB
+    -H6ZFB2F9
+    +QA LEAGUE PR WEB
+    +FP26VEGV
+  [league-owner-view] text:
+    -QA LEAGUE MAIN WEB
+    +QA LEAGUE PR WEB
+    -H6ZFB2F9
+    +FP26VEGV
+  [league/CURRENT] text:
+    -QA LEAGUE MAIN WEB
+    +QA LEAGUE PR WEB
+    -H6ZFB2F9
+    +FP26VEGV
+  [league/CLOSED] text:
+    -QA LEAGUE MAIN WEB
+    +QA LEAGUE PR WEB
+    -H6ZFB2F9
+    +FP26VEGV
+  [league-visitor] text:
+    -QA LEAGUE MAIN WEB
+    +QA LEAGUE PR WEB
+    -H6ZFB2F9
+    +FP26VEGV
+## leagues webapp: steps=8 fixtureHits main=0 pr=0 diffs=6 pr_pageerrors=[] official=0
+  [after-create] text:
+    -QA LEAGUE MAIN WEBAPP
+    +QA LEAGUE PR WEBAPP
+    -Q62425SR
+    +QZQKA2SW
+  [my-leagues-one] text:
+    -QA LEAGUE MAIN WEBAPP
+    -Q62425SR
+    +QA LEAGUE PR WEBAPP
+    +QZQKA2SW
+  [league-owner-view] text:
+    -QA LEAGUE MAIN WEBAPP
+    +QA LEAGUE PR WEBAPP
+    -Q62425SR
+    +QZQKA2SW
+  [league/CURRENT] text:
+    -QA LEAGUE MAIN WEBAPP
+    +QA LEAGUE PR WEBAPP
+    -Q62425SR
+    +QZQKA2SW
+  [league/CLOSED] text:
+    -QA LEAGUE MAIN WEBAPP
+    +QA LEAGUE PR WEBAPP
+    -Q62425SR
+    +QZQKA2SW
+  [league-visitor] text:
+    -QA LEAGUE MAIN WEBAPP
+    +QA LEAGUE PR WEBAPP
+    -Q62425SR
+    +QZQKA2SW
+## malformed-daily-list web: steps=1 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-daily-list webapp: steps=1 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-daily-object web: steps=1 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-daily-object webapp: steps=1 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-daily-string web: steps=1 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-daily-string webapp: steps=1 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-leagues-list web: steps=2 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-leagues-list webapp: steps=2 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-leagues-object web: steps=2 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-leagues-object webapp: steps=2 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-leagues-string web: steps=2 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-leagues-string webapp: steps=2 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-medals-list web: steps=2 fixtureHits main=2 pr=2 diffs=2 pr_pageerrors=[] official=0
+  [medals-screen] rpc main=['daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200'] pr=['club_profile 200', 'daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200', 'patron_season_frame_window 200']
+  [medals-screen] text:
+    -COULD NOT LOAD PROFILE
+    -Try again in a moment.
+    -TRY AGAIN
+    +← BACK
+    +38zero.com.br/multi/user/qa2309-me
+    +VIEW AS VISITOR
+    +LIVE PREVIEW
+    +▶ TEST ENTRANCE
+    +1 · IN THE ROOM CARD
+    +👑
+    +QA
+    +QA Me
+    +COACH
+    +✓ READY
+    +QA Me
+    +—
+    +2 · IN THE BROADCAST
+    +● CLUB STADIUM
+    +QA
+    +QA ME
+    +2 × 1
+    +OPPONENT
+    +Example score · no gameplay effect
+    +3 · PUBLIC PROFILE
+    +👑
+    +QA
+    +COACH
+    +QA ME
+    +@qa2309-me
+    +QA 2309 bio <v> <s>app
+    +RANK
+    +#26
+    +POINTS
+    +55
+    +TITLES
+    +0
+    +ROOMS
+    +5
+    +CUSTOMIZE
+    +💠 PATRONO
+    +IDENTITY
+    +FREE
+    +Nick
+    +Club name
+    +Profile link
+    +Bio · 21/160
+    +FAVORITE CLUB
+    +REMOVE CLUB
+    +FRAME
+    +Your style on cards, rankings and your profile.
+    +EARNED AND MEMBER
+    +QA
+    +No frame
+    +👑
+    +QA
+    +Member
+    +⚽
+    +QA
+    +Multiplayer medal
+    +PATRON
+    +✦
+    +QA
+    +Royal Aurora
+    +≈
+    +QA
+    +Deep Tide
+    +◈
+    +QA
+    +Neon Prism
+    +✸
+    +QA
+    +Living Ember
+    +❖
+    +QA
+    +Golden Turf
+    +◉
+    +QA
+    +Silver Eclipse
+    +PATRON · SEASON 7
+    +7
+    +QA
+    +Garnet Stripes
+    +PATRON
+    +7
+    +QA
+    +Aquamarine Sash
+    +PATRON
+    +7
+    +QA
+    +Coral Hoops
+    +PATRON
+    +They reach your account as a Patron this season.
+    +CREST AND COLORS
+    +PATRONO
+    +Your crest appears in rooms, scoreboards and your profile.
+    +Initials
+    +QA
+    +Shield
+    +QA
+    +Round
+    +QA
+    +Diam
+## malformed-medals-list webapp: steps=2 fixtureHits main=2 pr=2 diffs=2 pr_pageerrors=[] official=0
+  [medals-screen] rpc main=['daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200'] pr=['club_profile 200', 'daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200', 'patron_season_frame_window 200']
+  [medals-screen] text:
+    -COULD NOT LOAD PROFILE
+    -Try again in a moment.
+    -TRY AGAIN
+    +← BACK
+    +VIEW AS VISITOR
+    +👑
+    +QA
+    +QA Me
+    +COACH
+    +✓ READY
+    +QA Me
+    +—
+    +● CLUB STADIUM
+    +QA
+    +QA ME
+    +2 × 1
+    +OPPONENT
+    +CUSTOMIZE
+    +💠 PATRONO
+    +Identity
+    +Frame
+    +Crest
+    +Kit
+    +Stadium
+    +Theme
+    +Title
+    +Entrance
+    +Medal
+    +IDENTITY
+    +FREE
+    +Nick
+    +Club name
+    +Profile link
+    +Bio · 21/160
+    +FAVORITE CLUB
+    +REMOVE CLUB
+    +FRAME
+    +Your style on cards, rankings and your profile.
+    +EARNED AND MEMBER
+    +QA
+    +No frame
+    +👑
+    +QA
+    +Member
+    +⚽
+    +QA
+    +Multiplayer medal
+    +PATRON
+    +✦
+    +QA
+    +Royal Aurora
+    +≈
+    +QA
+    +Deep Tide
+    +◈
+    +QA
+    +Neon Prism
+    +✸
+    +QA
+    +Living Ember
+    +❖
+    +QA
+    +Golden Turf
+    +◉
+    +QA
+    +Silver Eclipse
+    +PATRON · SEASON 7
+    +7
+    +QA
+    +Garnet Stripes
+    +PATRON
+    +7
+    +QA
+    +Aquamarine Sash
+    +PATRON
+    +7
+    +QA
+    +Coral Hoops
+    +PATRON
+    +They reach your account as a Patron this season.
+    +CREST AND COLORS
+    +PATRONO
+    +Your crest appears in rooms, scoreboards and your profile.
+    +Initials
+    +QA
+    +Shield
+    +QA
+    +Round
+    +QA
+    +Diamond
+    +QA
+    +Pennant
+    +PRIMARY COLOR
+    +SECONDARY COLOR
+    +KIT
+    +PATRON
+    +Shows on your public profile and your room card, next to your crest.
+    +Plain
+    +Stripes
+    +Hoops
+    +Sash
+    +Halves
+    +Sleeves
+    +SHIRT COLOR
+
+## malformed-medals-object web: steps=2 fixtureHits main=2 pr=2 diffs=2 pr_pageerrors=[] official=0
+  [medals-screen] rpc main=['daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200'] pr=['club_profile 200', 'daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200', 'patron_season_frame_window 200']
+  [medals-screen] text:
+    -COULD NOT LOAD PROFILE
+    -Try again in a moment.
+    -TRY AGAIN
+    +← BACK
+    +38zero.com.br/multi/user/qa2309-me
+    +VIEW AS VISITOR
+    +LIVE PREVIEW
+    +▶ TEST ENTRANCE
+    +1 · IN THE ROOM CARD
+    +👑
+    +QA
+    +QA Me
+    +COACH
+    +✓ READY
+    +QA Me
+    +—
+    +2 · IN THE BROADCAST
+    +● CLUB STADIUM
+    +QA
+    +QA ME
+    +2 × 1
+    +OPPONENT
+    +Example score · no gameplay effect
+    +3 · PUBLIC PROFILE
+    +👑
+    +QA
+    +COACH
+    +QA ME
+    +@qa2309-me
+    +QA 2309 bio <v> <s>app
+    +RANK
+    +#26
+    +POINTS
+    +55
+    +TITLES
+    +0
+    +ROOMS
+    +5
+    +CUSTOMIZE
+    +💠 PATRONO
+    +IDENTITY
+    +FREE
+    +Nick
+    +Club name
+    +Profile link
+    +Bio · 21/160
+    +FAVORITE CLUB
+    +REMOVE CLUB
+    +FRAME
+    +Your style on cards, rankings and your profile.
+    +EARNED AND MEMBER
+    +QA
+    +No frame
+    +👑
+    +QA
+    +Member
+    +PATRON
+    +✦
+    +QA
+    +Royal Aurora
+    +≈
+    +QA
+    +Deep Tide
+    +◈
+    +QA
+    +Neon Prism
+    +✸
+    +QA
+    +Living Ember
+    +❖
+    +QA
+    +Golden Turf
+    +◉
+    +QA
+    +Silver Eclipse
+    +PATRON · SEASON 7
+    +7
+    +QA
+    +Garnet Stripes
+    +PATRON
+    +7
+    +QA
+    +Aquamarine Sash
+    +PATRON
+    +7
+    +QA
+    +Coral Hoops
+    +PATRON
+    +They reach your account as a Patron this season.
+    +CREST AND COLORS
+    +PATRONO
+    +Your crest appears in rooms, scoreboards and your profile.
+    +Initials
+    +QA
+    +Shield
+    +QA
+    +Round
+    +QA
+    +Diamond
+    +QA
+    +Pennant
+    +PRIMARY 
+## malformed-medals-object webapp: steps=2 fixtureHits main=2 pr=2 diffs=2 pr_pageerrors=[] official=0
+  [medals-screen] rpc main=['daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200'] pr=['club_profile 200', 'daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200', 'patron_season_frame_window 200']
+  [medals-screen] text:
+    -COULD NOT LOAD PROFILE
+    -Try again in a moment.
+    -TRY AGAIN
+    +← BACK
+    +VIEW AS VISITOR
+    +👑
+    +QA
+    +QA Me
+    +COACH
+    +✓ READY
+    +QA Me
+    +—
+    +● CLUB STADIUM
+    +QA
+    +QA ME
+    +2 × 1
+    +OPPONENT
+    +CUSTOMIZE
+    +💠 PATRONO
+    +Identity
+    +Frame
+    +Crest
+    +Kit
+    +Stadium
+    +Theme
+    +Title
+    +Entrance
+    +Medal
+    +IDENTITY
+    +FREE
+    +Nick
+    +Club name
+    +Profile link
+    +Bio · 21/160
+    +FAVORITE CLUB
+    +REMOVE CLUB
+    +FRAME
+    +Your style on cards, rankings and your profile.
+    +EARNED AND MEMBER
+    +QA
+    +No frame
+    +👑
+    +QA
+    +Member
+    +PATRON
+    +✦
+    +QA
+    +Royal Aurora
+    +≈
+    +QA
+    +Deep Tide
+    +◈
+    +QA
+    +Neon Prism
+    +✸
+    +QA
+    +Living Ember
+    +❖
+    +QA
+    +Golden Turf
+    +◉
+    +QA
+    +Silver Eclipse
+    +PATRON · SEASON 7
+    +7
+    +QA
+    +Garnet Stripes
+    +PATRON
+    +7
+    +QA
+    +Aquamarine Sash
+    +PATRON
+    +7
+    +QA
+    +Coral Hoops
+    +PATRON
+    +They reach your account as a Patron this season.
+    +CREST AND COLORS
+    +PATRONO
+    +Your crest appears in rooms, scoreboards and your profile.
+    +Initials
+    +QA
+    +Shield
+    +QA
+    +Round
+    +QA
+    +Diamond
+    +QA
+    +Pennant
+    +PRIMARY COLOR
+    +SECONDARY COLOR
+    +KIT
+    +PATRON
+    +Shows on your public profile and your room card, next to your crest.
+    +Plain
+    +Stripes
+    +Hoops
+    +Sash
+    +Halves
+    +Sleeves
+    +SHIRT COLOR
+    +PATTERN COLOR
+    +STADIUM
+    +P
+## malformed-medals-string web: steps=2 fixtureHits main=2 pr=2 diffs=2 pr_pageerrors=[] official=0
+  [medals-screen] rpc main=['daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200'] pr=['club_profile 200', 'daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200', 'patron_season_frame_window 200']
+  [medals-screen] text:
+    -COULD NOT LOAD PROFILE
+    -Try again in a moment.
+    -TRY AGAIN
+    +← BACK
+    +38zero.com.br/multi/user/qa2309-me
+    +VIEW AS VISITOR
+    +LIVE PREVIEW
+    +▶ TEST ENTRANCE
+    +1 · IN THE ROOM CARD
+    +👑
+    +QA
+    +QA Me
+    +COACH
+    +✓ READY
+    +QA Me
+    +—
+    +2 · IN THE BROADCAST
+    +● CLUB STADIUM
+    +QA
+    +QA ME
+    +2 × 1
+    +OPPONENT
+    +Example score · no gameplay effect
+    +3 · PUBLIC PROFILE
+    +👑
+    +QA
+    +COACH
+    +QA ME
+    +@qa2309-me
+    +QA 2309 bio <v> <s>app
+    +RANK
+    +#26
+    +POINTS
+    +55
+    +TITLES
+    +0
+    +ROOMS
+    +5
+    +CUSTOMIZE
+    +💠 PATRONO
+    +IDENTITY
+    +FREE
+    +Nick
+    +Club name
+    +Profile link
+    +Bio · 21/160
+    +FAVORITE CLUB
+    +REMOVE CLUB
+    +FRAME
+    +Your style on cards, rankings and your profile.
+    +EARNED AND MEMBER
+    +QA
+    +No frame
+    +👑
+    +QA
+    +Member
+    +PATRON
+    +✦
+    +QA
+    +Royal Aurora
+    +≈
+    +QA
+    +Deep Tide
+    +◈
+    +QA
+    +Neon Prism
+    +✸
+    +QA
+    +Living Ember
+    +❖
+    +QA
+    +Golden Turf
+    +◉
+    +QA
+    +Silver Eclipse
+    +PATRON · SEASON 7
+    +7
+    +QA
+    +Garnet Stripes
+    +PATRON
+    +7
+    +QA
+    +Aquamarine Sash
+    +PATRON
+    +7
+    +QA
+    +Coral Hoops
+    +PATRON
+    +They reach your account as a Patron this season.
+    +CREST AND COLORS
+    +PATRONO
+    +Your crest appears in rooms, scoreboards and your profile.
+    +Initials
+    +QA
+    +Shield
+    +QA
+    +Round
+    +QA
+    +Diamond
+    +QA
+    +Pennant
+    +PRIMARY 
+## malformed-medals-string webapp: steps=2 fixtureHits main=2 pr=2 diffs=2 pr_pageerrors=[] official=0
+  [medals-screen] rpc main=['daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200'] pr=['club_profile 200', 'daily_home_snapshot 200', 'friend_presence_heartbeat 204', 'league_invites_list 200', 'membership_my_gifts 200', 'multiplayer_my_medals 200', 'multiplayer_my_medals 200', 'multiplayer_my_public_profile 200', 'multiplayer_public_profile 200', 'multiplayer_series_table 200', 'patron_season_frame_window 200']
+  [medals-screen] text:
+    -COULD NOT LOAD PROFILE
+    -Try again in a moment.
+    -TRY AGAIN
+    +← BACK
+    +VIEW AS VISITOR
+    +👑
+    +QA
+    +QA Me
+    +COACH
+    +✓ READY
+    +QA Me
+    +—
+    +● CLUB STADIUM
+    +QA
+    +QA ME
+    +2 × 1
+    +OPPONENT
+    +CUSTOMIZE
+    +💠 PATRONO
+    +Identity
+    +Frame
+    +Crest
+    +Kit
+    +Stadium
+    +Theme
+    +Title
+    +Entrance
+    +Medal
+    +IDENTITY
+    +FREE
+    +Nick
+    +Club name
+    +Profile link
+    +Bio · 21/160
+    +FAVORITE CLUB
+    +REMOVE CLUB
+    +FRAME
+    +Your style on cards, rankings and your profile.
+    +EARNED AND MEMBER
+    +QA
+    +No frame
+    +👑
+    +QA
+    +Member
+    +PATRON
+    +✦
+    +QA
+    +Royal Aurora
+    +≈
+    +QA
+    +Deep Tide
+    +◈
+    +QA
+    +Neon Prism
+    +✸
+    +QA
+    +Living Ember
+    +❖
+    +QA
+    +Golden Turf
+    +◉
+    +QA
+    +Silver Eclipse
+    +PATRON · SEASON 7
+    +7
+    +QA
+    +Garnet Stripes
+    +PATRON
+    +7
+    +QA
+    +Aquamarine Sash
+    +PATRON
+    +7
+    +QA
+    +Coral Hoops
+    +PATRON
+    +They reach your account as a Patron this season.
+    +CREST AND COLORS
+    +PATRONO
+    +Your crest appears in rooms, scoreboards and your profile.
+    +Initials
+    +QA
+    +Shield
+    +QA
+    +Round
+    +QA
+    +Diamond
+    +QA
+    +Pennant
+    +PRIMARY COLOR
+    +SECONDARY COLOR
+    +KIT
+    +PATRON
+    +Shows on your public profile and your room card, next to your crest.
+    +Plain
+    +Stripes
+    +Hoops
+    +Sash
+    +Halves
+    +Sleeves
+    +SHIRT COLOR
+    +PATTERN COLOR
+    +STADIUM
+    +P
+## malformed-passport-list web: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [passport-landing] text:
+    +0 OF 60 STAMPS
+    -Play multiplayer →
+    -Passport unavailable right now.
+    -TRY AGAIN
+    +N · E · ★
+    +BLANK PASSPORT
+    +Every multiplayer room you finish stamps the competition: Normal, Encyclopedia and Stars.
+    +PLAY A ROOM
+    +01 · FOR THE SEAL
+    +WORLD CUP · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +02 · FOR THE SEAL
+    +WORLD CUP · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +03 · FOR THE SEAL
+    +BRASILEIRÃO · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +04 · FOR THE SEAL
+    +BRASILEIRÃO · MATA-MATA
+    +N
+    +E
+    +★
+    +not played yet
+    +05 · FOR THE SEAL
+    +COPA DO BRASIL
+    +N
+    +E
+    +★
+    +not played yet
+    +06 · FOR THE SEAL
+    +BRASILEIRÃO · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +07 · FOR THE SEAL
+    +PREMIER LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +08
+    +BUNDESLIGA
+    +N
+    +E
+    +★
+    +not played yet
+    +09
+    +SERIE A
+    +N
+    +E
+    +★
+    +not played yet
+    +10
+    +LIGUE 1
+    +N
+    +E
+    +★
+    +not played yet
+    +11
+    +LIGA MX
+    +N
+    +E
+    +★
+    +not played yet
+    +12
+    +ARGENTINE LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +13
+    +MLS
+    +N
+    +E
+    +★
+    +not played yet
+    +14 · FOR THE SEAL
+    +CHAMPIONS LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +15 · FOR THE SEAL
+    +COPA LIBERTADORES
+    +N
+    +E
+    +★
+    +not played yet
+    +16 · FOR THE SEAL
+    +UEFA EURO
+    +N
+    +E
+    +★
+    +not played yet
+    +17 · FOR 
+## malformed-passport-list webapp: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [passport-landing] text:
+    -Play multiplayer →
+    -Passport unavailable right now.
+    -TRY AGAIN
+    +N · E · ★
+    +BLANK PASSPORT
+    +Every multiplayer room you finish stamps the competition: Normal, Encyclopedia and Stars.
+    +PLAY A ROOM
+    +0 OF 60 STAMPS
+    +01 · FOR THE SEAL
+    +WORLD CUP · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +02 · FOR THE SEAL
+    +WORLD CUP · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +03 · FOR THE SEAL
+    +BRASILEIRÃO · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +04 · FOR THE SEAL
+    +BRASILEIRÃO · MATA-MATA
+    +N
+    +E
+    +★
+    +not played yet
+    +05 · FOR THE SEAL
+    +COPA DO BRASIL
+    +N
+    +E
+    +★
+    +not played yet
+    +06 · FOR THE SEAL
+    +BRASILEIRÃO · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +07 · FOR THE SEAL
+    +PREMIER LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +08
+    +BUNDESLIGA
+    +N
+    +E
+    +★
+    +not played yet
+    +09
+    +SERIE A
+    +N
+    +E
+    +★
+    +not played yet
+    +10
+    +LIGUE 1
+    +N
+    +E
+    +★
+    +not played yet
+    +11
+    +LIGA MX
+    +N
+    +E
+    +★
+    +not played yet
+    +12
+    +ARGENTINE LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +13
+    +MLS
+    +N
+    +E
+    +★
+    +not played yet
+    +14 · FOR THE SEAL
+    +CHAMPIONS LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +15 · FOR THE SEAL
+    +COPA LIBERTADORES
+    +N
+    +E
+    +★
+    +not played yet
+    +16 · FOR THE SEAL
+    +UEFA EURO
+    +N
+    +E
+    +★
+    +not played yet
+    +17 · FOR 
+## malformed-passport-object web: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [passport-landing] text:
+    +0 OF 60 STAMPS
+    -Play multiplayer →
+    -Passport unavailable right now.
+    -TRY AGAIN
+    +N · E · ★
+    +BLANK PASSPORT
+    +Every multiplayer room you finish stamps the competition: Normal, Encyclopedia and Stars.
+    +PLAY A ROOM
+    +01 · FOR THE SEAL
+    +WORLD CUP · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +02 · FOR THE SEAL
+    +WORLD CUP · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +03 · FOR THE SEAL
+    +BRASILEIRÃO · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +04 · FOR THE SEAL
+    +BRASILEIRÃO · MATA-MATA
+    +N
+    +E
+    +★
+    +not played yet
+    +05 · FOR THE SEAL
+    +COPA DO BRASIL
+    +N
+    +E
+    +★
+    +not played yet
+    +06 · FOR THE SEAL
+    +BRASILEIRÃO · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +07 · FOR THE SEAL
+    +PREMIER LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +08
+    +BUNDESLIGA
+    +N
+    +E
+    +★
+    +not played yet
+    +09
+    +SERIE A
+    +N
+    +E
+    +★
+    +not played yet
+    +10
+    +LIGUE 1
+    +N
+    +E
+    +★
+    +not played yet
+    +11
+    +LIGA MX
+    +N
+    +E
+    +★
+    +not played yet
+    +12
+    +ARGENTINE LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +13
+    +MLS
+    +N
+    +E
+    +★
+    +not played yet
+    +14 · FOR THE SEAL
+    +CHAMPIONS LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +15 · FOR THE SEAL
+    +COPA LIBERTADORES
+    +N
+    +E
+    +★
+    +not played yet
+    +16 · FOR THE SEAL
+    +UEFA EURO
+    +N
+    +E
+    +★
+    +not played yet
+    +17 · FOR 
+## malformed-passport-object webapp: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [passport-landing] text:
+    -Play multiplayer →
+    -Passport unavailable right now.
+    -TRY AGAIN
+    +N · E · ★
+    +BLANK PASSPORT
+    +Every multiplayer room you finish stamps the competition: Normal, Encyclopedia and Stars.
+    +PLAY A ROOM
+    +0 OF 60 STAMPS
+    +01 · FOR THE SEAL
+    +WORLD CUP · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +02 · FOR THE SEAL
+    +WORLD CUP · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +03 · FOR THE SEAL
+    +BRASILEIRÃO · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +04 · FOR THE SEAL
+    +BRASILEIRÃO · MATA-MATA
+    +N
+    +E
+    +★
+    +not played yet
+    +05 · FOR THE SEAL
+    +COPA DO BRASIL
+    +N
+    +E
+    +★
+    +not played yet
+    +06 · FOR THE SEAL
+    +BRASILEIRÃO · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +07 · FOR THE SEAL
+    +PREMIER LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +08
+    +BUNDESLIGA
+    +N
+    +E
+    +★
+    +not played yet
+    +09
+    +SERIE A
+    +N
+    +E
+    +★
+    +not played yet
+    +10
+    +LIGUE 1
+    +N
+    +E
+    +★
+    +not played yet
+    +11
+    +LIGA MX
+    +N
+    +E
+    +★
+    +not played yet
+    +12
+    +ARGENTINE LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +13
+    +MLS
+    +N
+    +E
+    +★
+    +not played yet
+    +14 · FOR THE SEAL
+    +CHAMPIONS LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +15 · FOR THE SEAL
+    +COPA LIBERTADORES
+    +N
+    +E
+    +★
+    +not played yet
+    +16 · FOR THE SEAL
+    +UEFA EURO
+    +N
+    +E
+    +★
+    +not played yet
+    +17 · FOR 
+## malformed-passport-string web: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [passport-landing] text:
+    +0 OF 60 STAMPS
+    -Play multiplayer →
+    -Passport unavailable right now.
+    -TRY AGAIN
+    +N · E · ★
+    +BLANK PASSPORT
+    +Every multiplayer room you finish stamps the competition: Normal, Encyclopedia and Stars.
+    +PLAY A ROOM
+    +01 · FOR THE SEAL
+    +WORLD CUP · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +02 · FOR THE SEAL
+    +WORLD CUP · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +03 · FOR THE SEAL
+    +BRASILEIRÃO · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +04 · FOR THE SEAL
+    +BRASILEIRÃO · MATA-MATA
+    +N
+    +E
+    +★
+    +not played yet
+    +05 · FOR THE SEAL
+    +COPA DO BRASIL
+    +N
+    +E
+    +★
+    +not played yet
+    +06 · FOR THE SEAL
+    +BRASILEIRÃO · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +07 · FOR THE SEAL
+    +PREMIER LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +08
+    +BUNDESLIGA
+    +N
+    +E
+    +★
+    +not played yet
+    +09
+    +SERIE A
+    +N
+    +E
+    +★
+    +not played yet
+    +10
+    +LIGUE 1
+    +N
+    +E
+    +★
+    +not played yet
+    +11
+    +LIGA MX
+    +N
+    +E
+    +★
+    +not played yet
+    +12
+    +ARGENTINE LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +13
+    +MLS
+    +N
+    +E
+    +★
+    +not played yet
+    +14 · FOR THE SEAL
+    +CHAMPIONS LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +15 · FOR THE SEAL
+    +COPA LIBERTADORES
+    +N
+    +E
+    +★
+    +not played yet
+    +16 · FOR THE SEAL
+    +UEFA EURO
+    +N
+    +E
+    +★
+    +not played yet
+    +17 · FOR 
+## malformed-passport-string webapp: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [passport-landing] text:
+    -Play multiplayer →
+    -Passport unavailable right now.
+    -TRY AGAIN
+    +N · E · ★
+    +BLANK PASSPORT
+    +Every multiplayer room you finish stamps the competition: Normal, Encyclopedia and Stars.
+    +PLAY A ROOM
+    +0 OF 60 STAMPS
+    +01 · FOR THE SEAL
+    +WORLD CUP · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +02 · FOR THE SEAL
+    +WORLD CUP · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +03 · FOR THE SEAL
+    +BRASILEIRÃO · CLASSIC
+    +N
+    +E
+    +★
+    +not played yet
+    +04 · FOR THE SEAL
+    +BRASILEIRÃO · MATA-MATA
+    +N
+    +E
+    +★
+    +not played yet
+    +05 · FOR THE SEAL
+    +COPA DO BRASIL
+    +N
+    +E
+    +★
+    +not played yet
+    +06 · FOR THE SEAL
+    +BRASILEIRÃO · 2026
+    +N
+    +E
+    +★
+    +not played yet
+    +07 · FOR THE SEAL
+    +PREMIER LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +08
+    +BUNDESLIGA
+    +N
+    +E
+    +★
+    +not played yet
+    +09
+    +SERIE A
+    +N
+    +E
+    +★
+    +not played yet
+    +10
+    +LIGUE 1
+    +N
+    +E
+    +★
+    +not played yet
+    +11
+    +LIGA MX
+    +N
+    +E
+    +★
+    +not played yet
+    +12
+    +ARGENTINE LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +13
+    +MLS
+    +N
+    +E
+    +★
+    +not played yet
+    +14 · FOR THE SEAL
+    +CHAMPIONS LEAGUE
+    +N
+    +E
+    +★
+    +not played yet
+    +15 · FOR THE SEAL
+    +COPA LIBERTADORES
+    +N
+    +E
+    +★
+    +not played yet
+    +16 · FOR THE SEAL
+    +UEFA EURO
+    +N
+    +E
+    +★
+    +not played yet
+    +17 · FOR 
+## malformed-profile-list web: steps=3 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-profile-list webapp: steps=3 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-profile-object web: steps=3 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-profile-object webapp: steps=3 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-profile-string web: steps=3 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-profile-string webapp: steps=3 fixtureHits main=3 pr=3 diffs=0 pr_pageerrors=[] official=0
+## malformed-ranking-list web: steps=9 fixtureHits main=41 pr=6 diffs=5 pr_pageerrors=[] official=0
+  steps main=['ranking-landing', 'tab/SEASON · ROOMS MUL/Season/Current', 'tab/SEASON · ROOMS MUL/Season/Closed', 'tab/SEASON · ROOMS MUL/Divisions', 'tab/SEASON · ROOMS MUL/Arena of the Day', 'tab/SEASON · ROOMS MUL/Weekend League', 'tab/SEASON · ROOMS MUL/Head-to-head/Overall', 'tab/SEASON · ROOMS MUL/Head-to-head/Monthly', 'tab/SEASON · ROOMS MUL/Head-to-head/Weekly', 'tab/SEASON · ROOMS MUL/Head-to-head/Daily', 'tab/SEASON · ROOMS MUL/Stats/Overall', 'tab/SEASON · ROOMS MUL/Stats/Overall/Stat=assists', 'tab/SEASON · ROOMS MUL/Stats/Overall/Stat=points', 'tab/SEASON · ROOMS MUL/Stats/Overall/Stat=competition', 'tab/SEASON · ROOMS MUL/Stats/Monthly', 'tab/SEASON · ROOMS MUL/Stats/Monthly/Stat=assists', 'tab/SEASON · ROOMS MUL/Stats/Monthly/Stat=points', 'tab/SEASON · ROOMS MUL/Stats/Monthly/Stat=competition', 'tab/SEASON · ROOMS MUL/Stats/Weekly', 'tab/SEASON · ROOMS MUL/Stats/Weekly/Stat=assists', 'tab/SEASON · ROOMS MUL/Stats/Weekly/Stat=points', 'tab/SEASON · ROOMS MUL/Stats/Weekly/Stat=competition', 'tab/SEASON · ROOMS MUL/Stats/Daily', 'tab/SEASON · ROOMS MUL/Stats/Daily/Stat=assists', 'tab/SEASON · ROOMS MUL/Stats/Daily/Stat=points', 'tab/SEASON · ROOMS MUL/Stats/Daily/Stat=competition', 'tab/MAIN + EXTRA DAILY/Players/Overall', 'tab/MAIN + EXTRA DAILY/Players/Monthly', 'tab/MAIN + EXTRA DAILY/Players/Weekly', 'tab/MAIN + EXTRA DAILY/Players/Daily', 'tab/MAIN + EXTRA DAILY/Clubs/Overall', 'tab/MAIN + EXTRA DAILY/Clubs/Monthly', 'tab/MAIN + EXTRA DAILY/Clubs/Weekly', 'tab/MAIN + EXTRA DAILY/Clubs/Daily'] pr=['ranking-landing', 'tab/SEASON · ROOMS MUL/Season/Current', 'tab/SEASON · ROOMS MUL/Season/Closed', 'tab/SEASON · ROOMS MUL/Divisions', 'tab/SEASON · ROOMS MUL/Arena of the Day', 'tab/SEASON · ROOMS MUL/Weekend League', 'tab/SEASON · ROOMS MUL/Head-to-head', 'tab/SEASON · ROOMS MUL/Stats', 'tab/MAIN + EXTRA DAILY']
+  [ranking-landing] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+    +GD —
+  [tab/SEASON · ROOMS MUL/Season/Current] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+    +COMPETITIONS —/20
+  [tab/SEASON · ROOMS MUL/Season/Closed] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+    +COMPETITIONS —/20
+  [tab/SEASON · ROOMS MUL/Arena of the Day] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+    +STARS —
+## malformed-ranking-list webapp: steps=9 fixtureHits main=41 pr=6 diffs=5 pr_pageerrors=[] official=0
+  steps main=['ranking-landing', 'tab/MULTIPLAYER/Season/Current', 'tab/MULTIPLAYER/Season/Closed', 'tab/MULTIPLAYER/Divisions', 'tab/MULTIPLAYER/Arena of the Day', 'tab/MULTIPLAYER/Weekend League', 'tab/MULTIPLAYER/Head-to-head/Overall', 'tab/MULTIPLAYER/Head-to-head/Monthly', 'tab/MULTIPLAYER/Head-to-head/Weekly', 'tab/MULTIPLAYER/Head-to-head/Daily', 'tab/MULTIPLAYER/Stats/Overall', 'tab/MULTIPLAYER/Stats/Overall/Stat=assists', 'tab/MULTIPLAYER/Stats/Overall/Stat=points', 'tab/MULTIPLAYER/Stats/Overall/Stat=competition', 'tab/MULTIPLAYER/Stats/Monthly', 'tab/MULTIPLAYER/Stats/Monthly/Stat=assists', 'tab/MULTIPLAYER/Stats/Monthly/Stat=points', 'tab/MULTIPLAYER/Stats/Monthly/Stat=competition', 'tab/MULTIPLAYER/Stats/Weekly', 'tab/MULTIPLAYER/Stats/Weekly/Stat=assists', 'tab/MULTIPLAYER/Stats/Weekly/Stat=points', 'tab/MULTIPLAYER/Stats/Weekly/Stat=competition', 'tab/MULTIPLAYER/Stats/Daily', 'tab/MULTIPLAYER/Stats/Daily/Stat=assists', 'tab/MULTIPLAYER/Stats/Daily/Stat=points', 'tab/MULTIPLAYER/Stats/Daily/Stat=competition', 'tab/DAILY CHALLENGE/Players/Overall', 'tab/DAILY CHALLENGE/Players/Monthly', 'tab/DAILY CHALLENGE/Players/Weekly', 'tab/DAILY CHALLENGE/Players/Daily', 'tab/DAILY CHALLENGE/Clubs/Overall', 'tab/DAILY CHALLENGE/Clubs/Monthly', 'tab/DAILY CHALLENGE/Clubs/Weekly', 'tab/DAILY CHALLENGE/Clubs/Daily'] pr=['ranking-landing', 'tab/MULTIPLAYER/Season/Current', 'tab/MULTIPLAYER/Season/Closed', 'tab/MULTIPLAYER/Divisions', 'tab/MULTIPLAYER/Arena of the Day', 'tab/MULTIPLAYER/Weekend League', 'tab/MULTIPLAYER/Head-to-head', 'tab/MULTIPLAYER/Stats', 'tab/DAILY CHALLENGE']
+  [ranking-landing] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+  [tab/MULTIPLAYER/Season/Current] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+  [tab/MULTIPLAYER/Season/Closed] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+  [tab/MULTIPLAYER/Arena of the Day] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +R
+    +Row with nulls
+    +—
+## malformed-ranking-object web: steps=34 fixtureHits main=41 pr=41 diffs=0 pr_pageerrors=[] official=0
+## malformed-ranking-object webapp: steps=34 fixtureHits main=41 pr=41 diffs=0 pr_pageerrors=[] official=0
+## malformed-ranking-string web: steps=34 fixtureHits main=41 pr=41 diffs=0 pr_pageerrors=[] official=0
+## malformed-ranking-string webapp: steps=34 fixtureHits main=41 pr=41 diffs=0 pr_pageerrors=[] official=0
+## passport web: steps=1 fixtureHits main=0 pr=0 diffs=0 pr_pageerrors=[] official=0
+## passport webapp: steps=3 fixtureHits main=0 pr=0 diffs=0 pr_pageerrors=[] official=0
+## probe-h2h-nullsonly web: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [board] console main=['error: Failed to load resource: net::ERR_CONNECTION_REFUSED', "error: TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://N.N.N.N:N/assets/careerRoute-GGSlOhVN.js:", "error: [N-N] app crashed before render TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://N.N.N.N:N"] pr=['error: Failed to load resource: net::ERR_CONNECTION_REFUSED', "error: TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://N.N.N.N:N/assets/careerRoute-BmXgVRNZ.js:", "error: [N-N] app crashed before render TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://N.N.N.N:N"]
+## probe-h2h-nullsonly webapp: missing main=False pr=False
+## probe-h2h-prependnull web: steps=1 fixtureHits main=2 pr=2 diffs=1 pr_pageerrors=[] official=0
+  [board] text:
+    -HEAD-TO-HEAD UNAVAILABLE RIGHT NOW.
+    +CHOOSE A PLAYER
+    +QA Rival · 3 matchups
+    +RECORD AGAINST QA RIVAL
+    +MATCHES WINS DRAWS LOSSES GOALS
+    +3 1 1 1 3–5
+## probe-h2h-prependnull webapp: missing main=False pr=False
+## probe-season-nullsonly web: steps=1 fixtureHits main=1 pr=1 diffs=0 pr_pageerrors=[] official=0
+## probe-season-nullsonly webapp: missing main=False pr=False
+## probe-season-prependnull web: steps=1 fixtureHits main=1 pr=1 diffs=1 pr_pageerrors=[] official=0
+  [board] text:
+    -LEADERBOARD UNAVAILABLE RIGHT NOW.
+    +1st
+    +Q
+    +QA Rival
+    +Lv 2 ★
+    +1,180
+    +COMPETITIONS 2/20
+    +2nd
+    +Q
+    +QA Player 01
+    +Lv 3
+    +1,160
+    +COMPETITIONS 3/20
+    +👑
+    +3rd
+    +Q
+    +QA Player 02
+    +👑 MEMBER
+    +Lv 4
+    +1,140
+    +COMPETITIONS 4/20
+    +# NAME SEASON POINTS COMPETITIONS ROOMS PLAYED
+    +#4 
+    +Q
+    +QA Player 03
+    +Lv 5
+    + 1,120 1/20 9
+    +#5 
+    +Q
+    +QA Player 04
+    +Lv 1
+    + 1,100 2/20 10
+    +#6 
+    +👑
+    +Q
+    +QA Player 05
+    +👑 MEMBER
+    +Lv 2
+    + 1,080 3/20 11
+    +#7 
+    +Q
+    +QA Player 06
+    +Lv 3
+    + 1,060 4/20 12
+    +#8 
+    +Q
+    +QA Player 07
+    +Lv 4
+    + 1,040 1/20 13
+    +#9 
+    +👑
+    +Q
+    +QA Player 08
+    +👑 MEMBER
+    +Lv 5
+    + 1,020 2/20 14
+    +#10 
+    +Q
+    +QA Player 09
+    +Lv 1
+    + 1,000 3/20 15
+    +#11 
+    +Q
+    +QA Player 10
+    +Lv 2
+    + 980 4/20 16
+    +#12 
+    +👑
+    +Q
+    +QA Player 11
+    +👑 MEMBER
+    +Lv 3
+    + 960 1/20 17
+    +#13 
+    +Q
+    +QA Player 12
+    +Lv 4
+    + 940 2/20 18
+    +#14 
+    +Q
+    +QA Player 13
+    +Lv 5
+    + 920 3/20 19
+    +#15 
+    +👑
+    +Q
+    +QA Player 14
+    +👑 MEMBER
+    +Lv 1
+    + 900 4/20 20
+    +#16 
+    +Q
+    +QA Player 15
+    +Lv 2
+    + 880 1/20 21
+    +#17 
+    +Q
+    +QA Player 16
+    +Lv 3
+    + 860 2/20 22
+    +#18 
+    +👑
+    +Q
+    +QA Player 17
+    +👑 MEMBER
+    +Lv 4
+    + 840 3/20 23
+    +#19 
+    +Q
+    +QA Player 18
+    +Lv 5
+    + 820 4/20 24
+    +#20 
+    +Q
+    +QA Player 19
+    
+## probe-season-prependnull webapp: missing main=False pr=False
+## profile web: steps=14 fixtureHits main=0 pr=0 diffs=1 pr_pageerrors=[] official=0
+  [bio-and-theme] text:
+    -Bio · 20/160
+    +Bio · 18/160
+## profile webapp: steps=14 fixtureHits main=0 pr=0 diffs=1 pr_pageerrors=[] official=0
+  [bio-and-theme] text:
+    -Bio · 23/160
+    +Bio · 21/160
+## ranking web: steps=44 fixtureHits main=4 pr=4 diffs=0 pr_pageerrors=[] official=0
+## ranking webapp: steps=44 fixtureHits main=4 pr=4 diffs=0 pr_pageerrors=[] official=0
+TOTAL DIFFS 45

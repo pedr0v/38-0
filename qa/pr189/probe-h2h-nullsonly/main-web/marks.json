@@ -1,0 +1,35 @@
+{
+ "variant": "main",
+ "shell": "web",
+ "scenario": "probe-h2h-nullsonly",
+ "fixtureHits": 1,
+ "marks": [
+  {
+   "step": "board",
+   "url": "/ranking",
+   "rpc": [
+    "friend_presence_heartbeat 204",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "membership_my_gifts 200",
+    "multiplayer_passport_status 200",
+    "daily_challenge_overall_ranking 200",
+    "multiplayer_pass_status 200",
+    "multiplayer_my_leagues 200",
+    "multiplayer_current_season_window 200",
+    "multiplayer_series_table 200",
+    "multiplayer_season_ranking 200",
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "FAILED TO LOAD THE GAME\nRefresh the page. If it continues, clear your browser cache and try again.\nTechnical details\nRELOAD",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57311/assets/careerRoute-GGSlOhV8.js:1:827)\n    at http://127.0.0.1:57311/assets/Ranking-4EMXX8-3.js:1:32521\n    at Array.map (<anonymous>",
+    "error: [38-0] app crashed before render TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57311/assets/careerRoute-GGSlOhV8.js:1:827)\n    at http://127.0.0.1:57311/assets/Ranking-4EMXX8-3.js:1:32"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

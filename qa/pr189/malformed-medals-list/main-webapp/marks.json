@@ -1,0 +1,51 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "malformed-medals-list",
+ "fixtureHits": 2,
+ "marks": [
+  {
+   "step": "medals-landing",
+   "url": "/multi/profile",
+   "rpc": [
+    "league_invites_list 200",
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_series_table 200",
+    "multiplayer_my_public_profile 200",
+    "club_profile 200"
+   ],
+   "text": "PROFILE\n👑\nQA\nQA ME\n@qa2309-me\nPATRON\n0\nTITLES\n0\nROOMS\n0\nDAY STREAK\n@\nMy account\nme@qa2309.example.com\n★\nFrames and medals\nMember frame\nT\nTrophies\n0 titles · 0 campaigns\nA\nFriends\n★\n38-0 Patron\nMy subscription\nAPP\nTheme\nDay\nNight\nLanguage\nPT\nEN\nES\nHELP\nHow to play\nCompetitions and formats\nHistoric squads\nFAQ\nAbout\nPrivacy\nTerms\nContact\n@jogue38zero\nDiscord\nSign out\nDelete account\n38-0 · a fan game · players and clubs named belong to their owners",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "medals-screen",
+   "url": "/multi/user/qa2309-me",
+   "rpc": [
+    "league_invites_list 200",
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_my_public_profile 200",
+    "multiplayer_my_medals 200",
+    "multiplayer_public_profile 200",
+    "multiplayer_my_medals 200",
+    "multiplayer_series_table 200"
+   ],
+   "text": "COULD NOT LOAD PROFILE\nTry again in a moment.\nTRY AGAIN",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

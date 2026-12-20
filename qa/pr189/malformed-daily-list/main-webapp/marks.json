@@ -1,0 +1,29 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "malformed-daily-list",
+ "fixtureHits": 3,
+ "marks": [
+  {
+   "step": "daily-landing",
+   "url": "/?play=world-cup",
+   "rpc": [
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "league_invites_list 200",
+    "claim_account_notice 200",
+    "daily_duel_result 200",
+    "daily_duel_result 200",
+    "daily_challenge_attempts_used 200"
+   ],
+   "text": "38–0\n1\n38–0\nPLAY\nSUNDAY · DEC 20, 2026\nEDITION NO. 188\nTODAY\nDAILY CHALLENGE #188\nnew in 18:16:18\nDIDI × JOSEF MASOPUST\nNo one is ranked yet.\nM\nT\nW\nT\nF\nS\nS\n0 DAYS\nPLAY THE CHALLENGE\n→\n★ 2 attempts today\nExtra challenge #187\nPremier League\nTop 3, leaderboard and how it works\nClassic World Cup · Armchair boss · 3-5-2 · Balanced · ⭐ Stars · 📖 Encyclopedia\nChallenge archive\nplay the past Challenges, no ranking\nPATRON\nWITH FRIENDS\nSee rooms\n▶\nPlay now\nOne queue: the server picks the competition.\nCREATE ROOM\nI HAVE A CODE\nNEW CAMPAIGN\nBrasileirão\nLibertadores\nCopa Sudamericana\nNEW\nPremier League\nBundesliga\nNEW\nSerie A\nNEW\nLigue 1\nNEW\nMLS\nNEW\nLiga MX\nNEW\nArgentine League\nNEW\nWorld Cup\nCopa do Brasil\nFA Cup\nChampions League\nCopa América\nClub World Cup\nUEFA Euro\nBrazilian Season\nEnglish Season\nClassic World Cup\n4-3-3 · Armchair boss · Classic\nOptions\nROLL THE DRAFT\n→\nFree draft (practice)\nbuild any team, no draw\nPATRON\nGuides and game modes\nPLAY\nCAREER\nMULTI\nPASSPORT\nPROFILE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

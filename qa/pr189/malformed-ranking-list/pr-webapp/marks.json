@@ -1,0 +1,141 @@
+{
+ "variant": "pr",
+ "shell": "webapp",
+ "scenario": "malformed-ranking-list",
+ "fixtureHits": 6,
+ "marks": [
+  {
+   "step": "ranking-landing",
+   "url": "/ranking",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "daily_challenge_overall_ranking 200",
+    "multiplayer_passport_status 200",
+    "multiplayer_my_leagues 200",
+    "multiplayer_pass_status 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · MONTHLY\nhow does scoring work?\n1st\nR\nRow with nulls\n—\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Season/Current",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_season_ranking 200",
+    "multiplayer_current_season_window 200",
+    "multiplayer_series_table 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nMULTIPLAYER · SEASON\nhow does the season work?\n1st\nR\nRow with nulls\n—\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Season/Closed",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_previous_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nSEASON CLOSED.\nMULTIPLAYER · SEASON · CLOSED\nhow does the season work?\n1st\nR\nRow with nulls\n—\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Divisions",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSEASON 7\nDIVISIONS\nUNTIL 12/20\nTHE SEASON 7 DIVISIONS COME OUT RIGHT AFTER SEASON 6 CLOSES.\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Arena of the Day",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_daily_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\n⚡ Arena #137\nWorld Cup · Classic · 4-3-2-1 · daily best adds to the fortnight · 3 attempts, 5 for members\nWindows: 9:00–10:00 · 12:00–13:00 · 17:00–18:00 · 20:00–21:00 (Brasília time)\nMULTIPLAYER · ARENA OF THE DAY\nhow are points calculated?\n1st\nR\nRow with nulls\n—\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Weekend League",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "RANKING\nWEEKEND LEAGUE · OVERALL CHAMPION\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nWEEKEND LEAGUE\nLIVE RANKING · CUMULATIVE POINTS\nTIES: TITLES, FEWER GAMES, EARLIEST RESULT, THEN ACCOUNT ID.\nNO SCORING RESULTS YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\n#2 in QA League pr webapp\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "FAILED TO LOAD THE GAME\nRefresh the page. If it continues, clear your browser cache and try again.\nTechnical details\nRELOAD",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57312/assets/careerRoute-BmXgVR3Z.js:1:827)\n    at http://127.0.0.1:57312/assets/Ranking-Y2ng_jN-.js:1:32521\n    at Array.map (<anonymous>",
+    "error: [38-0] app crashed before render TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57312/assets/careerRoute-BmXgVR3Z.js:1:827)\n    at http://127.0.0.1:57312/assets/Ranking-Y2ng_jN-.js:1:32"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "FAILED TO LOAD THE GAME\nRefresh the page. If it continues, clear your browser cache and try again.\nTechnical details\nRELOAD",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57312/assets/careerRoute-BmXgVR3Z.js:1:827)\n    at http://127.0.0.1:57312/assets/Ranking-Y2ng_jN-.js:1:32521\n    at Array.map (<anonymous>",
+    "error: [38-0] app crashed before render TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57312/assets/careerRoute-BmXgVR3Z.js:1:827)\n    at http://127.0.0.1:57312/assets/Ranking-Y2ng_jN-.js:1:32"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "FAILED TO LOAD THE GAME\nRefresh the page. If it continues, clear your browser cache and try again.\nTechnical details\nRELOAD",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57312/assets/careerRoute-BmXgVR3Z.js:1:827)\n    at http://127.0.0.1:57312/assets/Ranking-Y2ng_jN-.js:1:32521\n    at Array.map (<anonymous>",
+    "error: [38-0] app crashed before render TypeError: Cannot read properties of undefined (reading 'toLocaleString')\n    at ee (http://127.0.0.1:57312/assets/careerRoute-BmXgVR3Z.js:1:827)\n    at http://127.0.0.1:57312/assets/Ranking-Y2ng_jN-.js:1:32"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

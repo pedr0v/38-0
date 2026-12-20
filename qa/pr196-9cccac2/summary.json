@@ -1,0 +1,896 @@
+{
+ "bad-badnum-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-badnum-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-badtypes-main-web": {
+  "error": "Error: no account entry",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57441/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://127.0.0.1:57441/assets/index-CCFeAA",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57441/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://12"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "benefitsInvalid": null,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-badtypes-main-webapp": {
+  "error": "Error: no account entry",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57441/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127.0.0.1:57441/assets/ProfileHub-wS",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57441/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "benefitsInvalid": null,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-badtypes-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-badtypes-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-ok-main-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-ok-main-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-ok-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-ok-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-past-main-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-past-main-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-past-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ },
+ "bad-past-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "benefitsInvalid": [],
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "A-after-nav",
+    "member": false,
+    "hasA": true,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true,
+    "failure": false,
+    "invalid": []
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false,
+    "failure": false,
+    "invalid": []
+   }
+  ]
+ }
+}

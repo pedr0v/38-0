@@ -212,11 +212,6 @@
       "count": 1
     }
   },
-  "src/dailyLeaderboard.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 4
-    }
-  },
   "src/data/catalogAdmission.ts": {
     "local/import-boundary": {
       "count": 1
@@ -369,25 +364,9 @@
       "count": 1
     }
   },
-  "src/multiplayerLeagues.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 5
-    }
-  },
   "src/multiplayerLive.ts": {
     "prefer-const": {
       "count": 2
-    }
-  },
-  "src/multiplayerMedals.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 5
-    },
-    "@typescript-eslint/no-unsafe-call": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 1
     }
   },
   "src/multiplayerPass.ts": {
@@ -398,11 +377,6 @@
   "src/multiplayerPresentation.ts": {
     "local/import-boundary": {
       "count": 2
-    }
-  },
-  "src/multiplayerProfile.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 4
     }
   },
   "src/multiplayerSeries.ts": {
@@ -421,11 +395,6 @@
     },
     "@typescript-eslint/no-unsafe-member-access": {
       "count": 2
-    }
-  },
-  "src/overallRanking.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 10
     }
   },
   "src/patronGift.ts": {

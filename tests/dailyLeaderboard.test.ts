@@ -1056,3 +1056,37 @@ describe('daily leaderboard submission', () => {
     expect(pendingDailySubmissions('user-1')).toEqual([])
   })
 })
+
+describe('daily RPC bodies are read as unknown', () => {
+  it('counts attempts only from a numeric body', async () => {
+    for (const data of [null, undefined, '2', {}, [1], true]) {
+      const rpc = vi.fn(async () => ({ data, error: null }))
+      mockedGetSupabase.mockResolvedValue({ rpc } as never)
+      await expect(fetchDailyAttemptsUsed('2026-07-01:wc'), String(data)).resolves.toBeNull()
+    }
+  })
+
+  it('reads a missing duel body as no rows and any other malformed body as an invalid response', async () => {
+    const empty = vi.fn(async () => ({ data: null, error: null }))
+    mockedGetSupabase.mockResolvedValue({ rpc: empty } as never)
+    await expect(fetchDailyDuelResult(20_640)).resolves.toEqual({ ok: true, rows: [] })
+
+    for (const [offset, data] of [{}, 'oops', 42, [null], [{ side: 'C' }]].entries()) {
+      const rpc = vi.fn(async () => ({ data, error: null }))
+      mockedGetSupabase.mockResolvedValue({ rpc } as never)
+      await expect(fetchDailyDuelResult(20_641 + offset), JSON.stringify(data)).resolves.toEqual({
+        ok: false, rows: [], error: 'invalid-response',
+      })
+    }
+  })
+
+  it('reports a failed submit for a body that is not an object', async () => {
+    for (const data of [null, undefined, 'ok', 42, true]) {
+      const invoke = vi.fn(async () => ({ data, error: null }))
+      mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+      await expect(submitDailyChallengeScore(submission()), String(data)).resolves.toEqual({
+        ok: false, error: 'daily-submit-failed',
+      })
+    }
+  })
+})

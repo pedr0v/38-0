@@ -458,7 +458,7 @@ describe('the surfaces that ask the launch rules', () => {
     expect(lobby).toContain('LOBBY_COMPETITION_KEYS.filter(multiplayerCompetitionIsLive).map((key) => {')
     expect(lobby.match(/&& multiplayerCompetitionIsLive\(item\.room\.competition\)\)/g)).toHaveLength(2)
     expect(lobby).toContain("if (!multiplayerCompetitionIsLive(competition)) return 'worldcup'")
-    expect(read('src/overallRanking.ts')).toContain('.filter((row) => leagueIsLive(row.family))')
+    expect(read('src/overallRanking.ts')).toContain('pages.filter((row) => leagueIsLive(row.family))')
     // Array.filter passes the index as the second argument, which leagueIsLive would read as the clock.
     for (const file of ['src/screens/Multiplayer.tsx', 'src/multiplayerPassport.ts', 'src/overallRanking.ts', 'src/soloCompetitions.ts', 'src/entitlements.ts']) {
       expect(read(file), file).not.toMatch(/\.(filter|map|some|every|find)\(leagueIsLive\)/)

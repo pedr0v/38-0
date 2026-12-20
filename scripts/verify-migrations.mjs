@@ -563,6 +563,7 @@ try {
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/chat-message-author.sql'), 'Chat message author test')
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/account-deletion-chat.sql'), 'Account deletion chat test')
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/name-reset-h2h-slug.sql'), 'Name reset head-to-head and slug test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/profile-slug-insert-collision.sql'), 'Profile slug insert collision test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/league-ranks-cache.sql'), 'League ranks cache test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/multiplayer-incident.sql'), 'Multiplayer incident regression')
   runSqlFile(containerName, resolve(root, 'supabase/tests/multiplayer-quick-play.sql'), '"Jogar agora" entries test')

@@ -970,3 +970,76 @@ describe('the final paper of a practice run', () => {
     expect(renderPaper(finishedSeason('title').season, rng, {}, { onUpsell }).container.querySelector('.title-win-upsell')).toBeTruthy()
   })
 })
+
+// What the end of a campaign starts, against a parent that re-renders the final paper with new
+// callbacks, a new config object or a new name: each runs once per campaign.
+describe('the work the end of a campaign starts', () => {
+  const settle = () => act(async () => { await new Promise((done) => setTimeout(done, 30)) })
+  const viewer = (userId: string | null): AuthValue => ({
+    ready: true, paidResolved: true, userId, email: 'player@test.local', isRegistered: userId !== null, displayName: 'Player',
+    paid: false, patron: false, cloudEnabled: false,
+  } as AuthValue)
+
+  function paper(season: SeasonState, rng: Rng, options: { userId?: string | null; teamName?: string; storageScope?: string } = {}) {
+    const config = paperConfig(season, { teamName: options.teamName ?? 'TEST XI' })
+    return createElement(AuthCtx.Provider, { value: viewer(options.userId ?? null) }, createElement(Season, {
+      season,
+      config,
+      picks: [] as PickedPlayer[],
+      teamName: config.teamName,
+      encyclopedia: false,
+      rng,
+      storageScope: options.storageScope,
+      onChange: () => {},
+      onHome: () => {},
+      onRematch: () => {},
+    }))
+  }
+
+  beforeEach(() => { localStorage.clear() })
+
+  it('draws the card and asks for the short link once, however often the paper re-renders', async () => {
+    const { season, rng } = finishedSeason('title')
+    const view = render(paper(season, rng))
+    await waitFor(() => expect(shareHarness.createShortLink).toHaveBeenCalledTimes(1))
+    // Drawn at the end, and again once the short link exists.
+    await waitFor(() => expect(shareHarness.buildHeadlineCard).toHaveBeenCalledTimes(2))
+    view.rerender(paper(season, rng))
+    view.rerender(paper(season, rng))
+    await settle()
+    expect(shareHarness.createShortLink).toHaveBeenCalledTimes(1)
+    expect(shareHarness.buildHeadlineCard).toHaveBeenCalledTimes(2)
+  })
+
+  it('asks for a new short link when the challenge it carries changes, and not again for the same one', async () => {
+    const { season, rng } = finishedSeason('title')
+    const view = render(paper(season, rng, { teamName: 'First XI' }))
+    await waitFor(() => expect(shareHarness.createShortLink).toHaveBeenCalledTimes(1))
+    const tokenOf = (call: number) => (shareHarness.createShortLink.mock.calls[call][1] as { token: string }).token
+
+    // The same campaign under another team name is another challenge: it needs a link of its own.
+    view.rerender(paper(season, rng, { teamName: 'Second XI' }))
+    await waitFor(() => expect(shareHarness.createShortLink).toHaveBeenCalledTimes(2))
+    expect(tokenOf(1)).not.toBe(tokenOf(0))
+    view.rerender(paper(season, rng, { teamName: 'Second XI' }))
+    await settle()
+    expect(shareHarness.createShortLink).toHaveBeenCalledTimes(2)
+  })
+
+  it('saves the record once its account is known, with the name of that moment', async () => {
+    const { season, rng } = finishedSeason('title')
+    // The campaign belongs to an account the screen does not know yet: nothing is saved.
+    const view = render(paper(season, rng, { storageScope: 'user-1' }))
+    await settle()
+    expect(loadRecords('user-1')).toHaveLength(0)
+
+    view.rerender(paper(season, rng, { storageScope: 'user-1', userId: 'user-1' }))
+    await settle()
+    expect(loadRecords('user-1').map((record) => record.teamName)).toEqual(['TEST XI'])
+
+    view.rerender(paper(season, rng, { storageScope: 'user-1', userId: 'user-1', teamName: 'Outro nome' }))
+    view.rerender(paper(season, rng, { storageScope: 'user-1', userId: 'user-1', teamName: 'Mais um' }))
+    await settle()
+    expect(loadRecords('user-1').map((record) => record.teamName)).toEqual(['TEST XI'])
+  })
+})

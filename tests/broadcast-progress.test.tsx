@@ -153,3 +153,77 @@ it('falls back to the radio clock when a renderer stops acknowledging a goal', (
   view.unmount()
   vi.useRealTimers()
 })
+
+it('starts again from the starting point only for a new resetKey', () => {
+  const ticker = (resetKey: string, initialClock: number) => (
+    <MatchBroadcastTicker resetKey={resetKey} initialClock={initialClock} paused speed="normal" matchEnd={90}
+      holdMsAtMinute={() => 0}>
+      {(progress) => <output>{progress.clock}</output>}
+    </MatchBroadcastTicker>
+  )
+  const view = render(ticker('first', 10))
+  expect(screen.getByRole('status').textContent).toBe('10')
+  // A new starting point alone does not move a running broadcast.
+  view.rerender(ticker('first', 30))
+  expect(screen.getByRole('status').textContent).toBe('10')
+  view.rerender(ticker('second', 30))
+  expect(screen.getByRole('status').textContent).toBe('30')
+  view.unmount()
+})
+
+it('reports the progress when the clock moves, not on every render of the ticker', () => {
+  vi.useFakeTimers()
+  try {
+    const onProgress = vi.fn()
+    const ticker = (paused: boolean, label: string) => (
+      <MatchBroadcastTicker resetKey="match" initialClock={20} paused={paused} speed="normal" matchEnd={90}
+        holdMsAtMinute={() => 0} onProgress={onProgress}>
+        {(progress) => <output>{label} {progress.clock}</output>}
+      </MatchBroadcastTicker>
+    )
+    const view = render(ticker(true, 'a'))
+    expect(onProgress.mock.calls).toEqual([[{ clock: 20, kicksShown: 0, complete: false }]])
+    view.rerender(ticker(true, 'b'))
+    view.rerender(ticker(true, 'c'))
+    expect(onProgress).toHaveBeenCalledTimes(1)
+    view.rerender(ticker(false, 'c'))
+    act(() => { vi.advanceTimersByTime(240) })
+    expect(onProgress.mock.calls).toEqual([
+      [{ clock: 20, kicksShown: 0, complete: false }],
+      [{ clock: 21, kicksShown: 0, complete: false }],
+    ])
+    view.unmount()
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('reports to a new listener at once, and each penalty shown, though the clock and completion hold still', () => {
+  vi.useFakeTimers()
+  try {
+    const first = vi.fn()
+    const second = vi.fn()
+    const ticker = (onProgress: (progress: { clock: number; kicksShown: number; complete: boolean }) => void, paused: boolean) => (
+      <MatchBroadcastTicker resetKey="match" initialClock={90} paused={paused} speed="normal" matchEnd={90}
+        holdMsAtMinute={() => 0} shootout={[{ scored: true }, { scored: false }, { scored: true }]} onProgress={onProgress}>
+        {(progress) => <output>{progress.kicksShown}</output>}
+      </MatchBroadcastTicker>
+    )
+    const view = render(ticker(first, true))
+    expect(first.mock.calls).toEqual([[{ clock: 90, kicksShown: 0, complete: false }]])
+    // A new listener hears the progress as it stands.
+    view.rerender(ticker(second, true))
+    expect(second.mock.calls).toEqual([[{ clock: 90, kicksShown: 0, complete: false }]])
+    expect(first).toHaveBeenCalledTimes(1)
+
+    view.rerender(ticker(second, false))
+    act(() => { vi.advanceTimersByTime(240) })
+    // The first kick moves neither the clock nor completion: only the kicks shown report it.
+    expect(second.mock.calls.at(-1)).toEqual([{ clock: 90, kicksShown: 1, complete: false }])
+    act(() => { vi.advanceTimersByTime(240 * 4) })
+    expect(second.mock.calls.at(-1)).toEqual([{ clock: 90, kicksShown: 2, complete: false }])
+    view.unmount()
+  } finally {
+    vi.useRealTimers()
+  }
+})

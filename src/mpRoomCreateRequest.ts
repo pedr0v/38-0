@@ -267,7 +267,7 @@ export function indexedDbMpRoomCreateStore(
     })
 
   return {
-    list: (userId) => run('readonly', (store) => store.index('userId').getAll(userId), (request) => {
+    list: (userId) => run('readonly', (store) => store.index('userId').getAll(userId), (request): unknown[] => {
       const rows: unknown = request?.result
       return Array.isArray(rows) ? rows : []
     }),

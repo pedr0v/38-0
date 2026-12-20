@@ -48,6 +48,9 @@ const mocks = vi.hoisted(() => ({
   startDiscordLink: vi.fn(async () => ({ ok: true })),
   giftStatus: vi.fn(),
   giftSend: vi.fn(),
+  // An Asaas checkout left without its return: the drawer polls it while the unpaid account is open.
+  pendingRecovery: false,
+  syncPendingAsaasCheckout: vi.fn(async (): Promise<{ ok: boolean; paid: boolean }> => ({ ok: true, paid: false })),
 }))
 
 vi.mock('../src/billing', () => ({
@@ -74,8 +77,8 @@ vi.mock('../src/billing', () => ({
   // The mapping of src/billing.ts with Woovi on. tests/woovi-billing-client.test.ts pins the real one.
   checkoutPlanFor: (cycle: 'monthly' | 'annual', method: 'card' | 'pix' | 'pix-recurring') =>
     method === 'pix-recurring' ? 'pix-recurring' : method === 'pix' ? 'pix' : cycle === 'annual' ? 'card-annual' : 'card',
-  syncPendingAsaasCheckout: vi.fn(async () => ({ ok: true, paid: false })),
-  hasPendingAsaasCheckoutRecovery: () => false,
+  syncPendingAsaasCheckout: mocks.syncPendingAsaasCheckout,
+  hasPendingAsaasCheckoutRecovery: () => mocks.pendingRecovery,
   clearPendingAsaasCheckoutRecovery: vi.fn(),
 }))
 vi.mock('../src/nativeBilling', () => ({
@@ -233,6 +236,9 @@ beforeEach(() => {
   mocks.nativePatron = false
   mocks.validationFailed = false
   mocks.snapshot = null
+  mocks.pendingRecovery = false
+  mocks.syncPendingAsaasCheckout.mockReset()
+  mocks.syncPendingAsaasCheckout.mockImplementation(async () => ({ ok: true, paid: false }))
   for (const mock of [
     mocks.startCheckout, mocks.manageSubscription, mocks.startNativeCheckout, mocks.syncNativePurchases,
     mocks.restoreNativePurchases, mocks.nativePriceLabel, mocks.trackEvent, mocks.trackPosthogEvent, mocks.trackMembershipPurchasedOnce,
@@ -2243,5 +2249,136 @@ describe('account drawer · the legal document holds the focus', () => {
     renderDrawer(authValue())
     await act(async () => {})
     expect(drawer().querySelector('.overlay-sheet-scroll')?.getAttribute('tabindex')).toBe('-1')
+  })
+})
+
+// The drawer's effects that touch billing run on the transitions of the drawer, the account and the
+// purchase, never because the auth provider or App rendered again with new objects or callbacks.
+describe('account drawer · billing effects run on their own transitions', () => {
+  function drawerFor(auth: AuthValue, props: Partial<Parameters<typeof AccountModal>[0]> = {}) {
+    return (
+      <AuthCtx.Provider value={auth}>
+        <AccountModal open onClose={() => {}} {...props} />
+      </AuthCtx.Provider>
+    )
+  }
+  const viewed = () => mocks.trackEvent.mock.calls.filter(([name]) => name === 'account_modal_viewed')
+  const deferred = <T,>() => {
+    let resolve!: (value: T) => void
+    const promise = new Promise<T>((done) => { resolve = done })
+    return { promise, resolve }
+  }
+
+  it('counts one view per opening, whatever renders happen while it is open', async () => {
+    const view = render(drawerFor(authValue()))
+    await act(async () => {})
+    expect(viewed()).toHaveLength(1)
+
+    view.rerender(drawerFor(authValue({ displayName: 'Outro' }), { onClose: vi.fn() }))
+    view.rerender(drawerFor(authValue({ paid: true, provider: 'stripe' }), { onClose: vi.fn() }))
+    await act(async () => {})
+    expect(viewed()).toHaveLength(1)
+
+    view.rerender(drawerFor(authValue(), { open: false }))
+    await act(async () => {})
+    expect(viewed()).toHaveLength(1)
+    view.rerender(drawerFor(authValue({ paid: true, provider: 'stripe' })))
+    await act(async () => {})
+    expect(viewed()).toHaveLength(2)
+    expect(viewed()[1][1]).toMatchObject({ account_state: 'member' })
+  })
+
+  it('keeps one recovery poll across new account objects, with the account that started it', async () => {
+    mocks.pendingRecovery = true
+    const answer = deferred<{ ok: boolean; paid: boolean }>()
+    mocks.syncPendingAsaasCheckout.mockImplementation(() => answer.promise)
+    const firstRefresh = vi.fn(async () => true)
+    const laterRefresh = vi.fn(async () => true)
+    const view = render(drawerFor(authValue({ refreshProfile: firstRefresh })))
+    await act(async () => {})
+    expect(mocks.syncPendingAsaasCheckout).toHaveBeenCalledTimes(1)
+
+    view.rerender(drawerFor(authValue({ displayName: 'Outro', refreshProfile: laterRefresh })))
+    view.rerender(drawerFor(authValue({ displayName: 'Mais um', refreshProfile: laterRefresh })))
+    await act(async () => {})
+    expect(mocks.syncPendingAsaasCheckout).toHaveBeenCalledTimes(1)
+
+    await act(async () => { answer.resolve({ ok: true, paid: true }) })
+    await waitFor(() => expect(mocks.trackMembershipPurchasedOnce).toHaveBeenCalledTimes(1))
+    expect(firstRefresh).toHaveBeenCalledTimes(1)
+    expect(laterRefresh).not.toHaveBeenCalled()
+  })
+
+  it('starts the recovery poll again when the drawer opens again or the account changes', async () => {
+    mocks.pendingRecovery = true
+    mocks.syncPendingAsaasCheckout.mockImplementation(() => new Promise(() => {}))
+    const view = render(drawerFor(authValue()))
+    await act(async () => {})
+    expect(mocks.syncPendingAsaasCheckout).toHaveBeenCalledTimes(1)
+
+    view.rerender(drawerFor(authValue(), { open: false }))
+    view.rerender(drawerFor(authValue()))
+    await act(async () => {})
+    expect(mocks.syncPendingAsaasCheckout).toHaveBeenCalledTimes(2)
+
+    view.rerender(drawerFor(authValue({ userId: 'user-2' })))
+    await act(async () => {})
+    expect(mocks.syncPendingAsaasCheckout).toHaveBeenCalledTimes(3)
+
+    // A paid account polls nothing; a signed-out one neither.
+    view.rerender(drawerFor(authValue({ userId: 'user-2', paid: true, provider: 'stripe' })))
+    view.rerender(drawerFor(authValue({ userId: null, isRegistered: false })))
+    await act(async () => {})
+    expect(mocks.syncPendingAsaasCheckout).toHaveBeenCalledTimes(3)
+  })
+
+  it.each([
+    ['plan', { initialCheckoutPlan: { plan: 'lifetime-member' } }],
+    ['intent', { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } }],
+  ] as const)('opens the %s picked signed out once, when the account arrives with its profile', async (_kind, purchase) => {
+    // The guest session already has its id: the sign-in keeps it and only makes the account registered.
+    const signedOut = authValue({ email: null, isRegistered: false })
+    const view = render(drawerFor(signedOut, purchase))
+    await act(async () => {})
+    view.rerender(drawerFor({ ...signedOut }, purchase))
+    await act(async () => {})
+    expect(mocks.startCheckout).not.toHaveBeenCalled()
+
+    // The account arrives with its profile already read: the purchase opens now.
+    view.rerender(drawerFor(authValue(), purchase))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledTimes(1))
+    view.rerender(drawerFor(authValue({ displayName: 'Outro' }), { ...purchase, onClose: vi.fn() }))
+    await act(async () => {})
+    expect(mocks.startCheckout).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
+    ['plan', { initialCheckoutPlan: { plan: 'lifetime-member' } }],
+    ['intent', { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } }],
+  ] as const)('waits for the profile before it opens the %s, then opens it once', async (_kind, purchase) => {
+    const view = render(drawerFor(authValue({ userId: null, email: null, isRegistered: false }), purchase))
+    await act(async () => {})
+
+    view.rerender(drawerFor(authValue({ paidResolved: false }), purchase))
+    view.rerender(drawerFor(authValue({ paidResolved: false, displayName: 'Outro' }), purchase))
+    await act(async () => {})
+    expect(mocks.startCheckout).not.toHaveBeenCalled()
+
+    view.rerender(drawerFor(authValue(), purchase))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledTimes(1))
+    view.rerender(drawerFor(authValue({ displayName: 'Outro' }), purchase))
+    await act(async () => {})
+    expect(mocks.startCheckout).toHaveBeenCalledTimes(1)
+  })
+
+  it('opens the purchase of a signed-in account once, however often the drawer renders', async () => {
+    const purchase = { initialCheckoutIntent: { method: 'pix', cycle: 'monthly' } } as const
+    const view = render(drawerFor(authValue(), purchase))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledTimes(1))
+    for (const displayName of ['Outro', 'Mais um']) {
+      view.rerender(drawerFor(authValue({ displayName }), { ...purchase, onClose: vi.fn() }))
+      await act(async () => {})
+    }
+    expect(mocks.startCheckout).toHaveBeenCalledTimes(1)
   })
 })

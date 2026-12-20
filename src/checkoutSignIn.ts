@@ -7,7 +7,7 @@
 // and App reads it once when the page comes back with the sign-in answer. The apps never store it:
 // their sign-in runs in an outside browser while the app stays open, and their purchase is the store's.
 
-import { useEffect, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import type { AuthValue } from './authContext'
 import {
   checkoutIntentLabel, isBrazilBillingHost, patronPriceLabel,
@@ -247,16 +247,19 @@ export function useCheckoutAfterOAuth(
 
   // A page load without a sign-in answer drops what an abandoned attempt left behind. On mount
   // only: the drawer writes a new entry later, right before the next redirect.
-  useEffect(() => {
+  const forgetAbandoned = useEffectEvent(() => {
     if (!waiting) forgetCheckoutForOAuth()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { forgetAbandoned() }, [])
 
-  useEffect(() => {
+  // It runs when the waiting purchase or the account changes; `resume` is read as it is then.
+  const resumeWaiting = useEffectEvent(() => {
     if (!waiting || !auth.ready) return
     forgetCheckoutForOAuth()
     setWaiting(null)
     if (auth.isRegistered) resume(waiting)
-  }, [waiting, auth.ready, auth.isRegistered]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { resumeWaiting() }, [waiting, auth.ready, auth.isRegistered])
 
   return waiting !== null
 }

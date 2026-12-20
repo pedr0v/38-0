@@ -5,7 +5,7 @@
 //
 // It stays out of the OTA billing pin on purpose: the store apps never offer a trial, and every rule
 // here answers false there before anything else.
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useEffectEvent, useSyncExternalStore } from 'react'
 import { deviceFirstSeen, setExperimentArms, trackExperimentExposure } from './analytics'
 import { useAuth } from './authContext'
 import { asaasCardOffersAvailable, isBrazilBillingHost, priceLabel, type CheckoutResult } from './billing'
@@ -322,15 +322,17 @@ export function useMemberTrial(): MemberTrial {
 
   // The device is drawn once, while the window is open.
   const drawable = !!row && !deviceArm
-  useEffect(() => {
-    if (drawable) drawDeviceArm(row)
-  }, [drawable]) // eslint-disable-line react-hooks/exhaustive-deps
+  const drawArm = useEffectEvent(() => {
+    if (drawable && row) drawDeviceArm(row)
+  })
+  useEffect(() => { drawArm() }, [drawable])
 
   // A signed-in non-member claims the arm once per account and device, from the device's draw.
   const claimable = !!row && !!userId && nonMember && !accountArm && !!deviceArm && !trialRefused(userId)
-  useEffect(() => {
+  const claimArm = useEffectEvent(() => {
     if (claimable && userId && deviceArm) void claimMemberTrialArm(userId, deviceArm)
-  }, [claimable, userId]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { claimArm() }, [claimable, userId])
 
   // Exposure, and the arm on every membership funnel event of the session (analytics.ts).
   const variant = row && arm ? arm.variant : null

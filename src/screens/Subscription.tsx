@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type MouseEvent } from 'react'
 import { useAuth } from '../authContext'
 import { L, getLang } from '../i18n'
 import { trackEvent, trackPosthogEvent } from '../analytics'
@@ -190,14 +190,16 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     onCheckoutPlan({ plan: pixAutoPlan, start: PIX_AUTO_START })
   }
 
-  useEffect(() => {
+  // Once per offer shown: the event's other fields are read as they are then.
+  const trackPixAutoViewed = useEffectEvent(() => {
     if (pixAutoShown) trackPosthogEvent('pix_auto_offer_viewed', pixAutoEvent('subscription'))
-  }, [pixAutoShown, pixAutoPlan]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { trackPixAutoViewed() }, [pixAutoShown, pixAutoPlan])
 
   // `/assinatura?renew=auto` (the link of the renewal e-mail) opens that checkout by itself, once,
   // when the account's status is known. The address loses the parameter either way, so a reload or
   // the way back does not open it again. A signed-out visitor keeps it until the account arrives.
-  useEffect(() => {
+  const openRenewLink = useEffectEvent(() => {
     if (!renewLink.current || loading || !auth.isRegistered || !status) return
     renewLink.current = false
     if (typeof history !== 'undefined') {
@@ -206,7 +208,8 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
       history.replaceState(history.state, '', `${url.pathname}${url.search}${url.hash}`)
     }
     if (pixAutoShown) activateAutoRenewal('email_link')
-  }, [loading, auth.isRegistered, status, pixAutoShown]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { openRenewLink() }, [loading, auth.isRegistered, status, pixAutoShown])
 
   // PIX Automático authorized in the account drawer, over this page, changes the account: it renews
   // now. The page reads its status again, so the offer leaves and the card names the new rail.

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../authContext'
-import { fmtNum, L } from '../i18n'
+import { L } from '../i18n'
 import {
   fetchMultiplayerHeadToHead,
+  fmtNumOrDash,
   type MultiplayerHeadToHeadRow,
   type OverallRankingPeriod,
 } from '../overallRanking'
@@ -33,11 +34,11 @@ export function MultiplayerHeadToHeadRecord({
           </thead>
           <tbody>
             <tr className="ranking-row">
-              <td><strong>{fmtNum(row.encounters)}</strong></td>
-              <td>{fmtNum(row.wins)}</td>
-              <td>{fmtNum(row.draws)}</td>
-              <td>{fmtNum(row.losses)}</td>
-              <td>{fmtNum(row.goals_for)}–{fmtNum(row.goals_against)}</td>
+              <td><strong>{fmtNumOrDash(row.encounters)}</strong></td>
+              <td>{fmtNumOrDash(row.wins)}</td>
+              <td>{fmtNumOrDash(row.draws)}</td>
+              <td>{fmtNumOrDash(row.losses)}</td>
+              <td>{fmtNumOrDash(row.goals_for)}–{fmtNumOrDash(row.goals_against)}</td>
             </tr>
           </tbody>
         </table>

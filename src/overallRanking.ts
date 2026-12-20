@@ -1,8 +1,10 @@
 import { leagueIsLive } from './competitionLaunch'
 import { clubById } from './data/clubs'
-import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { fmtNum, L } from './i18n'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
+import { INVALID_RPC_RESPONSE } from './rpcAnswer'
 import type { MultiplayerCompetition } from './multiplayer'
+import { isRecord } from './shareMeta'
 
 export const OVERALL_RANKING_LIMIT = 20
 export const OVERALL_RANKING_MAX_OFFSET = 980
@@ -195,15 +197,59 @@ export interface DailyChallengeClassicChampionResult {
 
 const USER_KEY_PATTERN = /^[0-9a-f]{64}$/
 
-function parseRankingRows<T>(data: unknown): T[] {
+type RankingScoreField = 'total_points' | 'total'
+const HEAD_TO_HEAD_COUNTS = ['encounters', 'wins', 'draws', 'losses', 'goals_for', 'goals_against'] as const
+
+function withUserKey(rawRow: Record<string, unknown>): Record<string, unknown> {
+  const { user_key: rawUserKey, ...row } = rawRow
+  return {
+    ...row,
+    userKey: typeof rawUserKey === 'string' && USER_KEY_PATTERN.test(rawUserKey) ? rawUserKey : null,
+  }
+}
+
+function isCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value)
+}
+
+// A board row needs its player, its place and its score; the other columns print a dash when one
+// is missing. The server sends the rest of the row as it is, so only those three are checked.
+function isRankedRow<T extends OverallRankingBaseRow>(
+  row: Record<string, unknown>,
+  score: RankingScoreField,
+): row is Record<string, unknown> & T {
+  return typeof row.user_id === 'string' && row.user_id !== '' && isCount(row.rank) && isCount(row[score])
+}
+
+// The record prints every count, so a row missing one of them would break the screen.
+function isHeadToHeadRow(row: Record<string, unknown>): row is Record<string, unknown> & MultiplayerHeadToHeadRow {
+  return typeof row.opponent_key === 'string' && row.opponent_key !== ''
+    && HEAD_TO_HEAD_COUNTS.every((field) => isCount(row[field]))
+}
+
+// A list with some readable rows keeps those. A list where no entry is readable is a broken answer,
+// shown as unavailable like the crash the old cast gave; no list at all stays an empty board.
+function readRows<T>(data: unknown, read: (row: Record<string, unknown>) => T | null): T[] | null {
   if (!Array.isArray(data)) return []
-  return data.map((rawRow) => {
-    const { user_key: rawUserKey, ...row } = rawRow as Record<string, unknown>
-    return {
-      ...row,
-      userKey: typeof rawUserKey === 'string' && USER_KEY_PATTERN.test(rawUserKey) ? rawUserKey : null,
-    } as T
+  const rows = data.flatMap((rawRow: unknown) => {
+    if (!isRecord(rawRow)) return []
+    const row = read(withUserKey(rawRow))
+    return row === null ? [] : [row]
   })
+  return data.length > 0 && rows.length === 0 ? null : rows
+}
+
+function parseRankingRows<T extends OverallRankingBaseRow>(data: unknown, score: Extract<keyof T, RankingScoreField>): T[] | null {
+  return readRows(data, (row) => isRankedRow<T>(row, score) ? row : null)
+}
+
+function parseHeadToHeadRows(data: unknown): MultiplayerHeadToHeadRow[] | null {
+  return readRows(data, (row) => isHeadToHeadRow(row) ? row : null)
+}
+
+/** A number as fmtNum prints it, or a dash when the value is missing or not a finite number. */
+export function fmtNumOrDash(value: number | null | undefined): string {
+  return typeof value === 'number' && Number.isFinite(value) ? fmtNum(value) : '—'
 }
 
 /** A number, or a numeric string, as a finite number. Anything else is null. */
@@ -276,7 +322,8 @@ function splitRankingRows<T extends OverallRankingBaseRow>(
   limit: number,
   offset: number,
 ): OverallRankingResult<T> {
-  const allRows = data ?? []
+  if (data === null) return { ok: false, rows: [], ownRow: null, error: INVALID_RPC_RESPONSE }
+  const allRows = data
   const lastRank = offset + limit
   return {
     ok: true,
@@ -296,16 +343,17 @@ export async function fetchDailyChallengeOverallRanking(
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], ownRow: null, error: 'cloud-disabled' }
 
-  const { data, error } = await supabase.rpc('daily_challenge_overall_ranking', {
+  const answer: RpcAnswer = await supabase.rpc('daily_challenge_overall_ranking', {
     period,
     limit_n: limit,
     caller: userId,
     offset_n: offset,
   })
+  const { data, error } = answer
 
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
 
-  return splitRankingRows(parseRankingRows<DailyChallengeOverallRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<DailyChallengeOverallRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchDailyChallengeClubRanking(
@@ -314,7 +362,8 @@ export async function fetchDailyChallengeClubRanking(
 ): Promise<DailyChallengeClubRankingResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('daily_challenge_club_ranking', { period, limit_n: limit })
+  const answer: RpcAnswer = await supabase.rpc('daily_challenge_club_ranking', { period, limit_n: limit })
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], error: error.message }
   return { ok: true, rows: parseDailyClubRankingRows(data) }
 }
@@ -350,24 +399,26 @@ export async function fetchMultiplayerSeasonRanking(
 ): Promise<MultiplayerSeasonRankingResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], ownRow: null, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_season_ranking', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_season_ranking', {
     limit_n: limit,
     caller: userId,
     offset_n: offset,
   })
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerSeasonWindow(): Promise<MultiplayerSeasonWindowResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, seasonEndsAt: null, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_current_season_window')
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_current_season_window')
+  const { data, error } = answer
   if (error) return { ok: false, seasonEndsAt: null, error: error.message }
-  const firstRow = Array.isArray(data) ? data[0] as Record<string, unknown> | undefined : undefined
+  const firstRow: unknown = Array.isArray(data) ? data[0] : undefined
   return {
     ok: true,
-    seasonEndsAt: typeof firstRow?.season_end === 'string' ? firstRow.season_end : null,
+    seasonEndsAt: isRecord(firstRow) && typeof firstRow.season_end === 'string' ? firstRow.season_end : null,
   }
 }
 
@@ -378,13 +429,14 @@ export async function fetchMultiplayerPreviousSeasonRanking(
 ): Promise<MultiplayerSeasonRankingResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], ownRow: null, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_previous_season_ranking', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_previous_season_ranking', {
     limit_n: limit,
     caller: userId,
     offset_n: offset,
   })
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerSeasonRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerClassicRanking(
@@ -394,13 +446,14 @@ export async function fetchMultiplayerClassicRanking(
 ): Promise<MultiplayerOverallRankingResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], ownRow: null, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_classic_ranking', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_classic_ranking', {
     limit_n: limit,
     caller: userId,
     offset_n: offset,
   })
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerOverallRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerOverallRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerDailyRanking(
@@ -411,24 +464,36 @@ export async function fetchMultiplayerDailyRanking(
 ): Promise<MultiplayerDailyRankingResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], ownRow: null, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_daily_ranking', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_daily_ranking', {
     challenge_key: challengeKey,
     limit_n: limit,
     caller: userId,
     offset_n: offset,
   })
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
-  return splitRankingRows(parseRankingRows<MultiplayerDailyRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerDailyRankingRow>(data, 'total_points'), userId, limit, offset)
 }
 
 export async function fetchMultiplayerPassport(): Promise<MultiplayerPassportResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_passport_status')
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_passport_status')
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], error: error.message }
   // The server lists every page of the season from the day its migration lands. A page of a
   // competition before its date, or one this store app does not declare, is not shown.
-  return { ok: true, rows: ((data ?? []) as MultiplayerPassportRow[]).filter((row) => leagueIsLive(row.family)) }
+  if (data == null) return { ok: true, rows: [] }
+  // Anything but a list of pages is a broken answer: the Passport shows as unavailable, not blank.
+  if (!Array.isArray(data)) return { ok: false, rows: [], error: INVALID_RPC_RESPONSE }
+  const pages = data.filter(isPassportRow)
+  if (data.length > 0 && pages.length === 0) return { ok: false, rows: [], error: INVALID_RPC_RESPONSE }
+  return { ok: true, rows: pages.filter((row) => leagueIsLive(row.family)) }
+}
+
+// The server owns the fields of a Passport row; the client only reads its family.
+function isPassportRow(row: unknown): row is MultiplayerPassportRow {
+  return isRecord(row) && typeof row.family === 'string'
 }
 
 /** Each competition has three Passport styles: Normal, Encyclopedia and Stars. */
@@ -459,10 +524,11 @@ async function fetchMultiplayerTotalRanking(
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], ownRow: null, error: 'cloud-disabled' }
 
-  const { data, error } = await supabase.rpc(functionName, args)
+  const answer: RpcAnswer = await supabase.rpc(functionName, args)
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], ownRow: null, error: error.message }
 
-  return splitRankingRows(parseRankingRows<MultiplayerTotalRankingRow>(data), userId, limit, offset)
+  return splitRankingRows(parseRankingRows<MultiplayerTotalRankingRow>(data, 'total'), userId, limit, offset)
 }
 
 export function fetchMultiplayerGoalsRanking(
@@ -520,11 +586,13 @@ export async function fetchMultiplayerHeadToHead(
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, rows: [], error: 'cloud-disabled' }
 
-  const { data, error } = await supabase.rpc('multiplayer_head_to_head', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_head_to_head', {
     period,
     opponent_key: opponentKey,
     limit_n: limit,
   })
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], error: error.message }
-  return { ok: true, rows: parseRankingRows<MultiplayerHeadToHeadRow>(data) }
+  const rows = parseHeadToHeadRows(data)
+  return rows ? { ok: true, rows } : { ok: false, rows: [], error: INVALID_RPC_RESPONSE }
 }

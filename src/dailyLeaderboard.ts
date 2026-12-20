@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import {
   challengeDayFromNumber,
   challengeDayIndex,
@@ -780,7 +780,8 @@ export async function fetchDailyAttemptsUsed(
     const { data: sessionData, error: sessionError } = await supabase.auth.getSession()
     if (sessionError || sessionData.session?.user.id !== scope) return null
   }
-  const { data, error } = await supabase.rpc('daily_challenge_attempts_used', { p_challenge_key: challengeKey })
+  const answer: RpcAnswer = await supabase.rpc('daily_challenge_attempts_used', { p_challenge_key: challengeKey })
+  const { data, error } = answer
   if (error || typeof data !== 'number') return null
   const target = dailyAttemptTarget(challengeKey)
   const scopeStillCurrent = scope !== undefined || activeStorageUser() === capturedScope
@@ -809,7 +810,8 @@ export async function fetchDailyDuelResult(
   const params = slot === 'extra'
     ? { p_day_index: dayIndex, p_slot: 'extra' }
     : { p_day_index: dayIndex }
-  const { data, error } = await supabase.rpc('daily_duel_result', params)
+  const answer: RpcAnswer = await supabase.rpc('daily_duel_result', params)
+  const { data, error } = answer
   if (error) return { ok: false, rows: [], error: error.message }
   const rows: unknown = data ?? []
   if (!validDailyDuelResultRows(rows)) return { ok: false, rows: [], error: 'invalid-response' }
@@ -839,7 +841,7 @@ export async function submitDailyChallengeScore(
   if (sessionError || sessionData.session?.user.id !== input.userId) {
     return { ok: false, error: 'auth-session-changed' }
   }
-  const { data, error } = await supabase.functions.invoke('daily-challenge-submit', {
+  const answer: { data: unknown; error: unknown } = await supabase.functions.invoke('daily-challenge-submit', {
     body: {
       submissionId: input.submissionId,
       expectedUserId: input.userId,
@@ -881,6 +883,7 @@ export async function submitDailyChallengeScore(
       })(),
     },
   })
+  const { data, error } = answer
   const response = data && typeof data === 'object'
     ? data as {
         ok?: boolean

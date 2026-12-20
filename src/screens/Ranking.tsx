@@ -33,6 +33,7 @@ import {
   fetchMultiplayerPreviousSeasonRanking,
   fetchMultiplayerSeasonRanking,
   fetchMultiplayerSeasonWindow,
+  fmtNumOrDash,
   multiplayerRoomsPlayedLabel,
   multiplayerSeasonPointsLabel,
   OVERALL_RANKING_LIMIT,
@@ -173,12 +174,12 @@ function clubRankingColumns(): RankingTableColumn<DailyChallengeClubRankingRow>[
     {
       key: 'score',
       header: L('pontos', 'points', 'puntos'),
-      cell: (row) => <strong>{numberCell(row.total_points)}</strong>,
+      cell: (row) => <strong>{fmtNumOrDash(row.total_points)}</strong>,
     },
     {
       key: 'players',
       header: L('torcedores', 'fans', 'hinchas'),
-      cell: (row) => numberCell(row.players),
+      cell: (row) => fmtNumOrDash(row.players),
     },
     {
       key: 'best',
@@ -244,28 +245,21 @@ function rankingTotal(row: RankingRow): number | undefined {
 }
 
 /**
- * Prints a number, or a dash. A board keeps its own columns while the next board loads, so a cell
- * can read a field the current rows do not have.
- */
-function numberCell(value: number | undefined): string {
-  return typeof value === 'number' && Number.isFinite(value) ? fmtNum(value) : '—'
-}
-
-/**
  * One descriptor per board. The header and the cell come from the same definition, so a board can
- * never print a column under the wrong header.
+ * never print a column under the wrong header. Number cells print a dash: a board keeps its own
+ * columns while the next board loads, so a cell can read a field the current rows do not have.
  */
 type RankingColumn = RankingTableColumn<RankingRow>
 
 function scoreColumn(header: string): RankingColumn {
-  return { key: 'score', header, cell: (row) => <strong>{numberCell(rankingTotal(row))}</strong> }
+  return { key: 'score', header, cell: (row) => <strong>{fmtNumOrDash(rankingTotal(row))}</strong> }
 }
 
 function roomsColumn(): RankingColumn {
   return {
     key: 'rooms',
     header: multiplayerRoomsPlayedLabel(),
-    cell: (row) => numberCell((row as MultiplayerOverallRankingRow).rooms_played),
+    cell: (row) => fmtNumOrDash((row as MultiplayerOverallRankingRow).rooms_played),
   }
 }
 
@@ -273,7 +267,7 @@ function titlesColumn(): RankingColumn {
   return {
     key: 'titles',
     header: `🏆 ${L('títulos', 'titles', 'títulos')}`,
-    cell: (row) => numberCell((row as MultiplayerOverallRankingRow).titles),
+    cell: (row) => fmtNumOrDash((row as MultiplayerOverallRankingRow).titles),
   }
 }
 
@@ -292,7 +286,7 @@ function rankingColumns(mode: OverallRankingMode, board: MultiplayerRankingBoard
       {
         key: 'challenges',
         header: L('desafios jogados', 'challenges played', 'desafíos jugados'),
-        cell: (row) => numberCell((row as DailyChallengeOverallRankingRow).challenges_played),
+        cell: (row) => fmtNumOrDash((row as DailyChallengeOverallRankingRow).challenges_played),
       },
       titlesColumn(),
     ]
@@ -303,7 +297,7 @@ function rankingColumns(mode: OverallRankingMode, board: MultiplayerRankingBoard
       {
         key: 'competitions',
         header: L('competições', 'competitions', 'competiciones'),
-        cell: (row) => `${numberCell((row as MultiplayerSeasonRankingRow).families_played)}/${passportSeasonCompetitionCount((row as MultiplayerSeasonRankingRow).season_key)}`,
+        cell: (row) => `${fmtNumOrDash((row as MultiplayerSeasonRankingRow).families_played)}/${passportSeasonCompetitionCount((row as MultiplayerSeasonRankingRow).season_key)}`,
       },
       roomsColumn(),
     ]
@@ -322,7 +316,7 @@ function rankingColumns(mode: OverallRankingMode, board: MultiplayerRankingBoard
       {
         key: 'attempts',
         header: L('tentativas', 'attempts', 'intentos'),
-        cell: (row) => numberCell((row as MultiplayerDailyRankingRow).attempts_used),
+        cell: (row) => fmtNumOrDash((row as MultiplayerDailyRankingRow).attempts_used),
       },
     ]
   }
@@ -662,7 +656,7 @@ export function Ranking({
         ? { rank: seriesStanding.position, score: fmtNum(seriesTable.caller.totalPoints) }
         : null
       : ownRow
-        ? { rank: ownRow.rank, score: numberCell(rankingTotal(ownRow)) }
+        ? { rank: ownRow.rank, score: fmtNumOrDash(rankingTotal(ownRow)) }
         : null
   const freeAttempts = multiplayerDailyAttemptLimit(false)
   const memberAttempts = multiplayerDailyAttemptLimit(true)
@@ -933,7 +927,7 @@ export function Ranking({
                     value={opponentKey ?? ''}
                     options={headToHead.rows.map((row) => ({
                       id: row.opponent_key,
-                      label: `${row.display_name} · ${fmtNum(row.encounters)} ${L('confrontos', 'matchups', 'enfrentamientos')}`,
+                      label: `${row.display_name} · ${fmtNumOrDash(row.encounters)} ${L('confrontos', 'matchups', 'enfrentamientos')}`,
                     }))}
                     onChange={(next) => setOpponentKey(next)}
                   />
@@ -950,7 +944,7 @@ export function Ranking({
                   rows={podiumRows}
                   rowKey={(row) => row.user_id}
                   identity={identityFor}
-                  score={(row) => numberCell(rankingTotal(row))}
+                  score={(row) => fmtNumOrDash(rankingTotal(row))}
                   detail={podiumDetail}
                   onOpenProfile={onOpenProfile}
                 />

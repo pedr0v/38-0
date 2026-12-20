@@ -711,6 +711,20 @@ describe('the states of the Passaporte tab', () => {
     for (const name of ['multiplayer_passport_status', 'multiplayer_series_table', 'multiplayer_pass_status']) expect(api.count(name), name).toBe(2)
   })
 
+  // On main a body like these made the Passport throw, which the screen showed as unavailable.
+  it.each([
+    ['an object', { family: 'brasileirao' }],
+    ['a string', 'oops'],
+    ['a list without a single page', [null, 'junk', 7, { rank: 1, user_id: null }]],
+  ])('says the Passport did not load, not that it is blank, when its answer is %s', async (_case, body) => {
+    server({ passport: () => ({ data: body, error: null }) })
+    mount()
+    const alert = await screen.findByRole('alert')
+    expect(alert.textContent).toContain('Passaporte indisponível agora.')
+    expect(screen.queryByRole('heading', { level: 3, name: 'Passaporte em branco' })).toBeNull()
+    expect(document.querySelector('.pass-stamp-page')).toBeNull()
+  })
+
   it('says the passport is blank and where the first stamp comes from', async () => {
     server({ passport: () => ({ data: passportRows({}), error: null }) })
     const onMultiplayer = vi.fn()

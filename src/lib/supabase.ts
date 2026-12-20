@@ -7,6 +7,15 @@ import { backendFetch } from '../backendStatus'
 const url = import.meta.env.VITE_SUPABASE_URL
 const anon = import.meta.env.VITE_SUPABASE_ANON_KEY
 
+/**
+ * The answer of an untyped `supabase.rpc` call, read as `unknown` so each caller narrows the body
+ * with its own row parser instead of trusting the server's shape.
+ */
+export interface RpcAnswer {
+  data: unknown
+  error: { message: string } | null
+}
+
 export const cloudEnabled = !!(url && anon)
 
 let clientPromise: Promise<SupabaseClient | null> | null = null

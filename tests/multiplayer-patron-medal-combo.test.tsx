@@ -55,10 +55,12 @@ const awards = [
   { id: 'award-top-10', medal_key: 'v3_top_10', season_key: 's2', final_rank: 7, awarded_at: '2026-09-01T03:00:00Z' },
 ]
 
-function installLoadout() {
+/** `medalsBody` replaces the medal list the server answers with. */
+function installLoadout(medalsBody?: unknown) {
   const loadout = { awardId: 'award-champion' as string | null, patronFrameKey: 'patron_aurora' as string | null }
   rpcMock.mockImplementation(async (name: string, args: Record<string, unknown> = {}) => {
     if (name === 'multiplayer_my_medals') {
+      if (medalsBody !== undefined) return { data: medalsBody, error: null }
       return { data: awards.map((award) => ({ ...award, equipped: award.id === loadout.awardId })), error: null }
     }
     if (name === 'multiplayer_my_public_profile') {
@@ -130,5 +132,36 @@ describe('own page: patron frame plus displayed medal', () => {
       p_award_id: 'award-top-10',
     })
     expect(loadout).toEqual({ awardId: 'award-top-10', patronFrameKey: 'patron_prisma' })
+  })
+
+  // On main a body like these made the medal list throw and the page said it could not load. The
+  // editor must not open over medals that never loaded: saving there could overwrite the loadout.
+  it.each([
+    ['an object', { medal_key: 'v3_champion' }],
+    ['a string', 'oops'],
+    ['a list without a single medal', [null, 'junk', 7, { rank: 1, user_id: null }]],
+  ])('says the page could not load, without the editor, when the medal answer is %s', async (_case, body) => {
+    installLoadout(body)
+    render(
+      <AuthCtx.Provider value={auth({ paid: true, patron: true })}>
+        <MultiplayerProfile onBack={noop} onSignIn={noop} onSlugChange={noop} />
+      </AuthCtx.Provider>,
+    )
+    expect(await screen.findByRole('heading', { name: 'Não foi possível carregar o perfil' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'EDITAR PÁGINA' })).toBeNull()
+    expect(rpcMock).not.toHaveBeenCalledWith('multiplayer_equip_medal', expect.anything())
+  })
+
+  it('keeps the valid medals of a list with bad entries', async () => {
+    installLoadout([null, { rank: 1, user_id: null }, { ...awards[0], equipped: true }])
+    const view = render(
+      <AuthCtx.Provider value={auth({ paid: true, patron: true })}>
+        <MultiplayerProfile onBack={noop} onSignIn={noop} onSlugChange={noop} />
+      </AuthCtx.Provider>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'EDITAR PÁGINA' }))
+    const editor = view.container.querySelector('.multiplayer-profile-frame-editor') as HTMLElement
+    await waitFor(() => expect(within(editor).getByText('medalha em exibição')).toBeTruthy())
+    expect(within(editor).queryByRole('button', { name: 'Exibir medalha' })).toBeNull()
   })
 })

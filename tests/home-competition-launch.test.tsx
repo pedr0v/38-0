@@ -71,3 +71,18 @@ it('lists the season 7 cards open at the instant engine v8 starts, with the Home
   fireEvent.click(soloCard(container, 'Bundesliga')!)
   expect(soloCard(container, 'Bundesliga')!.getAttribute('aria-pressed')).toBe('true')
 })
+
+it('asks the clock of the click when the draft starts, not a clock of its own', () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] })
+  noteServerEngineSchedule({ version: ENGINE_VERSION, startsAt: new Date(Date.now() + 5_000).toISOString() })
+  const onStart = vi.fn()
+  const { container } = render(createElement(AuthCtx.Provider, { value: authValue() }, createElement(Home, { onStart, onContinue: noop, onTrophies: noop })))
+  act(() => { vi.advanceTimersByTime(5_500) })
+  fireEvent.click(soloCard(container, 'Bundesliga')!)
+  const start = container.querySelector<HTMLButtonElement>('.home-config-actions .btn.green, .jogar-campaign-start')
+  expect(start).toBeTruthy()
+  // The Bundesliga opened with engine v8: only a click that reads the clock now may start it.
+  fireEvent.click(start!)
+  expect(onStart).toHaveBeenCalledOnce()
+  expect(onStart).toHaveBeenCalledWith(expect.objectContaining({ league: 'bundesliga' }))
+})

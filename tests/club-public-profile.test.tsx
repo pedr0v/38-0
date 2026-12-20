@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_CLUB_IDENTITY } from '../src/clubIdentity'
 import type { ClubProfile } from '../src/clubProfile'
@@ -53,6 +53,32 @@ function showHiddenFrameProfile(lang: 'pt' | 'en' | 'es', club: ClubProfile | nu
 }
 
 describe('public club profile', () => {
+  it('keeps a profile that answers after the address turned invalid off the screen', async () => {
+    setLang('pt')
+    let answer: (result: { ok: true, profile: ClubProfile }) => void = () => {}
+    mocks.profile.mockReset().mockReturnValue(new Promise((resolve) => { answer = resolve }))
+    mocks.club.mockReset().mockResolvedValue(null)
+    const props = { onBack: () => {}, onSignIn: () => {}, onSlugChange: () => {} }
+    const { rerender } = render(<MultiplayerProfile slug="vila" {...props} />)
+    await waitFor(() => expect(mocks.profile).toHaveBeenCalledWith('vila'))
+
+    rerender(<MultiplayerProfile slug={null} userKey="not-a-key" {...props} />)
+    expect(screen.getByText('Esta chave de jogador é inválida.')).toBeTruthy()
+
+    await act(async () => {
+      answer({ ok: true, profile: {
+        slug: 'vila', userKey: 'a'.repeat(64), displayName: 'Jogador da Vila', bio: null, theme: 'stadium',
+        isOwner: false, isMember: false, isPatron: false, memberSince: null, equippedFrameKey: null,
+        equippedMedalKey: null, medals: [], currentSeason: null, earnedTitles: [],
+        identity: { ...DEFAULT_CLUB_IDENTITY, clubName: 'Vila FC' },
+      } })
+      await Promise.resolve()
+    })
+    expect(screen.getByText('Esta chave de jogador é inválida.')).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Vila FC' })).toBeNull()
+    expect(mocks.club).not.toHaveBeenCalled()
+  })
+
   it.each(['free', 'member', 'patron'] as const)('preserves earned frame tuning for %s visitors', async (tier) => {
     const { container } = showProfile(tier)
     expect(await screen.findByRole('heading', { name: 'Vila FC', level: 1 })).toBeTruthy()

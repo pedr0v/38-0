@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { useAuth } from '../authContext'
 import {
   startCheckout, manageSubscription, reactivateSubscription, billingConfigured, priceLabel, pixAvailable,
@@ -428,7 +428,8 @@ export function AccountModal({
     if (open) wakeAuth()
   }, [open, wakeAuth])
 
-  useEffect(() => {
+  // Once per opening: the account and the purchase it names are read as they are then.
+  const trackAccountViewed = useEffectEvent(() => {
     if (!open) {
       accountViewedRef.current = false
       return
@@ -442,7 +443,8 @@ export function AccountModal({
       checkout_intent: initialCheckoutIntent ? `${initialCheckoutIntent.method}_${initialCheckoutIntent.cycle}` : undefined,
       intent: initialCheckoutIntent ? 'checkout' : undefined,
     }, initialCheckoutIntent ? undefined : waitingCheckoutAnalytics(waitingCheckoutOf(null, initialCheckoutPlan)))
-  }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { trackAccountViewed() }, [open])
 
   // Render the Turnstile (CAPTCHA) widget on the email step. Its token rides on the OTP-send call so
   // bots can't spam the endpoint. No-op when no site key is configured (degrades to no-captcha).
@@ -531,7 +533,7 @@ export function AccountModal({
   // If the browser already returned from Asaas and the URL param is gone, opening the account modal
   // should still recover a paid checkout. Asaas can take a few seconds to expose the paid charge, so
   // keep polling while this unpaid account panel is visible.
-  useEffect(() => {
+  const recoverPendingCheckout = useEffectEvent(() => {
     if (appStoreBilling || !open || !auth.isRegistered || auth.paid || !auth.userId || !hasPendingAsaasCheckoutRecovery()) return
     let cancelled = false
     let tries = 0
@@ -556,9 +558,11 @@ export function AccountModal({
       cancelled = true
       if (retryTimer) clearTimeout(retryTimer)
     }
+  })
   // `auth` is a context value object; depending on the whole object would restart the recovery poll
-  // on every provider render. The scalar guards above are the intended restart boundary.
-  }, [appStoreBilling, open, auth.isRegistered, auth.paid, auth.userId]) // eslint-disable-line react-hooks/exhaustive-deps
+  // on every provider render. The scalar guards above are the intended restart boundary, and the poll
+  // keeps the `auth` of the run that started it.
+  useEffect(() => recoverPendingCheckout(), [appStoreBilling, open, auth.isRegistered, auth.paid, auth.userId])
 
   useEffect(() => {
     if (!open) {
@@ -646,7 +650,9 @@ export function AccountModal({
     return 'owned'
   }
 
-  useEffect(() => {
+  // The waiting purchases below start when the drawer, the purchase, the account or the profile wait
+  // changes. What they settle with (the profile, the plan helpers) is read as it is then.
+  const startPendingPlan = useEffectEvent(() => {
     if (!open || !pendingPlan || !auth.isRegistered) return
     if (settleSignInCheckout({ kind: 'plan', request: pendingPlan }) !== 'start') return
     const request = pendingPlan
@@ -656,16 +662,18 @@ export function AccountModal({
       ...(request.message ? { message: request.message } : {}),
       ...(request.start ? { start: request.start } : {}),
     })
-  }, [open, pendingPlan, auth.isRegistered, waitsForProfile]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { startPendingPlan() }, [open, pendingPlan, auth.isRegistered, waitsForProfile])
 
-  useEffect(() => {
+  const startPendingCheckout = useEffectEvent(() => {
     if (!open || !pendingCheckout || !auth.isRegistered) return
     if (checkoutIntentAllowed(pendingCheckout) && nativeBillingConfigured() && (!auth.userId || !nativePrices[pendingCheckout.cycle])) return
     if (settleSignInCheckout({ kind: 'intent', intent: pendingCheckout }) !== 'start') return
     const intent = pendingCheckout
     setPendingCheckout(null)
     void startPayment(intent)
-  }, [open, pendingCheckout, auth.isRegistered, auth.userId, nativePrices, waitsForProfile]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { startPendingCheckout() }, [open, pendingCheckout, auth.isRegistered, auth.userId, nativePrices, waitsForProfile])
 
   if (!open) return null
 

@@ -312,6 +312,27 @@ describe('the arm of the device', () => {
     await settle()
     expect(readDeviceArm()).not.toBeNull()
   })
+  it('draws once on the page, and a new account object does not draw it again', async () => {
+    // Storage refuses the arm, so the page keeps no arm and the device stays drawable: only the
+    // effect's own boundary (the window opening) decides how often it draws.
+    const setItem = localStorage.setItem.bind(localStorage)
+    vi.spyOn(localStorage, 'setItem').mockImplementation((key: string, value: string) => {
+      if (key === DEVICE_KEY) throw new Error('quota')
+      setItem(key, value)
+    })
+    localStorage.setItem('38-0:first-seen', '2026-11-19T10:00:00.000Z')
+    const random = vi.spyOn(globalThis.crypto, 'getRandomValues')
+    const view = renderWith(authValue(), <TrialProbe />)
+    await settle()
+    expect(readDeviceArm()).toBeNull()
+    expect(random).toHaveBeenCalledTimes(1)
+
+    for (const displayName of ['Outro', 'Mais um']) {
+      view.rerender(<AuthCtx.Provider value={authValue({ displayName })}><TrialProbe /></AuthCtx.Provider>)
+      await settle()
+    }
+    expect(random).toHaveBeenCalledTimes(1)
+  })
 })
 
 describe('the arm of the account', () => {
@@ -359,6 +380,51 @@ describe('the arm of the account', () => {
     await expect(fresh.claimMemberTrialArm(auth.userId!, { variant: 'trial', cohort: 'new' })).resolves.toMatchObject({ variant: 'trial' })
     expect(claimCalls()).toHaveLength(2)
     expect(readAccountArm(auth.userId!)).toMatchObject({ variant: 'trial', cohort: 'new' })
+  })
+
+  it('claims when the account changes, and not when the same account comes in a new object', async () => {
+    storeArm(DEVICE_KEY, 'trial', 'new')
+    // The answers wait, so both accounts are still claimable when the page switches between them.
+    const answers: Array<() => void> = []
+    supabaseMocks.claim.mockImplementation((args: { p_variant: string; p_cohort: string }) => new Promise((resolve) => {
+      answers.push(() => resolve({ data: { variant: args.p_variant, cohort: args.p_cohort }, error: null }))
+    }))
+    const first = freeAccount()
+    const view = renderWith(first, <TrialProbe />)
+    await settle()
+    expect(claimCalls()).toHaveLength(1)
+
+    view.rerender(<AuthCtx.Provider value={{ ...first, displayName: 'Outro' }}><TrialProbe /></AuthCtx.Provider>)
+    await settle()
+    expect(claimCalls()).toHaveLength(1)
+
+    const second = freeAccount()
+    view.rerender(<AuthCtx.Provider value={second}><TrialProbe /></AuthCtx.Provider>)
+    await settle()
+    expect(claimCalls()).toHaveLength(2)
+    view.rerender(<AuthCtx.Provider value={{ ...second, displayName: 'Outro' }}><TrialProbe /></AuthCtx.Provider>)
+    await settle()
+    expect(claimCalls()).toHaveLength(2)
+
+    for (const answer of answers) answer()
+    await settle()
+    expect(readAccountArm(first.userId!)).toMatchObject({ variant: 'trial' })
+    expect(readAccountArm(second.userId!)).toMatchObject({ variant: 'trial' })
+    expect(claimCalls()).toHaveLength(2)
+  })
+
+  it('claims once the account is known to be free, whatever renders came before', async () => {
+    storeArm(DEVICE_KEY, 'trial', 'new')
+    const account = freeAccount({ paidResolved: false })
+    const view = renderWith(account, <TrialProbe />)
+    await settle()
+    view.rerender(<AuthCtx.Provider value={{ ...account, displayName: 'Outro' }}><TrialProbe /></AuthCtx.Provider>)
+    await settle()
+    expect(claimCalls()).toHaveLength(0)
+
+    view.rerender(<AuthCtx.Provider value={{ ...account, paidResolved: true }}><TrialProbe /></AuthCtx.Provider>)
+    await settle()
+    expect(claimCalls()).toHaveLength(1)
   })
 
   it('keeps nothing from an empty answer (the window closed on the server)', async () => {

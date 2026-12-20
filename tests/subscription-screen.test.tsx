@@ -1144,6 +1144,17 @@ describe('PIX Automático offered to a one-off PIX member', () => {
       )
       await settle()
       expect(view.onCheckoutPlan).toHaveBeenCalledTimes(1)
+      // Nor a new handler, which the page reads as it is when it opens the checkout.
+      const laterCheckout = vi.fn()
+      view.rerender(
+        <AuthCtx.Provider value={authValue({ ...pixOnceAuth, displayName: 'Mais um nome' })}>
+          <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={view.onBenefits} onCheckoutPlan={laterCheckout} />
+        </AuthCtx.Provider>,
+      )
+      await settle()
+      expect(view.onCheckoutPlan).toHaveBeenCalledTimes(1)
+      expect(laterCheckout).not.toHaveBeenCalled()
+      expect(offerEvents('pix_auto_offer_clicked')).toHaveLength(1)
       // The block stays for whoever closes the checkout.
       expect(screen.getByRole('button', { name: CTA })).toBeTruthy()
     })
@@ -1216,5 +1227,42 @@ describe('PIX Automático offered to a one-off PIX member', () => {
     )
     await settle()
     expect(manageMocks.fetchSubscriptionStatus).toHaveBeenCalledTimes(1)
+  })
+
+  it('counts one view of the offer however often the page renders with a new account object or new handlers', async () => {
+    manageMocks.status = pixOnce()
+    const view = renderPage(pixOnceAuth)
+    await screen.findByRole('button', { name: CTA })
+    await offerViewCounted()
+
+    for (const displayName of ['Outro nome', 'Mais um nome']) {
+      view.rerender(
+        <AuthCtx.Provider value={authValue({ ...pixOnceAuth, displayName })}>
+          <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={vi.fn()} onCheckoutPlan={vi.fn()} />
+        </AuthCtx.Provider>,
+      )
+      await settle()
+    }
+    expect(screen.getByRole('button', { name: CTA })).toBeTruthy()
+    expect(offerEvents('pix_auto_offer_viewed')).toHaveLength(1)
+  })
+
+  it('counts a new view when the page reads the status of another account and shows the offer again', async () => {
+    manageMocks.status = pixOnce()
+    const view = renderPage(pixOnceAuth)
+    await screen.findByRole('button', { name: CTA })
+    await offerViewCounted()
+
+    // Same offer, another account: the page reads its status again and shows the offer to it.
+    manageMocks.status = pixOnce()
+    view.rerender(
+      <AuthCtx.Provider value={authValue({ ...pixOnceAuth, userId: 'user-2' })}>
+        <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={view.onBenefits} onCheckoutPlan={view.onCheckoutPlan} />
+      </AuthCtx.Provider>,
+    )
+    await waitFor(() => expect(manageMocks.fetchSubscriptionStatus).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(offerEvents('pix_auto_offer_viewed')).toHaveLength(2))
+    await settle()
+    expect(offerEvents('pix_auto_offer_viewed')).toHaveLength(2)
   })
 })

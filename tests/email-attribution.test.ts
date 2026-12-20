@@ -44,6 +44,8 @@ describe('email attribution', () => {
   })
   it.each([
     ['a token that is no text', { token: [token], capturedAt: Date.now() }],
+    ['a token that is text but no UUID', { token: 'not-a-token', capturedAt: Date.now() }],
+    ['a token with one character too many', { token: `${token}0`, capturedAt: Date.now() }],
     ['a moment that is no number', { token, capturedAt: String(Date.now()) }],
     ['no moment', { token }],
     ['no token', { capturedAt: Date.now() }],

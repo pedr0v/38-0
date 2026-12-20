@@ -317,6 +317,21 @@ describe('Woovi authenticated adapter', () => {
     expect(await createWooviCheckout({ plan: 'pix', attemptId: 'attempt-1' })).toEqual({ ok: false, error: 'Entre na sua conta para continuar.' })
   })
 
+  // The checks after `invoke` would accept these bodies, so only `ok === true` itself refuses them.
+  it.each(['true', 1])('refuses a well-formed answer whose ok is %j instead of true', async (ok) => {
+    const { setLang } = await import('../src/i18n')
+    setLang('pt')
+    const adapter = await import('../src/wooviBilling')
+    const NO_ANSWER = { ok: false, error: 'Não foi possível consultar a Woovi. Tente novamente.' }
+
+    mocks.invoke.mockResolvedValueOnce({ data: { ok, provider: 'woovi', plan: 'pix', attemptId: 'attempt-1', status: 'pending', brCode: 'pix-emv' }, error: null })
+    expect(await adapter.createWooviCheckout({ plan: 'pix', attemptId: 'attempt-1' })).toEqual(NO_ANSWER)
+    mocks.invoke.mockResolvedValueOnce({ data: { ok, status: 'paid', paidUntil: '2026-10-10T00:00:00Z' }, error: null })
+    expect(await adapter.getWooviCheckoutStatus('attempt-1')).toEqual(NO_ANSWER)
+    mocks.invoke.mockResolvedValueOnce({ data: { ok, canceled: true }, error: null })
+    expect(await adapter.cancelWooviSubscription()).toEqual(NO_ANSWER)
+  })
+
   it('cancels only the signed-in subscription and requires a confirmed cancellation response', async () => {
     mocks.invoke.mockResolvedValue({ data: { ok: true }, error: null })
     const { cancelWooviSubscription } = await import('../src/wooviBilling')

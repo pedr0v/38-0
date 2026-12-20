@@ -5,7 +5,8 @@
 --   1. The pair of accounts of #198 shares the default address jogador-f330ad: both signups go
 --      through, the first keeps the 6-char address and the second takes 8 chars of its own key.
 --      The address of the first does not move.
---   2. With the 6- to 16-char addresses of an account all taken, its signup gets the -p2 suffix.
+--   2. With the 6- to 16-char addresses of an account all taken, its signup gets the -p2 suffix,
+--      and -p3 when -p2 is taken too. With only the 6- to 14-char ones taken, it gets 16 chars.
 --   3. A signup with a free default address keeps the 6-char address, and a slug given in the
 --      insert is kept as it is.
 --   4. Inserting an existing profile again (on conflict do nothing) changes nothing.
@@ -88,6 +89,57 @@ select pg_temp.check(
 select pg_temp.check(
   pg_temp.valid_slug(pg_temp.slug_of('00000000-0000-4000-8000-000000026700')),
   'the suffixed address is a valid slug'
+);
+
+-- 2b. The 6- to 16-char addresses of 26720 and its -p2 address taken: the suffix counts on to -p3.
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-8000-000000026721', 'slug-holder-6-p3-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026722', 'slug-holder-8-p3-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026723', 'slug-holder-10-p3-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026724', 'slug-holder-12-p3-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026725', 'slug-holder-14-p3-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026726', 'slug-holder-16-p3-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026727', 'slug-holder-p2-0267@example.invalid');
+update public.profiles
+set multiplayer_slug = 'jogador-' || substr(
+  pg_temp.key_of('00000000-0000-4000-8000-000000026720'),
+  1,
+  4 + 2 * (right(id::text, 1))::integer
+)
+where id between '00000000-0000-4000-8000-000000026721' and '00000000-0000-4000-8000-000000026726';
+update public.profiles
+set multiplayer_slug = 'jogador-' || substr(pg_temp.key_of('00000000-0000-4000-8000-000000026720'), 1, 6) || '-p2'
+where id = '00000000-0000-4000-8000-000000026727';
+
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-8000-000000026720', 'slug-suffix-p3-0267@example.invalid');
+select pg_temp.check(
+  pg_temp.slug_of('00000000-0000-4000-8000-000000026720')
+    = 'jogador-' || substr(pg_temp.key_of('00000000-0000-4000-8000-000000026720'), 1, 6) || '-p3',
+  'with -p2 taken too the signup gets the -p3 suffix'
+);
+
+-- 2c. The 6- to 14-char addresses of 26730 taken and its 16-char one free: the signup takes 16 chars.
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-8000-000000026731', 'slug-holder-6-16-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026732', 'slug-holder-8-16-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026733', 'slug-holder-10-16-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026734', 'slug-holder-12-16-0267@example.invalid'),
+  ('00000000-0000-4000-8000-000000026735', 'slug-holder-14-16-0267@example.invalid');
+update public.profiles
+set multiplayer_slug = 'jogador-' || substr(
+  pg_temp.key_of('00000000-0000-4000-8000-000000026730'),
+  1,
+  4 + 2 * (right(id::text, 1))::integer
+)
+where id between '00000000-0000-4000-8000-000000026731' and '00000000-0000-4000-8000-000000026735';
+
+insert into auth.users (id, email) values
+  ('00000000-0000-4000-8000-000000026730', 'slug-sixteen-0267@example.invalid');
+select pg_temp.check(
+  pg_temp.slug_of('00000000-0000-4000-8000-000000026730')
+    = 'jogador-' || substr(pg_temp.key_of('00000000-0000-4000-8000-000000026730'), 1, 16),
+  'with 6 to 14 chars taken the signup takes the free 16-char address'
 );
 
 -- 3. No collision, and a slug given in the insert.

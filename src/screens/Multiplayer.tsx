@@ -3214,7 +3214,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const refreshRoomConnection = useCallback(() => roomConnectionRef.current?.refresh(), [])
   const lobbyDeadlineAt = enoughHumansToStart && Number.isFinite(lobbyReadyAt) ? lobbyReadyAt + liveDraftLobbyTimeoutMs(room, MULTIPLAYER_TIMING.lobbyTimeoutMs) : null
   const lobbyMsLeft = lobbyDeadlineAt == null ? null : lobbyDeadlineAt - nowMs
-  const roomDraftTimeoutMs = liveDraftAwareDraftTimeoutMs(room, multiplayerDraftTimeoutMs(room))
+  const roomDraftTimeoutMs = liveDraftAwareDraftTimeoutMs(room, multiplayerDraftTimeoutMs())
   const draftEndsAt = room?.status === 'drafting' && room.started_at ? Date.parse(room.started_at) + roomDraftTimeoutMs : null
   const draftMsLeft = draftEndsAt ? draftEndsAt - (nowMs || draftEndsAt - roomDraftTimeoutMs) : null
   const roundStartUpdatedAt = room?.status === 'ready' ? Date.parse(room.updated_at) : NaN

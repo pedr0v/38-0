@@ -359,7 +359,7 @@ export function createDoSimClient(options: DoSimClientOptions): DoSimClient {
     }
     if (!draft || autoConfirmed) return
     const startedAt = Date.parse(room.started_at ?? '')
-    if (!Number.isFinite(startedAt) || nowMs < startedAt + multiplayerDraftTimeoutMs(room)) return
+    if (!Number.isFinite(startedAt) || nowMs < startedAt + multiplayerDraftTimeoutMs()) return
     autoConfirmed = true
     draft = completeDraft(draft)
     void confirmDraft(draft)

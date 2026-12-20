@@ -188,9 +188,6 @@
     "@typescript-eslint/only-throw-error": {
       "count": 1
     },
-    "@typescript-eslint/switch-exhaustiveness-check": {
-      "count": 1
-    },
     "local/import-boundary": {
       "count": 1
     }
@@ -212,11 +209,6 @@
     },
     "@typescript-eslint/no-unsafe-member-access": {
       "count": 2
-    }
-  },
-  "src/engine/leagues.ts": {
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
     }
   },
   "src/engine/positionCatalog.ts": {
@@ -274,9 +266,6 @@
     }
   },
   "src/multiplayer.ts": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    },
     "local/import-boundary": {
       "count": 2
     }

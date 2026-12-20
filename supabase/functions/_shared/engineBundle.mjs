@@ -14213,7 +14213,7 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077";
+var ENGINE_FINGERPRINT = "0b16982de19111f2b7e87787153302c30b6b3183eb535d8946163de8aa9932b6";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -14234,7 +14234,8 @@ var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
 	"1ea98622d4de8d521d6cc6f198763a4609dbab1c8037330c73eb958ff3aec4a3",
 	"fb31fed7b3f1e28152ba67d45f12d532516ac8d3d5897dc0bd32710ab0fcf597",
 	"ac97336dd2d7c26d3725f537a84966e9dd477d35ba908511b81cd2e1d1cf96d5",
-	"339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20"
+	"339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20",
+	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077"
 ];
 function multiplayerRolloutFingerprintCompatible(fingerprint) {
 	return typeof fingerprint === "string" && MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS.some((candidate) => candidate === fingerprint);

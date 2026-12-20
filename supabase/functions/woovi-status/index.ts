@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { isUpgradePlanKey } from '../_shared/brPlans.ts'
 import { wooviAttemptStatus } from '../_shared/billingAudit.ts'
@@ -44,10 +44,7 @@ function publicStatus(providerStatus: string | undefined): 'pending' | 'expired'
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
-  // Supabase's ungenerated schema type resolves table rows to never; this function validates every
-  // selected field before use and shares the typed billing adapter for entitlement writes.
-  // deno-lint-ignore no-explicit-any
-  let admin: any
+  let admin: SupabaseClient | undefined
   let attemptKey: string | undefined
   try {
     const supa = createClient(

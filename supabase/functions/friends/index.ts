@@ -63,7 +63,7 @@ interface FriendProfile {
   createdAt: string
 }
 
-interface Actor extends FriendProfile {}
+type Actor = FriendProfile
 
 function text(value: unknown): string | null {
   return typeof value === 'string' && value.trim() ? value.trim() : null

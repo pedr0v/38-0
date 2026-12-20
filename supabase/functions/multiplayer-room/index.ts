@@ -4335,7 +4335,7 @@ async function sendChat(admin: AdminClient, body: Row) {
     if (markerIndex < 0) throw error
     const suffix = message.slice(markerIndex + 'chat_banned'.length).trim()
     const bannedUntil = suffix.startsWith(':') ? text(suffix.slice(1)) : null
-    throw new Error(bannedUntil ? `chat_banned:${bannedUntil}` : 'chat_banned')
+    throw new Error(bannedUntil ? `chat_banned:${bannedUntil}` : 'chat_banned', { cause: error })
   }
   return { messages: [await shapeChatMessage(result.message)] }
 }

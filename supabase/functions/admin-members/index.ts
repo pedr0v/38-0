@@ -281,7 +281,7 @@ async function fetchGa4Live(propertyId: string, serviceAccountJson: string, nowM
     if (!clientEmail || !privateKey) throw new Error('client_email/private_key ausentes')
     serviceAccount = { client_email: clientEmail, private_key: privateKey }
   } catch (error) {
-    throw new Error(`credencial inválida: ${error instanceof Error ? error.message : String(error)}`)
+    throw new Error(`credencial inválida: ${error instanceof Error ? error.message : String(error)}`, { cause: error })
   }
 
   const assertion = await createGa4JwtAssertion(serviceAccount, nowMs)
@@ -1022,7 +1022,13 @@ async function setMembershipPromo(admin: unknown, body: Row): Promise<Row> {
   return await listMembershipPromos(admin)
 }
 
-type ReferralAdminClient = { from: (table: string) => any; rpc: (name: string, args: Row) => Promise<QueryResult> }
+type ReferralSingle = { single: () => Promise<QueryResult> }
+type ReferralTable = {
+  select: (columns: string) => unknown
+  insert: (row: Row) => { select: (columns: string) => ReferralSingle }
+  update: (row: Row) => { eq: (column: string, value: string) => { select: (columns: string) => ReferralSingle } }
+}
+type ReferralAdminClient = { from: (table: string) => ReferralTable; rpc: (name: string, args: Row) => Promise<QueryResult> }
 async function listReferrals(adminClient: unknown) {
   const admin = adminClient as ReferralAdminClient
   const [codes, attributions, purchases, payouts] = await Promise.all([

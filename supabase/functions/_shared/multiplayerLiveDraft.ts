@@ -467,7 +467,7 @@ export async function forceFinishLiveDraft(
 ): Promise<{ committed: number }> {
   const roomId = String(input.room.id)
   let committed = 0
-  let pending: { playerId: string; player: Row }[] = []
+  let pending: { playerId: string; player: Row }[]
   try {
     const nowFor = (core: LiveDraftCore) => core.startsAt + FORCE_FINISH_AFTER_MS
     let update = await updateLiveDraft(db, roomId, nowFor)

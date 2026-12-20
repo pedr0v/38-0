@@ -30,7 +30,9 @@ export const DEFAULT_CLUB_IDENTITY: ClubIdentity = {
 }
 // The kit a Patrono has not picked: club_identity_visible (0233) shows it for everybody else.
 export const DEFAULT_CLUB_KIT = { kit: DEFAULT_CLUB_IDENTITY.kit, kitPrimary: DEFAULT_CLUB_IDENTITY.kitPrimary, kitSecondary: DEFAULT_CLUB_IDENTITY.kitSecondary }
-const text = (v: unknown, limit: number) => typeof v === 'string' ? v.trim().replace(/[\u0000-\u001f\u007f]/g, '').slice(0, limit) : ''
+// Drops C0 controls and DEL (U+0000-U+001F, U+007F) but keeps the C1 range U+0080-U+009F.
+const stripAsciiControls = (v: string) => v.replace(/\p{Cc}/gu, (ch) => ch.charCodeAt(0) < 0x80 ? '' : ch)
+const text = (v: unknown, limit: number) => typeof v === 'string' ? stripAsciiControls(v.trim()).slice(0, limit) : ''
 const color = (v: unknown, fallback: string) => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : fallback
 function option<T extends string>(value: unknown, choices: readonly T[], fallback: T): T {
   return typeof value === 'string' && choices.includes(value as T) ? value as T : fallback

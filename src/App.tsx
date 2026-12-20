@@ -1387,8 +1387,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       careerEnabled,
     )
     // A room's seat belongs to the account that took it, and the screen drops the room when the
-    // owner changes: the address leaves /multi/<code> with it. Signing in from no account keeps the
-    // code, so a room link opened before the sign-in is joined after it.
+    // owner changes: the address leaves /multi/<code> with it. Signing in from no account (or from an
+    // anonymous one) leaves the address as it is.
     if (nextScreen === 'multiplayer' && previousOwner && previousOwner === registeredOwnerRef.current && multiplayerCodeFromUrl(currentUrl.href)) {
       currentUrl.pathname = '/multi'
       currentUrl.searchParams.delete('via')

@@ -3,7 +3,8 @@
 // A room on the real App when the account or the language changes. A room's seat belongs to the
 // account that took it, so the screen drops the room when another account (or none) takes over.
 // The address goes with it: it leaves /multi/<code> for the lobby's /multi. Signing in from no
-// account keeps the code, because a room link opened before the sign-in is joined after it.
+// account, or from an anonymous one, leaves the address as it is; the screen opens that room again
+// only for an account that already holds a seat in it.
 // The language only changes the copy: the room keeps its one connection.
 import './dom-setup'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -61,10 +62,10 @@ function waitingRoom(): MultiplayerSnapshot {
   } as MultiplayerSnapshot
 }
 
-function authOf(userId: string | null): AuthValue {
+function authOf(userId: string | null, isRegistered = userId !== null): AuthValue {
   return {
     ready: true, paidResolved: true, session: null, userId, email: userId && `${userId}@test.invalid`,
-    isRegistered: userId !== null, paid: false, patron: false, lifetimeMember: false, lifetimePatron: false, renewsAt: null, provider: null,
+    isRegistered, paid: false, patron: false, lifetimeMember: false, lifetimePatron: false, renewsAt: null, provider: null,
     subscriptionActive: false, discordId: null, displayName: userId ? 'Host' : null, displayNameChangedAt: null,
     favoriteClub: null, favoriteClubPrompted: true, cloudEnabled: true,
     wakeAuth: () => {},
@@ -80,10 +81,10 @@ function authOf(userId: string | null): AuthValue {
   } as AuthValue
 }
 
-let switchAccount: (userId: string | null) => void = () => {}
+let switchAccount: (userId: string | null, isRegistered?: boolean) => void = () => {}
 
 /** The App on `path` for `first`, with a handle that hands the session to another account. */
-async function renderApp(path: string, first: string | null) {
+async function renderApp(path: string, first: string | null, firstRegistered = first !== null) {
   history.replaceState(null, '', path)
   const [{ default: App }, { AuthCtx }, { refreshRemoteFlags }, { setActiveStorageUser }] = await Promise.all([
     import('../src/App'),
@@ -94,13 +95,13 @@ async function renderApp(path: string, first: string | null) {
   await refreshRemoteFlags()
   setActiveStorageUser(first)
   function Session() {
-    const [userId, setUserId] = useState<string | null>(first)
-    switchAccount = (next) => {
+    const [account, setAccount] = useState({ userId: first, isRegistered: firstRegistered })
+    switchAccount = (next, isRegistered = next !== null) => {
       setActiveStorageUser(next)
-      setUserId(next)
+      setAccount({ userId: next, isRegistered })
     }
     return (
-      <AuthCtx.Provider value={authOf(userId)}>
+      <AuthCtx.Provider value={authOf(account.userId, account.isRegistered)}>
         <App />
       </AuthCtx.Provider>
     )
@@ -173,7 +174,7 @@ describe('the room address when the account changes', () => {
     expect(location.search).toBe('')
   })
 
-  it('keeps the room link when a visitor signs in, and joins it with the account', async () => {
+  it('keeps the room link when a visitor signs in, and restores the seat the account holds in it', async () => {
     room.sessions.set(`user-a:${CODE}`, SESSION)
     await renderApp(`/multi/${CODE}`, null)
     await waitFor(() => expect(document.querySelector('.multiplayer-screen')).not.toBeNull())
@@ -182,6 +183,29 @@ describe('the room address when the account changes', () => {
 
     await waitForRoom()
     expect(location.pathname).toBe(`/multi/${CODE}`)
+  })
+
+  it('keeps the room link when an anonymous session signs in to an account', async () => {
+    // Only a registered account's room leaves the address: an anonymous owner is a visitor here.
+    room.sessions.set(`user-a:${CODE}`, SESSION)
+    await renderApp(`/multi/${CODE}`, 'anon-1', false)
+    await waitFor(() => expect(document.querySelector('.multiplayer-screen')).not.toBeNull())
+
+    await act(async () => { switchAccount('user-a') })
+
+    await waitForRoom()
+    expect(location.pathname).toBe(`/multi/${CODE}`)
+  })
+
+  it('drops the invite mark with the code when the account that opened the invite leaves before joining', async () => {
+    await renderApp(`/multi/${CODE}?via=invite`, 'user-a')
+    await waitFor(() => expect(document.querySelector('.multiplayer-screen')).not.toBeNull())
+    expect(location.search).toBe('?via=invite')
+
+    await act(async () => { switchAccount('user-b') })
+
+    await waitFor(() => expect(location.pathname).toBe('/multi'))
+    expect(location.search).toBe('')
   })
 })
 

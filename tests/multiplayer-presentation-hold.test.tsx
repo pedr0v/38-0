@@ -8,7 +8,7 @@ import { grantChatConsent, setAutoReady } from '../src/chatModeration'
 import { setLang } from '../src/i18n'
 import type { MultiplayerLiveState, MultiplayerSession, MultiplayerSnapshot } from '../src/multiplayer'
 import type { RoomConnectionHandlers } from '../src/multiplayerClient'
-import { resetServerClock } from '../src/serverClock'
+import { noteServerTime, resetServerClock } from '../src/serverClock'
 import { resetEngineSkew } from '../src/engineSkew'
 import { Multiplayer } from '../src/screens/Multiplayer'
 import { openSeason7, SEASON_7_EVE, setCreateLockClock } from './season7'
@@ -270,6 +270,37 @@ describe('room actions wait for the broadcast on screen to show the last play an
     expect(sentAt[0]).toBeGreaterThanOrEqual(serverEndsAt)
     expect(readyCalls()[0][1]).toMatchObject({ code: 'ABC123', playerId: 'p1' })
   })
+
+  it('spaces the ready of a seat whose campaign is over when the server-time estimate runs ahead', async () => {
+    // The estimate is 3 s ahead of the server: the ready leaves at once, 2 s before the server ends
+    // the round, and is answered with the room unchanged. Each answer runs the ready again, so the
+    // next one waits a second after the previous one instead of leaving on every answer.
+    const createdAt = agoIso(9_400)
+    const lost = { ...round(5, createdAt).fixtures[0], homeGoals: 0, awayGoals: 1, winnerPlayerId: 'p2', events: [{ minute: 1, team: 'away' as const, scorer: 'Rival' }] }
+    const final = round(5, createdAt, {
+      tournamentComplete: true, phase: 'finished', championPlayerId: 'p2', championName: 'Rival', holdMs: 6_000, fixtures: [lost],
+    })
+    const serverEndsAt = Date.parse(createdAt) + 90 * 60 + 6_000
+    noteServerTime(new Date(Date.now() + 3_000).toISOString(), Date.now(), Date.now())
+    const sentAt: number[] = []
+    await joinRoom(snapshot(final), {
+      mark_live_ready: () => {
+        sentAt.push(Date.now())
+        const answer = Date.now() < serverEndsAt ? snapshot(final) : snapshot({ ...final, readyPlayerIds: ['p1'] }, 'finished')
+        return new Promise((resolve) => setTimeout(() => resolve({ ok: true, snapshot: answer }), 40))
+      },
+    })
+    const endedAt = Date.now()
+    setPresentation('ended')
+    await waitFor(() => expect(sentAt.at(-1)).toBeGreaterThanOrEqual(serverEndsAt), { timeout: 6_000 })
+    await new Promise((resolve) => setTimeout(resolve, 1_200))
+    // The first ready is not held back by the spacing.
+    expect(sentAt[0] - endedAt).toBeLessThan(500)
+    expect(sentAt[0]).toBeLessThan(serverEndsAt)
+    expect(sentAt.length).toBeGreaterThanOrEqual(2)
+    expect(sentAt.length).toBeLessThanOrEqual(4)
+    for (let i = 1; i < sentAt.length; i += 1) expect(sentAt[i] - sentAt[i - 1]).toBeGreaterThanOrEqual(990)
+  }, 15_000)
 
   const nextRoundStarts = () => snapshot(round(6, new Date().toISOString()))
   const roundClosesIntoReady = (held: MultiplayerLiveState) => snapshot({ ...held, readyPlayerIds: ['p1', 'p2'] }, 'ready')

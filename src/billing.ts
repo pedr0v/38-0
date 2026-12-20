@@ -453,6 +453,12 @@ function hasJsonBody(context: unknown): context is { json: () => unknown } {
   return typeof context === 'object' && context !== null && 'json' in context && typeof context.json === 'function'
 }
 
+// A fixed code for an answer's unusable URL: the log names its kind, never its value.
+function urlRefusal(url: unknown): 'missing' | 'empty' | 'not-a-string' {
+  if (url === undefined || url === null) return 'missing'
+  return url === '' ? 'empty' : 'not-a-string'
+}
+
 // Pulls the real provider error out of a FunctionsHttpError (whose top-level message is generic).
 async function detailOf(error: NonNullable<InvokeAnswer['error']>): Promise<string> {
   try {
@@ -663,7 +669,10 @@ export async function startCheckout(
     return { ok: false, error: webOnly || stripeOffer ? offerErrorMessage(detail) : detail }
   }
   const { url, trial: answeredTrial }: { url?: unknown; trial?: unknown } = fieldsOf(res.data)
-  if (typeof url !== 'string' || !url) return { ok: false, error: 'no-checkout-url' }
+  if (typeof url !== 'string' || !url) {
+    console.error('[billing] checkout answered without a url:', urlRefusal(url))
+    return { ok: false, error: 'no-checkout-url' }
+  }
   const started: { days?: unknown; firstChargeAt?: unknown } = trial ? fieldsOf(answeredTrial) : {}
   // A server that did not answer for the trial (one from before its rollout) opened a checkout that
   // charges today: the page promised nothing is charged today, so it does not go there.
@@ -781,7 +790,10 @@ export async function manageSubscription(
   const { data, error } = answer
   if (error) return { ok: false, error: await detailOf(error) }
   const { url }: { url?: unknown } = fieldsOf(data)
-  if (typeof url !== 'string' || !url) return { ok: false, error: 'no-portal-url' }
+  if (typeof url !== 'string' || !url) {
+    console.error('[billing] portal answered without a url:', urlRefusal(url))
+    return { ok: false, error: 'no-portal-url' }
+  }
   location.href = url
   return { ok: true }
 }

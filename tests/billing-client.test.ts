@@ -445,22 +445,24 @@ describe('a malformed function answer', () => {
   const signedIn = () => supabaseMocks.getSession.mockResolvedValue({ data: { session: { user: { id: 'user-1' } } } })
 
   beforeEach(() => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.spyOn(console, 'error').mockImplementation(() => {}).mockClear()
     vi.spyOn(console, 'warn').mockImplementation(() => {})
   })
 
   it.each([
-    ['no body', null],
-    ['an empty object', {}],
-    ['a body that is not an object', 'https://checkout.example.test'],
-    ['an empty url', { url: '' }],
-    ['a url that is a number', { url: 5 }],
-    ['a url that is an object', { url: { href: 'https://checkout.example.test' } }],
-  ])('does not open a checkout for %s', async (_case, data) => {
+    ['no body', null, 'missing'],
+    ['an empty object', {}, 'missing'],
+    ['a body that is not an object', 'https://checkout.example.test', 'missing'],
+    ['an empty url', { url: '' }, 'empty'],
+    ['a url that is a number', { url: 5 }, 'not-a-string'],
+    ['a url that is an object', { url: { href: 'https://checkout.example.test' } }, 'not-a-string'],
+  ])('does not open a checkout for %s, and logs why without the answer', async (_case, data, reason) => {
     signedIn()
     supabaseMocks.invoke.mockResolvedValue({ data, error: null })
     const { startCheckout } = await import('../src/billing')
     await expect(startCheckout('card')).resolves.toEqual({ ok: false, error: 'no-checkout-url' })
+    expect(console.error).toHaveBeenCalledTimes(1)
+    expect(console.error).toHaveBeenCalledWith('[billing] checkout answered without a url:', reason)
   })
 
   it.each([
@@ -522,15 +524,18 @@ describe('a malformed function answer', () => {
   })
 
   it.each([
-    ['no body', null],
-    ['an empty object', {}],
-    ['an empty url', { url: '' }],
-    ['a url that is a number', { url: 1 }],
-    ['a null url', { url: null }],
-  ])('does not open the portal for %s', async (_case, data) => {
+    ['no body', null, 'missing'],
+    ['an empty object', {}, 'missing'],
+    ['an empty url', { url: '' }, 'empty'],
+    ['a url that is a number', { url: 1 }, 'not-a-string'],
+    ['a url that is an object', { url: { href: 'https://portal.example.test' } }, 'not-a-string'],
+    ['a null url', { url: null }, 'missing'],
+  ])('does not open the portal for %s, and logs why without the answer', async (_case, data, reason) => {
     supabaseMocks.invoke.mockResolvedValue({ data, error: null })
     const { manageSubscription } = await import('../src/billing')
     await expect(manageSubscription('stripe')).resolves.toEqual({ ok: false, error: 'no-portal-url' })
+    expect(console.error).toHaveBeenCalledTimes(1)
+    expect(console.error).toHaveBeenCalledWith('[billing] portal answered without a url:', reason)
   })
 
   it.each([

@@ -28,6 +28,11 @@ export function intIn(value: unknown, min: number, max: number): number | null {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= min && value <= max ? value : null
 }
 
+/** A text column read as text; '' when it is null or not text. */
+export function textOrEmpty(value: unknown): string {
+  return typeof value === 'string' ? value : ''
+}
+
 export function uuid(value: unknown): string | null {
   return typeof value === 'string' && UUID.test(value) ? value : null
 }

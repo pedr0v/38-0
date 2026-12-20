@@ -632,7 +632,7 @@ Deno.test({
             await tx.unsafe(`select public.prune_multiplayer_rooms(now())`)
             left = (await tx.unsafe(`
               select id::text as id from public.multiplayer_rooms where id = any(array[$1, $2, $3, $4, $5]::uuid[])`,
-            [unsettled, settled, old, legacyFresh, legacyOld])).map((row) => row.id).sort()
+            [unsettled, settled, old, legacyFresh, legacyOld])).map((row) => String(row.id)).sort()
             expected = [unsettled, legacyFresh].sort()
             throw rollback
           })

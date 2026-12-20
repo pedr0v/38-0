@@ -55,7 +55,7 @@ import {
 } from '../../../supabase/functions/_shared/mpCore/room.ts'
 import type { SqlClient } from '../../../supabase/functions/_shared/mpSettlement/writer.ts'
 import { cleanName } from '../../../supabase/functions/_shared/multiplayerResultRows.ts'
-import { intIn, isObject, oneOf, own, uuid } from './effectValues.ts'
+import { intIn, isObject, oneOf, own, textOrEmpty, uuid } from './effectValues.ts'
 
 // A seat's name as the room holds it (the same bound as roomSettlement.ts).
 const DISPLAY_NAME_MAX = 200
@@ -259,7 +259,7 @@ export async function applyChatReport(sql: SqlClient, effect: ReportEffect): Pro
     message.displayName, message.body, String(message.createdAt), JSON.stringify(effect.context),
     effect.reason, effect.reasonDetail,
   ])
-  const outcome = String(rows[0]?.outcome ?? '')
+  const outcome = textOrEmpty(rows[0]?.outcome)
   return REPORT_OUTCOMES[outcome] ?? { status: 'retry', outcome: 'unknown', error: 'db-error' }
 }
 
@@ -270,7 +270,7 @@ export async function applyChatModerate(sql: SqlClient, effectId: string, seq: n
     effect.action, effect.banHours == null ? null : String(effect.banHours), String(effect.permanent), effect.reason,
     JSON.stringify(effect.context),
   ])
-  const outcome = String(rows[0]?.outcome ?? '')
+  const outcome = textOrEmpty(rows[0]?.outcome)
   if (outcome === 'banned' || outcome === 'expired') {
     const bannedUntil = bannedUntilOf(rows[0]?.banned_until_ms)
     // A ban that ran out always comes with an end: without one the room would start it again.

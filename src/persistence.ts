@@ -879,7 +879,7 @@ function isGroupStage(value: unknown, teamCount: number, userIndex: number, acti
   })) return false
   const groupsWithUser = value.groups.filter((group) => isObject(group) && Array.isArray(group.teams) && group.teams.includes(userIndex))
   if (groupsWithUser.length !== 1 || value.groups[value.userGroup as number] !== groupsWithUser[0]) return false
-  const userGroup = groupsWithUser[0]
+  const userGroup: unknown = groupsWithUser[0]
   const userLocalIndex = isObject(userGroup) && Array.isArray(userGroup.teams) ? userGroup.teams.indexOf(userIndex) : -1
   return userLocalIndex >= 0 && value.fixtures.every((round) =>
     Array.isArray(round) && round.every((fixture) => isFixture(fixture, groupSize)) &&
@@ -893,7 +893,7 @@ function isSeasonCalendarFixture(value: unknown, teamCount: number, userIndex: n
   if (value.roundFixtures !== undefined) {
     if (!Array.isArray(value.roundFixtures) || !value.roundFixtures.every((fixture) => isFixture(fixture, teamCount)) ||
         value.roundFixtures.filter((fixture) => fixtureHasTeam(fixture, userIndex)).length !== 1) return false
-    const userFixture = value.roundFixtures.find((fixture) => fixtureHasTeam(fixture, userIndex))
+    const userFixture: unknown = value.roundFixtures.find((fixture) => fixtureHasTeam(fixture, userIndex))
     if (!isObject(userFixture) || userFixture.home !== value.home || userFixture.away !== value.away) return false
   }
   if (value.tieId !== undefined && typeof value.tieId !== 'string') return false
@@ -996,7 +996,7 @@ function isSaveData(value: unknown, validateCareerCompetition?: ValidateCareerCo
     if (!Array.isArray(season.seasonSchedule) || (season.round as number) >= season.seasonSchedule.length) return false
   } else if (activeLeague) {
     if ((season.round as number) >= season.fixtures.length) return false
-    const activeRound = season.fixtures[season.round as number]
+    const activeRound: unknown = season.fixtures[season.round as number]
     if (!Array.isArray(activeRound) || activeRound.filter((fixture) => fixtureHasTeam(fixture, userIndex)).length !== 1) return false
   } else if ((season.round as number) > scheduleLength) return false
   if (season.phase === 'playoffs') {

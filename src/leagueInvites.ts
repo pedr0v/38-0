@@ -1,14 +1,18 @@
 import { getSupabase } from './lib/supabase'
 import { isValidLeagueKey } from './multiplayerLeagues'
+import { isRecord } from './shareMeta'
 
 export interface LeagueInvite { id: string; leagueKey: string; leagueName: string; createdAt: string }
 export async function listLeagueInvites(): Promise<LeagueInvite[]> {
   const client = await getSupabase()
   if (!client) return []
-  const { data, error } = await client.rpc('league_invites_list')
-  if (error) throw error
-  return (data ?? []).flatMap((row: Record<string, unknown>) =>
-    typeof row.id === 'string' && isValidLeagueKey(row.league_key) && typeof row.league_name === 'string'
+  const answer = await client.rpc('league_invites_list')
+  if (answer.error) throw answer.error
+  // A list that isn't an array, or a row of the wrong shape, reads as no invite.
+  const data: unknown = answer.data
+  const rows: unknown[] = Array.isArray(data) ? data : []
+  return rows.flatMap((row) =>
+    isRecord(row) && typeof row.id === 'string' && isValidLeagueKey(row.league_key) && typeof row.league_name === 'string'
       ? [{ id: row.id, leagueKey: row.league_key, leagueName: row.league_name, createdAt: String(row.created_at) }] : [])
 }
 export async function sendLeagueInvite(leagueKey: string, userKey: string): Promise<void> {

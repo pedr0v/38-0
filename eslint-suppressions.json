@@ -88,19 +88,6 @@
       "count": 1
     }
   },
-  "src/dailyClientGate.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
-  "src/dailyHome.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  },
   "src/data/catalogAdmission.ts": {
     "local/import-boundary": {
       "count": 1
@@ -137,20 +124,6 @@
       "count": 1
     }
   },
-  "src/leagueInvites.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-call": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
-    }
-  },
   "src/memberTrial.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
@@ -169,11 +142,6 @@
   "src/membershipManage.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 3
-    }
-  },
-  "src/mpRoomCreateRequest.ts": {
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
     }
   },
   "src/multiplayer.ts": {
@@ -243,16 +211,8 @@
     }
   },
   "src/persistence.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 3
-    },
     "local/import-boundary": {
       "count": 1
-    }
-  },
-  "src/posthogEvents.ts": {
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 3
     }
   },
   "src/profanity.ts": {
@@ -268,11 +228,6 @@
   "src/pushNotifications.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 3
-    }
-  },
-  "src/records.ts": {
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
     }
   },
   "src/referrals.ts": {

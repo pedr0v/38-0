@@ -2896,11 +2896,12 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // account's room. A route transition does the same when it targets a different loaded room or
   // browser Back clears a deep-link code; the room itself writes its code into the URL after
   // joining from the lobby and must survive that steady empty-code state.
+  const readLoadedRoomCode = useEffectEvent(() => normalizeRoomCode(snapshot?.room.code ?? ''))
   useEffect(() => {
     const firstRun = !identityTransitionInitializedRef.current
     const identityChanged = authUserRef.current !== auth.userId
     const nextInitialCode = normalizeRoomCode(initialCode ?? '')
-    const loadedRoomCode = normalizeRoomCode(snapshot?.room.code ?? '')
+    const loadedRoomCode = readLoadedRoomCode()
     const previousInitialCode = previousInitialCodeRef.current
     previousInitialCodeRef.current = nextInitialCode
     const clearedLoadedDeepLink = !!previousInitialCode && !nextInitialCode && !!loadedRoomCode
@@ -2925,16 +2926,18 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     const saved = loadMultiplayerSessions(auth.userId)
     setSavedSessions(initialCode ? [] : saved)
     setRestoringRoom(!!initialCode && !!loadMultiplayerSession(initialCode, auth.userId))
-  }, [auth.userId, initialCode]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [auth.userId, initialCode, trackRoomLeft])
 
   // Render from a display-localized copy of the snapshot (CPU squad names via tr()); the raw
   // snapshot state keeps the server-canonical strings that snapshot-version hashing relies on.
-  // getLang() makes the memo recompute when the language toggle re-renders the tree.
+  // localizeMultiplayerSnapshot reads the language through getLang(): the copy is kept with the
+  // language it was made in, so the language toggle makes a new one.
   const lang = getLang()
-  const localizedSnapshot = useMemo(
-    () => localizeMultiplayerSnapshot(snapshot),
-    [snapshot, lang], // eslint-disable-line react-hooks/exhaustive-deps
+  const localized = useMemo(
+    () => ({ lang, snapshot: localizeMultiplayerSnapshot(snapshot) }),
+    [snapshot, lang],
   )
+  const localizedSnapshot = localized.snapshot
   const room = localizedSnapshot?.room ?? null
   // The lobby of a phone, the lobby of the site and the lobby beside the rail are three trees, so a
   // window that crosses 640px or 1024px swaps them and would request the band and the 300×250 again
@@ -3111,20 +3114,21 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // The broadcast reports from its own effects, which run before this screen's effects in the same
   // commit: the ref lets the automatic actions see a report the state does not hold yet.
   const presentationRef = useRef<typeof presentation>(null)
+  const presentationRoomId = room?.id
   const reportPresentation = useCallback((fixtureId: string, state: MultiplayerPresentationState | null) => {
     const current = presentationRef.current
     let next = current
     if (state == null) {
       if (current?.fixtureId === fixtureId) next = null
-    } else if (room && liveState && liveRoundKey &&
+    } else if (presentationRoomId !== undefined && liveState && liveRoundKey &&
       presentationGatesFixture(liveState, fixtureId, isSpectating ? null : me?.id) &&
       !(current?.key === liveRoundKey && current.fixtureId === fixtureId && current.state === state)) {
-      next = { roomId: room.id, key: liveRoundKey, fixtureId, state, liveState }
+      next = { roomId: presentationRoomId, key: liveRoundKey, fixtureId, state, liveState }
     }
     if (next === current) return
     presentationRef.current = next
     setPresentation(next)
-  }, [room?.id, liveRoundKey, liveState, isSpectating, me?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [presentationRoomId, liveRoundKey, liveState, isSpectating, me?.id])
   const presentationStillPlaying = () => {
     const current = presentationRef.current
     return !!current && current.roomId === room?.id && current.key === liveRoundKey && current.state !== 'ended'
@@ -3283,7 +3287,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
 
   // Every seated player emits the same low-cardinality lifecycle boundaries. The local room/player
   // IDs are used only for in-memory duplicate suppression and are never included in GA payloads.
-  useEffect(() => {
+  const trackRoomStatus = useEffectEvent(() => {
     if (!room) {
       analyticsRoomStatusRef.current = null
       return
@@ -3324,7 +3328,10 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       })
     }
     analyticsRoomStatusRef.current = { id: room.id, status: room.status }
-  }, [room?.id, room?.status, session?.playerId, me?.id, isSpectating, humanCount, cpuCount, isHost, trackMultiplayerTransition]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => {
+    trackRoomStatus()
+  }, [room?.id, room?.status, session?.playerId, me?.id, isSpectating, humanCount, cpuCount, isHost])
   const headlineOutcome = multiplayerHeadlineOutcome(revealedLiveState, players, me?.id, room, { revealChampion: liveComplete, pendingEntry: !!pendingCupEntry })
   const headlineReady = !!headlineOutcome && (liveComplete || alreadyEliminatedSpectator)
   // The app shell: a room won is felt (a title, the haptic map), once, when its headline shows after
@@ -4038,7 +4045,9 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
 
   const connectionSession = room && session && me && !isSpectating ? session : null
 
-  useEffect(() => {
+  // The draft sync opens again only when the room or the seat changes; its refusals are handled
+  // with the account and the handlers of the render that opened it.
+  const openDraftSync = useEffectEvent(() => {
     // The live draft has no private draft ops to sync.
     if (!room || !session || liveDraftRoom) return
     let cancelled = false
@@ -4071,7 +4080,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       sync.reset()
       if (draftSyncRef.current === sync) draftSyncRef.current = null
     }
-  }, [room?.id, room?.code, session?.playerId, session?.playerToken, liveDraftRoom]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => openDraftSync(), [room?.id, room?.code, session?.playerId, session?.playerToken, liveDraftRoom])
 
   const connectionSeated = connectionSession !== null
   useEffect(() => {
@@ -4175,21 +4185,24 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     playerIdleForMs,
   ])
 
+  const finishedRoomCode = !room || room.status !== 'finished' ? undefined : room.code
+  const finishedPlayerId = session?.playerId
+  const finishedPlayerToken = session?.playerToken
   useEffect(() => {
-    if (!room || room.status !== 'finished' || !session) return
+    if (finishedRoomCode === undefined || finishedPlayerId === undefined || finishedPlayerToken === undefined) return
     const timer = window.setTimeout(() => {
       void multiplayerRequest('leave_room', {
-        code: room.code,
-        playerId: session.playerId,
-        playerToken: session.playerToken,
+        code: finishedRoomCode,
+        playerId: finishedPlayerId,
+        playerToken: finishedPlayerToken,
         abandon: true,
       })
-      removeMultiplayerSession(room.code, auth.userId)
+      removeMultiplayerSession(finishedRoomCode, auth.userId)
       setSavedSessions(loadMultiplayerSessions(auth.userId))
       setSession(null)
     }, FINISHED_ROOM_AUTO_ABANDON_MS)
     return () => window.clearTimeout(timer)
-  }, [room?.code, room?.status, session?.playerId, session?.playerToken, auth.userId]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [finishedRoomCode, finishedPlayerId, finishedPlayerToken, auth.userId])
 
   const openCompetitionMembershipCta = (lockedCompetition: MultiplayerCompetition, promised?: MemberCallPromise) => {
     if (nativeBillingUnavailable) return
@@ -4631,14 +4644,17 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // "Jogar agora" asked from the Home: enter once the account can play. A player already in a room
   // stays there. Either way the request is handed back, so it never fires twice. The Home asks only
   // while the server offers the queue (src/quickPlayLaunch.ts).
-  useEffect(() => {
+  const takeQuickPlayRequest = useEffectEvent(() => {
     if (quickPlayRequest == null || quickPlayRequestRef.current === quickPlayRequest) return
     if (!auth.ready || !auth.cloudEnabled || !auth.isRegistered || restoringRoom || busy) return
     quickPlayRequestRef.current = quickPlayRequest
     onQuickPlayRequestHandled?.()
     if (room || initialCode) return
     void enterQuickPlay()
-  }, [quickPlayRequest, auth.ready, auth.cloudEnabled, auth.isRegistered, restoringRoom, busy, room?.id, initialCode]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => {
+    takeQuickPlayRequest()
+  }, [quickPlayRequest, auth.ready, auth.cloudEnabled, auth.isRegistered, restoringRoom, busy, room?.id, initialCode])
 
   type JoinSource = 'invite_link' | 'manual_code' | 'public_list' | 'resume'
 
@@ -4873,18 +4889,21 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // The guest lobby, a room link: the visitor lands in the lobby with the account sheet open for
   // that room (the code box holds it too). After the sign-in the room is joined, as below.
   const linkSeatAskedRef = useRef<string | null>(null)
+  const askLinkSeatSignIn = useEffectEvent((code: string) => {
+    askSeatSignIn(code, getAcquisitionContext().entry_type === 'multiplayer_invite' ? 'invite_link' : 'manual_code')
+  })
   useEffect(() => {
     const code = normalizeRoomCode(initialCode ?? '')
     if (!guestVisitor || !code || linkSeatAskedRef.current === code) return
     linkSeatAskedRef.current = code
-    askSeatSignIn(code, getAcquisitionContext().entry_type === 'multiplayer_invite' ? 'invite_link' : 'manual_code')
-  }, [guestVisitor, initialCode]) // eslint-disable-line react-hooks/exhaustive-deps
+    askLinkSeatSignIn(code)
+  }, [guestVisitor, initialCode])
 
   // The guest lobby: the room a visitor asked to sit in before signing in. App mounts the screen
   // again with the account (keyed by user), and this mount joins that room once, through the join
   // of the code box. A link to another room wins, and a seat saved for the room is the restore's.
   const seatResumeCheckedRef = useRef(false)
-  useEffect(() => {
+  const joinSeatAskedBeforeSignIn = useEffectEvent(() => {
     if (seatResumeCheckedRef.current || !auth.ready || !auth.cloudEnabled || !auth.isRegistered) return
     if (restoringRoom || busy || room) return
     seatResumeCheckedRef.current = true
@@ -4894,7 +4913,10 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     if (linkCode && linkCode !== pending.code) return
     if (loadMultiplayerSession(pending.code, auth.userId)) return
     void joinRoom(pending.code, pending.source)
-  }, [auth.ready, auth.cloudEnabled, auth.isRegistered, restoringRoom, busy, room?.id, initialCode]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => {
+    joinSeatAskedBeforeSignIn()
+  }, [auth.ready, auth.cloudEnabled, auth.isRegistered, restoringRoom, busy, room?.id, initialCode])
 
   const startRoomDraft = async (auto = false) => {
     if (!room || !session) return
@@ -4926,7 +4948,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     }
   }
 
-  useEffect(() => {
+  const scheduleLobbyAutoStart = useEffectEvent(() => {
     if (!room || room.status !== 'lobby' || !session || busy || !enoughHumansToStart) return
     const key = multiplayerLobbyAutoStartKey({
       roomId: room.id,
@@ -4940,7 +4962,11 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     autoLobbyStartRef.current = key
     const timer = window.setTimeout(() => void startRoomDraft(true), 0)
     return () => window.clearTimeout(timer)
-  }, [room?.status, room?.id, room?.settings?.lobbyReadyAt, session?.playerId, busy, enoughHumansToStart, lobbyMsLeft, onlineHumanCount]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(
+    () => scheduleLobbyAutoStart(),
+    [room?.status, room?.id, room?.settings?.lobbyReadyAt, session?.playerId, busy, enoughHumansToStart, lobbyMsLeft, onlineHumanCount],
+  )
 
   const syncDraftProgress = (next: DraftState) => {
     if (blockedByEngineSkew(snapshot?.room)) return
@@ -4995,13 +5021,14 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     ? JSON.stringify([room.id, room.seed, room.started_at, me.id])
     : null
   const serverDraftOpsRef = useRef<{ identity: string; ops: MultiplayerSnapshot['players'][number]['draft_ops'] } | null>(null)
+  const meDraftOps = me?.draft_ops
   useEffect(() => {
-    if (draftOpsIdentity && me && me.draft_ops !== undefined) serverDraftOpsRef.current = { identity: draftOpsIdentity, ops: me.draft_ops }
-  }, [draftOpsIdentity, me?.draft_ops]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (draftOpsIdentity && meDraftOps !== undefined) serverDraftOpsRef.current = { identity: draftOpsIdentity, ops: meDraftOps }
+  }, [draftOpsIdentity, meDraftOps])
 
   // Declared after confirmDraft: resuming a draft whose ops already cover all 11 picks re-submits
   // the confirmation immediately (see below).
-  useEffect(() => {
+  const startPrivateDraft = useEffectEvent(() => {
     if (!room || !me || !session) return
     if (room.status !== 'drafting') return
     // The server runs the live draft. There is no private draft to start or resume.
@@ -5052,9 +5079,13 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       else setMsg(multiplayerErrorMessage(e))
     })
     return () => { cancelled = true }
-  }, [draftKey, catalogBlocked, catalogRevision, me?.draft_status, session?.playerId, draft, auth.paid, liveDraftRoom]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(
+    () => startPrivateDraft(),
+    [draftKey, catalogBlocked, catalogRevision, me?.draft_status, session?.playerId, draft, auth.paid, liveDraftRoom],
+  )
 
-  useEffect(() => {
+  const confirmDraftOnTimeout = useEffectEvent(() => {
     if (!room || room.status !== 'drafting' || !draft || !session || me?.draft_status === 'confirmed') return
     if (liveDraftRoom) return
     if (draftMsLeft == null || draftMsLeft > 0 || autoConfirmedRef.current) return
@@ -5063,7 +5094,10 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     setDraft(completed)
     setMsg(L('Tempo esgotado: completamos seu draft automaticamente.', 'Time is up: your draft was completed automatically.', 'Tiempo agotado: completamos tu draft automáticamente.'))
     void confirmDraft(completed)
-  }, [room?.status, draftMsLeft, draft, session?.playerId, me?.draft_status, liveDraftRoom]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => {
+    confirmDraftOnTimeout()
+  }, [room?.status, draftMsLeft, draft, session?.playerId, me?.draft_status, liveDraftRoom])
 
   // The speed toggle persists immediately as a room setting (host-only), so every kickoff path —
   // manual start, another client's auto-start after the deadline, or the server's auto-advance —
@@ -5112,7 +5146,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     }
   }
 
-  useEffect(() => {
+  const scheduleRoundAutoStart = useEffectEvent(() => {
     if (!room || isSpectating || !session || room.status !== 'ready' || !canStartLiveRound || busy) return
     const hostStartsImmediately = multiplayerQueueRoom(room) || (isHost && autoStart)
     if (!hostStartsImmediately && (roundStartMsLeft == null || roundStartMsLeft > 0)) return
@@ -5121,7 +5155,11 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     autoRoundStartRef.current = key
     const timer = window.setTimeout(() => void startLiveRound(), 0)
     return () => window.clearTimeout(timer)
-  }, [room?.status, room?.id, room?.current_round, room?.updated_at, canStartLiveRound, busy, roundStartMsLeft, isSpectating, session?.playerId, isHost, autoStart]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(
+    () => scheduleRoundAutoStart(),
+    [room?.status, room?.id, room?.current_round, room?.updated_at, canStartLiveRound, busy, roundStartMsLeft, isSpectating, session?.playerId, isHost, autoStart],
+  )
 
   // The toggle mirrors the room's host-owned speed setting, so it survives reloads and every seat
   // (host included) sees the speed the next round will actually use.
@@ -5179,24 +5217,34 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
     })
   }
 
-  useEffect(() => {
+  const autoReadyAfterRound = useEffectEvent(() => {
     if (!room || room.status !== 'live' || !liveState || !session || isSpectating || !autoReady || !liveComplete || liveReady || busy) return
     if (presentationStillPlaying()) return
     fireAutoRoundReady(false)
-  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, session?.playerId, isSpectating, autoReady, liveComplete, liveReady, busy]) // eslint-disable-line react-hooks/exhaustive-deps
-
+  })
   useEffect(() => {
+    autoReadyAfterRound()
+  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, session?.playerId, isSpectating, autoReady, liveComplete, liveReady, busy])
+
+  const readyOnReadyTimeout = useEffectEvent(() => {
     if (!room || room.status !== 'live' || !liveState || !session || liveReady || busy || liveHeldOver) return
     if (liveReadyMsLeft == null || liveReadyMsLeft > 0) return
     fireAutoRoundReady(true)
-  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, liveReadyMsLeft, session?.playerId, liveReady, busy, liveHeldOver]) // eslint-disable-line react-hooks/exhaustive-deps
-
+  })
   useEffect(() => {
+    readyOnReadyTimeout()
+  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, liveReadyMsLeft, session?.playerId, liveReady, busy, liveHeldOver])
+
+  const readyAfterCampaignOver = useEffectEvent(() => {
     if (!room || room.status !== 'live' || !liveState || !session || liveReady || busy) return
     if (!meCampaignOver || !liveComplete || presentationStillPlaying()) return
     const timer = window.setTimeout(() => { void markRoundReady(true) }, 0)
     return () => window.clearTimeout(timer)
-  }, [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, meCampaignOver, liveComplete, session?.playerId, liveReady, busy]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(
+    () => readyAfterCampaignOver(),
+    [room?.status, room?.id, liveState?.roundNumber, liveState?.createdAt, meCampaignOver, liveComplete, session?.playerId, liveReady, busy],
+  )
 
   useEffect(() => {
     const record = headlineOutcome?.record
@@ -5252,7 +5300,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
 
   // Draw the headline PNG once per headline and tier. headlineOutcome is a new object on every
   // render, and storing the PNG renders again, so the effect follows the headline key, never the object.
-  useEffect(() => {
+  const drawHeadlineCard = useEffectEvent(() => {
     if (!headlineOutcome || !headlineReady || headlineCardBlob) return
     let cancelled = false
     const patron = auth.patron
@@ -5261,7 +5309,8 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       .catch(() => {})
     // A newer headline, or a change of tier, drops a PNG still being drawn for this one.
     return () => { cancelled = true }
-  }, [headlineOutcome?.key, headlineReady, auth.patron]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => drawHeadlineCard(), [headlineOutcome?.key, headlineReady, auth.patron])
 
   const copyLink = async () => {
     if (!roomLink) return
@@ -5301,7 +5350,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // lobby's settings, in the lobby's competition or, when this account cannot create that one, the
   // first one it can. The invite share opens once the room is on screen. A visitor is asked for an
   // account instead, and a player already in a room shares that room. Each request runs once.
-  useEffect(() => {
+  const takeCreateRoomRequest = useEffectEvent(() => {
     if (createRoomRequest == null || createRoomRequestRef.current === createRoomRequest || !auth.ready) return
     if (!auth.isRegistered || !auth.cloudEnabled) {
       createRoomRequestRef.current = createRoomRequest
@@ -5327,13 +5376,19 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
       if (!created) inviteShareAfterCreateRef.current = false
       onCreateRoomRequestHandled?.(created ? 'created' : 'failed')
     })
-  }, [createRoomRequest, auth.ready, auth.isRegistered, auth.cloudEnabled, restoringRoom, busy, room?.id]) // eslint-disable-line react-hooks/exhaustive-deps
-
+  })
   useEffect(() => {
+    takeCreateRoomRequest()
+  }, [createRoomRequest, auth.ready, auth.isRegistered, auth.cloudEnabled, restoringRoom, busy, room?.id])
+
+  const shareCreatedRoom = useEffectEvent(() => {
     if (!inviteShareAfterCreateRef.current || !room) return
     inviteShareAfterCreateRef.current = false
     void shareRoomInvite()
-  }, [room?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => {
+    shareCreatedRoom()
+  }, [room?.id])
 
   const multiplayerHeadlineUrl = () => `https://${siteUrl()}`
   const multiplayerHeadlineShareText = () => headlineOutcome

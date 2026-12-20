@@ -50,4 +50,24 @@ describe('the moving round window', () => {
     rerender(<MultiplayerRoundRail roomId="room" current={8} total={20} complete nextOpponent="Next player" />)
     expect(scrollTo).not.toHaveBeenCalled()
   })
+
+  it('keeps the latest label of a live round once the round is over', () => {
+    setLang('en')
+    sessionStorage.clear()
+    const live = (label: string): MultiplayerLiveState => ({ roundNumber: 1, label, createdAt: '2026-12-19T00:00:00Z', status: 'complete', speed: 'normal', fixtures: [], readyPlayerIds: [] })
+    const { rerender } = render(<MultiplayerRoundRail roomId="labels" current={1} total={3} complete={false} liveState={live('Group stage')} />)
+    rerender(<MultiplayerRoundRail roomId="labels" current={1} total={3} complete={false} liveState={live('Round of 16')} />)
+    rerender(<MultiplayerRoundRail roomId="labels" current={2} total={3} complete={false} />)
+    expect(screen.getByText('Round of 16')).toBeTruthy()
+    expect(screen.queryByText('Group stage')).toBeNull()
+    expect(JSON.parse(sessionStorage.getItem('38-0:round-results:labels:spectator') ?? '{}')).toEqual({ 1: { label: 'Round of 16' } })
+  })
+
+  it('writes no round history while there is no live round', () => {
+    setLang('en')
+    sessionStorage.clear()
+    const { rerender } = render(<MultiplayerRoundRail roomId="idle" current={1} total={3} complete={false} playerId="me" />)
+    rerender(<MultiplayerRoundRail roomId="idle" current={1} total={3} complete={false} playerId="me" liveState={null} />)
+    expect(sessionStorage.getItem('38-0:round-results:idle:me')).toBeNull()
+  })
 })

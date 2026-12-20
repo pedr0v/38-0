@@ -155,6 +155,28 @@ describe('Discord deep links', () => {
     expect(screen.getByLabelText(/E-mail/i)).toBeTruthy()
     await waitFor(() => expect(wakeAuth).toHaveBeenCalled())
   })
+
+  it('cleans the ?discord=linked return in place and keeps the app history entry', async () => {
+    localStorage.setItem('38-0:lang', 'en')
+    setLang('en')
+    window.history.replaceState(null, '', '/?discord=linked')
+    const refreshProfile = vi.fn(async () => true)
+    const [{ default: App }, { AuthCtx }] = await Promise.all([
+      import('../src/App'),
+      import('../src/authContext'),
+    ])
+
+    render(
+      <AuthCtx.Provider value={authValue({ refreshProfile })}>
+        <App />
+      </AuthCtx.Provider>,
+    )
+
+    await waitFor(() => expect(window.location.search).toBe(''))
+    expect(refreshProfile).toHaveBeenCalledOnce()
+    // The return replaced its own entry: the App still knows it as its first screen.
+    expect(window.history.state).toEqual(expect.objectContaining({ __38zeroNavigation: { index: 0, screen: 'home' } }))
+  })
 })
 
 describe('browser history routes', () => {

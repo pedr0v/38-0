@@ -1,0 +1,32 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "daily-home",
+ "fixtureHits": 0,
+ "marks": [
+  {
+   "step": "home",
+   "url": "/?play=world-cup",
+   "rpc": [
+    "friend_presence_heartbeat 204",
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "claim_account_notice 200",
+    "daily_challenge_attempts_used 200",
+    "daily_duel_result 200",
+    "daily_duel_result 200"
+   ],
+   "text": "38–0\n1\n38–0\nPLAY\nSUNDAY · DEC 20, 2026\nEDITION NO. 188\nTODAY\nDAILY CHALLENGE #188\nnew in 16:50:47\nDIDI × JOSEF MASOPUST\nNo one is ranked yet.\nM\nT\nW\nT\nF\nS\nS\n0 DAYS\nPLAY THE CHALLENGE\n→\n★ 2 attempts today\nExtra challenge #187\nPremier League\nTop 3, leaderboard and how it works\nClassic World Cup · Armchair boss · 3-5-2 · Balanced · ⭐ Stars · 📖 Encyclopedia\nChallenge archive\nplay the past Challenges, no ranking\nPATRON\nWITH FRIENDS\nSee rooms\nCREATE ROOM\nI HAVE A CODE\nNEW CAMPAIGN\nBrasileirão\nLibertadores\nCopa Sudamericana\nNEW\nPremier League\nBundesliga\nNEW\nSerie A\nNEW\nLigue 1\nNEW\nMLS\nNEW\nLiga MX\nNEW\nArgentine League\nNEW\nWorld Cup\nCopa do Brasil\nFA Cup\nChampions League\nCopa América\nClub World Cup\nUEFA Euro\nBrazilian Season\nEnglish Season\nClassic World Cup\n4-3-3 · Armchair boss · Classic\nOptions\nROLL THE DRAFT\n→\nFree draft (practice)\nbuild any team, no draw\nPATRON\nGuides and game modes\nPLAY\nCAREER\nMULTI\nPASSPORT\nPROFILE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

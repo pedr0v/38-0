@@ -1,0 +1,60 @@
+{
+ "variant": "pr",
+ "shell": "webapp",
+ "scenario": "probe-medals-mixed",
+ "fixtureHits": 2,
+ "marks": [
+  {
+   "step": "my-profile",
+   "url": "/multi/profile",
+   "rpc": [
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "multiplayer_series_table 200",
+    "multiplayer_my_public_profile 200",
+    "club_profile 200"
+   ],
+   "text": "PROFILE\nQA\nQA ME\n@qa2324-me\nPATRON\n0\nTITLES\n0\nROOMS\n0\nDAY STREAK\n@\nMy account\nme@qa2324.example.com\n★\nFrames and medals\nMy player and public page\nT\nTrophies\n0 titles · 0 campaigns\nA\nFriends\n★\n38-0 Patron\nMy subscription\nAPP\nTheme\nDay\nNight\nLanguage\nPT\nEN\nES\nHELP\nHow to play\nCompetitions and formats\nHistoric squads\nFAQ\nAbout\nPrivacy\nTerms\nContact\n@jogue38zero\nDiscord\nSign out\nDelete account\n38-0 · a fan game · players and clubs named belong to their owners",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57412/assets/dist-CwZLSHrE.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "medals-screen",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "friend_presence_heartbeat 204",
+    "multiplayer_my_public_profile 200",
+    "multiplayer_my_medals 200",
+    "multiplayer_public_profile 200",
+    "multiplayer_my_medals 200",
+    "multiplayer_series_table 200"
+   ],
+   "text": "COULD NOT LOAD PROFILE\nTry again in a moment.\nTRY AGAIN",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57412/assets/dist-CwZLSHrE.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57412/assets/dist-CwZLSHrE.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "probe-h2h-prependnull",
+ "fixtureHits": 2,
+ "marks": [
+  {
+   "step": "board",
+   "url": "/ranking",
+   "rpc": [
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "membership_my_gifts 200",
+    "daily_home_snapshot 200",
+    "multiplayer_passport_status 200",
+    "multiplayer_my_leagues 200",
+    "daily_challenge_overall_ranking 200",
+    "multiplayer_pass_status 200",
+    "multiplayer_current_season_window 200",
+    "multiplayer_series_table 200",
+    "multiplayer_season_ranking 200",
+    "multiplayer_head_to_head 200",
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · OVERALL\nhow does the season work?\nHEAD-TO-HEAD UNAVAILABLE RIGHT NOW.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

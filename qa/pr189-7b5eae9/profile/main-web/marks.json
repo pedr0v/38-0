@@ -1,0 +1,339 @@
+{
+ "variant": "main",
+ "shell": "web",
+ "scenario": "profile",
+ "fixtureHits": 0,
+ "marks": [
+  {
+   "step": "my-profile",
+   "url": "/multi/profile",
+   "rpc": [
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "league_invites_list 200",
+    "multiplayer_series_table 200",
+    "multiplayer_my_public_profile 200",
+    "club_profile 200"
+   ],
+   "text": "PROFILE\nCUSTOMIZE CLUB\n@QA2324-ME\nMEMBER SINCE 2026\nQA\nQA ME\n@qa2324-me\nPATRON\n0\nTITLES\n0\nROOMS\n0\nDAY STREAK\n@\nMy account\nme@qa2324.example.com\n★\nFrames and medals\nMy player and public page\nT\nTrophies\n0 titles · 0 campaigns\nA\nFriends\n★\n38-0 Patron\nMy subscription\nWEBSITE\nTheme\nDay\nNight\nLanguage\nPT\nEN\nES\nHELP\nHow to play\nCompetitions and formats\nHistoric squads\nFAQ\nAbout\nPrivacy\nTerms\nContact\n@jogue38zero\nDiscord\nSign out\nDelete account",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "medals-editor",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_my_public_profile 200",
+    "multiplayer_my_medals 200",
+    "multiplayer_public_profile 200",
+    "multiplayer_my_medals 200",
+    "multiplayer_series_table 200",
+    "club_profile 200",
+    "patron_season_frame_window 200"
+   ],
+   "text": "← BACK\n38zero.com.br/multi/user/qa2324-me\nVIEW AS VISITOR\nLIVE PREVIEW\n▶ TEST ENTRANCE\n1 · IN THE ROOM CARD\nQA\nQA Me\nCOACH\n✓ READY\nQA Me\n—\n2 · IN THE BROADCAST\n● CLUB STADIUM\nQA\nQA ME\n2 × 1\nOPPONENT\nExample score · no gameplay effect\n3 · PUBLIC PROFILE\nQA\nCOACH\nQA ME\n@qa2324-me\nRANK\n#26\nPOINTS\n55\nTITLES\n0\nROOMS\n5\nCUSTOMIZE\n💠 PATRONO\nIDENTITY\nFREE\nNick\nClub name\nProfile link\nBio · 0/160\nFAVORITE CLUB\nREMOVE CLUB\nFRAME\nYour style on cards, rankings and your profile.\nEARNED AND MEMBER\nQA\nNo frame\n👑\nQA\nMember\n7\nQA\nGarnet Stripes · Season 7\n7\nQA\nAquamarine Sash · Season 7\n7\nQA\nCoral Hoops · Season 7\n★\nQA\nClassic Era top 10\n🏆\nQA\nClassic Era champion\nPATRON\n✦\nQA\nRoyal Aurora\n≈\nQA\nDeep Tide\n◈\nQA\nNeon Prism\n✸\nQA\nLiving Ember\n❖\nQA\nGolden Turf\n◉\nQA\nSilver Eclipse\nCREST AND COLORS\nPATRONO\nYour crest appears in rooms, scoreboards and your profile.\nInitials\nQA\nShield\nQA\nRound\nQA\nDiamond\nQA\nPennant\nPRIMARY COLOR\nSECONDARY COLOR\nKIT\nPATRON\nShows on your public profile and your room card, next to your crest.\nPlain\nStripes\nHoops\nSash\nHalves\nSleeves\nSHIRT COLOR\nPATTERN COLOR\nSTADIUM\nPATRONO\nAppears in broadcasts when you are the home team.\nStadium name\n● STRIPED\n● CHECKERED\n● PLAIN\n● CIRCLES\nPROFILE THEME\nClassic\nStadium\nMidnight\nGold\n★ animated\nNeon\n★ animated\nAurora\n★ animated\nTITLE\nCoach\nUnbeaten\nDraft King\nProfessor\nDefensive\nAttacking\nLegend\nFounder\nPassport Master\nEARN\nROOM ENTRANCE\nPATRONO\nA short, silent animation. Respects reduced motion and can be disabled in the room.\nNone\nWhistle\nFlare\nBanner\nFireworks\nConfetti\nTifo\nDrums\nFloodlights\nFEATURED MEDAL\nFREE\nNone\n7 Garnet Stripes · Season 7\n7 Aquamarine Sash · Season 7\n7 Coral Hoops · Season 7\n★ Classic Era top 10\n🏆 Classic Era champion\nYOUR ACHIEVEMENTS\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nALL SAVED\nThe preview shows how others will see you.\nUNDO\nSAVE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "patron-frame-no-medal",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "club_update 200"
+   ],
+   "text": "← BACK\n38zero.com.br/multi/user/qa2324-me\nVIEW AS VISITOR\nLIVE PREVIEW\n▶ TEST ENTRANCE\n1 · IN THE ROOM CARD\n✦\nQA\nQA Me\nCOACH\n✓ READY\nQA Me\n—\n2 · IN THE BROADCAST\n● CLUB STADIUM\nQA\nQA ME\n2 × 1\nOPPONENT\nExample score · no gameplay effect\n3 · PUBLIC PROFILE\n✦\nQA\nCOACH\nQA ME\n@qa2324-me\nRANK\n#26\nPOINTS\n55\nTITLES\n0\nROOMS\n5\nCUSTOMIZE\n💠 PATRONO\nIDENTITY\nFREE\nNick\nClub name\nProfile link\nBio · 0/160\nFAVORITE CLUB\nREMOVE CLUB\nFRAME\nYour style on cards, rankings and your profile.\nEARNED AND MEMBER\nQA\nNo frame\n👑\nQA\nMember\n7\nQA\nGarnet Stripes · Season 7\n7\nQA\nAquamarine Sash · Season 7\n7\nQA\nCoral Hoops · Season 7\n★\nQA\nClassic Era top 10\n🏆\nQA\nClassic Era champion\nPATRON\n✦\nQA\nRoyal Aurora\n≈\nQA\nDeep Tide\n◈\nQA\nNeon Prism\n✸\nQA\nLiving Ember\n❖\nQA\nGolden Turf\n◉\nQA\nSilver Eclipse\nCREST AND COLORS\nPATRONO\nYour crest appears in rooms, scoreboards and your profile.\nInitials\nQA\nShield\nQA\nRound\nQA\nDiamond\nQA\nPennant\nPRIMARY COLOR\nSECONDARY COLOR\nKIT\nPATRON\nShows on your public profile and your room card, next to your crest.\nPlain\nStripes\nHoops\nSash\nHalves\nSleeves\nSHIRT COLOR\nPATTERN COLOR\nSTADIUM\nPATRONO\nAppears in broadcasts when you are the home team.\nStadium name\n● STRIPED\n● CHECKERED\n● PLAIN\n● CIRCLES\nPROFILE THEME\nClassic\nStadium\nMidnight\nGold\n★ animated\nNeon\n★ animated\nAurora\n★ animated\nTITLE\nCoach\nUnbeaten\nDraft King\nProfessor\nDefensive\nAttacking\nLegend\nFounder\nPassport Master\nEARN\nROOM ENTRANCE\nPATRONO\nA short, silent animation. Respects reduced motion and can be disabled in the room.\nNone\nWhistle\nFlare\nBanner\nFireworks\nConfetti\nTifo\nDrums\nFloodlights\nFEATURED MEDAL\nFREE\nNone\n7 Garnet Stripes · Season 7\n7 Aquamarine Sash · Season 7\n7 Coral Hoops · Season 7\n★ Classic Era top 10\n🏆 Classic Era champion\nYOUR ACHIEVEMENTS\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nALL SAVED\nAll saved!\nUNDO\nSAVE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "visitor-patron-frame-no-medal",
+   "url": "/u/qa2324-me",
+   "text": "COPY LINK\n✦\nQA\nCOACH\nQA ME\n@qa2324-me\nPATRON\nfor 3 months\nRoyal Aurora\nLiving football across every era.\n#26\nRANKING POSITION\n55\nPOINTS\n0\nTITLES\n1/20\nCOMPETITIONS\n5\nROOMS\nPASSPORT · LEVEL 1\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n5\n👑\nMember frame\nThe classic member frame, with exclusive glow and animation.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nCONNECTION\nSign in to add this player, manage friendships, and chat.\nSIGN IN OR CREATE ACCOUNT →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ]
+  },
+  {
+   "step": "patron-frame-with-medal",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "club_update 200"
+   ],
+   "text": "← BACK\n38zero.com.br/multi/user/qa2324-me\nVIEW AS VISITOR\nLIVE PREVIEW\n▶ TEST ENTRANCE\n1 · IN THE ROOM CARD\n✦\n🏆\nQA\nQA Me\nCOACH\n✓ READY\nQA Me\n🏆 Classic Era champion\n2 · IN THE BROADCAST\n● CLUB STADIUM\nQA\nQA ME\n2 × 1\nOPPONENT\nExample score · no gameplay effect\n3 · PUBLIC PROFILE\n✦\n🏆\nQA\nCOACH\nQA ME\n@qa2324-me\nRANK\n#26\nPOINTS\n55\nTITLES\n0\nROOMS\n5\nCUSTOMIZE\n💠 PATRONO\nIDENTITY\nFREE\nNick\nClub name\nProfile link\nBio · 0/160\nFAVORITE CLUB\nREMOVE CLUB\nFRAME\nYour style on cards, rankings and your profile.\nEARNED AND MEMBER\nQA\nNo frame\n👑\nQA\nMember\n7\nQA\nGarnet Stripes · Season 7\n7\nQA\nAquamarine Sash · Season 7\n7\nQA\nCoral Hoops · Season 7\n★\nQA\nClassic Era top 10\n🏆\nQA\nClassic Era champion\nPATRON\n✦\nQA\nRoyal Aurora\n≈\nQA\nDeep Tide\n◈\nQA\nNeon Prism\n✸\nQA\nLiving Ember\n❖\nQA\nGolden Turf\n◉\nQA\nSilver Eclipse\nCREST AND COLORS\nPATRONO\nYour crest appears in rooms, scoreboards and your profile.\nInitials\nQA\nShield\nQA\nRound\nQA\nDiamond\nQA\nPennant\nPRIMARY COLOR\nSECONDARY COLOR\nKIT\nPATRON\nShows on your public profile and your room card, next to your crest.\nPlain\nStripes\nHoops\nSash\nHalves\nSleeves\nSHIRT COLOR\nPATTERN COLOR\nSTADIUM\nPATRONO\nAppears in broadcasts when you are the home team.\nStadium name\n● STRIPED\n● CHECKERED\n● PLAIN\n● CIRCLES\nPROFILE THEME\nClassic\nStadium\nMidnight\nGold\n★ animated\nNeon\n★ animated\nAurora\n★ animated\nTITLE\nCoach\nUnbeaten\nDraft King\nProfessor\nDefensive\nAttacking\nLegend\nFounder\nPassport Master\nEARN\nROOM ENTRANCE\nPATRONO\nA short, silent animation. Respects reduced motion and can be disabled in the room.\nNone\nWhistle\nFlare\nBanner\nFireworks\nConfetti\nTifo\nDrums\nFloodlights\nFEATURED MEDAL\nFREE\nNone\n7 Garnet Stripes · Season 7\n7 Aquamarine Sash · Season 7\n7 Coral Hoops · Season 7\n★ Classic Era top 10\n🏆 Classic Era champion\nYOUR ACHIEVEMENTS\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nALL SAVED\nAll saved!\nUNDO\nSAVE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "visitor-patron-frame-with-medal",
+   "url": "/u/qa2324-me",
+   "text": "COPY LINK\n✦\n🏆\nQA\nCOACH\nQA ME\n@qa2324-me\nPATRON\nfor 3 months\nRoyal Aurora\nLiving football across every era.\n#26\nRANKING POSITION\n55\nPOINTS\n0\nTITLES\n1/20\nCOMPETITIONS\n5\nROOMS\nPASSPORT · LEVEL 1\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n5\n👑\nMember frame\nThe classic member frame, with exclusive glow and animation.\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nMEDAL ON DISPLAY\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\nFEATURED\n🏆 Classic Era champion\nCONNECTION\nSign in to add this player, manage friendships, and chat.\nSIGN IN OR CREATE ACCOUNT →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ]
+  },
+  {
+   "step": "medal-as-frame",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "club_update 200"
+   ],
+   "text": "← BACK\n38zero.com.br/multi/user/qa2324-me\nVIEW AS VISITOR\nLIVE PREVIEW\n▶ TEST ENTRANCE\n1 · IN THE ROOM CARD\n🏆\nQA\nQA Me\nCOACH\n✓ READY\nQA Me\n🏆 Classic Era champion\n2 · IN THE BROADCAST\n● CLUB STADIUM\nQA\nQA ME\n2 × 1\nOPPONENT\nExample score · no gameplay effect\n3 · PUBLIC PROFILE\n🏆\nQA\nCOACH\nQA ME\n@qa2324-me\nRANK\n#26\nPOINTS\n55\nTITLES\n0\nROOMS\n5\nCUSTOMIZE\n💠 PATRONO\nIDENTITY\nFREE\nNick\nClub name\nProfile link\nBio · 0/160\nFAVORITE CLUB\nREMOVE CLUB\nFRAME\nYour style on cards, rankings and your profile.\nEARNED AND MEMBER\nQA\nNo frame\n👑\nQA\nMember\n7\nQA\nGarnet Stripes · Season 7\n7\nQA\nAquamarine Sash · Season 7\n7\nQA\nCoral Hoops · Season 7\n★\nQA\nClassic Era top 10\n🏆\nQA\nClassic Era champion\nPATRON\n✦\nQA\nRoyal Aurora\n≈\nQA\nDeep Tide\n◈\nQA\nNeon Prism\n✸\nQA\nLiving Ember\n❖\nQA\nGolden Turf\n◉\nQA\nSilver Eclipse\nCREST AND COLORS\nPATRONO\nYour crest appears in rooms, scoreboards and your profile.\nInitials\nQA\nShield\nQA\nRound\nQA\nDiamond\nQA\nPennant\nPRIMARY COLOR\nSECONDARY COLOR\nKIT\nPATRON\nShows on your public profile and your room card, next to your crest.\nPlain\nStripes\nHoops\nSash\nHalves\nSleeves\nSHIRT COLOR\nPATTERN COLOR\nSTADIUM\nPATRONO\nAppears in broadcasts when you are the home team.\nStadium name\n● STRIPED\n● CHECKERED\n● PLAIN\n● CIRCLES\nPROFILE THEME\nClassic\nStadium\nMidnight\nGold\n★ animated\nNeon\n★ animated\nAurora\n★ animated\nTITLE\nCoach\nUnbeaten\nDraft King\nProfessor\nDefensive\nAttacking\nLegend\nFounder\nPassport Master\nEARN\nROOM ENTRANCE\nPATRONO\nA short, silent animation. Respects reduced motion and can be disabled in the room.\nNone\nWhistle\nFlare\nBanner\nFireworks\nConfetti\nTifo\nDrums\nFloodlights\nFEATURED MEDAL\nFREE\nNone\n7 Garnet Stripes · Season 7\n7 Aquamarine Sash · Season 7\n7 Coral Hoops · Season 7\n★ Classic Era top 10\n🏆 Classic Era champion\nYOUR ACHIEVEMENTS\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nFRAME EQUIPPED\nALL SAVED\nAll saved!\nUNDO\nSAVE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "member-frame",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "club_update 200"
+   ],
+   "text": "← BACK\n38zero.com.br/multi/user/qa2324-me\nVIEW AS VISITOR\nLIVE PREVIEW\n▶ TEST ENTRANCE\n1 · IN THE ROOM CARD\n👑\nQA\nQA Me\nCOACH\n✓ READY\nQA Me\n🏆 Classic Era champion\n2 · IN THE BROADCAST\n● CLUB STADIUM\nQA\nQA ME\n2 × 1\nOPPONENT\nExample score · no gameplay effect\n3 · PUBLIC PROFILE\n👑\nQA\nCOACH\nQA ME\n@qa2324-me\nRANK\n#26\nPOINTS\n55\nTITLES\n0\nROOMS\n5\nCUSTOMIZE\n💠 PATRONO\nIDENTITY\nFREE\nNick\nClub name\nProfile link\nBio · 0/160\nFAVORITE CLUB\nREMOVE CLUB\nFRAME\nYour style on cards, rankings and your profile.\nEARNED AND MEMBER\nQA\nNo frame\n👑\nQA\nMember\n7\nQA\nGarnet Stripes · Season 7\n7\nQA\nAquamarine Sash · Season 7\n7\nQA\nCoral Hoops · Season 7\n★\nQA\nClassic Era top 10\n🏆\nQA\nClassic Era champion\nPATRON\n✦\nQA\nRoyal Aurora\n≈\nQA\nDeep Tide\n◈\nQA\nNeon Prism\n✸\nQA\nLiving Ember\n❖\nQA\nGolden Turf\n◉\nQA\nSilver Eclipse\nCREST AND COLORS\nPATRONO\nYour crest appears in rooms, scoreboards and your profile.\nInitials\nQA\nShield\nQA\nRound\nQA\nDiamond\nQA\nPennant\nPRIMARY COLOR\nSECONDARY COLOR\nKIT\nPATRON\nShows on your public profile and your room card, next to your crest.\nPlain\nStripes\nHoops\nSash\nHalves\nSleeves\nSHIRT COLOR\nPATTERN COLOR\nSTADIUM\nPATRONO\nAppears in broadcasts when you are the home team.\nStadium name\n● STRIPED\n● CHECKERED\n● PLAIN\n● CIRCLES\nPROFILE THEME\nClassic\nStadium\nMidnight\nGold\n★ animated\nNeon\n★ animated\nAurora\n★ animated\nTITLE\nCoach\nUnbeaten\nDraft King\nProfessor\nDefensive\nAttacking\nLegend\nFounder\nPassport Master\nEARN\nROOM ENTRANCE\nPATRONO\nA short, silent animation. Respects reduced motion and can be disabled in the room.\nNone\nWhistle\nFlare\nBanner\nFireworks\nConfetti\nTifo\nDrums\nFloodlights\nFEATURED MEDAL\nFREE\nNone\n7 Garnet Stripes · Season 7\n7 Aquamarine Sash · Season 7\n7 Coral Hoops · Season 7\n★ Classic Era top 10\n🏆 Classic Era champion\nYOUR ACHIEVEMENTS\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nALL SAVED\nAll saved!\nUNDO\nSAVE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "visitor-member-frame",
+   "url": "/u/qa2324-me",
+   "text": "COPY LINK\n👑\nQA\nCOACH\nQA ME\n@qa2324-me\nPATRON\nfor 3 months\nMember frame\nLiving football across every era.\n#26\nRANKING POSITION\n55\nPOINTS\n0\nTITLES\n1/20\nCOMPETITIONS\n5\nROOMS\nPASSPORT · LEVEL 1\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n5\n👑\nMember frame\nThe classic member frame, with exclusive glow and animation.\nFRAME EQUIPPED\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nFEATURED\n🏆 Classic Era champion\nCONNECTION\nSign in to add this player, manage friendships, and chat.\nSIGN IN OR CREATE ACCOUNT →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ]
+  },
+  {
+   "step": "bio-and-theme",
+   "url": "/multi/user/qa2324-me",
+   "rpc": [
+    "club_update 200"
+   ],
+   "text": "← BACK\n38zero.com.br/multi/user/qa2324-me\nVIEW AS VISITOR\nLIVE PREVIEW\n▶ TEST ENTRANCE\n1 · IN THE ROOM CARD\n👑\nQA\nQA Me\nCOACH\n✓ READY\nQA Me\n🏆 Classic Era champion\n2 · IN THE BROADCAST\n● CLUB STADIUM\nQA\nQA ME\n2 × 1\nOPPONENT\nExample score · no gameplay effect\n3 · PUBLIC PROFILE\n👑\nQA\nCOACH\nQA ME\n@qa2324-me\nQA 2309 bio main web\nRANK\n#26\nPOINTS\n55\nTITLES\n0\nROOMS\n5\nCUSTOMIZE\n💠 PATRONO\nIDENTITY\nFREE\nNick\nClub name\nProfile link\nBio · 20/160\nFAVORITE CLUB\nREMOVE CLUB\nFRAME\nYour style on cards, rankings and your profile.\nEARNED AND MEMBER\nQA\nNo frame\n👑\nQA\nMember\n7\nQA\nGarnet Stripes · Season 7\n7\nQA\nAquamarine Sash · Season 7\n7\nQA\nCoral Hoops · Season 7\n★\nQA\nClassic Era top 10\n🏆\nQA\nClassic Era champion\nPATRON\n✦\nQA\nRoyal Aurora\n≈\nQA\nDeep Tide\n◈\nQA\nNeon Prism\n✸\nQA\nLiving Ember\n❖\nQA\nGolden Turf\n◉\nQA\nSilver Eclipse\nCREST AND COLORS\nPATRONO\nYour crest appears in rooms, scoreboards and your profile.\nInitials\nQA\nShield\nQA\nRound\nQA\nDiamond\nQA\nPennant\nPRIMARY COLOR\nSECONDARY COLOR\nKIT\nPATRON\nShows on your public profile and your room card, next to your crest.\nPlain\nStripes\nHoops\nSash\nHalves\nSleeves\nSHIRT COLOR\nPATTERN COLOR\nSTADIUM\nPATRONO\nAppears in broadcasts when you are the home team.\nStadium name\n● STRIPED\n● CHECKERED\n● PLAIN\n● CIRCLES\nPROFILE THEME\nClassic\nStadium\nMidnight\nGold\n★ animated\nNeon\n★ animated\nAurora\n★ animated\nTITLE\nCoach\nUnbeaten\nDraft King\nProfessor\nDefensive\nAttacking\nLegend\nFounder\nPassport Master\nEARN\nROOM ENTRANCE\nPATRONO\nA short, silent animation. Respects reduced motion and can be disabled in the room.\nNone\nWhistle\nFlare\nBanner\nFireworks\nConfetti\nTifo\nDrums\nFloodlights\nFEATURED MEDAL\nFREE\nNone\n7 Garnet Stripes · Season 7\n7 Aquamarine Sash · Season 7\n7 Coral Hoops · Season 7\n★ Classic Era top 10\n🏆 Classic Era champion\nYOUR ACHIEVEMENTS\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nALL SAVED\nAll saved!\nUNDO\nSAVE",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "visitor-bio-theme",
+   "url": "/u/qa2324-me",
+   "text": "COPY LINK\n👑\nQA\nCOACH\nQA ME\n@qa2324-me\nPATRON\nfor 3 months\nMember frame\nQA 2309 bio main web\n#26\nRANKING POSITION\n55\nPOINTS\n0\nTITLES\n1/20\nCOMPETITIONS\n5\nROOMS\nPASSPORT · LEVEL 1\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n5\n👑\nMember frame\nThe classic member frame, with exclusive glow and animation.\nFRAME EQUIPPED\n7\nCoral Hoops · Season 7\nSeason 7 third kit: graphite with coral hoops from side to side. For those who were Patrons that season, forever.\n7\nAquamarine Sash · Season 7\nSeason 7 away kit: cream cloth crossed by an aquamarine sash. For those who were Patrons that season, forever.\n7\nGarnet Stripes · Season 7\nSeason 7 home kit: garnet and navy stripes with a cream collar. For those who were Patrons that season, forever.\n★\nClassic Era top 10\nPermanent achievement from the season that opened multiplayer.\n#7\n🏆\nClassic Era champion\nPermanent achievement from the season that opened multiplayer.\n#1\nFEATURED\n🏆 Classic Era champion\nCONNECTION\nSign in to add this player, manage friendships, and chat.\nSIGN IN OR CREATE ACCOUNT →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ]
+  },
+  {
+   "step": "public-by-slug-rival",
+   "url": "/u/qa2324-rival",
+   "rpc": [
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_public_profile 200",
+    "multiplayer_head_to_head 200",
+    "club_profile 200"
+   ],
+   "text": "COPY LINK\nQA\nCOACH\nQA RIVAL\n@qa2324-rival\nLiving football across every era.\n#1\nRANKING POSITION\n1180\nPOINTS\n1\nTITLES\n2/20\nCOMPETITIONS\n6\nROOMS\nPASSPORT · LEVEL 2\n★ PASSPORT COMPLETE ★\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n0\nNo medals yet.\nCONNECTION\ntry again\nNo connection. Try again.\nRECORD AGAINST QA RIVAL\nMATCHES WINS DRAWS LOSSES GOALS\n3 1 1 1 3–5",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "public-by-userkey-rival",
+   "url": "/u/qa2324-rival",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_public_profile_by_user_key 200",
+    "club_profile 200",
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "COPY LINK\nQA\nCOACH\nQA RIVAL\n@qa2324-rival\nLiving football across every era.\n#1\nRANKING POSITION\n1180\nPOINTS\n1\nTITLES\n2/20\nCOMPETITIONS\n6\nROOMS\nPASSPORT · LEVEL 2\n★ PASSPORT COMPLETE ★\nACHIEVEMENTS HALL\nMEDALS AND FRAMES\n0\nNo medals yet.\nCONNECTION\ntry again\nNo connection. Try again.\nRECORD AGAINST QA RIVAL\nMATCHES WINS DRAWS LOSSES GOALS\n3 1 1 1 3–5",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "public-unknown-slug",
+   "url": "/u/qa2324-nobody",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_public_profile 200"
+   ],
+   "text": "404 · MULTIPLAYER\nPLAYER NOT FOUND\nCheck the address and try again.",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

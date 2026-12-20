@@ -1,0 +1,33 @@
+{
+ "variant": "pr",
+ "shell": "web",
+ "scenario": "malformed-passport-string",
+ "fixtureHits": 1,
+ "marks": [
+  {
+   "step": "passport-landing",
+   "url": "/passaporte",
+   "rpc": [
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "multiplayer_passport_status 200",
+    "multiplayer_series_table 200",
+    "multiplayer_season_ranking 200",
+    "multiplayer_pass_status 200",
+    "multiplayer_achievements 200"
+   ],
+   "text": "PASSPORT\nSEASON 7 · CLOSES TODAY\nView achievements ↓\nView miles frames ↓\nSEASON 7\nYour passport\nPlay multiplayer →\nLEVEL 0\nTrail and goals\n›\n0 miles\n20 to level 1\nTraveler\nLEVEL 10\nExplorer\nLEVEL 20\nAmbassador\nLEVEL 30\nNEXT MILESTONE 200 miles to level 10 (×1.02)\nWeek goal 0/100\nSeal 0/12\nSTAMPS\nNORMAL · ENCYCLOPEDIA · STARS\nPassport unavailable right now.\nTRY AGAIN\nTrail, goals and rules\nWhat stamps, what it is worth and until when\nRANKING\nFull\n→\n1\nQ\nQA Rival\nLv 2 ★\n1,180\n2\nQ\nQA Player 01\nLv 3\n1,160\n3\n👑\nQ\nQA Player 02 👑 MEMBER\nLv 4\n1,140\n4\nQ\nQA Player 03\nLv 5\n1,120\n5\nQ\nQA Player 04\nLv 1\n1,100\n6\n👑\nQ\nQA Player 05 👑 MEMBER\nLv 2\n1,080\n7\nQ\nQA Player 06\nLv 3\n1,060\n8\nQ\nQA Player 07\nLv 4\n1,040\n9\n👑\nQ\nQA Player 08 👑 MEMBER\nLv 5\n1,020\n10\nQ\nQA Player 09\nLv 1\n1,000\n⋯\n26\n👑\nQ\nQA Me · you 💠 PATRON\nLv 1\n55\nREWARD: YOUR DIVISION FRAME\nEveryone who scores this season gets the frame of the Division they played in, according to the final place. It shows on your card in every room and on the Ranking.\nPassport Master title: reach Passport level 30 and it is yours forever. 1,200 miles left for the title.\nNo frame on your profile or in rooms.\nMULTIPLAYER · SEASON #7\nACHIEVEMENTS\nEach tier has a fixed target for the season. Progress resets each season and only counts in eligible rooms with at least 4 human players. You keep the medals you’ve earned, but you can only equip the frame for the highest tier you’ve reached in each category.\nGOALS\nGoals scored\n◎\nBronze\n0 / 200\nLocked\n◎\nSilver\n0 / 900\nLocked\n◎\nGold\n0 / 5,276\nLocked\nWINS\nMatches won\n↑\nBronze\n0 / 50\nLocked\n↑\nSilver\n0 / 240\nLocked\n↑\nGold\n0 / 1,305\nLocked\nTITLES\nTournaments won\n♜\nBronze\n0 / 1\nLocked\n♜\nSilver\n0 / 5\nLocked\n♜\nGold\n0 / 19\nLocked\nROOMS\nRooms finished\n▣\nBronze\n0 / 5\nLocked\n▣\nSilver\n0 / 35\nLocked\n▣\nGold\n0 / 182\nLocked\nTOP SCORER\nRooms where you had the top scorer\n★\nBronze\n0 / 1\nLocked\n★\nSilver\n0 / 5\nLocked\n★\nGold\n0 / 24\nLocked\nCOMPETITIONS\nDifferent competitions won\n⚑\nBronze\n0 / 1\nLocked\n⚑\nSilver\n0 / 4\nLocked\n⚑\nGold\n0 / 8\nLocked\nPASSPORT · SEASON\nMILES FRAMES\nFrames from the Passport level trail.\n10\nPassport 7 · Traveler\n0 / 10\nLocked\n20\nPassport 7 · Explorer\n0 / 20\nLocked\n30\nPassport 7 · Ambassador\n0 / 30\nLocked",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57412/assets/dist-CwZLSHrE.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

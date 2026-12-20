@@ -1,0 +1,178 @@
+{
+ "variant": "main",
+ "shell": "web",
+ "scenario": "leagues",
+ "fixtureHits": 0,
+ "marks": [
+  {
+   "step": "my-leagues-empty",
+   "url": "/ligas",
+   "rpc": [
+    "league_invites_list 200",
+    "membership_my_gifts 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_my_leagues 200"
+   ],
+   "text": "ROOMS\nMY LEAGUES\nNEW\nARENA\nRANKING\nMY PROFILE\nPRIVATE LEAGUES\nYOUR LEAGUES\nEveryone’s season points count in the league, and the standings run the whole season. A Patron creates it, anyone joins by link.\nMy leagues\nLEAGUE\nMEMBERS\nYOUR PLACE\nYou have no league yet.\nCreate a league or join with a friend’s code.\nYou are in 0 of 10 possible leagues.\nCREATE LEAGUE\n0 OF 3 OPEN\nCREATE LEAGUE →\nUp to 100 people. You get a link to send to the group.\nJOIN BY CODE\nPaste the 8-letter code or the invite link.\nJOIN",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "after-create",
+   "url": "/liga/ERC773FF",
+   "rpc": [
+    "multiplayer_league_create 200",
+    "multiplayer_my_leagues 200",
+    "multiplayer_league_public 200",
+    "multiplayer_league_standings 200"
+   ],
+   "text": "🏆 LEAGUE\nQA LEAGUE MAIN WEB\nOwner: QA Me · 1/100 members\nINVITE CODE\nERC773FF\nCOPY LINK\nMY LEAGUES\nOWNER TOOLS\nInvite a friend\nChoose a friend\nSEND INVITATION\nRENAME\nCLOSE LEAGUE\nRENAME AND REOPEN NEED AN ACTIVE PATRON TIER. THE LEAGUE STAYS YOURS, AND IT SCORES AGAIN WHEN YOU ARE A PATRON.\nStandings\n0 MATCHUPS BETWEEN MEMBERS\nCURRENT\nCLOSED\n# NAME SEASON POINTS COMPETITIONS ROOMS PLAYED 🏆 TITLES GOALS WINS IN THE LEAGUE OWNER\n#1 \n👑\nQ\nQA Me\nYOU\n💠 PATRON\nOWNER\n 55 1/20 5 0 0 0",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "my-leagues-one",
+   "url": "/ligas",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_my_leagues 200"
+   ],
+   "text": "ROOMS\nMY LEAGUES\nNEW\nARENA\nRANKING\nMY PROFILE\nPRIVATE LEAGUES\nYOUR LEAGUES\nEveryone’s season points count in the league, and the standings run the whole season. A Patron creates it, anyone joins by link.\nMy leagues\nLEAGUE\nMEMBERS\nYOUR PLACE\nQA LEAGUE MAIN WEB\nERC773FF\n· owner\n2/100\nmembers\nyour place\n#2\nCOPY LINK\n→\nYou are in 1 of 10 possible leagues.\nOpen QA League main web →\nCREATE LEAGUE\n1 OF 3 OPEN\nCREATE LEAGUE →\nUp to 100 people. You get a link to send to the group.\nJOIN BY CODE\nPaste the 8-letter code or the invite link.\nJOIN",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "league-owner-view",
+   "url": "/liga/ERC773FF",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "friend_presence_heartbeat 204",
+    "daily_home_snapshot 200",
+    "multiplayer_league_public 200",
+    "multiplayer_league_standings 200"
+   ],
+   "text": "🏆 LEAGUE\nQA LEAGUE MAIN WEB\nOwner: QA Me · 2/100 members\nINVITE CODE\nERC773FF\nCOPY LINK\nMY LEAGUES\nOWNER TOOLS\nInvite a friend\nChoose a friend\nSEND INVITATION\nRENAME\nCLOSE LEAGUE\nRENAME AND REOPEN NEED AN ACTIVE PATRON TIER. THE LEAGUE STAYS YOURS, AND IT SCORES AGAIN WHEN YOU ARE A PATRON.\nStandings\n3 MATCHUPS BETWEEN MEMBERS\nCURRENT\nCLOSED\n# NAME SEASON POINTS COMPETITIONS ROOMS PLAYED 🏆 TITLES GOALS WINS IN THE LEAGUE OWNER\n#1 \nQ\nQA Rival\n 1,180 2/20 6 1 0 1 REMOVE\n#2 \n👑\nQ\nQA Me\nYOU\n💠 PATRON\nOWNER\n 55 1/20 5 0 0 1",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "league/CURRENT",
+   "url": "/liga/ERC773FF",
+   "rpc": [],
+   "text": "🏆 LEAGUE\nQA LEAGUE MAIN WEB\nOwner: QA Me · 2/100 members\nINVITE CODE\nERC773FF\nCOPY LINK\nMY LEAGUES\nOWNER TOOLS\nInvite a friend\nChoose a friend\nSEND INVITATION\nRENAME\nCLOSE LEAGUE\nRENAME AND REOPEN NEED AN ACTIVE PATRON TIER. THE LEAGUE STAYS YOURS, AND IT SCORES AGAIN WHEN YOU ARE A PATRON.\nStandings\n3 MATCHUPS BETWEEN MEMBERS\nCURRENT\nCLOSED\n# NAME SEASON POINTS COMPETITIONS ROOMS PLAYED 🏆 TITLES GOALS WINS IN THE LEAGUE OWNER\n#1 \nQ\nQA Rival\n 1,180 2/20 6 1 0 1 REMOVE\n#2 \n👑\nQ\nQA Me\nYOU\n💠 PATRON\nOWNER\n 55 1/20 5 0 0 1",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "league/CLOSED",
+   "url": "/liga/ERC773FF",
+   "rpc": [
+    "multiplayer_league_standings 200"
+   ],
+   "text": "🏆 LEAGUE\nQA LEAGUE MAIN WEB\nOwner: QA Me · 2/100 members\nINVITE CODE\nERC773FF\nCOPY LINK\nMY LEAGUES\nOWNER TOOLS\nInvite a friend\nChoose a friend\nSEND INVITATION\nRENAME\nCLOSE LEAGUE\nRENAME AND REOPEN NEED AN ACTIVE PATRON TIER. THE LEAGUE STAYS YOURS, AND IT SCORES AGAIN WHEN YOU ARE A PATRON.\nStandings\n0 MATCHUPS BETWEEN MEMBERS\nCURRENT\nCLOSED\n# NAME SEASON POINTS COMPETITIONS ROOMS PLAYED 🏆 TITLES GOALS WINS IN THE LEAGUE OWNER\n#1 \nQ\nQA Rival\n 0 0/20 0 0 0 0 REMOVE\n#2 \n👑\nQ\nQA Me\nYOU\n💠 PATRON\nOWNER\n 0 0/20 0 0 0 0",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "league-visitor",
+   "text": "🏆 LEAGUE\nQA LEAGUE MAIN WEB\nOwner: QA Me · 2/100 members\nINVITE CODE\nERC773FF\nCOPY LINK\nMY LEAGUES\nStandings\n0 MATCHUPS BETWEEN MEMBERS\nCURRENT\nCLOSED\nSign in to see the standings and join the league.",
+   "pageerror": [],
+   "console": [
+    "30.2s error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "30.3s error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "30.3s error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "36.4s error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "36.4s error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "36.4s error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ]
+  },
+  {
+   "step": "league-unknown-key",
+   "text": "LEAGUE NOT FOUND\nCheck the invite link with the player who called you.\nSEE MY LEAGUES →",
+   "pageerror": []
+  }
+ ]
+}

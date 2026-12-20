@@ -1,0 +1,611 @@
+{
+ "variant": "main",
+ "shell": "webapp",
+ "scenario": "malformed-ranking-string",
+ "fixtureHits": 41,
+ "marks": [
+  {
+   "step": "ranking-landing",
+   "url": "/ranking",
+   "rpc": [
+    "membership_my_gifts 200",
+    "league_invites_list 200",
+    "daily_home_snapshot 200",
+    "friend_presence_heartbeat 204",
+    "daily_challenge_overall_ranking 200",
+    "multiplayer_passport_status 200",
+    "multiplayer_my_leagues 200",
+    "multiplayer_pass_status 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · MONTHLY\nhow does scoring work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Season/Current",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_season_ranking 200",
+    "multiplayer_current_season_window 200",
+    "multiplayer_series_table 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nMULTIPLAYER · SEASON\nhow does the season work?\nTHE SEASON IS WAITING FOR ITS FIRST CAMPAIGN.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Season/Closed",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_previous_season_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nCurrent\nClosed\nSEASON CLOSED.\nMULTIPLAYER · SEASON · CLOSED\nhow does the season work?\nTHE FIRST SEASON HAS NOT CLOSED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Divisions",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSEASON 7\nDIVISIONS\nUNTIL 12/20\nTHE SEASON 7 DIVISIONS COME OUT RIGHT AFTER SEASON 6 CLOSES.\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Arena of the Day",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_daily_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\n⚡ Arena #137\nWorld Cup · Classic · 4-3-2-1 · daily best adds to the fortnight · 3 attempts, 5 for members\nWindows: 9:00–10:00 · 12:00–13:00 · 17:00–18:00 · 20:00–21:00 (Brasília time)\nMULTIPLAYER · ARENA OF THE DAY\nhow are points calculated?\nTODAY’S ARENA IS WAITING FOR ITS FIRST RESULT.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Weekend League",
+   "url": "/ranking",
+   "rpc": [],
+   "text": "RANKING\nWEEKEND LEAGUE · OVERALL CHAMPION\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nWEEKEND LEAGUE\nLIVE RANKING · CUMULATIVE POINTS\nTIES: TITLES, FEWER GAMES, EARLIEST RESULT, THEN ACCOUNT ID.\nCOULD NOT REFRESH THE RANKING. RETRYING…\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200",
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · OVERALL\nhow does the season work?\nYOU HAVE NOT FACED ANOTHER HUMAN PLAYER IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · MONTHLY\nhow does the season work?\nYOU HAVE NOT FACED ANOTHER HUMAN PLAYER IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · WEEKLY\nhow does the season work?\nYOU HAVE NOT FACED ANOTHER HUMAN PLAYER IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Head-to-head/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_head_to_head 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · HEAD-TO-HEAD · DAILY\nhow does the season work?\nYOU HAVE NOT FACED ANOTHER HUMAN PLAYER IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · OVERALL\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · OVERALL\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Overall/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · OVERALL\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200",
+    "friend_presence_heartbeat 204",
+    "league_invites_list 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · MONTHLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · MONTHLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Monthly/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · MONTHLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · WEEKLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · WEEKLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Weekly/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · WEEKLY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "multiplayer_goals_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · GOALS · DAILY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily/Stat=assists",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_assists_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · ASSISTS · DAILY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily/Stat=points",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_classic_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nMULTIPLAYER · CLASSIC ERA\nhow does Classic Era work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/MULTIPLAYER/Stats/Daily/Stat=competition",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_competition_ranking 200"
+   ],
+   "text": "RANKING\nSEASON 7 · UNTIL DEC 20 · SEASON 8 STARTS TOMORROW\nMULTIPLAYER\nDAILY CHALLENGE\nSeason\nDivisions\nArena of the Day\nWeekend League\nHead-to-head\nStats\nSTAT\nGoals\nAssists\nClassic Era\nBy Competition\nCOMPETITION\nWorld Cup · Classic\nWorld Cup · 2026\nBrasileirão · Classic\nBrasileirão · Mata-Mata\nCopa do Brasil\nBrasileirão · 2026\nPremier League\nBundesliga\nSerie A\nLigue 1\nLiga MX\nArgentine League\nMLS\nChampions League\nCopa Libertadores\nUEFA Euro\nCopa América\nClub World Cup\nCopa Sudamericana\nWeekend League\nOverall\nMonthly\nWeekly\nDaily\nMULTIPLAYER · BY COMPETITION · DAILY\nhow does the season work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nMY MEDALS\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "multiplayer_goals_ranking 200",
+    "daily_challenge_overall_ranking 200",
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · OVERALL\nhow does scoring work?\nTHE NEW ERA STARTS TODAY.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · MONTHLY\nhow does scoring work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · WEEKLY\nhow does scoring work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Players/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_overall_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · DAILY\nhow does scoring work?\nNO ONE IS RANKED YET.\n← previous\npage 1\nnext →\nYOUR PLACE\n—\nYou are not on this board yet.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Overall",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200",
+    "daily_challenge_club_ranking 200",
+    "friend_presence_heartbeat 204",
+    "league_invites_list 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · OVERALL\nhow does scoring work?\nNO CLUB HAS SCORED IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Monthly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · MONTHLY\nhow does scoring work?\nNO CLUB HAS SCORED IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Weekly",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · WEEKLY\nhow does scoring work?\nNO CLUB HAS SCORED IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  },
+  {
+   "step": "tab/DAILY CHALLENGE/Clubs/Daily",
+   "url": "/ranking",
+   "rpc": [
+    "daily_challenge_club_ranking 200"
+   ],
+   "text": "RANKING\nMULTIPLAYER\nDAILY CHALLENGE\nPlayers\nClubs\nOverall\nMonthly\nWeekly\nDaily\nDAILY CHALLENGE · CLUBS · DAILY\nhow does scoring work?\nNO CLUB HAS SCORED IN THIS PERIOD YET.\nPASSPORT\nLEVEL 0\n0 miles · until Dec 20\n200 miles to level 10 (×1.02)\nOPEN PASSPORT →\nMY LEAGUES\nCreate a league or join one with an invite.\n→\nYOUR PLACE\n—\nPLAY →",
+   "pageerror": [],
+   "console": [
+    "error: Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741",
+    "error: Failed to load resource: the server responded with a status of 503 (Service Temporarily Unavailable)",
+    "error: [multiplayer] function failed: FunctionsHttpError: Edge Function returned a non-2xx status code\n    at l.<anonymous> (http://127.0.0.1:57411/assets/dist-BDM_Ws0U.js:1:2974)\n    at Generator.next (<anonymous>)\n    at o (http://127.0.0.1:5741"
+   ],
+   "official": 0,
+   "other": 0
+  }
+ ]
+}

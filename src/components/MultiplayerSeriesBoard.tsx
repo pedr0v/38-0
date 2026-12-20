@@ -26,7 +26,8 @@ import {
   type MultiplayerSeriesZone,
 } from '../multiplayerSeries'
 import { multiplayerRoomsPlayedLabel, multiplayerSeasonPointsLabel } from '../overallRanking'
-import { RankingTable, rankingFrameIdentity, type RankingTableColumn, type RankingTableIdentity } from './RankingTable'
+import { RankingTable, type RankingTableColumn } from './RankingTable'
+import { rankingFrameIdentity, type RankingTableIdentity } from './rankingFrameIdentity'
 import './MultiplayerSeriesBoard.css'
 import './MultiplayerSeriesStatus.css'
 import { AppLoadingNote } from './appShell/AppKit'

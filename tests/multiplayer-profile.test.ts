@@ -20,7 +20,8 @@ import {
 import { setLang } from '../src/i18n'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { MultiplayerProfile, multiplayerMemberDuration } from '../src/screens/MultiplayerProfile'
+import { MultiplayerProfile } from '../src/screens/MultiplayerProfile'
+import { multiplayerMemberDuration } from '../src/screens/multiplayerMemberDuration'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
 const migrationPath = join(process.cwd(), 'supabase/migrations/0087_multiplayer_public_profiles.sql')

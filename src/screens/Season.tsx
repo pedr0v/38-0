@@ -1,4 +1,5 @@
-import { CampaignMembershipOffer, DailyRetryAction, titleWinOfferCopy } from '../components/CampaignMembershipOffer'
+import { CampaignMembershipOffer, DailyRetryAction } from '../components/CampaignMembershipOffer'
+import { titleWinOfferCopy } from '../components/titleWinOfferCopy'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
 import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
@@ -21,16 +22,8 @@ import { AppBottomBar } from '../components/appShell/AppBottomBar'
 import { AppSection } from '../components/appShell/AppKit'
 import { AppSegments, type AppSegment } from '../components/appShell/AppSegments'
 import { appSegmentPanel } from '../components/appShell/appSegmentPanel'
-import {
-  BroadcastCommentary,
-  BroadcastFrame,
-  BroadcastScoreboard,
-  BroadcastShootout,
-  MatchBroadcastTicker,
-  broadcastGoalText,
-  type MatchBroadcastProgress,
-  type MatchMinutePresentation,
-} from '../components/Broadcast'
+import { BroadcastCommentary, BroadcastFrame, BroadcastScoreboard, BroadcastShootout, MatchBroadcastTicker, type MatchBroadcastProgress, type MatchMinutePresentation } from '../components/Broadcast'
+import { broadcastGoalText } from '../components/broadcastGoalText'
 import { StandingsCard, StandingsTable, type StandingsTableCell, type StandingsTableRow } from '../components/StandingsTable'
 import { Bracket, BracketRound, BracketTie } from '../components/Bracket'
 import { Draft as PlayerDraft } from './Draft'

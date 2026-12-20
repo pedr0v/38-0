@@ -522,7 +522,7 @@ describe('immersive screens beside the rail', () => {
 
 describe('the ad units of the Home', () => {
   it('beside the rail: the band in the first screen, the half page and the band at the end; no leaderboard', async () => {
-    const { homeAdLayoutAtMount, homeAdPlacements } = await import('../src/components/home/HomeAd')
+    const { homeAdLayoutAtMount, homeAdPlacements } = await import('../src/components/home/homeAdLayout')
     // The band is 728px wide below a 1240px window and 970px from there (desktop rework, D3).
     width = 1024
     expect(homeAdLayoutAtMount(true)).toBe('rail')

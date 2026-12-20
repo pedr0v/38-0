@@ -5,7 +5,8 @@ import { resolve } from 'node:path'
 import { cleanup, render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { MultiplayerMedalGallery } from '../src/components/MultiplayerMedalGallery'
-import { PlayerFrame, playerFrameClasses } from '../src/components/PlayerFrame'
+import { PlayerFrame } from '../src/components/PlayerFrame'
+import { playerFrameClasses } from '../src/components/playerFrameClasses'
 import { setLang } from '../src/i18n'
 import {
   multiplayerFrameClass,

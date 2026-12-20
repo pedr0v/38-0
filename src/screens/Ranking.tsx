@@ -10,12 +10,8 @@ import { MultiplayerHeadToHeadRecord } from '../components/MultiplayerHeadToHead
 import { MultiplayerSeriesBoard, type MultiplayerSeriesLoad } from '../components/MultiplayerSeriesBoard'
 import { RankingExplainer } from '../components/RankingExplainer'
 import { RankingLeaguesCard, RankingOwnCard, RankingPassportCard } from '../components/RankingSide'
-import {
-  RankingPodium,
-  RankingTable,
-  type RankingTableColumn,
-  type RankingTableIdentity,
-} from '../components/RankingTable'
+import { RankingPodium, RankingTable, type RankingTableColumn } from '../components/RankingTable'
+import { type RankingTableIdentity } from '../components/rankingFrameIdentity'
 import {
   dailyClubLabel,
   fetchDailyChallengeClubRanking,

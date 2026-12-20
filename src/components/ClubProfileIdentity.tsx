@@ -1,6 +1,7 @@
 import type { ClubIdentity } from '../clubIdentity'
 import { visibleClubKit } from '../clubKit'
-import { ClubCrest, clubTitle } from './ClubIdentity'
+import { ClubCrest } from './ClubIdentity'
+import { clubTitle } from '../clubTitle'
 import { ClubKit } from './ClubKit'
 import { PlayerFrame } from './PlayerFrame'
 import './ClubProfileIdentity.css'

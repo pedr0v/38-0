@@ -3,7 +3,7 @@ import './dom-setup'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
-import { playerFrameClasses } from '../src/components/PlayerFrame'
+import { playerFrameClasses } from '../src/components/playerFrameClasses'
 import {
   MULTIPLAYER_BLACK_2026_FRAME_KEY,
   MULTIPLAYER_MEMBER_FRAME_KEY,

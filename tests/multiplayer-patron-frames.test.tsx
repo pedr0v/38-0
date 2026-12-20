@@ -7,9 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn(async () => null) }))
 
-import { MembershipBadge, membershipTier } from '../src/components/MembershipBadge'
+import { MembershipBadge } from '../src/components/MembershipBadge'
+import { membershipTier } from '../src/components/membershipTier'
 import { MultiplayerPatronFrameGallery } from '../src/components/MultiplayerMedalGallery'
-import { PlayerFrame, PlayerFrameIcon, playerFrameClasses, playerFrameMedalKey } from '../src/components/PlayerFrame'
+import { PlayerFrame, PlayerFrameIcon } from '../src/components/PlayerFrame'
+import { playerFrameClasses, playerFrameMedalKey } from '../src/components/playerFrameClasses'
 import { setLang } from '../src/i18n'
 import {
   MULTIPLAYER_PATRON_FRAMES,

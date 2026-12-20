@@ -123,7 +123,7 @@ describe('the rematches screen in App', () => {
     ['es', 'Revanchas'],
   ] as const)('lives at /revanches, with its name in the header path, in %s', async (lang, crumb) => {
     setLang(lang)
-    const { screenFromUrl, urlForScreen } = await import('../src/App')
+    const { screenFromUrl, urlForScreen } = await import('../src/appUrls')
     expect(screenFromUrl(new URL('https://38zero.com.br/revanches'))).toBe('dailyRematch')
     expect(screenFromUrl(new URL('https://38zero.com.br/revanches/'))).toBe('dailyRematch')
     expect(urlForScreen('dailyRematch')).toBe('/revanches')

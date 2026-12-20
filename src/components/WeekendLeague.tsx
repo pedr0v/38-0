@@ -1,4 +1,5 @@
-import { MembershipBadge, membershipTier } from './MembershipBadge'
+import { MembershipBadge } from './MembershipBadge'
+import { membershipTier } from './membershipTier'
 import type { WeekendRankingRow } from '../multiplayerClient'
 import { useState } from 'react'
 import { L } from '../i18n'

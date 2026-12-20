@@ -1,5 +1,6 @@
 import type { ClubIdentity } from '../clubIdentity'
-import { ClubCrest, ClubStadium, clubPitchStyle } from './ClubIdentity'
+import { ClubCrest, ClubStadium } from './ClubIdentity'
+import { clubPitchStyle } from './clubStyles'
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import {
   multiplayerFixtureBroadcastComplete,
@@ -35,13 +36,8 @@ import { L } from '../i18n'
 import { match3dEnabled } from '../match3d/flag'
 import { MatchPitchMode, type PresentationFallbackReason } from './LazyMatchPitchViewer'
 import { MultiplayerMatchPitch } from './MultiplayerMatchPitch'
-import {
-  BroadcastCommentary,
-  BroadcastFrame,
-  BroadcastShootout,
-  broadcastGoalText,
-  type BroadcastFeedEvent,
-} from './Broadcast'
+import { BroadcastCommentary, BroadcastFrame, BroadcastShootout, type BroadcastFeedEvent } from './Broadcast'
+import { broadcastGoalText } from './broadcastGoalText'
 
 type FixtureSide = 'home' | 'away'
 export type MultiplayerPresentationState = 'playing' | 'held' | 'ended'

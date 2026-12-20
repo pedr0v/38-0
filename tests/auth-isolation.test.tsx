@@ -129,6 +129,16 @@ function ProfileProbe() {
   </>
 }
 
+function RefreshProbe() {
+  const auth = useAuth()
+  const [result, setResult] = useState('idle')
+  return <>
+    <span data-testid="resolved-state">{String(auth.paidResolved)}|{String(auth.membershipReady)}|{String(auth.paid)}</span>
+    <button onClick={() => void auth.refreshProfile().then((next) => setResult(String(next)))}>refresh and read</button>
+    <span data-testid="refresh-result">{result}</span>
+  </>
+}
+
 function profileClient(maybeSingle: ReturnType<typeof vi.fn>, signedIn: Session | null = session('player'), invoke = vi.fn()) {
   return {
     auth: {
@@ -164,6 +174,45 @@ describe('AuthProvider profile and function answers', () => {
     await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe(
       `player|true|true|${future}|${future}|Valid Name|2026-11-01T00:00:00.000Z|club-x|true`,
     ))
+  })
+
+  it('takes renewsAt from renews_at, and falls back to paid_until only without it', async () => {
+    const renews = new Date(Date.now() + 10 * 86_400_000).toISOString()
+    const maybeSingle = vi.fn().mockResolvedValueOnce({ data: { paid: true, paid_until: future, renews_at: renews }, error: null })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    render(<AuthProvider><ProfileProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe(`player|true|true|${future}|${renews}|none|none|none|true`))
+    maybeSingle.mockResolvedValueOnce({ data: { paid: true, paid_until: future }, error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh' }))
+    await waitFor(() => expect(screen.getByTestId('profile-state').textContent).toBe(`player|true|true|${future}|${future}|none|none|none|true`))
+  })
+
+  it.each([
+    ['missing', { data: null, error: null }, 'missing-profile'],
+    ['failed', { data: null, error: { code: 'network-error' } }, 'network-error'],
+    ['failed without a code', { data: { paid: true }, error: {} }, 'malformed-profile'],
+  ])('resolves the membership request of a %s profile without confirming membership', async (_kind, answer, logged) => {
+    const maybeSingle = vi.fn().mockResolvedValue(answer)
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    render(<AuthProvider><RefreshProbe /></AuthProvider>)
+    // Signed out also reads as resolved: wait for the profile answer before reading the state.
+    await waitFor(() => expect(console.warn).toHaveBeenCalledWith('[auth] profile unavailable:', logged))
+    expect(screen.getByTestId('resolved-state').textContent).toBe('true|false|false')
+  })
+
+  it('returns the confirmed membership from a refresh whose profile is unavailable', async () => {
+    const maybeSingle = vi.fn().mockResolvedValueOnce({ data: { paid: true }, error: null })
+    mocks.getSupabase.mockResolvedValue(profileClient(maybeSingle))
+    render(<AuthProvider><RefreshProbe /></AuthProvider>)
+    await waitFor(() => expect(screen.getByTestId('resolved-state').textContent).toBe('true|true|true'))
+    maybeSingle.mockResolvedValueOnce({ data: null, error: { code: 'network-error' } })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh and read' }))
+    await waitFor(() => expect(screen.getByTestId('refresh-result').textContent).toBe('true'))
+    maybeSingle.mockResolvedValueOnce({ data: 'not a row', error: null })
+    fireEvent.click(screen.getByRole('button', { name: 'refresh and read' }))
+    await waitFor(() => expect(maybeSingle).toHaveBeenCalledTimes(3))
+    await waitFor(() => expect(screen.getByTestId('refresh-result').textContent).toBe('true'))
+    expect(screen.getByTestId('resolved-state').textContent).toBe('true|true|true')
   })
 
   it('asks for the favorite club only when the row has the column and no answer', async () => {

@@ -30,10 +30,35 @@ vi.mock('../src/analytics', async (original) => ({
   trackEvent,
   trackScreen,
 }))
-vi.mock('../src/career/runtime', async (original) => {
+// Counts how often App's effects call each career action, and can hold a resume until a test lets it go.
+const careerRuns = vi.hoisted(() => ({
+  hydrateDraft: 0, updateMatchdays: 0, completeSeason: 0, resumeLocation: 0, resumeGate: null as Promise<void> | null,
+  // The signed-in account and the storage owner each resume was started with.
+  resumeOwners: [] as { userId: string | null, storageOwner: string | null | undefined }[],
+}))
+const countedCareerRuntime = vi.hoisted(() => async (original: () => Promise<unknown>) => {
   flags.runtimeLoads++
-  return original<typeof import('../src/career/runtime')>()
+  const module = await original() as typeof import('../src/career/runtime')
+  return {
+    ...module,
+    createCareerActions: (...args: Parameters<typeof module.createCareerActions>) => {
+      const actions = module.createCareerActions(...args)
+      return {
+        ...actions,
+        hydrateDraft: () => { careerRuns.hydrateDraft++; return actions.hydrateDraft() },
+        updateMatchdays: () => { careerRuns.updateMatchdays++; return actions.updateMatchdays() },
+        completeSeason: () => { careerRuns.completeSeason++; return actions.completeSeason() },
+        resumeLocation: (stillCurrent: () => boolean) => {
+          careerRuns.resumeLocation++
+          careerRuns.resumeOwners.push({ userId: args[1].auth.userId, storageOwner: args[1].storageOwner })
+          if (careerRuns.resumeGate) void careerRuns.resumeGate.then(() => actions.resumeLocation(stillCurrent))
+          else actions.resumeLocation(stillCurrent)
+        },
+      }
+    },
+  }
 })
+vi.mock('../src/career/runtime', countedCareerRuntime)
 const ordinaryConfig: GameConfig = {
   league: 'brasileirao', mode: 'roundRobin', formationId: '4-3-3', style: 'balanced',
   teamName: 'Ordinary FC', encyclopedia: false, manager: false, stars: false, seed: 11,
@@ -127,6 +152,7 @@ beforeEach(async () => {
   flags.runtimeLoads = 0
   flags.realDraft = false
   flags.realSeason = false
+  Object.assign(careerRuns, { hydrateDraft: 0, updateMatchdays: 0, completeSeason: 0, resumeLocation: 0, resumeGate: null, resumeOwners: [] })
   createShortLink.mockClear()
   trackEvent.mockClear()
   trackScreen.mockClear()
@@ -170,12 +196,19 @@ async function mount(path = '/', userId: string | null = null, layout: 'phone' |
   const { setActiveStorageUser } = await import('../src/storageScope')
   setActiveStorageUser(userId)
   const view = render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
+  let current = auth
   return {
     ...view,
     request,
     async setUser(nextUser: string | null) {
       setActiveStorageUser(nextUser)
-      view.rerender(<AuthCtx.Provider value={{ ...auth, userId: nextUser }}><App /></AuthCtx.Provider>)
+      current = { ...auth, userId: nextUser }
+      view.rerender(<AuthCtx.Provider value={current}><App /></AuthCtx.Provider>)
+    },
+    // A new auth object with the same values: App renders again and builds new callbacks.
+    async rerenderSameUser() {
+      current = { ...current }
+      await act(async () => { view.rerender(<AuthCtx.Provider value={current}><App /></AuthCtx.Provider>) })
     },
   }
 }
@@ -943,3 +976,123 @@ it('replaces a historical Career game URL when there is no resumable run', async
   })
   expect(screen.getByText('Career hub: new')).toBeTruthy()
 })
+
+// Tests above that fail the Career runtime unmock its path, so these register the counted runtime again.
+it('hydrates the Career draft when its state changes, not on every render', async () => {
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
+  const view = await mount('/carreira')
+  await startCareerGame('draft')
+  await vi.dynamicImportSettled()
+  const runs = careerRuns.hydrateDraft
+  expect(runs).toBeGreaterThan(0)
+  await view.rerenderSameUser()
+  await view.rerenderSameUser()
+  expect(careerRuns.hydrateDraft).toBe(runs)
+  expect(screen.getByText('Picked: 1')).toBeTruthy()
+})
+
+it('updates matchdays and checks the season end when the season changes, not on every render', async () => {
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
+  const view = await mount('/carreira')
+  await startCareerGame('season')
+  await vi.dynamicImportSettled()
+  const matchdays = careerRuns.updateMatchdays
+  const completions = careerRuns.completeSeason
+  expect(matchdays).toBeGreaterThan(0)
+  expect(completions).toBeGreaterThan(0)
+  await view.rerenderSameUser()
+  await view.rerenderSameUser()
+  expect(careerRuns.updateMatchdays).toBe(matchdays)
+  expect(careerRuns.completeSeason).toBe(completions)
+  expect(screen.getByText('Playing league')).toBeTruthy()
+}, 60_000)
+
+it('resumes a Career game URL once while the resume is still loading', async () => {
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
+  const first = await mount('/carreira')
+  await startCareerGame('season')
+  first.unmount()
+  const gate = Promise.withResolvers<void>()
+  careerRuns.resumeGate = gate.promise
+  const view = await mount('/carreira/jogo')
+  await waitFor(() => expect(careerRuns.resumeLocation).toBe(1))
+  await view.rerenderSameUser()
+  await view.rerenderSameUser()
+  expect(careerRuns.resumeLocation).toBe(1)
+  await act(async () => { gate.resolve() })
+  expect(await screen.findByText('Playing league')).toBeTruthy()
+  expect(location.pathname).toBe('/carreira/jogo')
+  expect(careerRuns.resumeLocation).toBe(1)
+}, 60_000)
+
+it('drops a held Career resume when the account changes and resumes for the new account', async () => {
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
+  const first = await mount('/carreira', 'account-a')
+  await startCareerGame('season')
+  first.unmount()
+  const gate = Promise.withResolvers<void>()
+  careerRuns.resumeGate = gate.promise
+  const view = await mount('/carreira/jogo', 'account-a')
+  await waitFor(() => expect(careerRuns.resumeLocation).toBe(1))
+  await act(async () => { await view.setUser('account-b') })
+  await waitFor(() => expect(careerRuns.resumeLocation).toBe(2))
+  await act(async () => { gate.resolve() })
+  expect(await screen.findByText('Career hub: new')).toBeTruthy()
+  expect(location.pathname).toBe('/carreira')
+  expect(screen.queryByText('Playing league')).toBeNull()
+  expect(careerRuns.resumeOwners).toEqual([
+    { userId: 'account-a', storageOwner: 'account-a' },
+    { userId: 'account-b', storageOwner: 'account-b' },
+  ])
+}, 60_000)
+
+it('resumes a Career game URL for an account once its storage owner has caught up with the sign-in', async () => {
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
+  const first = await mount('/carreira', 'account-a')
+  await startCareerGame('season')
+  first.unmount()
+  const gate = Promise.withResolvers<void>()
+  careerRuns.resumeGate = gate.promise
+  const view = await mount('/carreira/jogo', null)
+  await waitFor(() => expect(careerRuns.resumeLocation).toBe(1))
+  await act(async () => { await view.setUser('account-a') })
+  await waitFor(() => expect(careerRuns.resumeLocation).toBe(2))
+  await act(async () => { gate.resolve() })
+  expect(await screen.findByText('Playing league')).toBeTruthy()
+  expect(location.pathname).toBe('/carreira/jogo')
+  // No resume ran in the render where the account had signed in and the storage was still anonymous.
+  expect(careerRuns.resumeOwners).toEqual([
+    { userId: null, storageOwner: null },
+    { userId: 'account-a', storageOwner: 'account-a' },
+  ])
+}, 60_000)
+
+it('drops a matchday update that waits for the catalog when the player leaves the season', async () => {
+  vi.doMock('../src/career/runtime', countedCareerRuntime)
+  const { loadCareer } = await import('../src/career/persistence')
+  const first = await mount('/carreira', null, 'rail')
+  await startCareerGame('season')
+  first.unmount()
+  // A fresh page has no catalog pool in memory, so the first matchday update past round 18 loads it.
+  await mount('/carreira', null, 'rail')
+  fireEvent.click(await screen.findByRole('button', { name: 'Resume Career' }))
+  await screen.findByText('Playing league')
+  const before = loadCareer(null)
+  expect(before?.matchesPlayedInSeason).toBe(0)
+  const { loadCatalogPool } = await import('../src/catalogPools')
+  const { careerLeaguePoolFor } = await import('../src/career/calendar')
+  const { ENGINE_VERSION } = await import('../src/engine/engineVersion')
+  const { LEGACY_CATALOG_REVISION } = await import('../supabase/functions/_shared/catalogRevision')
+  const loaded = await loadCatalogPool(careerLeaguePoolFor(before?.region), false, ENGINE_VERSION, LEGACY_CATALOG_REVISION)
+  const pending = Promise.withResolvers<typeof loaded>()
+  catalog.override = vi.fn(() => pending.promise)
+  const matchdays = careerRuns.updateMatchdays
+  fireEvent.click(screen.getByRole('button', { name: 'Finish competition' }))
+  await waitFor(() => expect(catalog.override).toHaveBeenCalledOnce())
+  expect(careerRuns.updateMatchdays).toBe(matchdays + 1)
+  fireEvent.click(screen.getByRole('link', { name: 'Play' }))
+  await screen.findByText('Home')
+  await act(async () => { pending.resolve(loaded) })
+  await vi.dynamicImportSettled()
+  expect(loadCareer(null)).toEqual(before)
+}, 60_000)

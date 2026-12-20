@@ -233,6 +233,14 @@ const FavoriteClubModal = lazyWithChunkRecovery(() => import('./components/Favor
 // (briefly), so the slide brings the screen in and not its loading line.
 let careerRuntimeLoad: Promise<typeof import('./career/runtime')> | undefined
 const loadCareerRuntime = () => careerRuntimeLoad ??= import('./career/runtime')
+
+type CareerRuntime = typeof import('./career/runtime')
+// The career actions are rebuilt on each render from the lazy runtime. Building them only reads
+// state; the guards, the start lock and the completed-season key they get are called later, by
+// effects and events, so they go through a hook, which may hold refs until then.
+function useCareerActions(careerApi: CareerRuntime | null, state: Parameters<CareerRuntime['createCareerActions']>[1]) {
+  return careerApi ? careerApi.createCareerActions(careerApi, state) : null
+}
 const SCREEN_CODE: Record<Exclude<Screen, 'careerHub'>, readonly object[]> = {
   home: [Home],
   draft: [Draft, RosterDraft],
@@ -1154,7 +1162,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
 
   // Every non-Home cold URL gets an in-app Home entry beneath it. That makes the first Back land
   // inside the app on both web and Android, while a second Back/exit from Home leaves the app.
-  useEffect(() => {
+  const writeColdHistory = useEffectEvent(() => {
     if (typeof history === 'undefined' || typeof location === 'undefined') return
     const existing = appNavigationEntry(history.state)
     if (!careerEnabled && isCareerPath(normalizedPath(location.pathname))) {
@@ -1181,7 +1189,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     history.replaceState(appHistoryState(0, 'home'), '', homeUrl)
     history.pushState(appHistoryState(1, initialScreen, null), '', requestedUrl)
     navigationIndexRef.current = 1
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => { writeColdHistory() }, [])
 
   // The app shell keeps its model in step with the screen. It turns on with the screen on view in
   // its tab (the store app decides after its flags answer; the site follows the width of the
@@ -1214,10 +1223,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (screen === 'draft' || screen === 'season') playScreenRef.current = screen
   }, [screen])
 
-  useEffect(() => {
-    if (!bootGame) return
-    void restoreSavedGame(bootGame, auth.userId)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const restoreBootGame = useEffectEvent(() => {
+    if (bootGame) void restoreSavedGame(bootGame, auth.userId)
+  })
+  useEffect(() => { restoreBootGame() }, [])
 
   // The language and the night edition switch live in the ≡ menu.
   const pickLang = useCallback((l: Lang) => {
@@ -1250,9 +1259,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }, [auth.ready, auth.userId, auth.isRegistered, auth.paid, nativeExperience, lang])
 
   // Sync <html lang> and the tab title with the detected/chosen language on load.
-  useEffect(() => {
-    setLang(lang)
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const syncBootLang = useEffectEvent(() => setLang(lang))
+  useEffect(() => { syncBootLang() }, [])
 
   // Legacy support CTAs route to store-managed membership; no external support payment flow ships.
   useEffect(() => {
@@ -1333,7 +1341,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // Auth resolves after the app tree mounts. Never keep account A's in-memory run when the owner
   // changes to B; load only the new owner's scoped draft. Anonymous -> account is the one exception:
   // AuthProvider synchronously claims that anonymous bucket, so the current intent can continue.
-  useEffect(() => {
+  // It runs when the owner or the career runtime changes; the game and the screen it resets are
+  // read as they are then.
+  const changeStorageOwner = useEffectEvent(() => {
     if (!auth.ready) return
     const previousOwner = storageOwner
     const nextOwner = auth.userId
@@ -1419,7 +1429,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       if (nextScreen === 'draft' || nextScreen === 'season') playScreenRef.current = nextScreen
       setScreen(nextScreen)
     }
-  }, [auth.ready, auth.userId, storageOwner, adoptingAnonymousCareer, careerApi, careerRuntimeFailed]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => {
+    changeStorageOwner()
+  }, [auth.ready, auth.userId, storageOwner, adoptingAnonymousCareer, careerApi, careerRuntimeFailed])
   useEffect(() => {
     if (auth.ready) registeredOwnerRef.current = auth.isRegistered ? auth.userId : null
   }, [auth.ready, auth.isRegistered, auth.userId])
@@ -1490,8 +1503,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
 
   // Coming back from checkout (?paid=1) or the billing portal (?account=1): re-read the
   // profile (the webhook updates it) and pop the account panel. Clean the param so a refresh
-  // doesn't re-trigger it.
-  useEffect(() => {
+  // doesn't re-trigger it. It starts again only when the session or the checkout kind changes.
+  const startCheckoutReturn = useEffectEvent(() => {
     if (nativeCheckout || typeof location === 'undefined') return
     const params = new URLSearchParams(location.search)
     const back = params.get('paid') !== null || params.get('account') !== null
@@ -1534,7 +1547,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       stopped = true
       if (retryTimer) clearTimeout(retryTimer)
     }
-  }, [auth.ready, auth.userId, nativeCheckout]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => startCheckoutReturn(), [auth.ready, auth.userId, nativeCheckout])
 
   // Discord deep links from the server button (?discord=verify) and OAuth callback
   // (?discord=linked/error) open the account panel. Successful returns refresh the profile so the
@@ -1737,9 +1751,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
 
   const [careerAdvancePending, setCareerAdvancePending] = useState(false)
   const careerCompletionRef = useRef<string | null>(null)
-  // The lazy factory only captures these guards and lock callbacks. Effects and events call them.
-  // eslint-disable-next-line react-hooks/refs
-  const careerActions = careerEnabled && careerApi ? careerApi.createCareerActions(careerApi, {
+  const careerActions = useCareerActions(careerEnabled ? careerApi : null, {
     auth, storageOwner, config, season, roster, savedLineup, career, careerDraft, careerDraftPool,
     allocateSoloCatalogRevision,
     acquireStart: () => acquireSingleFlight(startingRef),
@@ -1749,23 +1761,28 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     navigateToScreen, trackSeasonStart, translate: L, setConfig, setDraft, setRosterDraft, setSeason, setRoster,
     setPicks, setUserXI, setUserTeam, setSavedLineup, setSavedWorldCupDraft, setRng, setCareer,
     setCareerDraft, setCareerDraftPool, setCareerError, setCareerAdvancePending,
-  }) : null
+  })
   const { activeCareerCompetition, nextCareerCompetition, careerCompetitionDone, careerMatchOffset = 0, competitionLabel } = careerActions ?? {}
 
+  // The career actions are a new object on every render. Each effect below names the state its
+  // action reads, so it runs when that changes and not on every render.
+  const hydrateCareerDraft = useEffectEvent(() => careerActions?.hydrateDraft())
   useEffect(() => {
-    if (screen === 'draft') careerActions?.hydrateDraft()
-  }, [screen, career, careerDraft, config, careerApi]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (screen === 'draft') hydrateCareerDraft()
+  }, [screen, career, careerDraft, config, careerApi])
 
+  const updateCareerMatchdays = useEffectEvent(() => careerActions?.updateMatchdays())
   useEffect(() => {
-    if (screen === 'season' && !seasonBroadcastActive) return careerActions?.updateMatchdays()
-  }, [screen, seasonBroadcastActive, season, config?.careerId, config?.seed, careerMatchOffset, career, roster, savedLineup, storageOwner, careerApi]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (screen === 'season' && !seasonBroadcastActive) return updateCareerMatchdays()
+  }, [screen, seasonBroadcastActive, season, config?.careerId, config?.seed, careerMatchOffset, career, roster, savedLineup, storageOwner, careerApi])
 
+  const completeCareerSeason = useEffectEvent(() => careerActions?.completeSeason())
   useEffect(() => {
-    if (screen === 'season' && !seasonBroadcastActive) careerActions?.completeSeason()
-  }, [careerEnabled, screen, config, season, seasonBroadcastActive, career, roster, storageOwner, navigateToScreen, // eslint-disable-line react-hooks/exhaustive-deps
+    if (screen === 'season' && !seasonBroadcastActive) completeCareerSeason()
+  }, [careerEnabled, screen, config, season, seasonBroadcastActive, career, roster, storageOwner, navigateToScreen,
       activeCareerCompetition, careerCompetitionDone, careerMatchOffset, nextCareerCompetition, careerApi])
 
-  useEffect(() => {
+  const resumeCareerLocation = useEffectEvent(() => {
     if (!careerResume || !careerEnabled || !auth.ready || storageOwner !== auth.userId) return
     if (!careerActions && !careerRuntimeFailed) return
     const ownerStillCurrent = careerNavigationGuard()
@@ -1774,7 +1791,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (careerActions) careerActions.resumeLocation(stillCurrent)
     else if (stillCurrent()) navigateToScreen('careerHub', { replace: true })
     return () => { live = false }
-  }, [careerResume, careerEnabled, auth.ready, auth.userId, storageOwner, careerApi, careerRuntimeFailed]) // eslint-disable-line react-hooks/exhaustive-deps
+  })
+  useEffect(() => resumeCareerLocation(), [careerResume, careerEnabled, auth.ready, auth.userId, storageOwner, careerApi, careerRuntimeFailed])
 
   // A new campaign that asks for a membership, met outside the Home (a challenge link, "play
   // again"): the Libertadores opens its own member offer and logs the click under its surface, as

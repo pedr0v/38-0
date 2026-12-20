@@ -243,6 +243,34 @@ describe('room actions wait for the broadcast on screen to show the last play an
     expect(recap.disabled).toBe(false)
   })
 
+  it('sends the ready of a seat whose campaign is over once, when the server has ended the round too', async () => {
+    // The final, lost by the viewer. The server ends a round at the room clock plus the stoppage of
+    // every match (holdMs), after the end on screen, and answers a ready sent before that with the
+    // room unchanged.
+    const createdAt = agoIso(10_000)
+    const lost = { ...round(5, createdAt).fixtures[0], homeGoals: 0, awayGoals: 1, winnerPlayerId: 'p2', events: [{ minute: 1, team: 'away' as const, scorer: 'Rival' }] }
+    const final = round(5, createdAt, {
+      tournamentComplete: true, phase: 'finished', championPlayerId: 'p2', championName: 'Rival', holdMs: 6_000, fixtures: [lost],
+    })
+    const serverEndsAt = Date.parse(createdAt) + 90 * 60 + 6_000
+    const sentAt: number[] = []
+    await joinRoom(snapshot(final), {
+      // A real round trip: the screen draws the request in flight before the answer comes.
+      mark_live_ready: () => {
+        sentAt.push(Date.now())
+        const answer = Date.now() < serverEndsAt ? snapshot(final) : snapshot({ ...final, readyPlayerIds: ['p1'] }, 'finished')
+        return new Promise((resolve) => setTimeout(() => resolve({ ok: true, snapshot: answer }), 40))
+      },
+    })
+    setPresentation('ended')
+    // Outside act: each answer renders before the next request, as in a browser.
+    await waitFor(() => expect(screen.getByRole('button', { name: /See final recap/ })).toBeTruthy(), { timeout: 4_000 })
+    await waitFor(() => expect(Date.now()).toBeGreaterThan(serverEndsAt + 1_000), { timeout: 4_000 })
+    expect(sentAt).toHaveLength(1)
+    expect(sentAt[0]).toBeGreaterThanOrEqual(serverEndsAt)
+    expect(readyCalls()[0][1]).toMatchObject({ code: 'ABC123', playerId: 'p1' })
+  })
+
   const nextRoundStarts = () => snapshot(round(6, new Date().toISOString()))
   const roundClosesIntoReady = (held: MultiplayerLiveState) => snapshot({ ...held, readyPlayerIds: ['p1', 'p2'] }, 'ready')
   it.each([

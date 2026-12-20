@@ -341,6 +341,8 @@ const FINISHED_ROOM_AUTO_ABANDON_MS = MULTIPLAYER_TIMING.finishedAutoAbandonMs
 // Bounded client retries for the automatic round-ready call; past this the server-side ready
 // timeout force-readies the seat, so giving up locally is safe.
 const AUTO_ROUND_READY_MAX_ATTEMPTS = 3
+// Past the server's end of a round, for the clock offset the server-time estimate still carries.
+const READY_AFTER_SERVER_END_MARGIN_MS = 500
 const RESTORE_ROOM_MAX_ATTEMPTS = 3
 const RESTORE_ROOM_RETRY_BASE_MS = 1_000
 const RESTORE_ROOM_RETRY_JITTER_MS = 250
@@ -3213,8 +3215,13 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const roundStartUpdatedAt = room?.status === 'ready' ? Date.parse(room.updated_at) : NaN
   const roundStartDeadlineAt = Number.isFinite(roundStartUpdatedAt) ? roundStartUpdatedAt + MULTIPLAYER_TIMING.roundStartTimeoutMs : null
   const roundStartMsLeft = roundStartDeadlineAt ? roundStartDeadlineAt - nowMs : null
-  const liveReadyDeadlineAt = room?.status === 'live' && liveState && liveState.tournamentComplete !== true
-    ? Date.parse(liveState.createdAt) + multiplayerLiveDurationMs(liveState.speed, liveBroadcastDuration) + (liveState.holdMs ?? 0) + MULTIPLAYER_TIMING.roundReadyTimeoutMs
+  // The server ends a round at the room clock plus the stoppage of every match of it (holdMs), and
+  // answers a ready sent before that with the room as it is.
+  const liveServerBroadcastEndsAt = room?.status === 'live' && liveState
+    ? Date.parse(liveState.createdAt) + multiplayerLiveDurationMs(liveState.speed, liveBroadcastDuration) + (liveState.holdMs ?? 0)
+    : null
+  const liveReadyDeadlineAt = liveServerBroadcastEndsAt != null && liveState?.tournamentComplete !== true
+    ? liveServerBroadcastEndsAt + MULTIPLAYER_TIMING.roundReadyTimeoutMs
     : null
   const liveReadyMsLeft = liveReadyDeadlineAt ? liveReadyDeadlineAt - nowMs : null
   // The round ends on screen when the room clock and the broadcast on screen have both ended it.
@@ -5238,7 +5245,10 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   const readyAfterCampaignOver = useEffectEvent(() => {
     if (!room || room.status !== 'live' || !liveState || !session || liveReady || busy) return
     if (!meCampaignOver || !liveComplete || presentationStillPlaying()) return
-    const timer = window.setTimeout(() => { void markRoundReady(true) }, 0)
+    // Each answer runs this again: a ready sent before the server ends the round would be sent
+    // again on every answer until it does, so it waits for that end.
+    const waitMs = liveServerBroadcastEndsAt == null ? 0 : Math.max(0, liveServerBroadcastEndsAt + READY_AFTER_SERVER_END_MARGIN_MS - serverNow())
+    const timer = window.setTimeout(() => { void markRoundReady(true) }, waitMs)
     return () => window.clearTimeout(timer)
   })
   useEffect(

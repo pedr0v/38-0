@@ -7137,6 +7137,20 @@ describe('Multiplayer screen', () => {
     expect(room.historyReads()).toBe(1)
   })
 
+  it('opens the draft sync of a seat once across new snapshots of the same room', async () => {
+    const lobby = reusedSeatLobby()
+    const room = renderChatHistoryRoom(lobby, [])
+    await waitFor(() => expect(draftSyncMocks.create).toHaveBeenCalledTimes(1))
+
+    for (let minute = 1; minute <= 3; minute++) {
+      room.pushSnapshot({ ...lobby, room: { ...lobby.room, updated_at: `2026-07-02T10:0${minute}:00.000Z` } })
+    }
+    await waitFor(() => expect(document.querySelector('.room-code')).not.toBeNull())
+    expect(draftSyncMocks.create).toHaveBeenCalledTimes(1)
+    expect(draftSyncMocks.create.mock.calls[0][0]).toMatchObject({ code: 'ABC123', playerId: 'p1' })
+    expect(multiplayerMocks.connect).toHaveBeenCalledTimes(1)
+  })
+
   it('bans and resets the name of the holder of a seat row naming the seat and the account', async () => {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true)
     try {

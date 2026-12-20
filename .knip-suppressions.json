@@ -377,8 +377,7 @@
     },
     "src/engine/roster.ts": {
       "exports": {
-        "fatiguePenalty": {},
-        "fatiguePenaltyFor": {}
+        "fatiguePenalty": {}
       }
     },
     "src/engine/season.ts": {

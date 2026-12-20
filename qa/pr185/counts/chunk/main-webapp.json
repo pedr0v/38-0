@@ -1,0 +1,166 @@
+{
+ "tree": "main",
+ "layout": "webapp",
+ "scen": "chunk",
+ "steps": [
+  {
+   "name": "load",
+   "url": "/?play=world-cup",
+   "api": {
+    "POST functions/multiplayer-room weekend_status": 1,
+    "POST rest/rpc/membership_my_gifts": 1,
+    "POST rest/rpc/league_invites_list": 1,
+    "POST rest/rpc/daily_home_snapshot": 1,
+    "GET rest/profiles": 1,
+    "POST functions/friends overview": 1,
+    "POST rest/rpc/friend_presence_heartbeat": 1,
+    "POST rest/rpc/claim_account_notice": 1,
+    "POST rest/rpc/daily_duel_result": 2,
+    "GET rest/daily_challenge_scores": 2,
+    "POST rest/rpc/daily_challenge_attempts_used": 1
+   },
+   "assets": {
+    "/assets/index.js": 1,
+    "/assets/chunk.js": 1,
+    "/assets/careerRoute.js": 1,
+    "/assets/analytics.js": 1,
+    "/assets/react.js": 1,
+    "/assets/supabase.js": 1,
+    "/assets/authContext.js": 1,
+    "/assets/billingRegion.js": 1,
+    "/assets/nativeBilling.js": 1,
+    "/assets/billing.js": 1,
+    "/assets/engineVersion.js": 1,
+    "/assets/engineSchedule.js": 1,
+    "/assets/nativeBinary.js": 1,
+    "/assets/competitionLaunch.js": 1,
+    "/assets/clubs.js": 1,
+    "/assets/overallRanking.js": 1,
+    "/assets/scalarText.js": 1,
+    "/assets/dailyHome.js": 1,
+    "/assets/formations.js": 1,
+    "/assets/rng.js": 1,
+    "/assets/dailyDuels.js": 1,
+    "/assets/positionCatalog.js": 1,
+    "/assets/sim.js": 1,
+    "/assets/dailyReplayRun.js": 1,
+    "/assets/engineFingerprint.generated.js": 1,
+    "/assets/draftTraceSwaps.js": 1,
+    "/assets/practiceRun.js": 1,
+    "/assets/storageScope.js": 1,
+    "/assets/records.js": 1,
+    "/assets/persistence.js": 1,
+    "/assets/squadEditions.js": 1,
+    "/assets/squads.js": 1,
+    "/assets/dailyDuelNames.js": 1,
+    "/assets/shareMeta.js": 1,
+    "/assets/entitlements.js": 1,
+    "/assets/focusVisible.js": 1,
+    "/assets/pushMoments.js": 1,
+    "/assets/friends.js": 1,
+    "/assets/definitions.js": 1,
+    "/assets/nativeFeedback.js": 1,
+    "/assets/multiplayer.js": 1,
+    "/assets/multiplayerCreateLock.js": 2,
+    "/assets/milestoneFrames.js": 1,
+    "/assets/multiplayerPass.js": 1,
+    "/assets/profanity.js": 1,
+    "/assets/assignment.js": 1,
+    "/assets/team.js": 1,
+    "/assets/season.js": 1,
+    "/assets/ovrTier.js": 1,
+    "/assets/share.js": 1,
+    "/assets/soloCompetitions.js": 1,
+    "/assets/index.css": 1,
+    "/assets/dist.js": 1,
+    "/assets/Home.js": 1,
+    "/assets/PaperInsert.js": 1,
+    "/assets/PaperInsert.css": 1,
+    "/assets/RankingExplainer.js": 1,
+    "/assets/multiplayerPassport.js": 1,
+    "/assets/AppDesk.js": 1,
+    "/assets/AppDesk.css": 1,
+    "/assets/useCompetitionLaunch.js": 1,
+    "/assets/Home.css": 1,
+    "/assets/squadsData.selecoes.js": 1,
+    "/assets/squadsData.champions.js": 1,
+    "/assets/squadsData.english.js": 1,
+    "/assets/bundesliga.js": 1,
+    "/assets/seriea.js": 1,
+    "/assets/ligue1.js": 1
+   },
+   "scroll": [],
+   "hist": [
+    "r:/",
+    "r:/",
+    "r:/?play=world-cup"
+   ],
+   "probe": {
+    "reroll": [
+     "re-roll and free nickname changes in "
+    ],
+    "fdCount": null,
+    "fdLoading": 0,
+    "fdFilled": 0,
+    "title": "38\u20130"
+   }
+  },
+  {
+   "name": "open-passport-chunk-fails-once",
+   "url": "/passaporte",
+   "api": {
+    "POST rest/rpc/multiplayer_achievements": 1,
+    "POST rest/rpc/multiplayer_passport_status": 1,
+    "POST rest/rpc/multiplayer_pass_status": 1,
+    "POST rest/rpc/multiplayer_series_table": 1
+   },
+   "assets": {
+    "/assets/Passport.js": 2,
+    "/assets/PullToRefresh.js": 1,
+    "/assets/PlayerFrame.js": 1,
+    "/assets/PullToRefresh.css": 1,
+    "/assets/BackButton.js": 1,
+    "/assets/MultiplayerSeriesStatus.js": 1,
+    "/assets/MultiplayerSeriesStatus.css": 1,
+    "/assets/PassLevelChip.js": 1,
+    "/assets/PassLevelChip.css": 1,
+    "/assets/RankingTable.js": 1,
+    "/assets/RankingTable.css": 1,
+    "/assets/appSegmentPanel.js": 1,
+    "/assets/rankingIdentity.js": 1,
+    "/assets/Passport.css": 1
+   },
+   "scroll": [],
+   "hist": [
+    "p:/passaporte"
+   ],
+   "probe": {
+    "reroll": [],
+    "fdCount": null,
+    "fdLoading": 0,
+    "fdFilled": 0,
+    "title": "Passport"
+   }
+  }
+ ],
+ "navigations": [
+  "/",
+  "/",
+  "/",
+  "/?play=world-cup",
+  "--armed--",
+  "/passaporte"
+ ],
+ "abortedChunk": 1,
+ "errors": [
+  {
+   "step": "load",
+   "text": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+   "step": "open-passport-chunk-fails-once",
+   "text": "Failed to load resource: net::ERR_FAILED"
+  }
+ ],
+ "blocked": 1
+}

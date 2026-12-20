@@ -1,0 +1,17 @@
+| scenario | layout | steps | API req main | API req PR | verdict |
+|---|---|---|---|---|---|
+| focus | web | 7 | 20 | 20 | equal |
+| focus | webapp | 7 | 20 | 20 | equal |
+| daily | web | 2 | 6 | 6 | equal |
+| daily | webapp | 2 | 6 | 6 | equal |
+| admin | web | 9 | 19 | 19 | equal |
+| admin | webapp | 9 | 19 | 19 | equal |
+| reroll | web | 7 | 13 | 13 | equal |
+| reroll | webapp | 7 | 13 | 13 | equal |
+| free | web | 9 | 16 | 16 | equal |
+| free | webapp | 9 | 16 | 16 | equal |
+| lazy | web | 9 | 34 | 34 | equal |
+| lazy | webapp | 9 | 29 | 29 | equal |
+| chunk | web | 2 | 18 | 18 | equal | aborted chunk 1, Passport.js requests 2
+| chunk | webapp | 2 | 17 | 17 | equal | aborted chunk 1, Passport.js requests 2
+ALL EQUAL

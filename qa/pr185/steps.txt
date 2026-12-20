@@ -1,0 +1,14 @@
+QA evidence for PR #185 (head 20e09077afe8330761ffdf77175b1eeba8b35db9) vs main 806c088.
+Production builds (vite build + vite preview), local Supabase stack, example.com test accounts,
+Playwright on Chrome for Testing. web = 1366x860, webapp = 390x844 (mobile, touch, DPR 2).
+Every scenario ran once on main and once on the PR with the same steps; counts/<scenario>/<tree>-<layout>.json
+hold per step: API requests (method, path, action), /assets requests, scrollIntoView calls, history entries,
+re-roll label and free-draft pool loading count. compare/ holds main | PR screenshots of the key steps.
+
+focus  (Home focus): shells off to show the menu; menu Daily Challenge, Play solo, Daily again, Ranking, Play solo from Ranking.
+daily  (Daily request): fresh visitor at / with onboarding_v1 on; the Daily opens by itself.
+admin  (AdminDashboard): /admin/members as admin; Denúncias, filter todas/abertas, Banidos, Membros, Banidos, Denúncias.
+reroll (member re-roll): paid member rolls a World Cup draft, 2 picks, 1 re-roll, 1 pick.
+free   (FreeDraft): member opens Free draft (practice) on Premier League, 3 picks, leaves, opens it on Bundesliga, 1 pick.
+lazy   (lazy screens): Multi, Passport, Profile, Play, Challenge archive, Play, leaderboard, /how-to-play.
+chunk  (chunk recovery): the Passport screen chunk fails once (aborted request), then the tab is opened.

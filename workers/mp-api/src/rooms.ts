@@ -93,8 +93,11 @@ export async function smallBody(request: Request, max: number = ROOM_TICKET_BODY
   const chunks: Uint8Array[] = []
   let size = 0
   for (;;) {
-    const { done, value } = await reader.read()
-    if (done) break
+    const read: ReadableStreamReadResult<unknown> = await reader.read()
+    if (read.done) break
+    const value = read.value
+    // Workers always hand request bodies over as bytes; anything else fails as it did before the check.
+    if (!(value instanceof Uint8Array)) throw new TypeError('mp-api-body-chunk-not-bytes')
     size += value.byteLength
     if (size > max) {
       await reader.cancel().catch(() => console.warn(JSON.stringify({ evt: 'mp-api-body-cancel-error' })))

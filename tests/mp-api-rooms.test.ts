@@ -475,6 +475,8 @@ describe('mp-api room routes', () => {
         [new Uint8Array([0x7b, 0xff, 0x7d])],
         [exact + ' '],
         [stream(exact + ' ')],
+        // A chunk that is not bytes is refused too.
+        [new ReadableStream<string>({ start(controller) { controller.enqueue(fitted); controller.close() } })],
         // A declared length over the limit is refused before reading.
         [fitted, { 'content-length': String(ROOM_TICKET_BODY_MAX_BYTES + 1) }],
       ]

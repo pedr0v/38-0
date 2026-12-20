@@ -67,22 +67,6 @@
       "count": 2
     }
   },
-  "src/components/MatchPitch3D.tsx": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 2
-    },
-    "@typescript-eslint/no-unsafe-call": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 1
-    }
-  },
-  "src/components/MultiplayerRoundRail.tsx": {
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 3
-    }
-  },
   "src/components/WooviPixCheckout.tsx": {
     "local/import-boundary": {
       "count": 1
@@ -308,17 +292,6 @@
   "workers/mp-api/src/roomTicketClaims.ts": {
     "local/import-boundary": {
       "count": 2
-    }
-  },
-  "workers/mp-api/src/rooms.ts": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 1
     }
   },
   "workers/mp-api/src/seasonRanking.ts": {

@@ -115,6 +115,11 @@ interface KitColors {
 const SKIN_TONES = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac]
 const HAIR_COLORS = [0x1c1917, 0x3b2f2f, 0x4a3728, 0x0f0f0f, 0x713f12]
 
+// `instanceof THREE.Mesh` narrows to Mesh<any, any>; this keeps the default geometry and material types.
+function isMesh(obj: THREE.Object3D): obj is THREE.Mesh {
+  return obj instanceof THREE.Mesh
+}
+
 function createPitchTexture(): THREE.CanvasTexture {
   const canvas = document.createElement('canvas')
   canvas.width = 1024
@@ -1380,7 +1385,7 @@ export function MatchPitch3D({
       for (const { texture } of [...uniforms, ...keeperUniforms]) texture.dispose()
       const materials = new Set<THREE.Material>()
       scene.traverse((obj) => {
-        if (obj instanceof THREE.Mesh) {
+        if (isMesh(obj)) {
           obj.geometry.dispose()
           if (Array.isArray(obj.material)) obj.material.forEach(material => materials.add(material))
           else materials.add(obj.material)

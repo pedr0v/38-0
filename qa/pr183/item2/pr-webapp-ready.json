@@ -1,0 +1,1559 @@
+{
+ "variant": "pr",
+ "shell": "webapp",
+ "checks": {
+  "guest joined": {
+   "ok": true
+  },
+  "room reached finished with no clicks": {
+   "ok": true
+  },
+  "no mark_live_ready burst (two within 3 s) for either seat": {
+   "ok": true,
+   "info": {
+    "host": {
+     "readies": 0,
+     "burst": 0,
+     "perRound": {}
+    },
+    "guest": {
+     "readies": 5,
+     "burst": 0,
+     "perRound": {
+      "4:ready": 1,
+      "5:ready": 1,
+      "6:ready": 1,
+      "7:ready": 1,
+      "8:finished": 1
+     }
+    }
+   }
+  },
+  "one room channel at a time": {
+   "ok": true,
+   "info": {
+    "h": 1,
+    "g": 1
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  }
+ },
+ "finishedAt": 545.4,
+ "text": {
+  "host": "Play MULTI FYBGDS Entrance animations PUBLIC ROOM · FINISHED LEAVE ROOM WORLD CUP · CLASSIC ROOM SETTINGS 48 seats · formation 4-3-3 › Match Table Squads Goals HEADLINE CHAMPIONS! OPEN HEADLINE QARh95877 lifted the multiplayer trophy. 🏅 Season balance: +0 pts ← GROUP STAGE · ROUND 1 2 × 2 Republic of Ireland 1990 GROUP STAGE · ROUND 2 3 × 2 Australia 2006 GROUP STAGE · ROUND 3 2 × 1 Argentina 202",
+  "guest": "Play MULTI FYBGDS Entrance animations PUBLIC ROOM · FINISHED LEAVE ROOM WORLD CUP · CLASSIC ROOM SETTINGS 48 seats · formation 4-3-3 › Match Table Squads Goals HEADLINE YOU WENT OUT IN THE ROUND OF 32 OPEN HEADLINE You went out in the round of 32. The champion was QARh95877. 🏅 Season balance: +0 pts ← GROUP STAGE · ROUND 1 5 × 0 Algeria 1982 GROUP STAGE · ROUND 2 0 × 2 Soviet Union 1966 GROUP STA"
+ },
+ "readies": {
+  "host": [],
+  "guest": [
+   {
+    "at": 382.2,
+    "round": 4,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 419.2,
+    "round": 5,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 466.2,
+    "round": 6,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 504.1,
+    "round": 7,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 542.4,
+    "round": 8,
+    "st": "finished",
+    "ok": true
+   }
+  ]
+ },
+ "starts": {
+  "host": [
+   {
+    "at": 225.3,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 268.4,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 311.4,
+    "round": 2,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 355.4,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 403.3,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 440.4,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 487.3,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 524.4,
+    "round": 8,
+    "st": "live",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 225.1,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 268.2,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 311.2,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 355.2,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 403.1,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 440.2,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 487.2,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   }
+  ]
+ },
+ "summary": {
+  "host": {
+   "readies": 0,
+   "burst": 0,
+   "perRound": {}
+  },
+  "guest": {
+   "readies": 5,
+   "burst": 0,
+   "perRound": {
+    "4:ready": 1,
+    "5:ready": 1,
+    "6:ready": 1,
+    "7:ready": 1,
+    "8:finished": 1
+   }
+  }
+ },
+ "pageerror": {
+  "host": [],
+  "guest": []
+ },
+ "console": {
+  "host": [
+   "1.1s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "1.6s error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "181.1s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "361.6s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "541.4s error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "guest": [
+   "11.5s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "12.1s error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "191.6s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "371.6s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "551.6s error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "reqs": {
+  "host": [
+   {
+    "at": 1.1,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 1.1,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 1.6,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 1.6,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 1.6,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 1.6,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 7.8,
+    "action": "create_room",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 8,
+    "action": "list_chat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 8,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 8.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 17.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 19.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 23,
+    "action": "start_draft",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 23,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 24.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 45.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 66.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 71.2,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 86.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 109.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 130.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 131.4,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 151.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 172.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 193.3,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 193.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 203.2,
+    "action": "draft_progress",
+    "code": "FYBGDS",
+    "picks": 11,
+    "ops": 11,
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 203.3,
+    "action": "confirm_draft",
+    "code": "FYBGDS",
+    "ops": 11,
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 203.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 205.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 225.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 225.3,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 225.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 247.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 1
+   },
+   {
+    "at": 247.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 249,
+    "action": "list_chat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 249.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 258.4,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 268.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 268.4,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 268.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 290.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 2
+   },
+   {
+    "at": 290.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 292.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 301.7,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 311.4,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 2
+   },
+   {
+    "at": 311.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 312,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 321.2,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 334.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 3
+   },
+   {
+    "at": 334.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 336,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 355.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 355.4,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 355.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 378.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 382.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 4
+   },
+   {
+    "at": 383.3,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 383.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 403.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 403.3,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 403.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 419.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 5
+   },
+   {
+    "at": 421.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 440.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 440.4,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 440.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 445.4,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 463.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 466.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 468.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 487.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 487.3,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 487.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 490.3,
+    "action": "list_chat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 504.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 7
+   },
+   {
+    "at": 505.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 509.1,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 524.4,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 8
+   },
+   {
+    "at": 524.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 8
+   },
+   {
+    "at": 525.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 542.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 8
+   },
+   {
+    "at": 544.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 8
+   }
+  ],
+  "guest": [
+   {
+    "at": 11.6,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 11.6,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 12.1,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 12.1,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 12.1,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 12.1,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 17.6,
+    "action": "join_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 17.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 17.8,
+    "action": "list_chat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 17.8,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 17.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 23,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 24.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 45,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 65.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 81.1,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 85.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 107.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 130.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 144.3,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 152,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 172.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 193,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 203.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 204,
+    "action": "draft_progress",
+    "code": "FYBGDS",
+    "picks": 11,
+    "ops": 11,
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 204.1,
+    "action": "confirm_draft",
+    "code": "FYBGDS",
+    "ops": 11,
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 205.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 207.5,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 225.1,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 225.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 226.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 248,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 1
+   },
+   {
+    "at": 249.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 258.9,
+    "action": "list_chat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 268.2,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 268.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 268.5,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 269.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 290.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 2
+   },
+   {
+    "at": 290.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 292.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 311.2,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 311.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 311.6,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 312.1,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 333.4,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 334.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 3
+   },
+   {
+    "at": 335.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 355.2,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 355.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 356.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 378.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 382.2,
+    "action": "mark_live_ready",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 4
+   },
+   {
+    "at": 382.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 4
+   },
+   {
+    "at": 383.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 397.1,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 403.1,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 403.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 403.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 419.2,
+    "action": "mark_live_ready",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 5
+   },
+   {
+    "at": 419.4,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 5
+   },
+   {
+    "at": 421.2,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 440.2,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 440.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 441.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 459.1,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 463.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 466.2,
+    "action": "mark_live_ready",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 466.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 468.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 487.2,
+    "action": "start_live_round",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 487.6,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 488.7,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 500.8,
+    "action": "list_chat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 504.1,
+    "action": "mark_live_ready",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 7
+   },
+   {
+    "at": 504.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 7
+   },
+   {
+    "at": 505.9,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 520.9,
+    "action": "heartbeat",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 524.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 8
+   },
+   {
+    "at": 525.5,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 542.4,
+    "action": "mark_live_ready",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 8
+   },
+   {
+    "at": 542.8,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 8
+   },
+   {
+    "at": 544.3,
+    "action": "get_room",
+    "code": "FYBGDS",
+    "lang": "en",
+    "ok": true
+   }
+  ]
+ }
+}

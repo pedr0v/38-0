@@ -1,0 +1,1412 @@
+{
+ "variant": "pr",
+ "shell": "web",
+ "checks": {
+  "guest joined": {
+   "ok": true
+  },
+  "room reached finished with no clicks": {
+   "ok": true
+  },
+  "no mark_live_ready burst (two within 3 s) for either seat": {
+   "ok": true,
+   "info": {
+    "host": {
+     "readies": 0,
+     "burst": 0,
+     "perRound": {}
+    },
+    "guest": {
+     "readies": 4,
+     "burst": 0,
+     "perRound": {
+      "4:ready": 1,
+      "5:ready": 1,
+      "6:ready": 1,
+      "7:finished": 1
+     }
+    }
+   }
+  },
+  "one room channel at a time": {
+   "ok": true,
+   "info": {
+    "h": 1,
+    "g": 1
+   }
+  },
+  "no request to official services": {
+   "ok": true
+  }
+ },
+ "finishedAt": 494.6,
+ "text": {
+  "host": "Skip to content 38–0 PLAY MULTI PASSPORT PROFILE ALERTS 1 Q PUBLIC ROOM WORLD CUP · CLASSIC FINISHED LEAVE ROOM 48 SEATS · FORMATION 4-3-3 Entrance animations Room settings Match Table Squads Goals HEADLINE YOU WENT OUT IN THE SEMI-FINAL OPEN HEADLINE You went out in the semi-final. The champion was Brazil 1950. 🏅 Season balance: +0 pts ← GROUP STAGE · ROUND 1 1 × 0 Poland 1982 GROUP STAGE · ROUN",
+  "guest": "Skip to content 38–0 PLAY MULTI PASSPORT PROFILE ALERTS 1 Q PUBLIC ROOM WORLD CUP · CLASSIC FINISHED LEAVE ROOM 48 SEATS · FORMATION 4-3-3 Entrance animations Room settings Match Table Squads Goals HEADLINE YOU WENT OUT IN THE ROUND OF 32 OPEN HEADLINE You went out in the round of 32. The champion was Brazil 1950. 🏅 Season balance: +0 pts ← GROUP STAGE · ROUND 1 2 × 1 Peru 1970 GROUP STAGE · ROUN"
+ },
+ "readies": {
+  "host": [],
+  "guest": [
+   {
+    "at": 390.2,
+    "round": 4,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 428,
+    "round": 5,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 464.7,
+    "round": 6,
+    "st": "ready",
+    "ok": true
+   },
+   {
+    "at": 494.4,
+    "round": 7,
+    "st": "finished",
+    "ok": true
+   }
+  ]
+ },
+ "starts": {
+  "host": [
+   {
+    "at": 271,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 316.6,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 363.2,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 411.1,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 449,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 226.4,
+    "round": 1,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 271.5,
+    "round": 2,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 316.9,
+    "round": 3,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 362.8,
+    "round": 4,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 411.5,
+    "round": 5,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 449.6,
+    "round": 6,
+    "st": "live",
+    "ok": true
+   },
+   {
+    "at": 485.4,
+    "round": 7,
+    "st": "live",
+    "ok": true
+   }
+  ]
+ },
+ "summary": {
+  "host": {
+   "readies": 0,
+   "burst": 0,
+   "perRound": {}
+  },
+  "guest": {
+   "readies": 4,
+   "burst": 0,
+   "perRound": {
+    "4:ready": 1,
+    "5:ready": 1,
+    "6:ready": 1,
+    "7:finished": 1
+   }
+  }
+ },
+ "pageerror": {
+  "host": [],
+  "guest": []
+ },
+ "console": {
+  "host": [
+   "1.5s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "3.0s error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "181.7s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "362.1s error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "guest": [
+   "12.7s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "13.5s error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector",
+   "192.8s error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+   "372.7s error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ "reqs": {
+  "host": [
+   {
+    "at": 1.5,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 1.5,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 3,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 3,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 3,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 3,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 8.4,
+    "action": "create_room",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 8.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 8.7,
+    "action": "list_chat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 8.7,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 8.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 18.9,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 20.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 24.1,
+    "action": "start_draft",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 24.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 25.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 47.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 69.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 73.5,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 91.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 112.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 134.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 135.7,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 156,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 176.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 196.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 197.1,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 204.8,
+    "action": "draft_progress",
+    "code": "APPBGK",
+    "picks": 11,
+    "ops": 11,
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 205,
+    "action": "confirm_draft",
+    "code": "APPBGK",
+    "ops": 11,
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 205.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 207,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 226.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 227,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 250.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 1
+   },
+   {
+    "at": 250.2,
+    "action": "list_chat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 252.3,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 255.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 261.5,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 271,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 271.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 272.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 295.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 2
+   },
+   {
+    "at": 296.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 303.1,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 316.6,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 2
+   },
+   {
+    "at": 316.6,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 317.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 319.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 326.5,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 342.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 3
+   },
+   {
+    "at": 344.9,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 363.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 363.2,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 364.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 386.6,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 390.3,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 4
+   },
+   {
+    "at": 392,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 392.1,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 411.1,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 411.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 412.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 428,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 5
+   },
+   {
+    "at": 429.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 449,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 449.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 450.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 452.9,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 465.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 467,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 485.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 485.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 494.2,
+    "action": "list_chat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 494.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 7
+   },
+   {
+    "at": 496.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 7
+   },
+   {
+    "at": 514.8,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   }
+  ],
+  "guest": [
+   {
+    "at": 12.9,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 12.9,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 13.5,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 13.5,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 13.5,
+    "action": "list_my_rooms",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 13.5,
+    "action": "list_public",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 18.8,
+    "action": "join_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 19.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "lobby",
+    "round": 0
+   },
+   {
+    "at": 19.1,
+    "action": "list_chat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 19.1,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 19.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 24.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 25.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 46,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 66.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 84,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 88.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 109.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 130.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 147,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 152.3,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 173.6,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 195.3,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 205.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "drafting",
+    "round": 0
+   },
+   {
+    "at": 205.3,
+    "action": "draft_progress",
+    "code": "APPBGK",
+    "picks": 11,
+    "ops": 11,
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 205.9,
+    "action": "confirm_draft",
+    "code": "APPBGK",
+    "ops": 11,
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 207.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 0
+   },
+   {
+    "at": 207.6,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 226.4,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 226.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 1
+   },
+   {
+    "at": 227.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 251.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 1
+   },
+   {
+    "at": 253.9,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 261.3,
+    "action": "list_chat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 268.5,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 271,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 271.5,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 2
+   },
+   {
+    "at": 272,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 295.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 2
+   },
+   {
+    "at": 295.3,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 296.9,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 313,
+    "action": "weekend_status",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 316.9,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 316.9,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 3
+   },
+   {
+    "at": 319.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 330,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 341.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 3
+   },
+   {
+    "at": 341.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 344.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 362.8,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 363.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 4
+   },
+   {
+    "at": 364.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 388.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 390.2,
+    "action": "mark_live_ready",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 4
+   },
+   {
+    "at": 390.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 4
+   },
+   {
+    "at": 392,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 395.4,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 411.5,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 411.5,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 5
+   },
+   {
+    "at": 412,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 428,
+    "action": "mark_live_ready",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 5
+   },
+   {
+    "at": 428.3,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 5
+   },
+   {
+    "at": 430,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 449.6,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 449.6,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 6
+   },
+   {
+    "at": 450.7,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 455.8,
+    "action": "heartbeat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 464.7,
+    "action": "mark_live_ready",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 465.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "ready",
+    "round": 6
+   },
+   {
+    "at": 467.2,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 485.4,
+    "action": "start_live_round",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 485.6,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "live",
+    "round": 7
+   },
+   {
+    "at": 486.1,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 494.4,
+    "action": "mark_live_ready",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 7
+   },
+   {
+    "at": 494.8,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true,
+    "st": "finished",
+    "round": 7
+   },
+   {
+    "at": 496.4,
+    "action": "get_room",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   },
+   {
+    "at": 503.4,
+    "action": "list_chat",
+    "code": "APPBGK",
+    "lang": "en",
+    "ok": true
+   }
+  ]
+ }
+}

@@ -1,8 +1,8 @@
 import { L } from '../i18n'
-import { type MembershipTier } from './membershipTier'
+import { type MembershipBadgeTier } from './membershipBadgeTier'
 
 interface Props {
-  tier: MembershipTier
+  tier: MembershipBadgeTier
   className?: string
   crown?: boolean // Some lists prefix the badge with a crown glyph.
   label?: string // Screens with their own wording (admin tables) pass it here.

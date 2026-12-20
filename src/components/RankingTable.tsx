@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { L } from '../i18n'
 import { MembershipBadge } from './MembershipBadge'
-import { membershipTier } from './membershipTier'
+import { membershipBadgeTier } from './membershipBadgeTier'
 import { MultiplayerSeriesChip } from './MultiplayerSeriesStatus'
 import { PlayerFrame } from './PlayerFrame'
 import './RankingTable.css'
@@ -60,7 +60,7 @@ export function RankingIdentityName({
       )}
       {identity.isCurrentUser && <span className="daily-ranking-you">{L('você', 'you', 'tú')}</span>}
       <MembershipBadge
-        tier={membershipTier({ is_member: identity.isMember, is_patron: identity.isPatron })}
+        tier={membershipBadgeTier({ is_member: identity.isMember, is_patron: identity.isPatron })}
         className="daily-ranking-member"
         crown
       />

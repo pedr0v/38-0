@@ -1,5 +1,5 @@
 import { MembershipBadge } from './MembershipBadge'
-import { membershipTier } from './membershipTier'
+import { membershipBadgeTier } from './membershipBadgeTier'
 import type { WeekendRankingRow } from '../multiplayerClient'
 import { useState } from 'react'
 import { L } from '../i18n'
@@ -10,7 +10,7 @@ import { useReviewPromptMoment } from '../reviewPrompt'
 import './WeekendLeague.css'
 
 function LeagueName({ row }: { row: WeekendRankingRow }) {
-  return <span className={`team-name-label ${row.is_member || row.is_patron ? 'is-member' : ''} ${row.is_patron ? 'is-patron' : ''}`}><span className="team-name-copy">{row.display_name}</span><MembershipBadge tier={membershipTier(row)} /></span>
+  return <span className={`team-name-label ${row.is_member || row.is_patron ? 'is-member' : ''} ${row.is_patron ? 'is-patron' : ''}`}><span className="team-name-copy">{row.display_name}</span><MembershipBadge tier={membershipBadgeTier(row)} /></span>
 }
 
 export function WeekendLeague({ busy, onJoin, onWatch, onRanking, league, queue, userId = null }: { busy: boolean; onJoin: () => void; onWatch?: () => void; onRanking?: () => void; league: ReturnType<typeof useWeekendLeague>; queue: { loaded: boolean; error: boolean; humans: number | null; capacity: number; timer: string; mode?: string | null }; userId?: string | null }) {

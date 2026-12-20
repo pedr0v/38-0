@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn(async () => null) }))
 
 import { MembershipBadge } from '../src/components/MembershipBadge'
-import { membershipTier } from '../src/components/membershipTier'
+import { membershipBadgeTier } from '../src/components/membershipBadgeTier'
 import { MultiplayerPatronFrameGallery } from '../src/components/MultiplayerMedalGallery'
 import { PlayerFrame, PlayerFrameIcon } from '../src/components/PlayerFrame'
 import { playerFrameClasses, playerFrameMedalKey } from '../src/components/playerFrameClasses'
@@ -209,10 +209,10 @@ describe('membership badge', () => {
   })
 
   it('reads the tier from a row and prefers patron over member', () => {
-    expect(membershipTier({ is_member: true, is_patron: true })).toBe('patron')
-    expect(membershipTier({ is_member: true })).toBe('member')
-    expect(membershipTier({ is_member: false, is_patron: false })).toBe('none')
-    expect(membershipTier({})).toBe('none')
+    expect(membershipBadgeTier({ is_member: true, is_patron: true })).toBe('patron')
+    expect(membershipBadgeTier({ is_member: true })).toBe('member')
+    expect(membershipBadgeTier({ is_member: false, is_patron: false })).toBe('none')
+    expect(membershipBadgeTier({})).toBe('none')
   })
 })
 

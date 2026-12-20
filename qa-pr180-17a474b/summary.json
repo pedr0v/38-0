@@ -1,0 +1,2016 @@
+{
+ "pr": 180,
+ "head": "17a474b6c633144edaa08cf933bc06c36fd6f841",
+ "base": "76a7338aaf732afd820be5c1563779e82bbfeecc",
+ "lanes": {
+  "main-web": {
+   "flow": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "draft auto-completes on timeout for both (message shown)": false,
+     "confirm_draft sent once per player": true,
+     "host reconnects after network cut": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "live reached the end with no clicks (automatic start/ready)": true,
+     "no repeated start_live_round / mark_live_ready per round (ok answers)": true,
+     "finished room auto-abandon: one leave_room (abandon) per player": true,
+     "auto-abandon not before the 5 min timer": true,
+     "saved seat removed after auto-abandon": true,
+     "one room channel at a time (host)": true,
+     "one room channel at a time (guest)": true,
+     "no request to official services": true
+    },
+    "requests": {
+     "host": [
+      {
+       "at": 8.2,
+       "action": "create_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 27.9,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 45,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 46.1,
+       "action": "start_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0
+      },
+      {
+       "at": 52.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 1
+      },
+      {
+       "at": 55,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 2
+      },
+      {
+       "at": 58.2,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 3
+      },
+      {
+       "at": 226.8,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 227,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 249.3,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 285.4,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 287.2,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 289.2,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 291.8,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 297.2,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 333.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 354.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 374.9,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 412,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 454.1,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 4
+      },
+      {
+       "at": 756.3,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ],
+     "guest": [
+      {
+       "at": 18.9,
+       "action": "join_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 26.8,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 34.7,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 227.3,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 227.8,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "ready",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 248.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 277.6,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 297.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 335.9,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 356.2,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 389.4,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 411.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 450.7,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 4
+      },
+      {
+       "at": 753.9,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ]
+    },
+    "roomChannelTimeline": {
+     "host": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@8.7=1",
+       "leave@293.4=0",
+       "join@293.4=1",
+       "leave@293.4=0",
+       "join@293.4=1",
+       "leave@293.4=0",
+       "join@293.4=1",
+       "leave@756.9=0",
+       "join@756.9=1"
+      ]
+     },
+     "guest": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@19.2=1",
+       "leave@754.7=0",
+       "join@754.7=1"
+      ]
+     }
+    }
+   },
+   "extras": {
+    "checks": {
+     "guest joined": true,
+     "lang pt: room texts follow at once (site menu, room stays mounted)": true,
+     "lang pt: one room channel, no rejoin": false,
+     "lang es: room texts follow at once (site menu, room stays mounted)": true,
+     "lang es: one room channel, no rejoin": false,
+     "lang en: room texts follow at once (site menu, room stays mounted)": true,
+     "lang en: one room channel, no rejoin": true,
+     "account switch: device is on the new account": true,
+     "account switch: previous account's room leaves the screen": true,
+     "account switch: no room request with the old seat after the switch": true,
+     "account switch: room channel closed, nothing reopened": true,
+     "no request to official services": true
+    }
+   }
+  },
+  "pr-web": {
+   "flow": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "draft auto-completes on timeout for both (message shown)": false,
+     "confirm_draft sent once per player": true,
+     "host reconnects after network cut": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "live reached the end with no clicks (automatic start/ready)": true,
+     "no repeated start_live_round / mark_live_ready per round (ok answers)": false,
+     "finished room auto-abandon: one leave_room (abandon) per player": true,
+     "auto-abandon not before the 5 min timer": true,
+     "saved seat removed after auto-abandon": true,
+     "one room channel at a time (host)": true,
+     "one room channel at a time (guest)": true,
+     "no request to official services": true
+    },
+    "requests": {
+     "host": [
+      {
+       "at": 10.4,
+       "action": "create_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 29.7,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 45.9,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 47.7,
+       "action": "start_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0
+      },
+      {
+       "at": 54.7,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 1
+      },
+      {
+       "at": 58.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 2
+      },
+      {
+       "at": 60.9,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 3
+      },
+      {
+       "at": 228.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 229.6,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "ready",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 250.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "ready",
+       "round": 0
+      },
+      {
+       "at": 287.1,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 288.2,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 291,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 295.6,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 297.5,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 299.1,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 309,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 345.7,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 367.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 406.9,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 428.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 496.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "ready",
+       "round": 4
+      },
+      {
+       "at": 515.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 5
+      },
+      {
+       "at": 817.5,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ],
+     "guest": [
+      {
+       "at": 21.6,
+       "action": "join_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 28.9,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 35.3,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 228.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 229.3,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 250.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "ready",
+       "round": 0
+      },
+      {
+       "at": 271.1,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 287.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 308.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 341.3,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 346.1,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 367.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 408,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 428.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 475.5,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 4
+      },
+      {
+       "at": 496.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 515.5,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 5
+      },
+      {
+       "at": 818.4,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ]
+    },
+    "roomChannelTimeline": {
+     "host": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@10.9=1",
+       "leave@312.8=0",
+       "join@312.8=1",
+       "leave@312.8=0",
+       "join@312.8=1",
+       "leave@312.8=0",
+       "join@312.8=1",
+       "leave@312.8=0",
+       "join@312.8=1",
+       "leave@818.1=0",
+       "join@818.1=1"
+      ]
+     },
+     "guest": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@22.3=1",
+       "leave@819.1=0",
+       "join@819.1=1"
+      ]
+     }
+    }
+   },
+   "extras": {
+    "checks": {
+     "guest joined": true,
+     "lang pt: room texts follow at once (site menu, room stays mounted)": true,
+     "lang pt: one room channel, no rejoin": false,
+     "lang es: room texts follow at once (site menu, room stays mounted)": true,
+     "lang es: one room channel, no rejoin": false,
+     "lang en: room texts follow at once (site menu, room stays mounted)": true,
+     "lang en: one room channel, no rejoin": true,
+     "account switch: device is on the new account": true,
+     "account switch: previous account's room leaves the screen": true,
+     "account switch: no room request with the old seat after the switch": true,
+     "account switch: room channel closed, nothing reopened": true,
+     "no request to official services": true
+    }
+   }
+  },
+  "main-webapp-1": {
+   "flow": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "draft auto-completes on timeout for both (message shown)": false,
+     "confirm_draft sent once per player": true,
+     "host reconnects after network cut": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "live reached the end with no clicks (automatic start/ready)": true,
+     "no repeated start_live_round / mark_live_ready per round (ok answers)": false,
+     "finished room auto-abandon: one leave_room (abandon) per player": true,
+     "auto-abandon not before the 5 min timer": true,
+     "saved seat removed after auto-abandon": true,
+     "one room channel at a time (host)": true,
+     "one room channel at a time (guest)": true,
+     "no request to official services": true
+    },
+    "requests": {
+     "host": [
+      {
+       "at": 13,
+       "action": "create_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 47.2,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 74.2,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 84.9,
+       "action": "start_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0
+      },
+      {
+       "at": 97.3,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 1
+      },
+      {
+       "at": 103.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 2
+      },
+      {
+       "at": 108.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 3
+      },
+      {
+       "at": 265.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 266,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 287.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 320.7,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 321.7,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 323.1,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 325.6,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 326.2,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 327.1,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 328.6,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 331.2,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 333.1,
+       "action": "mark_live_ready"
+      },
+      {
+       "at": 333.9,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 367.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 388.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 424.8,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 447.2,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 463.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 505.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 533.1,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 5
+      },
+      {
+       "at": 835.4,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ],
+     "guest": [
+      {
+       "at": 25.5,
+       "action": "join_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 46.3,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 63.7,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 265.4,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 266.6,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "ready",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 287.1,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 332.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 384.3,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 389.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 425.7,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 446.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 483.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 4
+      },
+      {
+       "at": 506.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 531.8,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 5
+      },
+      {
+       "at": 833.7,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ]
+    },
+    "roomChannelTimeline": {
+     "host": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@13.4=1",
+       "leave@340=0",
+       "join@340=1",
+       "leave@340=0",
+       "join@340=1",
+       "leave@340=0",
+       "join@340=1",
+       "leave@835.7=0",
+       "join@835.7=1"
+      ]
+     },
+     "guest": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@26=1",
+       "leave@834.2=0",
+       "join@834.2=1"
+      ]
+     }
+    }
+   },
+   "extras": {
+    "checks": {
+     "guest joined": true,
+     "lang pt: room texts follow at once (profile tab and back)": true,
+     "lang pt: one room channel, no rejoin": true,
+     "lang es: room texts follow at once (profile tab and back)": true,
+     "lang es: one room channel, no rejoin": true,
+     "lang en: room texts follow at once (profile tab and back)": true,
+     "lang en: one room channel, no rejoin": true,
+     "account switch: device is on the new account": true,
+     "account switch: previous account's room leaves the screen": true,
+     "account switch: no room request with the old seat after the switch": true,
+     "account switch: room channel closed, nothing reopened": true,
+     "no request to official services": true
+    }
+   },
+   "muteReconnect": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "host back in the room with one room channel after reconnect": true,
+     "chat open after reconnect (lines read)": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "guest sees host line after reconnect": true,
+     "no request to official services": true
+    }
+   },
+   "muteReconnectNoClose": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "host back in the room with one room channel after reconnect": true,
+     "chat open after reconnect (lines read)": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "guest sees host line after reconnect": true,
+     "host: no duplicate room join after reconnect": true,
+     "no request to official services": true
+    },
+    "hostRoomJoins": [
+     {
+      "at": 8.8,
+      "socket": 1,
+      "joinRef": "9"
+     },
+     {
+      "at": 71.8,
+      "socket": 1,
+      "joinRef": "15"
+     }
+    ]
+   }
+  },
+  "pr-webapp-1": {
+   "flow": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "draft auto-completes on timeout for both (message shown)": false,
+     "confirm_draft sent once per player": true,
+     "host reconnects after network cut": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": false,
+     "post-reconnect muted line hidden": true,
+     "live reached the end with no clicks (automatic start/ready)": true,
+     "no repeated start_live_round / mark_live_ready per round (ok answers)": false,
+     "finished room auto-abandon: one leave_room (abandon) per player": true,
+     "auto-abandon not before the 5 min timer": true,
+     "saved seat removed after auto-abandon": true,
+     "one room channel at a time (host)": false,
+     "one room channel at a time (guest)": true,
+     "no request to official services": true
+    },
+    "requests": {
+     "host": [
+      {
+       "at": 8.1,
+       "action": "create_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 28.7,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 43.7,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 45.7,
+       "action": "start_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0
+      },
+      {
+       "at": 50.5,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 1
+      },
+      {
+       "at": 53.7,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 2
+      },
+      {
+       "at": 55.8,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 3
+      },
+      {
+       "at": 226.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 227,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "ready",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 247.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 307.8,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 344,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 367.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 405.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 428.1,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 473.8,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 4
+      },
+      {
+       "at": 496.3,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 546.7,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 5
+      },
+      {
+       "at": 567.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 579.7,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 6
+      },
+      {
+       "at": 880.8,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ],
+     "guest": [
+      {
+       "at": 18.5,
+       "action": "join_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 28,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 33.8,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 226.3,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 226.6,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 266.4,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 285.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 308.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 347.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 355.8,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 371.3,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 405.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 427.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 473.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 4
+      },
+      {
+       "at": 495.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 526.5,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 567.2,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 579.4,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 6
+      },
+      {
+       "at": 880.1,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ]
+    },
+    "roomChannelTimeline": {
+     "host": {
+      "max": 1,
+      "dup": 1,
+      "timeline": [
+       "join@8.4=1",
+       "leave@282=0",
+       "join@282=1",
+       "join@282=1",
+       "leave@881.1=0",
+       "join@881.1=1"
+      ]
+     },
+     "guest": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@18.9=1",
+       "leave@880.4=0",
+       "join@880.4=1"
+      ]
+     }
+    }
+   },
+   "extras": {
+    "checks": {
+     "guest joined": true,
+     "lang pt: room texts follow at once (profile tab and back)": true,
+     "lang pt: one room channel, no rejoin": true,
+     "lang es: room texts follow at once (profile tab and back)": true,
+     "lang es: one room channel, no rejoin": true,
+     "lang en: room texts follow at once (profile tab and back)": true,
+     "lang en: one room channel, no rejoin": true,
+     "account switch: device is on the new account": true,
+     "account switch: previous account's room leaves the screen": true,
+     "account switch: no room request with the old seat after the switch": true,
+     "account switch: room channel closed, nothing reopened": true,
+     "no request to official services": true
+    }
+   },
+   "muteReconnect": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "host back in the room with one room channel after reconnect": true,
+     "chat open after reconnect (lines read)": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "guest sees host line after reconnect": true,
+     "no request to official services": true
+    }
+   },
+   "muteReconnectNoClose": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "host back in the room with one room channel after reconnect": true,
+     "chat open after reconnect (lines read)": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "guest sees host line after reconnect": true,
+     "host: no duplicate room join after reconnect": true,
+     "no request to official services": true
+    },
+    "hostRoomJoins": [
+     {
+      "at": 7.5,
+      "socket": 1,
+      "joinRef": "9"
+     },
+     {
+      "at": 70.5,
+      "socket": 1,
+      "joinRef": "15"
+     }
+    ]
+   }
+  },
+  "main-webapp": {
+   "flow": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "draft auto-completes on timeout for both (message shown)": false,
+     "confirm_draft sent once per player": true,
+     "host reconnects after network cut": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "live reached the end with no clicks (automatic start/ready)": true,
+     "no repeated start_live_round / mark_live_ready per round (ok answers)": false,
+     "finished room auto-abandon: one leave_room (abandon) per player": true,
+     "auto-abandon not before the 5 min timer": true,
+     "saved seat removed after auto-abandon": true,
+     "one room channel at a time (host)": true,
+     "one room channel at a time (guest)": true,
+     "no request to official services": true
+    },
+    "requests": {
+     "host": [
+      {
+       "at": 7.8,
+       "action": "create_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 27.6,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 42.6,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 44.4,
+       "action": "start_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0
+      },
+      {
+       "at": 48.2,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 1
+      },
+      {
+       "at": 51.4,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 2
+      },
+      {
+       "at": 53.6,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 3
+      },
+      {
+       "at": 225.7,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 225.8,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "ready",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 246.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 303.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 338.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 359.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 394.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 415.7,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 440.8,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 4
+      },
+      {
+       "at": 741.6,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ],
+     "guest": [
+      {
+       "at": 17.7,
+       "action": "join_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 26.9,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 32.7,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 225.4,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 225.6,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 246.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 250.8,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 282.5,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 303.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 311.8,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 338.4,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 359.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 380.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 394.5,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 415.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 436.6,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 440.6,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 441.2,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 4
+      },
+      {
+       "at": 741.6,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ]
+    },
+    "roomChannelTimeline": {
+     "host": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@8=1",
+       "leave@278.2=0",
+       "join@278.2=1",
+       "leave@278.2=0",
+       "join@278.2=1",
+       "leave@278.2=0",
+       "join@278.2=1",
+       "leave@742=0",
+       "join@742=1"
+      ]
+     },
+     "guest": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@17.8=1",
+       "leave@742=0",
+       "join@742=1"
+      ]
+     }
+    }
+   }
+  },
+  "pr-webapp": {
+   "flow": {
+    "checks": {
+     "create room": true,
+     "second player joins": true,
+     "host sees guest line before mute": true,
+     "guest sees host line": true,
+     "muted author lines vanish for host": true,
+     "guest sees own post-mute line": true,
+     "post-mute line never shows for host": true,
+     "guest still sees host lines": true,
+     "draft auto-completes on timeout for both (message shown)": false,
+     "confirm_draft sent once per player": true,
+     "host reconnects after network cut": true,
+     "muted author lines (incl. sent while offline) still hidden after reconnect": true,
+     "post-reconnect muted line hidden": true,
+     "live reached the end with no clicks (automatic start/ready)": true,
+     "no repeated start_live_round / mark_live_ready per round (ok answers)": false,
+     "finished room auto-abandon: one leave_room (abandon) per player": true,
+     "auto-abandon not before the 5 min timer": true,
+     "saved seat removed after auto-abandon": true,
+     "one room channel at a time (host)": true,
+     "one room channel at a time (guest)": true,
+     "no request to official services": true
+    },
+    "requests": {
+     "host": [
+      {
+       "at": 7.3,
+       "action": "create_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 27,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 41.8,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 43.5,
+       "action": "start_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0
+      },
+      {
+       "at": 47.2,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 1
+      },
+      {
+       "at": 50.4,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 2
+      },
+      {
+       "at": 52.3,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 3
+      },
+      {
+       "at": 224.2,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 224.5,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "ready",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 303.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 2
+      },
+      {
+       "at": 357.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 392.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 3
+      },
+      {
+       "at": 433.5,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 434.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 466.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 494.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 5
+      },
+      {
+       "at": 515.4,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 530.4,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 530.9,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 530.9,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 531.7,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 6
+      },
+      {
+       "at": 831.8,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ],
+     "guest": [
+      {
+       "at": 17.2,
+       "action": "join_room",
+       "ok": true,
+       "status": "lobby",
+       "round": 0
+      },
+      {
+       "at": 26.3,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 32,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 223.9,
+       "action": "draft_progress",
+       "ok": true,
+       "ops": 11
+      },
+      {
+       "at": 224.1,
+       "action": "confirm_draft",
+       "ok": true,
+       "status": "drafting",
+       "round": 0,
+       "ops": 11
+      },
+      {
+       "at": 245,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 1
+      },
+      {
+       "at": 250.1,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 283,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 1
+      },
+      {
+       "at": 312.1,
+       "action": "send_chat",
+       "ok": true
+      },
+      {
+       "at": 336.9,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 2
+      },
+      {
+       "at": 378,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 3
+      },
+      {
+       "at": 413,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 4
+      },
+      {
+       "at": 446,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "ready",
+       "round": 4
+      },
+      {
+       "at": 486.9,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 5
+      },
+      {
+       "at": 515,
+       "action": "start_live_round",
+       "ok": true,
+       "status": "live",
+       "round": 6
+      },
+      {
+       "at": 531.3,
+       "action": "mark_live_ready",
+       "ok": true,
+       "status": "finished",
+       "round": 6
+      },
+      {
+       "at": 831.6,
+       "action": "leave_room",
+       "ok": true,
+       "abandon": true
+      }
+     ]
+    },
+    "roomChannelTimeline": {
+     "host": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@7.4=1",
+       "leave@277.9=0",
+       "join@277.9=1",
+       "leave@277.9=0",
+       "join@277.9=1",
+       "leave@277.9=0",
+       "join@277.9=1",
+       "leave@832.1=0",
+       "join@832.1=1"
+      ]
+     },
+     "guest": {
+      "max": 1,
+      "dup": 0,
+      "timeline": [
+       "join@17.4=1",
+       "leave@832=0",
+       "join@832=1"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

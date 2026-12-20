@@ -18,6 +18,7 @@ import {
   buildAuthoritativeMultiplayerLiveRound,
   ENGINE_VERSION,
 } from '../../supabase/functions/_shared/engineBundle.mjs'
+import type { ReplayPoolData } from '../../supabase/functions/_shared/engineBundle.d.ts'
 import {
   advanceLiveDraft,
   applyLiveDraftAct,
@@ -62,9 +63,22 @@ function seededRandom(seed: number): LiveDraftRandom {
 // The engine entry points take plain records, so the hand-built rows stay records too.
 type Row = Record<string, unknown>
 // The slice of an auto-draft result that confirmedFromDrafts reads.
-// The replay pool file the bench reads: only `pools` is used.
-type ReplayPoolData = { pools: Record<string, unknown[]> }
 type AutoDraft = { slotNumber: number; displayName: string; average: unknown; xi: unknown }
+function toAutoDraft(row: Row): AutoDraft {
+  if (typeof row.slotNumber !== 'number' || typeof row.displayName !== 'string') {
+    throw new Error('auto-draft result row lacks a numeric slotNumber or a string displayName')
+  }
+  return { slotNumber: row.slotNumber, displayName: row.displayName, average: row.average, xi: row.xi }
+}
+// Replay pool file written by build-engine-bundle.mjs --export-replay-pools; only `pools` is read.
+function readPools(group: string): ReplayPoolData {
+  const path = `${POOLS}/v${ENGINE_VERSION}/${group}.json`
+  const data: unknown = JSON.parse(readFileSync(path, 'utf8'))
+  if (typeof data !== 'object' || data === null || !('pools' in data) || typeof data.pools !== 'object' || data.pools === null) {
+    throw new Error(`${path} is not a replay pool file: expected an object with a "pools" record`)
+  }
+  return data as ReplayPoolData
+}
 function room(over: Row): Row {
   return {
     id: 'room-bench', code: 'BENCH1', visibility: 'public', status: 'drafting', seed: 424242,
@@ -97,7 +111,7 @@ function playTournament(r: Row, players: Row[]) {
     const res = cpu(() => buildAuthoritativeMultiplayerLiveRound({ ...r, status: 'live', current_round: round, live_state: live }, players, 'fast'))
     if (!res.value) break
     perRound.push(res.cpuMs)
-    live = res.value as Row
+    live = res.value
     round++
     if (live.tournamentComplete) break
   }
@@ -108,7 +122,7 @@ const scenarios: Record<string, unknown> = {}
 const out = { node: process.version, engineVersion: ENGINE_VERSION, iterations: ITER, scenarios }
 
 function scenario(name: string, group: string, over: Row, humanCount: number) {
-  const parse = cpu((): ReplayPoolData => JSON.parse(readFileSync(`${POOLS}/v${ENGINE_VERSION}/${group}.json`, 'utf8')) as ReplayPoolData)
+  const parse = cpu(() => readPools(group))
   const pools = parse.value
   const r = room(over)
   const autoMs: number[] = []
@@ -116,7 +130,7 @@ function scenario(name: string, group: string, over: Row, humanCount: number) {
   for (let i = 0; i < ITER; i++) {
     const res = cpu(() => buildAuthoritativeMultiplayerAutoDrafts(r, humans(humanCount), pools))
     autoMs.push(res.cpuMs)
-    drafts = res.value as AutoDraft[]
+    drafts = res.value.map(toAutoDraft)
   }
   const players = confirmedFromDrafts(drafts, humanCount)
   const tour: ReturnType<typeof playTournament>[] = []
@@ -146,7 +160,7 @@ scenario('weekend-16-groups', 'multi-weekend', { competition: 'weekend', league:
 
 // Live draft (Weekend, rules 3, 16 humans): build statics, then advance every phase with acts.
 {
-  const { pools } = JSON.parse(readFileSync(`${POOLS}/v${ENGINE_VERSION}/multi-weekend.json`, 'utf8')) as ReplayPoolData
+  const { pools } = readPools('multi-weekend')
   const hs = humans(16).map((h) => ({ playerId: h.id, displayName: h.display_name, formationId: '4-3-3' }))
   const buildMs: number[] = []
   const runMs: number[] = []

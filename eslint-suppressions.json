@@ -68,14 +68,6 @@
       "count": 13
     }
   },
-  "src/billing.ts": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 7
-    },
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 10
-    }
-  },
   "src/campaignNotice.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 1

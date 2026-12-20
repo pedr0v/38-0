@@ -1,0 +1,111 @@
+{
+ "side": "main",
+ "shell": "webapp",
+ "sc": "review-err500",
+ "error": null,
+ "errors": [],
+ "marks": [
+  {
+   "t": 3.71,
+   "label": "home-signed-out",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 28.64,
+   "label": "R-signed-in",
+   "url": "/multi/profile"
+  },
+  {
+   "t": 35.04,
+   "label": "R-snapshot",
+   "url": "/multi/profile",
+   "drawer": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. Mandamos um código pra review@38zero.com.br. Cola ele aqui: C",
+   "perfil": "PERFIL Entre para salvar seus troféus Suas campanhas, a sequência do Desafio, o passaporte e as salas em qualquer aparel",
+   "player": ""
+  }
+ ],
+ "profiles": [],
+ "fn": [
+  {
+   "t": 0.2,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 0.21,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.21,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.26,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.31,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.31,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 10.13,
+   "fn": "review-login",
+   "who": null,
+   "mode": "err500"
+  }
+ ],
+ "auth": [
+  {
+   "t": 9.06,
+   "k": "otp",
+   "email": "review@38zero.com.br"
+  }
+ ],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "nickMsg": null,
+ "nickValue": null,
+ "reviewForm": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. Mandamos um código pra review@38zero.com.br. Cola ele aqui: Código CONFIRMAR Não deu para confirmar agora. Seu código pode estar certo. A conexão ou o servidor falhou. Tente de novo daqui a pouco. ← usar outro e-mail Ao continuar, você concorda com os Termos e reconhece a Privacidade.",
+ "benefitsText": null,
+ "homeOk": null,
+ "states": [
+  {
+   "label": "start",
+   "chrome": [],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "R",
+   "drawer": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. Mandamos um código pra review@38zero.com.br. Cola ele aqui: Código CONFIRMAR Não deu para confirmar agora. Seu código pode estar certo. A conexão ou o servidor falhou. Tente de novo daqui a pouco. ← usar outro e-mail Ao continuar, você concorda com os Termos e reconhece a Privacidade.",
+   "perfil": "PERFIL Entre para salvar seus troféus Suas campanhas, a sequência do Desafio, o passaporte e as salas em qualquer aparelho. ENTRAR / CRIAR CONTA 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês APP Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord 38-0 · jogo de fãs · craques e clubes citados pertencem a seus donos",
+   "perfilInputs": [],
+   "chrome": [
+    "Entrar ou criar conta | ENTRAR / CRIAR CONTA"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": true,
+   "member": false
+  }
+ ],
+ "unhandled": [],
+ "authLog": []
+}

@@ -1,0 +1,110 @@
+## bad-badtypes web: 1 diffs
+  pr: error=Error: no account entry errors=2 unhandled=[] blocked=[] authWarn=[] profiles=['A:badtypes:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False
+  errors:
+    main=['TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:117525)\n    at Tw (http://127.0.0.1:57421/assets/index-891Bta', '[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:117525)\n    at Tw (http://12']
+    pr  =['TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57422/assets/index-B1vehavL.js:22:117525)\n    at Tw (http://127.0.0.1:57422/assets/index-B1veha', '[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57422/assets/index-B1vehavL.js:22:117525)\n    at Tw (http://12']
+## bad-badtypes webapp: 1 diffs
+  pr: error=Error: no account entry errors=2 unhandled=[] blocked=[] authWarn=[] profiles=['A:badtypes:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False
+  errors:
+    main=['TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:117525)\n    at k (http://127.0.0.1:57421/assets/ProfileHub-v7', '[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:117525)\n    at k (http://127']
+    pr  =['TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57422/assets/index-B1vehavL.js:22:117525)\n    at k (http://127.0.0.1:57422/assets/ProfileHub-C0', '[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57422/assets/index-B1vehavL.js:22:117525)\n    at k (http://127']
+## bad-err500 web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: XX000'] profiles=['A:err500:GET', 'A:err500:GET', 'A:err500:GET', 'A:err500:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+## bad-err500 webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: XX000'] profiles=['A:err500:GET', 'A:err500:GET', 'A:err500:GET', 'A:err500:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+## bad-missing web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: missing-profile'] profiles=['A:missing:GET', 'A:missing:GET', 'A:missing:GET', 'A:missing:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+## bad-missing webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: missing-profile'] profiles=['A:missing:GET', 'A:missing:GET', 'A:missing:GET', 'A:missing:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+## bad-number web: 1 diffs
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: malformed-profile'] profiles=['A:number:GET', 'A:number:GET', 'A:number:GET', 'A:number:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+  authWarn:
+    main=["[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in 42 at Ne (h"]
+    pr  =['[auth] profile unavailable: malformed-profile']
+## bad-number webapp: 1 diffs
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: malformed-profile'] profiles=['A:number:GET', 'A:number:GET', 'A:number:GET', 'A:number:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+  authWarn:
+    main=["[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in 42 at Ne (h"]
+    pr  =['[auth] profile unavailable: malformed-profile']
+## bad-string web: 1 diffs
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: malformed-profile'] profiles=['A:string:GET', 'A:string:GET', 'A:string:GET', 'A:string:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+  authWarn:
+    main=["[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in qa-malforme"]
+    pr  =['[auth] profile unavailable: malformed-profile']
+## bad-string webapp: 1 diffs
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=['[auth] profile unavailable: malformed-profile'] profiles=['A:string:GET', 'A:string:GET', 'A:string:GET', 'A:string:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=False; A-after-nav A=True B=False R=False member=False; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+  authWarn:
+    main=["[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in qa-malforme"]
+    pr  =['[auth] profile unavailable: malformed-profile']
+## nick-err500 web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:err500']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Não consegui trocar o nick agora. ×', 'SEU NICK VERIFICAR NICK → Membro muda de nick à vontade.'] value=Alpha Renamed
+## nick-err500 webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:err500']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Não consegui trocar o nick agora. ×', 'SEU NICK VERIFICAR NICK → Membro muda de nick à vontade.'] value=Alpha Renamed
+## nick-ok web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:ok']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Nick atualizado. ×', 'SEU NICK NICK LIVRE ✓ Membro muda de nick à vontade.', 'NICK LIVRE ✓'] value=Alpha Renamed
+## nick-ok webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:ok']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Nick atualizado. ×', 'SEU NICK NICK LIVRE ✓ Membro muda de nick à vontade.', 'NICK LIVRE ✓'] value=Alpha Renamed
+## nick-refused web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:refused']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Esse nick já está em uso. ×', 'SEU NICK VERIFICAR NICK → Membro muda de nick à vontade.'] value=Alpha Renamed
+## nick-refused webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:refused']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Esse nick já está em uso. ×', 'SEU NICK VERIFICAR NICK → Membro muda de nick à vontade.'] value=Alpha Renamed
+## nick-string web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:string']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Não consegui trocar o nick agora. ×', 'SEU NICK VERIFICAR NICK → Membro muda de nick à vontade.'] value=Alpha Renamed
+## nick-string webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'A:ok:GET', 'A:ok:GET'] fn=['profile-name:string']
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; A-after-nick-reload A=True B=False R=False member=True
+  pr nickMsg=['Não consegui trocar o nick agora. ×', 'SEU NICK VERIFICAR NICK → Membro muda de nick à vontade.'] value=Alpha Renamed
+## race web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:slowA:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; B-after-late-A A=False B=True R=False member=False
+## race webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:slowA:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; B-after-late-A A=False B=True R=False member=False
+## review-err500 web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=[] fn=['review-login:err500']
+  pr states: start A=False B=False R=False member=False; R A=False B=False R=True member=False
+## review-err500 webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=[] fn=['review-login:err500']
+  pr states: start A=False B=False R=False member=False; R A=False B=False R=True member=False
+## review-notoken web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=[] fn=['review-login:notoken']
+  pr states: start A=False B=False R=False member=False; R A=False B=False R=True member=False
+## review-notoken webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=[] fn=['review-login:notoken']
+  pr states: start A=False B=False R=False member=False; R A=False B=False R=True member=False
+## review-ok web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['R:ok:GET'] fn=['review-login:ok']
+  pr states: start A=False B=False R=False member=False; R A=False B=False R=True member=False
+## review-ok webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['R:ok:GET'] fn=['review-login:ok']
+  pr states: start A=False B=False R=False member=False; R A=False B=False R=True member=False
+## switch web: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False
+## switch webapp: IDENTICAL
+  pr: error=None errors=0 unhandled=[] blocked=[] authWarn=[] profiles=['A:ok:GET', 'B:ok:GET', 'B:ok:GET'] fn=[]
+  pr states: start A=False B=False R=False member=False; A A=True B=False R=False member=True; out A=False B=False R=False member=False; B A=False B=True R=False member=False; B-reload A=False B=True R=False member=False; out-final A=False B=False R=False member=False

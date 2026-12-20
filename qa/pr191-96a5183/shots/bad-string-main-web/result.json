@@ -1,0 +1,1156 @@
+{
+ "side": "main",
+ "shell": "web",
+ "sc": "bad-string",
+ "error": null,
+ "errors": [],
+ "marks": [
+  {
+   "t": 4.35,
+   "label": "home-signed-out",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 15.48,
+   "label": "A-signed-in",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 28.64,
+   "label": "A-snapshot",
+   "url": "/multi/user/alpha-qa",
+   "drawer": "SUA CONTA ✕ Q QA-ALPHA-2332 qa-alpha-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura ",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA QA QA-ALPHA-2332 @alpha-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha co",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E"
+  },
+  {
+   "t": 32.45,
+   "label": "A-home-again",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 37.06,
+   "label": "A-benefits",
+   "url": "/benefits"
+  },
+  {
+   "t": 59.5,
+   "label": "A-after-nav-snapshot",
+   "url": "/multi/user/alpha-qa",
+   "drawer": "SUA CONTA ✕ Q QA-ALPHA-2332 qa-alpha-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura ",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA QA QA-ALPHA-2332 @alpha-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha co",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E"
+  },
+  {
+   "t": 63.7,
+   "label": "A-signed-out",
+   "url": "/multi/user/bravo-qa",
+   "via": "drawer"
+  },
+  {
+   "t": 75.33,
+   "label": "out-snapshot",
+   "url": "/multi/profile",
+   "drawer": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. ENTRAR COM GOOGLE ENTRAR COM APPLE OU POR E-MAIL E-mail ENVIA",
+   "perfil": "PERFIL Entre para salvar seus troféus Suas campanhas, a sequência do Desafio, o passaporte e as salas em qualquer aparel",
+   "player": ""
+  },
+  {
+   "t": 83.51,
+   "label": "B-signed-in",
+   "url": "/multi/profile"
+  },
+  {
+   "t": 96.56,
+   "label": "B-snapshot",
+   "url": "/multi/user/bravo-qa",
+   "drawer": "SUA CONTA ✕ B BRAVO QA qa-bravo-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura →",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @BRAVO-QA BR BRAVO QA @bravo-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta q",
+   "playerInputs": [
+    "Endereço público=bravo-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA BR TÉCNICO BRAVO QA @bravo-qa Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 Nenh"
+  },
+  {
+   "t": 115.6,
+   "label": "B-reload-snapshot",
+   "url": "/multi/user/bravo-qa",
+   "drawer": "SUA CONTA ✕ B BRAVO QA qa-bravo-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura →",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @BRAVO-QA BR BRAVO QA @bravo-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta q",
+   "playerInputs": [
+    "Endereço público=bravo-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA BR TÉCNICO BRAVO QA @bravo-qa Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 Nenh"
+  },
+  {
+   "t": 120.18,
+   "label": "B-signed-out",
+   "url": "/multi/user/bravo-qa",
+   "via": "drawer"
+  },
+  {
+   "t": 131.07,
+   "label": "out-final-snapshot",
+   "url": "/multi/profile",
+   "drawer": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. ENTRAR COM GOOGLE ENTRAR COM APPLE OU POR E-MAIL E-mail ENVIA",
+   "perfil": "PERFIL Entre para salvar seus troféus Suas campanhas, a sequência do Desafio, o passaporte e as salas em qualquer aparel",
+   "player": ""
+  }
+ ],
+ "profiles": [
+  {
+   "t": 11.72,
+   "k": "A",
+   "mode": "string",
+   "m": "GET"
+  },
+  {
+   "t": 29.19,
+   "k": "A",
+   "mode": "string",
+   "m": "GET"
+  },
+  {
+   "t": 34.09,
+   "k": "A",
+   "mode": "string",
+   "m": "GET"
+  },
+  {
+   "t": 38.24,
+   "k": "A",
+   "mode": "string",
+   "m": "GET"
+  },
+  {
+   "t": 79.91,
+   "k": "B",
+   "mode": "ok",
+   "m": "GET"
+  },
+  {
+   "t": 96.86,
+   "k": "B",
+   "mode": "ok",
+   "m": "GET"
+  }
+ ],
+ "fn": [
+  {
+   "t": 1.16,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 1.16,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 1.16,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 1.44,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 1.93,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 1.93,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 11.7,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 11.71,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 11.98,
+   "fn": "daily_challenge_attempts_used",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 16.64,
+   "fn": "claim_account_notice",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.71,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.71,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.72,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 21.29,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 21.36,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 21.36,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 21.36,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 21.36,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 21.36,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.1,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 29.1,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.11,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.16,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.16,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.19,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 29.19,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.23,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.28,
+   "fn": "claim_account_notice",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.42,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 29.43,
+   "fn": "daily_challenge_attempts_used",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 33.98,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 33.98,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 34.09,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 34.09,
+   "fn": "public_member_count",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 34.09,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 34.09,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 34.09,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 34.13,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 34.13,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.23,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 38.23,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.23,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.23,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.23,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.24,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 38.24,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.25,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.25,
+   "fn": "claim_account_notice",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.7,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 38.71,
+   "fn": "daily_challenge_attempts_used",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 42.23,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 42.23,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 42.23,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 42.23,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 48.4,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 48.4,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 48.4,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 52.01,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 52.06,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 52.06,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 52.07,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 52.07,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 52.07,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 59.72,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 59.72,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 59.72,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 59.72,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 60.74,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 60.74,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 60.74,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 60.75,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 60.76,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 64.46,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 64.46,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 64.46,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 64.59,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 79.9,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.9,
+   "fn": "friends",
+   "who": "B"
+  },
+  {
+   "t": 79.91,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 79.99,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 89.1,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 89.15,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 89.15,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 89.16,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 89.16,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 89.17,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 96.84,
+   "fn": "multiplayer-room",
+   "who": "B"
+  },
+  {
+   "t": 96.84,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 96.85,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 96.85,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 96.85,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 96.86,
+   "fn": "friends",
+   "who": "B"
+  },
+  {
+   "t": 96.86,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 96.86,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 97.29,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 97.29,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 97.29,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 97.3,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 101.34,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 101.34,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 101.34,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 101.34,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 104.66,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 104.67,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 104.68,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 108.24,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 108.28,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 108.28,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 108.28,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 108.28,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 108.29,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 115.71,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 115.71,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 115.71,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 115.71,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 117.17,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 117.17,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 117.17,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 117.19,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 117.19,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 120.32,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 120.32,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 120.32,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 120.33,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  }
+ ],
+ "auth": [
+  {
+   "t": 8.12,
+   "k": "otp",
+   "email": "qa-alpha-2332@example.com"
+  },
+  {
+   "t": 9.12,
+   "k": "verify",
+   "email": "qa-alpha-2332@example.com",
+   "ok": true
+  },
+  {
+   "t": 60.7,
+   "k": "logout",
+   "who": "A"
+  },
+  {
+   "t": 78.4,
+   "k": "otp",
+   "email": "qa-bravo-2332@example.com"
+  },
+  {
+   "t": 79.47,
+   "k": "verify",
+   "email": "qa-bravo-2332@example.com",
+   "ok": true
+  },
+  {
+   "t": 116.75,
+   "k": "logout",
+   "who": "B"
+  }
+ ],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "nickMsg": null,
+ "nickValue": null,
+ "reviewForm": null,
+ "benefitsText": "Pular para o conteúdo 38–0 JOGAR MULTI PASSAPORTE PERFIL AVISOS 1 Q qa-alpha-2332 Conta grátis Perfil ★ MEMBRO 38-0 MAIS JOGO. ZERO ANÚNCIOS. Joga sem interrupções. Ganha duas tentativas a mais na Arena e uma no Desafio do Dia, cria salas privadas pra jogar com os amigos e entra com a borda de membr",
+ "homeOk": true,
+ "states": [
+  {
+   "label": "start",
+   "chrome": [
+    "Entrar ou criar conta | Entrar"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "A",
+   "drawer": "SUA CONTA ✕ Q QA-ALPHA-2332 qa-alpha-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura de membro → 👑 PERFIL E CUSTOMIZAÇÃO Pagamento ainda não está ativado aqui. ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Entrar na comunidade Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA QA QA-ALPHA-2332 @alpha-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta qa-alpha-2332@example.com ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 👑 Moldura de membro A moldura clássica de membro, com brilho e animação exclusivos. MOLDURA EM USO",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "chrome": [
+    "Abrir conta | Q qa-alpha-2332 Conta grátis"
+   ],
+   "hasA": true,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "A-after-nav",
+   "drawer": "SUA CONTA ✕ Q QA-ALPHA-2332 qa-alpha-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura de membro → 👑 PERFIL E CUSTOMIZAÇÃO Pagamento ainda não está ativado aqui. ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Entrar na comunidade Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA QA QA-ALPHA-2332 @alpha-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta qa-alpha-2332@example.com ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 👑 Moldura de membro A moldura clássica de membro, com brilho e animação exclusivos. MOLDURA EM USO",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "chrome": [
+    "Abrir conta | Q qa-alpha-2332 Conta grátis"
+   ],
+   "hasA": true,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "out",
+   "drawer": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. ENTRAR COM GOOGLE ENTRAR COM APPLE OU POR E-MAIL E-mail ENVIAR CÓDIGO A gente manda um código de 6 dígitos. Sem senha. Tem código de influencer? A conta é grátis. Ela guarda sua sala de troféus e libera o multiplayer, o ranking e as ligas. Sala de troféus salva no celular e no PC Multiplayer, Arena e ligas com os amigos Seu nome no ranking do Desafio do Dia Ao continuar, você concorda com os Termos e reconhece a Privacidade.",
+   "perfil": "PERFIL Entre para salvar seus troféus Suas campanhas, a sequência do Desafio, o passaporte e as salas em qualquer aparelho. ENTRAR / CRIAR CONTA 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord",
+   "perfilInputs": [],
+   "chrome": [
+    "Entrar ou criar conta | Entrar",
+    "Entrar ou criar conta | ENTRAR / CRIAR CONTA"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "B",
+   "drawer": "SUA CONTA ✕ B BRAVO QA qa-bravo-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura → PERFIL E CUSTOMIZAÇÃO Pagamento ainda não está ativado aqui. ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Entrar na comunidade Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @BRAVO-QA BR BRAVO QA @bravo-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta qa-bravo-2332@example.com ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA BR TÉCNICO BRAVO QA @bravo-qa Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 Nenhuma medalha ainda.",
+   "playerInputs": [
+    "Endereço público=bravo-qa"
+   ],
+   "chrome": [
+    "Abrir conta | B Bravo Qa Conta grátis"
+   ],
+   "hasA": false,
+   "hasB": true,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "B-reload",
+   "drawer": "SUA CONTA ✕ B BRAVO QA qa-bravo-2332@example.com GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura → PERFIL E CUSTOMIZAÇÃO Pagamento ainda não está ativado aqui. ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Entrar na comunidade Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @BRAVO-QA BR BRAVO QA @bravo-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta qa-bravo-2332@example.com ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA BR TÉCNICO BRAVO QA @bravo-qa Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 Nenhuma medalha ainda.",
+   "playerInputs": [
+    "Endereço público=bravo-qa"
+   ],
+   "chrome": [
+    "Abrir conta | B Bravo Qa Conta grátis"
+   ],
+   "hasA": false,
+   "hasB": true,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "out-final",
+   "drawer": "ENTRAR OU CRIAR CONTA ✕ SEUS TROFÉUS EM QUALQUER APARELHO. ENTRAR COM GOOGLE ENTRAR COM APPLE OU POR E-MAIL E-mail ENVIAR CÓDIGO A gente manda um código de 6 dígitos. Sem senha. Tem código de influencer? A conta é grátis. Ela guarda sua sala de troféus e libera o multiplayer, o ranking e as ligas. Sala de troféus salva no celular e no PC Multiplayer, Arena e ligas com os amigos Seu nome no ranking do Desafio do Dia Ao continuar, você concorda com os Termos e reconhece a Privacidade.",
+   "perfil": "PERFIL Entre para salvar seus troféus Suas campanhas, a sequência do Desafio, o passaporte e as salas em qualquer aparelho. ENTRAR / CRIAR CONTA 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord",
+   "perfilInputs": [],
+   "chrome": [
+    "Entrar ou criar conta | Entrar",
+    "Entrar ou criar conta | ENTRAR / CRIAR CONTA"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  }
+ ],
+ "unhandled": [],
+ "authLog": [
+  {
+   "t": 11.98,
+   "type": "warning",
+   "text": "[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in qa-malformed-profile\n    at Ne (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:282696)\n    at async http://127.0.0.1:57421/assets/index-891BtaW3.js:22:284139"
+  },
+  {
+   "t": 29.24,
+   "type": "warning",
+   "text": "[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in qa-malformed-profile\n    at Ne (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:282696)\n    at async http://127.0.0.1:57421/assets/index-891BtaW3.js:22:284139"
+  },
+  {
+   "t": 34.13,
+   "type": "warning",
+   "text": "[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in qa-malformed-profile\n    at Ne (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:282696)\n    at async http://127.0.0.1:57421/assets/index-891BtaW3.js:22:284139"
+  },
+  {
+   "t": 38.25,
+   "type": "warning",
+   "text": "[auth] profile load failed: TypeError: Cannot use 'in' operator to search for 'favorite_club_prompted_at' in qa-malformed-profile\n    at Ne (http://127.0.0.1:57421/assets/index-891BtaW3.js:22:282696)\n    at async http://127.0.0.1:57421/assets/index-891BtaW3.js:22:284139"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "sc": "review-ok",
+ "error": null,
+ "errors": [],
+ "marks": [
+  {
+   "t": 3.97,
+   "label": "home-signed-out",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 13.76,
+   "label": "R-signed-in",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 27.77,
+   "label": "R-snapshot",
+   "url": "/multi/user/bravo-qa",
+   "drawer": "SUA CONTA ✕ R REVIEW QA review@38zero.com.br GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura → PER",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @BRAVO-QA RE REVIEW QA @bravo-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta ",
+   "playerInputs": [
+    "Endereço público=bravo-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA RE TÉCNICO REVIEW QA @bravo-qa Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 Nen"
+  }
+ ],
+ "profiles": [
+  {
+   "t": 10.19,
+   "k": "R",
+   "mode": "ok",
+   "m": "GET"
+  }
+ ],
+ "fn": [
+  {
+   "t": 0.47,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 0.47,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.47,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.55,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.61,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.62,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 8.63,
+   "fn": "review-login",
+   "who": null,
+   "mode": "ok"
+  },
+  {
+   "t": 10.19,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "friends",
+   "who": "B"
+  },
+  {
+   "t": 10.19,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 10.26,
+   "fn": "daily_challenge_attempts_used",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 15.72,
+   "fn": "claim_account_notice",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 16.78,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 16.78,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 16.78,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 20.4,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 20.51,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 20.52,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 20.52,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 20.52,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "B"
+  },
+  {
+   "t": 20.52,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "B"
+  }
+ ],
+ "auth": [
+  {
+   "t": 7.69,
+   "k": "otp",
+   "email": "review@38zero.com.br"
+  },
+  {
+   "t": 8.73,
+   "k": "verify-hash",
+   "ok": true
+  }
+ ],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "nickMsg": null,
+ "nickValue": null,
+ "reviewForm": "SUA CONTA ✕ R REVIEW QA review@38zero.com.br GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura → PERFIL E CUSTOMIZAÇÃO Pagamento ainda não está ativado aqui. ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Entrar na comunidade Sair Apagar conta",
+ "benefitsText": null,
+ "homeOk": null,
+ "states": [
+  {
+   "label": "start",
+   "chrome": [
+    "Entrar ou criar conta | Entrar"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "R",
+   "drawer": "SUA CONTA ✕ R REVIEW QA review@38zero.com.br GRÁTIS SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS sem moldura → PERFIL E CUSTOMIZAÇÃO Pagamento ainda não está ativado aqui. ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Entrar na comunidade Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @BRAVO-QA RE REVIEW QA @bravo-qa CONTA GRÁTIS 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta review@38zero.com.br ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Seja membro 38-0 2 desafios/dia · sala privada · zero anúncios R$10/mês SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA RE TÉCNICO REVIEW QA @bravo-qa Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 Nenhuma medalha ainda.",
+   "playerInputs": [
+    "Endereço público=bravo-qa"
+   ],
+   "chrome": [
+    "Abrir conta | R Review Qa Conta grátis"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": true,
+   "member": false
+  }
+ ],
+ "unhandled": [],
+ "authLog": []
+}

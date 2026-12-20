@@ -1,0 +1,185 @@
+{
+ "side": "pr",
+ "shell": "webapp",
+ "sc": "bad-badtypes",
+ "error": "Error: no account entry",
+ "errors": [
+  {
+   "t": 10.24,
+   "type": "error",
+   "text": "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57422/assets/index-B1vehavL.js:22:117525)\n    at k (http://127.0.0.1:57422/assets/ProfileHub-C0Wilwaz.js:2:3288)\n    at bo (http://127.0.0.1:57422/assets/index-B1vehavL.js:9:47511)\n    at fc (http://127.0.0.1:57422/assets/index-B1vehav"
+  },
+  {
+   "t": 10.24,
+   "type": "error",
+   "text": "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57422/assets/index-B1vehavL.js:22:117525)\n    at k (http://127.0.0.1:57422/assets/ProfileHub-C0Wilwaz.js:2:3288)\n    at bo (http://127.0.0.1:57422/assets/index-B1vehavL.js:9:47511)\n    at fc (http://127"
+  }
+ ],
+ "marks": [
+  {
+   "t": 3.69,
+   "label": "home-signed-out",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 13.72,
+   "label": "A-signed-in",
+   "url": "/multi/profile"
+  }
+ ],
+ "profiles": [
+  {
+   "t": 10.22,
+   "k": "A",
+   "mode": "badtypes",
+   "m": "GET"
+  }
+ ],
+ "fn": [
+  {
+   "t": 0.21,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 0.21,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.21,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.3,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.37,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.37,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 10.22,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 10.22,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 10.23,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  }
+ ],
+ "auth": [
+  {
+   "t": 9,
+   "k": "otp",
+   "email": "qa-alpha-2332@example.com"
+  },
+  {
+   "t": 9.89,
+   "k": "verify",
+   "email": "qa-alpha-2332@example.com",
+   "ok": true
+  }
+ ],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "nickMsg": null,
+ "nickValue": null,
+ "reviewForm": null,
+ "benefitsText": null,
+ "homeOk": null,
+ "states": [
+  {
+   "label": "start",
+   "chrome": [],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  }
+ ],
+ "unhandled": [],
+ "authLog": []
+}

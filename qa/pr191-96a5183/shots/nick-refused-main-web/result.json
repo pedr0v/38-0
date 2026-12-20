@@ -1,0 +1,570 @@
+{
+ "side": "main",
+ "shell": "web",
+ "sc": "nick-refused",
+ "error": null,
+ "errors": [],
+ "marks": [
+  {
+   "t": 3.64,
+   "label": "home-signed-out",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 12.12,
+   "label": "A-signed-in",
+   "url": "/?play=world-cup"
+  },
+  {
+   "t": 24.98,
+   "label": "A-snapshot",
+   "url": "/multi/user/alpha-qa",
+   "drawer": "SUA CONTA ✕ A ALPHA QA qa-alpha-2332@example.com ★ MEMBRO SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura de ",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA MEMBRO DESDE 2026 AL ALPHA QA @alpha-qa ★ MEMBRO 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E"
+  },
+  {
+   "t": 38.26,
+   "label": "nick-saved",
+   "url": "/multi",
+   "msg": [
+    "Esse nick já está em uso. ×",
+    "SEU NICK VERIFICAR NICK → Membro muda de nick à vontade."
+   ],
+   "value": "Alpha Renamed"
+  },
+  {
+   "t": 58.02,
+   "label": "A-after-nick-reload-snapshot",
+   "url": "/multi/user/alpha-qa",
+   "drawer": "SUA CONTA ✕ A ALPHA QA qa-alpha-2332@example.com ★ MEMBRO SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura de ",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA MEMBRO DESDE 2026 AL ALPHA QA @alpha-qa ★ MEMBRO 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "player": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E"
+  }
+ ],
+ "profiles": [
+  {
+   "t": 8.6,
+   "k": "A",
+   "mode": "ok",
+   "m": "GET"
+  },
+  {
+   "t": 25.05,
+   "k": "A",
+   "mode": "ok",
+   "m": "GET"
+  },
+  {
+   "t": 39.23,
+   "k": "A",
+   "mode": "ok",
+   "m": "GET"
+  }
+ ],
+ "fn": [
+  {
+   "t": 0.18,
+   "fn": "multiplayer-room",
+   "who": null
+  },
+  {
+   "t": 0.18,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.18,
+   "fn": "daily_agenda_for",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.19,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.19,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 0.19,
+   "fn": "daily_duel_result",
+   "rpc": true,
+   "who": null
+  },
+  {
+   "t": 8.6,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 8.6,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.61,
+   "fn": "daily_challenge_attempts_used",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.62,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.62,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.62,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.62,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 8.62,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 13.06,
+   "fn": "claim_account_notice",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 14.18,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 14.18,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 14.18,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.71,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.72,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.73,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.73,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.73,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 17.73,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 25.05,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.06,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.06,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.51,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 25.51,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 25.52,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 25.52,
+   "fn": "multiplayer_daily_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 35.26,
+   "fn": "profile-name",
+   "who": "A",
+   "body": {
+    "displayName": "Alpha Renamed"
+   },
+   "mode": "refused"
+  },
+  {
+   "t": 39.23,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 39.23,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.23,
+   "fn": "membership_my_gifts",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.23,
+   "fn": "league_invites_list",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.23,
+   "fn": "daily_home_snapshot",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.23,
+   "fn": "friends",
+   "who": "A"
+  },
+  {
+   "t": 39.24,
+   "fn": "friend_presence_heartbeat",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.24,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.24,
+   "fn": "membership_promo_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.67,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 39.67,
+   "fn": "multiplayer-room",
+   "who": "A"
+  },
+  {
+   "t": 39.67,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 39.67,
+   "fn": "multiplayer_daily_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 43.8,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 43.8,
+   "fn": "multiplayer_passport_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 43.81,
+   "fn": "multiplayer_pass_status",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 43.81,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 47.22,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 47.22,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 47.23,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 50.71,
+   "fn": "multiplayer_my_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 50.81,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 50.81,
+   "fn": "multiplayer_public_profile",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 50.81,
+   "fn": "multiplayer_my_medals",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 50.81,
+   "fn": "multiplayer_series_table",
+   "rpc": true,
+   "who": "A"
+  },
+  {
+   "t": 50.81,
+   "fn": "club_profile",
+   "rpc": true,
+   "who": "A"
+  }
+ ],
+ "auth": [
+  {
+   "t": 7.21,
+   "k": "otp",
+   "email": "qa-alpha-2332@example.com"
+  },
+  {
+   "t": 8.37,
+   "k": "verify",
+   "email": "qa-alpha-2332@example.com",
+   "ok": true
+  }
+ ],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "nickMsg": [
+  "Esse nick já está em uso. ×",
+  "SEU NICK VERIFICAR NICK → Membro muda de nick à vontade."
+ ],
+ "nickValue": "Alpha Renamed",
+ "reviewForm": null,
+ "benefitsText": null,
+ "homeOk": null,
+ "states": [
+  {
+   "label": "start",
+   "chrome": [
+    "Entrar ou criar conta | Entrar"
+   ],
+   "hasA": false,
+   "hasB": false,
+   "hasR": false,
+   "member": false
+  },
+  {
+   "label": "A",
+   "drawer": "SUA CONTA ✕ A ALPHA QA qa-alpha-2332@example.com ★ MEMBRO SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura de membro → 👑 PERFIL E CUSTOMIZAÇÃO MEMBRO VÁLIDO ATÉ 29 JAN 2027 +1 sorteio em todo draft Zero anúncios, do sorteio ao apito final 2 chances no Desafio do Dia Molduras de membro no multiplayer Temas de perfil Gold, Neon e Aurora Competições de membro na Arena Libertadores, Copa Sul-Americana e Eurocopa pra jogar sozinho Salas privadas; os amigos entram grátis Valeu por apoiar o 38-0. Vantagens Gerenciar → ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Pegar cargo de membro Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA MEMBRO DESDE 2026 AL ALPHA QA @alpha-qa ★ MEMBRO 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta qa-alpha-2332@example.com ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Membro 38-0 Minha assinatura SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 👑 Moldura de membro A moldura clássica de membro, com brilho e animação exclusivos. MOLDURA EM USO",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "chrome": [
+    "Abrir conta | A Alpha Qa ★ MEMBRO"
+   ],
+   "hasA": true,
+   "hasB": false,
+   "hasR": false,
+   "member": true
+  },
+  {
+   "label": "A-after-nick-reload",
+   "drawer": "SUA CONTA ✕ A ALPHA QA qa-alpha-2332@example.com ★ MEMBRO SÉRIE — PASSAPORTE — TÍTULOS 0 MOLDURAS E MEDALHAS Moldura de membro → 👑 PERFIL E CUSTOMIZAÇÃO MEMBRO VÁLIDO ATÉ 29 JAN 2027 +1 sorteio em todo draft Zero anúncios, do sorteio ao apito final 2 chances no Desafio do Dia Molduras de membro no multiplayer Temas de perfil Gold, Neon e Aurora Competições de membro na Arena Libertadores, Copa Sul-Americana e Eurocopa pra jogar sozinho Salas privadas; os amigos entram grátis Valeu por apoiar o 38-0. Vantagens Gerenciar → ESTATÍSTICAS DE CARREIRA Exclusivo do Patrono PATRONO → DISCORD Pegar cargo de membro Sair Apagar conta",
+   "perfil": "PERFIL PERSONALIZAR CLUBE @ALPHA-QA MEMBRO DESDE 2026 AL ALPHA QA @alpha-qa ★ MEMBRO 0 TÍTULOS 0 SALAS 0 DIAS SEGUIDOS @ Minha conta qa-alpha-2332@example.com ★ Molduras e medalhas Meu jogador e página pública T Troféus 0 títulos · 0 campanhas A Amigos ★ Membro 38-0 Minha assinatura SITE Tema Dia Noite Idioma PT EN ES AJUDA Sobre Privacidade Termos Contato @jogue38zero Discord Sair da conta Apagar conta",
+   "perfilInputs": [],
+   "playerPage": "COPIAR LINK EDITAR PÁGINA AL TÉCNICO ALPHA QA @alpha-qa MEMBRO há 1 mês Vivendo futebol em todas as eras. — POSIÇÃO NO RANKING 0 PONTOS 0 TÍTULOS 0/20 COMPETIÇÕES 0 SALAS HALL DE CONQUISTAS MEDALHAS E MOLDURAS 0 👑 Moldura de membro A moldura clássica de membro, com brilho e animação exclusivos. MOLDURA EM USO",
+   "playerInputs": [
+    "Endereço público=alpha-qa"
+   ],
+   "chrome": [
+    "Abrir conta | A Alpha Qa ★ MEMBRO"
+   ],
+   "hasA": true,
+   "hasB": false,
+   "hasR": false,
+   "member": true
+  }
+ ],
+ "unhandled": [],
+ "authLog": []
+}

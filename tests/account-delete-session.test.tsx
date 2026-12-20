@@ -115,6 +115,25 @@ describe('auth.deleteAccount', () => {
     expect(screen.getByTestId('user').textContent).toBe('none')
   })
 
+  it('keeps the account and reports the cause when delete-account fails', async () => {
+    await mount('user-a')
+    invoke.mockResolvedValueOnce({ data: null, error: { message: 'Edge Function returned a non-2xx status code', context: {} } })
+    expect(await remove()).toBe('Edge Function returned a non-2xx status code')
+    expect(signOut).not.toHaveBeenCalled()
+    expect(screen.getByTestId('user').textContent).toBe('user-a')
+  })
+
+  it('reports a delete-account call refused while the backend is down as unavailable', async () => {
+    await mount('user-a')
+    invoke.mockResolvedValueOnce({
+      data: null,
+      error: { message: 'Failed to send a request to the Edge Function', context: new TypeError('Failed to fetch: backend unavailable') },
+    })
+    expect(await remove()).toBe('Failed to fetch: backend unavailable')
+    expect(signOut).not.toHaveBeenCalled()
+    expect(screen.getByTestId('user').textContent).toBe('user-a')
+  })
+
   it('keeps the account another tab signed in to before this tab heard of it', async () => {
     let finish: (value: unknown) => void = () => {}
     invoke.mockReturnValue(new Promise((resolve) => { finish = resolve }))

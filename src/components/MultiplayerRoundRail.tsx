@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { L } from '../i18n'
 import type { MultiplayerLiveState } from '../multiplayer'
+import { isRecord } from '../shareMeta'
 
 interface Props {
   roomId: string
@@ -15,11 +16,15 @@ interface Props {
 }
 
 type RoundResult = { opponent?: string; score?: string; label?: string }
+function isRoundResult(result: unknown): result is RoundResult {
+  return isRecord(result) && ((typeof result.opponent === 'string' && typeof result.score === 'string') || typeof result.label === 'string')
+}
 function readResults(key: string): Record<number, RoundResult> {
   try {
     const value: unknown = JSON.parse(sessionStorage.getItem(key) ?? '{}')
     if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
-    return Object.fromEntries(Object.entries(value).filter(([round, result]) => Number(round) > 0 && Number(round) <= 100 && result && ((typeof result.opponent === 'string' && typeof result.score === 'string') || typeof result.label === 'string')))
+    const entries: [string, unknown][] = Object.entries(value)
+    return Object.fromEntries(entries.filter((entry): entry is [string, RoundResult] => Number(entry[0]) > 0 && Number(entry[0]) <= 100 && isRoundResult(entry[1])))
   } catch { return {} }
 }
 

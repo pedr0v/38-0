@@ -63,6 +63,25 @@ describe('the moving round window', () => {
     expect(JSON.parse(sessionStorage.getItem('38-0:round-results:labels:spectator') ?? '{}')).toEqual({ 1: { label: 'Round of 16' } })
   })
 
+  it('shows only the stored rounds that are well formed', () => {
+    setLang('en')
+    sessionStorage.clear()
+    sessionStorage.setItem('38-0:round-results:stored:me', JSON.stringify({
+      1: { opponent: 'Kept', score: '2 × 0' },
+      2: { opponent: 'No score' },
+      3: 'Not a result',
+      4: { score: 7, label: 'Kept label' },
+      5: { score: '9 × 9' },
+      0: { opponent: 'Round zero', score: '1 × 1' },
+      101: { opponent: 'Round 101', score: '1 × 1' },
+    }))
+    render(<MultiplayerRoundRail roomId="stored" current={6} total={7} complete={false} playerId="me" />)
+    expect(screen.getByText('Kept')).toBeTruthy()
+    expect(screen.getByText('2 × 0')).toBeTruthy()
+    expect(screen.getByText('Kept label')).toBeTruthy()
+    for (const text of ['No score', 'Not a result', '9 × 9', 'Round zero', 'Round 101']) expect(screen.queryByText(text)).toBeNull()
+  })
+
   it('writes no round history while there is no live round', () => {
     setLang('en')
     sessionStorage.clear()

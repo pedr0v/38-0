@@ -483,7 +483,8 @@ const DROPPED_PLUGINS = /^rrweb\/(console|network)@/
 
 function sanitizeSnapshotData(data: unknown): unknown {
   if (!Array.isArray(data)) return data
-  return data
+  const events: unknown[] = data
+  return events
     .filter((event) => {
       const plugin = event as { type?: unknown; data?: { plugin?: unknown } } | null
       return !(plugin && plugin.type === RRWEB_PLUGIN && typeof plugin.data?.plugin === 'string' && DROPPED_PLUGINS.test(plugin.data.plugin))

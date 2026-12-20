@@ -3,7 +3,7 @@ import { ENGINE_FINGERPRINT } from './engine/engineFingerprint.generated'
 import { isSupportedEngineVersion } from './engine/engineVersion'
 import { activeEngineVersion } from './engineSchedule'
 import { noteServerEngine, serverEngineIdentity } from './engineSkew'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer } from './lib/supabase'
 
 export type DailyClientMismatch = 'client-build' | 'engine-version' | 'engine-fingerprint'
 
@@ -44,7 +44,7 @@ export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> 
     if (!hasRecordedIdentity) {
       const supabase = await getSupabase()
       if (!supabase) return { status: 'unavailable', error: 'client-identity-unavailable' }
-      const { data, error } = await supabase.functions.invoke('daily-challenge-submit', {
+      const probe: InvokeAnswer = await supabase.functions.invoke('daily-challenge-submit', {
         body: {
           action: 'client_probe',
           clientBuildId: CLIENT_BUILD_ID,
@@ -52,6 +52,7 @@ export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> 
           engineFingerprint: ENGINE_FINGERPRINT,
         },
       })
+      const { data, error } = probe
       if (error) return { status: 'unavailable', error: error.message }
 
       const response = data && typeof data === 'object' ? data as Record<string, unknown> : {}

@@ -143,6 +143,52 @@ describe('saved campaigns resume in every format', () => {
     expect(loadGame()).not.toBeNull()
   })
 
+  // A save edited out of shape where the reader looks for the user's own group, round or calendar
+  // fixture reads as no save, never as an exception.
+  it('reads a malformed group, round or calendar fixture as no save', () => {
+    const loadEdited = (s: SeasonState, edit: (season: Record<string, unknown>) => void): SaveData | null => {
+      localStorage.clear()
+      expect(saveGame(saveOf(s))).toBe(true)
+      const key = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))
+        .find((name) => name !== null && localStorage.getItem(name)?.includes('"season"'))
+      if (!key) throw new Error('no season save written')
+      const stored = JSON.parse(localStorage.getItem(key) ?? '') as { season: Record<string, unknown> }
+      edit(stored.season)
+      localStorage.setItem(key, JSON.stringify(stored))
+      return loadGame()
+    }
+    const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : [])
+
+    const { league, mode } = GROUP_PAIRS[0]
+    const group = begin(league, mode).s
+    expect(loadEdited(group, () => {})).not.toBeNull()
+    const userGroup = group.groups!.userGroup
+    expect(loadEdited(group, (season) => {
+      const groups = season.groups as Record<string, unknown>
+      groups.groups = listOf(groups.groups).map((entry, i) => (i === userGroup ? 'group' : entry))
+    })).toBeNull()
+    expect(loadEdited(group, (season) => {
+      const groups = season.groups as Record<string, unknown>
+      groups.fixtures = listOf(groups.fixtures).map(() => [null])
+    })).toBeNull()
+
+    const knockout = begin('brasileirao', 'knockout2002').s
+    expect(knockout.phase).toBe('league')
+    expect(loadEdited(knockout, () => {})).not.toBeNull()
+    expect(loadEdited(knockout, (season) => {
+      season.fixtures = listOf(season.fixtures).map((round, i) => (i === season.round ? { home: 0 } : round))
+    })).toBeNull()
+
+    const calendar = begin('brasileirao', 'season').s
+    expect(calendar.seasonSchedule?.length).toBeGreaterThan(0)
+    expect(loadEdited(calendar, () => {})).not.toBeNull()
+    expect(loadEdited(calendar, (season) => {
+      season.seasonSchedule = listOf(season.seasonSchedule).map((fixture) => ({
+        ...(fixture as Record<string, unknown>), roundFixtures: [{ home: 'x', away: 'y' }],
+      }))
+    })).toBeNull()
+  })
+
   it.each(PAIRS)('restores a $league/$mode draft in progress', ({ league, mode }) => {
     const draft = startDraft(POOLS[poolKey(league, mode)](), F433, mulberry32(3), 0, false)
     expect(saveDraftSnapshot({

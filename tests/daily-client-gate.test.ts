@@ -168,6 +168,23 @@ describe('Daily client compatibility preflight', () => {
       error: 'client-identity-failed',
     })
   })
+
+  // Unavailable is the fail-open answer: the Daily still plays and the server decides.
+  it.each([
+    ['null', null],
+    ['a string', 'ok'],
+    ['a number', 1],
+    ['an array', [currentIdentity()]],
+    ['ok as text', currentIdentity({ ok: 'true' })],
+    ['a numeric fingerprint', currentIdentity({ engineFingerprint: 12345 })],
+    ['a fractional engine version', currentIdentity({ engineVersion: 1.5 })],
+    ['a build id object', currentIdentity({ clientBuildId: { id: CLIENT_BUILD_ID } })],
+  ])('reads a probe body that is %s as unavailable without recording it', async (_label, data) => {
+    mockedGetSupabase.mockResolvedValue(probeClient(data) as never)
+
+    await expect(checkDailyClientCurrent()).resolves.toMatchObject({ status: 'unavailable' })
+    expect(serverEngineIdentity()).toMatchObject({ version: null, fingerprint: null, clientBuildId: null })
+  })
 })
 
 describe('SQL engine version guards', () => {

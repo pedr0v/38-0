@@ -185,7 +185,7 @@ function campaignOfKey(key: string): RoomSeat {
 // seat of that room (sameMultiplayerCampaign), so it gives way to it before the newest 100 are kept:
 // one campaign never takes two places.
 function countedRooms(...lists: unknown[]): string[] {
-  const keys = [...new Set(lists.flatMap((list) => (Array.isArray(list) ? list : []))
+  const keys = [...new Set(lists.flatMap((list): unknown[] => (Array.isArray(list) ? list : []))
     .filter((key): key is string => typeof key === 'string' && key.length > 0))]
   const campaigns = keys.map(campaignOfKey)
   const seatedRooms = new Set(campaigns.filter((campaign) => seatOf(campaign)).map((campaign) => campaign.roomCode))

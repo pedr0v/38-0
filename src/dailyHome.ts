@@ -14,7 +14,7 @@ import {
   type DailyChallengeClubRankingRow,
   type DailyChallengeMonthChampionRow,
 } from './overallRanking'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { scalarText } from './scalarText'
 
 const DAY_MS = 24 * 3_600_000
@@ -223,12 +223,12 @@ export async function loadDailyHomeSnapshot(
     const supabase = await getSupabase()
     if (!supabase) return emptyDailyHomeSnapshot(userId, dayKey, 'cloud-disabled')
     try {
-      const { data, error } = await supabase.rpc('daily_home_snapshot', {
+      const answer: RpcAnswer = await supabase.rpc('daily_home_snapshot', {
         p_user: userId,
         p_day_key: dayKey,
       })
-      if (error) return emptyDailyHomeSnapshot(userId, dayKey, error.message)
-      const snapshot = parseSnapshot(data, userId, dayKey)
+      if (answer.error) return emptyDailyHomeSnapshot(userId, dayKey, answer.error.message)
+      const snapshot = parseSnapshot(answer.data, userId, dayKey)
       snapshots.set(key, snapshot)
       latestSnapshot = snapshot
       return snapshot

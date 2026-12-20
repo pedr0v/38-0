@@ -6,7 +6,11 @@
 import './dom-setup'
 import { act, cleanup, render, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { FORMATIONS } from '../src/engine/formations'
+import { FORMATIONS, type Formation } from '../src/engine/formations'
+import { fatiguePenaltyFor, projectedFatigue, ratingInSlotWith } from '../src/engine/roster'
+import { formBonus } from '../src/engine/season'
+import { combineMods, formationMods, STYLE_MODS } from '../src/engine/sim'
+import { ratingsFromXI } from '../src/engine/team'
 import { setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
 import { Season, type ManagerConfig } from '../src/screens/Season'
@@ -56,33 +60,37 @@ const { startMidSeasonDraftFlow } = await import('../src/gameFlow')
 const formation = FORMATIONS.find((entry) => entry.id === '4-3-3')!
 const pool = POOLS.english()
 // A manager squad of real players, so the mid-season draft can be built from the league's pool.
-const manager: ManagerConfig = {
-  initialFormationId: formation.id,
-  style: 'balanced',
-  roster: formation.slots.map((slot, index) => {
-    const player = pool[index].players.find((entry) => entry.pos.includes(slot.pos)) ?? pool[index].players[0]
-    return {
-      ...player, club: pool[index].club, year: pool[index].year, squadId: pool[index].id,
-      yellowCards: 0, suspendedGames: 0, injuredGames: 0, fatigue: 0,
-    }
-  }),
+function managerOf(shape: Formation, fatigue?: (pos: string[]) => number): ManagerConfig {
+  return {
+    initialFormationId: shape.id,
+    style: 'balanced',
+    roster: shape.slots.map((slot, index) => {
+      const player = pool[index].players.find((entry) => entry.pos.includes(slot.pos)) ?? pool[index].players[0]
+      return {
+        ...player, club: pool[index].club, year: pool[index].year, squadId: pool[index].id,
+        yellowCards: 0, suspendedGames: 0, injuredGames: 0, fatigue: fatigue?.(player.pos) ?? 0,
+      }
+    }),
+  }
 }
+const manager = managerOf(formation)
 const lineup = formation.slots.map((_, index) => index)
 
-function managerSeason() {
+function managerSeason(shape = formation, squad = manager) {
   const started = startSeason('roundRobin', 'english', pool, 21, 0)
   if (!started) throw new Error('no season')
   const config: GameConfig = {
-    league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'TEST XI',
+    league: 'english', mode: 'roundRobin', formationId: shape.id, style: 'balanced', teamName: 'TEST XI',
     encyclopedia: false, manager: true, stars: false, seed: 21,
   }
   // A new set of callbacks and a new config object, as a parent re-render hands them down.
-  const screen = (initialLineup = lineup) => (
+  const startingLineup = shape.slots.map((_, index) => index)
+  const screen = (initialLineup = startingLineup, withManager: ManagerConfig | null = squad) => (
     <Season season={started.s} config={{ ...config }} picks={[]} teamName={config.teamName} encyclopedia={false}
-      rng={started.rng} manager={manager} initialLineup={initialLineup} onLineupChange={() => {}}
+      rng={started.rng} manager={withManager ?? undefined} initialLineup={initialLineup} onLineupChange={() => {}}
       onChange={() => {}} onHome={() => {}} onRematch={() => {}} />
   )
-  return screen
+  return Object.assign(screen, { season: started.s })
 }
 
 const opened = () => harness.trackEvent.mock.calls.filter(([name]) => name === 'midseason_draft_opened')
@@ -132,4 +140,51 @@ it('works the next-match odds out again for a new lineup only, not for new callb
   view.rerender(screen([lineup[1], lineup[0], ...lineup.slice(2)]))
   await act(async () => {})
   expect(harness.matchOdds.mock.calls.length).toBeGreaterThan(first)
+})
+
+it('opens the mid-season draft once when the manager appears with the draft already due', async () => {
+  harness.midSeasonDue = true
+  const screen = managerSeason()
+  const view = render(screen(lineup, null))
+  await act(async () => {})
+  expect(startMidSeasonDraftFlow).not.toHaveBeenCalled()
+  view.rerender(screen())
+  await act(async () => {})
+  expect(startMidSeasonDraftFlow).toHaveBeenCalledTimes(1)
+})
+
+// A shape whose own formation modifiers are not neutral, so a missing one shows in the odds.
+const lopsided = FORMATIONS.find((entry) => {
+  const mods = formationMods(entry)
+  return Math.abs(mods.own - 1) > 0.01 || Math.abs(mods.opp - 1) > 0.01
+})!
+
+// The team the next-match odds are worked out for: the last one handed to the odds.
+const oddsTeam = () => harness.matchOdds.mock.calls.at(-1)![0] as { ratings: ReturnType<typeof ratingsFromXI>; mods: { own: number; opp: number } }
+
+it('works the next-match odds out for the starters at the whistle, with the form of each and the mods of the shape', async () => {
+  // Outfield players one step from a fatigue penalty: a single minute on the pitch would tip it.
+  const edge = Array.from({ length: 6_000 }, (_, i) => 36 + i / 100)
+    .find((f) => fatiguePenaltyFor(f + 12 / 90) !== fatiguePenaltyFor(f))!
+  const tired = managerOf(lopsided, (pos) => (pos.includes('GOL') ? 0 : edge))
+  const screen = managerSeason(lopsided, tired)
+  tired.roster.forEach((player, index) => { screen.season.playerForm[player.name] = index % 2 ? 3 : -3 })
+  render(screen())
+  await act(async () => {})
+
+  const xi = lopsided.slots.map((slot, index) => {
+    const player = tired.roster[index]
+    return {
+      pos: slot.pos,
+      overall: Math.max(20, ratingInSlotWith(player, slot.pos, projectedFatigue(player, 0)) + formBonus(screen.season, player.name)),
+    }
+  })
+  const team = oddsTeam()
+  expect(team.ratings).toEqual(ratingsFromXI(xi))
+  expect(team.mods).toEqual(combineMods(STYLE_MODS.balanced, formationMods(lopsided)))
+  // The two readings the test is built on do differ, so the match above says something.
+  expect(ratingsFromXI(xi.map((entry, index) => ({
+    ...entry,
+    overall: entry.overall - fatiguePenaltyFor(projectedFatigue(tired.roster[index], 1)) + fatiguePenaltyFor(projectedFatigue(tired.roster[index], 0)),
+  }))).overall).not.toBe(team.ratings.overall)
 })

@@ -1011,6 +1011,21 @@ describe('the work the end of a campaign starts', () => {
     expect(shareHarness.buildHeadlineCard).toHaveBeenCalledTimes(2)
   })
 
+  it('asks for a new short link when the challenge it carries changes, and not again for the same one', async () => {
+    const { season, rng } = finishedSeason('title')
+    const view = render(paper(season, rng, { teamName: 'First XI' }))
+    await waitFor(() => expect(shareHarness.createShortLink).toHaveBeenCalledTimes(1))
+    const tokenOf = (call: number) => (shareHarness.createShortLink.mock.calls[call][1] as { token: string }).token
+
+    // The same campaign under another team name is another challenge: it needs a link of its own.
+    view.rerender(paper(season, rng, { teamName: 'Second XI' }))
+    await waitFor(() => expect(shareHarness.createShortLink).toHaveBeenCalledTimes(2))
+    expect(tokenOf(1)).not.toBe(tokenOf(0))
+    view.rerender(paper(season, rng, { teamName: 'Second XI' }))
+    await settle()
+    expect(shareHarness.createShortLink).toHaveBeenCalledTimes(2)
+  })
+
   it('saves the record once its account is known, with the name of that moment', async () => {
     const { season, rng } = finishedSeason('title')
     // The campaign belongs to an account the screen does not know yet: nothing is saved.

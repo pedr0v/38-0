@@ -1063,6 +1063,25 @@ describe('the final paper of a lost Daily under the daily_retry_offer_v2 test', 
     view.unmount()
   })
 
+  it('waits again under the arm the device turns out to have: the wait opened under one arm does not decide for the other', () => {
+    setArm('v2')
+    const built = dailyLoss
+    const config = cfgFor('english', 'roundRobin', { daily: 9_106 })
+    const onUpsell = vi.fn()
+    const tree = () => createElement(AuthCtx.Provider, { value: free() }, createElement(Season, {
+      season: built.season, config: { ...config }, picks: built.picks, teamName: config.teamName, encyclopedia: false,
+      rng: built.rng, onChange: noop, onHome: noop, onRematch: noop, onUpsell,
+    }))
+    const view = render(tree())
+    // A first-time player in the v2 arm is not offered it by itself; the arm then turns out to be control.
+    act(() => { vi.advanceTimersByTime(DAILY_RETRY_OFFER_DELAY_MS - 200) })
+    setArm('control')
+    view.rerender(tree())
+    wait()
+    expect(onUpsell.mock.calls).toEqual([['daily_retry_auto']])
+    view.unmount()
+  })
+
   it.each([['no answer from PostHog', null], ['control', 'control']] as const)('%s: the offer opens by itself on every lost run, main and extra, and the paper keeps its card', (_name, arm) => {
     setArm(arm)
     const gtag = track()

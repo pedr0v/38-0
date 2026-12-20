@@ -108,26 +108,11 @@ const attemptsByUserDay = new Map<string, number>()
 
 type Tx = { unsafe(query: string, params?: unknown[]): PromiseLike<Array<Record<string, unknown>>> }
 
-// A new account's profile gets the slug 'jogador-' + the first 6 hex digits of a hash of its id
-// (0091), and the slug is unique. Two random ids share those 24 bits now and then, which refuses
-// the whole insert: the batch is drawn again, so no step fails on the luck of its ids.
-const SLUG_DRAWS = 5
-const slugTaken = (error: unknown) =>
-  typeof error === 'object' && error !== null && 'constraint_name' in error &&
-  error.constraint_name === 'profiles_multiplayer_slug_unique_idx'
-
 async function createUsers(sql: SqlClient, count: number): Promise<string[]> {
-  for (let draw = 1; ; draw++) {
-    const ids = Array.from({ length: count }, () => crypto.randomUUID())
-    try {
-      await sql.unsafe(`insert into auth.users (id) select jsonb_array_elements_text($1::text::jsonb)::uuid`, [JSON.stringify(ids)])
-    } catch (error) {
-      if (draw < SLUG_DRAWS && slugTaken(error)) continue
-      throw error
-    }
-    createdUsers.push(...ids)
-    return ids
-  }
+  const ids = Array.from({ length: count }, () => crypto.randomUUID())
+  await sql.unsafe(`insert into auth.users (id) select jsonb_array_elements_text($1::text::jsonb)::uuid`, [JSON.stringify(ids)])
+  createdUsers.push(...ids)
+  return ids
 }
 
 /** A room that starts at `startedAt`, settled by the real writer, as production does. */

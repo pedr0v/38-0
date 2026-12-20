@@ -16,8 +16,7 @@ export interface StandingsDiff {
   standings: unknown
 }
 
-// deno-lint-ignore no-explicit-any
-type Rows = Array<Record<string, any>> // eslint-disable-line @typescript-eslint/no-explicit-any -- untyped postgres.js rows
+type Rows = Array<Record<string, unknown>>
 
 function diffRows(check: string, sqlRows: Rows, tableRows: Rows, fields: string[]): StandingsDiff[] {
   const diffs: StandingsDiff[] = []

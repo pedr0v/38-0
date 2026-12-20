@@ -474,9 +474,15 @@ export async function bindDeferredWooviMandate(
   }
 }
 
+/** An update filtered with `.eq`, awaited for its error. */
+interface WooviFilteredUpdate extends PromiseLike<{ error: { code?: string } | null }> {
+  eq(column: string, value: string): WooviFilteredUpdate
+}
+
 /** The little of a Supabase client the stale-mandate close needs. */
-// deno-lint-ignore no-explicit-any
-type WooviAttemptDb = { from: (table: string) => any } // eslint-disable-line @typescript-eslint/no-explicit-any -- the Supabase query builder
+interface WooviAttemptDb {
+  from(table: string): { update(values: Record<string, unknown>): WooviFilteredUpdate }
+}
 
 /**
  * Ends a mandate that was to start after the paid period and that nobody authorized in time (see

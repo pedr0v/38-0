@@ -584,14 +584,6 @@
       "count": 4
     }
   },
-  "workers/mp-api/src/roomDeletions.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-return": {
-      "count": 1
-    }
-  },
   "workers/mp-api/src/roomEffects.ts": {
     "local/import-boundary": {
       "count": 1
@@ -608,9 +600,6 @@
     }
   },
   "workers/mp-api/src/roomNameReset.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    },
     "local/import-boundary": {
       "count": 1
     }

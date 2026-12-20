@@ -630,7 +630,7 @@ Deno.test({
             await client.unsafe('set role mp_api_writer')
             await client.unsafe(`set search_path = ''`)
           }
-          const [{ pid }] = await second.unsafe('select pg_backend_pid() as pid')
+          const pid = Number((await second.unsafe('select pg_backend_pid() as pid'))[0].pid)
           const user = await createUser(sql as unknown as SqlTx)
           users.push(user)
 

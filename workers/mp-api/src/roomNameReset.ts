@@ -29,7 +29,7 @@
 import { MP_NAME_RESET_KINDS, type MpNameResetKind } from '../../../supabase/functions/_shared/mpCore/protocol.ts'
 import type { SqlClient } from '../../../supabase/functions/_shared/mpSettlement/writer.ts'
 import { CHAT_MODERATION_MAX_AGE_MS, CHAT_MODERATION_MAX_AHEAD_MS } from './roomChat.ts'
-import { intIn, oneOf, own, uuid } from './effectValues.ts'
+import { intIn, oneOf, own, textOrEmpty, uuid } from './effectValues.ts'
 
 export interface NameResetEffect {
   kind: 'name_reset'
@@ -120,7 +120,7 @@ export async function applyNameReset(sql: SqlClient, effectId: string, seq: numb
     effectId, effect.roomId, String(seq), String(effect.at), effect.actorUserId, effect.actorRole, effect.resetKind,
     effect.targetUserId, effect.targetSeatId,
   ])
-  const outcome = String(rows[0]?.outcome ?? '')
+  const outcome = textOrEmpty(rows[0]?.outcome)
   if (outcome === 'reset' || outcome === 'unchanged') {
     const raw = rows[0]?.display_name
     const displayName = effect.resetKind === 'display_name' && typeof raw === 'string' && raw.length > 0 && raw.length <= RESET_NAME_MAX ? raw : null

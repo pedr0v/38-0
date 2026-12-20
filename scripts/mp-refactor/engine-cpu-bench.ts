@@ -11,8 +11,6 @@
 //
 // The code is synchronous and single-threaded, so wall time is close to CPU time;
 // the numbers come from process.cpuUsage().
-// The bench feeds hand-built room rows to the engine, so it uses `any` on purpose.
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { readFileSync } from 'node:fs'
 import { performance } from 'node:perf_hooks'
 import {
@@ -61,7 +59,12 @@ function seededRandom(seed: number): LiveDraftRandom {
   }
 }
 
-type Row = Record<string, any>
+// The engine entry points take plain records, so the hand-built rows stay records too.
+type Row = Record<string, unknown>
+// The slice of an auto-draft result that confirmedFromDrafts reads.
+// The replay pool file the bench reads: only `pools` is used.
+type ReplayPoolData = { pools: Record<string, unknown[]> }
+type AutoDraft = { slotNumber: number; displayName: string; average: unknown; xi: unknown }
 function room(over: Row): Row {
   return {
     id: 'room-bench', code: 'BENCH1', visibility: 'public', status: 'drafting', seed: 424242,
@@ -70,14 +73,14 @@ function room(over: Row): Row {
     settings: { formationId: '4-3-3', roundSpeed: 'fast' }, ...over,
   }
 }
-function humans(n: number, roomId = 'room-bench'): Row[] {
+function humans(n: number, roomId = 'room-bench') {
   return Array.from({ length: n }, (_, i) => ({
     id: `p${i + 1}`, room_id: roomId, slot_number: i + 1, display_name: `Humano ${i + 1}`, is_cpu: false,
     draft_status: 'drafting', picks_count: 0, average: null, xi: null, formation_id: '4-3-3',
     joined_at: '2026-10-30T12:00:00.000Z', last_seen_at: '2026-10-30T12:00:00.000Z', confirmed_at: null,
   }))
 }
-function confirmedFromDrafts(drafts: Row[], humanCount: number): Row[] {
+function confirmedFromDrafts(drafts: AutoDraft[], humanCount: number): Row[] {
   return drafts.map((d) => ({
     id: `p${d.slotNumber}`, room_id: 'room-bench', slot_number: d.slotNumber, display_name: d.displayName,
     is_cpu: d.slotNumber > humanCount, draft_status: 'confirmed', picks_count: 11, average: d.average, xi: d.xi,
@@ -91,7 +94,7 @@ function playTournament(r: Row, players: Row[]) {
   const perRound: number[] = []
   let round = 0
   while (round < 60) {
-    const res = cpu(() => buildAuthoritativeMultiplayerLiveRound({ ...r, status: 'live', current_round: round, live_state: live } as any, players as any, 'fast'))
+    const res = cpu(() => buildAuthoritativeMultiplayerLiveRound({ ...r, status: 'live', current_round: round, live_state: live }, players, 'fast'))
     if (!res.value) break
     perRound.push(res.cpuMs)
     live = res.value as Row
@@ -101,26 +104,27 @@ function playTournament(r: Row, players: Row[]) {
   return { rounds: round, totalCpuMs: perRound.reduce((a, b) => a + b, 0), maxRoundCpuMs: Math.max(...perRound), complete: !!live?.tournamentComplete }
 }
 
-const out: Row = { node: process.version, engineVersion: ENGINE_VERSION, iterations: ITER, scenarios: {} }
+const scenarios: Record<string, unknown> = {}
+const out = { node: process.version, engineVersion: ENGINE_VERSION, iterations: ITER, scenarios }
 
 function scenario(name: string, group: string, over: Row, humanCount: number) {
-  const parse = cpu(() => JSON.parse(readFileSync(`${POOLS}/v${ENGINE_VERSION}/${group}.json`, 'utf8')))
+  const parse = cpu((): ReplayPoolData => JSON.parse(readFileSync(`${POOLS}/v${ENGINE_VERSION}/${group}.json`, 'utf8')) as ReplayPoolData)
   const pools = parse.value
   const r = room(over)
   const autoMs: number[] = []
-  let drafts: Row[] = []
+  let drafts: AutoDraft[] = []
   for (let i = 0; i < ITER; i++) {
-    const res = cpu(() => buildAuthoritativeMultiplayerAutoDrafts(r as any, humans(humanCount) as any, pools))
+    const res = cpu(() => buildAuthoritativeMultiplayerAutoDrafts(r, humans(humanCount), pools))
     autoMs.push(res.cpuMs)
-    drafts = res.value as Row[]
+    drafts = res.value as AutoDraft[]
   }
   const players = confirmedFromDrafts(drafts, humanCount)
-  const tour: Row[] = []
+  const tour: ReturnType<typeof playTournament>[] = []
   // All seats human: no fast-forward when the only human is out, so every round runs.
   const allHuman = confirmedFromDrafts(drafts, drafts.length)
   for (let i = 0; i < Math.min(ITER, 3); i++) tour.push(playTournament(r, allHuman))
   void players
-  out.scenarios[name] = {
+  scenarios[name] = {
     pool: group, poolFileMB: +(readFileSync(`${POOLS}/v${ENGINE_VERSION}/${group}.json`).length / 1e6).toFixed(2),
     poolParseCpuMs: +parse.cpuMs.toFixed(1),
     seats: r.capacity, autoDraftedSeats: drafts.length,
@@ -142,7 +146,7 @@ scenario('weekend-16-groups', 'multi-weekend', { competition: 'weekend', league:
 
 // Live draft (Weekend, rules 3, 16 humans): build statics, then advance every phase with acts.
 {
-  const pools = JSON.parse(readFileSync(`${POOLS}/v${ENGINE_VERSION}/multi-weekend.json`, 'utf8')).pools
+  const { pools } = JSON.parse(readFileSync(`${POOLS}/v${ENGINE_VERSION}/multi-weekend.json`, 'utf8')) as ReplayPoolData
   const hs = humans(16).map((h) => ({ playerId: h.id, displayName: h.display_name, formationId: '4-3-3' }))
   const buildMs: number[] = []
   const runMs: number[] = []
@@ -160,14 +164,13 @@ scenario('weekend-16-groups', 'multi-weekend', { competition: 'weekend', league:
       const step = cpu(() => {
         let s = advanceLiveDraft(core, state, heavy, now).state
         for (const h of hs) {
-          const view: any = liveDraftView(core, s, h.playerId, now)
-          const ids: number[] = (view?.squad?.players ?? []).map((p: any) => p.i)
+          const view = liveDraftView(core, s, h.playerId, now)
+          const ids = (view.squad?.players ?? []).map((p) => p.i)
           if (ids.length === 0) continue
           // Spread choices so humans contest some players and race for others.
           const k = Number(h.playerId.slice(1)) % ids.length
           const pick = view.phase === 'race' ? ids[k] : [ids[k], ids[(k + 3) % ids.length]]
-          const res = applyLiveDraftAct(core, s, h.playerId, pick as any, now)
-          s = (res as any).state ?? s
+          s = applyLiveDraftAct(core, s, h.playerId, pick, now).state
         }
         return s
       })
@@ -181,7 +184,7 @@ scenario('weekend-16-groups', 'multi-weekend', { competition: 'weekend', league:
     maxStepMs.push(worst)
   }
   const sz = buildLiveDraftStatics({ random: seededRandom(1), nowMs: 0, humans: hs, pool: combineLiveDraftPool(pools), starIds: LIVE_DRAFT_STAR_SQUAD_IDS, rules: LIVE_DRAFT_RULES })
-  out.scenarios['live-draft-16-rules3'] = {
+  scenarios['live-draft-16-rules3'] = {
     coreKB: +(JSON.stringify(sz.core).length / 1024).toFixed(1), heavyKB: +(JSON.stringify(sz.heavy).length / 1024).toFixed(1),
     rounds, buildStaticsCpuMs: stats(buildMs), wholeDraftCpuMs: stats(runMs), maxOneSecondTickCpuMs: stats(maxStepMs),
   }

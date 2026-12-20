@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { highestMilestoneAwards, milestoneSourceSeasonNumber } from './milestoneFrames'
 import { scalarText } from './scalarText'
 
@@ -182,7 +182,8 @@ function rpcError(error: { message?: string } | null): string {
 export async function fetchMultiplayerPublicProfile(slug: string): Promise<MultiplayerProfileResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_public_profile', { profile_slug: slug })
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_public_profile', { profile_slug: slug })
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   return { ok: true, profile: firstProfileRow(data) }
 }
@@ -191,9 +192,10 @@ export async function fetchMultiplayerPublicProfileByUserKey(userKey: string): P
   if (!USER_KEY_PATTERN.test(userKey)) return { ok: false, error: 'invalid-user-key' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_public_profile_by_user_key', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_public_profile_by_user_key', {
     profile_user_key: userKey,
   })
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   return { ok: true, profile: firstProfileRow(data) }
 }
@@ -201,7 +203,8 @@ export async function fetchMultiplayerPublicProfileByUserKey(userKey: string): P
 export async function fetchMyMultiplayerPublicProfile(): Promise<MultiplayerProfileResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_my_public_profile')
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_my_public_profile')
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   return { ok: true, profile: firstProfileRow(data) }
 }
@@ -211,11 +214,12 @@ export async function updateMyMultiplayerPublicProfile(
 ): Promise<MultiplayerProfileUpdateResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_update_public_profile', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_update_public_profile', {
     p_slug: input.slug,
     p_bio: input.bio,
     p_theme: input.theme,
   })
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   const profile = firstProfileRow(data)
   return profile ? { ok: true, profile } : { ok: false, error: 'multiplayer-profile-not-found' }

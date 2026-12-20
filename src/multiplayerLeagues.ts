@@ -1,5 +1,5 @@
 import { getLang, L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { trackPosthogEvent } from './analytics'
 import { isProfaneDisplayName } from './profanity'
 import { offerPushOptIn } from './pushMoments'
@@ -351,7 +351,8 @@ export function leagueErrorMessage(error: string): string {
 export async function fetchMyMultiplayerLeagues(): Promise<MultiplayerLeagueListResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_my_leagues')
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_my_leagues')
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   const leagues = (Array.isArray(data) ? data : [])
     .map(leagueSummaryFromRow)
@@ -364,9 +365,10 @@ export async function fetchMultiplayerLeaguePublic(key: string): Promise<Multipl
   if (!normalized) return { ok: false, error: 'multiplayer-league-invalid-key' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_league_public', { p_key: normalized })
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_league_public', { p_key: normalized })
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
-  const first = Array.isArray(data) && data.length > 0 ? data[0] : null
+  const first: unknown = Array.isArray(data) && data.length > 0 ? data[0] : null
   return { ok: true, league: first ? leaguePublicFromRow(first) : null }
 }
 
@@ -378,10 +380,11 @@ export async function fetchMultiplayerLeagueStandings(
   if (!normalized) return { ok: false, error: 'multiplayer-league-invalid-key' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_league_standings', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_league_standings', {
     p_key: normalized,
     p_season: season,
   })
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   const rows = (Array.isArray(data) ? data : [])
     .map(leagueStandingFromRow)
@@ -394,7 +397,8 @@ export async function createMultiplayerLeague(name: string): Promise<Multiplayer
   if (problem) return { ok: false, error: `multiplayer-league-invalid-name:${problem}` }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_league_create', { p_name: name.trim() })
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_league_create', { p_name: name.trim() })
+  const { data, error } = answer
   if (error) return { ok: false, error: rpcError(error) }
   const league = Array.isArray(data) && data.length > 0 ? leagueSummaryFromRow(data[0]) : null
   if (league) trackPosthogEvent('league_created', { role: 'owner' })

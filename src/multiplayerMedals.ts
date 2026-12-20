@@ -1,5 +1,5 @@
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { highestMilestoneAwards, milestoneFamilyDetail, milestoneFamilyIcon, milestoneFamilyLabel, milestoneMetalLabel, milestoneSourceSeasonNumber, milestoneTierLabel, parseMilestoneFrame } from './milestoneFrames'
 import './components/MilestoneFrames.css'
 import { passFrameKey, passTierLabel, type PassTier } from './multiplayerPass'
@@ -19,6 +19,7 @@ import {
 } from './multiplayerSeries'
 import { PASS_MARKS } from '../supabase/functions/_shared/multiplayerPassMiles'
 import { scalarText } from './scalarText'
+import { isRecord } from './shareMeta'
 
 export type MultiplayerMedalKey =
   | 'v3_champion'
@@ -757,16 +758,19 @@ export function shapeMultiplayerMedal(row: Record<string, unknown>): Multiplayer
 export async function fetchMyMultiplayerMedals(): Promise<MultiplayerMedalsResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, medals: [], error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_my_medals')
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_my_medals')
+  const { data, error } = answer
   if (error) return { ok: false, medals: [], error: error.message }
-  const medals: MultiplayerMedalAward[] = (data ?? []).map((row: Record<string, unknown>) => shapeMultiplayerMedal(row))
+  const rows: unknown[] = Array.isArray(data) ? data : []
+  const medals = rows.flatMap((row) => isRecord(row) ? [shapeMultiplayerMedal(row)] : [])
   return { ok: true, medals: highestMilestoneAwards(medals) }
 }
 
 export async function equipMyMultiplayerMedal(awardId: string): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_equip_medal', { p_award_id: awardId })
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_equip_medal', { p_award_id: awardId })
+  const { data, error } = answer
   if (error) return { ok: false, error: error.message }
   return data === true ? { ok: true } : { ok: false, error: 'medal-not-owned' }
 }
@@ -778,10 +782,11 @@ export async function equipMyMultiplayerPatronFrame(
   if (!isMultiplayerPatronFrameKey(frameKey)) return { ok: false, error: 'frame-unknown' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_equip_patron_frame', {
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_equip_patron_frame', {
     p_frame_key: frameKey,
     p_award_id: awardId ?? null,
   })
+  const { data, error } = answer
   if (error) {
     return {
       ok: false,
@@ -794,7 +799,8 @@ export async function equipMyMultiplayerPatronFrame(
 export async function equipMyMultiplayerMemberFrame(): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_equip_member_frame')
+  const answer: RpcAnswer = await supabase.rpc('multiplayer_equip_member_frame')
+  const { data, error } = answer
   if (error) return { ok: false, error: error.message }
   return data === true ? { ok: true } : { ok: false, error: 'membership-required' }
 }

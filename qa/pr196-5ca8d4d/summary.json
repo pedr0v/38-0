@@ -1,0 +1,668 @@
+{
+ "bad-badnum-main-web": {
+  "error": "Error: no account entry",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://127.0.0.1:57431/assets/index-CCFeAA",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://12"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badnum-main-webapp": {
+  "error": "Error: no account entry",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127.0.0.1:57431/assets/ProfileHub-wS",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badnum-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badnum-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "A-after-nav",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badtypes-main-web": {
+  "error": "Error: no account entry",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://127.0.0.1:57431/assets/index-CCFeAA",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://12"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badtypes-main-webapp": {
+  "error": "Error: no account entry",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127.0.0.1:57431/assets/ProfileHub-wS",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badtypes-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": false,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "A-after-nav",
+    "member": false,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "bad-badtypes-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 6,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": false,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "A-after-nav",
+    "member": false,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "probe-badnum-main-web": {
+  "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-account-entry]').visible().first()\n",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://127.0.0.1:57431/assets/index-CCFeAA",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at Tw (http://12"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": []
+ },
+ "probe-badnum-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "Q qa-alpha-2332 \u2605 MEMBRO",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O="
+  ],
+  "clubRemove": false,
+  "discord": "DISCORD Pegar cargo de membro",
+  "bodyHasFailure": false
+ },
+ "probe-badnum-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O="
+  ],
+  "clubRemove": false,
+  "discord": "DISCORD Pegar cargo de membro",
+  "bodyHasFailure": false
+ },
+ "probe-badtypes-main-webapp": {
+  "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-account-entry]').visible().first()\n",
+  "consoleErrors": [
+   "TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127.0.0.1:57431/assets/ProfileHub-wS",
+   "[38-0] app crashed before render TypeError: e?.trim is not a function\n    at uy (http://127.0.0.1:57431/assets/index-CCFeAACA.js:22:117525)\n    at k (http://127"
+  ],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": []
+ },
+ "probe-badtypes-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "Q qa-alpha-2332 Conta gr\u00e1tis",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O="
+  ],
+  "clubRemove": false,
+  "discord": "DISCORD Entrar na comunidade",
+  "bodyHasFailure": false
+ },
+ "probe-badtypes-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O="
+  ],
+  "clubRemove": false,
+  "discord": "DISCORD Entrar na comunidade",
+  "bodyHasFailure": false
+ },
+ "probe-ok-main-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "A Alpha Qa \u2605 MEMBRO",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O=Flamengo"
+  ],
+  "clubRemove": true,
+  "discord": "DISCORD Pegar cargo de membro",
+  "bodyHasFailure": false
+ },
+ "probe-ok-main-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O=Flamengo"
+  ],
+  "clubRemove": true,
+  "discord": "DISCORD Pegar cargo de membro",
+  "bodyHasFailure": false
+ },
+ "probe-ok-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "A Alpha Qa \u2605 MEMBRO",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O=Flamengo"
+  ],
+  "clubRemove": true,
+  "discord": "DISCORD Pegar cargo de membro",
+  "bodyHasFailure": false
+ },
+ "probe-ok-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 1,
+  "states": [],
+  "chip": "",
+  "clubInputs": [
+   "Nick=Alpha Qa",
+   "Nome do clube=",
+   "Link do perfil=alpha-qa",
+   "TIME DO CORA\u00c7\u00c3O=Flamengo"
+  ],
+  "clubRemove": true,
+  "discord": "DISCORD Pegar cargo de membro",
+  "bodyHasFailure": false
+ },
+ "switch-main-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 3,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "switch-main-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 3,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "switch-pr-web": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 3,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ },
+ "switch-pr-webapp": {
+  "error": null,
+  "consoleErrors": [],
+  "unhandled": [],
+  "blockedOrigins": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "profileReads": 3,
+  "states": [
+   {
+    "label": "start",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "A",
+    "member": true,
+    "hasA": true,
+    "hasB": false
+   },
+   {
+    "label": "out",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   },
+   {
+    "label": "B",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "B-reload",
+    "member": false,
+    "hasA": false,
+    "hasB": true
+   },
+   {
+    "label": "out-final",
+    "member": false,
+    "hasA": false,
+    "hasB": false
+   }
+  ]
+ }
+}

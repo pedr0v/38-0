@@ -1,0 +1,266 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "sc": "pix",
+ "res": {
+  "wooviAfterClick": 1,
+  "wooviAfterSecondClick": 1,
+  "wooviPlans": [
+   "pix"
+  ],
+  "drawerTitle": null
+ },
+ "marks": [
+  {
+   "t": 3.63,
+   "label": "benefits",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 4.94,
+   "label": "cta-click",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 9.23,
+   "label": "inline",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 3
+  },
+  {
+   "t": 10.52,
+   "label": "closed",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 3
+  },
+  {
+   "t": 11.16,
+   "label": "cta-click-auto",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 3
+  },
+  {
+   "t": 14.66,
+   "label": "inline-auto",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 3
+  },
+  {
+   "t": 16.07,
+   "label": "closed2",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 3
+  }
+ ],
+ "fns": [
+  {
+   "t": 5.38,
+   "fn": "woovi-checkout",
+   "plan": "pix"
+  },
+  {
+   "t": 5.41,
+   "fn": "woovi-status"
+  },
+  {
+   "t": 8.46,
+   "fn": "woovi-status"
+  }
+ ],
+ "rpc": [],
+ "an": [
+  {
+   "t": 0.14,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 3.81,
+   "kind": "ga",
+   "ev": "membership_plan_selected",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "surface": "benefits",
+    "method": "pix",
+    "cycle": "monthly",
+    "offer_version": "two-tier-1d",
+    "offer_variant": "default",
+    "last_plan_preselected": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 4.94,
+   "kind": "ga",
+   "ev": "membership_cta_clicked",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "surface": "benefits",
+    "action": "subscribe",
+    "method": "pix",
+    "cycle": "monthly",
+    "preselected": false,
+    "offer_version": "two-tier-1d",
+    "offer_variant": "default",
+    "last_plan_preselected": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 5.37,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "checkout_intent": "pix_monthly",
+    "intent": "checkout",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 5.38,
+   "kind": "ga",
+   "ev": "checkout_started",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "provider": "woovi",
+    "cycle": "monthly",
+    "method": "pix",
+    "plan": "pix",
+    "tier": "member",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 10.6,
+   "kind": "ga",
+   "ev": "membership_plan_selected",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "surface": "benefits",
+    "method": "pix-recurring",
+    "cycle": "monthly",
+    "offer_version": "two-tier-1d",
+    "offer_variant": "default",
+    "last_plan_preselected": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 11.16,
+   "kind": "ga",
+   "ev": "membership_cta_clicked",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "surface": "benefits",
+    "action": "subscribe",
+    "method": "pix-recurring",
+    "cycle": "monthly",
+    "preselected": true,
+    "offer_version": "two-tier-1d",
+    "offer_variant": "default",
+    "last_plan_preselected": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 11.16,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "checkout_intent": "pix-recurring_monthly",
+    "intent": "checkout",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 11.21,
+   "kind": "ga",
+   "ev": "checkout_started",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "provider": "woovi",
+    "cycle": "monthly",
+    "method": "pix-recurring",
+    "plan": "pix-recurring",
+    "tier": "member",
+    "debug_mode": true
+   }
+  }
+ ],
+ "hosted": [],
+ "ls": [
+  {
+   "t": 110,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 5373,
+   "k": "38-0:woovi-attempt:22222222-3333-4444-8555-666666662298:pix",
+   "store": "local"
+  },
+  {
+   "t": 5373,
+   "k": "38-0:membership-purchase-pending",
+   "store": "local"
+  },
+  {
+   "t": 9898,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 9899,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 11211,
+   "k": "38-0:woovi-attempt:22222222-3333-4444-8555-666666662298:pix-recurring",
+   "store": "local"
+  },
+  {
+   "t": 11211,
+   "k": "38-0:membership-purchase-pending",
+   "store": "local"
+  },
+  {
+   "t": 15466,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 15467,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [],
+ "url": "http://127.0.0.1:5461/benefits?analytics_debug=1"
+}

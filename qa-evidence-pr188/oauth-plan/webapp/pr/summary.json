@@ -1,0 +1,144 @@
+{
+ "side": "pr",
+ "shell": "webapp",
+ "sc": "oauth-plan",
+ "res": {
+  "asaas": 0,
+  "woovi": 1,
+  "wooviPlans": [
+   "pix"
+  ],
+  "tokenCalls": [
+   "?grant_type=pkce"
+  ],
+  "storedAfter": null,
+  "asaas10s": 0,
+  "woovi10s": 1,
+  "wooviAfterReload": 1,
+  "drawerAfterReload": false
+ },
+ "marks": [
+  {
+   "t": 0.33,
+   "label": "return",
+   "url": "/benefits?code=qa-oauth-code-2298&analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 6.34,
+   "label": "resumed",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 3
+  },
+  {
+   "t": 12.96,
+   "label": "+6s",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 6
+  },
+  {
+   "t": 18.06,
+   "label": "reload",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 6
+  }
+ ],
+ "fns": [
+  {
+   "t": 0.81,
+   "fn": "woovi-checkout",
+   "plan": "pix"
+  },
+  {
+   "t": 0.83,
+   "fn": "woovi-status"
+  },
+  {
+   "t": 3.96,
+   "fn": "woovi-status"
+  },
+  {
+   "t": 6.9,
+   "fn": "woovi-status"
+  },
+  {
+   "t": 9.91,
+   "fn": "woovi-status"
+  },
+  {
+   "t": 12.85,
+   "fn": "woovi-status"
+  }
+ ],
+ "rpc": [],
+ "an": [
+  {
+   "t": 0.57,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 0.81,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 0.81,
+   "kind": "ga",
+   "ev": "checkout_started",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "provider": "woovi",
+    "cycle": "monthly",
+    "method": "pix",
+    "plan": "pix",
+    "tier": "member",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 13.12,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  }
+ ],
+ "hosted": [],
+ "ls": [
+  {
+   "t": 13063,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [],
+ "url": "http://127.0.0.1:5461/benefits?analytics_debug=1"
+}

@@ -1,0 +1,91 @@
+{
+ "side": "main",
+ "shell": "web",
+ "sc": "oauth-intent",
+ "res": {
+  "asaas": 1,
+  "woovi": 0,
+  "wooviPlans": [],
+  "tokenCalls": [
+   "?grant_type=pkce"
+  ],
+  "storedAfter": "{\"at\":1797753734166,\"kind\":\"intent\",\"intent\":{\"method\":\"card\",\"cycle\":\"monthly\"}}",
+  "asaas10s": 1,
+  "woovi10s": 0
+ },
+ "marks": [
+  {
+   "t": 0.14,
+   "label": "return",
+   "url": "/benefits?code=qa-oauth-code-2298&analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 6.14,
+   "label": "resumed",
+   "url": "https://checkout.qa.invalid/asaas/1",
+   "fn": 1
+  },
+  {
+   "t": 12.78,
+   "label": "+6s",
+   "url": "https://checkout.qa.invalid/asaas/1",
+   "fn": 1
+  }
+ ],
+ "fns": [
+  {
+   "t": 0.62,
+   "fn": "asaas-checkout",
+   "plan": "card"
+  }
+ ],
+ "rpc": [],
+ "an": [
+  {
+   "t": 0.18,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 0.62,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "checkout_intent": "card_monthly",
+    "intent": "checkout",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 0.63,
+   "kind": "ga",
+   "ev": "checkout_started",
+   "props": null
+  }
+ ],
+ "hosted": [
+  {
+   "t": 0.63,
+   "p": "/asaas/1"
+  }
+ ],
+ "ls": [],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [],
+ "url": "https://checkout.qa.invalid/asaas/1"
+}

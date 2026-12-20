@@ -1,0 +1,318 @@
+{
+ "side": "main",
+ "shell": "web",
+ "sc": "drawer",
+ "res": {
+  "asaasCheckoutAfterClick": 1,
+  "reconcileAtPaid": 3,
+  "reconcileAfter15s": 3,
+  "member": 2,
+  "planHead": "MEMBRO\nVÁLIDO ATÉ 22 JAN 2027"
+ },
+ "marks": [
+  {
+   "t": 3.67,
+   "label": "home",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 5.45,
+   "label": "open1",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 7.1,
+   "label": "gift-toggle",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 9.06,
+   "label": "close1",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 9.91,
+   "label": "open2",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 11.24,
+   "label": "close2",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 14.93,
+   "label": "benefits",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 16.3,
+   "label": "cta-click",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 19.27,
+   "label": "hosted",
+   "url": "https://checkout.qa.invalid/asaas/1",
+   "fn": 1
+  },
+  {
+   "t": 22.55,
+   "label": "back",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 1
+  },
+  {
+   "t": 26.2,
+   "label": "home2",
+   "url": "/?play=world-cup",
+   "fn": 1
+  },
+  {
+   "t": 27.98,
+   "label": "open3-recover",
+   "url": "/?play=world-cup",
+   "fn": 2
+  },
+  {
+   "t": 44.16,
+   "label": "paid",
+   "url": "/?play=world-cup",
+   "fn": 4
+  },
+  {
+   "t": 59.81,
+   "label": "after15s",
+   "url": "/?play=world-cup",
+   "fn": 4
+  }
+ ],
+ "fns": [
+  {
+   "t": 16.75,
+   "fn": "asaas-checkout",
+   "plan": "card"
+  },
+  {
+   "t": 26.72,
+   "fn": "asaas-reconcile"
+  },
+  {
+   "t": 32.91,
+   "fn": "asaas-reconcile"
+  },
+  {
+   "t": 41.01,
+   "fn": "asaas-reconcile"
+  }
+ ],
+ "rpc": [
+  {
+   "t": 0.2,
+   "fn": "claim_account_notice"
+  },
+  {
+   "t": 22.71,
+   "fn": "claim_account_notice"
+  }
+ ],
+ "an": [
+  {
+   "t": 4.23,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 9.11,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 11.48,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 15.08,
+   "kind": "ga",
+   "ev": "membership_plan_selected",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "surface": "benefits",
+    "method": "card",
+    "cycle": "monthly",
+    "offer_version": "two-tier-1d",
+    "offer_variant": "default",
+    "last_plan_preselected": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 16.3,
+   "kind": "ga",
+   "ev": "membership_cta_clicked",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "surface": "benefits",
+    "action": "subscribe",
+    "method": "card",
+    "cycle": "monthly",
+    "preselected": false,
+    "offer_version": "two-tier-1d",
+    "offer_variant": "default",
+    "last_plan_preselected": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 16.74,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "checkout_intent": "card_monthly",
+    "intent": "checkout",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 16.76,
+   "kind": "ga",
+   "ev": "checkout_started",
+   "props": null
+  },
+  {
+   "t": 20.06,
+   "kind": "ph",
+   "ev": "checkout_returned",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "provider": "asaas",
+    "cycle": "monthly",
+    "method": "card",
+    "product": "membership",
+    "seconds_away": 3,
+    "return_via": "back"
+   }
+  },
+  {
+   "t": 20.14,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 26.72,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 41.02,
+   "kind": "ga",
+   "ev": "membership_purchased",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "provider": "asaas",
+    "cycle": "monthly",
+    "method": "card",
+    "checkout_duration_msec": 24261,
+    "debug_mode": true
+   }
+  }
+ ],
+ "hosted": [
+  {
+   "t": 16.75,
+   "p": "/asaas/1"
+  }
+ ],
+ "ls": [
+  {
+   "t": 22665,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 41009,
+   "k": "38-0:asaas-pending-checkout",
+   "rm": true
+  },
+  {
+   "t": 41009,
+   "k": "38-0:pending-checkout-provider",
+   "rm": true
+  },
+  {
+   "t": 41009,
+   "k": "38-0:membership-purchase-pending",
+   "rm": true
+  },
+  {
+   "t": 59870,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 59872,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "url": "http://127.0.0.1:5460/?play=world-cup"
+}

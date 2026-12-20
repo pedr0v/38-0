@@ -1,0 +1,128 @@
+{
+ "side": "pr",
+ "shell": "webapp",
+ "sc": "poll",
+ "res": {
+  "reconcileBeforeOpen": 0,
+  "reconcileWhileOpen": 2,
+  "reconcileAtClose": 2,
+  "reconcile40sAfterClose": 2,
+  "reconcileAfterReopen": 3
+ },
+ "marks": [
+  {
+   "t": 3.99,
+   "label": "home",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 7.33,
+   "label": "open",
+   "url": "/multi/profile",
+   "fn": 1
+  },
+  {
+   "t": 15.05,
+   "label": "open+7s",
+   "url": "/multi/profile",
+   "fn": 2
+  },
+  {
+   "t": 15.76,
+   "label": "closed",
+   "url": "/multi/profile",
+   "fn": 2
+  },
+  {
+   "t": 55.76,
+   "label": "closed+40s",
+   "url": "/multi/profile",
+   "fn": 2
+  },
+  {
+   "t": 56.94,
+   "label": "reopen",
+   "url": "/multi/profile",
+   "fn": 3
+  }
+ ],
+ "fns": [
+  {
+   "t": 6.08,
+   "fn": "asaas-reconcile"
+  },
+  {
+   "t": 12.33,
+   "fn": "asaas-reconcile"
+  },
+  {
+   "t": 56.1,
+   "fn": "asaas-reconcile"
+  }
+ ],
+ "rpc": [
+  {
+   "t": 0.78,
+   "fn": "claim_account_notice"
+  }
+ ],
+ "an": [
+  {
+   "t": 6.08,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 56.11,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  }
+ ],
+ "hosted": [],
+ "ls": [
+  {
+   "t": 541,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 15140,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 15145,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 60919,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 60921,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "url": "http://127.0.0.1:5461/multi/profile"
+}

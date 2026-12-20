@@ -1,0 +1,131 @@
+{
+ "side": "main",
+ "shell": "webapp",
+ "sc": "trial",
+ "res": {
+  "claims": [
+   {
+    "p_variant": "trial",
+    "p_cohort": "new"
+   }
+  ],
+  "deviceArm": {
+   "38-0:trial-7d": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:07:25.360Z\"}",
+   "38-0:trial-7d:22222222-3333-4444-8555-666666662298": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:07:25.360Z\"}"
+  },
+  "exposures": [
+   "experiment_exposed:{\"player_type\":\"new\",\"locale\":\"pt\",\"experiment_id\":\"trial_7d\",\"variant\":\"trial\",\"eligibility\":false,\"debug_mode\":true}"
+  ]
+ },
+ "marks": [
+  {
+   "t": 4.13,
+   "label": "benefits",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 11.09,
+   "label": "home",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 16.67,
+   "label": "open",
+   "url": "/multi/profile",
+   "fn": 0
+  },
+  {
+   "t": 22.27,
+   "label": "benefits2",
+   "url": "/benefits?analytics_debug=1",
+   "fn": 0
+  }
+ ],
+ "fns": [],
+ "rpc": [
+  {
+   "t": 1.1,
+   "fn": "claim_membership_trial_arm"
+  },
+  {
+   "t": 7.64,
+   "fn": "claim_account_notice"
+  }
+ ],
+ "an": [
+  {
+   "t": 1.16,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 1.19,
+   "kind": "ga",
+   "ev": "experiment_exposed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "experiment_id": "trial_7d",
+    "variant": "trial",
+    "eligibility": false,
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 15.35,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "trial_7d": "trial",
+    "trial_cohort": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 18.75,
+   "kind": "ga",
+   "ev": "membership_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "trial_7d": "trial",
+    "trial_cohort": "new",
+    "locale": "pt",
+    "offer_variant": "default",
+    "offer_version": "two-tier-1d",
+    "member": false,
+    "patron": false,
+    "billing_available": true,
+    "debug_mode": true
+   }
+  }
+ ],
+ "hosted": [],
+ "ls": [
+  {
+   "t": 18609,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "url": "http://127.0.0.1:5460/benefits?analytics_debug=1"
+}

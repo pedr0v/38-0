@@ -1,0 +1,192 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "sc": "sub",
+ "res": {
+  "viewedAtLoad": 1,
+  "wooviAfterClick": 0,
+  "viewedAfterClose": 1,
+  "viewedAfterReload": 2
+ },
+ "marks": [
+  {
+   "t": 3.66,
+   "label": "sub",
+   "url": "/assinatura?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 6.03,
+   "label": "offer-click",
+   "url": "/assinatura?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 10.34,
+   "label": "drawer",
+   "url": "/assinatura?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 11.69,
+   "label": "closed",
+   "url": "/assinatura?analytics_debug=1",
+   "fn": 0
+  },
+  {
+   "t": 17.94,
+   "label": "reload",
+   "url": "/assinatura?analytics_debug=1",
+   "fn": 0
+  }
+ ],
+ "fns": [],
+ "rpc": [
+  {
+   "t": 0.19,
+   "fn": "membership_subscription_status"
+  },
+  {
+   "t": 0.2,
+   "fn": "membership_subscription_status"
+  },
+  {
+   "t": 13.96,
+   "fn": "membership_subscription_status"
+  },
+  {
+   "t": 13.96,
+   "fn": "membership_subscription_status"
+  }
+ ],
+ "an": [
+  {
+   "t": 0.2,
+   "kind": "ga",
+   "ev": "subscription_page_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "tier": "unknown",
+    "rail": "unknown",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 0.2,
+   "kind": "ga",
+   "ev": "subscription_page_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "tier": "member",
+    "rail": "pix-once",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 0.2,
+   "kind": "ph",
+   "ev": "pix_auto_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "plan": "pix-recurring",
+    "from_plan": "pix",
+    "surface": "subscription",
+    "offer_variant": "pix_auto_renewal",
+    "deferrable": true
+   }
+  },
+  {
+   "t": 6.05,
+   "kind": "ph",
+   "ev": "pix_auto_offer_clicked",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "plan": "pix-recurring",
+    "from_plan": "pix",
+    "surface": "subscription",
+    "offer_variant": "pix_auto_renewal",
+    "deferrable": true
+   }
+  },
+  {
+   "t": 6.35,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "member",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 6.35,
+   "kind": "ga",
+   "ev": "checkout_started",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "provider": "woovi",
+    "cycle": "monthly",
+    "method": "pix-recurring",
+    "plan": "pix-recurring",
+    "tier": "member",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 13.96,
+   "kind": "ga",
+   "ev": "subscription_page_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "tier": "unknown",
+    "rail": "unknown",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 13.97,
+   "kind": "ga",
+   "ev": "subscription_page_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "tier": "member",
+    "rail": "pix-once",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 13.97,
+   "kind": "ph",
+   "ev": "pix_auto_offer_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "plan": "pix-recurring",
+    "from_plan": "pix",
+    "surface": "subscription",
+    "offer_variant": "pix_auto_renewal",
+    "deferrable": true
+   }
+  }
+ ],
+ "hosted": [],
+ "ls": [
+  {
+   "t": 13942,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [],
+ "url": "http://127.0.0.1:5461/assinatura?analytics_debug=1"
+}

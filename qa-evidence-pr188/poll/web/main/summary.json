@@ -1,0 +1,128 @@
+{
+ "side": "main",
+ "shell": "web",
+ "sc": "poll",
+ "res": {
+  "reconcileBeforeOpen": 0,
+  "reconcileWhileOpen": 2,
+  "reconcileAtClose": 2,
+  "reconcile40sAfterClose": 2,
+  "reconcileAfterReopen": 3
+ },
+ "marks": [
+  {
+   "t": 3.67,
+   "label": "home",
+   "url": "/?play=world-cup",
+   "fn": 0
+  },
+  {
+   "t": 5.47,
+   "label": "open",
+   "url": "/?play=world-cup",
+   "fn": 1
+  },
+  {
+   "t": 13.11,
+   "label": "open+7s",
+   "url": "/?play=world-cup",
+   "fn": 2
+  },
+  {
+   "t": 13.79,
+   "label": "closed",
+   "url": "/?play=world-cup",
+   "fn": 2
+  },
+  {
+   "t": 53.79,
+   "label": "closed+40s",
+   "url": "/?play=world-cup",
+   "fn": 2
+  },
+  {
+   "t": 54.66,
+   "label": "reopen",
+   "url": "/?play=world-cup",
+   "fn": 3
+  }
+ ],
+ "fns": [
+  {
+   "t": 4.29,
+   "fn": "asaas-reconcile"
+  },
+  {
+   "t": 10.34,
+   "fn": "asaas-reconcile"
+  },
+  {
+   "t": 53.85,
+   "fn": "asaas-reconcile"
+  }
+ ],
+ "rpc": [
+  {
+   "t": 0.21,
+   "fn": "claim_account_notice"
+  }
+ ],
+ "an": [
+  {
+   "t": 4.3,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  },
+  {
+   "t": 53.85,
+   "kind": "ga",
+   "ev": "account_modal_viewed",
+   "props": {
+    "player_type": "new",
+    "locale": "pt",
+    "account_state": "registered",
+    "debug_mode": true
+   }
+  }
+ ],
+ "hosted": [],
+ "ls": [
+  {
+   "t": 188,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 13180,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 13183,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 58349,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  },
+  {
+   "t": 58351,
+   "k": "38-0:checkout-after-oauth:v1",
+   "rm": true
+  }
+ ],
+ "unhandled": [],
+ "errors": [],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "url": "http://127.0.0.1:5460/?play=world-cup"
+}

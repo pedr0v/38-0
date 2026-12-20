@@ -1,0 +1,1029 @@
+[
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "drawer",
+  "result_main": {
+   "asaasCheckoutAfterClick": 1,
+   "reconcileAtPaid": 3,
+   "reconcileAfter15s": 3,
+   "member": 2,
+   "planHead": "MEMBRO\nVÁLIDO ATÉ 22 JAN 2027"
+  },
+  "result_pr": {
+   "asaasCheckoutAfterClick": 1,
+   "reconcileAtPaid": 3,
+   "reconcileAfter15s": 3,
+   "member": 2,
+   "planHead": "MEMBRO\nVÁLIDO ATÉ 22 JAN 2027"
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   1,
+   1
+  ],
+  "analytics_names_main": [
+   "account_modal_viewed",
+   "account_modal_viewed",
+   "membership_offer_viewed",
+   "membership_plan_selected",
+   "membership_cta_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "checkout_returned",
+   "membership_offer_viewed",
+   "account_modal_viewed",
+   "membership_purchased"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "screenshots": [
+   {
+    "file": "01-drawer-open.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-gift.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-drawer-reopen.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "04-benefits-card.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "05-hosted-checkout.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "06-drawer-recovering.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "07-drawer-paid.png",
+    "pixel_identical": false,
+    "diff_box": [
+     693,
+     160,
+     700,
+     169
+    ]
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "pix",
+  "result_main": {
+   "wooviAfterClick": 1,
+   "wooviAfterSecondClick": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "drawerTitle": null
+  },
+  "result_pr": {
+   "wooviAfterClick": 1,
+   "wooviAfterSecondClick": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "drawerTitle": null
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "membership_plan_selected",
+   "membership_cta_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "membership_plan_selected",
+   "membership_cta_clicked",
+   "account_modal_viewed",
+   "checkout_started"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-benefits-pix.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-pix-inline.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-drawer-pixauto-inline.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "poll",
+  "result_main": {
+   "reconcileBeforeOpen": 0,
+   "reconcileWhileOpen": 2,
+   "reconcileAtClose": 2,
+   "reconcile40sAfterClose": 2,
+   "reconcileAfterReopen": 3
+  },
+  "result_pr": {
+   "reconcileBeforeOpen": 0,
+   "reconcileWhileOpen": 2,
+   "reconcileAtClose": 2,
+   "reconcile40sAfterClose": 2,
+   "reconcileAfterReopen": 3
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "account_modal_viewed",
+   "account_modal_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "screenshots": [
+   {
+    "file": "01-drawer-polling.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-reopen-polling.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "sub",
+  "result_main": {
+   "viewedAtLoad": 1,
+   "wooviAfterClick": 0,
+   "viewedAfterClose": 1,
+   "viewedAfterReload": 2
+  },
+  "result_pr": {
+   "viewedAtLoad": 1,
+   "wooviAfterClick": 0,
+   "viewedAfterClose": 1,
+   "viewedAfterReload": 2
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed",
+   "pix_auto_offer_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-subscription-pixauto.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-pixauto-checkout.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-subscription-after-close.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "renew",
+  "result_main": {
+   "urlAfter": "/assinatura?analytics_debug=1",
+   "wooviAfterLink": 0,
+   "wooviAfterReload": 0,
+   "drawerAfterReload": false
+  },
+  "result_pr": {
+   "urlAfter": "/assinatura?analytics_debug=1",
+   "wooviAfterLink": 0,
+   "wooviAfterReload": 0,
+   "drawerAfterReload": false
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed",
+   "pix_auto_offer_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-renew-link-drawer.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-after-reload.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "oauth-intent",
+  "result_main": {
+   "asaas": 1,
+   "woovi": 0,
+   "wooviPlans": [],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": "{\"at\":1797753734166,\"kind\":\"intent\",\"intent\":{\"method\":\"card\",\"cycle\":\"monthly\"}}",
+   "asaas10s": 1,
+   "woovi10s": 0
+  },
+  "result_pr": {
+   "asaas": 1,
+   "woovi": 0,
+   "wooviPlans": [],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": "{\"at\":1797753733836,\"kind\":\"intent\",\"intent\":{\"method\":\"card\",\"cycle\":\"monthly\"}}",
+   "asaas10s": 1,
+   "woovi10s": 0
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   1,
+   1
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "account_modal_viewed",
+   "checkout_started"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-resumed.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "oauth-plan",
+  "result_main": {
+   "asaas": 0,
+   "woovi": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": null,
+   "asaas10s": 0,
+   "woovi10s": 1,
+   "wooviAfterReload": 1,
+   "drawerAfterReload": false
+  },
+  "result_pr": {
+   "asaas": 0,
+   "woovi": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": null,
+   "asaas10s": 0,
+   "woovi10s": 1,
+   "wooviAfterReload": 1,
+   "drawerAfterReload": false
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "account_modal_viewed",
+   "checkout_started",
+   "membership_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-resumed.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-after-reload.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "web",
+  "viewport": "1366x900",
+  "scenario": "trial",
+  "result_main": {
+   "claims": [
+    {
+     "p_variant": "trial",
+     "p_cohort": "new"
+    }
+   ],
+   "deviceArm": {
+    "38-0:trial-7d": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:02:48.401Z\"}",
+    "38-0:trial-7d:22222222-3333-4444-8555-666666662298": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:02:48.401Z\"}"
+   },
+   "exposures": [
+    "experiment_exposed:{\"player_type\":\"new\",\"locale\":\"pt\",\"experiment_id\":\"trial_7d\",\"variant\":\"trial\",\"eligibility\":false,\"debug_mode\":true}"
+   ]
+  },
+  "result_pr": {
+   "claims": [
+    {
+     "p_variant": "trial",
+     "p_cohort": "new"
+    }
+   ],
+   "deviceArm": {
+    "38-0:trial-7d": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:02:48.013Z\"}",
+    "38-0:trial-7d:22222222-3333-4444-8555-666666662298": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:02:48.013Z\"}"
+   },
+   "exposures": [
+    "experiment_exposed:{\"player_type\":\"new\",\"locale\":\"pt\",\"experiment_id\":\"trial_7d\",\"variant\":\"trial\",\"eligibility\":false,\"debug_mode\":true}"
+   ]
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "experiment_exposed",
+   "account_modal_viewed",
+   "membership_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "screenshots": [
+   {
+    "file": "01-benefits-trial.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-home-trial.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-drawer-trial.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "drawer",
+  "result_main": {
+   "asaasCheckoutAfterClick": 1,
+   "reconcileAtPaid": 3,
+   "reconcileAfter15s": 3,
+   "member": 1,
+   "planHead": "MEMBRO\nVÁLIDO ATÉ 22 JAN 2027"
+  },
+  "result_pr": {
+   "asaasCheckoutAfterClick": 1,
+   "reconcileAtPaid": 3,
+   "reconcileAfter15s": 3,
+   "member": 1,
+   "planHead": "MEMBRO\nVÁLIDO ATÉ 22 JAN 2027"
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   1,
+   1
+  ],
+  "analytics_names_main": [
+   "account_modal_viewed",
+   "account_modal_viewed",
+   "membership_offer_viewed",
+   "membership_plan_selected",
+   "membership_cta_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "checkout_returned",
+   "membership_offer_viewed",
+   "account_modal_viewed",
+   "membership_purchased"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "screenshots": [
+   {
+    "file": "01-drawer-open.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-gift.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-drawer-reopen.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "04-benefits-card.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "05-hosted-checkout.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "06-drawer-recovering.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "07-drawer-paid.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "pix",
+  "result_main": {
+   "wooviAfterClick": 1,
+   "wooviAfterSecondClick": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "drawerTitle": null
+  },
+  "result_pr": {
+   "wooviAfterClick": 1,
+   "wooviAfterSecondClick": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "drawerTitle": null
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "membership_plan_selected",
+   "membership_cta_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "membership_plan_selected",
+   "membership_cta_clicked",
+   "account_modal_viewed",
+   "checkout_started"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-benefits-pix.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-pix-inline.png",
+    "pixel_identical": false,
+    "diff_box": [
+     25,
+     720,
+     41,
+     736
+    ]
+   },
+   {
+    "file": "03-drawer-pixauto-inline.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "poll",
+  "result_main": {
+   "reconcileBeforeOpen": 0,
+   "reconcileWhileOpen": 2,
+   "reconcileAtClose": 2,
+   "reconcile40sAfterClose": 2,
+   "reconcileAfterReopen": 3
+  },
+  "result_pr": {
+   "reconcileBeforeOpen": 0,
+   "reconcileWhileOpen": 2,
+   "reconcileAtClose": 2,
+   "reconcile40sAfterClose": 2,
+   "reconcileAfterReopen": 3
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "account_modal_viewed",
+   "account_modal_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "screenshots": [
+   {
+    "file": "01-drawer-polling.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-reopen-polling.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "sub",
+  "result_main": {
+   "viewedAtLoad": 1,
+   "wooviAfterClick": 0,
+   "viewedAfterClose": 1,
+   "viewedAfterReload": 2
+  },
+  "result_pr": {
+   "viewedAtLoad": 1,
+   "wooviAfterClick": 0,
+   "viewedAfterClose": 1,
+   "viewedAfterReload": 2
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed",
+   "pix_auto_offer_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-subscription-pixauto.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-drawer-pixauto-checkout.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-subscription-after-close.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "renew",
+  "result_main": {
+   "urlAfter": "/assinatura?analytics_debug=1",
+   "wooviAfterLink": 0,
+   "wooviAfterReload": 0,
+   "drawerAfterReload": false
+  },
+  "result_pr": {
+   "urlAfter": "/assinatura?analytics_debug=1",
+   "wooviAfterLink": 0,
+   "wooviAfterReload": 0,
+   "drawerAfterReload": false
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed",
+   "pix_auto_offer_clicked",
+   "account_modal_viewed",
+   "checkout_started",
+   "subscription_page_viewed",
+   "subscription_page_viewed",
+   "pix_auto_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-renew-link-drawer.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-after-reload.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "oauth-intent",
+  "result_main": {
+   "asaas": 1,
+   "woovi": 0,
+   "wooviPlans": [],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": "{\"at\":1797753846455,\"kind\":\"intent\",\"intent\":{\"method\":\"card\",\"cycle\":\"monthly\"}}",
+   "asaas10s": 1,
+   "woovi10s": 0
+  },
+  "result_pr": {
+   "asaas": 1,
+   "woovi": 0,
+   "wooviPlans": [],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": "{\"at\":1797753845515,\"kind\":\"intent\",\"intent\":{\"method\":\"card\",\"cycle\":\"monthly\"}}",
+   "asaas10s": 1,
+   "woovi10s": 0
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   1,
+   1
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "account_modal_viewed",
+   "checkout_started"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-resumed.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "oauth-plan",
+  "result_main": {
+   "asaas": 0,
+   "woovi": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": null,
+   "asaas10s": 0,
+   "woovi10s": 1,
+   "wooviAfterReload": 1,
+   "drawerAfterReload": false
+  },
+  "result_pr": {
+   "asaas": 0,
+   "woovi": 1,
+   "wooviPlans": [
+    "pix"
+   ],
+   "tokenCalls": [
+    "?grant_type=pkce"
+   ],
+   "storedAfter": null,
+   "asaas10s": 0,
+   "woovi10s": 1,
+   "wooviAfterReload": 1,
+   "drawerAfterReload": false
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "account_modal_viewed",
+   "checkout_started",
+   "membership_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [],
+  "screenshots": [
+   {
+    "file": "01-resumed.png",
+    "pixel_identical": false,
+    "diff_box": [
+     25,
+     391,
+     209,
+     736
+    ]
+   },
+   {
+    "file": "02-after-reload.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ },
+ {
+  "shell": "webapp",
+  "viewport": "390x844",
+  "scenario": "trial",
+  "result_main": {
+   "claims": [
+    {
+     "p_variant": "trial",
+     "p_cohort": "new"
+    }
+   ],
+   "deviceArm": {
+    "38-0:trial-7d": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:07:25.360Z\"}",
+    "38-0:trial-7d:22222222-3333-4444-8555-666666662298": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:07:25.360Z\"}"
+   },
+   "exposures": [
+    "experiment_exposed:{\"player_type\":\"new\",\"locale\":\"pt\",\"experiment_id\":\"trial_7d\",\"variant\":\"trial\",\"eligibility\":false,\"debug_mode\":true}"
+   ]
+  },
+  "result_pr": {
+   "claims": [
+    {
+     "p_variant": "trial",
+     "p_cohort": "new"
+    }
+   ],
+   "deviceArm": {
+    "38-0:trial-7d": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:07:25.301Z\"}",
+    "38-0:trial-7d:22222222-3333-4444-8555-666666662298": "{\"variant\":\"trial\",\"cohort\":\"new\",\"at\":\"2026-12-20T08:07:25.301Z\"}"
+   },
+   "exposures": [
+    "experiment_exposed:{\"player_type\":\"new\",\"locale\":\"pt\",\"experiment_id\":\"trial_7d\",\"variant\":\"trial\",\"eligibility\":false,\"debug_mode\":true}"
+   ]
+  },
+  "result_equal": true,
+  "edge_function_calls_equal": true,
+  "rpc_calls_equal": true,
+  "hosted_checkout_opens": [
+   0,
+   0
+  ],
+  "analytics_names_main": [
+   "membership_offer_viewed",
+   "experiment_exposed",
+   "account_modal_viewed",
+   "membership_offer_viewed"
+  ],
+  "analytics_names_equal": true,
+  "storage_writes_equal": true,
+  "console_errors": [
+   0,
+   0
+  ],
+  "blocked_requests": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ],
+  "screenshots": [
+   {
+    "file": "01-benefits-trial.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "02-home-trial.png",
+    "pixel_identical": true,
+    "diff_box": null
+   },
+   {
+    "file": "03-drawer-trial.png",
+    "pixel_identical": true,
+    "diff_box": null
+   }
+  ]
+ }
+]

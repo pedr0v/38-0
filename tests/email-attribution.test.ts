@@ -42,6 +42,19 @@ describe('email attribution', () => {
     await recordEmailFunnelEvent('checkout_started', 'card', 'monthly')
     expect(rpc).not.toHaveBeenCalled(); expect(location.search).toBe(''); expect(localStorage.getItem(key)).toBeNull()
   })
+  it.each([
+    ['a token that is no text', { token: [token], capturedAt: Date.now() }],
+    ['a moment that is no number', { token, capturedAt: String(Date.now()) }],
+    ['no moment', { token }],
+    ['no token', { capturedAt: Date.now() }],
+    ['a value that is no object', token],
+    ['an empty value', null],
+  ])('ignores a stored attribution with %s', async (_case, stored) => {
+    localStorage.setItem(key, JSON.stringify(stored))
+    const { recordEmailFunnelEvent } = await import('../src/emailAttribution')
+    await expect(recordEmailFunnelEvent('checkout_started', 'card', 'monthly')).resolves.toBeUndefined()
+    expect(rpc).not.toHaveBeenCalled()
+  })
   it('does not throw or expose tokens when measurement fails', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     history.replaceState(null, '', `/?email_ref=${token}`)

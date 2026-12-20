@@ -1,5 +1,5 @@
 import { clearPendingMembershipPurchase, rememberPendingMembershipPurchase, trackEvent, trackMembershipPurchasedOnce } from './analytics'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { isNativeApp, isNativeStorePreview, nativeStoreProvider } from './native'
 import defaultNativeProductIds from './nativeStoreProducts.json'
 import { checkoutPlanTier } from './membershipTiers'
@@ -149,7 +149,7 @@ async function ensureNativeStore(): Promise<{ ok: boolean; error?: string }> {
         callback(payload)
       }
       void supabase.functions.invoke('native-store-validate', { body: { receipt } })
-        .then(({ data, error }) => {
+        .then(({ data, error }: InvokeAnswer) => {
           if (error) {
             answer({ ok: false, message: error.message })
             return
@@ -218,8 +218,8 @@ async function ensureNativeStore(): Promise<{ ok: boolean; error?: string }> {
 async function registerNativeStoreAccount(): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { error } = await supabase.functions.invoke('native-store-sync', { body: {} })
-  return error ? { ok: false, error: error.message } : { ok: true }
+  const answer: InvokeAnswer = await supabase.functions.invoke('native-store-sync', { body: {} })
+  return answer.error ? { ok: false, error: answer.error.message } : { ok: true }
 }
 
 export async function nativePriceLabel(cycle: NativeBillingCycle, tier: NativeBillingTier = 'member'): Promise<string | null> {

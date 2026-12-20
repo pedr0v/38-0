@@ -2,6 +2,7 @@ import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
 import { failureCause } from './backendStatus'
+import { hasJsonBody } from './rpcAnswer'
 import { cloudEnabled, getSupabase, type InvokeAnswer, type RpcAnswer } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { manageNativeSubscription, NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
@@ -447,10 +448,6 @@ export function clearPendingAsaasCheckoutRecovery() {
 // The fields of a function's answer body; anything that is not an object has none.
 function fieldsOf(body: unknown): object {
   return typeof body === 'object' && body !== null ? body : {}
-}
-
-function hasJsonBody(context: unknown): context is { json: () => unknown } {
-  return typeof context === 'object' && context !== null && 'json' in context && typeof context.json === 'function'
 }
 
 // A fixed code for an answer's unusable URL: the log names its kind, never its value.

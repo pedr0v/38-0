@@ -200,17 +200,6 @@
       "count": 2
     }
   },
-  "src/emailAttribution.ts": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 2
-    }
-  },
   "src/engine/positionCatalog.ts": {
     "local/import-boundary": {
       "count": 1
@@ -321,14 +310,6 @@
       "count": 1
     }
   },
-  "src/nativeBilling.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 2
-    }
-  },
   "src/patronGift.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
@@ -408,14 +389,6 @@
   "src/streakShield.ts": {
     "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
-    }
-  },
-  "src/wooviBilling.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 3
-    },
-    "@typescript-eslint/no-unsafe-member-access": {
-      "count": 1
     }
   },
   "supabase/functions/_shared/clubIdentity.ts": {

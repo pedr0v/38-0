@@ -870,6 +870,44 @@ describe('a press on text inside the top dialog', () => {
     expect(fireEvent.mouseDown(within(dialog).getByRole('button', { name: 'Passar' }))).toBe(true)
     expect(fireEvent.mouseDown(within(dialog).getByText('Time do coração'))).toBe(true)
   })
+
+  it('opens the club list again on a press on the label of the field, as before the prompt held text presses', async () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    const label = within(dialog).getByText('Time do coração')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    // The label is no control: the press puts the focus on the panel, and its click hands it back
+    // to the field.
+    pressTextLikeABrowser(label)
+    expect(document.activeElement).toBe(dialog)
+    fireEvent.mouseUp(label)
+    fireEvent.click(label)
+    act(() => field.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).getByRole('option', { name: /Flamengo/ })).toBeTruthy()
+
+    // Once that press is over, the panel handing the focus back still leaves the list closed.
+    fireEvent.keyDown(field, { key: 'Escape' })
+    await nextTick()
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    // A press on the text still closes the list and keeps it closed.
+    pressTextLikeABrowser(label)
+    fireEvent.mouseUp(label)
+    fireEvent.click(label)
+    act(() => field.focus())
+    expect(within(dialog).getByRole('listbox')).toBeTruthy()
+    await nextTick()
+    pressTextLikeABrowser(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
 })
 
 describe('the club list of the club picker', () => {

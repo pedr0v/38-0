@@ -32,26 +32,41 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
   // A dialog can hold a press on its text so the field keeps or takes the focus: the list then
   // closes on the press itself, not on a blur, and leaves the controls under it free.
   const pressedOutside = useRef(false)
+  // A press on the label sends the focus to the panel first, and its click hands it back to the
+  // field: that focus comes from the picker itself and opens the list. It lasts until the click.
+  const pressedInside = useRef(false)
   useEffect(() => {
     let pressEnded = 0
+    let insidePressEnded = 0
     const onPress = (event: MouseEvent) => {
-      if (event.target instanceof Node && rootRef.current?.contains(event.target)) return
+      if (event.target instanceof Node && rootRef.current?.contains(event.target)) {
+        pressedInside.current = true
+        return
+      }
       pressedOutside.current = true
       setOpen(false)
       window.clearTimeout(pressEnded)
       pressEnded = window.setTimeout(() => { pressedOutside.current = false })
     }
+    const onRelease = () => {
+      window.clearTimeout(insidePressEnded)
+      insidePressEnded = window.setTimeout(() => { pressedInside.current = false })
+    }
     document.addEventListener('mousedown', onPress, true)
+    document.addEventListener('mouseup', onRelease, true)
     return () => {
       window.clearTimeout(pressEnded)
+      window.clearTimeout(insidePressEnded)
       document.removeEventListener('mousedown', onPress, true)
+      document.removeEventListener('mouseup', onRelease, true)
     }
   }, [])
 
   // Nor does the list open when the panel that holds the field hands the focus back to it.
   const onFocus = (event: FocusEvent<HTMLInputElement>) => {
     const from = event.relatedTarget
-    if (pressedOutside.current || (from instanceof Node && from.contains(event.currentTarget))) return
+    if (pressedOutside.current) return
+    if (!pressedInside.current && from instanceof Node && from.contains(event.currentTarget)) return
     setOpen(true)
   }
 

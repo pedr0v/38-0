@@ -282,6 +282,7 @@ describe('eslint.config.js', () => {
       "export const f = (e: KeyboardEvent) => e['keyCode'] === 13\n",
       'export const f = (e: { size: number }) => e.size === 9\n',
       'export const f = (k: string, n: number) => `Tab${n}` === k\n',
+      'export const f = (k: string, n: number) => k === `Tab${n}`\n',
       "export const f = (kind: string) => ['Tab', 'Panel'].includes(kind)\n",
       "export const f = (e: KeyboardEvent) => ['Escape'].includes(e.key)\n",
       "export const kinds = new Set(['Panel'])\n",
@@ -297,6 +298,12 @@ describe('eslint.config.js', () => {
     // The hook keeps the flag rules of src/, and tests fire Tab as they need.
     expect(await ruleIds("export const f = (x: string) => remoteFlag(x)\n", FOCUS_TRAP_FILE)).toContain('no-restricted-syntax')
     expect(await trapHits(handlers[0], 'tests/probe.test.ts')).toHaveLength(0)
+  })
+
+  it('keeps the flag metadata out of every client file', async () => {
+    const source = "export { flagMetadata } from '../flags/metadata'\n"
+    expect(await ruleIds(source, 'src/components/probe.tsx')).toContain('flags/no-metadata-import')
+    expect(await ruleIds(source, FOCUS_TRAP_FILE)).toContain('flags/no-metadata-import')
   })
 
   it('keeps the Tab rule on the flag metadata file while it reports an expired flag', async () => {

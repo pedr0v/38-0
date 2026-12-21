@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { StrictMode, useState } from 'react'
+import { StrictMode, useRef, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown> }))
@@ -17,6 +17,7 @@ import { OnboardingInvite } from '../src/components/onboarding/OnboardingInvite'
 import { OverlaySheet } from '../src/components/OverlaySheet'
 import { PitchMap } from '../src/components/PitchMap'
 import { StickerCard } from '../src/components/StickerCard'
+import { useDialogFocusTrap } from '../src/components/useDialogFocusTrap'
 import type { Player } from '../src/data/types'
 import { FORMATIONS } from '../src/engine/formations'
 import { useSlotSwap } from '../src/slotSwap'
@@ -636,6 +637,141 @@ describe('the legal document over the account drawer', () => {
   })
 })
 
+// A press moves the focus to the nearest focusable node around what it lands on, or to the body.
+function pressTextLikeABrowser(node: HTMLElement) {
+  if (!fireEvent.mouseDown(node)) return
+  const target = node.closest<HTMLElement>('a[href], button, input, select, textarea, iframe, [tabindex]')
+  if (target) target.focus()
+  else if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+}
+
+const nextTick = () => new Promise((resolve) => window.setTimeout(resolve))
+
+describe('a Tab the browser moves out of the top dialog', () => {
+  // Safari's Tab skips buttons: from a field before the last control, its next stop can be a field
+  // behind the dialog, or its own toolbar.
+  function Form() {
+    return (
+      <>
+        <button type="button">Fora</button>
+        <DialogOverlay ariaLabel="Ficha" onClose={() => {}}>
+          <button type="button">Fechar</button>
+          <input aria-label="Nome" />
+          <button type="button">Começar</button>
+        </DialogOverlay>
+        <input aria-label="Atrás" />
+      </>
+    )
+  }
+
+  it.each([
+    ['Tab', false, 'Fechar'],
+    ['Shift+Tab', true, 'Começar'],
+  ])('brings a %s that lands on a field behind the dialog back to the other end', (_key, shiftKey, end) => {
+    render(<Form />)
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    name.focus()
+    // Not an end of the panel: the browser moves this one.
+    expect(fireEvent.keyDown(name, { key: 'Tab', shiftKey })).toBe(true)
+    screen.getByRole('textbox', { name: 'Atrás' }).focus()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: end }))
+  })
+
+  it('brings a Tab that leaves the page back to the first control', async () => {
+    render(<Form />)
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    name.focus()
+    fireEvent.keyDown(name, { key: 'Tab' })
+    name.blur()
+    expect(document.activeElement).toBe(document.body)
+    await nextTick()
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Fechar' }))
+  })
+
+  it('leaves alone a focus moved outside without a Tab, and once the Tab has landed', async () => {
+    render(<Form />)
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    const behind = screen.getByRole('textbox', { name: 'Atrás' })
+    name.focus()
+    behind.focus()
+    expect(document.activeElement).toBe(behind)
+
+    name.focus()
+    fireEvent.keyDown(name, { key: 'Tab' })
+    screen.getByRole('button', { name: 'Começar' }).focus()
+    await nextTick()
+    behind.focus()
+    expect(document.activeElement).toBe(behind)
+  })
+
+  it('does not wait for a move after a Tab that a control inside handled', () => {
+    render(<Form />)
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    const behind = screen.getByRole('textbox', { name: 'Atrás' })
+    // A field that takes Tab for itself (a suggestion accepted): the browser moves nothing.
+    name.addEventListener('keydown', (event) => event.preventDefault())
+    name.focus()
+    fireEvent.keyDown(name, { key: 'Tab' })
+    expect(document.activeElement).toBe(name)
+    behind.focus()
+    expect(document.activeElement).toBe(behind)
+  })
+
+  it('leaves the focus to a layer that opens over the dialog before the Tab lands', () => {
+    function Layers({ over }: { over: boolean }) {
+      return (
+        <>
+          <Form />
+          {over && <DialogOverlay ariaLabel="Por cima" onClose={() => {}}><button type="button">Ok</button></DialogOverlay>}
+        </>
+      )
+    }
+    const view = render(<Layers over={false} />)
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    name.focus()
+    fireEvent.keyDown(name, { key: 'Tab' })
+    view.rerender(<Layers over />)
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Ok' }))
+  })
+
+  it('leaves a Tab into a modal outside the stack to that modal', () => {
+    render(
+      <>
+        <DialogOverlay ariaLabel="Ficha" onClose={() => {}}>
+          <input aria-label="Nome" />
+          <button type="button">Começar</button>
+        </DialogOverlay>
+        <div role="dialog" aria-modal="true"><input aria-label="Outro" /></div>
+      </>,
+    )
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    name.focus()
+    fireEvent.keyDown(name, { key: 'Tab' })
+    const other = screen.getByRole('textbox', { name: 'Outro' })
+    other.focus()
+    expect(document.activeElement).toBe(other)
+  })
+})
+
+describe('a press on text inside the top dialog', () => {
+  it('keeps the focus in a panel that has no tab stop of its own, and gives the panel back as it was', () => {
+    function Panel({ open }: { open: boolean }) {
+      const ref = useRef<HTMLDivElement>(null)
+      useDialogFocusTrap(ref, { open })
+      return <div ref={ref} role="dialog" aria-modal="true" aria-label="Painel"><h2>Título</h2><button type="button">Ok</button></div>
+    }
+    const view = render(<><button type="button">Fora</button><Panel open /></>)
+    const panel = screen.getByRole('dialog', { name: 'Painel' })
+    pressTextLikeABrowser(screen.getByRole('heading', { name: 'Título' }))
+    expect(document.activeElement).toBe(panel)
+    // Tab from the panel goes on to its first control.
+    expect(fireEvent.keyDown(panel, { key: 'Tab' })).toBe(true)
+
+    view.rerender(<><button type="button">Fora</button><Panel open={false} /></>)
+    expect(panel.hasAttribute('tabindex')).toBe(false)
+  })
+})
+
 describe('the campaign sheet on the Home', () => {
   const width = window.innerWidth
   afterEach(async () => {
@@ -688,6 +824,22 @@ describe('the campaign sheet on the Home', () => {
 
     pressLikeABrowser(page)
     expect(screen.getByRole('dialog', { name: 'Ficha da campanha' })).toBeTruthy()
+    expect(document.activeElement).toBe(close)
+  })
+
+  it.each([1366, 390])('keeps the focus in the sheet on a press on its title (%ipx)', async (px) => {
+    const { sheet } = await openSheet(px)
+    const panel = screen.getByRole('dialog', { name: 'Ficha da campanha' })
+    pressTextLikeABrowser(sheet.getByText('FICHA DA CAMPANHA'))
+    expect(document.activeElement).toBe(panel)
+  })
+
+  it('brings a Tab that Safari sends past the buttons, out of the sheet, back to its first control', async () => {
+    const { close } = await openSheet(390)
+    const more = screen.getByRole('button', { name: /Mais opções/ })
+    more.focus()
+    expect(fireEvent.keyDown(more, { key: 'Tab' })).toBe(true)
+    outside().focus()
     expect(document.activeElement).toBe(close)
   })
 

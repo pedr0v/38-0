@@ -26,9 +26,9 @@ interface EnvReader {
 }
 
 export const REDACTED = '[redacted]'
-export const DEFAULT_ENVIRONMENT = 'production'
+const DEFAULT_ENVIRONMENT = 'production'
 export const DEFAULT_TRACES_SAMPLE_RATE = 0.05
-export const MAX_TRACES_SAMPLE_RATE = 0.2
+const MAX_TRACES_SAMPLE_RATE = 0.2
 export const FLUSH_TIMEOUT_MS = 2_000
 export const MAX_ERROR_EVENTS_PER_MINUTE = 30
 export const MAX_LOGS_PER_MINUTE = 60
@@ -59,7 +59,7 @@ export function readSentryConfig(env: EnvReader | undefined): SentryConfig | nul
 }
 
 /** The traces sample rate asked for, never above MAX_TRACES_SAMPLE_RATE; the default when unreadable. */
-export function tracesSampleRate(raw: string | undefined): number {
+function tracesSampleRate(raw: string | undefined): number {
   const value = raw === undefined ? Number.NaN : Number(raw)
   if (!Number.isFinite(value) || value < 0) return DEFAULT_TRACES_SAMPLE_RATE
   return Math.min(value, MAX_TRACES_SAMPLE_RATE)
@@ -99,7 +99,7 @@ const SENSITIVE_KEY =
 const MAX_DEPTH = 6
 
 /** A copy of `value` with every string scrubbed and every sensitive key replaced by REDACTED. */
-export function scrubValue(value: unknown, depth = 0): unknown {
+function scrubValue(value: unknown, depth = 0): unknown {
   if (typeof value === 'string') return scrubText(value)
   if (typeof value === 'number') return Number.isInteger(value) && Math.abs(value) >= 1e7 ? REDACTED : value
   if (value === null || typeof value !== 'object') return value
@@ -127,7 +127,7 @@ function scrubUrl(url: string | undefined): string | undefined {
   }
 }
 
-export function scrubBreadcrumb(crumb: Breadcrumb): Breadcrumb {
+function scrubBreadcrumb(crumb: Breadcrumb): Breadcrumb {
   return {
     ...crumb,
     message: crumb.message === undefined ? undefined : scrubText(crumb.message),
@@ -198,7 +198,7 @@ export function scrubLog(log: Log): Log | null {
 }
 
 /** What makes two events the same problem: the explicit fingerprint, or the error and the function. */
-export function eventFingerprint(event: ErrorEvent): string {
+function eventFingerprint(event: ErrorEvent): string {
   if (event.fingerprint?.length) return event.fingerprint.join('|')
   const exception = event.exception?.values?.at(-1)
   return [event.tags?.function ?? '', exception?.type ?? '', exception?.value ?? event.message ?? ''].join('|')

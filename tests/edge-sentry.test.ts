@@ -1,4 +1,4 @@
-import type { Event } from 'npm:@sentry/deno@10.78.2'
+import type { Event } from '@sentry/deno'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {

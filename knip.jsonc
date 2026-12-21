@@ -20,9 +20,10 @@
   ],
   // Type declarations of .mjs scripts: TypeScript reads them next to the script.
   "ignore": ["**/*.d.mts"],
-  // jsr: is a Deno import scheme, not a package. scripts/dead-code.mjs runs dpdm by its path in
-  // node_modules/.bin, which Knip does not follow.
-  "ignoreDependencies": ["jsr", "dpdm"],
+  // jsr: and npm: are Deno import schemes, not packages: Knip reads `npm:@sentry/deno@…` as a
+  // package named "npm". The tests import @sentry/deno by its npm name, which keeps it listed.
+  // scripts/dead-code.mjs runs dpdm by its path in node_modules/.bin, which Knip does not follow.
+  "ignoreDependencies": ["jsr", "npm", "dpdm"],
   // The Supabase CLI is installed on the machine that runs these scripts, not from npm.
   "ignoreBinaries": ["supabase"]
 }

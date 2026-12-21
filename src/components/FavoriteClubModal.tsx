@@ -4,7 +4,7 @@ import { shouldPromptFavoriteClub } from '../favoriteClub'
 import { L } from '../i18n'
 import { usePageScrollLock } from '../pageScrollLock'
 import { ClubPicker } from './ClubPicker'
-import { useDialogFocusTrap } from './useDialogFocusTrap'
+import { holdFocusOnBackdropPress, useDialogFocusTrap } from './useDialogFocusTrap'
 
 // The one-time favorite club prompt for a registered player.
 // The dialog has no close control: Escape and a backdrop click do nothing.
@@ -50,7 +50,7 @@ export function FavoriteClubModal() {
   }
 
   return (
-    <div className="choice-overlay favorite-club-overlay" data-testid="favorite-club-overlay">
+    <div className="choice-overlay favorite-club-overlay" data-testid="favorite-club-overlay" onMouseDown={holdFocusOnBackdropPress}>
       <div
         className="choice-box favorite-club-box"
         ref={dialogRef}

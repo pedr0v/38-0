@@ -217,6 +217,72 @@ describe('the shared focus trap of a dialog', () => {
   })
 })
 
+// jsdom moves no focus on a press. A browser moves it to what was pressed, which is the body for a
+// node that takes no focus or that left the page, unless the mousedown was cancelled.
+function pressLikeABrowser(node: HTMLElement) {
+  if (fireEvent.mouseDown(node) && document.activeElement instanceof HTMLElement) document.activeElement.blur()
+}
+
+describe('a press on the backdrop of a dialog', () => {
+  it.each([
+    ['plain', false],
+    ['StrictMode', true],
+  ])('gives the focus back to the opener when the press closes the dialog (%s)', (_name, strict) => {
+    function Opener() {
+      const [open, setOpen] = useState(false)
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Abrir</button>
+          {open && (
+            <DialogOverlay ariaLabel="Painel" onClose={() => setOpen(false)}>
+              <p>Texto</p>
+              <button type="button">Primeiro</button>
+            </DialogOverlay>
+          )}
+        </>
+      )
+    }
+    render(strict ? <StrictMode><Opener /></StrictMode> : <Opener />)
+    const opener = screen.getByRole('button', { name: 'Abrir' })
+    opener.focus()
+    fireEvent.click(opener)
+
+    // A press inside the panel neither closes the dialog nor is cancelled.
+    expect(fireEvent.mouseDown(screen.getByText('Texto'))).toBe(true)
+    expect(screen.getByRole('dialog')).toBeTruthy()
+
+    pressLikeABrowser(screen.getByRole('dialog'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('keeps the focus inside a dialog whose backdrop does not close it', () => {
+    const close = vi.fn()
+    render(
+      <>
+        <button type="button">Fora</button>
+        <DialogOverlay ariaLabel="Painel" onClose={close} closeOnBackdrop={false}>
+          <button type="button">Dentro</button>
+        </DialogOverlay>
+      </>,
+    )
+    const inside = screen.getByRole('button', { name: 'Dentro' })
+    expect(document.activeElement).toBe(inside)
+    pressLikeABrowser(screen.getByRole('dialog'))
+    expect(close).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(inside)
+  })
+
+  it('keeps the focus in the club field of the favorite club prompt', () => {
+    render(<><button type="button">Fora</button><FavoriteClubModal /></>)
+    const field = screen.getByRole('combobox')
+    expect(document.activeElement).toBe(field)
+    pressLikeABrowser(screen.getByTestId('favorite-club-overlay'))
+    expect(screen.getByRole('dialog', { name: 'Qual é o seu time do coração?' })).toBeTruthy()
+    expect(document.activeElement).toBe(field)
+  })
+})
+
 describe('layers of the shared dialog stack', () => {
   it('gives the focus back to what had it before the opening screens, after the account sheet came over them and left', () => {
     function Page({ flow }: { flow: boolean }) {

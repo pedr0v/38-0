@@ -1,6 +1,6 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react'
 import { usePageScrollLock } from '../pageScrollLock'
-import { useDialogFocusTrap } from './useDialogFocusTrap'
+import { holdFocusOnBackdropPress, useDialogFocusTrap } from './useDialogFocusTrap'
 
 interface Props {
   children: ReactNode
@@ -26,7 +26,7 @@ export function DialogOverlay({
   const isTopDialog = useDialogFocusTrap(panelRef, { onEscape: onClose })
 
   const closeBackdrop = (event: MouseEvent<HTMLDivElement>) => {
-    if (isTopDialog() && event.target === event.currentTarget && closeOnBackdrop) onClose?.()
+    if (isTopDialog() && holdFocusOnBackdropPress(event) && closeOnBackdrop) onClose?.()
   }
 
   return (

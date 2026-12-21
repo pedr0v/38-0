@@ -47,6 +47,15 @@ export interface DialogFocusTrapOptions {
   afterTab?: () => void
 }
 
+// A press moves the focus to what it lands on, and a backdrop is no control: the browser sends the
+// focus to the body, after the trap has given it back to the opener on a close, or out of the panel
+// when the backdrop does not close. Returns whether the press landed on the backdrop itself.
+export function holdFocusOnBackdropPress(event: { target: EventTarget; currentTarget: EventTarget; preventDefault: () => void }): boolean {
+  if (event.target !== event.currentTarget) return false
+  event.preventDefault()
+  return true
+}
+
 // A browser gives every rendered node a client rect. jsdom has no layout and gives none, so the
 // rect filter applies only when some node has a rect.
 function focusableIn(panel: HTMLElement): HTMLElement[] {

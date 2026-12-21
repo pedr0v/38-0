@@ -163,17 +163,17 @@ describe('withSentry with SENTRY_DSN', () => {
     expect(calls.messages).toEqual([])
   })
 
-  it('reports a 5xx answer without reading its body, and returns that same response', async () => {
+  it.each([500, 502])('reports HTTP %i and returns the same response without reading its body', async (status) => {
     const { sdk, calls } = fakeSdk()
-    const response = new Response('{"error":"internal"}', { status: 502 })
+    const response = new Response('{"error":"internal"}', { status })
     const wrapped = sentryWith({ SENTRY_DSN: TEST_DSN }, () => Promise.resolve(sdk)).wrap('asaas-webhook', () => response)
     const answered = await wrapped(request())
     expect(answered).toBe(response)
     expect(answered.bodyUsed).toBe(false)
     expect(await answered.text()).toBe('{"error":"internal"}')
     expect(calls.messages).toEqual([{
-      message: 'asaas-webhook answered 502',
-      context: { level: 'error', tags: { status: '502' }, fingerprint: ['edge-function-5xx', 'asaas-webhook', '502'] },
+      message: `asaas-webhook answered ${status}`,
+      context: { level: 'error', tags: { status: String(status) }, fingerprint: ['edge-function-5xx', 'asaas-webhook', String(status)] },
     }])
   })
 
@@ -217,6 +217,10 @@ describe('withSentry with SENTRY_DSN', () => {
 })
 
 describe('scrubText', () => {
+  it('redacts an eight-digit order number and keeps shorter numbers', () => {
+    expect(scrubText('order 12345678, batch 1234567')).toBe(`order ${REDACTED}, batch 1234567`)
+  })
+
   it.each([
     ['an email', 'refund for jogador.teste+1@example.com failed'],
     ['a JWT', 'token eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.c2lnbmF0dXJl rejected'],
@@ -266,6 +270,18 @@ describe('scrubText', () => {
 })
 
 describe('scrubEvent', () => {
+  it.each(['authorization', 'token', 'user', 'customer', 'card', 'cpf', 'email', 'ip', 'data'])(
+    'redacts an opaque value under %s and keeps the same value under a safe key', (key) => {
+      const event = scrubEvent({ extra: { [key]: 'sample', note: 'sample' } })
+      expect(event.extra).toEqual({ [key]: REDACTED, note: 'sample' })
+    },
+  )
+
+  it('redacts the log entry message and keeps its format placeholder', () => {
+    const event = scrubEvent({ logentry: { message: 'retry for player@example.com: %s', params: ['timeout'] } })
+    expect(event.logentry).toEqual({ message: `retry for ${REDACTED}: %s`, params: ['timeout'] })
+  })
+
   it('drops the user, the IP, headers, cookies, query string and body of the request', () => {
     const event = scrubEvent({
       user: { id: '3f2b8c1e-9a4d-4e2f-8b7a-1c2d3e4f5a6b', email: 'player@example.com', ip_address: '203.0.113.42' },
@@ -338,10 +354,21 @@ describe('the hooks given to the SDK', () => {
     const options = calls.init[0]
     return {
       beforeSend: options.beforeSend as unknown as Hook<AnyEvent>,
+      beforeSendTransaction: options.beforeSendTransaction as unknown as Hook<AnyEvent>,
       beforeSendLog: options.beforeSendLog as unknown as Hook<Record<string, unknown>>,
       beforeBreadcrumb: options.beforeBreadcrumb as unknown as Hook<Record<string, unknown>>,
     }
   }
+
+  it('beforeSendTransaction scrubs the transaction name and extra fields', async () => {
+    const { beforeSendTransaction } = await hooks()
+    const event = beforeSendTransaction({
+      type: 'transaction', transaction: 'GET /friends/player@example.com', extra: { user: 'sample', attempt: 2 },
+    }, {})
+    expect(event).toEqual({
+      type: 'transaction', transaction: `GET /friends/${REDACTED}`, extra: { user: REDACTED, attempt: 2 },
+    })
+  })
 
   it('beforeSend scrubs the event', async () => {
     const { beforeSend } = await hooks()

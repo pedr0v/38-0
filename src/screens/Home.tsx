@@ -85,6 +85,7 @@ import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
 import { useCompetitionLaunch } from '../useCompetitionLaunch'
 import { adsAllowedOnHost } from '../ads'
 import { RankingExplainer } from '../components/RankingExplainer'
+import { useDialogFocusTrap } from '../components/useDialogFocusTrap'
 import { CampaignCard, type CampaignChip } from '../components/home/CampaignCard'
 import { CompetitionsGrid, type HomeCompetitionCard } from '../components/home/CompetitionsGrid'
 import { HomeAd } from '../components/home/HomeAd'
@@ -600,7 +601,13 @@ export function Home({
   const [configFocus, setConfigFocus] = useState<'format' | 'formation' | 'role' | 'edition'>('format')
   const [configMoreOpen, setConfigMoreOpen] = useState(false)
   const configSheetRef = useRef<HTMLElement | null>(null)
-  const configReturnFocusRef = useRef<HTMLElement | null>(null)
+  // The close button takes the focus a frame after the sheet opens (see below), and the opener gets
+  // it back when the sheet closes.
+  useDialogFocusTrap(configSheetRef, {
+    open: mobileConfigOpen,
+    onEscape: () => setMobileConfigOpen(false),
+    initialFocus: 'none',
+  })
 
   // Competition phases only need a coarse refresh. The per-second Daily countdown is isolated in a
   // tiny child component so it does not re-render the full Home tree or re-read local persistence.
@@ -1026,9 +1033,6 @@ export function Home({
   // The format is always in view; the other chips open the sheet with "Mais opções" unfolded, and so
   // does the options row of the Jogar tab, from the top of the sheet.
   const openConfigAt = (focus: 'format' | 'formation' | 'role' | 'edition', moreOpen = focus !== 'format') => {
-    configReturnFocusRef.current = document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null
     setConfigFocus(focus)
     setConfigMoreOpen(moreOpen)
     setMobileConfigOpen(true)
@@ -1068,39 +1072,10 @@ export function Home({
   }, [configFocus, mobileConfigOpen])
   useEffect(() => {
     if (!mobileConfigOpen) return
-    const sheet = configSheetRef.current
-    if (!sheet) return
-    const returnFocus = configReturnFocusRef.current
     const focusFrame = window.requestAnimationFrame(() => {
-      sheet.querySelector<HTMLElement>('.close-paper')?.focus()
+      configSheetRef.current?.querySelector<HTMLElement>('.close-paper')?.focus()
     })
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        setMobileConfigOpen(false)
-        return
-      }
-      if (event.key !== 'Tab') return
-      const focusable = Array.from(sheet.querySelectorAll<HTMLElement>(
-        'button:not(:disabled), input:not(:disabled), [href], [tabindex]:not([tabindex="-1"])',
-      ))
-      const first = focusable[0]
-      const last = focusable[focusable.length - 1]
-      if (!first || !last) return
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault()
-        last.focus()
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault()
-        first.focus()
-      }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      window.cancelAnimationFrame(focusFrame)
-      document.removeEventListener('keydown', onKeyDown)
-      if (returnFocus?.isConnected) returnFocus.focus()
-    }
+    return () => window.cancelAnimationFrame(focusFrame)
   }, [mobileConfigOpen])
   const selectedLeagueHasNoStars = hasNoStarsDraft(league)
   const effectiveStars = selectedLeagueHasNoStars ? false : stars

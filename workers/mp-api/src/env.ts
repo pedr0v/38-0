@@ -2,7 +2,9 @@
 //
 // Every binding is optional in the type: the unit tests call the handler with a bare object, and a
 // missing binding must degrade (no flags, no metrics, no rate limit), never throw.
-export interface Env {
+import type { SentryEnv } from '../../shared/src/sentry.ts'
+
+export interface Env extends SentryEnv {
   /** 'dev' (wrangler dev and tests), 'staging' or 'production'. */
   MP_ENV?: string
   /**

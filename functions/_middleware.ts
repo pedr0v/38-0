@@ -7,6 +7,7 @@
 // The host profiles and the <head> rewrite live in functions/_document-head.ts, shared with the
 // short-link documents (functions/d/[id].ts, functions/s/[code].ts).
 import { genericDocumentMeta, profileFor, rewriteDocumentHead } from './_document-head'
+import { reportPagesError, type PagesSentryEnv } from './_sentry'
 
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -91,7 +92,18 @@ export function wwwRedirectTarget(url: URL): URL | null {
   return target
 }
 
-export const onRequest: PagesFunction = async (ctx) => {
+// A thrown error is reported (functions/_sentry.ts, only with SENTRY_DSN) and thrown again, so the
+// response is the one Cloudflare gave before.
+export const onRequest: PagesFunction<PagesSentryEnv> = async (ctx) => {
+  try {
+    return await handle(ctx)
+  } catch (error) {
+    reportPagesError(error, ctx)
+    throw error
+  }
+}
+
+async function handle(ctx: EventContext<PagesSentryEnv, string, Record<string, unknown>>): Promise<Response> {
   const url = new URL(ctx.request.url)
 
   // Canonicalize at the edge before the static shell is fetched, so crawlers never receive

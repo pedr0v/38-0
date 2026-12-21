@@ -1,0 +1,204 @@
+// What the Workers and the Pages Functions send to Sentry: the scrub, the per-isolate ceiling,
+// nothing without SENTRY_DSN, and the Pages middleware answering as before.
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import {
+  ERRORS_PER_MINUTE,
+  MAX_TRACES_SAMPLE_RATE,
+  REDACTED,
+  SendBudget,
+  eventFingerprint,
+  scrubBreadcrumb,
+  scrubEvent,
+  scrubLog,
+  scrubText,
+  tracesSampleRate,
+} from '../workers/shared/src/sentryScrub.ts'
+import { sentryEnabled, workerSentryOptions } from '../workers/shared/src/sentry.ts'
+import { envelopeTarget, reportPagesError } from '../functions/_sentry'
+import { CONTENT_SECURITY_POLICY, onRequest as onMiddleware } from '../functions/_middleware'
+
+const JWT = 'eyJhbGciOiJFUzI1NiJ9.eyJzdWIiOiJhYmMifQ.c2lnbmF0dXJlLXZhbHVl'
+const TICKET = 'v1.eyJ1c2VySWQiOiJhYmMiLCJjb2RlIjoiV1NBMjM0NSJ9.Zm9vYmFyYmF6cXV4MTIz'
+const UUID = '0b6f1c8e-3f0a-4b1e-9c2d-7a5e8f9d1c2b'
+const EMAIL = 'someone@example.com'
+const SECRETS = [JWT, TICKET, UUID, EMAIL, 'WSA2345', 'ABCDEFG', 'super-secret']
+
+function expectClean(value: unknown): void {
+  const text = JSON.stringify(value)
+  for (const secret of SECRETS) expect(text, secret).not.toContain(secret)
+}
+
+describe('scrubText', () => {
+  it('takes out tokens, tickets, emails, account ids, room codes and query strings', () => {
+    const text = `Bearer ${JWT} ticket ${TICKET} from ${EMAIL} account ${UUID} room WSA2345 and ABCDEFG at https://mp.example/v1/rooms/WSA2345/ws?ticket=abc&x=1`
+    const out = scrubText(text)
+    expectClean(out)
+    expect(out).toContain(`Bearer ${REDACTED}`)
+    expect(out).toContain(`https://mp.example/v1/rooms/${REDACTED}/ws`)
+    expect(out).not.toContain('?')
+  })
+
+  it('keeps plain words, short codes of error names and numbers', () => {
+    expect(scrubText('db-unavailable after 3 tries (HTTP 503)')).toBe('db-unavailable after 3 tries (HTTP 503)')
+    expect(scrubText('TypeError: bad input')).toBe('TypeError: bad input')
+  })
+})
+
+describe('scrubEvent', () => {
+  it('drops the user, the headers, the body and the query, and scrubs message, exception, breadcrumbs and extras', () => {
+    const event = scrubEvent({
+      user: { id: UUID, email: EMAIL, ip_address: '198.51.100.7' },
+      server_name: 'host',
+      request: { method: 'GET', url: `https://mp.example/v1/whoami?email=${EMAIL}`, headers: { authorization: `Bearer ${JWT}`, cookie: 'sb=super-secret' }, cookies: { sb: 'super-secret' }, data: { ticket: TICKET }, query_string: `email=${EMAIL}` },
+      message: `failed for ${EMAIL}`,
+      exception: { values: [{ type: 'Error', value: `room WSA2345 refused ${TICKET}`, stacktrace: { frames: [{ filename: 'index.js', vars: { token: JWT } }] } }] },
+      breadcrumbs: [{ category: 'console', message: `seat ${UUID}`, data: { arguments: [`user ${EMAIL}`], extra: 'super-secret' } }],
+      extra: { ticket: TICKET, note: `code ABCDEFG`, nested: { authorization: JWT } },
+      contexts: { trace: { data: { 'http.url': `https://mp.example/v1/rooms/WSA2345/ws?ticket=${TICKET}` } } },
+    }, { surface: 'worker', worker: 'mp-api' })
+    expectClean(event)
+    const e = event as Record<string, unknown>
+    expect(e.user).toBeUndefined()
+    expect(e.server_name).toBeUndefined()
+    expect(e.request).toEqual({ method: 'GET', url: 'https://mp.example/v1/whoami' })
+    expect(e.tags).toMatchObject({ surface: 'worker', worker: 'mp-api' })
+  })
+
+  it('scrubs nested request fields, stack URLs and free-form addresses', () => {
+    const clean = scrubEvent({
+      extra: { headers: { custom: 'super-secret' }, user: { name: 'super-secret' }, websocketMessage: 'super-secret' },
+      message: 'client 198.51.100.7 room 1234567',
+      exception: { values: [{ type: EMAIL, stacktrace: { frames: [{ filename: 'index.js?x=super-secret' }] } }] },
+    })
+    expectClean(clean)
+    expect(clean.message).not.toContain('198.51.100.7')
+    expect(clean.message).not.toContain('1234567')
+  })
+
+  it('never sends a WebSocket breadcrumb', () => {
+    expect(scrubBreadcrumb({ category: 'websocket', message: '{"type":"hello"}' })).toBeNull()
+    expect(scrubBreadcrumb({ category: 'fetch', data: { url: `https://x.example/a?t=${JWT}`, method: 'GET', status_code: 200, body: 'x' } })).toEqual({ category: 'fetch', data: { url: 'https://x.example/a', method: 'GET', status_code: 200 } })
+  })
+})
+
+describe('scrubLog', () => {
+  it('sends warn and error only, scrubbed, keeping the attributes of the SDK', () => {
+    expect(scrubLog({ level: 'info', message: 'hi' })).toBeNull()
+    expect(scrubLog({ level: 'fatal', message: 'hi' })).toBeNull()
+    expectClean(scrubLog({ level: 'error', message: 'failed', attributes: { 'sentry.message.parameter.0': EMAIL } }))
+    expect(scrubLog({ level: 'debug', message: 'hi' })).toBeNull()
+    const log = scrubLog({ level: 'warn', message: `retry for ${UUID}`, attributes: { 'sentry.release': 'abcdef0123456789abcdef', userId: UUID, note: `room WSA2345` } }, { surface: 'worker' })
+    expectClean(log)
+    expect(log).toMatchObject({ level: 'warn', attributes: { 'sentry.release': 'abcdef0123456789abcdef', userId: REDACTED, surface: 'worker' } })
+  })
+})
+
+describe('traces', () => {
+  it('samples 2% by default and never more than 10%', () => {
+    expect(tracesSampleRate(undefined)).toBe(0.02)
+    expect(tracesSampleRate('')).toBe(0.02)
+    expect(tracesSampleRate('nope')).toBe(0.02)
+    expect(tracesSampleRate('0.05')).toBe(0.05)
+    expect(tracesSampleRate('1')).toBe(MAX_TRACES_SAMPLE_RATE)
+    expect(tracesSampleRate('-1')).toBe(0)
+  })
+})
+
+describe('SendBudget', () => {
+  it('lets through 30 errors a minute, then none until the next minute', () => {
+    let now = 120_000
+    const budget = new SendBudget(ERRORS_PER_MINUTE, () => now)
+    const admitted = Array.from({ length: 40 }, (_, index) => budget.admit(`error-${index}`)).filter(Boolean)
+    expect(admitted).toHaveLength(30)
+    now += 60_000
+    expect(budget.admit('error-new')).toBe(true)
+  })
+
+  it('sends one event per fingerprint per minute', () => {
+    let now = 0
+    const budget = new SendBudget(ERRORS_PER_MINUTE, () => now)
+    const event = { exception: { values: [{ type: 'Error', value: `boom for ${UUID}`, stacktrace: { frames: [{ filename: 'a.js', function: 'f', lineno: 3 }] } }] } }
+    const other = { exception: { values: [{ type: 'Error', value: `boom for ${UUID.replace('0b', '1c')}`, stacktrace: { frames: [{ filename: 'a.js', function: 'f', lineno: 3 }] } }] } }
+    // The same error for another account is the same error.
+    expect(eventFingerprint(event)).toBe(eventFingerprint(other))
+    expect(budget.admit(eventFingerprint(event))).toBe(true)
+    expect(budget.admit(eventFingerprint(other))).toBe(false)
+    now += 60_000
+    expect(budget.admit(eventFingerprint(event))).toBe(true)
+  })
+})
+
+describe('workerSentryOptions', () => {
+  it('without SENTRY_DSN the SDK is off and the Worker bypasses it', () => {
+    expect(sentryEnabled({})).toBe(false)
+    expect(sentryEnabled({ SENTRY_DSN: '  ' })).toBe(false)
+    const options = workerSentryOptions({}, 'mp-api')
+    expect(options.enabled).toBe(false)
+    expect(options.dsn).toBeUndefined()
+  })
+
+  it('with SENTRY_DSN: no personal data, the ceiling and the tags of the Worker', () => {
+    const errors = new SendBudget(1, () => 0)
+    const logs = new SendBudget(1, () => 0)
+    const options = workerSentryOptions({ SENTRY_DSN: 'https://key@ingest.invalid/1', SENTRY_TRACES_SAMPLE_RATE: '0.5' }, 'mp-rooms', { errors, logs })
+    expect(options.enabled).toBe(true)
+    expect(options.tracesSampleRate).toBe(MAX_TRACES_SAMPLE_RATE)
+    expect(options.dataCollection).toMatchObject({ userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false })
+    const hint = {}
+    const first = options.beforeSend?.({ type: undefined, message: `seat ${UUID}`, user: { id: UUID } }, hint) as unknown as Record<string, unknown>
+    expectClean(first)
+    expect(first.tags).toEqual({ surface: 'worker', worker: 'mp-rooms' })
+    expect(options.beforeSend?.({ type: undefined, message: 'another' }, hint)).toBeNull()
+    expect(options.beforeSendLog?.({ level: 'info', message: 'x', attributes: {} } as never)).toBeNull()
+  })
+})
+
+describe('Pages Functions', () => {
+  afterEach(() => { vi.unstubAllGlobals() })
+
+  it('reads the envelope endpoint from the DSN, and refuses what is not one', () => {
+    expect(envelopeTarget('https://key@ingest.invalid/42')?.url).toBe('https://ingest.invalid/api/42/envelope/')
+    expect(envelopeTarget('https://key@ingest.invalid/prefix/42')?.url).toBe('https://ingest.invalid/prefix/api/42/envelope/')
+    expect(envelopeTarget('https://ingest.invalid/42')).toBeNull()
+    expect(envelopeTarget('not a url')).toBeNull()
+  })
+
+  it('sends nothing without SENTRY_DSN', () => {
+    const send = vi.fn<typeof fetch>()
+    expect(reportPagesError(new Error('boom'), { request: new Request('https://38zero.com.br/') }, send)).toBe(false)
+    expect(reportPagesError(new Error('boom'), { request: new Request('https://38zero.com.br/'), env: {} }, send)).toBe(false)
+    expect(send).not.toHaveBeenCalled()
+  })
+
+  it('sends one scrubbed event tagged pages-function, in the background', async () => {
+    const send = vi.fn<typeof fetch>(async () => new Response('{}'))
+    const waits: Promise<unknown>[] = []
+    const request = new Request(`https://38zero.com.br/s/WSA2345?ticket=${TICKET}`, { headers: { authorization: `Bearer ${JWT}`, cookie: 'sb=super-secret' } })
+    const sent = reportPagesError(new Error(`no room WSA2345 for ${EMAIL}`), { request, env: { SENTRY_DSN: 'https://key@ingest.invalid/42' }, waitUntil: (promise) => waits.push(promise) }, send, new SendBudget(30))
+    expect(sent).toBe(true)
+    await Promise.all(waits)
+    expect(send).toHaveBeenCalledTimes(1)
+    const [url, init] = send.mock.calls[0] ?? []
+    expect(url).toBe('https://ingest.invalid/api/42/envelope/')
+    const body = String(init?.body)
+    expectClean(body)
+    expect(body).toContain('"surface":"pages-function"')
+    expect(body).toContain('https://38zero.com.br/s/[redacted]')
+  })
+
+  it('the middleware rethrows the error, and answers with the same CSP with or without the DSN', async () => {
+    const send = vi.fn<typeof fetch>(async () => new Response('{}'))
+    vi.stubGlobal('fetch', send)
+    const failing = { request: new Request('https://38zero.com.br/'), env: { SENTRY_DSN: 'https://key@ingest.invalid/42' }, next: async () => { throw new Error('upstream') }, waitUntil: () => undefined }
+    await expect(onMiddleware(failing as never)).rejects.toThrow('upstream')
+    expect(send).toHaveBeenCalledTimes(1)
+
+    const passing = (env: object) => onMiddleware({ request: new Request('https://38zero.com.br/assets/app.js'), env, next: async () => new Response('x', { headers: { 'content-type': 'text/javascript' } }) } as never)
+    const withDsn = await passing({ SENTRY_DSN: 'https://key@ingest.invalid/42' })
+    const without = await passing({})
+    expect(withDsn.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
+    expect(without.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
+    expect([...withDsn.headers]).toEqual([...without.headers])
+    expect(send).toHaveBeenCalledTimes(1)
+  })
+})

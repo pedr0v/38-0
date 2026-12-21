@@ -2213,3 +2213,82 @@ describe('admin trial recovery', () => {
     expect(db.attempt('payment:pay_trial')).toMatchObject({ status })
   })
 })
+
+describe('checkout selection model', () => {
+  const start = Date.parse('2027-01-01T15:00:00Z')
+  const refusal = 'billing-trial-payer-used'
+  const steps = ['open', 'refuse', 'read'] as const
+  type Step = typeof steps[number]
+
+  function schedules(left: readonly Step[]): Step[][] {
+    if (!left.length) return [[]]
+    return left.flatMap(step => schedules(left.filter(other => other !== step)).map(rest => [step, ...rest]))
+  }
+
+  it.each(schedules(steps).map(order => ({ order })))('selects the latest checkout for $order', async ({ order }) => {
+    quiet()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(start)
+    const db = memoryDb()
+    const provider = asaasFake()
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    expect((await openCheckout(db, { plan: 'card', trial: true })).status).toBe(200)
+    const history = ['chk_1']
+    const refused = new Set<string>()
+    const trace: Step[] = []
+    for (const step of [...order, 'read', 'read'] as const) {
+      trace.push(step)
+      vi.setSystemTime(start + trace.length * MINUTE)
+      if (step === 'open') {
+        expect((await openCheckout(db, { plan: 'card' })).status).toBe(200)
+        history.push('chk_2')
+      } else if (step === 'refuse') {
+        refused.add('chk_1')
+        db.tables.billing_attempts.push({
+          provider: 'asaas', attempt_key: 'trial:sub_old', status: 'ignored', event_type: 'TRIAL_REFUSED',
+          user_id: userId, checkout_id: 'chk_1', error: refusal, context: { removed: true },
+        })
+      } else {
+        const active = history[history.length - 1]
+        const response = await reconcile(db)
+        const body = await response.json()
+        const label = `checkout trace ${trace.join(' -> ')}`
+        expect(response.status, label).toBe(200)
+        if (refused.has(active)) expect(body, label).toEqual({ paid: false, trial: { state: 'refused', reason: refusal } })
+        else {
+          expect(body, label).toMatchObject({ paid: false, reason: 'not-paid-yet' })
+          expect(body, label).not.toHaveProperty('trial')
+        }
+        expect(db.attempt(`checkout:${active}`), label).toMatchObject({ user_id: userId, status: 'started', checkout_id: active })
+        expect(db.rpcCalls('grant_asaas_payment'), label).toEqual([])
+      }
+    }
+  })
+
+  it.each(['webhook', 'reconcile', 'both'] as const)('keeps the approved payment after late creation with %s first', async first => {
+    quiet()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(start)
+    const db = memoryDb()
+    const provider = asaasFake()
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    expect((await openCheckout(db, { plan: 'card' })).status).toBe(200)
+    const payment = provider.payCheckout('chk_1', 'sub_current', 'pay_current')
+    const confirm = async () => expect(await (await webhook(db, 'PAYMENT_CONFIRMED', payment)).text()).toBe('ok')
+    const read = async () => expect(await (await reconcile(db)).json()).toEqual({ paid: true })
+    const approved = () => expect(db.attempt('payment:pay_current')).toMatchObject({
+      user_id: userId, checkout_id: 'chk_1', status: 'approved', payment_id: 'pay_current',
+    })
+    if (first === 'both') await Promise.all([confirm(), read()])
+    else await (first === 'webhook' ? confirm() : read())
+    approved()
+    vi.setSystemTime(start + HOUR)
+    for (const replay of [first === 'webhook' ? read : confirm, read]) {
+      expect((await webhook(db, 'PAYMENT_CREATED', { ...payment, status: 'PENDING' })).status).toBe(200)
+      approved()
+      await replay()
+      approved()
+    }
+    expect(db.rpcCalls('grant_asaas_payment').map(call => call?.p_event_type)).toEqual(expect.arrayContaining(['PAYMENT_CONFIRMED', 'RECONCILE']))
+  })
+})

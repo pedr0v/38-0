@@ -1,0 +1,516 @@
+{
+  "log": [
+    {
+      "name": "01-open",
+      "focus": "FECHAR",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "02-0-Tab",
+      "focus": "COPA DO MUNDO CLÁSSICA\nAs sele",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "02-1-Tab",
+      "focus": "COPA DO MUNDO 2026\nAs 48 seleç",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "02-2-Shift+Tab",
+      "focus": "COPA DO MUNDO CLÁSSICA\nAs sele",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "02-3-Shift+Tab",
+      "focus": "FECHAR",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "02-4-Shift+Tab",
+      "focus": "ROLAR O SORTEIO →",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "02-5-Tab",
+      "focus": "FECHAR",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "03-return",
+      "focus": "Copa do Mundo Clássica\n4-3-3 ·",
+      "inside": false,
+      "dialogs": 0,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "04-draft",
+      "focus": "FECHAR",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ],
+        "document": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "05-draft-return",
+      "focus": "Draft livre (treino)\nmonte qua",
+      "inside": false,
+      "dialogs": 0,
+      "menu": false,
+      "events": {
+        "window": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ],
+        "document": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "nested-1",
+      "focus": "DETALHES",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "nested-2",
+      "focus": "OK",
+      "inside": true,
+      "dialogs": 2,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "nested-3",
+      "focus": "DETALHES",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "nested-4",
+      "focus": "QA · #217\nDIÁLOGOFOLHACAMPOFIG",
+      "inside": false,
+      "dialogs": 0,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "sheet-1",
+      "focus": "DETALHES",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "sheet-2",
+      "focus": "OK",
+      "inside": true,
+      "dialogs": 2,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "sheet-3",
+      "focus": "DETALHES",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "sheet-4",
+      "focus": "QA · #217\nDIÁLOGOFOLHACAMPOFIG",
+      "inside": false,
+      "dialogs": 0,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "pitch-1",
+      "focus": "DETALHES",
+      "inside": false,
+      "dialogs": 0,
+      "selected": "true",
+      "menu": false,
+      "events": {
+        "window": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ],
+        "document": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "pitch-2",
+      "focus": "OK",
+      "inside": true,
+      "dialogs": 1,
+      "selected": "true",
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "pitch-3",
+      "focus": "DETALHES",
+      "inside": false,
+      "dialogs": 0,
+      "selected": "true",
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "pitch-4",
+      "focus": "DETALHES",
+      "inside": false,
+      "dialogs": 0,
+      "selected": "false",
+      "menu": false,
+      "events": {
+        "window": [
+          [
+            "Escape",
+            false
+          ]
+        ],
+        "document": [
+          [
+            "Escape",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sticker-1",
+      "focus": "DETALHES",
+      "inside": false,
+      "dialogs": 0,
+      "menu": true,
+      "events": {
+        "window": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ],
+        "document": [
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ],
+          [
+            "Tab",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "sticker-2",
+      "focus": "OK",
+      "inside": true,
+      "dialogs": 1,
+      "menu": true,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "sticker-3",
+      "focus": "DETALHES",
+      "inside": false,
+      "dialogs": 0,
+      "menu": true,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "sticker-4",
+      "focus": "DETALHES",
+      "inside": false,
+      "dialogs": 0,
+      "menu": false,
+      "events": {
+        "window": [
+          [
+            "Escape",
+            false
+          ]
+        ],
+        "document": [
+          [
+            "Escape",
+            false
+          ]
+        ]
+      }
+    },
+    {
+      "name": "club-list",
+      "focus": "INPUT",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "club-escape",
+      "focus": "INPUT",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    },
+    {
+      "name": "club-retained",
+      "focus": "INPUT",
+      "inside": true,
+      "dialogs": 1,
+      "menu": false,
+      "events": {
+        "window": [],
+        "document": []
+      }
+    }
+  ],
+  "errors": []
+}

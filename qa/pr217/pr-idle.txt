@@ -1,0 +1,3 @@
+Multiplayer · offline connection fixture · controlled clock · getIdleState() before and after each key
+QA217 Tab { idle: true, idleForMs: 180273 } { idle: false, idleForMs: 0 }
+QA217 Escape { idle: true, idleForMs: 180000 } { idle: false, idleForMs: 0 }

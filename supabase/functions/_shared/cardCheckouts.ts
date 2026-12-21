@@ -49,10 +49,8 @@ function text(value: unknown): string | undefined {
 }
 
 /**
- * The card checkouts of the account that can still be paid: opened in the last 65 minutes, still
- * `started`, and with no approved payment on record. The webhook writes the payment of a hosted
- * checkout on its own row and leaves the checkout's row as it was, so the row alone does not say
- * whether it was paid.
+ * The webhook can grant access even if the checkout update fails.
+ * Check the payment record before treating a recent checkout as unpaid.
  */
 export async function openCardCheckouts(db: BillingDbClient, userId: string, now = Date.now()): Promise<OpenPromoCharge[]> {
   const { data, error } = await db.from('billing_attempts')

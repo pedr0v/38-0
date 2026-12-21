@@ -43,6 +43,7 @@ function grantAttemptKey(grant: AdminPaymentGrant): string | null {
 function isPaymentRecord(attempt: AdminPaymentAttempt): boolean {
   const id = attempt.attemptKey ?? ''
   const event = attempt.eventType ?? ''
+  if (event === 'CHECKOUT_PAYMENT_ALIAS') return false
   if (/^(subscription|customer|refund|dispute):/.test(id)) return false
   if (event.startsWith('customer.subscription.') || event.startsWith('refund.') || event.startsWith('charge.dispute.')) return false
   if (attempt.provider === 'woovi' && /^(attempt|event):/.test(id)) return false

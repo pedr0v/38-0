@@ -35,6 +35,10 @@ export const flagMetadata = {
     description: 'Career mode at boot',
     owner: '@lider-38nil', removeBy: '2027-02-28',
   },
+  admin_checkout_health: {
+    description: 'Checkout completions by payment method over the last 48 hours',
+    owner: '@lider-38nil', removeBy: '2027-01-31',
+  },
   match_3d: {
     description: '3D match broadcast on the website',
     owner: '@lider-38nil', removeBy: '2027-02-28',

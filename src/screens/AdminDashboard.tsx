@@ -25,6 +25,7 @@ import {
   type MemberTableSortDirection,
   type MemberTableSortKey,
 } from '../admin'
+import { remoteFlag } from '../remoteFlags'
 import { useAuth } from '../authContext'
 import { L } from '../i18n'
 import { MembershipBadge } from '../components/MembershipBadge'
@@ -303,6 +304,25 @@ function chartTickIndexes(length: number): Set<number> {
   const ticks = new Set<number>([0, length - 1])
   for (let index = 1; index < 6; index++) ticks.add(Math.round(index * (length - 1) / 6))
   return ticks
+}
+
+function CheckoutHealth({ rows }: { rows: NonNullable<ExtendedAnalytics['checkoutHealth']> }) {
+  const stalled = methodOrder.filter((method) => rows[method].alert)
+  return (
+    <section aria-labelledby="admin-checkout-title">
+      <h3 id="admin-checkout-title">Checkouts nas últimas 48 h</h3>
+      <p className="admin-estimate-footnote">Cada checkout aberto nesse período conta como concluído quando o pagamento é aprovado ou o teste grátis começa.</p>
+      {stalled.length > 0 && (
+        <p className="admin-alert" role="alert">Nenhum checkout concluído em {stalled.map((method) => methodLabels[method]).join(', ')}.</p>
+      )}
+      <AnalyticsStats>
+        {methodOrder.map((method) => (
+          <AnalyticsStat key={method} label={methodLabels[method]} value={`${rows[method].completed} de ${rows[method].opened}`}
+            detail="concluídos / abertos" />
+        ))}
+      </AnalyticsStats>
+    </section>
+  )
 }
 
 function PaymentsChart({ rows }: { rows: AdminDailyPayment[] }) {
@@ -1418,6 +1438,8 @@ export function AdminDashboard({ onHome, onSignIn }: Props) {
                 <AnalyticsStat label="Loja" value={analytics.headline.activeByMethod.store} detail="ativos" />
                 <AnalyticsStat label="Método não identificado" value={analytics.headline.activeByMethod.unknown} detail="incluídos no total de ativos" />
               </AnalyticsStats>
+
+              {analytics.checkoutHealth && remoteFlag('admin_checkout_health') && <CheckoutHealth rows={analytics.checkoutHealth} />}
 
               <div className="admin-analytics-filters" aria-label="Filtros da seção de membros">
                 <fieldset>

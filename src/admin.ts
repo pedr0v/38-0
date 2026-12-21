@@ -191,6 +191,7 @@ export interface AdminMembersAnalytics {
   }
   entriesPerDay: AdminDailyEntry[]
   paymentsPerDay?: AdminDailyPayment[]
+  checkoutHealth?: Record<AdminPaymentMethod, { opened: number; completed: number; alert: boolean }>
   renewalProjection: AdminRenewalProjectionDay[]
   filteredMembers: AdminMember[]
 }

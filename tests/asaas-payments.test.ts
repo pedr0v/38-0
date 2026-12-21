@@ -11,7 +11,7 @@ function database(attemptPlan = 'card') {
   const upsert = vi.fn(async () => ({ error: null }))
   const query = { eq: () => query, order: () => query, limit: () => query, maybeSingle: async () => ({ data: { plan: attemptPlan }, error: null }) }
   const rpc = vi.fn<(name: string, args?: object) => Promise<{ data: boolean; error: null }>>(async () => ({ data: true, error: null }))
-  return { db: { from: () => ({ select: () => query, upsert }), rpc } as never, upsert, rpc }
+  return { db: { from: () => ({ select: () => query, update: () => query, upsert }), rpc } as never, upsert, rpc }
 }
 
 describe('Asaas payment identity and dates', () => {

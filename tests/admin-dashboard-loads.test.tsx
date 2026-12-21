@@ -92,3 +92,34 @@ it('loads the bans once when their tab opens', async () => {
   await settle()
   expect(listChatModerationLog).toHaveBeenCalledTimes(1)
 })
+
+it('shows 48-hour counts and names the stalled method only with the flag on', async () => {
+  const flags = await import('../src/remoteFlags')
+  const flag = vi.spyOn(flags, 'remoteFlag').mockReturnValue(false)
+  const data = dashboardData()
+  const empty = { opened: 0, completed: 0, alert: false }
+  data.analytics = {
+    version: 2, timeZone: 'America/Sao_Paulo', successStatuses: ['approved'],
+    filters: { filterBy: 'payment', dateFrom: '2026-09-01', dateTo: '2026-09-15' },
+    headline: { activeMembers: 0, newThisWeek: 0, expiringIn7Days: 0, activeByMethod: { card: 0, pix: 0, store: 0, unknown: 0 } },
+    entriesPerDay: [], renewalProjection: [], filteredMembers: [],
+    checkoutHealth: { card: { opened: 5, completed: 0, alert: true }, pix: { opened: 7, completed: 3, alert: false },
+      store: empty, unknown: empty },
+  }
+  try {
+    mockLists()
+    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data })
+    const view = render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    await screen.findByText('Membros ativos')
+    expect(screen.queryByText('Checkouts nas últimas 48 h')).toBeNull()
+    flag.mockImplementation((key) => key === 'admin_checkout_health')
+    view.rerender(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    expect(screen.getByText('Checkouts nas últimas 48 h')).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('Cartão')
+    expect(screen.getByRole('alert').textContent).not.toContain('PIX')
+    expect(screen.getByText('0 de 5')).toBeTruthy()
+    expect(screen.getByText('3 de 7')).toBeTruthy()
+  } finally {
+    flag.mockRestore()
+  }
+})

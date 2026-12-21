@@ -41,6 +41,7 @@ import {
   type DeletedPaymentHistory,
 } from '../_shared/adminMembers.ts'
 import { asaasAttemptStatus, stripeAttemptStatus } from '../_shared/billingAudit.ts'
+import { checkoutHealth } from '../_shared/adminCheckoutHealth.ts'
 import { adminCheckoutAttempts } from '../_shared/adminPayments.ts'
 import { membershipOf } from '../_shared/membership.ts'
 
@@ -1493,10 +1494,11 @@ Deno.serve(async (req) => {
     const paymentsPerDay = bucketPaymentsBySaoPauloDay(financialPayments, filters.from, filters.to)
     const renewalProjection = buildRenewalProjection(members, successfulPayments, now, 30)
     const filteredMembers = filterAnalyticsMembers(members, filters.filterBy, filters.from, filters.to)
+    const checkouts = adminCheckoutAttempts(firstPartyAttemptList, successfulPayments)
     const business = buildAdminBusinessMetrics(
       members,
       firstPartyPayments,
-      adminCheckoutAttempts(firstPartyAttemptList, successfulPayments),
+      checkouts,
       ctaEvents.map((event) => ({ createdAt: iso(event.created_at) })),
       now,
       deletedPayments,
@@ -1541,6 +1543,7 @@ Deno.serve(async (req) => {
         headline: analyticsHeadline,
         entriesPerDay,
         paymentsPerDay,
+        checkoutHealth: checkoutHealth(checkouts, firstPartyAttemptList, now),
         renewalProjection,
         filteredMembers,
         business,

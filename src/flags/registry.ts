@@ -18,6 +18,7 @@ export const flagRegistry = {
   daily_retry_offer_v2: { defaultOn: false, surface: 'any', release: 'navigation' },
   mp_room_do: { defaultOn: false, surface: 'any', release: 'navigation' },
   career_mode: { defaultOn: false, surface: 'any', release: 'boot' },
+  admin_checkout_health: { defaultOn: false, surface: 'web', release: 'navigation' },
   match_3d: { defaultOn: false, surface: 'web', release: 'navigation' },
 } as const satisfies Record<string, FlagDefinition>
 

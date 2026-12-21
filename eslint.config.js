@@ -134,11 +134,11 @@ export const RUNTIME_BRIDGES = [
     to: ['src/data/catalogAdmission.ts'],
     because: 'The release gates of the catalog revisions: one table decides the revision of a new solo campaign (App.tsx) and of a new private room (createRoom).',
   },
-  {
-    from: ['src/profanity.ts', 'src/nameFilter.ts', 'src/clubIdentity.ts'],
-    to: [`${SHARED}/profanity.ts`, `${SHARED}/nameFilter.ts`, `${SHARED}/clubIdentity.ts`],
+  ...['profanity', 'nameFilter', 'clubIdentity'].map(name => ({
+    from: [`src/${name}.ts`],
+    to: [`${SHARED}/${name}.ts`],
     because: 'Re-exports for the app of the name filters and the club identity rules that profile-name and multiplayer-room enforce, so a form refuses what the server refuses.',
-  },
+  })),
   {
     from: ['src/components/WooviPixCheckout.tsx'],
     to: [`${SHARED}/payerName.ts`],
@@ -153,9 +153,14 @@ export const RUNTIME_BRIDGES = [
     because: 'Room rules that the lobby and the results screen read from the module multiplayer-room runs: the Daily room schedule, the rank and record of a finished room, and who hosts or lists private rooms.',
   },
   {
-    from: ['functions/_document-head.ts', 'functions/_share-document.ts'],
-    to: ['src/i18n.ts', 'src/profanity.ts'],
-    because: 'The share previews: src/shareMeta.ts and src/roomShareMeta.ts already load these two in the Pages Functions, and the document reads the same language and masks a name the same way.',
+    from: ['functions/_document-head.ts'],
+    to: ['src/i18n.ts'],
+    because: 'The share previews: src/shareMeta.ts already loads src/i18n.ts in the Pages Functions, and the document head reads the same language type.',
+  },
+  {
+    from: ['functions/_share-document.ts'],
+    to: ['src/profanity.ts'],
+    because: 'The share previews: src/roomShareMeta.ts already loads src/profanity.ts in the Pages Functions, and the document masks a name the same way.',
   },
   {
     from: ['workers/**'],
@@ -171,9 +176,14 @@ export const RUNTIME_BRIDGES = [
     from: ['workers/**'],
     to: [
       `${SHARED}/multiplayerResultRows.ts`, `${SHARED}/rowValues.ts`, `${SHARED}/multiplayerHeadToHead.ts`,
-      `${SHARED}/mpSettlement/compute.ts`, `${SHARED}/mpSettlement/writer.ts`, `${SHARED}/mpScoring/index.ts`,
+      `${SHARED}/mpSettlement/compute.ts`, `${SHARED}/mpScoring/index.ts`,
     ],
     because: 'The settlement of a finished room: one code path reads the room row and writes its results, frozen scores and standings, whichever runtime finishes the room (mpSettlement/compute.ts).',
+  },
+  {
+    from: ['roomSettlement', 'roomChat', 'roomEffects', 'roomGifts', 'roomNameReset'].map(name => `workers/mp-api/src/${name}.ts`),
+    to: [`${SHARED}/mpSettlement/writer.ts`],
+    because: 'The writes of a finished room: these five files of the Workers API settle, chat, gift and reset names through the writer that multiplayer-room uses (mpSettlement/writer.ts).',
   },
   {
     from: ['workers/**'],

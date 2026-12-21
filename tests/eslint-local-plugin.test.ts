@@ -4,7 +4,7 @@ import { ESLint, Linter, RuleTester, type Rule } from 'eslint'
 import tseslint from 'typescript-eslint'
 import { describe, expect, it } from 'vitest'
 import local from '../eslint-rules/local-plugin.mjs'
-import { FOCUS_TRAP_FILE, RUNTIME_BRIDGES, RUNTIME_ZONES } from '../eslint.config.js'
+import { createConfig, FOCUS_TRAP_FILE, RUNTIME_BRIDGES, RUNTIME_ZONES } from '../eslint.config.js'
 
 // A busy machine can take seconds to load the parser, so each case gets 30 s.
 const CASE_TIMEOUT_MS = 30_000
@@ -250,14 +250,27 @@ describe('eslint.config.js', () => {
       const [result] = await eslint.lintText(source, { filePath })
       return result.messages.filter(({ ruleId, message }) => ruleId === 'no-restricted-syntax' && message.includes(FOCUS_TRAP_FILE))
     }
+    // One shape per source, each side of a comparison on its own, so no selector hides behind another.
     const handlers = [
       "export const f = (e: KeyboardEvent) => e.key === 'Tab'\n",
       "export const f = (event: KeyboardEvent) => { if (event.key !== 'Tab') return }\n",
       "export const f = (key: string) => 'Tab' == key\n",
+      "export const f = (e: KeyboardEvent) => e['key'] === 'Tab'\n",
       'export const f = (e: KeyboardEvent) => e.code === `Tab`\n',
+      'export const f = (e: KeyboardEvent) => `Tab` === e.key\n',
       "export const f = (e: KeyboardEvent) => { switch (e.key) { case 'Tab': return 1 } }\n",
-      'export const f = (e: KeyboardEvent) => e.keyCode === 9 || 9 === e.which\n',
+      'export const f = (e: KeyboardEvent) => e.keyCode === 9\n',
+      'export const f = (e: KeyboardEvent) => 9 === e.keyCode\n',
+      'export const f = (e: KeyboardEvent) => e.which == 9\n',
+      'export const f = (e: KeyboardEvent) => 9 !== e.which\n',
+      "export const f = (e: KeyboardEvent) => e['keyCode'] === 9\n",
+      "export const f = (e: KeyboardEvent) => 9 === e['which']\n",
       "export const f = (e: KeyboardEvent) => ['Escape', 'Tab'].includes(e.key)\n",
+      "export const f = (e: KeyboardEvent) => ['Tab'].includes(e['code'])\n",
+      "export const f = (key: string) => ['Tab'].includes(key)\n",
+      "const keys = new Set(['Escape', 'Tab'])\nexport const f = (e: KeyboardEvent) => keys.has(e.key)\n",
+      "const onKey = { Tab: () => 1 }\nexport const f = (e: KeyboardEvent) => onKey[e.key as 'Tab']?.()\n",
+      "const onKey: Record<string, () => number> = { 'Tab': () => 1 }\nexport const f = (e: KeyboardEvent) => onKey[e.key]?.()\n",
     ]
     for (const source of handlers) {
       expect(await trapHits(source, 'src/components/probe.tsx'), source).not.toHaveLength(0)
@@ -266,6 +279,13 @@ describe('eslint.config.js', () => {
       "export const f = (e: KeyboardEvent) => e.key === 'Escape'\n",
       "export const label = 'Tab'\n",
       'export const f = (e: KeyboardEvent) => e.keyCode === 13\n',
+      "export const f = (e: KeyboardEvent) => e['keyCode'] === 13\n",
+      'export const f = (e: { size: number }) => e.size === 9\n',
+      'export const f = (k: string, n: number) => `Tab${n}` === k\n',
+      "export const f = (kind: string) => ['Tab', 'Panel'].includes(kind)\n",
+      "export const f = (e: KeyboardEvent) => ['Escape'].includes(e.key)\n",
+      "export const kinds = new Set(['Panel'])\n",
+      'export const f = ({ Tab }: { Tab: number }) => Tab\n',
     ]
     for (const source of others) {
       expect(await trapHits(source, 'src/components/probe.tsx'), source).toHaveLength(0)
@@ -277,6 +297,18 @@ describe('eslint.config.js', () => {
     // The hook keeps the flag rules of src/, and tests fire Tab as they need.
     expect(await ruleIds("export const f = (x: string) => remoteFlag(x)\n", FOCUS_TRAP_FILE)).toContain('no-restricted-syntax')
     expect(await trapHits(handlers[0], 'tests/probe.test.ts')).toHaveLength(0)
+  })
+
+  it('keeps the Tab rule on the flag metadata file while it reports an expired flag', async () => {
+    // A date past every removal date turns on the block that reports expired flags in metadata.ts.
+    const expired = new ESLint({
+      overrideConfigFile: true,
+      overrideConfig: [...createConfig('2099-12-31'), tseslint.configs.disableTypeChecked],
+    })
+    const [result] = await expired.lintText("export const f = (e: KeyboardEvent) => e.key === 'Tab'\n", { filePath: 'src/flags/metadata.ts' })
+    const messages = result.messages.filter(({ ruleId }) => ruleId === 'no-restricted-syntax').map(({ message }) => message)
+    expect(messages.some(message => message.includes('expired on'))).toBe(true)
+    expect(messages.some(message => message.includes(FOCUS_TRAP_FILE))).toBe(true)
   })
 
   it('names files that exist in every allow entry, each with its reason', () => {

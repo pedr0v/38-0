@@ -1,0 +1,25 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "br": "webkit",
+ "sc": "skipTyped",
+ "before": {
+  "active": "INPUT",
+  "list": false
+ },
+ "btnDisabled": false,
+ "at": {
+  "x": 852,
+  "y": 522
+ },
+ "modalOpen": true,
+ "list": true,
+ "events": "mousedown:BUTTON.link-btn@INPUT. focusin:INPUT. mouseup:LI.club-picker-option@INPUT. click:DIV.choice-box@INPUT.",
+ "profileWrites": 0,
+ "fnCalls": [
+  "league_invites_list",
+  "league_invites_list",
+  "friend_presence_heartbeat"
+ ],
+ "errors": []
+}

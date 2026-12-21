@@ -1,0 +1,27 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "br": "chromium",
+ "sc": "skipTyped",
+ "before": {
+  "active": "INPUT",
+  "list": false
+ },
+ "btnDisabled": false,
+ "at": {
+  "x": 852,
+  "y": 522
+ },
+ "modalOpen": false,
+ "list": false,
+ "events": "mousedown:BUTTON.link-btn@INPUT. focusin:BUTTON.link-btn mouseup:BUTTON.link-btn@BUTTON.link-btn click:BUTTON.link-btn@BUTTON.link-btn",
+ "profileWrites": 1,
+ "fnCalls": [
+  "league_invites_list",
+  "league_invites_list",
+  "friend_presence_heartbeat",
+  "set_favorite_club",
+  "claim_account_notice"
+ ],
+ "errors": []
+}

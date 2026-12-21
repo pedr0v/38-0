@@ -1,0 +1,36 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "br": "chromium",
+ "sc": "skipOpen",
+ "cover": {
+  "list": [
+   483,
+   526
+  ],
+  "skip": [
+   513,
+   531
+  ],
+  "hitAtSkip": "LI.club-picker-option"
+ },
+ "before": {
+  "active": "INPUT",
+  "list": true
+ },
+ "btnDisabled": false,
+ "at": {
+  "x": 852,
+  "y": 522
+ },
+ "modalOpen": true,
+ "list": false,
+ "events": "mousedown:P.favorite-club-lead@INPUT. mouseup:P.favorite-club-lead@INPUT. click:P.favorite-club-lead@INPUT. mousedown:LI.club-picker-option@INPUT. mouseup:LI.club-picker-option@INPUT. click:LI.club-picker-option@INPUT.",
+ "profileWrites": 0,
+ "fnCalls": [
+  "league_invites_list",
+  "league_invites_list",
+  "friend_presence_heartbeat"
+ ],
+ "errors": []
+}

@@ -356,13 +356,18 @@ describe('native app configuration', () => {
     expect(deletion).toContain('This does not cancel active subscriptions with payment providers')
     expect(account).not.toContain('Apple/Google/Stripe/Asaas/AbacatePay')
     expect(deletion).not.toContain('Apple/Google/Stripe/Asaas/AbacatePay')
-    // The shared OverlaySheet owns the focus trap, Escape and the focus return of the drawer.
+    // The shared OverlaySheet holds the drawer in the shared focus trap, which owns Tab, Escape and
+    // the focus return to the opener.
     const sheet = read('src/components/OverlaySheet.tsx')
+    const trap = read('src/components/useDialogFocusTrap.ts')
     expect(account).toContain("import { OverlaySheet } from './OverlaySheet'")
-    expect(sheet).toContain('const FOCUSABLE = [')
-    expect(sheet).toContain('opener.focus({ preventScroll: true })')
-    expect(sheet).toContain("event.key === 'Escape'")
-    expect(sheet).toContain("event.key !== 'Tab'")
+    expect(sheet).toContain("import { useDialogFocusTrap } from './useDialogFocusTrap'")
+    expect(sheet).toContain('useDialogFocusTrap(panelRef, {')
+    expect(sheet).toContain('onEscape: () => closeRef.current(),')
+    expect(trap).toContain('const FOCUSABLE = [')
+    expect(trap).toContain('previous.focus({ preventScroll: true })')
+    expect(trap).toContain("event.key === 'Escape'")
+    expect(trap).toContain("event.key !== 'Tab'")
     expect(account).toContain('className="account-msg" role="status" aria-live="polite"')
     expect(css).toContain('.native-offline-banner')
     expect(css).toContain('top: var(--safe-top)')
@@ -656,7 +661,8 @@ describe('native app configuration', () => {
     expect(account).toContain('{legalPage && <AccountLegalPanel page={legalPage} onClose={() => setLegalPage(null)} />}')
     expect(legal).toContain('className={`account-legal-frame')
     // The legal document frame stays reachable by Tab inside the drawer.
-    expect(read('src/components/OverlaySheet.tsx')).toContain("'iframe'")
+    expect(read('src/components/OverlaySheet.tsx')).toContain("import { useDialogFocusTrap } from './useDialogFocusTrap'")
+    expect(read('src/components/useDialogFocusTrap.ts')).toContain("'iframe'")
     expect(legal).toContain('autoFocus')
     expect(legal).toContain('src={page.href} title={page.title} tabIndex={0}')
     expect(read('src/components/AccountModal.css')).toContain('.account-drawer .account-legal-panel')

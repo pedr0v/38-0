@@ -1,0 +1,60 @@
+{
+  "trace": [
+    {
+      "id": "untyped-skip",
+      "modal": false,
+      "field": false,
+      "focus": "BODY",
+      "list": false,
+      "heard": []
+    },
+    {
+      "id": "on-skip",
+      "modal": true,
+      "field": false,
+      "focus": "BUTTON",
+      "value": "Fla",
+      "list": false,
+      "heard": []
+    },
+    {
+      "id": "type-after-title",
+      "modal": true,
+      "field": false,
+      "focus": "DIV",
+      "value": "Fla",
+      "list": false,
+      "heard": []
+    },
+    {
+      "id": "backdrop",
+      "modal": true,
+      "field": true,
+      "focus": "INPUT",
+      "value": "Flam",
+      "list": true,
+      "heard": []
+    },
+    {
+      "id": "escape-and-tab",
+      "modal": true,
+      "field": true,
+      "focus": "INPUT",
+      "value": "Flam",
+      "list": true,
+      "heard": [
+        "document:Escape",
+        "window:Escape",
+        "document:Tab",
+        "window:Tab"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "p_club_id": null
+    }
+  ],
+  "errors": [],
+  "unhandled": []
+}

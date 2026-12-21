@@ -1,0 +1,221 @@
+{
+ "side": "main",
+ "shell": "mobile",
+ "br": "chromium",
+ "runs": [
+  {
+   "sc": "stack",
+   "steps": [
+    {
+     "tag": "lower-open",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-title-press",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-tab5",
+     "seq": [
+      "BUTTON#qa-lower-a@lower",
+      "BUTTON#qa-layer-opener@lower",
+      "BUTTON#qa-lower-close@lower",
+      "INPUT#qa-lower-input@lower",
+      "BUTTON#qa-lower-a@lower"
+     ]
+    },
+    {
+     "tag": "layer-open",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "top-tab5",
+     "seq": [
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top"
+     ]
+    },
+    {
+     "tag": "top-stab5",
+     "seq": [
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top"
+     ]
+    },
+    {
+     "tag": "top-text-press",
+     "active": "DIV",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "top-tab-after-text",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "layer-escape",
+     "active": "BUTTON#qa-layer-opener",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-text-press-after-layer",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-escape",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": false,
+     "lowerTabindex": "no-node"
+    }
+   ]
+  },
+  {
+   "sc": "held",
+   "steps": [
+    {
+     "tag": "lower-open",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-title-press",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-tab5",
+     "seq": [
+      "BUTTON#qa-lower-a@lower",
+      "BUTTON#qa-layer-opener@lower",
+      "BUTTON#qa-lower-close@lower",
+      "INPUT#qa-lower-input@lower",
+      "BUTTON#qa-lower-a@lower"
+     ]
+    },
+    {
+     "tag": "layer-open",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": null
+    },
+    {
+     "tag": "top-tab5",
+     "seq": [
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top"
+     ]
+    },
+    {
+     "tag": "top-stab5",
+     "seq": [
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top"
+     ]
+    },
+    {
+     "tag": "top-text-press",
+     "active": "DIV",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": null
+    },
+    {
+     "tag": "top-tab-after-text",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": null
+    },
+    {
+     "tag": "layer-escape",
+     "active": "BUTTON#qa-layer-opener",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-text-press-after-layer",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-escape",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": false,
+     "lowerTabindex": "no-node"
+    }
+   ]
+  }
+ ],
+ "log": [
+  "layer-close"
+ ],
+ "errors": [
+  {
+   "t": 0.1,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52604/ <--[HTTP]--> 127.0.0.1:52604/ (server)\n  (browser) 127.0.0.1:52604/ <--[WebSocket (failing)]--> 127.0.0.1:52604/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 7.71,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52604/ <--[HTTP]--> 127.0.0.1:52604/ (server)\n  (browser) 127.0.0.1:52604/ <--[WebSocket (failing)]--> 127.0.0.1:52604/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  }
+ ],
+ "unhandled": []
+}

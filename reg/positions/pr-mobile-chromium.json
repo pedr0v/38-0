@@ -1,0 +1,90 @@
+{
+ "side": "pr",
+ "shell": "mobile",
+ "br": "chromium",
+ "callupOpen": 1,
+ "opener": "73ZAGHassan Tambaktitocar ⤿Zag",
+ "choiceOpened": {
+  "el": "button.btn.mini|ZAG 1",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "tab6": [
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1"
+ ],
+ "stab6": [
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1"
+ ],
+ "afterText": {
+  "el": "div.choice-box|Hassan Tambakti joga onde?ZA",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "tabAfterText": {
+  "el": "button.btn.mini|ZAG 1",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "panels": [
+  {
+   "cls": "callup-box",
+   "tabindex": "-1"
+  },
+  {
+   "cls": "choice-box",
+   "tabindex": "-1"
+  }
+ ],
+ "afterEscape": {
+  "el": "button.sticker.flipped|73ZAGHassan Tambakti✓ Escala",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "inCallup": true,
+  "opener": true,
+  "choice": 0,
+  "callup": 1
+ },
+ "callupTab": [
+  "button.sticker|72ZAGAbdulelah Al-Amritocar  [CALLUP]",
+  "button.sticker|71LD/ZAGJehad Thikritocar ⤿L [CALLUP]",
+  "button.sticker|70ZAGAli Lajamitocar ⤿Zaguei [CALLUP]",
+  "button.sticker|70ZAG/LDAli Majrashitocar ⤿D [CALLUP]"
+ ],
+ "focusLog": "in:BUTTON.sticker in:BUTTON.btn in:BUTTON.sticker in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:DIV.choice-box in:BUTTON.btn in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker",
+ "errors": [],
+ "unhandled": []
+}

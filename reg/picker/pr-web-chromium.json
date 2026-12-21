@@ -1,0 +1,258 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "runs": [
+  {
+   "sc": "mirror",
+   "steps": [
+    {
+     "tag": "loaded",
+     "active": "BUTTON#qa-inside|Dentro",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": true,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc2",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "none",
+   "steps": [
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": []
+    }
+   ]
+  },
+  {
+   "sc": "late",
+   "steps": [
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "layer-up",
+     "active": "BUTTON#qa-inside|Dentro",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc2",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "inside",
+   "steps": [
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "esc2",
+     "active": "BODY",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "outer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "inside-layer",
+   "steps": [
+    {
+     "tag": "loaded",
+     "active": "BUTTON#qa-inside|Dentro",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": true,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": true,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc2",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": true,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc3",
+     "active": "BODY",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close",
+      "outer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "mirror",
+   "steps": [
+    {
+     "tag": "picked",
+     "active": "INPUT#_r_0_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": false,
+     "log": [
+      "change:flamengo"
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "t": 0.15,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52605/ <--[HTTP]--> 127.0.0.1:52605/ (server)\n  (browser) 127.0.0.1:52605/ <--[WebSocket (failing)]--> 127.0.0.1:52605/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 2.53,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52605/ <--[HTTP]--> 127.0.0.1:52605/ (server)\n  (browser) 127.0.0.1:52605/ <--[WebSocket (failing)]--> 127.0.0.1:52605/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 4.37,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52605/ <--[HTTP]--> 127.0.0.1:52605/ (server)\n  (browser) 127.0.0.1:52605/ <--[WebSocket (failing)]--> 127.0.0.1:52605/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 7.92,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52605/ <--[HTTP]--> 127.0.0.1:52605/ (server)\n  (browser) 127.0.0.1:52605/ <--[WebSocket (failing)]--> 127.0.0.1:52605/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 10.58,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52605/ <--[HTTP]--> 127.0.0.1:52605/ (server)\n  (browser) 127.0.0.1:52605/ <--[WebSocket (failing)]--> 127.0.0.1:52605/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 13.83,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:52605/ <--[HTTP]--> 127.0.0.1:52605/ (server)\n  (browser) 127.0.0.1:52605/ <--[WebSocket (failing)]--> 127.0.0.1:52605/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  }
+ ]
+}

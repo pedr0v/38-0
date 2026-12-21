@@ -1,0 +1,90 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "br": "webkit",
+ "callupOpen": 1,
+ "opener": "73ZAGHassan Tambaktitocar ⤿Zag",
+ "choiceOpened": {
+  "el": "button.btn.mini|ZAG 1",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "tab6": [
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 1"
+ ],
+ "stab6": [
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 2"
+ ],
+ "afterText": {
+  "el": "div.choice-box|Hassan Tambakti joga onde?ZA",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "tabAfterText": {
+  "el": "button.btn.mini|ZAG 1",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "panels": [
+  {
+   "cls": "callup-box",
+   "tabindex": "-1"
+  },
+  {
+   "cls": "choice-box",
+   "tabindex": "-1"
+  }
+ ],
+ "afterEscape": {
+  "el": "button.sticker|73ZAGHassan Tambaktitocar ⤿Z",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "inCallup": true,
+  "opener": true,
+  "choice": 0,
+  "callup": 1
+ },
+ "callupTab": [
+  "button.btn.red|Sortear outro elenco (4) [CALLUP]",
+  "button.btn.red|Sortear outro elenco (4) [CALLUP]",
+  "button.btn.red|Sortear outro elenco (4) [CALLUP]",
+  "button.btn.red|Sortear outro elenco (4) [CALLUP]"
+ ],
+ "focusLog": "in:BUTTON.sticker in:BUTTON.btn in:BUTTON.sticker in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:DIV.choice-box in:SUMMARY. in:BUTTON.btn in:BUTTON.sticker in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY. in:BUTTON.btn in:SUMMARY.",
+ "errors": [],
+ "unhandled": []
+}

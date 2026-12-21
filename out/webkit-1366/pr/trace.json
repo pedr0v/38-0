@@ -1,0 +1,1075 @@
+{
+  "side": "pr",
+  "shell": "web",
+  "br": "webkit",
+  "steps": [
+    {
+      "id": "label-open",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Fla",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "mousedown",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "click",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "click",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "escape",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [],
+      "calls": []
+    },
+    {
+      "id": "label-closed",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "mousedown",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "click",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "click",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "escape-twice",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [],
+      "calls": []
+    },
+    {
+      "id": "Tab1",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Tab2",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Tab3",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Tab4",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Tab5",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Tab6",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Shift+Tab1",
+      "modal": true,
+      "inside": true,
+      "focus": "BUTTON.link-btn favorite-club-skip",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "focusin",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Shift+Tab2",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Shift+Tab3",
+      "modal": true,
+      "inside": true,
+      "focus": "BUTTON.link-btn favorite-club-skip",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "focusin",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Shift+Tab4",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Shift+Tab5",
+      "modal": true,
+      "inside": true,
+      "focus": "BUTTON.link-btn favorite-club-skip",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "focusin",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "Shift+Tab6",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "text-m",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Fla",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "mouseup",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "click",
+          "P",
+          "favorite-club-lead",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "typed-m",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": true,
+      "skipHit": false,
+      "events": [],
+      "calls": []
+    },
+    {
+      "id": "text-e",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "H4",
+          "",
+          true
+        ],
+        [
+          "mouseup",
+          "H4",
+          "",
+          true
+        ],
+        [
+          "click",
+          "H4",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "typed-e",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flame",
+      "list": true,
+      "skipHit": false,
+      "events": [],
+      "calls": []
+    },
+    {
+      "id": "text-n",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flame",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "P",
+          "favorite-club-kicker",
+          true
+        ],
+        [
+          "mouseup",
+          "P",
+          "favorite-club-kicker",
+          true
+        ],
+        [
+          "click",
+          "P",
+          "favorite-club-kicker",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "typed-n",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flamen",
+      "list": true,
+      "skipHit": false,
+      "events": [],
+      "calls": []
+    },
+    {
+      "id": "text-g",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flamen",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "P",
+          "favorite-club-note",
+          true
+        ],
+        [
+          "mouseup",
+          "P",
+          "favorite-club-note",
+          true
+        ],
+        [
+          "click",
+          "P",
+          "favorite-club-note",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "typed-g",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flameng",
+      "list": true,
+      "skipHit": false,
+      "events": [],
+      "calls": []
+    },
+    {
+      "id": "from-skip",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flamengo",
+      "list": true,
+      "skipHit": false,
+      "events": [
+        [
+          "focusin",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "mousedown",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "mouseup",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "click",
+          "P",
+          "favorite-club-lead",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "dragend-gesture",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "dragstart",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "dragend",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "dragend-return",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "dragend-without-mouseup",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "INPUT",
+          "",
+          false
+        ],
+        [
+          "dragend",
+          "INPUT",
+          "",
+          false
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "contextmenu-gesture",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "contextmenu",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "mouseup",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "contextmenu-return",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "contextmenu-without-mouseup",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flam",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "INPUT",
+          "",
+          false
+        ],
+        [
+          "contextmenu",
+          "INPUT",
+          "",
+          false
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "skip-match-before",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Fla",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "mouseup",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "click",
+          "P",
+          "favorite-club-lead",
+          true
+        ]
+      ],
+      "calls": []
+    },
+    {
+      "id": "skip-match-after",
+      "modal": false,
+      "inside": false,
+      "focus": "BODY.",
+      "list": false,
+      "skipHit": false,
+      "events": [
+        [
+          "mousedown",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "click",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ]
+      ],
+      "calls": [
+        {
+          "p_club_id": null
+        }
+      ]
+    },
+    {
+      "id": "skip-empty-before",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "zzz",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "mouseup",
+          "P",
+          "favorite-club-lead",
+          true
+        ],
+        [
+          "click",
+          "P",
+          "favorite-club-lead",
+          true
+        ]
+      ],
+      "calls": [
+        {
+          "p_club_id": null
+        }
+      ]
+    },
+    {
+      "id": "skip-empty-after",
+      "modal": false,
+      "inside": false,
+      "focus": "BODY.",
+      "list": false,
+      "skipHit": false,
+      "events": [
+        [
+          "mousedown",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "click",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ]
+      ],
+      "calls": [
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        }
+      ]
+    },
+    {
+      "id": "skip-after-escape-before",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Fla",
+      "list": false,
+      "skipHit": true,
+      "events": [],
+      "calls": [
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        }
+      ]
+    },
+    {
+      "id": "skip-after-escape-after",
+      "modal": false,
+      "inside": false,
+      "focus": "BODY.",
+      "list": false,
+      "skipHit": false,
+      "events": [
+        [
+          "mousedown",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ],
+        [
+          "click",
+          "BUTTON",
+          "link-btn favorite-club-skip",
+          true
+        ]
+      ],
+      "calls": [
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        }
+      ]
+    },
+    {
+      "id": "choose-before",
+      "modal": true,
+      "inside": true,
+      "focus": "INPUT.",
+      "value": "Flamengo",
+      "list": false,
+      "skipHit": true,
+      "events": [
+        [
+          "mousedown",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "click",
+          "SPAN",
+          "",
+          true
+        ],
+        [
+          "click",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "focusin",
+          "INPUT",
+          "",
+          true
+        ],
+        [
+          "mousedown",
+          "LI",
+          "club-picker-option is-active",
+          true
+        ],
+        [
+          "mouseup",
+          "LI",
+          "club-picker-option is-active",
+          true
+        ],
+        [
+          "click",
+          "LI",
+          "club-picker-option is-active",
+          true
+        ]
+      ],
+      "calls": [
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        }
+      ]
+    },
+    {
+      "id": "choose-after",
+      "modal": false,
+      "inside": false,
+      "focus": "BODY.",
+      "list": false,
+      "skipHit": false,
+      "events": [
+        [
+          "mousedown",
+          "BUTTON",
+          "btn green favorite-club-choose",
+          true
+        ],
+        [
+          "focusin",
+          "DIV",
+          "choice-box favorite-club-box",
+          true
+        ],
+        [
+          "mouseup",
+          "BUTTON",
+          "btn green favorite-club-choose",
+          true
+        ],
+        [
+          "click",
+          "BUTTON",
+          "btn green favorite-club-choose",
+          true
+        ]
+      ],
+      "calls": [
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": null
+        },
+        {
+          "p_club_id": "flamengo"
+        }
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "p_club_id": null
+    },
+    {
+      "p_club_id": null
+    },
+    {
+      "p_club_id": null
+    },
+    {
+      "p_club_id": "flamengo"
+    }
+  ],
+  "errors": [],
+  "unhandled": []
+}

@@ -1,0 +1,74 @@
+{
+ "side": "pr",
+ "shell": "mobile",
+ "who": "visitor",
+ "br": "webkit",
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "opened": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "afterTitle": {
+    "el": "section.new-game-sheet.home-config-sheet|Ficha da campanha",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "afterMore": {
+    "el": "section.new-game-sheet.home-config-sheet|Ficha da campanha",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "moreOpen": true,
+   "inputDisabled": true,
+   "tabindexOpen": "-1",
+   "afterEscape": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "tabindex": null
+   },
+   "tabindexAfterClose": "no-node",
+   "afterFechar": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "tabindex": null
+   },
+   "heard": [
+    "document:Escape",
+    "window:Escape"
+   ],
+   "focusLog": "in:BUTTON.h1a-solo-card in:BUTTON.close-paper in:SECTION.new-game-sheet in:BUTTON.h1a-solo-card in:SECTION.h1a-solo in:BUTTON.h1a-solo-card in:BUTTON.close-paper in:SECTION.new-game-sheet in:BUTTON.h1a-solo-card"
+  }
+ ],
+ "errors": [],
+ "blocked": 1,
+ "unhandled": []
+}

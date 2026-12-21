@@ -62,13 +62,20 @@ const flagReads = [
 export const FOCUS_TRAP_FILE = 'src/components/useDialogFocusTrap.ts'
 const TAB = '"Tab"'
 const keyComparison = 'BinaryExpression[operator=/^[!=]==?$/]'
+const keyCode = '/^(keyCode|which)$/'
+// e.key, e['key'], e.code or a parameter named key: a list holding 'Tab' that is checked against
+// anything else ('Tab' as the name of a panel) is not a key read.
+const keyRead = '/^(key|code)$/'
 const tabOutsideFocusTrap = {
   selector: [
     `${keyComparison}:matches([left.value=${TAB}], [right.value=${TAB}])`,
-    `${keyComparison}:matches([left.quasis.0.value.cooked=${TAB}], [right.quasis.0.value.cooked=${TAB}])`,
-    `${keyComparison}:matches([left.property.name=/^(keyCode|which)$/][right.value=9], [right.property.name=/^(keyCode|which)$/][left.value=9])`,
+    // Only a template that is the whole word: `Tab${n}` names something else.
+    `${keyComparison}:matches([left.quasis.0.value.cooked=${TAB}][left.expressions.length=0], [right.quasis.0.value.cooked=${TAB}][right.expressions.length=0])`,
+    `${keyComparison}:matches([left.property.name=${keyCode}][right.value=9], [left.property.value=${keyCode}][right.value=9], [right.property.name=${keyCode}][left.value=9], [right.property.value=${keyCode}][left.value=9])`,
     `SwitchCase[test.value=${TAB}]`,
-    `CallExpression[callee.property.name="includes"] > MemberExpression.callee > ArrayExpression.object > Literal[value=${TAB}]`,
+    `CallExpression[callee.property.name="includes"]:matches([arguments.0.property.name=${keyRead}], [arguments.0.property.value=${keyRead}], [arguments.0.name=${keyRead}]) > MemberExpression.callee > ArrayExpression.object > Literal[value=${TAB}]`,
+    `NewExpression[callee.name="Set"] > ArrayExpression > Literal[value=${TAB}]`,
+    `ObjectExpression > Property:matches([key.name="Tab"], [key.value=${TAB}])`,
   ].join(', '),
   message: `Tab in a dialog, sheet or popover belongs to useDialogFocusTrap (${FOCUS_TRAP_FILE}). Call useDialogFocusTrap(panelRef, { open, onEscape, initialFocus, returnFocus, stepBack, afterTab }) with the options this panel needs instead of reading the Tab key here; if no option fits, add one to the hook.`,
 }

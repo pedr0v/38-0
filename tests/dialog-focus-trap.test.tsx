@@ -931,6 +931,19 @@ describe('a press on text inside the top dialog', () => {
     expect(document.activeElement).toBe(field)
     expect(within(dialog).queryByRole('listbox')).toBeNull()
   })
+
+  it('keeps the club list closed on a press on the text while a press on the label is unfinished', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+
+    pressTextLikeABrowser(within(dialog).getByText('Time do coração'))
+    pressTextLikeABrowser(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
 })
 
 describe('the club list of the club picker', () => {

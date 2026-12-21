@@ -252,7 +252,8 @@ export function useSlotSwap({ targetsFor, onSwap, enabled = true }: SlotSwapOpti
   useEffect(() => {
     if (!tapSelected) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') cancel()
+      // A dialog over the pitch closes on the same Escape and marks it handled.
+      if (event.key === 'Escape' && !event.defaultPrevented) cancel()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)

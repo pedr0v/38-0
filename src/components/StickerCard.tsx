@@ -40,7 +40,8 @@ export function StickerCard({ player, hidden, disabled, onClick, onSuggestOveral
       if (!shellRef.current?.contains(event.target as Node)) setMenuOpen(false)
     }
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      // A dialog over the album closes on the same Escape and marks it handled.
+      if (event.key === 'Escape' && !event.defaultPrevented) setMenuOpen(false)
     }
     document.addEventListener('pointerdown', closeOutside)
     document.addEventListener('keydown', closeOnEscape)

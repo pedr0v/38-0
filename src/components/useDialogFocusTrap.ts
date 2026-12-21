@@ -153,16 +153,17 @@ export function useDialogFocusTrap(
     }
 
     let tabMoved: number | undefined
+    // The key goes on to the window and the document after the trap: their listeners count it as
+    // activity (the idle seat of a room, the broadcast clock, the section spy). A layer's Escape is
+    // marked handled (preventDefault), and no other layer or listener acts on a handled Escape.
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         if (!escapeRef.current || event.defaultPrevented) return
         event.preventDefault()
-        event.stopPropagation()
         escapeRef.current()
         return
       }
       if (event.key !== 'Tab') return
-      event.stopPropagation()
       if (trapTab(panel, event.shiftKey, stepBackRef.current)) event.preventDefault()
       if (afterTabRef.current) {
         window.clearTimeout(tabMoved)
@@ -177,7 +178,7 @@ export function useDialogFocusTrap(
     }
     // A key from inside the panel is handled after the content's own handlers (React's sit on the
     // root, or on the body for a portal), so a picker that closes its own list on Escape keeps the
-    // dialog open. Stopped on the body, it never reaches the document's listeners.
+    // dialog open.
     const onPanelKey = (event: KeyboardEvent) => {
       if (topDialogId() === id && inside(event) && !inForeignModal(event)) handleKey(event)
     }

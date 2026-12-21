@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { StrictMode, useRef, useState } from 'react'
+import { StrictMode, useRef, useState, type ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown> }))
@@ -869,6 +869,72 @@ describe('a press on text inside the top dialog', () => {
     const dialog = screen.getByRole('dialog')
     expect(fireEvent.mouseDown(within(dialog).getByRole('button', { name: 'Passar' }))).toBe(true)
     expect(fireEvent.mouseDown(within(dialog).getByText('Time do coração'))).toBe(true)
+  })
+})
+
+describe('what the trap leaves on the panel and the page', () => {
+  function Panel({ open = true, enabled = true, tabIndex, afterTab }: { open?: boolean; enabled?: boolean; tabIndex?: number; afterTab?: () => void }) {
+    const ref = useRef<HTMLDivElement>(null)
+    useDialogFocusTrap(ref, { open, enabled, afterTab })
+    return (
+      <div ref={ref} role="dialog" aria-modal="true" aria-label="Painel" tabIndex={tabIndex}>
+        <button type="button">Fechar</button>
+        <input aria-label="Nome" />
+        <button type="button">Começar</button>
+      </div>
+    )
+  }
+  const tabindex = () => screen.getByRole('dialog', { name: 'Painel' }).getAttribute('tabindex')
+
+  it('takes back the tabindex it gave a panel while a layer holds the panel behind it', () => {
+    const view = render(<Panel />)
+    expect(tabindex()).toBe('-1')
+    view.rerender(<Panel enabled={false} />)
+    expect(tabindex()).toBeNull()
+    view.rerender(<Panel />)
+    expect(tabindex()).toBe('-1')
+    view.rerender(<Panel open={false} />)
+    expect(tabindex()).toBeNull()
+  })
+
+  it.each([0, -1])('keeps a tabindex of %i the panel has of its own, held behind and closed', (own) => {
+    const view = render(<Panel tabIndex={own} />)
+    expect(tabindex()).toBe(String(own))
+    view.rerender(<Panel tabIndex={own} enabled={false} />)
+    expect(tabindex()).toBe(String(own))
+    view.rerender(<Panel tabIndex={own} />)
+    expect(tabindex()).toBe(String(own))
+    view.rerender(<Panel tabIndex={own} open={false} />)
+    expect(tabindex()).toBe(String(own))
+  })
+
+  it.each([
+    ['', (node: ReactNode) => node],
+    [' under StrictMode', (node: ReactNode) => <StrictMode>{node}</StrictMode>],
+  ])('removes every focusin listener it adds once the dialog closes%s', (_mode, wrap) => {
+    const add = vi.spyOn(document, 'addEventListener')
+    const remove = vi.spyOn(document, 'removeEventListener')
+    const focusIn = (spy: typeof add) =>
+      spy.mock.calls.filter(([type, , capture]) => type === 'focusin' && capture === true).map(([, listener]) => listener)
+    const view = render(wrap(<Panel />))
+    expect(focusIn(add).length).toBeGreaterThan(0)
+    view.rerender(wrap(<Panel open={false} />))
+    expect(focusIn(remove)).toEqual(focusIn(add))
+    view.rerender(wrap(<Panel />))
+    view.unmount()
+    expect(focusIn(remove)).toEqual(focusIn(add))
+  })
+
+  it('drops the check of a Tab still in flight when the dialog unmounts', async () => {
+    const afterTab = vi.fn()
+    const view = render(<Panel afterTab={afterTab} />)
+    const name = screen.getByRole('textbox', { name: 'Nome' })
+    name.focus()
+    // Not an end of the panel: the browser moves this one, and the trap checks where it landed.
+    expect(fireEvent.keyDown(name, { key: 'Tab' })).toBe(true)
+    view.unmount()
+    await nextTick()
+    expect(afterTab).not.toHaveBeenCalled()
   })
 })
 

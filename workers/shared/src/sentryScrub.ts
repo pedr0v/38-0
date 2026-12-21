@@ -9,7 +9,7 @@
 export const REDACTED = '[redacted]'
 
 /** Default share of traced requests in the Workers: the rooms see a lot of traffic. */
-export const DEFAULT_TRACES_SAMPLE_RATE = 0.02
+const DEFAULT_TRACES_SAMPLE_RATE = 0.02
 /** Hard ceiling of the traced share, whatever SENTRY_TRACES_SAMPLE_RATE says. */
 export const MAX_TRACES_SAMPLE_RATE = 0.1
 
@@ -18,7 +18,7 @@ export const ERRORS_PER_MINUTE = 30
 /** Log lines one isolate sends per minute at most. */
 export const LOGS_PER_MINUTE = 60
 /** Within this window an event of the same fingerprint is sent once. */
-export const DEDUPE_WINDOW_MS = 60_000
+const DEDUPE_WINDOW_MS = 60_000
 
 /** The traced share: SENTRY_TRACES_SAMPLE_RATE when it is a number, clamped to [0, MAX]. */
 export function tracesSampleRate(value: string | undefined, fallback = DEFAULT_TRACES_SAMPLE_RATE): number {
@@ -67,7 +67,7 @@ const SECRET_KEY = /authori[sz]ation|cookie|token|ticket|secret|passw|email|e-ma
 const MAX_DEPTH = 6
 
 /** A deep copy of `value` with every string scrubbed and every secret key redacted. */
-export function scrubValue(value: unknown, depth = 0): unknown {
+function scrubValue(value: unknown, depth = 0): unknown {
   if (typeof value === 'string') return scrubText(value)
   if (value == null || typeof value !== 'object') return value
   if (depth >= MAX_DEPTH) return REDACTED
@@ -80,7 +80,7 @@ export function scrubValue(value: unknown, depth = 0): unknown {
 }
 
 /** The URL with its query, fragment and ids taken out. */
-export function scrubUrl(url: string): string {
+function scrubUrl(url: string): string {
   const cut = url.split(/[?#]/, 1)[0] ?? ''
   return scrubText(cut)
 }

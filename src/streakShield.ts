@@ -12,7 +12,7 @@ import type { AuthValue } from './authContext'
 import { trackEvent } from './analytics'
 import { TROPHY_ROOM_SYNCED, trophyRoomSynced } from './cloud'
 import { challengeDayFromNumber, challengeDayIndex, challengeNumber } from './engine/daily'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { advanceStreak, coverStreakDay, loadDailyStreak, normalizeStreakShields, writeDailyStreak, type DailyStreak } from './persistence'
 import { RECORDS_CHANGED } from './records'
 
@@ -102,7 +102,8 @@ async function requestShield(userId: string, missedDay: number, before: DailyStr
     // The RPC acts on whoever the client is signed in as: never spend another account's shield.
     const { data: auth } = await supabase.auth.getSession()
     if (auth.session?.user?.id !== userId) return 'skipped'
-    const { data, error } = await supabase.rpc('daily_streak_shield_use', { p_missed_day: missedDay })
+    const reply: RpcAnswer = await supabase.rpc('daily_streak_shield_use', { p_missed_day: missedDay })
+    const { data, error } = reply
     if (error) {
       console.warn('[streak-shield] request failed:', error.code ?? error.message)
       return 'failed'
@@ -215,7 +216,8 @@ export async function fetchStreakShields(userId: string): Promise<StreakShieldSt
     if (!supabase) return null
     const { data: auth } = await supabase.auth.getSession()
     if (auth.session?.user?.id !== userId) return null
-    const { data, error } = await supabase.rpc('daily_streak_shields_mine')
+    const reply: RpcAnswer = await supabase.rpc('daily_streak_shields_mine')
+    const { data, error } = reply
     if (error || !data || typeof data !== 'object') return null
     const row = data as Record<string, unknown>
     if (row.ok !== true || typeof row.week_free !== 'boolean') return null

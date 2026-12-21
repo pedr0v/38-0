@@ -14,41 +14,8 @@
       "count": 2
     }
   },
-  "src/admin.ts": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/analytics.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  },
-  "src/analyticsOptOutSync.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  },
-  "src/annualSwitchOffer.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/campaignNotice.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  },
   "src/career/appActions.ts": {
     "local/import-boundary": {
-      "count": 1
-    }
-  },
-  "src/careerBootstrap.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
     }
   },
@@ -62,11 +29,6 @@
       "count": 1
     }
   },
-  "src/clubProfile.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
   "src/components/WooviPixCheckout.tsx": {
     "local/import-boundary": {
       "count": 1
@@ -78,19 +40,8 @@
     }
   },
   "src/data/squads.ts": {
-    "@typescript-eslint/only-throw-error": {
-      "count": 1
-    },
     "local/import-boundary": {
       "count": 1
-    }
-  },
-  "src/discord.ts": {
-    "@typescript-eslint/no-unsafe-argument": {
-      "count": 1
-    },
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
     }
   },
   "src/engine/positionCatalog.ts": {
@@ -98,43 +49,13 @@
       "count": 1
     }
   },
-  "src/friends.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
   "src/gameFlow.ts": {
     "local/import-boundary": {
       "count": 1
     }
   },
-  "src/memberTrial.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/memberTrialStatus.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/membershipGifts.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/membershipManage.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 3
-    }
-  },
   "src/multiplayer.ts": {
     "local/import-boundary": {
-      "count": 2
-    }
-  },
-  "src/multiplayerAchievements.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
       "count": 2
     }
   },
@@ -149,23 +70,12 @@
     }
   },
   "src/multiplayerClient.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    },
     "local/import-boundary": {
       "count": 1
     }
   },
   "src/multiplayerDaily.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    },
     "local/import-boundary": {
-      "count": 1
-    }
-  },
-  "src/multiplayerPass.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
     }
   },
@@ -174,23 +84,8 @@
       "count": 2
     }
   },
-  "src/multiplayerSeries.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  },
   "src/nameFilter.ts": {
     "local/import-boundary": {
-      "count": 1
-    }
-  },
-  "src/patronGift.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/patronSeasonFrames.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
       "count": 1
     }
   },
@@ -204,26 +99,6 @@
       "count": 1
     }
   },
-  "src/publicMemberCount.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 1
-    }
-  },
-  "src/pushNotifications.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 3
-    }
-  },
-  "src/referrals.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/screens/AdminDashboard.tsx": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
   "src/screens/Multiplayer.tsx": {
     "local/import-boundary": {
       "count": 2
@@ -232,16 +107,6 @@
   "src/screens/Season.tsx": {
     "local/import-boundary": {
       "count": 1
-    }
-  },
-  "src/share.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
-    }
-  },
-  "src/streakShield.ts": {
-    "@typescript-eslint/no-unsafe-assignment": {
-      "count": 2
     }
   },
   "supabase/functions/multiplayer-room/index.ts": {

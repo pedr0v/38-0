@@ -1,5 +1,5 @@
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import type { MembershipTier } from './membershipTiers'
 
 export interface MembershipGift {
@@ -96,7 +96,8 @@ function toGift(row: unknown): MembershipGift | null {
 export async function fetchMyGifts(): Promise<MembershipGift[]> {
   const supabase = await getSupabase()
   if (!supabase) return []
-  const { data, error } = await supabase.rpc('membership_my_gifts')
+  const reply: RpcAnswer = await supabase.rpc('membership_my_gifts')
+  const { data, error } = reply
   if (error || !Array.isArray(data)) return []
   return data.map(toGift).filter((gift): gift is MembershipGift => !!gift)
 }
@@ -104,6 +105,7 @@ export async function fetchMyGifts(): Promise<MembershipGift[]> {
 export async function markGiftSeen(id: string): Promise<boolean> {
   const supabase = await getSupabase()
   if (!supabase) return false
-  const { data, error } = await supabase.rpc('membership_gift_mark_seen', { p_id: id })
+  const reply: RpcAnswer = await supabase.rpc('membership_gift_mark_seen', { p_id: id })
+  const { data, error } = reply
   return !error && data === true
 }

@@ -1,4 +1,4 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
+import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js'
 import { backendFetch } from '../backendStatus'
 
 // Both values are public/anon by design — Row Level Security (see supabase/migrations) is what
@@ -13,7 +13,7 @@ const anon = import.meta.env.VITE_SUPABASE_ANON_KEY
  */
 export interface RpcAnswer {
   data: unknown
-  error: { message: string } | null
+  error: PostgrestError | null
 }
 
 /**

@@ -8,7 +8,7 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 import { clearPendingMembershipPurchase, hasPendingMembershipPurchase, trackPosthogEvent } from './analytics'
 import { useAuth, type AuthValue } from './authContext'
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { atNoonBrasilia, brasiliaDay } from './memberTrialDates'
 import { DAY_MS } from './planExpiry'
 import { errorName } from '../supabase/functions/_shared/errorLabel'
@@ -54,7 +54,7 @@ const isoOrNull = (value: unknown): string | null =>
 
 /** The status as the server sent it, or null when it is not a trial (no row, or a shape we cannot read). */
 export function parseMemberTrialStatus(data: unknown): MemberTrialStatus | null {
-  const row = Array.isArray(data) ? data[0] : data
+  const row: unknown = Array.isArray(data) ? data[0] : data
   if (typeof row !== 'object' || row === null) return null
   const entry = row as Record<string, unknown>
   const startedAt = isoOrNull(entry.startedAt)
@@ -78,7 +78,8 @@ export function parseMemberTrialStatus(data: unknown): MemberTrialStatus | null 
 export async function fetchMemberTrialStatus(): Promise<MemberTrialStatus | null> {
   const supabase = await getSupabase()
   if (!supabase) throw new Error('cloud-disabled')
-  const { data, error } = await supabase.rpc('membership_trial_status')
+  const reply: RpcAnswer = await supabase.rpc('membership_trial_status')
+  const { data, error } = reply
   if (error) throw error
   return parseMemberTrialStatus(data)
 }

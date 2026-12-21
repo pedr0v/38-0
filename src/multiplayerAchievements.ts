@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { highestMilestoneAwards, MILESTONE_FAMILIES, parseMilestoneFrame, type MilestoneFamily } from './milestoneFrames'
 import { multiplayerPassLevelMedal, shapeMultiplayerMedal, type MultiplayerMedalAward } from './multiplayerMedals'
 
@@ -30,7 +30,8 @@ export async function fetchMultiplayerAchievements(roomId?: string): Promise<Mul
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('multiplayer_achievements', roomId ? { p_room_id: roomId } : {})
+    const reply: RpcAnswer = await supabase.rpc('multiplayer_achievements', roomId ? { p_room_id: roomId } : {})
+    const { data, error } = reply
     const payload = record(data)
     if (error || !payload) return null
     const season = payload.season_number
@@ -72,7 +73,8 @@ export async function equipAchievementFrame(awardId: string): Promise<EquipAchie
   try {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
-    const { data, error } = await supabase.rpc('multiplayer_equip_achievement_frame', { p_award_id: awardId })
+    const reply: RpcAnswer = await supabase.rpc('multiplayer_equip_achievement_frame', { p_award_id: awardId })
+    const { data, error } = reply
     if (error) return { ok: false, error: error.message.includes('multiplayer-frame-medal-not-owned') ? 'medal-not-owned' : error.message }
     const frameKey = record(data)?.equipped_frame_key
     return typeof frameKey === 'string' && frameKey ? { ok: true, frameKey } : { ok: false, error: 'frame-not-applied' }

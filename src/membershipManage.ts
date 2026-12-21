@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer, type RpcAnswer } from './lib/supabase'
 import type {
   MembershipDowngradeResult,
   SubscriptionGift,
@@ -82,7 +82,8 @@ export function toSubscriptionStatus(value: unknown): SubscriptionStatus | null 
 export async function fetchSubscriptionStatus(): Promise<SubscriptionStatus | null> {
   const supabase = await getSupabase()
   if (!supabase) return null
-  const { data, error } = await supabase.rpc('membership_subscription_status')
+  const reply: RpcAnswer = await supabase.rpc('membership_subscription_status')
+  const { data, error } = reply
   if (error) return null
   return toSubscriptionStatus(data)
 }
@@ -90,7 +91,8 @@ export async function fetchSubscriptionStatus(): Promise<SubscriptionStatus | nu
 async function manage(body: Row): Promise<MembershipDowngradeResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.functions.invoke('membership-manage', { body })
+  const reply: InvokeAnswer = await supabase.functions.invoke('membership-manage', { body })
+  const { data, error } = reply
   if (error) {
     const detail = await (error as { context?: { json?: () => Promise<unknown> } }).context?.json?.()
       .catch(() => null)

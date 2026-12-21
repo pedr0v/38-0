@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 
 const shown = new Set<string>()
 const claims = new Map<string, Promise<boolean>>()
@@ -48,7 +48,8 @@ export function claimCampaignNotice(campaign: string, userId: string | null, rpc
       if (keepNoFor > 0 && campaignNoticeSaidNo(campaign, userId, keepNoFor, Date.now())) return false
       const client = await getSupabase()
       if (!client) return false
-      const { data, error } = await client.rpc(rpc, { p_campaign: campaign })
+      const reply: RpcAnswer = await client.rpc(rpc, { p_campaign: campaign })
+      const { data, error } = reply
       if (error) { console.warn(`[${campaign}] notice claim failed`, error); return false }
       if (data === false && keepNoFor > 0) {
         try { localStorage.setItem(noKey(key), String(Date.now())) } catch { /* the next visit asks again */ }

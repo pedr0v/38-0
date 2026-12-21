@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { analyticsOptedOut } from './posthog'
 import { scopedStorageKey } from './storageScope'
 
@@ -45,7 +45,8 @@ async function writeAccountOptOut(userId: string, optOut: boolean): Promise<bool
     if (!supabase) return false
     const { data: auth } = await supabase.auth.getSession()
     if (auth.session?.user?.id !== userId) return false
-    const { data, error } = await supabase.rpc('set_analytics_opt_out', { p_opt_out: optOut })
+    const reply: RpcAnswer = await supabase.rpc('set_analytics_opt_out', { p_opt_out: optOut })
+    const { data, error } = reply
     if (error) {
       console.warn('[analytics] opt-out sync failed:', error.code ?? 'unknown')
       return false

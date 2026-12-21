@@ -29,3 +29,16 @@ it('warns only when five or more checkouts of one method have no completion', ()
   rows[0].status = 'approved'
   expect(checkoutHealth(rows, [], now).card).toEqual({ opened: 5, completed: 1, alert: false })
 })
+
+it('matches completions and deduplicates checkouts within the same account', () => {
+  const rows = ['a', 'b', 'c', 'd', 'e'].map(opened)
+  const payment = { ...opened('a'), attemptKey: 'payment:p', status: 'approved' }
+  const other = { ...payment, userId: 'two' }
+  expect(checkoutHealth(adminCheckoutAttempts(rows, [other]), rows, now).card)
+    .toEqual({ opened: 5, completed: 0, alert: true })
+  expect(checkoutHealth(adminCheckoutAttempts(rows, [payment]), rows, now).card)
+    .toEqual({ opened: 5, completed: 1, alert: false })
+  const both = [...rows, { ...opened('a'), userId: 'two' }]
+  expect(checkoutHealth(adminCheckoutAttempts(both, [other]), both, now).card)
+    .toEqual({ opened: 6, completed: 1, alert: false })
+})

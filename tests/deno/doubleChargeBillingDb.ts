@@ -30,6 +30,7 @@
 // Only HTTP is replaced: PostgREST by a small adapter over the same database connection, and the
 // Asaas and Woovi APIs by an in-memory fake. Everything runs inside one transaction that is rolled
 // back at the end.
+import { repairCheckouts } from '../../scripts/repair-asaas-checkouts.mjs'
 import { assert, assertEquals } from 'jsr:@std/assert@1'
 import { connectSettlementSql } from '../../supabase/functions/_shared/mpSettlement/postgres.ts'
 import { applyAsaasPayment } from '../../supabase/functions/_shared/asaasPayments.ts'
@@ -480,10 +481,40 @@ Deno.test({
           await openCard('chk_dc_open_2', 'card-annual')
           assertEquals(await openKeys(), ['checkout:chk_dc_open_2'])
           assertEquals(await otherOpenCardCheckout(db, { userId: USERS.openCheckout, own: 'checkout:chk_dc_open_2' }), null)
+          const reminder = async () => (await tx.unsafe(`select attempt_key from public.email_automation_candidate_state
+            where user_id = $1::uuid and campaign = 'checkout-abandoned-v1'`, [USERS.openCheckout]))[0]?.attempt_key
+          assertEquals(await reminder(), 'checkout:chk_dc_open_2')
           providers.subscription('sub_dc_open_new', { pay_dc_open_1: 'CONFIRMED' }, { value: 90, cycle: 'YEARLY' })
-          assert(await applyAsaasPayment(db, cardPaid('pay_dc_open_1', 90, 'sub_dc_open_new', 'chk_dc_open_2'), {
+          const deliver = () => applyAsaasPayment(db, cardPaid('pay_dc_open_1', 90, 'sub_dc_open_new', 'chk_dc_open_2'), {
             userId: USERS.openCheckout, initialPaymentId: 'pay_dc_open_1', eventType: 'PAYMENT_CONFIRMED', railDeps: deps,
-          }))
+          })
+          const repair = () => repairCheckouts(['--apply'], (query: string) => tx.unsafe(query))
+          const revenue = async () => (await tx.unsafe(`select coalesce(sum(amount), 0)::int as brl
+            from public.billing_payments where user_id = $1::uuid`, [USERS.openCheckout]))[0].brl
+          for (const paymentId of [null, 'pay_dc_open_1']) {
+            await tx.unsafe('savepoint before_delivery')
+            await tx.unsafe(`update public.billing_attempts set payment_id = $1
+              where provider = 'asaas' and attempt_key = 'checkout:chk_dc_open_2'`, [paymentId])
+            assert(await deliver())
+            for (const source of ['webhook', 'repair']) {
+              if (source === 'repair') {
+                await tx.unsafe(`update public.billing_attempts set status = 'started', event_type = null
+                  where provider = 'asaas' and attempt_key = 'checkout:chk_dc_open_2'`)
+                assertEquals((await repair()).updated, 1)
+              }
+              const closed = await attempt(tx, 'asaas', 'checkout:chk_dc_open_2')
+              assertEquals([closed?.event_type, closed?.payment_id], ['CHECKOUT_PAYMENT_ALIAS', paymentId])
+              assertEquals(await revenue(), 90)
+              await tx.unsafe('savepoint before_refund')
+              await tx.unsafe(`update public.billing_attempts set status = 'canceled', event_type = 'PAYMENT_REFUNDED'
+                where provider = 'asaas' and attempt_key = 'payment:pay_dc_open_1'`)
+              assertEquals(await revenue(), 0, `refund after ${source} with payment_id=${paymentId}`)
+              await tx.unsafe('rollback to before_refund')
+            }
+            await tx.unsafe('rollback to before_delivery')
+          }
+          assert(await deliver())
+          assertEquals(await reminder(), undefined)
           const paidCheckout = await attempt(tx, 'asaas', 'checkout:chk_dc_open_2')
           assertEquals([paidCheckout?.status, paidCheckout?.event_type], ['approved', 'CHECKOUT_PAYMENT_ALIAS'])
           assertEquals(await openKeys(), [])
@@ -500,12 +531,14 @@ Deno.test({
           await tx.unsafe(`update public.profiles set paid = false, paid_until = now() - interval '1 day'
             where id = $1::uuid`, [USERS.openCheckout])
           await openCard('chk_dc_open_3', 'card')
-          const reminder = async () => (await tx.unsafe(`select attempt_key from public.email_automation_candidate_state
-            where user_id = $1::uuid and campaign = 'checkout-abandoned-v1'`, [USERS.openCheckout]))[0]?.attempt_key
           assertEquals(await reminder(), 'checkout:chk_dc_open_3')
-          await tx.unsafe(`update public.billing_attempts set status = 'approved', event_type = 'CHECKOUT_PAYMENT_ALIAS'
-            where provider = 'asaas' and attempt_key = 'checkout:chk_dc_open_2'`)
+          const expired = (await profile(tx, USERS.openCheckout)).paid_until
+          assertEquals((await repair()).updated, 1)
           assertEquals(await reminder(), 'checkout:chk_dc_open_3')
+          assertEquals((await profile(tx, USERS.openCheckout)).paid_until, expired)
+          assertEquals(await deliver(), false)
+          assertEquals(await reminder(), 'checkout:chk_dc_open_3')
+          assertEquals((await profile(tx, USERS.openCheckout)).paid_until, expired)
           await openCard('chk_dc_open_4', 'card-annual')
           assertEquals((await otherOpenCardCheckout(db, { userId: USERS.openCheckout, own: 'checkout:chk_dc_open_3' }))?.attemptKey, 'checkout:chk_dc_open_4')
           assertEquals((await otherOpenCardCheckout(db, { userId: USERS.openCheckout, own: 'checkout:chk_dc_open_4' }))?.attemptKey, 'checkout:chk_dc_open_3')

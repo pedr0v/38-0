@@ -1,5 +1,5 @@
 import { fmtNum, L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { listText } from './listText'
 import {
   PASS_MARKS,
@@ -257,7 +257,8 @@ export function shapeMultiplayerPass(data: unknown): MultiplayerPassStatus | nul
 export async function fetchMultiplayerPass(): Promise<MultiplayerPassResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, pass: null, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_pass_status')
+  const reply: RpcAnswer = await supabase.rpc('multiplayer_pass_status')
+  const { data, error } = reply
   if (error) return { ok: false, pass: null, error: error.message }
   const pass = shapeMultiplayerPass(data)
   return pass ? { ok: true, pass } : { ok: false, pass: null, error: 'invalid-pass-status' }

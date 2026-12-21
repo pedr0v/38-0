@@ -7,8 +7,27 @@ interface EntryGraph {
   styles: string[]
 }
 
+function isStringList(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string')
+}
+
+function isEntryGraph(value: unknown): value is EntryGraph {
+  if (typeof value !== 'object' || value === null) return false
+  const { entry, preloads, styles }: Partial<Record<keyof EntryGraph, unknown>> = value
+  return typeof entry === 'string' && isStringList(preloads) && isStringList(styles)
+}
+
+function readGraphs(text: string): { baseline: EntryGraph; career: EntryGraph } {
+  const parsed: unknown = JSON.parse(text)
+  if (typeof parsed === 'object' && parsed !== null) {
+    const { baseline, career }: Partial<Record<'baseline' | 'career', unknown>> = parsed
+    if (isEntryGraph(baseline) && isEntryGraph(career)) return { baseline, career }
+  }
+  throw new TypeError('career-entry-graphs: malformed manifest')
+}
+
 const manifest = document.getElementById('career-entry-graphs')
-const graphs: { baseline: EntryGraph; career: EntryGraph } = JSON.parse(manifest?.textContent ?? '')
+const graphs = readGraphs(manifest?.textContent ?? '')
 
 function link(rel: string, href: string) {
   const element = document.createElement('link')

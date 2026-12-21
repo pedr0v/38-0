@@ -1,5 +1,5 @@
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { giftRecipientInvalidText, giftSelfText } from './membershipGifts'
 import { isNativeExperience } from './native'
 
@@ -111,7 +111,8 @@ export async function fetchPatronGiftStatus(): Promise<PatronGiftStatus | null> 
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('patron_gift_status')
+    const reply: RpcAnswer = await supabase.rpc('patron_gift_status')
+    const { data, error } = reply
     if (error) return null
     return parsePatronGiftStatus(data)
   } catch {
@@ -124,10 +125,11 @@ export async function sendPatronGift(recipient: string, message?: string): Promi
   try {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'patron-gift-unavailable' }
-    const { data, error } = await supabase.rpc('patron_gift_send', {
+    const reply: RpcAnswer = await supabase.rpc('patron_gift_send', {
       p_recipient: recipient,
       p_message: message ?? null,
     })
+    const { data, error } = reply
     if (error) return { ok: false, error: 'patron-gift-unavailable' }
     return parsePatronGiftSend(data)
   } catch {

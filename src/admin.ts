@@ -1,4 +1,5 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer } from './lib/supabase'
+import { hasJsonBody } from './rpcAnswer'
 import { L } from './i18n'
 import { isDeletedAccountError } from './deletedAccountError'
 
@@ -280,16 +281,12 @@ export interface AdminChatReportsPage {
 }
 
 type AdminResult<T> = { ok: true; data: T } | { ok: false; error: string }
-type FunctionInvokeError = {
-  message: string
-  context?: { status?: number; json?: () => Promise<{ error?: string }> }
-}
-
-async function detailOf(error: FunctionInvokeError): Promise<string> {
-  if (error.context?.status === 403) return 'forbidden'
+async function detailOf(error: NonNullable<InvokeAnswer['error']>): Promise<string> {
+  const { context } = error
+  if (typeof context === 'object' && context !== null && 'status' in context && context.status === 403) return 'forbidden'
   try {
-    const body = await error.context?.json?.()
-    if (body?.error) return body.error
+    const body = hasJsonBody(context) ? await context.json() : undefined
+    if (typeof body === 'object' && body !== null && 'error' in body && typeof body.error === 'string' && body.error) return body.error
   } catch { /* keep generic message */ }
   return error.message
 }
@@ -299,7 +296,8 @@ async function invokeAdminMembers<T>(body: Record<string, unknown>): Promise<Adm
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) return { ok: false, error: 'not-signed-in' }
-  const { data, error } = await supabase.functions.invoke('admin-members', { body })
+  const reply: InvokeAnswer = await supabase.functions.invoke('admin-members', { body })
+  const { data, error } = reply
   if (error) return { ok: false, error: await detailOf(error) }
   return { ok: true, data: data as T }
 }

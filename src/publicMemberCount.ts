@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 
 // The membership page shows how many members the club has. The count changes slowly, so each
 // browser asks the server at most once per hour. A failure hides the line and never blocks the page.
@@ -36,7 +36,8 @@ async function fetchPublicMemberCount(now: number): Promise<number | null> {
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('public_member_count')
+    const reply: RpcAnswer = await supabase.rpc('public_member_count')
+    const { data, error } = reply
     if (error || !validCount(data)) return null
     const entry: CachedMemberCount = { count: data, fetchedAt: now }
     try {

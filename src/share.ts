@@ -7,7 +7,7 @@ import { dailyReplayLabel } from './dailyReplayRun'
 import { challengeParamKey } from './engine/challenge'
 import { userMatchOutcome, type SeasonCompetitionSummary, type UserMatch } from './engine/season'
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { isNativeApp } from './native'
 import { ovrTier } from './ovrTier'
 import {
@@ -695,11 +695,12 @@ async function requestShortLink(
   payload: ChallengeLinkPayload,
   requestId: string,
 ): Promise<ShortLink | null> {
-  const { data, error } = await supabase.rpc('create_share_link', {
+  const reply: RpcAnswer = await supabase.rpc('create_share_link', {
     p_kind: kind,
     p_payload: payload,
     p_client_request_id: requestId,
   })
+  const { data, error } = reply
   if (error || !data || typeof data !== 'object') return null
   const row = data as { id?: unknown; created?: unknown }
   const id = typeof row.id === 'string' ? normalizeShareLinkId(row.id) : null
@@ -738,7 +739,8 @@ export async function openShortChallengeLink(id: string, countOpen = true): Prom
     if (!normalized) return null
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('share_link', { p_id: normalized, p_count_open: countOpen })
+    const reply: RpcAnswer = await supabase.rpc('share_link', { p_id: normalized, p_count_open: countOpen })
+    const { data, error } = reply
     if (error || !data || typeof data !== 'object') return null
     const row = data as { kind?: unknown; payload?: unknown; author_key?: unknown }
     if (row.kind !== 'challenge') return null

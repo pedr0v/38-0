@@ -901,9 +901,10 @@ export function trackOAuthCompletedOnce(user: AuthUserLike, now = Date.now()): v
       clearPendingOAuth()
       return
     }
+    const listed: unknown = user.app_metadata?.providers
     const providers = [
       user.app_metadata?.provider,
-      ...(Array.isArray(user.app_metadata?.providers) ? user.app_metadata.providers : []),
+      ...(Array.isArray(listed) ? listed.filter((provider): provider is string => typeof provider === 'string') : []),
       ...(user.identities ?? []).map((identity) => identity.provider),
     ]
     // A session from another sign-in (the anonymous one restored on load) is not the answer yet.

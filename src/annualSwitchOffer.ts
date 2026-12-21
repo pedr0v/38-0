@@ -8,7 +8,7 @@
 // prices anything. Every failure renders nothing.
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useAuth, type AuthValue } from './authContext'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { asaasCardOffersAvailable } from './billing'
 import { rememberAnnualSwitchClick, trackPosthogEvent } from './analytics'
@@ -77,7 +77,8 @@ function loadAnnualSwitchOffer(userId: string): Promise<AnnualSwitchOffer | null
     offer: (async () => {
       const client = await getSupabase()
       if (!client) return null
-      const { data, error } = await client.rpc('membership_annual_switch_offer')
+      const reply: RpcAnswer = await client.rpc('membership_annual_switch_offer')
+      const { data, error } = reply
       if (error) throw error
       return parseAnnualSwitchOffer(data)
     })().catch((error: unknown) => {
@@ -100,7 +101,8 @@ export async function recordAnnualSwitchEvent(event: AnnualSwitchEvent, surface:
   try {
     const client = await getSupabase()
     if (!client) return false
-    const { data, error } = await client.rpc('membership_annual_switch_event', { p_event: event, p_surface: surface })
+    const reply: RpcAnswer = await client.rpc('membership_annual_switch_event', { p_event: event, p_surface: surface })
+    const { data, error } = reply
     if (error) {
       console.warn(`[annual-switch] ${event} not recorded`, error)
       return false

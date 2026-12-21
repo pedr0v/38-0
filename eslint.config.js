@@ -214,6 +214,13 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
       rules: TYPED_RULES,
     },
     {
+      // Suspense: the squad text resolver throws the pending chunk load for React to wait on.
+      files: ['src/data/squads.ts'],
+      rules: {
+        '@typescript-eslint/only-throw-error': ['error', { allow: [{ from: 'lib', name: 'Promise' }] }],
+      },
+    },
+    {
       files: ['src/**/*.{ts,tsx,js,jsx}'],
       plugins: { flags: flagsPlugin },
       rules: {

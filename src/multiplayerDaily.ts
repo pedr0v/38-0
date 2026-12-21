@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import {
   MULTIPLAYER_DAILY_COMPETITIONS,
   MULTIPLAYER_DAILY_ATTEMPT_LIMIT,
@@ -61,7 +61,8 @@ export async function fetchMultiplayerDailyStatus(
 ): Promise<MultiplayerDailyStatusResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, status: EMPTY_DAILY_STATUS, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_daily_status', { challenge_key: challenge.key })
+  const reply: RpcAnswer = await supabase.rpc('multiplayer_daily_status', { challenge_key: challenge.key })
+  const { data, error } = reply
   if (error) return { ok: false, status: EMPTY_DAILY_STATUS, error: error.message }
   const row = Array.isArray(data) ? data[0] as Record<string, unknown> | undefined : undefined
   return {

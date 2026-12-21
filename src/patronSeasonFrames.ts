@@ -1,6 +1,6 @@
 import data from './data/patronSeasonFrames.json'
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 
 // Patrono season frames (migration 0218): several frames per multiplayer season, earned by every
 // account that is an active Patrono at any moment of that season, once and for good. They are medal
@@ -147,7 +147,8 @@ export async function fetchPatronSeasonFrameWindow(): Promise<PatronSeasonFrameW
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('patron_season_frame_window')
+    const reply: RpcAnswer = await supabase.rpc('patron_season_frame_window')
+    const { data, error } = reply
     if (error) return null
     return patronSeasonFrameWindowFromRow(data)
   } catch {

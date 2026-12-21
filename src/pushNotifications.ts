@@ -20,7 +20,7 @@
 
 import { Capacitor } from '@capacitor/core'
 import { getLang, L, type Lang } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { normalizeLeagueKey } from './multiplayerLeagues'
 import { isNativeApp, isNativeExperience } from './native'
 import { scopedStorageKey } from './storageScope'
@@ -469,7 +469,7 @@ export function flushPushReleases(): Promise<void> {
 // The switches.
 
 function preferencesFromRow(value: unknown): PushPreferences | null {
-  const row = Array.isArray(value) ? value[0] : value
+  const row: unknown = Array.isArray(value) ? value[0] : value
   if (!isRecord(row) || typeof row.invites !== 'boolean' || typeof row.weekend !== 'boolean' || typeof row.daily !== 'boolean') return null
   // A server from before migration 0223 answers no `account`: the category is on by default.
   const account = typeof row.account === 'boolean' ? row.account : DEFAULT_PUSH_PREFERENCES.account
@@ -480,7 +480,8 @@ export async function fetchPushPreferences(): Promise<PushPreferences | null> {
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('push_preferences_get')
+    const reply: RpcAnswer = await supabase.rpc('push_preferences_get')
+    const { data, error } = reply
     return error ? null : preferencesFromRow(data)
   } catch {
     return null
@@ -491,7 +492,8 @@ export async function savePushPreference(category: PushCategory, enabled: boolea
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('push_preference_set', { p_category: category, p_enabled: enabled })
+    const reply: RpcAnswer = await supabase.rpc('push_preference_set', { p_category: category, p_enabled: enabled })
+    const { data, error } = reply
     return error ? null : preferencesFromRow(data)
   } catch {
     return null

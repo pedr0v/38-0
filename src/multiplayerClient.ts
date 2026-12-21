@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { MULTIPLAYER_CATALOG_UNAVAILABLE, type MultiplayerSnapshot } from './multiplayerCatalog'
 import {
   normalizeRoomCode,
@@ -377,7 +377,7 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
     let timeout: ReturnType<typeof setTimeout> | null = null
     const startedAt = Date.now()
-    const { data, error } = await Promise.race([
+    const reply: InvokeAnswer = await Promise.race([
       supabase.functions.invoke('multiplayer-room', {
         body: {
           action,
@@ -405,6 +405,7 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
     ]).finally(() => {
       if (timeout) clearTimeout(timeout)
     })
+    const { data, error } = reply
     if (error) {
       const message = await functionErrorMessage(error)
       console.error('[multiplayer] function failed:', error)

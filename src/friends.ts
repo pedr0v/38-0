@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { trackPosthogEvent } from './analytics'
 import { displayNameSnapshot } from './profileName'
 import { offerPushOptIn } from './pushMoments'
@@ -173,7 +173,8 @@ async function invokeFriends(body: Record<string, unknown>): Promise<ApiResult<{
   try {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
-    const { data, error } = await supabase.functions.invoke('friends', { body })
+    const reply: InvokeAnswer = await supabase.functions.invoke('friends', { body })
+    const { data, error } = reply
     const failure = apiFailure(data)
     if (failure) return failure
     if (error) return await errorResponseFailure(error) ?? { ok: false, error: 'network' }

@@ -29,7 +29,7 @@ import { useAuth } from '../authContext'
 import { L } from '../i18n'
 import { MembershipBadge } from '../components/MembershipBadge'
 import { BackButton } from '../components/BackButton'
-import { getSupabase } from '../lib/supabase'
+import { getSupabase, type InvokeAnswer } from '../lib/supabase'
 import { matchesFocusVisible } from '../focusVisible'
 // Before the sections' own sheets, as when these rules lived in src/index.css.
 import './AdminDashboard.css'
@@ -928,7 +928,8 @@ async function invokeAdminAction<T>(body: Record<string, unknown>): Promise<Admi
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) return { ok: false, error: 'not-signed-in' }
-    const { data, error } = await supabase.functions.invoke('admin-members', { body })
+    const reply: InvokeAnswer = await supabase.functions.invoke('admin-members', { body })
+    const { data, error } = reply
     if (error) return { ok: false, error: await reportFunctionError(error) }
     return { ok: true, data: data as T }
   } catch (error) {

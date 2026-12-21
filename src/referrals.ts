@@ -1,4 +1,4 @@
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 
 const PENDING_KEY = '38-0:pending-influencer-code:v1'
 const SOURCE_KEY = '38-0:pending-influencer-source:v1'
@@ -108,9 +108,10 @@ export async function prepareReferralSignup(flow: SignupFlow, email?: string): P
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const { data, error } = await supabase.rpc('referral_begin_signup', {
+    const reply: RpcAnswer = await supabase.rpc('referral_begin_signup', {
       p_code: code, p_source: source, p_flow: flow, p_email: normalizedEmail,
     })
+    const { data, error } = reply
     if (error) { console.warn('[referral] signup intent failed', error.code ?? error.message); return null }
     const issued = data as { status?: string; token?: string; expires_at?: string; code?: string } | null
     if (issued?.status !== 'issued' || !issued.token || !issued.expires_at) {
@@ -141,7 +142,8 @@ export async function claimPendingReferral(): Promise<ReferralClaimResult | null
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) return { ok: false, error: 'not-signed-in' }
-    const { data, error } = await supabase.rpc('referral_claim_signup', { p_token: intent.token })
+    const reply: RpcAnswer = await supabase.rpc('referral_claim_signup', { p_token: intent.token })
+    const { data, error } = reply
     if (error) {
       console.warn('[referral] signup claim failed', error.code ?? error.message)
       return { ok: false, error: error.message }

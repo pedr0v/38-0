@@ -11,7 +11,7 @@ import { useAuth } from './authContext'
 import { asaasCardOffersAvailable, isBrazilBillingHost, priceLabel, type CheckoutResult } from './billing'
 import { refreshMembershipPromoStatus, useBlackFridayAccountOffers } from './blackFriday'
 import { L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import type { MemberPlan } from './memberPlans'
 import { brasiliaDay, trialFirstChargeAt } from './memberTrialDates'
 import type { MembershipPromoStatus } from './membershipTiers'
@@ -80,7 +80,7 @@ function storageRemove(key: string): void {
 }
 
 function parseArm(value: unknown, fallbackAt?: string): MemberTrialArm | null {
-  const entry = Array.isArray(value) ? value[0] : value
+  const entry: unknown = Array.isArray(value) ? value[0] : value
   if (!entry || typeof entry !== 'object') return null
   const { variant, cohort, at } = entry as { variant?: unknown; cohort?: unknown; at?: unknown }
   if (variant !== 'trial' && variant !== 'control') return null
@@ -190,7 +190,8 @@ export function claimMemberTrialArm(userId: string, arm: Pick<MemberTrialArm, 'v
     try {
       const supabase = await getSupabase()
       if (!supabase) return null
-      const { data, error } = await supabase.rpc('claim_membership_trial_arm', { p_variant: arm.variant, p_cohort: arm.cohort })
+      const reply: RpcAnswer = await supabase.rpc('claim_membership_trial_arm', { p_variant: arm.variant, p_cohort: arm.cohort })
+      const { data, error } = reply
       if (error) {
         console.warn('[member-trial] arm claim failed', error.message)
         return null

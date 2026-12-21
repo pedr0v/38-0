@@ -1,6 +1,6 @@
 import { isValidUserKey } from './friends'
 import { fmtNum, L } from './i18n'
-import { getSupabase } from './lib/supabase'
+import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { finiteNumber } from './overallRanking'
 import { displayNameSnapshot } from './profileName'
 import { englishOrdinal, isOneOf, isRecord } from './shareMeta'
@@ -233,11 +233,12 @@ export async function fetchMultiplayerSeriesTable(
 ): Promise<MultiplayerSeriesTableResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const { data, error } = await supabase.rpc('multiplayer_series_table', {
+  const reply: RpcAnswer = await supabase.rpc('multiplayer_series_table', {
     p_series: series,
     p_limit: limit,
     caller: userId,
   })
+  const { data, error } = reply
   if (error) return { ok: false, error: error.message || 'multiplayer-series-error' }
   // The function returns one object. The parser also accepts a one-row array.
   const table = parseMultiplayerSeriesTable(Array.isArray(data) ? data[0] : data)

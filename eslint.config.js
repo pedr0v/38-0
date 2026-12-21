@@ -124,6 +124,62 @@ export const RUNTIME_BRIDGES = [
     ],
     because: 'Dependency-free rule tables that the client and the Edge Functions both read, so the lobby shows what the server enforces.',
   },
+  {
+    from: ['src/**'],
+    to: [`${SHARED}/catalogRevision.ts`, `${SHARED}/catalogAllocation.ts`],
+    because: 'The catalog revisions and their allocation rule: the app reads and pins the same revision of a campaign or a room that multiplayer-room allocates and replays.',
+  },
+  {
+    from: ['supabase/functions/multiplayer-room/index.ts'],
+    to: ['src/data/catalogAdmission.ts'],
+    because: 'The release gates of the catalog revisions: one table decides the revision of a new solo campaign (App.tsx) and of a new private room (createRoom).',
+  },
+  {
+    from: ['src/profanity.ts', 'src/nameFilter.ts', 'src/clubIdentity.ts'],
+    to: [`${SHARED}/profanity.ts`, `${SHARED}/nameFilter.ts`, `${SHARED}/clubIdentity.ts`],
+    because: 'Re-exports for the app of the name filters and the club identity rules that profile-name and multiplayer-room enforce, so a form refuses what the server refuses.',
+  },
+  {
+    from: ['src/components/WooviPixCheckout.tsx'],
+    to: [`${SHARED}/payerName.ts`],
+    because: 'The PIX Automatico payer name rule: the checkout form and woovi-checkout ask the same functions, so the two never disagree (payerName.ts).',
+  },
+  {
+    from: ['src/**'],
+    to: [
+      `${SHARED}/multiplayerDaily.ts`, `${SHARED}/multiplayerResultStats.ts`, `${SHARED}/multiplayerResultRows.ts`,
+      `${SHARED}/rowValues.ts`, `${SHARED}/multiplayerRoomVisibility.ts`, `${SHARED}/multiplayerPrivateRooms.ts`,
+    ],
+    because: 'Room rules that the lobby and the results screen read from the module multiplayer-room runs: the Daily room schedule, the rank and record of a finished room, and who hosts or lists private rooms.',
+  },
+  {
+    from: ['functions/_document-head.ts', 'functions/_share-document.ts'],
+    to: ['src/i18n.ts', 'src/profanity.ts'],
+    because: 'The share previews: src/shareMeta.ts and src/roomShareMeta.ts already load these two in the Pages Functions, and the document reads the same language and masks a name the same way.',
+  },
+  {
+    from: ['workers/**'],
+    to: [`${SHARED}/engineSchedule.ts`, `${SHARED}/replayPoolHash.ts`],
+    because: 'The live engine version and the identity of a replay pool: the Durable Object rooms and the Edge Functions decide both with the same code.',
+  },
+  {
+    from: ['workers/**'],
+    to: [`${SHARED}/competitionLaunch.ts`, `${SHARED}/multiplayerCreateLock.ts`, `${SHARED}/multiplayerPrivateRooms.ts`],
+    because: 'Who creates which room and when: the Workers API applies the launch lock and the private room rule of multiplayer-room createRoom (issue #1).',
+  },
+  {
+    from: ['workers/**'],
+    to: [
+      `${SHARED}/multiplayerResultRows.ts`, `${SHARED}/rowValues.ts`, `${SHARED}/multiplayerHeadToHead.ts`,
+      `${SHARED}/mpSettlement/compute.ts`, `${SHARED}/mpSettlement/writer.ts`, `${SHARED}/mpScoring/index.ts`,
+    ],
+    because: 'The settlement of a finished room: one code path reads the room row and writes its results, frozen scores and standings, whichever runtime finishes the room (mpSettlement/compute.ts).',
+  },
+  {
+    from: ['workers/**'],
+    to: [`${SHARED}/profanity.ts`],
+    because: 'The display name filter: a room shows and masks a name the same way in the Edge Function and in the Workers (isProfaneDisplayName).',
+  },
 ]
 
 // Server code where a catch that does nothing hides why a call failed (AGENTS.md rule 5).

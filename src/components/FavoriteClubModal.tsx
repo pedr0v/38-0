@@ -20,10 +20,12 @@ export function FavoriteClubModal() {
   // A skip closes the prompt at once. A failed skip RPC must not trap the player.
   const [skipped, setSkipped] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const fieldRef = useRef<HTMLInputElement>(null)
   const open = !skipped && shouldPromptFavoriteClub(auth)
   usePageScrollLock(open)
-  // Escape is held (no-op), not passed on; the club field places the focus itself (autoFocus).
-  useDialogFocusTrap(dialogRef, { enabled: open, onEscape: ignoreEscape, initialFocus: 'none' })
+  // Escape is held (no-op), not passed on; the club field places the focus itself (autoFocus), and
+  // a press on the text of the prompt leaves it there.
+  useDialogFocusTrap(dialogRef, { enabled: open, onEscape: ignoreEscape, initialFocus: 'none', textPressFocus: fieldRef })
 
   if (!open) return null
 
@@ -74,6 +76,7 @@ export function FavoriteClubModal() {
           onChange={(next) => { setClubId(next); setError(null) }}
           label={L('Time do coração', 'Favorite club', 'Equipo del corazón')}
           autoFocus
+          inputRef={fieldRef}
           disabled={busy}
           onSubmit={() => { void choose() }}
         />

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode, useRef, useState, type ReactNode } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -769,6 +769,244 @@ describe('a press on text inside the top dialog', () => {
 
     view.rerender(<><button type="button">Fora</button><Panel open={false} /></>)
     expect(panel.hasAttribute('tabindex')).toBe(false)
+  })
+
+  it('leaves the typing in the club field of the favorite club prompt', () => {
+    render(<><button type="button">Fora</button><FavoriteClubModal /></>)
+    const dialog = screen.getByRole('dialog', { name: 'Qual é o seu time do coração?' })
+    const field = within(dialog).getByRole('combobox')
+    expect(document.activeElement).toBe(field)
+    const blur = vi.fn()
+    field.addEventListener('blur', blur)
+    // The press is held before the browser moves the focus: the field never loses it.
+    expect(fireEvent.mouseDown(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))).toBe(false)
+    expect(document.activeElement).toBe(field)
+    expect(blur).not.toHaveBeenCalled()
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    expect(within(dialog).getByRole('option', { name: /Flamengo/ })).toBeTruthy()
+
+    // From another control of the prompt, a press on the title goes back to the field too.
+    within(dialog).getByRole('button', { name: 'Passar' }).focus()
+    pressTextLikeABrowser(screen.getByRole('heading', { name: 'Qual é o seu time do coração?' }))
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+    // A tap WebKit sends to the panel without a mouse event.
+    fireEvent.change(field, { target: { value: 'Flame' } })
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
+
+  it('closes the club list on a press on the text, so "Passar" under it takes the next press', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    expect(within(dialog).getByRole('listbox')).toBeTruthy()
+    pressTextLikeABrowser(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+    // Typing goes on in the field and brings the list back.
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    expect(within(dialog).getByRole('option', { name: /Flamengo/ })).toBeTruthy()
+    pressTextLikeABrowser(screen.getByRole('heading', { name: 'Qual é o seu time do coração?' }))
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    const skip = within(dialog).getByRole('button', { name: 'Passar' })
+    pressTextLikeABrowser(skip)
+    fireEvent.click(skip)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(mocks.auth.setFavoriteClub).toHaveBeenCalledWith(null)
+  })
+
+  it('leaves the focus WebKit puts on the panel for a pressed "Passar" there', async () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    const skip = within(dialog).getByRole('button', { name: 'Passar' })
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    // WebKit focuses no button: the press moves the focus to the panel, and the field would reopen
+    // its list under the pointer.
+    expect(fireEvent.mouseDown(skip)).toBe(true)
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(dialog)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    // Once that press is over, a focus on the panel goes back to the field, still without the list.
+    await nextTick()
+    act(() => dialog.blur())
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    expect(fireEvent.mouseDown(skip)).toBe(true)
+    act(() => dialog.focus())
+    fireEvent.click(skip)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(mocks.auth.setFavoriteClub).toHaveBeenCalledWith(null)
+  })
+
+  it('leaves a press on a panel under the top layer alone', () => {
+    function Lower() {
+      const ref = useRef<HTMLDivElement>(null)
+      const field = useRef<HTMLInputElement>(null)
+      useDialogFocusTrap(ref, { initialFocus: 'none', textPressFocus: field })
+      return <div ref={ref} role="dialog" aria-modal="true" aria-label="Embaixo"><p>Texto de baixo</p><input ref={field} aria-label="Campo" /></div>
+    }
+    render(<><Lower /><DialogOverlay ariaLabel="Por cima" onClose={() => {}}><button type="button">Ok</button></DialogOverlay></>)
+    const ok = screen.getByRole('button', { name: 'Ok' })
+    expect(document.activeElement).toBe(ok)
+    expect(fireEvent.mouseDown(screen.getByText('Texto de baixo'))).toBe(true)
+    screen.getByRole('dialog', { name: 'Embaixo' }).focus()
+    expect(document.activeElement).not.toBe(screen.getByRole('textbox', { name: 'Campo' }))
+  })
+
+  it('leaves a press on a control or on the label of the field to the browser', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    expect(fireEvent.mouseDown(within(dialog).getByRole('button', { name: 'Passar' }))).toBe(true)
+    expect(fireEvent.mouseDown(within(dialog).getByText('Time do coração'))).toBe(true)
+  })
+
+  it('opens the club list again on a press on the label of the field, as before the prompt held text presses', async () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    const label = within(dialog).getByText('Time do coração')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    // The label is no control: the press puts the focus on the panel, and its click hands it back
+    // to the field.
+    pressTextLikeABrowser(label)
+    expect(document.activeElement).toBe(dialog)
+    fireEvent.mouseUp(label)
+    fireEvent.click(label)
+    act(() => field.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).getByRole('option', { name: /Flamengo/ })).toBeTruthy()
+
+    // Once that press is over, the panel handing the focus back still leaves the list closed.
+    fireEvent.keyDown(field, { key: 'Escape' })
+    await nextTick()
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+
+    // A press on the text still closes the list and keeps it closed.
+    pressTextLikeABrowser(label)
+    fireEvent.mouseUp(label)
+    fireEvent.click(label)
+    act(() => field.focus())
+    expect(within(dialog).getByRole('listbox')).toBeTruthy()
+    await nextTick()
+    pressTextLikeABrowser(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
+
+  it.each([
+    ['a drag', (node: HTMLElement) => fireEvent.dragEnd(node)],
+    ['a context menu', (node: HTMLElement) => fireEvent.contextMenu(node)],
+  ])('ends a press on the label that turns into %s, so the panel handing the focus back leaves the list closed', async (_kind, drop) => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    const label = within(dialog).getByText('Time do coração')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+
+    // No mouseup follows this press. Later the panel takes the focus without one, as WebKit does on
+    // a tap on its text, and hands it to the field.
+    pressTextLikeABrowser(label)
+    expect(document.activeElement).toBe(dialog)
+    drop(label)
+    await nextTick()
+    act(() => dialog.blur())
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
+
+  it('keeps the club list closed on a press on the text while a press on the label is unfinished', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+
+    pressTextLikeABrowser(within(dialog).getByText('Time do coração'))
+    pressTextLikeABrowser(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
+})
+
+describe('the club list of the club picker', () => {
+  it('picks the club a press and a click land on', () => {
+    const onChange = vi.fn()
+    render(<><button type="button">Fora</button><ClubPicker value={null} onChange={onChange} label="Time" /></>)
+    const field = screen.getByRole('combobox')
+    act(() => field.focus())
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    const option = screen.getByRole('option', { name: /Flamengo/ })
+    // The press keeps the focus in the field and the list open until the click.
+    expect(fireEvent.mouseDown(option)).toBe(false)
+    expect(document.activeElement).toBe(field)
+    expect(screen.getByRole('listbox')).toBeTruthy()
+    fireEvent.click(option)
+    expect(onChange).toHaveBeenCalledWith('flamengo')
+    expect((field as HTMLInputElement).value).toBe('Flamengo')
+    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
+  it('picks the club a press and a click land on in the favorite club prompt', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    const option = within(dialog).getByRole('option', { name: /Flamengo/ })
+    expect(fireEvent.mouseDown(option)).toBe(false)
+    fireEvent.click(option)
+    expect((field as HTMLInputElement).value).toBe('Flamengo')
+    expect((within(dialog).getByRole('button', { name: 'Escolher' }) as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it('opens the list again when the field takes the focus after a press outside it', async () => {
+    render(<><button type="button">Fora</button><ClubPicker value={null} onChange={() => {}} label="Time" /></>)
+    const field = screen.getByRole('combobox')
+    act(() => field.focus())
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    expect(screen.getByRole('listbox')).toBeTruthy()
+
+    pressTextLikeABrowser(outside())
+    expect(document.activeElement).toBe(outside())
+    expect(screen.queryByRole('listbox')).toBeNull()
+
+    // Once that press is over, a focus on the field (a Tab, a tap on it) brings the list back.
+    await nextTick()
+    act(() => field.focus())
+    expect(document.activeElement).toBe(field)
+    expect(screen.getByRole('listbox')).toBeTruthy()
+  })
+
+  it.each([
+    ['', (node: ReactNode) => node],
+    [' under StrictMode', (node: ReactNode) => <StrictMode>{node}</StrictMode>],
+  ])('removes every press listener it adds to the document once it unmounts%s', (_mode, wrap) => {
+    const add = vi.spyOn(document, 'addEventListener')
+    const remove = vi.spyOn(document, 'removeEventListener')
+    const types = ['mousedown', 'mouseup', 'dragend', 'contextmenu']
+    const pressListeners = (spy: typeof add, type: string) =>
+      spy.mock.calls.filter(([kind, , capture]) => kind === type && capture === true).map(([, listener]) => listener)
+    const view = render(wrap(<ClubPicker value={null} onChange={() => {}} label="Time" />))
+    for (const type of types) expect(pressListeners(add, type).length).toBeGreaterThan(0)
+    view.unmount()
+    for (const type of types) expect(pressListeners(remove, type)).toEqual(pressListeners(add, type))
   })
 })
 

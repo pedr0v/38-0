@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type Ref } from 'react'
 import { clubById, searchClubs, type Club } from '../data/clubs'
 import { L } from '../i18n'
 
@@ -14,9 +14,10 @@ interface ClubPickerProps {
   autoFocus?: boolean
   disabled?: boolean
   onSubmit?: () => void // Enter with a selected club and a closed list
+  inputRef?: Ref<HTMLInputElement>
 }
 
-export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubmit }: ClubPickerProps) {
+export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubmit, inputRef }: ClubPickerProps) {
   const baseId = useId()
   const inputId = `${baseId}-input`
   const listId = `${baseId}-list`
@@ -26,6 +27,54 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
   const [active, setActive] = useState(0)
   const results = useMemo(() => searchClubs(query, MAX_SUGGESTIONS), [query])
   const showList = open && !!query.trim() && !(selected && selected.name === query)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  // A dialog can hold a press on its text so the field keeps or takes the focus: the list then
+  // closes on the press itself, not on a blur, and leaves the controls under it free.
+  const pressedOutside = useRef(false)
+  // A press on the label sends the focus to the panel first, and its click hands it back to the
+  // field: that focus comes from the picker itself and opens the list. It lasts until the click.
+  const pressedInside = useRef(false)
+  useEffect(() => {
+    let pressEnded = 0
+    let insidePressEnded = 0
+    const onPress = (event: MouseEvent) => {
+      if (event.target instanceof Node && rootRef.current?.contains(event.target)) {
+        pressedInside.current = true
+        return
+      }
+      pressedOutside.current = true
+      setOpen(false)
+      window.clearTimeout(pressEnded)
+      pressEnded = window.setTimeout(() => { pressedOutside.current = false })
+    }
+    const onRelease = () => {
+      window.clearTimeout(insidePressEnded)
+      insidePressEnded = window.setTimeout(() => { pressedInside.current = false })
+    }
+    // A press that turns into a drag or a context menu may never send its mouseup.
+    const onPressDropped = () => { pressedInside.current = false }
+    document.addEventListener('mousedown', onPress, true)
+    document.addEventListener('mouseup', onRelease, true)
+    document.addEventListener('dragend', onPressDropped, true)
+    document.addEventListener('contextmenu', onPressDropped, true)
+    return () => {
+      window.clearTimeout(pressEnded)
+      window.clearTimeout(insidePressEnded)
+      document.removeEventListener('mousedown', onPress, true)
+      document.removeEventListener('mouseup', onRelease, true)
+      document.removeEventListener('dragend', onPressDropped, true)
+      document.removeEventListener('contextmenu', onPressDropped, true)
+    }
+  }, [])
+
+  // Nor does the list open when the panel that holds the field hands the focus back to it.
+  const onFocus = (event: FocusEvent<HTMLInputElement>) => {
+    const from = event.relatedTarget
+    if (pressedOutside.current) return
+    if (!pressedInside.current && from instanceof Node && from.contains(event.currentTarget)) return
+    setOpen(true)
+  }
 
   const pick = (club: Club) => {
     setQuery(club.name)
@@ -70,10 +119,11 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
   }
 
   return (
-    <div className="club-picker">
+    <div className="club-picker" ref={rootRef}>
       <label className="account-field club-picker-field" htmlFor={inputId}>
         <span>{label}</span>
         <input
+          ref={inputRef}
           id={inputId}
           type="text"
           role="combobox"
@@ -90,7 +140,7 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
           aria-controls={listId}
           aria-activedescendant={showList && results[active] ? `${listId}-${results[active].id}` : undefined}
           onChange={(e) => onType(e.target.value)}
-          onFocus={() => setOpen(true)}
+          onFocus={onFocus}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
         />

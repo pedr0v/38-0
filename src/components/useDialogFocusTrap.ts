@@ -45,6 +45,9 @@ export interface DialogFocusTrapOptions {
   stepBack?: () => void
   // Runs once the browser has moved the focus for a Tab or Shift+Tab this layer heard.
   afterTab?: () => void
+  // The field a press on the text of the panel gives the focus to, so typing goes on there. Without
+  // it, the press leaves the focus on the panel.
+  textPressFocus?: RefObject<HTMLElement | null>
 }
 
 // A press moves the focus to what it lands on, and a backdrop is no control: the browser sends the
@@ -55,6 +58,9 @@ export function holdFocusOnBackdropPress(event: { target: EventTarget; currentTa
   event.preventDefault()
   return true
 }
+
+// What a press inside the panel gives the focus to, or leaves to its own handler.
+const PRESS_TARGET = 'a[href], button, input, select, textarea, iframe, label, [tabindex], [contenteditable]'
 
 // A browser gives every rendered node a client rect. jsdom has no layout and gives none, so the
 // rect filter applies only when some node has a rect.
@@ -111,12 +117,14 @@ export function useDialogFocusTrap(
     returnFocus,
     stepBack,
     afterTab,
+    textPressFocus,
   }: DialogFocusTrapOptions = {},
 ): () => boolean {
   const escapeRef = useRef(onEscape)
   const returnFocusRef = useRef(returnFocus)
   const stepBackRef = useRef(stepBack)
   const afterTabRef = useRef(afterTab)
+  const textPressFocusRef = useRef(textPressFocus)
   const dialogId = useRef(Symbol('dialog'))
   const openRef = useRef(open)
   const enabledRef = useRef(enabled)
@@ -130,7 +138,8 @@ export function useDialogFocusTrap(
     returnFocusRef.current = returnFocus
     stepBackRef.current = stepBack
     afterTabRef.current = afterTab
-  }, [onEscape, returnFocus, stepBack, afterTab])
+    textPressFocusRef.current = textPressFocus
+  }, [onEscape, returnFocus, stepBack, afterTab, textPressFocus])
 
   // Layout effects run before the passive cleanup of the same commit, so the cleanup below reads
   // the new values: closed, only disabled, or still open and enabled when it unmounts.
@@ -223,11 +232,41 @@ export function useDialogFocusTrap(
     const onOutsideKey = (event: KeyboardEvent) => {
       if (topDialogId() === id && !inside(event) && !inForeignModal(event.target)) handleKey(event)
     }
+    // A press on text is held before the browser moves the focus, so the field keeps it. A browser
+    // that moves the focus without a mouse event (a tap in WebKit) puts it on the panel: it goes on.
+    const pressField = () => {
+      const field = textPressFocusRef.current?.current
+      return field && topDialogId() === id ? field : null
+    }
+    // WebKit does not focus a pressed button and puts the focus on the panel: it stays there, or the
+    // field would take the press away from the button.
+    let controlPressed = false
+    let pressEnded = 0
+    const onPanelPress = (event: MouseEvent) => {
+      const field = pressField()
+      if (!field || !(event.target instanceof Element)) return
+      if (event.target.closest(PRESS_TARGET) !== panel) {
+        controlPressed = true
+        window.clearTimeout(pressEnded)
+        pressEnded = window.setTimeout(() => { controlPressed = false })
+        return
+      }
+      event.preventDefault()
+      if (document.activeElement !== field) field.focus({ preventScroll: true })
+    }
+    const onPanelFocus = () => {
+      if (!controlPressed) pressField()?.focus({ preventScroll: true })
+    }
     document.body.addEventListener('keydown', onPanelKey)
     document.addEventListener('keydown', onOutsideKey, true)
     document.addEventListener('focusin', onFocusIn, true)
+    panel.addEventListener('mousedown', onPanelPress)
+    panel.addEventListener('focus', onPanelFocus)
     return () => {
       window.clearTimeout(tabMoved)
+      window.clearTimeout(pressEnded)
+      panel.removeEventListener('mousedown', onPanelPress)
+      panel.removeEventListener('focus', onPanelFocus)
       document.body.removeEventListener('keydown', onPanelKey)
       document.removeEventListener('keydown', onOutsideKey, true)
       document.removeEventListener('focusin', onFocusIn, true)

@@ -223,6 +223,21 @@ function userMatchFrom(fixtureRow: LiveFixture, who: 'creator' | 'ana', creator:
   }
 }
 
+function expectMatch(value: unknown, spec: MatchSpec, creator: string, ana: string, label: string) {
+  expect(value, label).toMatchObject({
+    roundNumber: spec.round,
+    fixtures: [{
+      id: `match-${spec.round}`, homePlayerId: creator, awayPlayerId: ana,
+      homeGoals: spec.homeGoals, awayGoals: spec.awayGoals,
+      winnerPlayerId: spec.explicitWinner == null ? null : spec.explicitWinner === 'creator' ? creator : ana,
+    }],
+  })
+  const match = liveFixture(value)
+  for (const who of ['creator', 'ana'] as const) {
+    expect(userMatchOutcome(userMatchFrom(match, who, creator, ana)), label).toBe(modelView(spec, who).outcome)
+  }
+}
+
 function play(seed: number) {
   const random = lcg(seed)
   const room = lobbyOfThree()
@@ -248,12 +263,21 @@ function play(seed: number) {
   const persistence = new RoomPersistence(opened.storage)
   const trace: string[] = []
   const participantRounds: Array<{ creator: unknown; ana: unknown }> = []
+  let finished = false
   const persist = (label: string) => {
     trace.push(label)
     persistence.commit(room.state, undefined, 'game')
     const reloaded = new RoomPersistence(opened.storage).read()
     if (!reloaded) throw new Error(`room vanished after ${label}`)
     room.state = reloaded
+    if (finished) {
+      expect(reloaded.status, label).toBe('finished')
+      for (const id of [creator, ana]) {
+        const view = roomSnapshot(reloaded, id, room.now).room.live_state
+        expectMatch(view, MATCHES.at(-1)!, creator, ana, `seed=${seed}; ${label}; seat=${id}`)
+        expect(view).toMatchObject({ tournamentComplete: true, championPlayerId: creator })
+      }
+    }
   }
   persist('confirmed')
   room.at(ROOM_ROUND_START_TIMEOUT_MS).alarm()
@@ -282,6 +306,7 @@ function play(seed: number) {
       const id = `10000000-0000-4000-8000-${String(spec.round * 10 + index).padStart(12, '0')}`
       ids.set(who, id)
       room.cmd(who, 'ready', { round: spec.round }, { id })
+      finished = spec.round === MATCHES.length
       persist(`ready:${spec.round}:${who}`)
     }
     const repeated = ready[Math.floor(random() * ready.length)]
@@ -320,12 +345,21 @@ function players(room: Room): MultiplayerHeadToHeadPlayer[] {
 }
 
 function actualRows(room: Room): MultiplayerHeadToHeadInsert[] {
-  return roundEffects(room).flatMap((effect) => multiplayerHeadToHeadRows(
-    room.state.id,
-    room.state.competition,
-    players(room),
-    effect.liveState,
-  ))
+  const expected = HUMANS.map(who => ({ seatId: seatId(room, who), userId: U[who] }))
+  return roundEffects(room).flatMap((effect, index) => {
+    expect(effect.round).toBe(MATCHES[index].round)
+    expect(effect.players).toHaveLength(expected.length)
+    expect(effect.players.map(({ seatId, userId }) => ({ seatId, userId }))).toEqual(expect.arrayContaining(expected))
+    return multiplayerHeadToHeadRows(
+      effect.roomId,
+      effect.competition,
+      effect.players.map(player => ({
+        id: player.seatId, authUserId: player.userId, userKey: player.userId,
+        displayName: player.displayName, isMember: player.isMember,
+      })),
+      effect.liveState,
+    )
+  })
 }
 
 function liveFixture(value: unknown): LiveFixture {
@@ -352,18 +386,14 @@ describe('match terminal invariants under reordered room events', () => {
       for (const [index, spec] of MATCHES.entries()) {
         const views = participantRounds[index]
         expect(views.creator, `seed=${seed}; round=${spec.round}; snapshots`).toEqual(views.ana)
-        const snapshotFixture = liveFixture(views.creator)
-        expect(snapshotFixture).toMatchObject({
-          homePlayerId: creatorId, awayPlayerId: anaId, homeGoals: spec.homeGoals, awayGoals: spec.awayGoals,
-        })
+        expectMatch(views.creator, spec, creatorId, anaId, `seed=${seed}; round=${spec.round}`)
         expect(rows[index]).toMatchObject({ fixture_id: `match-${spec.round}`, round_number: spec.round })
-        expect(userMatchOutcome(userMatchFrom(snapshotFixture, 'creator', creatorId, anaId))).toBe(modelView(spec, 'creator').outcome)
-        expect(userMatchOutcome(userMatchFrom(snapshotFixture, 'ana', creatorId, anaId))).toBe(modelView(spec, 'ana').outcome)
         expect(persistedView(rows[index], U.creator), `seed=${seed}; round=${spec.round}; participant=creator`).toEqual(modelView(spec, 'creator'))
         expect(persistedView(rows[index], U.ana), `seed=${seed}; round=${spec.round}; participant=ana`).toEqual(modelView(spec, 'ana'))
       }
 
-      const finalView = participantRounds.at(-1)?.creator
+      const finalView = results[0].liveState
+      expectMatch(finalView, MATCHES.at(-1)!, creatorId, anaId, `seed=${seed}; room_results`)
       expect(finalView).toMatchObject({ tournamentComplete: true, championPlayerId: creatorId })
       // The room champion is separate from the result of the last match, which was a draw.
       expect(persistedView(rows.at(-1)!, U.creator).outcome).toBe('draw')

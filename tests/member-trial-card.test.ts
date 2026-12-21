@@ -2225,6 +2225,46 @@ describe('checkout selection model', () => {
     return left.flatMap(step => schedules(left.filter(other => other !== step)).map(rest => [step, ...rest]))
   }
 
+  it.each(['removed', 'paid'] as const)('keeps polling the newer checkout while an old refusal is retried then %s', async outcome => {
+    quiet()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(start)
+    const { db, asaas, payment } = await trialSale({
+      trials: [{ id: 1, user_id: otherUser, provider: 'asaas', plan: 'card', subscription_id: 'sub_earlier',
+        payer_hash: await trialPayerHash(env.SUPABASE_SERVICE_ROLE_KEY, 'doc', CPF_DIGITS) }],
+    })
+    asaas.asaas.refuse.remove = true
+    expect((await webhook(db, 'PAYMENT_CREATED', payment)).status).toBe(200)
+    expect(trialRows(db)).toMatchObject([{ event_type: 'TRIAL_REFUSED', context: { removed: false } }])
+    expect(await (await reconcile(db)).json()).toEqual({ paid: false, trial: { state: 'refused', reason: refusal } })
+
+    vi.setSystemTime(start + 66 * MINUTE)
+    expect((await openCheckout(db, { plan: 'card' })).status).toBe(200)
+    const pending = async () => {
+      const response = await reconcile(db)
+      expect(response.status).toBe(200)
+      const body = await response.json()
+      expect(body).toMatchObject({ paid: false, reason: 'not-paid-yet' })
+      expect(body).not.toHaveProperty('trial')
+      expect(db.attempt('checkout:chk_2')).toMatchObject({ status: 'started' })
+      expect(db.rpcCalls('grant_asaas_payment')).toHaveLength(0)
+    }
+    await pending()
+    asaas.asaas.refuse.remove = false
+    if (outcome === 'removed') {
+      await pending()
+      expect(asaas.asaas.subscriptions.get('sub_trial')).toMatchObject({ deleted: true })
+      expect(trialRows(db)).toMatchObject([{ context: { removed: true } }])
+      asaas.payCheckout('chk_2', 'sub_current', 'pay_current')
+    } else {
+      Object.assign(asaas.asaas.payments.get('pay_trial')!, { status: 'CONFIRMED', confirmedDate: brasiliaDay(Date.now()) })
+    }
+    expect(await (await reconcile(db)).json()).toEqual({ paid: true })
+    expect(db.rpcCalls('grant_asaas_payment')).toMatchObject([{
+      p_user_id: userId, p_payment_id: outcome === 'paid' ? 'pay_trial' : 'pay_current',
+    }])
+  })
+
   it.each(schedules(steps).map(order => ({ order })))('selects the latest checkout for $order', async ({ order }) => {
     quiet()
     vi.useFakeTimers({ toFake: ['Date'] })

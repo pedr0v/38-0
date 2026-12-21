@@ -26,6 +26,22 @@ const mutants = [
     guard: 'if ((!fixture.tieLeg || settledByShootout) && explicitWinner) return explicitWinner',
     replacement: 'if (explicitWinner) return explicitWinner',
   },
+  {
+    suite: 'tests/match-invariants.test.ts',
+    test: 'matches an independent participant model',
+    file: 'supabase/functions/_shared/mpCore/room.ts',
+    guard: 'function finishComplete(work: Work): void {',
+    replacement: `function finishComplete(work: Work): void {
+      const live = work.state.live.state
+      live.fixtures = live.fixtures.map(row => ({ ...row, homeGoals: 6, awayGoals: 0 }))`,
+  },
+  {
+    suite: 'tests/match-invariants.test.ts',
+    test: 'matches an independent participant model',
+    file: 'supabase/functions/_shared/mpCore/room.ts',
+    guard: 'round: live.round,\n    players,',
+    replacement: 'round: live.round,\n    players: players.map((p, i) => ({ ...p, seatId: players[players.length - 1 - i].seatId })),',
+  },
 ]
 
 const root = mkdtempSync(join(tmpdir(), 'invariant-mutants-'))

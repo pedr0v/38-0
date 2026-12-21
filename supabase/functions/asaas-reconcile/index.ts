@@ -179,6 +179,8 @@ Deno.serve(async (req) => {
         !charge.deleted && charge.billingType === 'CREDIT_CARD' && !!text(charge.subscription)))
       if (trialCharge) {
         const trial = await startCardTrial(db, { payment: trialCharge, checkoutId: checkoutSession }, memberTrialDepsFromEnv())
+        // Retry cleanup even for older trials, but only the current checkout can end polling with a refusal.
+        if (trial?.state === 'refused' && checkoutSession !== checkoutSessions[0]) continue
         if (trial) return json({ paid: false, trial })
       }
       // The webhook refused the trial first and removed the subscription with its charge: the

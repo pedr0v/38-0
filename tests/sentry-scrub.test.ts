@@ -1,8 +1,9 @@
 // What the Workers and the Pages Functions send to Sentry: the scrub, the per-isolate ceiling,
-// nothing without SENTRY_DSN, and the Pages middleware answering as before.
+// nothing without the corresponding DSN, and the Pages middleware answering as before.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   ERRORS_PER_MINUTE,
+  LOGS_PER_MINUTE,
   MAX_TRACES_SAMPLE_RATE,
   REDACTED,
   SendBudget,
@@ -14,7 +15,7 @@ import {
   tracesSampleRate,
 } from '../workers/shared/src/sentryScrub.ts'
 import { sentryEnabled, workerSentryOptions } from '../workers/shared/src/sentry.ts'
-import { envelopeTarget, reportPagesError } from '../functions/_sentry'
+import { envelopeTarget } from '../functions/_sentry'
 import { CONTENT_SECURITY_POLICY, onRequest as onMiddleware } from '../functions/_middleware'
 
 const JWT = 'eyJhbGciOiJFUzI1NiJ9.eyJzdWIiOiJhYmMifQ.c2lnbmF0dXJlLXZhbHVl'
@@ -154,7 +155,26 @@ describe('workerSentryOptions', () => {
 })
 
 describe('Pages Functions', () => {
-  afterEach(() => { vi.unstubAllGlobals() })
+  const pages = { SENTRY_PAGES_DSN: 'https://pages@pages.invalid/42', SENTRY_TRACES_SAMPLE_RATE: '0' }
+  const tunnel = { SENTRY_DSN: 'https://web@web.invalid/13' }
+  const request = new Request(`https://site.invalid/s/WSA2345?ticket=${TICKET}`, {
+    method: 'POST', headers: { authorization: `Bearer ${JWT}`, cookie: 'sb=super-secret' }, body: 'super-secret',
+  })
+
+  function collector() {
+    const send = vi.fn<typeof fetch>(async () => new Response('{}'))
+    vi.stubGlobal('fetch', send)
+    const waits: Promise<unknown>[] = []
+    const run = (env: object, status = 200, waitUntil = (task: Promise<unknown>) => { waits.push(task) }) =>
+      onMiddleware({ request, env, next: async () => new Response('ok', { status }), waitUntil } as never)
+    return { send, waits, run }
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  })
 
   it('reads the envelope endpoint from the DSN, and refuses what is not one', () => {
     expect(envelopeTarget('https://key@ingest.invalid/42')?.url).toBe('https://ingest.invalid/api/42/envelope/')
@@ -163,42 +183,107 @@ describe('Pages Functions', () => {
     expect(envelopeTarget('not a url')).toBeNull()
   })
 
-  it('sends nothing without SENTRY_DSN', () => {
-    const send = vi.fn<typeof fetch>()
-    expect(reportPagesError(new Error('boom'), { request: new Request('https://38zero.com.br/') }, send)).toBe(false)
-    expect(reportPagesError(new Error('boom'), { request: new Request('https://38zero.com.br/'), env: {} }, send)).toBe(false)
+  it('never falls back to the tunnel for errors, logs or traces', async () => {
+    const { send, run, waits } = collector()
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    const failure = new Error('upstream')
+    for (const env of [{}, tunnel, { ...tunnel, SENTRY_PAGES_DSN: ' ' }, { ...tunnel, SENTRY_PAGES_DSN: 'invalid' }]) {
+      await run(env, 503)
+      await expect(onMiddleware({ request, env, next: () => { throw failure } } as never)).rejects.toBe(failure)
+    }
     expect(send).not.toHaveBeenCalled()
+    expect(waits).toHaveLength(0)
   })
 
-  it('sends one scrubbed event tagged pages-function, in the background', async () => {
-    const send = vi.fn<typeof fetch>(async () => new Response('{}'))
-    const waits: Promise<unknown>[] = []
-    const request = new Request(`https://38zero.com.br/s/WSA2345?ticket=${TICKET}`, { headers: { authorization: `Bearer ${JWT}`, cookie: 'sb=super-secret' } })
-    const sent = reportPagesError(new Error(`no room WSA2345 for ${EMAIL}`), { request, env: { SENTRY_DSN: 'https://key@ingest.invalid/42' }, waitUntil: (promise) => waits.push(promise) }, send, new SendBudget(30))
-    expect(sent).toBe(true)
+  it('sends scrubbed error, trace and log envelopes only to Pages with one trace ID', async () => {
+    const { send, waits } = collector()
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    const env = { ...tunnel, ...pages, SENTRY_TRACES_SAMPLE_RATE: '1', SENTRY_ENVIRONMENT: 'test', SENTRY_RELEASE: 'test-release' }
+    const failure = new Error(`no room WSA2345 for ${EMAIL} ${UUID} ${TICKET} Bearer ${JWT}`)
+    const ctx = { request, env, next: () => { throw failure }, waitUntil: (task: Promise<unknown>) => waits.push(task) }
+    await expect(onMiddleware(ctx as never)).rejects.toBe(failure)
+    expect(waits.length).toBeGreaterThan(0)
+    await Promise.all(waits)
+    const items = new Map<string, unknown>()
+    for (const [url, init] of send.mock.calls) {
+      expect(url).toBe('https://pages.invalid/api/42/envelope/')
+      expect(new Headers(init?.headers).get('x-sentry-auth')).toContain('sentry_key=pages,')
+      const body = String(init?.body)
+      expectClean(body)
+      expect(body).not.toMatch(/web.invalid|ticket=|authorization|cookie/)
+      const [, header, payload] = body.trim().split('\n')
+      const item = JSON.parse(header) as { type: string }
+      if (item.type === 'log') expect(item).toMatchObject({ item_count: 1, content_type: 'application/vnd.sentry.items.log+json' })
+      items.set(item.type, JSON.parse(payload) as unknown)
+    }
+    const traceId = (items.get('transaction') as { contexts: { trace: { trace_id: string } } }).contexts.trace.trace_id
+    expect(traceId).toMatch(/^[0-9a-f]{32}$/)
+    const common = { tags: { surface: 'pages-function' }, environment: 'test', release: 'test-release', contexts: { trace: { trace_id: traceId } } }
+    expect(items.get('event')).toMatchObject({ ...common, exception: { values: [{ value: expect.stringContaining(REDACTED) }] } })
+    expect(items.get('transaction')).toMatchObject({ ...common, type: 'transaction', contexts: { trace: { status: 'internal_error' } } })
+    expect(items.get('log')).toMatchObject({ version: 2, items: [{ level: 'error', trace_id: traceId, attributes: { surface: { value: 'pages-function' } } }] })
+  })
+
+  it('samples successful requests at 2% by default, caps at 10% and preserves CSP', async () => {
+    const { send, run, waits } = collector()
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.019)
+    const env = { SENTRY_PAGES_DSN: pages.SENTRY_PAGES_DSN }
+    const plain = await run({})
+    const traced = await run(env)
+    expect([...traced.headers]).toEqual([...plain.headers])
+    expect(traced.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
+    expect(await traced.text()).toBe('ok')
+    random.mockReturnValue(0.02)
+    await run(env)
+    random.mockReturnValue(0.1)
+    await run({ ...env, SENTRY_TRACES_SAMPLE_RATE: '1' })
+    random.mockReturnValue(0)
+    await run(pages)
     await Promise.all(waits)
     expect(send).toHaveBeenCalledTimes(1)
-    const [url, init] = send.mock.calls[0] ?? []
-    expect(url).toBe('https://ingest.invalid/api/42/envelope/')
-    const body = String(init?.body)
-    expectClean(body)
-    expect(body).toContain('"surface":"pages-function"')
-    expect(body).toContain('https://38zero.com.br/s/[redacted]')
+    expect(String(send.mock.calls[0][1]?.body)).toContain('"type":"transaction"')
+    expectClean(send.mock.calls[0][1]?.body)
   })
 
-  it('the middleware rethrows the error, and answers with the same CSP with or without the DSN', async () => {
-    const send = vi.fn<typeof fetch>(async () => new Response('{}'))
-    vi.stubGlobal('fetch', send)
-    const failing = { request: new Request('https://38zero.com.br/'), env: { SENTRY_DSN: 'https://key@ingest.invalid/42' }, next: async () => { throw new Error('upstream') }, waitUntil: () => undefined }
-    await expect(onMiddleware(failing as never)).rejects.toThrow('upstream')
-    expect(send).toHaveBeenCalledTimes(1)
+  it('deduplicates thrown errors and their logs independently of trace sampling', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(60_000)
+    const { send, waits } = collector()
+    const failure = new Error('duplicate')
+    const ctx = { request, env: pages, next: () => { throw failure }, waitUntil: (task: Promise<unknown>) => waits.push(task) }
+    for (let i = 0; i < 2; i++) await expect(onMiddleware(ctx as never)).rejects.toBe(failure)
+    await Promise.all(waits)
+    expect(send).toHaveBeenCalledTimes(2)
+    expect(String(send.mock.calls[0][1]?.body)).toContain('"type":"event"')
+    expect(String(send.mock.calls[1][1]?.body)).toContain('"type":"log"')
+  })
 
-    const passing = (env: object) => onMiddleware({ request: new Request('https://38zero.com.br/assets/app.js'), env, next: async () => new Response('x', { headers: { 'content-type': 'text/javascript' } }) } as never)
-    const withDsn = await passing({ SENTRY_DSN: 'https://key@ingest.invalid/42' })
-    const without = await passing({})
-    expect(withDsn.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
-    expect(without.headers.get('content-security-policy')).toBe(CONTENT_SECURITY_POLICY)
-    expect([...withDsn.headers]).toEqual([...without.headers])
-    expect(send).toHaveBeenCalledTimes(1)
+  it('limits warn and error logs per isolate without reading response bodies', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(120_000)
+    const { send, run, waits } = collector()
+    await run(pages, 200)
+    await run(pages, 429)
+    for (let i = 0; i < LOGS_PER_MINUTE; i++) await run(pages, 503)
+    await Promise.all(waits)
+    expect(send).toHaveBeenCalledTimes(LOGS_PER_MINUTE)
+    expect(String(send.mock.calls[0][1]?.body)).toContain('"level":"warn"')
+    expect(String(send.mock.calls[1][1]?.body)).toContain('"level":"error"')
+    for (const [, init] of send.mock.calls) expectClean(init?.body)
+  })
+
+  it.each(['fetch', 'rejection', 'refusal', 'waitUntil', 'stack'])('preserves the original failure if %s fails', async (source) => {
+    const { send, waits, run } = collector()
+    const failure = new Error(`original ${source}`)
+    const fail = () => { throw new Error('report failed') }
+    if (source === 'fetch') send.mockImplementation(fail)
+    if (source === 'rejection') send.mockRejectedValue(new Error('network'))
+    if (source === 'refusal') send.mockResolvedValue(new Response(null, { status: 403 }))
+    if (source === 'stack') Object.defineProperty(failure, 'stack', { get: fail })
+    const waitUntil = source === 'waitUntil' ? fail : (task: Promise<unknown>) => { waits.push(task) }
+    await expect(onMiddleware({ request, env: pages, next: () => { throw failure }, waitUntil } as never)).rejects.toBe(failure)
+    expect((await run(pages, 503, waitUntil)).status).toBe(503)
+    await Promise.all(waits)
+    expect(send).toHaveBeenCalled()
   })
 })

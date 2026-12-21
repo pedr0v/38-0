@@ -1,0 +1,78 @@
+{
+ "side": "main",
+ "shell": "web",
+ "br": "chromium",
+ "callupOpen": 1,
+ "opener": "73ZAG/LDSidny Cabraltocar ⤿Jov",
+ "choiceOpened": {
+  "el": "button.btn.mini|ZAG 1",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "tab6": [
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1"
+ ],
+ "stab6": [
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1",
+  "button.btn.mini|ZAG 2",
+  "button.btn.mini|ZAG 1"
+ ],
+ "tabAfterText": {
+  "el": "button.btn.mini|ZAG 2",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "inCallup": true,
+  "opener": false,
+  "choice": 1,
+  "callup": 1
+ },
+ "panels": [
+  {
+   "cls": "callup-box",
+   "tabindex": "-1"
+  },
+  {
+   "cls": "choice-box",
+   "tabindex": "-1"
+  }
+ ],
+ "afterEscape": {
+  "el": "button.sticker|73ZAG/LDSidny Cabraltocar ⤿J",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "inCallup": true,
+  "opener": true,
+  "choice": 0,
+  "callup": 1
+ },
+ "callupTab": [
+  "button.sticker|72ZAGDineytocar ⤿Zagueiro de [CALLUP]",
+  "button.sticker|72LEStopiratocar ⤿Lateral-es [CALLUP]",
+  "button.sticker|72ZAG/LDJoão Paulo Fernandes [CALLUP]",
+  "button.sticker|70ZAGKelvin Pirestocar ⤿Zagu [CALLUP]"
+ ],
+ "focusLog": "in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.btn in:BUTTON.sticker in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.btn in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker",
+ "errors": [],
+ "unhandled": []
+}

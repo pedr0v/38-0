@@ -1,0 +1,8 @@
+main-web-P-webkit opened button.close-paper.fde-close|Fechar inside=true body=false open=true opener=false
+ tab x6  ["select|BrasileirãoBrasileirão 2026L","select|4-3-34-4-24-2-3-13-5-24-2-4 ","body|38–0o jornal da campanha per [OUT] [BODY]","button.close-paper.fde-close|Fechar","select|BrasileirãoBrasileirão 2026L","select|4-3-34-4-24-2-3-13-5-24-2-4 "]
+ stab x6 ["select|BrasileirãoBrasileirão 2026L","input|Código da sala [OUT]","button.btn.green|Montar o time →","select|4-3-34-4-24-2-3-13-5-24-2-4 ","select|BrasileirãoBrasileirão 2026L","input|Código da sala [OUT]"]
+ title   div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF inside=true body=false open=true opener=false | tab select|BrasileirãoBrasileirão 2026L inside=true body=false open=true opener=false
+ text    div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF inside=true body=false open=true opener=false | stab button.btn.green|Montar o time → inside=true body=false open=true opener=false
+ escape  button.h1a-free-draft|Draft livre (treino)PATRONOm inside=false body=false open=false opener=true
+ backdrop button.h1a-free-draft|Draft livre (treino)PATRONOm inside=false body=false open=false opener=true
+ heard 30 ["document:Tab","window:Tab","document:Escape","window:Escape"] errors [] unhandled []

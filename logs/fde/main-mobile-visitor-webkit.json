@@ -1,0 +1,120 @@
+{
+ "side": "main",
+ "shell": "mobile",
+ "who": "visitor",
+ "br": "webkit",
+ "opened": {
+  "el": "button.close-paper.fde-close|Fechar",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "tab6": [
+  "body|38–0o jornal da campanha per [OUT] [BODY]",
+  "button.close-paper.fde-close|Fechar",
+  "body|38–0o jornal da campanha per [OUT] [BODY]",
+  "button.close-paper.fde-close|Fechar",
+  "body|38–0o jornal da campanha per [OUT] [BODY]",
+  "button.close-paper.fde-close|Fechar"
+ ],
+ "stab6": [
+  "button.btn.green|Ver como ter",
+  "input|Código da sala [OUT]",
+  "button.btn.green|Ver como ter",
+  "input|Código da sala [OUT]",
+  "button.btn.green|Ver como ter",
+  "input|Código da sala [OUT]"
+ ],
+ "afterTitle": {
+  "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "tabAfterTitle": {
+  "el": "summary|Top 3, ranking e como funcio",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "afterText": {
+  "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "stabAfterText": {
+  "el": "button.btn.green|Ver como ter",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "afterEscape": {
+  "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "isOpener": true
+ },
+ "afterBackdrop": {
+  "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "isOpener": true
+ },
+ "heard": [
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Escape",
+  "window:Escape"
+ ],
+ "focusLog": "in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.btn in:INPUT. in:BUTTON.btn in:INPUT. in:BUTTON.btn in:INPUT. in:DIV.choice-box in:SUMMARY. in:DIV.choice-box in:BUTTON.btn in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.h1a-free-draft",
+ "errors": [],
+ "unhandled": []
+}

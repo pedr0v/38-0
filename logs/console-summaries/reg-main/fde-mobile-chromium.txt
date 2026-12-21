@@ -1,0 +1,8 @@
+main-mobile-visitor-chromium opened button.close-paper.fde-close|Fechar inside=true body=false open=true opener=false
+ tab x6  ["button.btn.green|Ver como ter","button.close-paper.fde-close|Fechar","button.btn.green|Ver como ter","button.close-paper.fde-close|Fechar","button.btn.green|Ver como ter","button.close-paper.fde-close|Fechar"]
+ stab x6 ["button.btn.green|Ver como ter","button.close-paper.fde-close|Fechar","button.btn.green|Ver como ter","button.close-paper.fde-close|Fechar","button.btn.green|Ver como ter","button.close-paper.fde-close|Fechar"]
+ title   div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF inside=true body=false open=true opener=false | tab button.close-paper.fde-close|Fechar inside=true body=false open=true opener=false
+ text    div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF inside=true body=false open=true opener=false | stab button.btn.green|Ver como ter inside=true body=false open=true opener=false
+ escape  button.h1a-free-draft|Draft livre (treino)PATRONOm inside=false body=false open=false opener=true
+ backdrop button.h1a-free-draft|Draft livre (treino)PATRONOm inside=false body=false open=false opener=true
+ heard 30 ["document:Tab","window:Tab","document:Escape","window:Escape"] errors [] unhandled []

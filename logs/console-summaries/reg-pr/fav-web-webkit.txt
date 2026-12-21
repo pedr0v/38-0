@@ -1,0 +1,8 @@
+pr-web-webkit visible true initial input|Digite o nome do time inside=true body=false val= tabindex -1
+ tab x6  ["input|Digite o nome do time","input|Digite o nome do time","input|Digite o nome do time","input|Digite o nome do time","input|Digite o nome do time","input|Digite o nome do time"]
+ stab x6 ["button.link-btn.favorite-club-skip|Passar","input|Digite o nome do time","button.link-btn.favorite-club-skip|Passar","input|Digite o nome do time","button.link-btn.favorite-club-skip|Passar","input|Digite o nome do time"]
+ lead    div.choice-box.favorite-club-box|Uma pergunta rápidaQual é o  inside=true body=false val=Fla
+ type m  div.choice-box.favorite-club-box|Uma pergunta rápidaQual é o  inside=true body=false val=Fla
+ title   -
+ tab     input|Digite o nome do time inside=true body=false val=Fla
+ heard 26  errors [] unhandled []

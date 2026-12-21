@@ -1,0 +1,90 @@
+{
+ "side": "main",
+ "shell": "web",
+ "br": "webkit",
+ "visible": true,
+ "initial": {
+  "el": "input|Digite o nome do time",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "value": ""
+ },
+ "tab6": [
+  "body|38–0o jornal da campanha per [OUT] [BODY]",
+  "input|Digite o nome do time",
+  "body|38–0o jornal da campanha per [OUT] [BODY]",
+  "input|Digite o nome do time",
+  "body|38–0o jornal da campanha per [OUT] [BODY]",
+  "input|Digite o nome do time"
+ ],
+ "stab6": [
+  "button.link-btn.favorite-club-skip|Passar",
+  "input|Digite o nome do time",
+  "button.link-btn.favorite-club-skip|Passar",
+  "input|Digite o nome do time",
+  "button.link-btn.favorite-club-skip|Passar",
+  "input|Digite o nome do time"
+ ],
+ "afterLead": {
+  "el": "div.choice-box.favorite-club-box|Uma pergunta rápidaQual é o ",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "value": "Fla"
+ },
+ "afterLeadType": {
+  "el": "div.choice-box.favorite-club-box|Uma pergunta rápidaQual é o ",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "value": "Fla"
+ },
+ "tabAfterTitle": {
+  "el": "input|Digite o nome do time",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "value": "Fla"
+ },
+ "modalTabindex": "-1",
+ "heard": [
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab"
+ ],
+ "focusLog": "in:INPUT. in:INPUT. in:INPUT. in:BUTTON.link-btn in:INPUT. in:BUTTON.link-btn in:INPUT. in:BUTTON.link-btn in:INPUT. in:DIV.choice-box in:INPUT.",
+ "errors": [],
+ "unhandled": []
+}

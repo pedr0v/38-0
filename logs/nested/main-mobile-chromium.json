@@ -1,0 +1,10 @@
+{
+ "side": "main",
+ "shell": "mobile",
+ "br": "chromium",
+ "callupOpen": 1,
+ "opener": null,
+ "focusLog": "in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker in:BUTTON.sticker",
+ "errors": [],
+ "unhandled": []
+}

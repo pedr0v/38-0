@@ -1,0 +1,12 @@
+pr-web-P-chromium
+ opened       button.close-paper|Fechar inside=true body=false tabindex -1
+ title press  section.new-game-sheet.home-config-sheet|Ficha da campanha inside=true body=false
+ more press   button.home-config-more-toggle|Menos opções4-3-3 · Equilibr inside=true body=false moreOpen true
+ tab x4       ["button.option.active|CartolaEscala 11 fixos e ass","button.option|TécnicoElenco de 22, lesões ","button.btn.green|ROLAR O SORTEIO →","button.close-paper|Fechar"]
+ stab x4      ["button.option|OfensivoGoleia mais, fica ex","button.option.active|EquilibradoJoga o que o elen","button.option|DefensivoSofre menos, marca ","button.chip|3-4-3"]
+ h3 press     section.new-game-sheet.home-config-sheet|Ficha da campanha inside=true body=false | tab button.close-paper|Fechar inside=true body=false | stab button.btn.green|ROLAR O SORTEIO → inside=true body=false
+ tabindex open -1 after close no-node
+ escape       button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202 inside=false body=false chip true open false
+ fechar       button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202 inside=false body=false chip true
+ heard 22 ["document:Tab","window:Tab","document:Escape","window:Escape"]
+ errors [] unhandled []

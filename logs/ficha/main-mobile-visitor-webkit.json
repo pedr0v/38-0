@@ -1,0 +1,74 @@
+{
+ "side": "main",
+ "shell": "mobile",
+ "who": "visitor",
+ "br": "webkit",
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "opened": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": null
+   },
+   "afterTitle": {
+    "el": "body|38–0o jornal da campanha per",
+    "hid": false,
+    "body": true,
+    "inside": false,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": null
+   },
+   "afterMore": {
+    "el": "body|38–0o jornal da campanha per",
+    "hid": false,
+    "body": true,
+    "inside": false,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": null
+   },
+   "moreOpen": true,
+   "inputDisabled": true,
+   "tabindexOpen": null,
+   "afterEscape": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "tabindex": null
+   },
+   "tabindexAfterClose": "no-node",
+   "afterFechar": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "tabindex": null
+   },
+   "heard": [
+    "document:Escape",
+    "window:Escape"
+   ],
+   "focusLog": "in:BUTTON.h1a-solo-card in:BUTTON.close-paper in:BUTTON.h1a-solo-card in:SECTION.h1a-solo in:BUTTON.h1a-solo-card in:BUTTON.close-paper in:BUTTON.h1a-solo-card"
+  }
+ ],
+ "errors": [],
+ "blocked": 1,
+ "unhandled": []
+}

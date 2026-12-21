@@ -1,0 +1,8 @@
+main-web-visitor-webkit opened button.close-paper.fde-close|Fechar inside=true body=false open=true opener=false
+ tab x6  ["body|38–0o jornal da campanha per [OUT] [BODY]","button.close-paper.fde-close|Fechar","body|38–0o jornal da campanha per [OUT] [BODY]","button.close-paper.fde-close|Fechar","body|38–0o jornal da campanha per [OUT] [BODY]","button.close-paper.fde-close|Fechar"]
+ stab x6 ["button.btn.green|Ver como ter","input|Código da sala [OUT]","button.btn.green|Ver como ter","input|Código da sala [OUT]","button.btn.green|Ver como ter","input|Código da sala [OUT]"]
+ title   div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF inside=true body=false open=true opener=false | tab summary|Top 3, ranking e como funcio inside=false body=false open=true opener=false
+ text    div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF inside=true body=false open=true opener=false | stab button.btn.green|Ver como ter inside=true body=false open=true opener=false
+ escape  button.h1a-free-draft|Draft livre (treino)PATRONOm inside=false body=false open=false opener=true
+ backdrop button.h1a-free-draft|Draft livre (treino)PATRONOm inside=false body=false open=false opener=true
+ heard 30 ["document:Tab","window:Tab","document:Escape","window:Escape"] errors [] unhandled []

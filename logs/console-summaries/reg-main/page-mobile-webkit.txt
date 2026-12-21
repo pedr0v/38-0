@@ -1,0 +1,26 @@
+main-mobile-webkit
+ sc stack
+    lower-open                     BUTTON#qa-opener@out top=false lower=true lowerTabindex=null
+    lower-title-press              BODY@out top=false lower=true lowerTabindex=null
+    lower-tab5                     ["BODY@out","INPUT#qa-lower-input@lower","BODY@out","INPUT#qa-lower-input@lower","BODY@out"]
+    layer-open                     INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    top-tab5                       ["BODY@out","INPUT#qa-top-input@top","BODY@out","INPUT#qa-top-input@top","BODY@out"]
+    top-stab5                      ["BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top"]
+    top-text-press                 DIV@top top=true lower=true lowerTabindex=null
+    top-tab-after-text             INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    layer-escape                   BUTTON#qa-layer-opener@lower top=false lower=true lowerTabindex=null
+    lower-text-press-after-layer   BODY@out top=false lower=true lowerTabindex=null
+    lower-escape                   BUTTON#qa-opener@out top=false lower=false lowerTabindex=no-node
+ sc held
+    lower-open                     BUTTON#qa-opener@out top=false lower=true lowerTabindex=null
+    lower-title-press              BODY@out top=false lower=true lowerTabindex=null
+    lower-tab5                     ["BODY@out","INPUT#qa-lower-input@lower","BODY@out","INPUT#qa-lower-input@lower","BODY@out"]
+    layer-open                     INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    top-tab5                       ["BODY@out","INPUT#qa-top-input@top","BODY@out","INPUT#qa-top-input@top","BODY@out"]
+    top-stab5                      ["BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top"]
+    top-text-press                 DIV@top top=true lower=true lowerTabindex=null
+    top-tab-after-text             INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    layer-escape                   BUTTON#qa-layer-opener@lower top=false lower=true lowerTabindex=null
+    lower-text-press-after-layer   BODY@out top=false lower=true lowerTabindex=null
+    lower-escape                   BUTTON#qa-opener@out top=false lower=false lowerTabindex=no-node
+ errors [] unhandled []

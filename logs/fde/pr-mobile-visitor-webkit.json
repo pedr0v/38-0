@@ -1,0 +1,120 @@
+{
+ "side": "pr",
+ "shell": "mobile",
+ "who": "visitor",
+ "br": "webkit",
+ "opened": {
+  "el": "button.close-paper.fde-close|Fechar",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "tab6": [
+  "button.close-paper.fde-close|Fechar",
+  "button.close-paper.fde-close|Fechar",
+  "button.close-paper.fde-close|Fechar",
+  "button.close-paper.fde-close|Fechar",
+  "button.close-paper.fde-close|Fechar",
+  "button.close-paper.fde-close|Fechar"
+ ],
+ "stab6": [
+  "button.btn.green|Ver como ter",
+  "button.btn.green|Ver como ter",
+  "button.btn.green|Ver como ter",
+  "button.btn.green|Ver como ter",
+  "button.btn.green|Ver como ter",
+  "button.btn.green|Ver como ter"
+ ],
+ "afterTitle": {
+  "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "tabAfterTitle": {
+  "el": "button.close-paper.fde-close|Fechar",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "afterText": {
+  "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "stabAfterText": {
+  "el": "button.btn.green|Ver como ter",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "isOpener": false
+ },
+ "afterEscape": {
+  "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "isOpener": true
+ },
+ "afterBackdrop": {
+  "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+  "hid": false,
+  "body": false,
+  "inside": false,
+  "inert": false,
+  "open": false,
+  "isOpener": true
+ },
+ "heard": [
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Tab",
+  "window:Tab",
+  "document:Escape",
+  "window:Escape"
+ ],
+ "focusLog": "in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.close-paper in:BUTTON.btn in:INPUT. in:BUTTON.btn in:INPUT. in:BUTTON.btn in:INPUT. in:BUTTON.btn in:INPUT. in:BUTTON.btn in:INPUT. in:BUTTON.btn in:DIV.choice-box in:SUMMARY. in:BUTTON.close-paper in:DIV.choice-box in:BUTTON.btn in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.h1a-free-draft in:BUTTON.close-paper in:BUTTON.h1a-free-draft",
+ "errors": [],
+ "unhandled": []
+}

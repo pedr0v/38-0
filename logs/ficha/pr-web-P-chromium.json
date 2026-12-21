@@ -1,0 +1,136 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "who": "P",
+ "br": "chromium",
+ "w": 1366,
+ "h": 900,
+ "steps": [
+  {
+   "opened": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "afterTitle": {
+    "el": "section.new-game-sheet.home-config-sheet|Ficha da campanha",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "afterMore": {
+    "el": "button.home-config-more-toggle|Menos opções4-3-3 · Equilibr",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "moreOpen": true,
+   "inputDisabled": false,
+   "tab4": [
+    "button.option.active|CartolaEscala 11 fixos e ass",
+    "button.option|TécnicoElenco de 22, lesões ",
+    "button.btn.green|ROLAR O SORTEIO →",
+    "button.close-paper|Fechar"
+   ],
+   "stab4": [
+    "button.option|OfensivoGoleia mais, fica ex",
+    "button.option.active|EquilibradoJoga o que o elen",
+    "button.option|DefensivoSofre menos, marca ",
+    "button.chip|3-4-3"
+   ],
+   "afterH3": {
+    "el": "section.new-game-sheet.home-config-sheet|Ficha da campanha",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "tabAfterH3": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "stabAfterTab": {
+    "el": "button.btn.green|ROLAR O SORTEIO →",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "tabindex": "-1"
+   },
+   "tabindexOpen": "-1",
+   "afterEscape": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "tabindex": null
+   },
+   "tabindexAfterClose": "no-node",
+   "afterFechar": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "tabindex": null
+   },
+   "heard": [
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Tab",
+    "window:Tab",
+    "document:Escape",
+    "window:Escape"
+   ],
+   "focusLog": "in:BUTTON.h1a-solo-card in:BUTTON.close-paper in:SECTION.new-game-sheet in:BUTTON.home-config-more-toggle in:INPUT.name-input in:BUTTON.option in:BUTTON.option in:BUTTON.btn in:BUTTON.close-paper in:INPUT.name-input in:BUTTON.option in:BUTTON.option in:BUTTON.option in:BUTTON.chip in:INPUT.name-input in:SECTION.new-game-sheet in:BUTTON.close-paper in:BUTTON.btn in:BUTTON.h1a-solo-card in:BUTTON.close-paper in:BUTTON.h1a-solo-card"
+  }
+ ],
+ "errors": [],
+ "blocked": 0,
+ "unhandled": []
+}

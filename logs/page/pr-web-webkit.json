@@ -1,0 +1,210 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "br": "webkit",
+ "runs": [
+  {
+   "sc": "stack",
+   "steps": [
+    {
+     "tag": "lower-open",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-title-press",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-tab5",
+     "seq": [
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower"
+     ]
+    },
+    {
+     "tag": "layer-open",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "top-tab5",
+     "seq": [
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top"
+     ]
+    },
+    {
+     "tag": "top-stab5",
+     "seq": [
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top"
+     ]
+    },
+    {
+     "tag": "top-text-press",
+     "active": "DIV",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "top-tab-after-text",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "layer-escape",
+     "active": "BUTTON#qa-layer-opener",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-text-press-after-layer",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-escape",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": false,
+     "lowerTabindex": "no-node"
+    }
+   ]
+  },
+  {
+   "sc": "held",
+   "steps": [
+    {
+     "tag": "lower-open",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-title-press",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-tab5",
+     "seq": [
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower",
+      "INPUT#qa-lower-input@lower"
+     ]
+    },
+    {
+     "tag": "layer-open",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": null
+    },
+    {
+     "tag": "top-tab5",
+     "seq": [
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top",
+      "INPUT#qa-top-input@top"
+     ]
+    },
+    {
+     "tag": "top-stab5",
+     "seq": [
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top",
+      "INPUT#qa-top-input@top",
+      "BUTTON#qa-top-ok@top"
+     ]
+    },
+    {
+     "tag": "top-text-press",
+     "active": "DIV",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": null
+    },
+    {
+     "tag": "top-tab-after-text",
+     "active": "INPUT#qa-top-input",
+     "where": "top",
+     "top": true,
+     "lower": true,
+     "lowerTabindex": null
+    },
+    {
+     "tag": "layer-escape",
+     "active": "BUTTON#qa-layer-opener",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-text-press-after-layer",
+     "active": "SECTION#qa-lower",
+     "where": "lower",
+     "top": false,
+     "lower": true,
+     "lowerTabindex": "-1"
+    },
+    {
+     "tag": "lower-escape",
+     "active": "BUTTON#qa-opener",
+     "where": "out",
+     "top": false,
+     "lower": false,
+     "lowerTabindex": "no-node"
+    }
+   ]
+  }
+ ],
+ "log": [
+  "layer-close"
+ ],
+ "errors": [],
+ "unhandled": []
+}

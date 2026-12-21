@@ -1,0 +1,12 @@
+main-mobile-P-webkit
+ opened       button.close-paper|Fechar inside=true body=false tabindex null
+ title press  body|38–0o jornal da campanha per inside=false body=true
+ more press   body|38–0o jornal da campanha per inside=false body=true moreOpen true
+ tab x4       ["body|38–0o jornal da campanha per [OUT] [BODY]","button.close-paper|Fechar","input.name-input|PAPA QA","body|38–0o jornal da campanha per [OUT] [BODY]"]
+ stab x4      ["input|Código da sala [OUT]","button.btn.green|ROLAR O SORTEIO →","input.name-input|PAPA QA","input|Código da sala [OUT]"]
+ h3 press     body|38–0o jornal da campanha per inside=false body=true | tab button.close-paper|Fechar inside=true body=false | stab button.btn.green|ROLAR O SORTEIO → inside=true body=false
+ tabindex open null after close no-node
+ escape       button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202 inside=false body=false chip true open false
+ fechar       button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202 inside=false body=false chip true
+ heard 22 ["document:Tab","window:Tab","document:Escape","window:Escape"]
+ errors [] unhandled []

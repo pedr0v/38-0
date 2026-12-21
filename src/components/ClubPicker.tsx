@@ -60,7 +60,8 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
       }
       return
     }
-    if (e.key === 'Escape' && showList) {
+    // An Escape a dialog layer above already handled closes that layer, not this list.
+    if (e.key === 'Escape' && showList && !e.defaultPrevented) {
       // Close only the list. The parent dialog must not see this key.
       e.preventDefault()
       e.stopPropagation()

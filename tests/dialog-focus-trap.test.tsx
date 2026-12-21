@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
-import { useState } from 'react'
+import { StrictMode, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown> }))
@@ -167,6 +167,36 @@ describe('the shared focus trap of a dialog', () => {
     expect(document.activeElement).toBe(signIn)
     // The flow traps Tab again, and did not pull the focus off that button to its panel.
     expectTabCycle(screen.getByRole('button', { name: 'Pular' }), signIn)
+  })
+
+  // src/main.tsx renders under StrictMode, which mounts, cleans up and mounts every effect again.
+  it.each([
+    ['plain', false],
+    ['StrictMode', true],
+  ])('gives the focus back to the opener when a dialog closes on Escape (%s)', (_name, strict) => {
+    function Opener() {
+      const [open, setOpen] = useState(false)
+      return (
+        <>
+          <button type="button" onClick={() => setOpen(true)}>Abrir</button>
+          {open && (
+            <DialogOverlay ariaLabel="Painel" onClose={() => setOpen(false)}>
+              <button type="button">Primeiro</button>
+              <button type="button">Último</button>
+            </DialogOverlay>
+          )}
+        </>
+      )
+    }
+    render(strict ? <StrictMode><Opener /></StrictMode> : <Opener />)
+    const opener = screen.getByRole('button', { name: 'Abrir' })
+    opener.focus()
+    fireEvent.click(opener)
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Primeiro' }))
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(document.activeElement).toBe(opener)
   })
 
   it('gives the focus back to what had it when the opening screens close', () => {

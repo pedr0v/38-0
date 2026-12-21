@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type RefObject } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 
 const FOCUSABLE = [
   'button:not([disabled])',
@@ -39,10 +39,17 @@ export function useDialogFocusTrap(
 ): () => boolean {
   const escapeRef = useRef(onEscape)
   const dialogId = useRef(Symbol('dialog'))
+  const enabledRef = useRef(enabled)
 
   useEffect(() => {
     escapeRef.current = onEscape
   }, [onEscape])
+
+  // Layout effects run before the passive cleanup of the same commit, so the cleanup below reads
+  // the new value: false when the dialog was only disabled, still true when it unmounts.
+  useLayoutEffect(() => {
+    enabledRef.current = enabled
+  }, [enabled])
 
   useEffect(() => {
     if (!enabled) return
@@ -94,8 +101,10 @@ export function useDialogFocusTrap(
       const wasTopmost = topDialogId() === id
       const index = dialogStack.findIndex((entry) => entry.id === id)
       if (index >= 0) dialogStack.splice(index, 1)
-      // A panel still on the page was only disabled: the layer over it holds the focus now.
-      if (wasTopmost && !panel.isConnected && previous?.isConnected) previous.focus()
+      // A disabled dialog stays behind the layer drawn over it, which holds the focus now. Any
+      // other cleanup gives the focus back, StrictMode's simulated unmount included, so the
+      // re-run effect captures the opener again instead of the panel's own first control.
+      if (wasTopmost && enabledRef.current && previous?.isConnected) previous.focus()
     }
   }, [enabled, initialFocus, panelRef])
 

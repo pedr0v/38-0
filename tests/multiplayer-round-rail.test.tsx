@@ -96,7 +96,7 @@ describe('the moving round window', () => {
       sessionStorage.clear()
       sessionStorage.setItem(key, stored)
       // A live round rewrites the history from whatever the reader kept, so the written value shows it.
-      const live = { roundNumber: 50, label: 'Live', createdAt: '2026-12-19T00:00:00Z', status: 'complete', speed: 'normal', fixtures: [], readyPlayerIds: [] } as MultiplayerLiveState
+      const live: MultiplayerLiveState = { roundNumber: 50, label: 'Live', createdAt: '2026-12-19T00:00:00Z', status: 'complete', speed: 'normal', fixtures: [], readyPlayerIds: [] }
       render(<MultiplayerRoundRail roomId="filter" current={1} total={3} complete={false} playerId="me" liveState={live} />)
       return JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, unknown>
     }
@@ -107,6 +107,9 @@ describe('the moving round window', () => {
       ['a round above 100', { 101: valid }],
       ['a negative round', { '-1': valid }],
       ['a round that is not a number', { first: valid }],
+      ['a fractional round', { '1.5': valid }],
+      ['a round written in exponent form', { '1e1': valid }],
+      ['a round with a leading zero', { '07': valid }],
     ])('drops %s', (_name, stored) => {
       expect(keptByRead(JSON.stringify({ ...stored, 7: valid }))).toEqual({ 7: valid, 50: { label: 'Live' } })
     })

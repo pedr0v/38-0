@@ -19,12 +19,17 @@ type RoundResult = { opponent?: string; score?: string; label?: string }
 function isRoundResult(result: unknown): result is RoundResult {
   return isRecord(result) && ((typeof result.opponent === 'string' && typeof result.score === 'string') || typeof result.label === 'string')
 }
+/** Rounds are stored under their number as written by JSON: "1" to "100", nothing else. */
+function isRoundKey(key: string): boolean {
+  return /^(?:[1-9]\d?|100)$/.test(key)
+}
+
 function readResults(key: string): Record<number, RoundResult> {
   try {
     const value: unknown = JSON.parse(sessionStorage.getItem(key) ?? '{}')
     if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
     const entries: [string, unknown][] = Object.entries(value)
-    return Object.fromEntries(entries.filter((entry): entry is [string, RoundResult] => Number(entry[0]) > 0 && Number(entry[0]) <= 100 && isRoundResult(entry[1])))
+    return Object.fromEntries(entries.filter((entry): entry is [string, RoundResult] => isRoundKey(entry[0]) && isRoundResult(entry[1])))
   } catch { return {} }
 }
 

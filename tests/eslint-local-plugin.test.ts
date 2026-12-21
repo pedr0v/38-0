@@ -1,10 +1,10 @@
-import { globSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { ESLint, Linter, RuleTester, type Rule } from 'eslint'
 import tseslint from 'typescript-eslint'
 import { describe, expect, it } from 'vitest'
 import local from '../eslint-rules/local-plugin.mjs'
-import { RUNTIME_BRIDGES, RUNTIME_ZONES } from '../eslint.config.js'
+import { FOCUS_TRAP_FILE, RUNTIME_BRIDGES, RUNTIME_ZONES } from '../eslint.config.js'
 
 // A busy machine can take seconds to load the parser, so each case gets 30 s.
 const CASE_TIMEOUT_MS = 30_000
@@ -243,6 +243,40 @@ describe('eslint.config.js', () => {
     expect(await ruleIds(source, 'workers/mp-api/src/probe2.ts')).toContain('local/no-silent-catch')
     expect(await ruleIds(source, 'functions/_probe.ts')).toContain('local/no-silent-catch')
     expect(await ruleIds(source, 'src/probe.ts')).not.toContain('local/no-silent-catch')
+  })
+
+  it('keeps the Tab key in the shared focus trap', async () => {
+    const trapHits = async (source: string, filePath: string) => {
+      const [result] = await eslint.lintText(source, { filePath })
+      return result.messages.filter(({ ruleId, message }) => ruleId === 'no-restricted-syntax' && message.includes(FOCUS_TRAP_FILE))
+    }
+    const handlers = [
+      "export const f = (e: KeyboardEvent) => e.key === 'Tab'\n",
+      "export const f = (event: KeyboardEvent) => { if (event.key !== 'Tab') return }\n",
+      "export const f = (key: string) => 'Tab' == key\n",
+      'export const f = (e: KeyboardEvent) => e.code === `Tab`\n',
+      "export const f = (e: KeyboardEvent) => { switch (e.key) { case 'Tab': return 1 } }\n",
+      'export const f = (e: KeyboardEvent) => e.keyCode === 9 || 9 === e.which\n',
+      "export const f = (e: KeyboardEvent) => ['Escape', 'Tab'].includes(e.key)\n",
+    ]
+    for (const source of handlers) {
+      expect(await trapHits(source, 'src/components/probe.tsx'), source).not.toHaveLength(0)
+    }
+    const others = [
+      "export const f = (e: KeyboardEvent) => e.key === 'Escape'\n",
+      "export const label = 'Tab'\n",
+      'export const f = (e: KeyboardEvent) => e.keyCode === 13\n',
+    ]
+    for (const source of others) {
+      expect(await trapHits(source, 'src/components/probe.tsx'), source).toHaveLength(0)
+    }
+    // The hook reads the key itself: the same source fails anywhere else in src/.
+    const hook = readFileSync(path.join(root, FOCUS_TRAP_FILE), 'utf8')
+    expect(await trapHits(hook, FOCUS_TRAP_FILE)).toHaveLength(0)
+    expect(await trapHits(hook, 'src/components/probeTrap.ts')).not.toHaveLength(0)
+    // The hook keeps the flag rules of src/, and tests fire Tab as they need.
+    expect(await ruleIds("export const f = (x: string) => remoteFlag(x)\n", FOCUS_TRAP_FILE)).toContain('no-restricted-syntax')
+    expect(await trapHits(handlers[0], 'tests/probe.test.ts')).toHaveLength(0)
   })
 
   it('names files that exist in every allow entry, each with its reason', () => {

@@ -57,6 +57,23 @@ const flagReads = [
   },
 ]
 
+// Two Tab handlers on one page fight over the focus when dialogs and sheets stack, so the key is
+// read in one place: the shared trap. A screen that needs another behaviour adds an option there.
+export const FOCUS_TRAP_FILE = 'src/components/useDialogFocusTrap.ts'
+const TAB = '"Tab"'
+const keyComparison = 'BinaryExpression[operator=/^[!=]==?$/]'
+const tabOutsideFocusTrap = {
+  selector: [
+    `${keyComparison}:matches([left.value=${TAB}], [right.value=${TAB}])`,
+    `${keyComparison}:matches([left.quasis.0.value.cooked=${TAB}], [right.quasis.0.value.cooked=${TAB}])`,
+    `${keyComparison}:matches([left.property.name=/^(keyCode|which)$/][right.value=9], [right.property.name=/^(keyCode|which)$/][left.value=9])`,
+    `SwitchCase[test.value=${TAB}]`,
+    `CallExpression[callee.property.name="includes"] > MemberExpression.callee > ArrayExpression.object > Literal[value=${TAB}]`,
+  ].join(', '),
+  message: `Tab in a dialog, sheet or popover belongs to useDialogFocusTrap (${FOCUS_TRAP_FILE}). Call useDialogFocusTrap(panelRef, { open, onEscape, initialFocus, returnFocus, stepBack, afterTab }) with the options this panel needs instead of reading the Tab key here; if no option fits, add one to the hook.`,
+}
+const srcSyntax = [...flagReads, tabOutsideFocusTrap]
+
 const flagsPlugin = { rules: { 'no-metadata-import': metadataImportRule } }
 
 // Each folder ships to its own runtime. local/import-boundary keeps one from importing another.
@@ -319,8 +336,14 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
       files: ['src/**/*.{ts,tsx,js,jsx}'],
       plugins: { flags: flagsPlugin },
       rules: {
-        'no-restricted-syntax': ['error', ...flagReads],
+        'no-restricted-syntax': ['error', ...srcSyntax],
         'flags/no-metadata-import': 'error',
+      },
+    },
+    {
+      files: [FOCUS_TRAP_FILE],
+      rules: {
+        'no-restricted-syntax': ['error', ...flagReads],
       },
     },
     {
@@ -343,7 +366,7 @@ export function createConfig(today = new Date().toISOString().slice(0, 10)) {
       files: ['src/flags/metadata.ts'],
       rules: {
         'no-restricted-syntax': [
-          'error', ...flagReads, { selector: 'Program', message: metadataErrors.join('\n') },
+          'error', ...srcSyntax, { selector: 'Program', message: metadataErrors.join('\n') },
         ],
       },
     }] : []),

@@ -7,7 +7,8 @@ export type StreamedSpanJSON = Parameters<NonNullable<BrowserOptions['beforeSend
 
 export const REDACTED = '[redacted]'
 
-const URL_IN_TEXT = /\b(?:https?|wss?|capacitor):\/\/[^\s"'<>`)\]}]+/gi
+// A relative request can start with a path, a query or a fragment.
+const URL_IN_TEXT = /(?:\/|(?:^|[\s"'(<`])[\w.%~-]*(?=[?#]\S))[^\s"'<>`]+/g
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi
 const BEARER = /\bBearer\s+[^\s"',;]+/gi
 const JWT = /\beyJ[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]*){1,2}/g
@@ -55,17 +56,28 @@ function urlPath(url: unknown): string {
 }
 
 const MAX_DEPTH = 6
+const PRIVATE_FIELD = /^(email|cookies?|headers?|authorization|password|token|ip_address)$|(?:^|[._-])(?:account|user|player|profile|member|customer)(?:[._-]?id)?$/i
+
+const DROPPED_ATTRIBUTE = /^(?:(?:url|http)\.(?:query|fragment)|user\..*|client\.address|sentry\.message\.parameter\..*)$/i
+const URL_ATTRIBUTE = /^(?:url(?:\.(?:full|path|original))?|http\.(?:url|target)|request\.url)$/i
 
 function scrubValue(value: unknown, depth = 0): unknown {
   if (typeof value === 'string') return scrubText(value)
   if (value === null || typeof value !== 'object') return value
   if (depth >= MAX_DEPTH) return REDACTED
   if (Array.isArray(value)) return value.map((item) => scrubValue(item, depth + 1))
+  return scrubFields(value, depth + 1)
+}
+
+function scrubFields(fields: object = {}, depth = 0): Record<string, unknown> {
   const out: Record<string, unknown> = {}
-  for (const [key, item] of Object.entries(value)) {
-    out[key] = /^(user|email|cookies?|headers?|authorization|password|token|ip_address)$/i.test(key)
-      ? REDACTED
-      : scrubValue(item, depth + 1)
+  for (const [key, value] of Object.entries(fields)) {
+    if (DROPPED_ATTRIBUTE.test(key)) continue
+    if (PRIVATE_FIELD.test(key)) {
+      out[key] = REDACTED
+      continue
+    }
+    out[key] = URL_ATTRIBUTE.test(key) && typeof value === 'string' ? scrubUrl(value) : scrubValue(value, depth)
   }
   return out
 }
@@ -104,8 +116,8 @@ function scrubFrames(frames: StackFrame[] | undefined): StackFrame[] | undefined
     delete rest.post_context
     return {
       ...rest,
-      ...(rest.filename !== undefined && { filename: stripQueryAndFragment(rest.filename) }),
-      ...(rest.abs_path !== undefined && { abs_path: stripQueryAndFragment(rest.abs_path) }),
+      ...(rest.filename !== undefined && { filename: scrubUrl(rest.filename) }),
+      ...(rest.abs_path !== undefined && { abs_path: scrubUrl(rest.abs_path) }),
     }
   })
 }
@@ -143,10 +155,10 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
   if (out.extra) out.extra = scrubValue(out.extra) as ErrorEvent['extra']
   if (out.tags) out.tags = scrubValue(out.tags) as ErrorEvent['tags']
   if (out.contexts) {
-    // The trace context holds the ids that link the error to its trace: kept as they are.
     const { trace, ...contexts } = out.contexts
     delete contexts.user
-    out.contexts = { ...(scrubValue(contexts) as ErrorEvent['contexts']), ...(trace && { trace }) }
+    out.contexts = scrubValue(contexts) as NonNullable<ErrorEvent['contexts']>
+    if (trace) out.contexts.trace = { trace_id: trace.trace_id, span_id: trace.span_id }
   }
   return out
 }
@@ -155,25 +167,19 @@ const LOG_LEVELS = new Set<Log['level']>(['warn', 'error'])
 
 export function scrubLog(log: Log): Log | null {
   if (!LOG_LEVELS.has(log.level)) return null
-  const attributes: Record<string, unknown> = {}
-  for (const [key, value] of Object.entries(log.attributes ?? {})) {
-    // The template parameters repeat what the message holds; the user.* keys are the account.
-    if (key.startsWith('sentry.message.parameter.') || key.startsWith('user.')) continue
-    attributes[key] = scrubValue(value)
-  }
-  return { ...log, message: scrubText(String(log.message)), attributes }
+  return { ...log, message: scrubText(String(log.message)), attributes: scrubFields(log.attributes) }
 }
 
-// Span attributes that carry the query string or the fragment of a request on their own.
-const SPAN_DROPPED_ATTRIBUTES = /^(url\.query|url\.fragment|http\.query|http\.fragment|user\..*|client\.address)$/
-
 export function scrubSpan(span: StreamedSpanJSON): StreamedSpanJSON {
-  const attributes: StreamedSpanJSON['attributes'] = {}
-  for (const [key, value] of Object.entries(span.attributes ?? {})) {
-    if (SPAN_DROPPED_ATTRIBUTES.test(key)) continue
-    attributes[key] = scrubValue(value) as (typeof attributes)[string]
+  return {
+    ...span,
+    name: scrubText(span.name),
+    attributes: scrubFields(span.attributes),
+    ...(span.links && { links: span.links.map((link) => ({
+      ...link,
+      ...(link.attributes && { attributes: scrubFields(link.attributes) }),
+    })) }),
   }
-  return { ...span, name: scrubText(span.name), attributes }
 }
 
 // At most `max` error events per page load, and each distinct error once.

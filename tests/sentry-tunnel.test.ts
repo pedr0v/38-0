@@ -77,21 +77,43 @@ describe('sentry tunnel', () => {
     expect(sent).not.toContain(OTHER_HOST)
   })
 
-  it('refuses a body over the size limit (413), declared or streamed', async () => {
-    const big = envelope({ dsn: DSN }, `{"type":"event"}\n${'x'.repeat(MAX_ENVELOPE_BYTES)}`)
-    const declared = await run(post(big, { 'content-length': String(big.length) }))
-    expect(declared.response.status).toBe(413)
-    expect(declared.fetcher).not.toHaveBeenCalled()
+  it('refuses an oversized declaration before reading a small valid envelope', async () => {
+    expect(MAX_ENVELOPE_BYTES).toBe(204_800)
+    const request = post(envelope({ dsn: DSN }), { 'content-length': String(MAX_ENVELOPE_BYTES + 1) })
+    const { response, fetcher } = await run(request)
+    expect(response.status).toBe(413)
+    expect(request.bodyUsed).toBe(false)
+    expect(fetcher).not.toHaveBeenCalled()
+  })
 
+  it.each([
+    { size: MAX_ENVELOPE_BYTES, declared: MAX_ENVELOPE_BYTES, status: 204 },
+    { size: MAX_ENVELOPE_BYTES, declared: undefined, status: 204 },
+    { size: MAX_ENVELOPE_BYTES + 1, declared: undefined, status: 413 },
+    { size: MAX_ENVELOPE_BYTES + 1, declared: MAX_ENVELOPE_BYTES, status: 413 },
+  ])('returns $status for $size bytes in chunks with declared length $declared', async ({ size, declared, status }) => {
+    const makeBody = (message: string) => envelope({ dsn: DSN }, `{"type":"event"}\n{"message":"${message}"}\n`)
+    const body = makeBody('x'.repeat(size - makeBody('').length))
+    const bytes = new TextEncoder().encode(body)
+    expect(bytes.byteLength).toBe(size)
     const stream = new ReadableStream<Uint8Array>({
       start(controller) {
-        controller.enqueue(new TextEncoder().encode(big))
+        controller.enqueue(bytes.subarray(0, MAX_ENVELOPE_BYTES - 1))
+        controller.enqueue(bytes.subarray(MAX_ENVELOPE_BYTES - 1))
         controller.close()
       },
     })
-    const streamed = await run(new Request(URL, { method: 'POST', body: stream, duplex: 'half' } as RequestInit))
-    expect(streamed.response.status).toBe(413)
-    expect(streamed.fetcher).not.toHaveBeenCalled()
+    const headers = new Headers()
+    if (declared !== undefined) headers.set('content-length', String(declared))
+    const request = new Request(URL, { method: 'POST', headers, body: stream, duplex: 'half' } as RequestInit)
+    const { response, fetcher } = await run(request)
+    expect(response.status).toBe(status)
+    if (status === 413) {
+      expect(fetcher).not.toHaveBeenCalled()
+    } else {
+      expect(fetcher).toHaveBeenCalledOnce()
+      expect(new TextDecoder().decode(fetcher.mock.calls[0][1]?.body as ArrayBuffer)).toBe(body)
+    }
   })
 
   it('refuses a compressed body it cannot check (415)', async () => {

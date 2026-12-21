@@ -189,6 +189,71 @@ describe('sentry options', () => {
     expect(target.test('https://project.supabase.co/rest/v1')).toBe(false)
   })
 
+  const ids = { trace_id: '0123456789abcdef0123456789abcdef', span_id: '0123456789abcdef' }
+
+  it('keeps only trace IDs and removes identity data from the serialized event', async () => {
+    const { beforeSend } = sentryOptions(settings)
+    const event = await beforeSend?.(errorEvent({
+      contexts: { trace: { ...ids, data: { email: EMAIL }, description: 'private-detail' } },
+      exception: { values: [{ stacktrace: { frames: [{
+        filename: `https://assets.example.invalid/${EMAIL}/app.js?v=2`, abs_path: `/${EMAIL}/app.js#source`, lineno: 7,
+      }] } }] },
+      extra: { accountId: Number(ACCOUNT_ID), nested: { user_id: 4321, attempts: 3 } },
+    }), {})
+    const json = JSON.stringify(event)
+    expect(json).not.toMatch(/private-detail|4321|[?]v=2|#source/)
+    for (const value of [EMAIL, ACCOUNT_ID]) expect(json).not.toContain(value)
+    expect(event?.contexts?.trace).toEqual(ids)
+    expect(event?.extra?.nested).toEqual({ user_id: REDACTED, attempts: 3 })
+    expect(event?.exception?.values?.[0].stacktrace?.frames).toEqual([{
+      filename: `https://assets.example.invalid/${REDACTED}/app.js`, abs_path: `/${REDACTED}/app.js`, lineno: 7,
+    }])
+  })
+
+  it.each([
+    ['/match?invite=demo-only#private', '/match'],
+    ['/match#private', '/match'],
+    ['/match?invite=demo-only', '/match'],
+    ['/match?filter[]=demo-only', '/match'],
+    ['match?invite=demo-only', 'match'],
+    ['../match#private', '../match'],
+    ['?invite=demo-only', ''],
+    ['#private', ''],
+  ])(
+    'removes relative URL details from configured callbacks for %s', async (url, path) => {
+      const { beforeSend, beforeSendLog, beforeSendSpan } = sentryOptions(settings)
+      const message = `GET ${url} failed`
+      const attributes = {
+        'url.full': url,
+        'http.url': 'match#private',
+        'url.query': 'invite=demo-only',
+        'url.fragment': 'private',
+        'account.id': 4321,
+        'http.response.status_code': 409,
+      }
+      const event = await beforeSend?.(errorEvent({
+        message, exception: { values: [{ value: message }] }, extra: { attributes },
+      }), {})
+      const log = beforeSendLog?.({ level: 'error', message, attributes })
+      const span = beforeSendSpan?.({
+        ...ids, name: `GET ${url}`, attributes, start_timestamp: 1, status: 'error', is_segment: true,
+        links: [{ ...ids, attributes }],
+      })
+      for (const result of [event, log, span]) {
+        expect(JSON.stringify(result)).not.toMatch(/invite|demo-only|private|4321/)
+      }
+      expect(event?.message).toBe(`GET ${path} failed`)
+      expect(event?.exception?.values?.[0].value).toBe(`GET ${path} failed`)
+      expect(log?.message).toBe(`GET ${path} failed`)
+      expect(span?.name).toBe(`GET ${path}`)
+      for (const result of [log, span, span?.links?.[0]]) {
+        expect(result?.attributes).toEqual({
+          'url.full': path, 'http.url': 'match', 'account.id': REDACTED, 'http.response.status_code': 409,
+        })
+      }
+    },
+  )
+
   it('caps error events at 20 per page through beforeSend', () => {
     const { beforeSend } = sentryOptions(settings)
     let sent = 0

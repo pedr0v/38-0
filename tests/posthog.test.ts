@@ -1683,6 +1683,40 @@ describe('auth_completed for Apple and Google', () => {
     expect(captured(ph, 'auth_completed')).toHaveLength(1)
   })
 
+  it('reads only the text entries of app_metadata.providers and ignores a providers that is not a list', async () => {
+    vi.stubEnv('VITE_POSTHOG_KEY', KEY)
+    const { analytics, ph, load } = await loadModules()
+    await load()
+    const PENDING_KEY = '38-0:analytics:oauth-pending:v1'
+    const pending = JSON.stringify({ method: 'google', surface: 'account_modal', at: NOW - 60_000 })
+    const account = (providers: unknown, provider?: string) => ({
+      created_at: '2025-01-01T00:00:00Z',
+      app_metadata: { provider, providers },
+      identities: [],
+    })
+
+    // Junk around the method neither breaks the read nor hides it.
+    localStorage.setItem(PENDING_KEY, pending)
+    analytics.trackOAuthCompletedOnce(account(['google', 1, null]), NOW)
+    expect(captured(ph, 'auth_completed')).toHaveLength(1)
+    expect(localStorage.getItem(PENDING_KEY)).toBeNull()
+
+    // Entries that are not text never count as the method.
+    localStorage.setItem(PENDING_KEY, pending)
+    analytics.trackOAuthCompletedOnce(account([1, null, { provider: 'google' }]), NOW)
+    analytics.trackOAuthCompletedOnce(account('google'), NOW)
+    expect(captured(ph, 'auth_completed')).toHaveLength(1)
+    expect(localStorage.getItem(PENDING_KEY)).toBe(pending)
+
+    // A providers that is not a list is skipped, and the other fields still answer.
+    analytics.trackOAuthCompletedOnce(account({ google: true }, 'google'), NOW)
+    expect(captured(ph, 'auth_completed')).toEqual([
+      expect.objectContaining({ method: 'google', is_new_account: false }),
+      expect.objectContaining({ method: 'google', is_new_account: false }),
+    ])
+    expect(localStorage.getItem(PENDING_KEY)).toBeNull()
+  })
+
   it('isNewAccount reads the e-mail confirmation for codes and the creation date for OAuth', async () => {
     const { analytics } = await loadModules()
     const since = NOW - 5 * 60_000

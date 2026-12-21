@@ -13,6 +13,7 @@ function runPreflight(cwd: string, args: string[] = []) {
   delete env.VITE_SUPABASE_URL
   delete env.VITE_SUPABASE_ANON_KEY
   delete env.VITE_POSTHOG_KEY
+  delete env.VITE_SENTRY_DSN
   delete env.VITE_NATIVE_APP
 
   return spawnSync(process.execPath, [SCRIPT, ...args], {
@@ -196,6 +197,49 @@ describe('production Supabase environment preflight', () => {
 
       expect(result.status).toBe(1)
       expect(result.stderr).toContain('index-test.js has a PostHog project key other than VITE_POSTHOG_KEY')
+    })
+  })
+
+  describe('Sentry in dist', () => {
+    // Made-up DSNs on a reserved domain: never a real project.
+    const DSN = 'https://0123456789abcdef0123456789abcdef@o1.ingest.example.invalid/42'
+    const OTHER_DSN = 'https://fedcba9876543210fedcba9876543210@o2.ingest.example.invalid/7'
+
+    it('accepts only the configured DSN, without printing any DSN', async () => {
+      await withTempProject(async (root) => {
+        await writeValidEnv(root, `VITE_SENTRY_DSN=${DSN}\n`)
+        await writeValidDist(root, { extra: `init({dsn:'${DSN}'})` })
+        expect(runPreflight(root, ['--dist']).status).toBe(0)
+
+        await writeFile(join(root, 'dist', 'assets', 'sentry-test.js'), `init({dsn:"${OTHER_DSN}"})`)
+        const result = runPreflight(root, ['--dist'])
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain('sentry-test.js has a Sentry DSN other than VITE_SENTRY_DSN')
+        expect(`${result.stdout}${result.stderr}`).not.toContain(DSN)
+        expect(`${result.stdout}${result.stderr}`).not.toContain(OTHER_DSN)
+      })
+    })
+
+    it('blocks any hardcoded DSN when none is configured', async () => {
+      await withTempProject(async (root) => {
+        await writeValidEnv(root)
+        await writeValidDist(root, { extra: `init({dsn:'${DSN}'})` })
+        const result = runPreflight(root, ['--dist'])
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain('index-test.js has a Sentry DSN other than VITE_SENTRY_DSN')
+      })
+    })
+
+    it('blocks a sourcemap left anywhere in dist', async () => {
+      await withTempProject(async (root) => {
+        await writeValidEnv(root)
+        await writeValidDist(root)
+        await mkdir(join(root, 'dist', 'assets', 'nested'), { recursive: true })
+        await writeFile(join(root, 'dist', 'assets', 'nested', 'chunk-test.js.map'), '{}')
+        const result = runPreflight(root, ['--dist'])
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain('chunk-test.js.map is a sourcemap')
+      })
     })
   })
 })

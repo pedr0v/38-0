@@ -67,6 +67,7 @@
     "tests/multiplayer-quick-play-room.test.ts",
     "tests/nativeIngestCors.test.ts",
     "tests/posthog.test.ts",
+    "tests/sentry-tunnel.test.ts",
     "tests/share-link-edge.test.ts",
     "tests/share-links.test.ts",
     "tests/site-content.test.ts",

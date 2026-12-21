@@ -8,6 +8,7 @@ import { reloadForStaleChunk, type ChunkReloadStorage } from './lazyScreen'
 import { AuthProvider } from './auth.tsx'
 import { installGa4 } from './ga4.ts'
 import { installPosthog } from './posthog.ts'
+import { captureSentryException, installSentry } from './sentry.ts'
 import { installRemoteFlags, selectCareerAtBoot } from './remoteFlags.ts'
 import { installNativeAnalytics } from './nativeAnalytics.ts'
 import { loadNativeBinaryVersion } from './nativeBinary.ts'
@@ -23,6 +24,7 @@ import { clearBootReload } from './lazyScreen'
 import { scalarText } from './scalarText'
 
 clearBootReload()
+installSentry()
 captureEmailAttribution()
 captureReferralLink()
 installGa4()
@@ -90,6 +92,7 @@ export class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErr
   componentDidCatch(error: unknown) {
     console.error('[38-0] app crashed before render', error)
     reportFatalAnalyticsError(error)
+    captureSentryException(error)
     reloadForStaleChunk(error, this.props.reloadPage, this.props.chunkReloadStorage)
   }
 

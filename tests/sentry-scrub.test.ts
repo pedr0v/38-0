@@ -1,0 +1,200 @@
+import { describe, expect, it } from 'vitest'
+import type { Breadcrumb, ErrorEvent, Log } from '@sentry/browser'
+import {
+  REDACTED,
+  createEventGate,
+  createLogGate,
+  scrubBreadcrumb,
+  scrubEvent,
+  scrubLog,
+  scrubSpan,
+  scrubText,
+  scrubUrl,
+  type StreamedSpanJSON,
+} from '../src/sentryScrub'
+import { SAME_ORIGIN_ONLY, sentryOptions } from '../src/sentryClient'
+import type { SentrySettings } from '../src/sentry'
+
+// Fake values only: shaped like the real thing, never real.
+const EMAIL = 'jogador.teste@example.com'
+const JWT = 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.c2lnbmF0dXJlLXRlc3Q'
+const UUID = '3f2b8c1e-9d4a-4c7b-8e2f-1a2b3c4d5e6f'
+const ACCOUNT_ID = '9876543210'
+
+describe('sentry text scrubbing', () => {
+  it.each([
+    ['an e-mail', `save failed for ${EMAIL}`, EMAIL],
+    ['a JWT', `token ${JWT} expired`, JWT],
+    ['a Bearer token', 'Authorization failed: Bearer abc.def-123', 'abc.def-123'],
+    ['a UUID', `room ${UUID} not found`, UUID],
+    ['an account id', `account ${ACCOUNT_ID} missing`, ACCOUNT_ID],
+    ['a CPF', 'cpf 123.456.789-09 rejected', '123.456.789-09'],
+    ['a phone number', 'call +55 11 91234-5678 now', '+55 11 91234-5678'],
+    ['a secret pair', 'refresh_token=abc123def456 invalid', 'abc123def456'],
+    ['a provider key', 'key sk_test_1234567890abcdef leaked', 'sk_test_1234567890abcdef'],
+    ['a long opaque id', 'session 4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a', '4f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a'],
+  ])('redacts %s', (_name, text, secret) => {
+    const out = scrubText(text)
+    expect(out).not.toContain(secret)
+    expect(out).toContain(REDACTED)
+  })
+
+  it('keeps ordinary error text readable', () => {
+    for (const text of ['Failed to fetch', 'Cannot read properties of undefined (reading \'id\')', 'Loading chunk 12 failed', 'version 2026-12-21']) {
+      expect(scrubText(text)).toBe(text)
+    }
+  })
+
+  it('strips the query string and the fragment of URLs', () => {
+    expect(scrubUrl(`https://38zero.com.br/multi/ABC?email=${EMAIL}#access_token=${JWT}`)).toBe('https://38zero.com.br/multi/ABC')
+    expect(scrubText(`GET https://api.example.invalid/x?code=abc&state=def failed`)).toBe('GET https://api.example.invalid/x failed')
+  })
+})
+
+function errorEvent(extra: Partial<ErrorEvent> = {}): ErrorEvent {
+  return { type: undefined, event_id: 'e1', ...extra } as ErrorEvent
+}
+
+describe('sentry event scrubbing', () => {
+  it('redacts PII in the message, the exception, the breadcrumbs and the extras', () => {
+    const event = scrubEvent(errorEvent({
+      message: `failed for ${EMAIL}`,
+      exception: { values: [{ type: 'Error', value: `user ${UUID} token ${JWT}`, stacktrace: { frames: [
+        { filename: 'https://38zero.com.br/assets/index.js?v=1', function: 'f', lineno: 1, colno: 2, vars: { email: EMAIL }, context_line: EMAIL },
+      ] } }] },
+      breadcrumbs: [
+        { category: 'navigation', data: { from: '/s/abc?ref=x', to: `/multi/${UUID}?email=${EMAIL}` } },
+        { category: 'console', message: EMAIL },
+        { category: 'ui.input', message: 'input[name=email]' },
+        { category: 'ui.click', message: 'button' },
+        { category: 'fetch', data: { method: 'post', url: `/api/x?token=${JWT}`, status_code: 500 } },
+        { category: 'fetch', data: { method: 'get', url: '/api/ok', status_code: 200 } },
+      ],
+      extra: { account: ACCOUNT_ID, nested: { note: `mail ${EMAIL}` } },
+      tags: { room: UUID },
+    }))
+    const json = JSON.stringify(event)
+    for (const secret of [EMAIL, UUID, JWT, ACCOUNT_ID, '?v=1', 'ref=x']) expect(json).not.toContain(secret)
+    expect(event.message).toBe(`failed for ${REDACTED}`)
+    expect(event.exception?.values?.[0].value).toBe(`user ${REDACTED} token ${REDACTED}`)
+    const frame = event.exception?.values?.[0].stacktrace?.frames?.[0]
+    expect(frame?.filename).toBe('https://38zero.com.br/assets/index.js')
+    expect(frame?.vars).toBeUndefined()
+    expect(frame?.context_line).toBeUndefined()
+    expect(event.breadcrumbs).toEqual([
+      { category: 'navigation', timestamp: undefined, data: { from: '/s/abc', to: `/multi/${REDACTED}` } },
+      { category: 'fetch', timestamp: undefined, level: 'error', type: 'http', data: { method: 'POST', url: '/api/x', status_code: 500 } },
+    ])
+    expect(event.extra).toEqual({ account: REDACTED, nested: { note: `mail ${REDACTED}` } })
+    expect(event.tags).toEqual({ room: REDACTED })
+  })
+
+  it('drops the user, cookies, headers and the query of the request', () => {
+    const event = scrubEvent(errorEvent({
+      user: { id: ACCOUNT_ID, email: EMAIL, ip_address: '203.0.113.9' },
+      server_name: 'host',
+      request: {
+        url: `https://38zero.com.br/?email=${EMAIL}`,
+        headers: { Cookie: 'sb=1', Referer: `https://38zero.com.br/?email=${EMAIL}` },
+        cookies: { sb: '1' },
+        query_string: `email=${EMAIL}`,
+      },
+      contexts: { user: { id: ACCOUNT_ID }, trace: { trace_id: 'abc', span_id: 'def' }, app: { note: EMAIL } },
+    }))
+    expect(event.user).toBeUndefined()
+    expect(event.server_name).toBeUndefined()
+    expect(event.request).toEqual({ url: 'https://38zero.com.br/' })
+    expect(event.contexts?.user).toBeUndefined()
+    expect(event.contexts?.trace).toEqual({ trace_id: 'abc', span_id: 'def' })
+    expect(JSON.stringify(event)).not.toContain(EMAIL)
+  })
+})
+
+describe('sentry breadcrumbs', () => {
+  it('keeps only navigations and failed requests', () => {
+    const crumbs: Breadcrumb[] = [
+      { category: 'console', level: 'warning', message: 'x' },
+      { category: 'ui.click', message: 'div' },
+      { category: 'ui.input', message: 'input' },
+      { category: 'sentry.event', message: 'x' },
+      { category: 'xhr', data: { method: 'GET', url: '/a', status_code: 204 } },
+    ]
+    for (const crumb of crumbs) expect(scrubBreadcrumb(crumb)).toBeNull()
+    expect(scrubBreadcrumb({ category: 'xhr', data: { method: 'GET', url: 'https://h.example.invalid/a?b=1' } }))
+      .toMatchObject({ type: 'http', data: { method: 'GET', url: '/a', status_code: undefined } })
+  })
+})
+
+describe('sentry logs and spans', () => {
+  it('sends only warn and error logs, scrubbed', () => {
+    const log = (level: Log['level']): Log => ({ level, message: `x ${EMAIL}`, attributes: { 'sentry.message.parameter.0': EMAIL, 'user.id': ACCOUNT_ID, where: UUID } })
+    for (const level of ['trace', 'debug', 'info', 'fatal'] as const) expect(scrubLog(log(level))).toBeNull()
+    for (const level of ['warn', 'error'] as const) {
+      expect(scrubLog(log(level))).toEqual({ level, message: `x ${REDACTED}`, attributes: { where: REDACTED } })
+    }
+  })
+
+  it('drops the query, fragment, user and client address of spans', () => {
+    const span = {
+      name: `GET /multi/${UUID}`,
+      attributes: { 'url.query': `?email=${EMAIL}`, 'url.fragment': 'x', 'user.id': ACCOUNT_ID, 'client.address': '203.0.113.9', 'url.full': `https://38zero.com.br/s/x?email=${EMAIL}` },
+    } as unknown as StreamedSpanJSON
+    expect(scrubSpan(span)).toEqual({ name: `GET /multi/${REDACTED}`, attributes: { 'url.full': 'https://38zero.com.br/s/x' } })
+  })
+})
+
+describe('sentry volume cap', () => {
+  const error = (value: string) => errorEvent({ exception: { values: [{ type: 'Error', value }] } })
+
+  it('sends each distinct error once and at most 20 per page load', () => {
+    const passes = createEventGate(20)
+    expect(passes(error('same'))).toBe(true)
+    expect(passes(error('same'))).toBe(false)
+    let sent = 1
+    for (let i = 0; i < 50; i++) if (passes(error(`e${i}`))) sent++
+    expect(sent).toBe(20)
+  })
+
+  it('caps logs per page load', () => {
+    const passes = createLogGate(3)
+    expect([passes(), passes(), passes(), passes()]).toEqual([true, true, true, false])
+  })
+})
+
+describe('sentry options', () => {
+  const settings: SentrySettings = {
+    dsn: 'https://0123456789abcdef0123456789abcdef@o1.ingest.example.invalid/42',
+    release: '38-0@abc1234',
+    environment: 'production',
+    surface: 'ios',
+    tracesSampleRate: 0.02,
+    tunnel: '/api/sentry-tunnel',
+  }
+
+  it('turns off every data collection and leaves out replay, feedback and sessions', () => {
+    const options = sentryOptions(settings)
+    expect(options.defaultIntegrations).toBe(false)
+    const names = (options.integrations as { name: string }[]).map((integration) => integration.name)
+    for (const name of ['Replay', 'Feedback', 'BrowserSession', 'Console', 'ReplayCanvas']) expect(names).not.toContain(name)
+    expect(Object.values(options.dataCollection ?? {}).every((value) =>
+      value === false || value === 0 || (Array.isArray(value) && value.length === 0)
+      || (typeof value === 'object' && value !== null && Object.values(value).every((inner) => inner === false)))).toBe(true)
+    expect(options).toMatchObject({ release: '38-0@abc1234', environment: 'production', tunnel: '/api/sentry-tunnel', initialScope: { tags: { surface: 'ios' } } })
+  })
+
+  it('propagates traces only to the same origin', () => {
+    const [target] = SAME_ORIGIN_ONLY
+    expect(target.test('/api/sentry-tunnel')).toBe(true)
+    expect(target.test('//evil.example.invalid/x')).toBe(false)
+    expect(target.test('https://project.supabase.co/rest/v1')).toBe(false)
+  })
+
+  it('caps error events at 20 per page through beforeSend', () => {
+    const { beforeSend } = sentryOptions(settings)
+    let sent = 0
+    for (let i = 0; i < 30; i++) {
+      if (beforeSend?.(errorEvent({ exception: { values: [{ type: 'Error', value: `e${i}` }] } }), {})) sent++
+    }
+    expect(sent).toBe(20)
+  })
+})

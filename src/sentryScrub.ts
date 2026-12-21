@@ -1,0 +1,203 @@
+// What leaves the browser for Sentry. Only type imports from the SDK, so the tests read these
+// functions without loading @sentry/browser. Nothing about the player may go out: no
+// account, no e-mail, no token, no query string, no id that could be joined back to a person.
+import type { Breadcrumb, BrowserOptions, ErrorEvent, Log, StackFrame } from '@sentry/browser'
+
+export type StreamedSpanJSON = Parameters<NonNullable<BrowserOptions['beforeSendSpan']>>[0]
+
+export const REDACTED = '[redacted]'
+
+const URL_IN_TEXT = /\b(?:https?|wss?|capacitor):\/\/[^\s"'<>`)\]}]+/gi
+const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi
+const BEARER = /\bBearer\s+[^\s"',;]+/gi
+const JWT = /\beyJ[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]*){1,2}/g
+const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi
+// A secret passed as name=value or "name": "value" (Supabase, Stripe and OAuth names among them).
+const SECRET_PAIR = /\b(access_token|refresh_token|id_token|token|apikey|api_key|secret|password|authorization|signature)(["']?\s*[:=]\s*["']?)[^\s"'&,;]+/gi
+// Provider keys that look like words: Stripe (sk_/pk_/rk_/whsec_), PostHog (phc_/phx_), GitHub.
+const PREFIXED_KEY = /\b(?:sk|pk|rk|whsec|phc|phx|ghp|gho|sbp)_[A-Za-z0-9_-]{8,}/g
+// Long opaque strings: hex digests, base64 tokens, session ids.
+const LONG_OPAQUE = /\b(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{32,}\b/g
+// Account ids and card numbers (6 or more digits in a row), CPFs and phone numbers.
+const LONG_NUMBER = /\b\d{6,}\b|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\+\d[\d\s()-]{7,}\d/g
+
+function stripQueryAndFragment(url: string): string {
+  const cut = url.search(/[?#]/)
+  return cut === -1 ? url : url.slice(0, cut)
+}
+
+export function scrubText(text: string): string {
+  return text
+    .replace(URL_IN_TEXT, stripQueryAndFragment)
+    .replace(BEARER, `Bearer ${REDACTED}`)
+    .replace(JWT, REDACTED)
+    .replace(EMAIL, REDACTED)
+    .replace(SECRET_PAIR, (_, name: string, separator: string) => `${name}${separator}${REDACTED}`)
+    .replace(PREFIXED_KEY, REDACTED)
+    .replace(UUID, REDACTED)
+    .replace(LONG_OPAQUE, REDACTED)
+    .replace(LONG_NUMBER, REDACTED)
+}
+
+// A URL as Sentry may keep it: no query string, no fragment, ids in the path redacted.
+export function scrubUrl(url: string): string {
+  return scrubText(stripQueryAndFragment(url))
+}
+
+// Only the path of a URL, for breadcrumbs. A relative URL is read against a placeholder origin.
+function urlPath(url: unknown): string {
+  if (typeof url !== 'string' || !url) return ''
+  try {
+    return scrubText(new URL(url, 'https://placeholder.invalid').pathname)
+  } catch {
+    return scrubText(stripQueryAndFragment(url))
+  }
+}
+
+const MAX_DEPTH = 6
+
+function scrubValue(value: unknown, depth = 0): unknown {
+  if (typeof value === 'string') return scrubText(value)
+  if (value === null || typeof value !== 'object') return value
+  if (depth >= MAX_DEPTH) return REDACTED
+  if (Array.isArray(value)) return value.map((item) => scrubValue(item, depth + 1))
+  const out: Record<string, unknown> = {}
+  for (const [key, item] of Object.entries(value)) {
+    out[key] = /^(user|email|cookies?|headers?|authorization|password|token|ip_address)$/i.test(key)
+      ? REDACTED
+      : scrubValue(item, depth + 1)
+  }
+  return out
+}
+
+const NAVIGATION = 'navigation'
+const NETWORK = new Set(['fetch', 'xhr'])
+
+// Navigation keeps the two paths; a network request only when it failed (no status or >= 400),
+// with its method, path and status. Console, clicks, inputs and everything else are dropped.
+export function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb | null {
+  const { category, data, timestamp, level } = breadcrumb
+  if (category === NAVIGATION) {
+    return { category, timestamp, data: { from: urlPath(data?.from), to: urlPath(data?.to) } }
+  }
+  if (category && NETWORK.has(category)) {
+    const status = typeof data?.status_code === 'number' ? data.status_code : undefined
+    if (status !== undefined && status < 400) return null
+    const method = typeof data?.method === 'string' ? data.method.toUpperCase().slice(0, 10) : undefined
+    return {
+      category,
+      timestamp,
+      level: level ?? 'error',
+      type: 'http',
+      data: { method, url: urlPath(data?.url), status_code: status },
+    }
+  }
+  return null
+}
+
+function scrubFrames(frames: StackFrame[] | undefined): StackFrame[] | undefined {
+  return frames?.map((frame) => {
+    const rest = { ...frame }
+    delete rest.vars
+    delete rest.pre_context
+    delete rest.context_line
+    delete rest.post_context
+    return {
+      ...rest,
+      ...(rest.filename !== undefined && { filename: stripQueryAndFragment(rest.filename) }),
+      ...(rest.abs_path !== undefined && { abs_path: stripQueryAndFragment(rest.abs_path) }),
+    }
+  })
+}
+
+export function scrubEvent(event: ErrorEvent): ErrorEvent {
+  const out: ErrorEvent = { ...event }
+  delete out.user
+  delete out.server_name
+  if (out.request) {
+    out.request = out.request.url ? { url: scrubUrl(out.request.url) } : {}
+  }
+  if (out.message) out.message = scrubText(out.message)
+  if (out.logentry) {
+    out.logentry = {
+      ...(out.logentry.message !== undefined && { message: scrubText(out.logentry.message) }),
+      ...(out.logentry.params && { params: out.logentry.params.map((param) => scrubValue(param)) }),
+    }
+  }
+  if (out.transaction) out.transaction = scrubUrl(out.transaction)
+  if (out.exception?.values) {
+    out.exception = {
+      ...out.exception,
+      values: out.exception.values.map((exception) => ({
+        ...exception,
+        ...(exception.value !== undefined && { value: scrubText(exception.value) }),
+        ...(exception.stacktrace && { stacktrace: { ...exception.stacktrace, frames: scrubFrames(exception.stacktrace.frames) } }),
+      })),
+    }
+  }
+  if (out.breadcrumbs) {
+    out.breadcrumbs = out.breadcrumbs
+      .map(scrubBreadcrumb)
+      .filter((breadcrumb): breadcrumb is Breadcrumb => breadcrumb !== null)
+  }
+  if (out.extra) out.extra = scrubValue(out.extra) as ErrorEvent['extra']
+  if (out.tags) out.tags = scrubValue(out.tags) as ErrorEvent['tags']
+  if (out.contexts) {
+    // The trace context holds the ids that link the error to its trace: kept as they are.
+    const { trace, ...contexts } = out.contexts
+    delete contexts.user
+    out.contexts = { ...(scrubValue(contexts) as ErrorEvent['contexts']), ...(trace && { trace }) }
+  }
+  return out
+}
+
+const LOG_LEVELS = new Set<Log['level']>(['warn', 'error'])
+
+export function scrubLog(log: Log): Log | null {
+  if (!LOG_LEVELS.has(log.level)) return null
+  const attributes: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(log.attributes ?? {})) {
+    // The template parameters repeat what the message holds; the user.* keys are the account.
+    if (key.startsWith('sentry.message.parameter.') || key.startsWith('user.')) continue
+    attributes[key] = scrubValue(value)
+  }
+  return { ...log, message: scrubText(String(log.message)), attributes }
+}
+
+// Span attributes that carry the query string or the fragment of a request on their own.
+const SPAN_DROPPED_ATTRIBUTES = /^(url\.query|url\.fragment|http\.query|http\.fragment|user\..*|client\.address)$/
+
+export function scrubSpan(span: StreamedSpanJSON): StreamedSpanJSON {
+  const attributes: StreamedSpanJSON['attributes'] = {}
+  for (const [key, value] of Object.entries(span.attributes ?? {})) {
+    if (SPAN_DROPPED_ATTRIBUTES.test(key)) continue
+    attributes[key] = scrubValue(value) as (typeof attributes)[string]
+  }
+  return { ...span, name: scrubText(span.name), attributes }
+}
+
+// At most `max` error events per page load, and each distinct error once.
+export function createEventGate(max = 20): (event: ErrorEvent) => boolean {
+  const seen = new Set<string>()
+  return (event) => {
+    if (seen.size >= max) return false
+    const key = eventFingerprint(event)
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  }
+}
+
+function eventFingerprint(event: ErrorEvent): string {
+  if (event.fingerprint?.length) return event.fingerprint.join('|')
+  const exception = event.exception?.values?.at(-1)
+  if (!exception) return `message:${event.message ?? event.logentry?.message ?? ''}`
+  const frame = exception.stacktrace?.frames?.at(-1)
+  const where = frame ? `${frame.filename ?? ''}:${frame.function ?? ''}:${frame.lineno ?? ''}:${frame.colno ?? ''}` : ''
+  return `${exception.type ?? ''}:${exception.value ?? ''}@${where}`
+}
+
+export function createLogGate(max = 50): () => boolean {
+  let sent = 0
+  return () => sent++ < max
+}

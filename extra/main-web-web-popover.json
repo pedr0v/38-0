@@ -1,0 +1,340 @@
+{
+ "res": {
+  "side": "main-web",
+  "shell": "web",
+  "sc": "popover",
+  "open": {
+   "n": 1,
+   "initial": {
+    "el": "button|Fechar notificações",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "tab": {
+   "visited": [
+    "button.btn.mini|Adicionar amigos →",
+    "button.btn.mini|Ver meu Passaporte →",
+    "button.btn.mini|Ver novidades →",
+    "button.btn.mini|Reabrir aviso do app →",
+    "button.btn.mini|Reabrir aviso do vitalício →",
+    "button|Fechar notificações"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "stab": {
+   "visited": [
+    "button.btn.mini|Reabrir aviso do vitalício →",
+    "button.btn.mini|Reabrir aviso do app →",
+    "button.btn.mini|Ver novidades →",
+    "button.btn.mini|Ver meu Passaporte →",
+    "button.btn.mini|Adicionar amigos →",
+    "button|Fechar notificações"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "heardTab": [],
+  "afterEsc": {
+   "n": 0,
+   "focusBack": true,
+   "active": {
+    "el": "button.app-rail-item.app-rail-notices|Avisos",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false
+   }
+  },
+  "besideTarget": "Multi",
+  "afterBeside": {
+   "n": 0,
+   "onClicked": true,
+   "onBell": false,
+   "active": {
+    "el": "a.app-rail-item|Multi",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false
+   },
+   "url": "/multi"
+  },
+  "errors": [],
+  "blocked": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ]
+ },
+ "log": [
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.mini|Adicionar amigos →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.mini|Ver meu Passaporte →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.btn.mini|Ver novidades →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.btn.mini|Reabrir aviso do app →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.btn.mini|Reabrir aviso do vitalício →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 5,
+   "el": "button|Fechar notificações",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.btn.mini|Adicionar amigos →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.btn.mini|Ver meu Passaporte →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 8,
+   "el": "button.btn.mini|Ver novidades →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 9,
+   "el": "button.btn.mini|Reabrir aviso do app →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 10,
+   "el": "button.btn.mini|Reabrir aviso do vitalício →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 11,
+   "el": "button|Fechar notificações",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.btn.mini|Reabrir aviso do vitalício →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.btn.mini|Reabrir aviso do app →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.btn.mini|Ver novidades →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.btn.mini|Ver meu Passaporte →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.btn.mini|Adicionar amigos →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button|Fechar notificações",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.btn.mini|Reabrir aviso do vitalício →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.btn.mini|Reabrir aviso do app →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 8,
+   "el": "button.btn.mini|Ver novidades →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 9,
+   "el": "button.btn.mini|Ver meu Passaporte →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 10,
+   "el": "button.btn.mini|Adicionar amigos →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 11,
+   "el": "button|Fechar notificações",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

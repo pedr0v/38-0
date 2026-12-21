@@ -1,0 +1,49 @@
+{
+ "res": {
+  "side": "main-native",
+  "shell": "mobile",
+  "sc": "back-legal",
+  "open": {
+   "opener": "button.app-btn.is-green|Entrar ou criar conta",
+   "open": 1,
+   "initial": {
+    "el": "button.account-sheet-close|fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "linkCount": 1,
+  "legal": {
+   "open": 1,
+   "initial": {
+    "el": "button.account-x|fechar documento",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   },
+   "frameSrc": "/termos.html"
+  },
+  "prevented": true,
+  "afterBack": {
+   "legal": 0,
+   "drawer": 1,
+   "active": {
+    "el": "a|Termos",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   },
+   "focusBack": true
+  },
+  "errors": [],
+  "blocked": []
+ },
+ "log": []
+}

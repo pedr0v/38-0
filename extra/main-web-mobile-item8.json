@@ -1,0 +1,50 @@
+{
+ "res": {
+  "side": "main-web",
+  "shell": "mobile",
+  "sc": "item8",
+  "open": {
+   "opener": "button.app-row.is-link|Abrir conta",
+   "open": 1,
+   "initial": {
+    "el": "button.account-sheet-close|fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "text": "DIV.overlay-sheet-handle|",
+  "afterClick": {
+   "el": "div.overlay-sheet-panel.overlay-sheet-panel--footer|Sua conta✕BBravo Qaqa-bravo-",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "afterStab": {
+   "el": "button.link-btn.account-foot-delete|Apagar conta",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "last": "Apagar conta",
+  "afterTab": {
+   "el": "button.account-sheet-close|fechar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "errors": [],
+  "blocked": [
+   "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+  ]
+ },
+ "log": []
+}

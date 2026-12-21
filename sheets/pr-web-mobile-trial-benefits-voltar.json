@@ -1,0 +1,256 @@
+{
+ "res": {
+  "side": "pr-web",
+  "shell": "mobile",
+  "sc": "trial-benefits-voltar",
+  "opener": "benefits-cta",
+  "intro": {
+   "drawer": 1,
+   "top": 1,
+   "initial": {
+    "el": "button.btn.green|Continuar para o Asaas →",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   },
+   "text": "Hoje você não paga nadaA 1ª cobrança é em 28/12: R$10 no cartão, e depois todo m"
+  },
+  "tab": {
+   "visited": [
+    "button.btn.ghost|Voltar",
+    "button.btn.green|Continuar para o Asaas →"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "stab": {
+   "visited": [
+    "button.btn.ghost|Voltar",
+    "button.btn.green|Continuar para o Asaas →"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "heardTab": [],
+  "after": {
+   "drawer": 0,
+   "top": 0,
+   "focusBack": true,
+   "active": {
+    "el": "button.benefits-cta|Começar 7 dias grátis →",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false
+   },
+   "url": "/benefits"
+  },
+  "errors": [],
+  "blocked": [],
+  "fns": [
+   "membership_promo_status",
+   "membership_promo_status",
+   "membership_promo_status",
+   "membership_my_gifts",
+   "league_invites_list",
+   "membership_promo_status",
+   "daily_home_snapshot",
+   "league_invites_list",
+   "membership_promo_status",
+   "multiplayer_my_public_profile",
+   "membership_promo_status",
+   "public_member_count",
+   "multiplayer_my_public_profile",
+   "membership_promo_status",
+   "membership_promo_status",
+   "friend_presence_heartbeat",
+   "claim_membership_trial_arm",
+   "membership_promo_status",
+   "multiplayer_my_public_profile",
+   "multiplayer_passport_status",
+   "multiplayer_pass_status",
+   "multiplayer_series_table"
+  ]
+ },
+ "log": [
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-tab",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.btn.ghost|Voltar",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "intro-stab",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.btn.green|Continuar para o Asaas →",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

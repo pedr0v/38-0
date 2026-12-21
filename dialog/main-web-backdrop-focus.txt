@@ -1,0 +1,3 @@
+after down {"el":"body|38–0o jornal da campanha per","hid":false,"body":true,"inside":false,"inert":false,"open":false}
+after {"el":"body|38–0o jornal da campanha per","hid":false,"body":true,"inside":false,"inert":false,"open":false}
+in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper fde-clos out:BUTTON.close-paper fde-clos in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper fde-clos --opened out:BUTTON.close-paper fde-clos in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft

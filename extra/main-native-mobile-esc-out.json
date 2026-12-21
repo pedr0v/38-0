@@ -1,0 +1,36 @@
+{
+ "res": {
+  "side": "main-native",
+  "shell": "mobile",
+  "sc": "esc-out",
+  "open": {
+   "opener": "button.app-btn.is-green|Entrar ou criar conta",
+   "open": 1,
+   "initial": {
+    "el": "button.account-sheet-close|fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "openerConnected": false,
+  "after": {
+   "open": 0,
+   "focusBack": false,
+   "active": {
+    "el": "body|PerfilPerfilEntre para salva",
+    "hid": false,
+    "body": true,
+    "inside": false,
+    "inert": false,
+    "open": false
+   },
+   "openerConnected": false
+  },
+  "errors": [],
+  "blocked": []
+ },
+ "log": []
+}

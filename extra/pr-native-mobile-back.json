@@ -1,0 +1,35 @@
+{
+ "res": {
+  "side": "pr-native",
+  "shell": "mobile",
+  "sc": "back",
+  "open": {
+   "opener": "button.app-row.is-link|Abrir conta",
+   "open": 1,
+   "initial": {
+    "el": "button.account-sheet-close|fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "prevented": true,
+  "after": {
+   "open": 0,
+   "focusBack": true,
+   "active": {
+    "el": "button.app-row.is-link|Abrir conta",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false
+   }
+  },
+  "errors": [],
+  "blocked": []
+ },
+ "log": []
+}

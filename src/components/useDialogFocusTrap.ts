@@ -65,20 +65,22 @@ function focusableIn(panel: HTMLElement): HTMLElement[] {
   return rendered.length > 0 ? rendered : nodes
 }
 
+// A Tab that ends outside the panel comes back in at the end it wrapped past.
+function wrapInto(panel: HTMLElement, backwards: boolean) {
+  const nodes = focusableIn(panel)
+  ;(nodes.length === 0 ? panel : backwards ? nodes[nodes.length - 1] : nodes[0]).focus(BY_KEY)
+}
+
 // Tab and Shift+Tab stay in the panel. The return value tells if the trap moved the focus.
 function trapTab(panel: HTMLElement, backwards: boolean, stepBack: (() => void) | undefined): boolean {
   const nodes = focusableIn(panel)
-  if (nodes.length === 0) {
-    panel.focus(BY_KEY)
+  const active = document.activeElement
+  if (nodes.length === 0 || !active || !panel.contains(active)) {
+    wrapInto(panel, backwards)
     return true
   }
   const first = nodes[0]
   const last = nodes[nodes.length - 1]
-  const active = document.activeElement
-  if (!active || !panel.contains(active)) {
-    ;(backwards ? last : first).focus(BY_KEY)
-    return true
-  }
   // The panel and a scroll area can hold the focus themselves (a click on their text), before the
   // first control: Shift+Tab from there would leave the panel too.
   const beforeFirst = !!(active.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -147,6 +149,11 @@ export function useDialogFocusTrap(
     const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null
     if (!heldBehindRef.current || !previousRef.current?.isConnected) previousRef.current = focused
     heldBehindRef.current = false
+    // A press on text in the panel sends the focus to the nearest focusable node around it, and to
+    // the body when there is none: a panel that can hold the focus keeps it inside.
+    const madeFocusable = !panel.hasAttribute('tabindex')
+    if (madeFocusable) panel.tabIndex = -1
+
     dialogStack.push({ id, panel, previous: previousRef })
     // React mounts nested passive effects child-first. Keep DOM ancestors below their descendants
     // regardless of that effect order; unrelated dialogs retain their mount order.
@@ -162,6 +169,26 @@ export function useDialogFocusTrap(
     }
 
     let tabMoved: number | undefined
+    // The direction of a Tab the browser is moving. Only the ends of the panel wrap by script, and
+    // Safari's Tab skips buttons, so its next stop after the last field can be outside the panel.
+    let browserTab: boolean | null = null
+    const tabLeft = (target: EventTarget | null) =>
+      browserTab !== null && topDialogId() === id && target instanceof Node && !panel.contains(target) && !inForeignModal(target)
+    const holdTab = () => {
+      const backwards = browserTab === true
+      browserTab = null
+      wrapInto(panel, backwards)
+    }
+    const onFocusIn = (event: FocusEvent) => {
+      if (tabLeft(event.target)) holdTab()
+    }
+    // The browser's Tab can leave the page too (to its own toolbar), and no node takes the focus.
+    const afterBrowserTab = () => {
+      tabMoved = undefined
+      if (tabLeft(document.activeElement)) holdTab()
+      browserTab = null
+      afterTabRef.current?.()
+    }
     // The key goes on to the window and the document after the trap: their listeners count it as
     // activity (the idle seat of a room, the broadcast clock, the section spy). A layer's Escape is
     // marked handled (preventDefault), and no other layer or listener acts on a handled Escape.
@@ -173,35 +200,37 @@ export function useDialogFocusTrap(
         return
       }
       if (event.key !== 'Tab') return
-      if (trapTab(panel, event.shiftKey, stepBackRef.current)) event.preventDefault()
-      if (afterTabRef.current) {
-        window.clearTimeout(tabMoved)
-        tabMoved = window.setTimeout(() => afterTabRef.current?.())
-      }
+      const moved = trapTab(panel, event.shiftKey, stepBackRef.current)
+      if (moved) event.preventDefault()
+      browserTab = moved || event.defaultPrevented ? null : event.shiftKey
+      window.clearTimeout(tabMoved)
+      tabMoved = window.setTimeout(afterBrowserTab)
     }
     const inside = (event: KeyboardEvent) => event.target instanceof Node && panel.contains(event.target)
-    // A modal dialog that is not in the stack owns its own keys, inside the panel or out of it.
-    const inForeignModal = (event: KeyboardEvent) => {
-      const modal = event.target instanceof Element ? event.target.closest('[aria-modal="true"]') : null
+    // A modal dialog that is not in the stack owns its own keys and focus, inside the panel or out of it.
+    function inForeignModal(target: EventTarget | null) {
+      const modal = target instanceof Element ? target.closest('[aria-modal="true"]') : null
       return !!modal && !dialogStack.some((entry) => modal.contains(entry.panel))
     }
     // A key from inside the panel is handled after the content's own handlers (React's sit on the
     // root, or on the body for a portal), so a picker that closes its own list on Escape keeps the
     // dialog open.
     const onPanelKey = (event: KeyboardEvent) => {
-      if (topDialogId() === id && inside(event) && !inForeignModal(event)) handleKey(event)
+      if (topDialogId() === id && inside(event) && !inForeignModal(event.target)) handleKey(event)
     }
     // A key from outside the panel (the focused node left the page, or sits behind the dialog) is
     // taken in the capture phase, before a dialog or a shortcut below hears it.
     const onOutsideKey = (event: KeyboardEvent) => {
-      if (topDialogId() === id && !inside(event) && !inForeignModal(event)) handleKey(event)
+      if (topDialogId() === id && !inside(event) && !inForeignModal(event.target)) handleKey(event)
     }
     document.body.addEventListener('keydown', onPanelKey)
     document.addEventListener('keydown', onOutsideKey, true)
+    document.addEventListener('focusin', onFocusIn, true)
     return () => {
       window.clearTimeout(tabMoved)
       document.body.removeEventListener('keydown', onPanelKey)
       document.removeEventListener('keydown', onOutsideKey, true)
+      document.removeEventListener('focusin', onFocusIn, true)
       const wasTopmost = topDialogId() === id
       const index = dialogStack.findIndex((entry) => entry.id === id)
       const above = index >= 0 ? dialogStack.splice(index).slice(1) : []
@@ -211,6 +240,7 @@ export function useDialogFocusTrap(
       // re-run effect captures the opener again instead of the panel's own first control.
       if (openRef.current && !enabledRef.current) {
         heldBehindRef.current = true
+        if (madeFocusable) panel.removeAttribute('tabindex')
         return
       }
       // A layer above this one that came from a control inside it gets this layer's opener, so it
@@ -224,6 +254,8 @@ export function useDialogFocusTrap(
       if (wasTopmost && previous?.isConnected && returnFocusRef.current?.() !== false) {
         previous.focus({ preventScroll: true })
       }
+      // After the focus left it: a browser blurs a focused node that stops being focusable.
+      if (madeFocusable) panel.removeAttribute('tabindex')
     }
   }, [active, initialFocus, panelRef])
 

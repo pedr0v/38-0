@@ -52,13 +52,19 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
       window.clearTimeout(insidePressEnded)
       insidePressEnded = window.setTimeout(() => { pressedInside.current = false })
     }
+    // A press that turns into a drag or a context menu may never send its mouseup.
+    const onPressDropped = () => { pressedInside.current = false }
     document.addEventListener('mousedown', onPress, true)
     document.addEventListener('mouseup', onRelease, true)
+    document.addEventListener('dragend', onPressDropped, true)
+    document.addEventListener('contextmenu', onPressDropped, true)
     return () => {
       window.clearTimeout(pressEnded)
       window.clearTimeout(insidePressEnded)
       document.removeEventListener('mousedown', onPress, true)
       document.removeEventListener('mouseup', onRelease, true)
+      document.removeEventListener('dragend', onPressDropped, true)
+      document.removeEventListener('contextmenu', onPressDropped, true)
     }
   }, [])
 

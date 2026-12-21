@@ -908,6 +908,29 @@ describe('a press on text inside the top dialog', () => {
     expect(document.activeElement).toBe(field)
     expect(within(dialog).queryByRole('listbox')).toBeNull()
   })
+
+  it.each([
+    ['a drag', (node: HTMLElement) => fireEvent.dragEnd(node)],
+    ['a context menu', (node: HTMLElement) => fireEvent.contextMenu(node)],
+  ])('ends a press on the label that turns into %s, so the panel handing the focus back leaves the list closed', async (_kind, drop) => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    const label = within(dialog).getByText('Time do coração')
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    fireEvent.keyDown(field, { key: 'Escape' })
+
+    // No mouseup follows this press. Later the panel takes the focus without one, as WebKit does on
+    // a tap on its text, and hands it to the field.
+    pressTextLikeABrowser(label)
+    expect(document.activeElement).toBe(dialog)
+    drop(label)
+    await nextTick()
+    act(() => dialog.blur())
+    act(() => dialog.focus())
+    expect(document.activeElement).toBe(field)
+    expect(within(dialog).queryByRole('listbox')).toBeNull()
+  })
 })
 
 describe('the club list of the club picker', () => {
@@ -956,6 +979,21 @@ describe('the club list of the club picker', () => {
     act(() => field.focus())
     expect(document.activeElement).toBe(field)
     expect(screen.getByRole('listbox')).toBeTruthy()
+  })
+
+  it.each([
+    ['', (node: ReactNode) => node],
+    [' under StrictMode', (node: ReactNode) => <StrictMode>{node}</StrictMode>],
+  ])('removes every press listener it adds to the document once it unmounts%s', (_mode, wrap) => {
+    const add = vi.spyOn(document, 'addEventListener')
+    const remove = vi.spyOn(document, 'removeEventListener')
+    const types = ['mousedown', 'mouseup', 'dragend', 'contextmenu']
+    const pressListeners = (spy: typeof add, type: string) =>
+      spy.mock.calls.filter(([kind, , capture]) => kind === type && capture === true).map(([, listener]) => listener)
+    const view = render(wrap(<ClubPicker value={null} onChange={() => {}} label="Time" />))
+    for (const type of types) expect(pressListeners(add, type).length).toBeGreaterThan(0)
+    view.unmount()
+    for (const type of types) expect(pressListeners(remove, type)).toEqual(pressListeners(add, type))
   })
 })
 

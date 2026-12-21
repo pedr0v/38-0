@@ -14,7 +14,7 @@ import {
   scrubText,
   tracesSampleRate,
 } from '../workers/shared/src/sentryScrub.ts'
-import { sentryEnabled, workerSentryOptions } from '../workers/shared/src/sentry.ts'
+import { localTraceRequest, sentryEnabled, workerSentryOptions } from '../workers/shared/src/sentry.ts'
 import { envelopeTarget } from '../functions/_sentry'
 import { CONTENT_SECURITY_POLICY, onRequest as onMiddleware } from '../functions/_middleware'
 
@@ -22,7 +22,7 @@ const JWT = 'eyJhbGciOiJFUzI1NiJ9.eyJzdWIiOiJhYmMifQ.c2lnbmF0dXJlLXZhbHVl'
 const TICKET = 'v1.eyJ1c2VySWQiOiJhYmMiLCJjb2RlIjoiV1NBMjM0NSJ9.Zm9vYmFyYmF6cXV4MTIz'
 const UUID = '0b6f1c8e-3f0a-4b1e-9c2d-7a5e8f9d1c2b'
 const EMAIL = 'someone@example.com'
-const SECRETS = [JWT, TICKET, UUID, EMAIL, 'WSA2345', 'ABCDEFG', 'super-secret']
+const SECRETS = [JWT, TICKET, UUID, EMAIL, 'WSA2345', 'ABCDEFG', 'super-secret', 'BCDFGH', 'pw-synthetic', 'cookie-synthetic', 'ticket-synthetic', 'fragment-synthetic', 'socket-synthetic']
 
 function expectClean(value: unknown): void {
   const text = JSON.stringify(value)
@@ -34,14 +34,14 @@ describe('scrubText', () => {
     const text = `Bearer ${JWT} ticket ${TICKET} from ${EMAIL} account ${UUID} room WSA2345 and ABCDEFG at https://mp.example/v1/rooms/WSA2345/ws?ticket=abc&x=1`
     const out = scrubText(text)
     expectClean(out)
-    expect(out).toContain(`Bearer ${REDACTED}`)
-    expect(out).toContain(`https://mp.example/v1/rooms/${REDACTED}/ws`)
+    expect(out).toBe(REDACTED)
     expect(out).not.toContain('?')
   })
 
-  it('keeps plain words, short codes of error names and numbers', () => {
-    expect(scrubText('db-unavailable after 3 tries (HTTP 503)')).toBe('db-unavailable after 3 tries (HTTP 503)')
-    expect(scrubText('TypeError: bad input')).toBe('TypeError: bad input')
+  it('keeps diagnostic names and rejects arbitrary free text', () => {
+    expect(scrubText('db-unavailable after 3 tries (HTTP 503)')).toBe(REDACTED)
+    expect(scrubText('TypeError: bad input')).toBe(REDACTED)
+    expect(scrubText('{"evt":"mp-room-account-deletions","note":"pw-synthetic"}')).toBe('mp-room-account-deletions')
   })
 })
 
@@ -61,7 +61,7 @@ describe('scrubEvent', () => {
     const e = event as Record<string, unknown>
     expect(e.user).toBeUndefined()
     expect(e.server_name).toBeUndefined()
-    expect(e.request).toEqual({ method: 'GET', url: 'https://mp.example/v1/whoami' })
+    expect(e.request).toEqual({ method: 'GET', url: '/v1/whoami' })
     expect(e.tags).toMatchObject({ surface: 'worker', worker: 'mp-api' })
   })
 
@@ -76,25 +76,58 @@ describe('scrubEvent', () => {
     expect(clean.message).not.toContain('1234567')
   })
 
+  it('discards keys, envelope metadata, arbitrary spans and console arguments', () => {
+    const secret = 'cookie=cookie-synthetic ticket=ticket-synthetic password=pw-synthetic BCDFGH'
+    const fields = { [secret]: secret, frame: 'socket-synthetic' }
+    expectClean(scrubEvent({
+      message: secret, logentry: { message: secret, params: [fields] }, tags: fields,
+      sdkProcessingMetadata: { dynamicSamplingContext: fields }, fingerprint: [secret],
+      transaction: '/multi/BCDFGH', contexts: { trace: { data: fields }, ws: fields },
+      spans: [{ op: secret, description: secret, data: fields }],
+      breadcrumbs: [{ category: 'console', message: secret, data: { arguments: [fields] } }],
+    }))
+    expectClean(scrubLog({ level: 'warn', message: secret, attributes: fields }))
+  })
+
   it('never sends a WebSocket breadcrumb', () => {
     expect(scrubBreadcrumb({ category: 'websocket', message: '{"type":"hello"}' })).toBeNull()
-    expect(scrubBreadcrumb({ category: 'fetch', data: { url: `https://x.example/a?t=${JWT}`, method: 'GET', status_code: 200, body: 'x' } })).toEqual({ category: 'fetch', data: { url: 'https://x.example/a', method: 'GET', status_code: 200 } })
+    expect(scrubBreadcrumb({ category: 'fetch', data: { url: `https://x.example/a?t=${JWT}`, method: 'GET', status_code: 200, body: 'x' } })).toEqual({ category: 'fetch', data: { url: '/:unknown', method: 'GET', status_code: 200 } })
   })
 })
 
 describe('scrubLog', () => {
-  it('sends warn and error only, scrubbed, keeping the attributes of the SDK', () => {
+  it('sends warn and error only, scrubbed, keeping only trusted configuration', () => {
     expect(scrubLog({ level: 'info', message: 'hi' })).toBeNull()
     expect(scrubLog({ level: 'fatal', message: 'hi' })).toBeNull()
     expectClean(scrubLog({ level: 'error', message: 'failed', attributes: { 'sentry.message.parameter.0': EMAIL } }))
     expect(scrubLog({ level: 'debug', message: 'hi' })).toBeNull()
-    const log = scrubLog({ level: 'warn', message: `retry for ${UUID}`, attributes: { 'sentry.release': 'abcdef0123456789abcdef', userId: UUID, note: `room WSA2345` } }, { surface: 'worker' })
+    const log = scrubLog({ level: 'warn', message: `retry for ${UUID}`, attributes: { 'sentry.release': 'abcdef0123456789abcdef', userId: UUID, note: `room WSA2345` } }, { surface: 'worker', 'sentry.release': 'abcdef0123456789abcdef' })
     expectClean(log)
-    expect(log).toMatchObject({ level: 'warn', attributes: { 'sentry.release': 'abcdef0123456789abcdef', userId: REDACTED, surface: 'worker' } })
+    expect(log?.attributes).not.toHaveProperty('userId')
+    expect(log).toMatchObject({ level: 'warn', attributes: { 'sentry.release': 'abcdef0123456789abcdef', surface: 'worker' } })
   })
 })
 
 describe('traces', () => {
+  it('takes no incoming decision, random value or trace metadata into the SDK', async () => {
+    const request = localTraceRequest(new Request('https://example.invalid/v1/rooms', {
+      method: 'POST', body: 'sample', headers: { 'sentry-trace': 'parent', baggage: 'sentry-sample_rand=0', authorization: 'test' },
+    }))
+    expect(request.headers.get('sentry-trace')).toBeNull()
+    expect(request.headers.get('baggage')).toBeNull()
+    expect(request.headers.get('authorization')).toBe('test')
+    expect(await request.text()).toBe('sample')
+  })
+
+  it.each([
+    [undefined, 0.019, true], [undefined, 0.02, false], ['0', 0, false], ['1', 0.099, true], ['1', 0.1, false],
+  ] as const)('decides locally at %s with draw %s', (rate, draw, expected) => {
+    const options = workerSentryOptions({ SENTRY_TRACES_SAMPLE_RATE: rate }, 'mp-api', undefined, () => draw)
+    for (const parentSampled of [true, false]) {
+      expect(options.tracesSampler?.({ parentSampled, parentSampleRate: Number(parentSampled), name: 'test', attributes: {}, inheritOrSampleWith: () => Number(parentSampled) })).toBe(expected)
+    }
+  })
+
   it('samples 2% by default and never more than 10%', () => {
     expect(tracesSampleRate(undefined)).toBe(0.02)
     expect(tracesSampleRate('')).toBe(0.02)
@@ -157,7 +190,7 @@ describe('workerSentryOptions', () => {
 describe('Pages Functions', () => {
   const pages = { SENTRY_PAGES_DSN: 'https://pages@pages.invalid/42', SENTRY_TRACES_SAMPLE_RATE: '0' }
   const tunnel = { SENTRY_DSN: 'https://web@web.invalid/13' }
-  const request = new Request(`https://site.invalid/s/WSA2345?ticket=${TICKET}`, {
+  const request = new Request(`https://site.invalid/multi/BCDFGH?ticket=${TICKET}#fragment-synthetic`, {
     method: 'POST', headers: { authorization: `Bearer ${JWT}`, cookie: 'sb=super-secret' }, body: 'super-secret',
   })
 
@@ -199,7 +232,7 @@ describe('Pages Functions', () => {
     const { send, waits } = collector()
     vi.spyOn(Math, 'random').mockReturnValue(0)
     const env = { ...tunnel, ...pages, SENTRY_TRACES_SAMPLE_RATE: '1', SENTRY_ENVIRONMENT: 'test', SENTRY_RELEASE: 'test-release' }
-    const failure = new Error(`no room WSA2345 for ${EMAIL} ${UUID} ${TICKET} Bearer ${JWT}`)
+    const failure = new Error(`password=pw-synthetic cookie=cookie-synthetic ticket=ticket-synthetic socket-synthetic no room WSA2345 for ${EMAIL} ${UUID} ${TICKET} Bearer ${JWT}`)
     const ctx = { request, env, next: () => { throw failure }, waitUntil: (task: Promise<unknown>) => waits.push(task) }
     await expect(onMiddleware(ctx as never)).rejects.toBe(failure)
     expect(waits.length).toBeGreaterThan(0)
@@ -216,6 +249,8 @@ describe('Pages Functions', () => {
       if (item.type === 'log') expect(item).toMatchObject({ item_count: 1, content_type: 'application/vnd.sentry.items.log+json' })
       items.set(item.type, JSON.parse(payload) as unknown)
     }
+    expect([...items.keys()].sort()).toEqual(['event', 'log', 'transaction'])
+    expect(items.get('event')).toMatchObject({ request: { method: 'POST', url: '/multi/:id' } })
     const traceId = (items.get('transaction') as { contexts: { trace: { trace_id: string } } }).contexts.trace.trace_id
     expect(traceId).toMatch(/^[0-9a-f]{32}$/)
     const common = { tags: { surface: 'pages-function' }, environment: 'test', release: 'test-release', contexts: { trace: { trace_id: traceId } } }

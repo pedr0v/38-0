@@ -24,6 +24,9 @@ describe('multiplayer Workers in workerd with Sentry on', () => {
   let server: Server
   let supabaseUrl = ''
   const envelopes: string[] = []
+  const fixtureEnvelopes: string[] = []
+  const tunnels: string[] = []
+  let refused = false
   let api: ReturnType<typeof createTestHarness>
   let rooms: ReturnType<ReturnType<typeof createTestHarness>['getWorker']>
   let token = ''
@@ -38,13 +41,15 @@ describe('multiplayer Workers in workerd with Sentry on', () => {
         res.end(JSON.stringify(signer.jwks))
         return
       }
-      if (req.method === 'POST' && req.url?.startsWith('/api/1/envelope/')) {
+      if (req.url?.startsWith('/tunnel')) tunnels.push(req.url)
+      if (req.method === 'POST' && req.url?.startsWith('/api/')) {
+        const target = req.url.startsWith('/api/1/') ? envelopes : fixtureEnvelopes
         const chunks: Buffer[] = []
         req.on('data', (chunk: Buffer) => chunks.push(chunk))
         req.on('end', () => {
           const body = Buffer.concat(chunks)
-          envelopes.push((req.headers['content-encoding'] === 'gzip' ? gunzipSync(body) : body).toString('utf8'))
-          res.writeHead(200, { 'content-type': 'application/json' })
+          target.push((req.headers['content-encoding'] === 'gzip' ? gunzipSync(body) : body).toString('utf8'))
+          res.writeHead(refused && target === fixtureEnvelopes ? 503 : 200, { 'content-type': 'application/json' })
           res.end('{}')
         })
         return
@@ -119,6 +124,60 @@ describe('multiplayer Workers in workerd with Sentry on', () => {
     expect(frames[0]).toMatchObject({ type: 'welcome', role: 'spectator' })
     socket.close(1000, 'done')
   })
+
+  it.each(['off', 'default', 'zero', 'refused'])('checks the final SDK envelopes and response with collector %s', async (mode) => {
+    fixtureEnvelopes.length = 0
+    refused = mode === 'refused'
+    const fixture = createTestHarness({
+      workers: [{
+        configPath: resolve(rootDir, 'tests/fixtures/sentry-worker/wrangler.json'),
+        vars: {
+          SENTRY_DSN: mode === 'off' ? '' : supabaseUrl.replace('http://', 'http://fixture@') + '/2',
+          SENTRY_TUNNEL: supabaseUrl + '/tunnel',
+          SENTRY_TRACES_SAMPLE_RATE: mode === 'zero' ? '0' : '',
+          SENTRY_RELEASE: 'test-release', SENTRY_ENVIRONMENT: 'test',
+        },
+      }],
+    })
+    const parent = '1234567890abcdef1234567890abcdef'
+    try {
+      await fixture.listen()
+      const response = await fixture.fetch('/multi/BCDFGH?account=account-synthetic#fragment-synthetic', {
+        headers: {
+          'sentry-trace': parent + '-1234567890abcdef-1',
+          baggage: 'sentry-sample_rand=0,sentry-transaction=baggage-synthetic,sentry-release=baggage-synthetic',
+          cookie: 'id=cookie-synthetic',
+        },
+      })
+      expect(response.status).toBe(202)
+      expect(response.headers.get('x-fixture')).toBe('unchanged')
+      expect(await response.text()).toBe('fixture response')
+      if (mode !== 'off') {
+        const expected = mode === 'zero' ? ['event', 'log'] : ['event', 'log', 'transaction']
+        await expect.poll(() => fixtureEnvelopes.map(body => (JSON.parse(body.split('\n')[1]) as { type: string }).type).sort(), { timeout: 10000 }).toEqual(expected)
+      }
+    } finally {
+      await fixture.close()
+    }
+    expect(tunnels).toHaveLength(0)
+    if (mode === 'off') expect(fixtureEnvelopes).toHaveLength(0)
+    for (const body of fixtureEnvelopes) {
+      const [header, item, payload] = body.split('\n')
+      expect(JSON.parse(header)).not.toHaveProperty('trace')
+      if ((JSON.parse(item) as { type: string }).type === 'transaction') {
+        expect(JSON.parse(payload)).toMatchObject({ spans: [expect.objectContaining({ op: 'http.client' })] })
+      }
+    }
+    const sent = fixtureEnvelopes.join('\n')
+    expect(sent).not.toContain(parent)
+    expect(sent).not.toMatch(/BCDFGH|synthetic|password=|ticket=|cookie=/)
+    if (mode === 'zero') expect(sent).not.toContain('"type":"transaction"')
+    if (mode !== 'off') {
+      expect(sent).toContain('TypeError')
+      expect(sent).toContain('test-release')
+      expect(sent).toContain('/multi/:id')
+    }
+  }, 30000)
 
   it('a warn line of the cron reaches the ingest as a log, and nothing sent names an account, a token, a ticket or a room', async () => {
     const result = await api.getWorker().scheduled({ cron: '* * * * *', scheduledTime: new Date() })

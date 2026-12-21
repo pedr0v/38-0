@@ -36,8 +36,18 @@ export function sentryEnabled(env: SentryEnv): boolean {
   return sentryDsn(env.SENTRY_DSN) !== null
 }
 
-export function workerSentryOptions(env: SentryEnv, worker: SentryWorker, budgets = { errors: errorBudget, logs: logBudget }): CloudflareOptions {
+// Baggage can supply both the sampling draw and arbitrary envelope metadata.
+export function localTraceRequest(request: Request): Request {
+  if (!request.headers.has('sentry-trace') && !request.headers.has('baggage')) return request
+  const headers = new Headers(request.headers)
+  headers.delete('sentry-trace')
+  headers.delete('baggage')
+  return new Request(request, { headers })
+}
+
+export function workerSentryOptions(env: SentryEnv, worker: SentryWorker, budgets = { errors: errorBudget, logs: logBudget }, random = Math.random): CloudflareOptions {
   const dsn = sentryDsn(env.SENTRY_DSN)
+  const rate = tracesSampleRate(env.SENTRY_TRACES_SAMPLE_RATE)
   const tags = { surface: 'worker', worker }
   return {
     dsn: dsn ?? undefined,
@@ -46,9 +56,12 @@ export function workerSentryOptions(env: SentryEnv, worker: SentryWorker, budget
     release: env.SENTRY_RELEASE || undefined,
     // Set here so the SDK never reads SENTRY_DEBUG, SENTRY_TUNNEL or SENTRY_TRACE_LIFECYCLE from env.
     debug: false,
-    tunnel: undefined,
+    tunnel: '',
     traceLifecycle: 'static',
-    tracesSampleRate: tracesSampleRate(env.SENTRY_TRACES_SAMPLE_RATE),
+    tracesSampleRate: rate,
+    // A numeric rate alone lets a sampled parent override our budget.
+    tracesSampler: () => random() < rate,
+    tracePropagationTargets: [],
     dataCollection: {
       userInfo: false,
       cookies: false,
@@ -68,7 +81,10 @@ export function workerSentryOptions(env: SentryEnv, worker: SentryWorker, budget
     beforeSendTransaction: (event) => scrubEvent(event, tags),
     beforeBreadcrumb: (breadcrumb) => scrubBreadcrumb(breadcrumb),
     beforeSendLog: (log) => {
-      const kept = scrubLog(log, tags)
+      const attributes: Record<string, string> = { ...tags }
+      if (env.SENTRY_RELEASE) attributes['sentry.release'] = env.SENTRY_RELEASE
+      if (env.SENTRY_ENVIRONMENT) attributes['sentry.environment'] = env.SENTRY_ENVIRONMENT
+      const kept = scrubLog(log, attributes)
       return kept && budgets.logs.admit() ? kept : null
     },
   }

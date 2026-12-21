@@ -1,11 +1,6 @@
 // What our own Sentry events may carry, for the Workers (mp-api, mp-rooms) and the Pages Functions.
 // No SDK import: the Pages middleware reads this module without loading @sentry/cloudflare.
 //
-// An event keeps its exception types, stack frames (no local variables), error codes, the HTTP
-// method and the path of the request with every id taken out. It loses the user, the headers, the
-// cookies, the query string, the body and the address, and every e-mail, token, room ticket,
-// account id and room code in its text becomes REDACTED.
-
 export const REDACTED = '[redacted]'
 
 /** Default share of traced requests in the Workers: the rooms see a lot of traffic. */
@@ -33,189 +28,133 @@ export function sentryDsn(value: string | undefined): string | null {
   return dsn ? dsn : null
 }
 
-// Order matters: a JWT or a ticket is redacted whole before the generic long-token rule sees its parts.
-const TEXT_RULES: readonly [RegExp, string][] = [
-  [/\b(Bearer|Basic)\s+[^\s"',;]+/gi, `$1 ${REDACTED}`],
-  [/\beyJ[\w-]*\.[\w-]+\.[\w-]*/g, REDACTED],
-  // Room tickets: v<n>.<payload>.<mac> (mpCore/roomTicket.ts).
-  [/\bv\d+\.[\w-]{8,}\.[\w-]{8,}/g, REDACTED],
-  [/[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/g, REDACTED],
-  [/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, REDACTED],
-  // The query string of any URL: tokens and ids ride there.
-  [/(https?:\/\/[^\s?#"']*)\?[^\s#"']*/g, '$1'],
-  // The id segment of a room, share-link or challenge path.
-  [/\/(rooms|s|d)\/(?!\[redacted\])[^/?#\s"']+/g, `/$1/${REDACTED}`],
-  // Keys, secrets, hashes and other opaque tokens.
-  [/\b[\w-]{32,}\b/g, REDACTED],
-  [/\b[0-9a-f]{16,}\b/gi, REDACTED],
-  // Room codes (4 to 8 of A-Z0-9, mpCore/roomTicket.ts): with a digit, or the 7 letters of a DO room.
-  [/\b(?=[A-Z0-9]{4,8}\b)(?=[A-Z]*\d)(?=\d*[A-Z])[A-Z0-9]{4,8}\b/g, REDACTED],
-  [/\b[A-Z0-9]{7}\b/g, REDACTED],
-  [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, REDACTED],
-  [/(?:[a-f0-9]{0,4}:){2,7}[a-f0-9]{0,4}/gi, REDACTED],
-]
-
-export function scrubText(text: string): string {
-  let out = text
-  for (const [pattern, replacement] of TEXT_RULES) out = out.replace(pattern, replacement)
-  return out
-}
-
-// A value under one of these keys is dropped whole, whatever it looks like.
-const SECRET_KEY = /authori[sz]ation|cookie|token|ticket|secret|passw|email|e-mail|dsn|signature|api[-_]?key|^key$|^code$|room[-_]?code|user[-_]?id|account[-_]?id|^ip$|ip[-_]?address|cf-connecting-ip|x-forwarded-for|^body$|^data$|^payload$|^frame$|header|^user$|websocket|query_string/i
-
-const MAX_DEPTH = 6
-
-/** A deep copy of `value` with every string scrubbed and every secret key redacted. */
-function scrubValue(value: unknown, depth = 0): unknown {
-  if (typeof value === 'string') return scrubText(value)
-  if (value == null || typeof value !== 'object') return value
-  if (depth >= MAX_DEPTH) return REDACTED
-  if (Array.isArray(value)) return value.map((item) => scrubValue(item, depth + 1))
-  const out: Record<string, unknown> = {}
-  for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
-    out[key] = SECRET_KEY.test(key) ? REDACTED : scrubValue(item, depth + 1)
-  }
-  return out
-}
-
-/** The URL with its query, fragment and ids taken out. */
-function scrubUrl(url: string): string {
-  const cut = url.split(/[?#]/, 1)[0] ?? ''
-  return scrubText(cut)
-}
-
 type Loose = Record<string, unknown>
 
 function isLoose(value: unknown): value is Loose {
   return value != null && typeof value === 'object' && !Array.isArray(value)
 }
 
-function scrubRequest(request: unknown): Loose | undefined {
-  if (!isLoose(request)) return undefined
+function known(value: unknown, allowed: readonly string[], fallback = REDACTED): string {
+  return typeof value === 'string' && allowed.includes(value) ? value : fallback
+}
+
+const METHODS = ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS', 'HEAD']
+const ERRORS = ['Error', 'TypeError', 'RangeError', 'ReferenceError', 'SyntaxError', 'URIError', 'AbortError', 'NonError']
+const EVENTS = [
+  'mp-room-account-deletions', 'mp-room-effect', 'mp-api-error', 'mp-api-db-close-error',
+  'mp-api-ticket-refused', 'mp-api-ticket-secret-unusable', 'mp-api-ticket-seat-check-error',
+  'mp-api-ticket-claims-error', 'mp-api-room-forward-error', 'mp-api-room-create-error',
+  'mp-api-room-list-error', 'mp-api-read-error', 'mp-api-room-auth-error', 'mp-api-jwk-skipped',
+  'mp-flags-unavailable', 'mp-client-flags-unavailable', 'mp-client-flags-invalid',
+]
+
+export function scrubText(text: string): string {
+  if (/^Pages request failed \(HTTP [45]\d\d\)$/.test(text)) return text
+  if (text.startsWith('{')) {
+    try {
+      const parsed: unknown = JSON.parse(text)
+      if (isLoose(parsed)) return known(parsed.evt, EVENTS)
+    } catch {
+      return REDACTED
+    }
+  }
+  return known(text, EVENTS)
+}
+
+function route(url: string): string {
+  let path: string
+  try {
+    path = new URL(url, 'https://local.invalid').pathname
+  } catch {
+    return '/:unknown'
+  }
+  if (/^\/(?:multi|s|d)\//.test(path)) return '/' + path.split('/')[1] + '/:id'
+  if (/^\/v1\/rooms\//.test(path)) return '/v1/rooms/:id' + (path.endsWith('/ws') ? '/ws' : '')
+  return known(path, ['/', '/v1/probe', '/v1/whoami', '/v1/client-flags', '/v1/rooms', '/v1/rankings'], '/:unknown')
+}
+
+function httpFields(input: Loose): Loose {
   const out: Loose = {}
-  if (typeof request.method === 'string') out.method = request.method
-  if (typeof request.url === 'string') out.url = scrubUrl(request.url)
+  if (typeof input.method === 'string') out.method = known(input.method, METHODS)
+  if (typeof input.url === 'string') out.url = route(input.url)
+  if (typeof input.status_code === 'number') out.status_code = input.status_code
   return out
 }
 
-function scrubFrames(stacktrace: unknown): void {
-  if (!isLoose(stacktrace) || !Array.isArray(stacktrace.frames)) return
-  for (const frame of stacktrace.frames as unknown[]) {
-    if (!isLoose(frame)) continue
-    delete frame.vars
-    if (typeof frame.filename === 'string') frame.filename = scrubUrl(frame.filename)
-    if (typeof frame.function === 'string') frame.function = scrubText(frame.function)
-    if (typeof frame.abs_path === 'string') frame.abs_path = scrubUrl(frame.abs_path)
-  }
-}
-
-/** A breadcrumb as it may be sent, or null to drop it (a WebSocket frame never is). */
 export function scrubBreadcrumb<T extends object>(breadcrumb: T): T | null {
   const crumb = breadcrumb as Loose
-  if (typeof crumb.category === 'string' && /websocket/i.test(crumb.category)) return null
-  const out: Loose = { ...crumb }
-  if (typeof out.message === 'string') out.message = scrubText(out.message)
-  if (out.data !== undefined) {
-    const data = isLoose(out.data) ? { ...out.data } : {}
-    // fetch and xhr breadcrumbs: keep where the call went (without its query) and how it ended.
-    const kept: Loose = {}
-    if (typeof data.url === 'string') kept.url = scrubUrl(data.url)
-    if (typeof data.method === 'string') kept.method = data.method
-    if (typeof data.status_code === 'number') kept.status_code = data.status_code
-    // console breadcrumbs: the arguments, scrubbed.
-    if (Array.isArray(data.arguments)) kept.arguments = scrubValue(data.arguments)
-    if (typeof data.logger === 'string') kept.logger = data.logger
-    out.data = kept
-  }
+  if (crumb.category !== 'fetch' && crumb.category !== 'xhr' && crumb.category !== 'console') return null
+  const out: Loose = { category: crumb.category }
+  if (typeof crumb.timestamp === 'number') out.timestamp = crumb.timestamp
+  if (typeof crumb.message === 'string') out.message = scrubText(crumb.message)
+  if (isLoose(crumb.data)) out.data = httpFields(crumb.data)
   return out as T
 }
 
-/**
- * The event as it may be sent: errors and transactions alike. Mutates and returns the event,
- * as the SDK hooks expect, after copying what it rewrites.
- */
+function numeric(input: Loose, keys: string[]): Loose {
+  const out: Loose = {}
+  for (const key of keys) if (typeof input[key] === 'number') out[key] = input[key]
+  return out
+}
+
+function scrubException(value: Loose): Loose {
+  const out: Loose = { type: known(value.type, ERRORS, 'Error'), value: REDACTED }
+  if (isLoose(value.mechanism) && typeof value.mechanism.handled === 'boolean') {
+    out.mechanism = { type: known(value.mechanism.type, ['pages-middleware', 'auto.http.cloudflare', 'auto.faas.cloudflare.durable_object'], 'generic'), handled: value.mechanism.handled }
+  }
+  if (isLoose(value.stacktrace) && Array.isArray(value.stacktrace.frames)) {
+    out.stacktrace = { frames: value.stacktrace.frames.filter(isLoose).map((frame) => ({
+      filename: known(frame.filename, ['index.js', 'worker.js', '_worker.js'], 'bundle.js'),
+      ...numeric(frame, ['lineno', 'colno']),
+      in_app: frame.in_app === true,
+    })) }
+  }
+  return out
+}
+
+function scrubSpan(span: Loose): Loose {
+  const out = numeric(span, ['start_timestamp', 'timestamp'])
+  if (typeof span.trace_id === 'string' && /^[a-f0-9]{32}$/.test(span.trace_id)) out.trace_id = span.trace_id
+  for (const key of ['span_id', 'parent_span_id']) {
+    const id = span[key]
+    if (typeof id === 'string' && /^[a-f0-9]{16}$/.test(id)) out[key] = id
+  }
+  out.op = known(span.op, ['http.server', 'http.client', 'function', 'db', 'rpc', 'cron', 'queue.process'], 'other')
+  if (typeof span.status === 'string') out.status = known(span.status, ['ok', 'internal_error', 'resource_exhausted', 'invalid_argument', 'not_found', 'unauthenticated', 'permission_denied'], 'unknown_error')
+  if (isLoose(span.data)) out.data = numeric(span.data, ['http.response.status_code', 'http.status_code'])
+  return out
+}
+
+// The SDK promotes sdkProcessingMetadata.dynamicSamplingContext into envelope
+// headers after beforeSend. Only copy the fields intended for the collector.
 export function scrubEvent<T extends object>(event: T, tags: Record<string, string> = {}): T {
   const e = event as Loose
-  delete e.user
-  delete e.server_name
-  if (e.request !== undefined) e.request = scrubRequest(e.request)
-  if (typeof e.message === 'string') e.message = scrubText(e.message)
-  if (isLoose(e.logentry)) {
-    e.logentry = {
-      ...(typeof e.logentry.message === 'string' ? { message: scrubText(e.logentry.message) } : {}),
-      ...(Array.isArray(e.logentry.params) ? { params: scrubValue(e.logentry.params) } : {}),
-    }
+  const out: Loose = { ...numeric(e, ['timestamp', 'start_timestamp']), platform: 'javascript', tags }
+  if (typeof e.event_id === 'string' && /^[a-f0-9]{32}$/.test(e.event_id)) out.event_id = e.event_id
+  for (const key of ['environment', 'release']) if (typeof e[key] === 'string') out[key] = e[key]
+  if (e.level) out.level = known(e.level, ['fatal', 'error', 'warning', 'info', 'debug'], 'error')
+  if (isLoose(e.request)) out.request = httpFields(e.request)
+  if (typeof e.message === 'string') out.message = scrubText(e.message)
+  if (isLoose(e.logentry)) out.logentry = { message: REDACTED }
+  if (e.type === 'transaction') out.type = 'transaction'
+  if (typeof e.transaction === 'string') {
+    out.transaction = e.transaction === 'Pages request' ? e.transaction : 'Worker request'
+    if (isLoose(out.request) && out.request.url) out.transaction = out.request.url
   }
-  if (typeof e.transaction === 'string') e.transaction = scrubText(e.transaction)
-  const exception = isLoose(e.exception) ? e.exception : null
-  if (exception && Array.isArray(exception.values)) {
-    for (const value of exception.values as unknown[]) {
-      if (!isLoose(value)) continue
-      if (typeof value.type === 'string') value.type = scrubText(value.type)
-      if (typeof value.value === 'string') value.value = scrubText(value.value)
-      scrubFrames(value.stacktrace)
-    }
+  if (isLoose(e.exception) && Array.isArray(e.exception.values)) {
+    out.exception = { values: e.exception.values.filter(isLoose).map(scrubException) }
   }
-  if (Array.isArray(e.threads)) {
-    for (const thread of e.threads as unknown[]) if (isLoose(thread)) scrubFrames(thread.stacktrace)
-  }
-  if (Array.isArray(e.breadcrumbs)) {
-    e.breadcrumbs = (e.breadcrumbs as object[]).map((crumb) => scrubBreadcrumb(crumb)).filter((crumb) => crumb !== null)
-  }
-  if (e.extra !== undefined) e.extra = scrubValue(e.extra)
-  if (e.contexts !== undefined) e.contexts = scrubContexts(e.contexts)
-  if (Array.isArray(e.spans)) {
-    for (const span of e.spans as unknown[]) {
-      if (!isLoose(span)) continue
-      if (typeof span.description === 'string') span.description = scrubText(span.description)
-      if (span.data !== undefined) span.data = scrubSpanData(span.data)
-    }
-  }
-  e.tags = { ...(scrubValue(e.tags ?? {}) as Loose), ...tags }
-  return event
+  if (Array.isArray(e.breadcrumbs)) out.breadcrumbs = e.breadcrumbs.filter(isLoose).map(scrubBreadcrumb).filter(Boolean)
+  if (isLoose(e.contexts) && isLoose(e.contexts.trace)) out.contexts = { trace: scrubSpan(e.contexts.trace) }
+  if (Array.isArray(e.spans)) out.spans = e.spans.filter(isLoose).map(scrubSpan)
+  return out as T
 }
 
-// The trace context keeps its ids (they are Sentry's, not ours) and loses the request data.
-function scrubContexts(contexts: unknown): unknown {
-  if (!isLoose(contexts)) return contexts
-  const out: Loose = {}
-  for (const [name, context] of Object.entries(contexts)) {
-    if (name === 'trace' && isLoose(context)) {
-      const trace: Loose = { ...context }
-      if (trace.data !== undefined) trace.data = scrubSpanData(trace.data)
-      out[name] = trace
-    } else {
-      out[name] = scrubValue(context)
-    }
-  }
-  return out
-}
-
-// Span attributes: the URL ones lose their query and ids, headers and bodies go.
-function scrubSpanData(data: unknown): unknown {
-  if (!isLoose(data)) return data
-  const out: Loose = {}
-  for (const [key, value] of Object.entries(data)) {
-    if (/header|cookie|query|body|client\.address|user/i.test(key)) continue
-    out[key] = typeof value === 'string' && /url|target|route|path/i.test(key) ? scrubUrl(value) : scrubValue(value)
-  }
-  return out
-}
-
-/** A log line as it may be sent, or null: only warn and error go. */
 export function scrubLog<T extends object>(log: T, attributes: Record<string, string> = {}): T | null {
   const l = log as Loose
   if (l.level !== 'warn' && l.level !== 'error') return null
-  const out: Loose = { ...l }
-  if (typeof out.message === 'string') out.message = scrubText(out.message)
-  const own: Loose = {}
-  for (const [key, value] of Object.entries(isLoose(out.attributes) ? out.attributes : {})) {
-    // A release may be a commit hash. Other SDK fields can contain console arguments.
-    own[key] = key === 'sentry.release' ? value : SECRET_KEY.test(key) ? REDACTED : scrubValue(value)
-  }
-  out.attributes = { ...own, ...attributes }
-  return out as T
+  const message = typeof l.message === 'string' ? scrubText(l.message) : REDACTED
+  return { level: l.level, message, attributes } as T
 }
 
 function str(value: unknown): string {

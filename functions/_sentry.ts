@@ -142,7 +142,7 @@ export function reportPagesRequest(ctx: ReportContext, start: number, outcome: O
       const attributes: Record<string, string> = { ...tags }
       if (common.environment) attributes['sentry.environment'] = common.environment
       if (common.release) attributes['sentry.release'] = common.release
-      const log = scrubLog({ level, message: `Pages request failed (HTTP ${status})`, attributes })
+      const log = scrubLog({ level, message: `Pages request failed (HTTP ${status})`, attributes }, attributes)
       if (!log) return
       const items = [{
         timestamp, trace_id: trace.trace_id, level: log.level, body: log.message,

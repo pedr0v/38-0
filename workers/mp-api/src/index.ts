@@ -22,7 +22,7 @@ import { roomAccountAuth } from './roomAuth.ts'
 import { deliverAccountDeletions, subscribeRoomAccount, type RoomDeletionStub, type RoomSubscription } from './roomDeletions.ts'
 import { applyRoomEffect, type RoomEffectAnswer } from './roomEffects.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
-import { sentryEnabled, workerSentryOptions } from '../../shared/src/sentry.ts'
+import { localTraceRequest, sentryEnabled, workerSentryOptions } from '../../shared/src/sentry.ts'
 
 export class RoomAuth extends WorkerEntrypoint<Env> {
   async subscribeReport(roomId: string, userId: string): Promise<RoomSubscription | null> {
@@ -92,7 +92,7 @@ const reported = withSentry<Env, unknown, unknown, typeof handler>((env) => work
 
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-    return (sentryEnabled(env) ? reported : handler).fetch(request, env, ctx)
+    return sentryEnabled(env) ? reported.fetch(localTraceRequest(request), env, ctx) : handler.fetch(request, env, ctx)
   },
   scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
     return (sentryEnabled(env) ? reported : handler).scheduled(controller, env, ctx)

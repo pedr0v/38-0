@@ -51,6 +51,7 @@
     "tests/desktop-shell-first-paint.test.tsx",
     "tests/eslint-local-plugin.test.ts",
     "tests/fixtures/mp-room-workerd/index.ts",
+    "tests/fixtures/sentry-worker/index.ts",
     "tests/flags-bump.test.ts",
     "tests/mp-api-chat.test.ts",
     "tests/mp-api-client-flags.test.ts",
@@ -89,10 +90,10 @@
     "tests/multiplayer-zone-table.test.tsx",
     "tests/nativeIngestCors.test.ts",
     "tests/posthog.test.ts",
-    "tests/sentry-scrub.test.ts",
     "tests/share-link-edge.test.ts",
     "tests/share-links.test.ts",
     "tests/site-content.test.ts",
+    "tests/worker-sentry-scrub.test.ts",
     "tests/smoke-dist-network.test.ts"
   ]
 }

@@ -31,7 +31,7 @@ import { RoomPoolHolder, roomPools, type ReplayPoolBucket } from './roomPools.ts
 import { RoomRuntime, roomSendTo, type RoomApplied, type RoomEffectsBinding } from './roomRuntime.ts'
 import { RoomSocketHub, roomClientKey, type RoomSocket, type RoomSocketAttachment } from './roomSockets.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
-import { sentryEnabled, workerSentryOptions, type SentryEnv } from '../../shared/src/sentry.ts'
+import { localTraceRequest, sentryEnabled, workerSentryOptions, type SentryEnv } from '../../shared/src/sentry.ts'
 
 // What the room asks mp-api about the accounts of its ticket sockets: their authorization
 // versions, roles and bans (roomTicket.ts, revocation). The RoomAuth entrypoint of mp-api
@@ -253,7 +253,7 @@ class RoomDOBase extends DurableObject<RoomEnv> {
 // (tests/mp-workers-sentry.test.ts).
 export const RoomDO = instrumentDurableObjectWithSentry((env: RoomEnv) => workerSentryOptions(env, 'mp-rooms'), RoomDOBase)
 
-const handler: { fetch: ExportedHandlerFetchHandler<RoomEnv> } = {
+const handler: { fetch(request: Request, env: RoomEnv, ctx: ExecutionContext): Response } = {
   fetch() {
     return Response.json({ ok: false, error: 'not-found' }, { status: 404 })
   },
@@ -263,6 +263,6 @@ const reported = withSentry<RoomEnv, unknown, unknown, typeof handler>((env) => 
 
 export default {
   fetch(request, env, ctx) {
-    return (sentryEnabled(env) ? reported : handler).fetch(request, env, ctx)
+    return sentryEnabled(env) ? reported.fetch(localTraceRequest(request), env, ctx) : handler.fetch(request, env, ctx)
   },
 } satisfies ExportedHandler<RoomEnv>

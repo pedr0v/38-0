@@ -5,9 +5,11 @@
 // change: the account, the open tab and the filter of the reports.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { remoteFlag } from '../src/remoteFlags'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
 import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminDashboardData } from '../src/admin'
 
+vi.mock('../src/remoteFlags', { spy: true })
 vi.mock('../src/authContext', () => ({
   useAuth: () => ({ cloudEnabled: true, ready: true, isRegistered: true, email: 'admin@example.com' }),
 }))
@@ -94,8 +96,7 @@ it('loads the bans once when their tab opens', async () => {
 })
 
 it('shows 48-hour counts and names the stalled method only with the flag on', async () => {
-  const flags = await import('../src/remoteFlags')
-  const flag = vi.spyOn(flags, 'remoteFlag').mockReturnValue(false)
+  const flag = vi.mocked(remoteFlag).mockReturnValue(false)
   const data = dashboardData()
   const empty = { opened: 0, completed: 0, alert: false }
   data.analytics = {

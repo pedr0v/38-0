@@ -1,0 +1,710 @@
+{
+ "res": {
+  "side": "main-web",
+  "shell": "web",
+  "steps": [
+   {
+    "tag": "escape",
+    "opener": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "initial": {
+     "el": "button.close-paper.fde-close|Fechar",
+     "body": false,
+     "inside": true,
+     "inert": false,
+     "open": true
+    },
+    "tab": {
+     "visited": [
+      "button.close-paper.fde-close|Fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.close-paper.fde-close|Fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "afterClose": {
+     "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+     "body": false,
+     "inside": false,
+     "inert": false,
+     "open": false
+    },
+    "focusBackToOpener": true
+   },
+   {
+    "tag": "backdrop",
+    "opener": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "initial": {
+     "el": "button.close-paper.fde-close|Fechar",
+     "body": false,
+     "inside": true,
+     "inert": false,
+     "open": true
+    },
+    "tab": {
+     "visited": [
+      "button.close-paper.fde-close|Fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.close-paper.fde-close|Fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "afterClose": {
+     "el": "body|38–0o jornal da campanha per",
+     "body": true,
+     "inside": false,
+     "inert": false,
+     "open": false
+    },
+    "focusBackToOpener": false
+   },
+   {
+    "tag": "close",
+    "opener": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "initial": {
+     "el": "button.close-paper.fde-close|Fechar",
+     "body": false,
+     "inside": true,
+     "inert": false,
+     "open": true
+    },
+    "tab": {
+     "visited": [
+      "button.close-paper.fde-close|Fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.close-paper.fde-close|Fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "afterClose": {
+     "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+     "body": false,
+     "inside": false,
+     "inert": false,
+     "open": false
+    },
+    "focusBackToOpener": true
+   }
+  ],
+  "errors": []
+ },
+ "log": [
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 8,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Tab",
+   "i": 9,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 8,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "escape",
+   "key": "Shift+Tab",
+   "i": 9,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 8,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Tab",
+   "i": 9,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 8,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "backdrop",
+   "key": "Shift+Tab",
+   "i": 9,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 8,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Tab",
+   "i": 9,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 8,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "close",
+   "key": "Shift+Tab",
+   "i": 9,
+   "el": "button.close-paper.fde-close|Fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

@@ -1,0 +1,1040 @@
+{
+ "res": {
+  "side": "pr-native",
+  "stage": "intro",
+  "W": "360",
+  "steps": {
+   "slide0": {
+    "cur": 0,
+    "tab": {
+     "visited": [
+      "button.onb-link|Pular",
+      "button.btn.green|Continuar →",
+      "button.onb-link.onb-secondary|Já tenho conta"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.onb-link|Pular",
+      "button.onb-link.onb-secondary|Já tenho conta",
+      "button.btn.green|Continuar →"
+     ],
+     "leaks": [],
+     "ok": true
+    }
+   },
+   "slide1": {
+    "cur": 1,
+    "tab": {
+     "visited": [
+      "button.onb-link.onb-secondary|Já tenho conta",
+      "button.onb-link|Pular",
+      "button.btn.green|Continuar →"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.onb-link.onb-secondary|Já tenho conta",
+      "button.btn.green|Continuar →",
+      "button.onb-link|Pular"
+     ],
+     "leaks": [],
+     "ok": true
+    }
+   },
+   "slide2": {
+    "cur": 2,
+    "tab": {
+     "visited": [
+      "button.onb-link.onb-secondary|Já tenho conta",
+      "button.onb-link|Pular",
+      "button.btn.green|Jogar o Desafio de hoje →"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.onb-link.onb-secondary|Já tenho conta",
+      "button.btn.green|Jogar o Desafio de hoje →",
+      "button.onb-link|Pular"
+     ],
+     "leaks": [],
+     "ok": true
+    }
+   },
+   "sheet": {
+    "open": {
+     "el": "button.account-sheet-close|fechar",
+     "body": false,
+     "inside": true,
+     "inert": false,
+     "open": true
+    },
+    "onbBehind": true,
+    "tab": {
+     "visited": [
+      "button.btn.account-social|Entrar com Apple",
+      "button.btn.account-social|Entrar com Google",
+      "input|seu@email.com",
+      "button.link-btn.account-referral-toggle|Tem código de influencer?",
+      "a|Termos",
+      "a|Privacidade",
+      "a|Termos de Uso (EULA)",
+      "a|Política de Privacidade",
+      "button.account-sheet-close|fechar"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stab": {
+     "visited": [
+      "button.btn.account-social|Entrar com Google",
+      "button.btn.account-social|Entrar com Apple",
+      "button.account-sheet-close|fechar",
+      "a|Política de Privacidade",
+      "a|Termos de Uso (EULA)",
+      "a|Privacidade",
+      "a|Termos",
+      "button.link-btn.account-referral-toggle|Tem código de influencer?",
+      "input|seu@email.com"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "afterEsc": {
+     "sheetOpen": 0,
+     "onbOpen": 1,
+     "active": {
+      "el": "button.onb-link.onb-secondary|Já tenho conta",
+      "body": false,
+      "inside": true,
+      "inert": false,
+      "open": true
+     }
+    },
+    "focusBack": true,
+    "tabAgain": {
+     "visited": [
+      "button.onb-link|Pular",
+      "button.btn.green|Jogar o Desafio de hoje →",
+      "button.onb-link.onb-secondary|Já tenho conta"
+     ],
+     "leaks": [],
+     "ok": true
+    },
+    "stabAgain": {
+     "visited": [
+      "button.onb-link|Pular",
+      "button.onb-link.onb-secondary|Já tenho conta",
+      "button.btn.green|Jogar o Desafio de hoje →"
+     ],
+     "leaks": [],
+     "ok": true
+    }
+   }
+  },
+  "initial": {
+   "el": "section.onb.onb-intro|38–0Pular86GOLRaulCruzeiro 7",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "ring": {
+   "el": "SECTION.onb onb-intro",
+   "focusVisible": true,
+   "outline": "none 3px rgb(34, 28, 19)",
+   "shadow": "none"
+  },
+  "openerEl": "button.onb-link.onb-secondary|Já tenho conta",
+  "errors": [],
+  "blocked": 0
+ },
+ "log": [
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide0",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide1",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.btn.green|Continuar →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "slide2",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.account-social|Entrar com Apple",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.account-social|Entrar com Google",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 2,
+   "el": "input|seu@email.com",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.link-btn.account-referral-toggle|Tem código de influencer?",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 4,
+   "el": "a|Termos",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 5,
+   "el": "a|Privacidade",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 6,
+   "el": "a|Termos de Uso (EULA)",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 7,
+   "el": "a|Política de Privacidade",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 8,
+   "el": "button.account-sheet-close|fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 9,
+   "el": "button.btn.account-social|Entrar com Apple",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 10,
+   "el": "button.btn.account-social|Entrar com Google",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Tab",
+   "i": 11,
+   "el": "input|seu@email.com",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.btn.account-social|Entrar com Google",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.btn.account-social|Entrar com Apple",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.account-sheet-close|fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "a|Política de Privacidade",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "a|Termos de Uso (EULA)",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "a|Privacidade",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "a|Termos",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.link-btn.account-referral-toggle|Tem código de influencer?",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 8,
+   "el": "input|seu@email.com",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 9,
+   "el": "button.btn.account-social|Entrar com Google",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 10,
+   "el": "button.btn.account-social|Entrar com Apple",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "sheet",
+   "key": "Shift+Tab",
+   "i": 11,
+   "el": "button.account-sheet-close|fechar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.btn.green|Jogar o Desafio de hoje →",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.onb-link|Pular",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "after-sheet",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.onb-link.onb-secondary|Já tenho conta",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "res": {
+  "side": "main-web",
+  "shell": "web",
+  "visible": true,
+  "initial": {
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "tab": {
+   "visited": [
+    "button.link-btn.favorite-club-skip|Passar",
+    "input|Digite o nome do time"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "stab": {
+   "visited": [
+    "button.link-btn.favorite-club-skip|Passar",
+    "input|Digite o nome do time"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "afterEsc": 1,
+  "afterBackdrop": 1,
+  "afterBackdropFocus": {
+   "el": "body|38–0o jornal da campanha per",
+   "body": true,
+   "inside": false,
+   "inert": false,
+   "open": true
+  },
+  "tabAfter": {
+   "visited": [
+    "input|Digite o nome do time",
+    "button.link-btn.favorite-club-skip|Passar"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "errors": [],
+  "profiles": 1
+ },
+ "log": [
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 1,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 3,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 5,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab",
+   "key": "Tab",
+   "i": 7,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "stab",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab-after-backdrop",
+   "key": "Tab",
+   "i": 0,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab-after-backdrop",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab-after-backdrop",
+   "key": "Tab",
+   "i": 2,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab-after-backdrop",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab-after-backdrop",
+   "key": "Tab",
+   "i": 4,
+   "el": "input|Digite o nome do time",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "tab-after-backdrop",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.link-btn.favorite-club-skip|Passar",
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

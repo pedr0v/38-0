@@ -1,0 +1,291 @@
+{
+ "side": "main",
+ "shell": "web",
+ "runs": [
+  {
+   "sc": "mirror",
+   "steps": [
+    {
+     "tag": "loaded",
+     "active": "BUTTON#qa-inside|Dentro",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": true,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc2",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close",
+      "layer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "none",
+   "steps": [
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": []
+    }
+   ]
+  },
+  {
+   "sc": "late",
+   "steps": [
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "layer-up",
+     "active": "BUTTON#qa-inside|Dentro",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": false,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc2",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "inside",
+   "steps": [
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": false,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "esc2",
+     "active": "BODY",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "outer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "inside-layer",
+   "steps": [
+    {
+     "tag": "loaded",
+     "active": "BUTTON#qa-inside|Dentro",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "typed",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": true,
+     "options": 1,
+     "top": true,
+     "bottom": true,
+     "log": []
+    },
+    {
+     "tag": "esc1",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": true,
+     "log": [
+      "layer-close"
+     ]
+    },
+    {
+     "tag": "esc2",
+     "active": "BODY",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close",
+      "outer-close"
+     ]
+    },
+    {
+     "tag": "esc3",
+     "active": "BODY",
+     "list": false,
+     "options": 0,
+     "top": false,
+     "bottom": false,
+     "log": [
+      "layer-close",
+      "outer-close",
+      "layer-close"
+     ]
+    }
+   ]
+  },
+  {
+   "sc": "mirror",
+   "steps": [
+    {
+     "tag": "picked",
+     "active": "INPUT#_r_1_-input|combobox",
+     "list": false,
+     "options": 0,
+     "top": true,
+     "bottom": false,
+     "log": [
+      "change:flamengo"
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [
+  {
+   "t": 0.17,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57581/ <--[HTTP]--> 127.0.0.1:57581/ (server)\n  (browser) 127.0.0.1:57581/ <--[WebSocket (failing)]--> 127.0.0.1:57581/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 0.22,
+   "type": "error",
+   "text": "You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."
+  },
+  {
+   "t": 2.9,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57581/ <--[HTTP]--> 127.0.0.1:57581/ (server)\n  (browser) 127.0.0.1:57581/ <--[WebSocket (failing)]--> 127.0.0.1:57581/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 2.92,
+   "type": "error",
+   "text": "You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."
+  },
+  {
+   "t": 4.87,
+   "type": "error",
+   "text": "You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."
+  },
+  {
+   "t": 4.89,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57581/ <--[HTTP]--> 127.0.0.1:57581/ (server)\n  (browser) 127.0.0.1:57581/ <--[WebSocket (failing)]--> 127.0.0.1:57581/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 8.52,
+   "type": "error",
+   "text": "You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."
+  },
+  {
+   "t": 8.66,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57581/ <--[HTTP]--> 127.0.0.1:57581/ (server)\n  (browser) 127.0.0.1:57581/ <--[WebSocket (failing)]--> 127.0.0.1:57581/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 11.28,
+   "type": "error",
+   "text": "You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."
+  },
+  {
+   "t": 11.37,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57581/ <--[HTTP]--> 127.0.0.1:57581/ (server)\n  (browser) 127.0.0.1:57581/ <--[WebSocket (failing)]--> 127.0.0.1:57581/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  },
+  {
+   "t": 14.4,
+   "type": "error",
+   "text": "You are calling ReactDOMClient.createRoot() on a container that has already been passed to createRoot() before. Instead, call root.render() on the existing root instead if you want to update it."
+  },
+  {
+   "t": 14.97,
+   "type": "error",
+   "text": "[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57581/ <--[HTTP]--> 127.0.0.1:57581/ (server)\n  (browser) 127.0.0.1:57581/ <--[WebSocket (failing)]--> 127.0.0.1:57581/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"
+  }
+ ]
+}

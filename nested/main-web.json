@@ -1,0 +1,414 @@
+{
+ "res": {
+  "side": "main-web",
+  "callupOpen": 1,
+  "callupInitial": {
+   "el": "button.btn.red|Sortear outro elenco (4)",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "callupTab": {
+   "visited": [
+    "button.btn.draft-perk|★ +1 sorteio · R$12/30 dias",
+    "button.sticker|73GOLNawaf Al-Aqiditocar ⤿Go",
+    "button.sticker|71GOLMohammed Al-Owaistocar ",
+    "button.sticker|70GOLAhmed Al-Kassartocar ⤿G",
+    "button.sticker|74LDSaud Abdulhamidtocar ⤿La",
+    "button.sticker|73ZAGHassan Tambaktitocar ⤿Z"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "opener": "73ZAG/LDSidny Cabraltocar ⤿Jov",
+  "choiceInitial": {
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "choiceTab": {
+   "visited": [
+    "button.btn.mini|ZAG 2",
+    "button.btn.mini|ZAG 1"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "choiceSTab": {
+   "visited": [
+    "button.btn.mini|ZAG 2",
+    "button.btn.mini|ZAG 1"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "afterEsc": {
+   "choice": 0,
+   "callup": 1,
+   "focusBack": true,
+   "active": {
+    "el": "button.sticker|73ZAG/LDSidny Cabraltocar ⤿J",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "callupTabAgain": {
+   "visited": [
+    "button.sticker|72ZAGDineytocar ⤿Zagueiro de",
+    "button.sticker|72LEStopiratocar ⤿Lateral-es",
+    "button.sticker|72ZAG/LDJoão Paulo Fernandes",
+    "button.sticker|70ZAGKelvin Pirestocar ⤿Zagu",
+    "button.sticker|76MEI/VOLJamiro Monteirotoca",
+    "button.sticker|73VOL/MEIKevin Pinatocar ⤿Vo",
+    "button.sticker|73MEIDeroy Duartetocar ⤿Meia",
+    "button.sticker|73VOL/MEILaros Duartetocar ⤿"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "afterEsc2": {
+   "callup": 1
+  },
+  "errors": []
+ },
+ "log": [
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.draft-perk|★ +1 sorteio · R$12/30 dias",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.sticker|73GOLNawaf Al-Aqiditocar ⤿Go",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.sticker|71GOLMohammed Al-Owaistocar ",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.sticker|70GOLAhmed Al-Kassartocar ⤿G",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.sticker|74LDSaud Abdulhamidtocar ⤿La",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.sticker|73ZAGHassan Tambaktitocar ⤿Z",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 0,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 1,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 2,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 3,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 4,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 5,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 6,
+   "el": "button.btn.mini|ZAG 2",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "choice",
+   "key": "Shift+Tab",
+   "i": 7,
+   "el": "button.btn.mini|ZAG 1",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.sticker|72ZAGDineytocar ⤿Zagueiro de",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.sticker|72LEStopiratocar ⤿Lateral-es",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.sticker|72ZAG/LDJoão Paulo Fernandes",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.sticker|70ZAGKelvin Pirestocar ⤿Zagu",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.sticker|76MEI/VOLJamiro Monteirotoca",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.sticker|73VOL/MEIKevin Pinatocar ⤿Vo",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 6,
+   "el": "button.sticker|73MEIDeroy Duartetocar ⤿Meia",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-again",
+   "key": "Tab",
+   "i": 7,
+   "el": "button.sticker|73VOL/MEILaros Duartetocar ⤿",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

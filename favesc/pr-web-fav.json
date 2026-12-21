@@ -1,0 +1,32 @@
+{
+ "side": "pr",
+ "shell": "web",
+ "sc": "fav",
+ "steps": [
+  {
+   "tag": "typed",
+   "active": "INPUT.|combobox",
+   "opener": false,
+   "list": true,
+   "fav": true,
+   "drawer": false
+  },
+  {
+   "tag": "esc1",
+   "active": "INPUT.|combobox",
+   "opener": false,
+   "list": false,
+   "fav": true,
+   "drawer": false
+  },
+  {
+   "tag": "esc2",
+   "active": "INPUT.|combobox",
+   "opener": false,
+   "list": false,
+   "fav": true,
+   "drawer": false
+  }
+ ],
+ "errors": []
+}

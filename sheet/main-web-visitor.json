@@ -1,0 +1,350 @@
+{
+ "side": "main",
+ "shell": "web",
+ "who": "visitor",
+ "w": 1366,
+ "h": 900,
+ "steps": [
+  {
+   "step": "dim",
+   "how": "key",
+   "rect": {
+    "top": 45,
+    "left": 343,
+    "bottom": 527,
+    "right": 1023
+   },
+   "opened": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "sel": ""
+   },
+   "presses": [
+    {
+     "x": 683,
+     "y": 23,
+     "hit": "DIV.home-screen home-dashboard-screen home-1",
+     "after": {
+      "el": "body|38–0o jornal da campanha per",
+      "hid": false,
+      "body": true,
+      "inside": false,
+      "inert": false,
+      "open": true,
+      "chip": false,
+      "sel": ""
+     }
+    },
+    {
+     "x": 10,
+     "y": 10,
+     "hit": "DIV.home-screen home-dashboard-screen home-1",
+     "after": {
+      "el": "body|38–0o jornal da campanha per",
+      "hid": false,
+      "body": true,
+      "inside": false,
+      "inert": false,
+      "open": true,
+      "chip": false,
+      "sel": ""
+     }
+    },
+    {
+     "x": 1356,
+     "y": 39,
+     "hit": "DIV.home-screen home-dashboard-screen home-1",
+     "after": {
+      "el": "body|38–0o jornal da campanha per",
+      "hid": false,
+      "body": true,
+      "inside": false,
+      "inert": false,
+      "open": true,
+      "chip": false,
+      "sel": ""
+     }
+    }
+   ],
+   "afterTab": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "sel": ""
+   },
+   "afterEsc": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "sel": ""
+   },
+   "focus": "in:BUTTON.h1a-solo-card in:BUTTON.close-paper\"Fechar\" in:BUTTON.close-paper\"Fechar\" in:BUTTON.h1a-solo-card",
+   "md": [
+    {
+     "t": "DIV.home-screen",
+     "prevented": false
+    },
+    {
+     "t": "DIV.home-screen",
+     "prevented": false
+    },
+    {
+     "t": "DIV.home-screen",
+     "prevented": false
+    }
+   ]
+  },
+  {
+   "step": "dim",
+   "how": "pointer",
+   "rect": {
+    "top": 45,
+    "left": 343,
+    "bottom": 527,
+    "right": 1023
+   },
+   "opened": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "sel": ""
+   },
+   "presses": [
+    {
+     "x": 683,
+     "y": 23,
+     "hit": "DIV.home-screen home-dashboard-screen home-1",
+     "after": {
+      "el": "body|38–0o jornal da campanha per",
+      "hid": false,
+      "body": true,
+      "inside": false,
+      "inert": false,
+      "open": true,
+      "chip": false,
+      "sel": ""
+     }
+    },
+    {
+     "x": 10,
+     "y": 10,
+     "hit": "DIV.home-screen home-dashboard-screen home-1",
+     "after": {
+      "el": "body|38–0o jornal da campanha per",
+      "hid": false,
+      "body": true,
+      "inside": false,
+      "inert": false,
+      "open": true,
+      "chip": false,
+      "sel": ""
+     }
+    },
+    {
+     "x": 1356,
+     "y": 39,
+     "hit": "DIV.home-screen home-dashboard-screen home-1",
+     "after": {
+      "el": "body|38–0o jornal da campanha per",
+      "hid": false,
+      "body": true,
+      "inside": false,
+      "inert": false,
+      "open": true,
+      "chip": false,
+      "sel": ""
+     }
+    }
+   ],
+   "afterTab": {
+    "el": "button.close-paper|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "sel": ""
+   },
+   "afterEsc": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "sel": ""
+   },
+   "focus": "in:BUTTON.close-paper\"Fechar\" in:BUTTON.close-paper\"Fechar\" in:BUTTON.h1a-solo-card",
+   "md": [
+    {
+     "t": "SPAN.h1a-solo-card-desc\"Clássica ou 2026\"",
+     "prevented": false
+    },
+    {
+     "t": "DIV.home-screen",
+     "prevented": false
+    },
+    {
+     "t": "DIV.home-screen",
+     "prevented": false
+    },
+    {
+     "t": "DIV.home-screen",
+     "prevented": false
+    }
+   ]
+  },
+  {
+   "step": "home-closed",
+   "mobileConfigOpenClass": false,
+   "hits": [
+    {
+     "desc": "BUTTON.h1a-solo-card|Brasileirão2026 ou Cláss",
+     "isBtn": true,
+     "focusedTarget": true,
+     "active": "BUTTON"
+    },
+    {
+     "desc": "BUTTON.h1a-solo-card is-member-compet|Libertadores★ MEMBROos m",
+     "isBtn": true,
+     "focusedTarget": true,
+     "active": "BUTTON"
+    },
+    {
+     "desc": "BUTTON.h1a-solo-card is-member-compet|Copa Sul-Americana★ MEMB",
+     "isBtn": true,
+     "focusedTarget": true,
+     "active": "BUTTON"
+    },
+    {
+     "desc": "H2.|Jogar sozinho",
+     "isBtn": false,
+     "focusedTarget": false,
+     "active": "SECTION"
+    },
+    {
+     "desc": "P.|Escolha o campeonato",
+     "isBtn": false,
+     "focusedTarget": false,
+     "active": "SECTION"
+    }
+   ],
+   "dragSel": "",
+   "focus": "in:BUTTON.h1a-solo-card in:BUTTON.h1a-solo-card in:BUTTON.h1a-solo-card in:SECTION.h1a-solo",
+   "md": [
+    {
+     "t": "SPAN.h1a-solo-card-desc",
+     "prevented": false
+    },
+    {
+     "t": "SPAN.h1a-solo-card-desc",
+     "prevented": false
+    },
+    {
+     "t": "SPAN.h1a-solo-card-desc",
+     "prevented": false
+    },
+    {
+     "t": "H2.\"Jogar sozinho\"",
+     "prevented": false
+    },
+    {
+     "t": "P.\"Escolha o campeonato\"",
+     "prevented": false
+    },
+    {
+     "t": "HTML.",
+     "prevented": false
+    }
+   ]
+  },
+  {
+   "step": "inside",
+   "afterHeading": {
+    "el": "body|38–0o jornal da campanha per",
+    "hid": false,
+    "body": true,
+    "inside": false,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "sel": ""
+   },
+   "moreOpen": true,
+   "afterToggle": {
+    "el": "button.home-config-more-toggle|Menos opções4-3-3 · Equilibr",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "chip": false,
+    "sel": ""
+   },
+   "inputDisabled": true,
+   "dragSelect": "FORMATO",
+   "tab": {
+    "ok": true,
+    "n": 23,
+    "leaks": []
+   },
+   "stab": {
+    "ok": true,
+    "n": 23,
+    "leaks": []
+   },
+   "afterFechar": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "sel": ""
+   },
+   "afterEscape": {
+    "el": "button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "chip": true,
+    "sel": ""
+   },
+   "typedKept": "",
+   "focus": "in:BUTTON.close-paper\"Fechar\" in:BUTTON.h1a-solo-card in:BUTTON.close-paper\"Fechar\" in:BUTTON.home-config-more-toggle in:BUTTON.h1a-solo-card",
+   "md": [
+    {
+     "t": "SPAN.home-config-more-summary",
+     "prevented": false
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "blocked": [
+  "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+ ],
+ "unhandled": []
+}

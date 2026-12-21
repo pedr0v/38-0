@@ -1,0 +1,172 @@
+{
+ "side": "main",
+ "shell": "web",
+ "visible": true,
+ "initial": {
+  "el": "input|Digite o nome do time",
+  "hid": false,
+  "body": false,
+  "inside": true,
+  "inert": false,
+  "open": true,
+  "modal": 1,
+  "value": ""
+ },
+ "steps": [
+  {
+   "tag": "type-fla",
+   "after": {
+    "el": "input|Digite o nome do time",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Fla"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "backdrop-corner",
+   "after": {
+    "el": "input|Digite o nome do time",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Fla"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "type-after-backdrop",
+   "after": {
+    "el": "input|Digite o nome do time",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "backdrop-top",
+   "after": {
+    "el": "input|Digite o nome do time",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "backdrop-side",
+   "after": {
+    "el": "input|Digite o nome do time",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "focus-skip",
+   "after": {
+    "el": "button.link-btn.favorite-club-skip|Passar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": "out:INPUT. in:BUTTON.link-btn"
+  },
+  {
+   "tag": "backdrop-on-skip",
+   "after": {
+    "el": "button.link-btn.favorite-club-skip|Passar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "inside-lead-text",
+   "after": {
+    "el": "div.choice-box.favorite-club-box|Uma pergunta rápidaQual é o ",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": "out:BUTTON.link-btn in:DIV.choice-box"
+  },
+  {
+   "tag": "backdrop-after-text",
+   "after": {
+    "el": "div.choice-box.favorite-club-box|Uma pergunta rápidaQual é o ",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": ""
+  },
+  {
+   "tag": "inside-input-press",
+   "after": {
+    "el": "input|Digite o nome do time",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": "out:DIV.choice-box in:INPUT."
+  },
+  {
+   "tag": "tab-after",
+   "after": {
+    "el": "button.link-btn.favorite-club-skip|Passar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "modal": 1,
+    "value": "Flam"
+   },
+   "focusLog": "out:INPUT. in:BUTTON.link-btn"
+  }
+ ],
+ "errors": []
+}

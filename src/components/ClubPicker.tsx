@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type KeyboardEvent, type Ref } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type FocusEvent, type KeyboardEvent, type Ref } from 'react'
 import { clubById, searchClubs, type Club } from '../data/clubs'
 import { L } from '../i18n'
 
@@ -27,6 +27,33 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
   const [active, setActive] = useState(0)
   const results = useMemo(() => searchClubs(query, MAX_SUGGESTIONS), [query])
   const showList = open && !!query.trim() && !(selected && selected.name === query)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  // A dialog can hold a press on its text so the field keeps or takes the focus: the list then
+  // closes on the press itself, not on a blur, and leaves the controls under it free.
+  const pressedOutside = useRef(false)
+  useEffect(() => {
+    let pressEnded = 0
+    const onPress = (event: MouseEvent) => {
+      if (event.target instanceof Node && rootRef.current?.contains(event.target)) return
+      pressedOutside.current = true
+      setOpen(false)
+      window.clearTimeout(pressEnded)
+      pressEnded = window.setTimeout(() => { pressedOutside.current = false })
+    }
+    document.addEventListener('mousedown', onPress, true)
+    return () => {
+      window.clearTimeout(pressEnded)
+      document.removeEventListener('mousedown', onPress, true)
+    }
+  }, [])
+
+  // Nor does the list open when the panel that holds the field hands the focus back to it.
+  const onFocus = (event: FocusEvent<HTMLInputElement>) => {
+    const from = event.relatedTarget
+    if (pressedOutside.current || (from instanceof Node && from.contains(event.currentTarget))) return
+    setOpen(true)
+  }
 
   const pick = (club: Club) => {
     setQuery(club.name)
@@ -71,7 +98,7 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
   }
 
   return (
-    <div className="club-picker">
+    <div className="club-picker" ref={rootRef}>
       <label className="account-field club-picker-field" htmlFor={inputId}>
         <span>{label}</span>
         <input
@@ -92,7 +119,7 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
           aria-controls={listId}
           aria-activedescendant={showList && results[active] ? `${listId}-${results[active].id}` : undefined}
           onChange={(e) => onType(e.target.value)}
-          onFocus={() => setOpen(true)}
+          onFocus={onFocus}
           onBlur={() => setOpen(false)}
           onKeyDown={onKeyDown}
         />

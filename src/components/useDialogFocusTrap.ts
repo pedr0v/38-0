@@ -238,13 +238,25 @@ export function useDialogFocusTrap(
       const field = textPressFocusRef.current?.current
       return field && topDialogId() === id ? field : null
     }
+    // WebKit does not focus a pressed button and puts the focus on the panel: it stays there, or the
+    // field would take the press away from the button.
+    let controlPressed = false
+    let pressEnded = 0
     const onPanelPress = (event: MouseEvent) => {
       const field = pressField()
-      if (!field || !(event.target instanceof Element) || event.target.closest(PRESS_TARGET) !== panel) return
+      if (!field || !(event.target instanceof Element)) return
+      if (event.target.closest(PRESS_TARGET) !== panel) {
+        controlPressed = true
+        window.clearTimeout(pressEnded)
+        pressEnded = window.setTimeout(() => { controlPressed = false })
+        return
+      }
       event.preventDefault()
       if (document.activeElement !== field) field.focus({ preventScroll: true })
     }
-    const onPanelFocus = () => pressField()?.focus({ preventScroll: true })
+    const onPanelFocus = () => {
+      if (!controlPressed) pressField()?.focus({ preventScroll: true })
+    }
     document.body.addEventListener('keydown', onPanelKey)
     document.addEventListener('keydown', onOutsideKey, true)
     document.addEventListener('focusin', onFocusIn, true)
@@ -252,6 +264,7 @@ export function useDialogFocusTrap(
     panel.addEventListener('focus', onPanelFocus)
     return () => {
       window.clearTimeout(tabMoved)
+      window.clearTimeout(pressEnded)
       panel.removeEventListener('mousedown', onPanelPress)
       panel.removeEventListener('focus', onPanelFocus)
       document.body.removeEventListener('keydown', onPanelKey)

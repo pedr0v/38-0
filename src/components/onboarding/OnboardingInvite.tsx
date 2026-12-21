@@ -1,8 +1,9 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId, useRef } from 'react'
 import { L } from '../../i18n'
 import { useNativeBackHandler } from '../../nativeBack'
 import { ImpactStyle, nativeImpact } from '../../nativeFeedback'
 import { usePageScrollLock } from '../../pageScrollLock'
+import { useDialogFocusTrap } from '../useDialogFocusTrap'
 import './Onboarding.css'
 
 interface Props {
@@ -24,9 +25,8 @@ export function OnboardingInvite({ onInvite, onLater, busy = false, behind = fal
   const titleId = useId()
   // The dialog takes the focus (not its button: no focus ring on a touch screen).
   const dialogRef = useRef<HTMLElement>(null)
-  useEffect(() => {
-    dialogRef.current?.focus({ preventScroll: true })
-  }, [])
+  // Tab stays in the flow. Behind the account sheet, the sheet owns Tab and Escape.
+  useDialogFocusTrap(dialogRef, { enabled: !behind, initialFocus: 'panel' })
   useNativeBackHandler(true, onLater)
   usePageScrollLock()
 

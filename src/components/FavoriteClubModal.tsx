@@ -1,15 +1,16 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useRef, useState } from 'react'
 import { useAuth } from '../authContext'
 import { shouldPromptFavoriteClub } from '../favoriteClub'
 import { L } from '../i18n'
 import { usePageScrollLock } from '../pageScrollLock'
 import { ClubPicker } from './ClubPicker'
+import { useDialogFocusTrap } from './useDialogFocusTrap'
 
 // The one-time favorite club prompt for a registered player.
 // The dialog has no close control: Escape and a backdrop click do nothing.
 // The only exits are "Escolher" (save the club) and "Passar" (skip).
 
-const FOCUSABLE = 'button:not(:disabled), input:not(:disabled), [tabindex]:not([tabindex="-1"])'
+const ignoreEscape = () => {}
 
 export function FavoriteClubModal() {
   const auth = useAuth()
@@ -21,6 +22,8 @@ export function FavoriteClubModal() {
   const dialogRef = useRef<HTMLDivElement>(null)
   const open = !skipped && shouldPromptFavoriteClub(auth)
   usePageScrollLock(open)
+  // Escape is held (no-op), not passed on; the club field places the focus itself (autoFocus).
+  useDialogFocusTrap(dialogRef, { enabled: open, onEscape: ignoreEscape, initialFocus: 'none' })
 
   if (!open) return null
 
@@ -46,25 +49,6 @@ export function FavoriteClubModal() {
     })
   }
 
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape') {
-      e.preventDefault()
-      return
-    }
-    if (e.key !== 'Tab' || !dialogRef.current) return
-    const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE))
-    if (!focusable.length) return
-    const first = focusable[0]
-    const last = focusable[focusable.length - 1]
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault()
-      last.focus()
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault()
-      first.focus()
-    }
-  }
-
   return (
     <div className="choice-overlay favorite-club-overlay" data-testid="favorite-club-overlay">
       <div
@@ -75,7 +59,6 @@ export function FavoriteClubModal() {
         aria-labelledby="favorite-club-title"
         aria-describedby="favorite-club-lead"
         tabIndex={-1}
-        onKeyDown={onKeyDown}
       >
         <p className="favorite-club-kicker">{L('Uma pergunta rápida', 'One quick question', 'Una pregunta rápida')}</p>
         <h4 id="favorite-club-title">{L('Qual é o seu time do coração?', 'Which club do you support?', '¿Cuál es tu equipo del corazón?')}</h4>

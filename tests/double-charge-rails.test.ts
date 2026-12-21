@@ -785,14 +785,19 @@ describe('asaas-checkout keeps one card checkout open per account', () => {
     expect(payable(provider)).toEqual(['chk_2'])
   })
 
-  it('does not count a checkout whose payment was granted: a member moves up to Patrono minutes later', async () => {
+  it.each(['approved', 'started'])('allows a Patrono upgrade after a payment grant with checkout status %s', async (status) => {
     quiet()
     const { db, provider } = account()
     expect((await openCheckout(db, 'card')).status).toBe(200)
+    if (status === 'started') {
+      db.failing.table = 'billing_attempts'
+      db.failing.op = 'update'
+    }
     expect((await webhook(db, 'PAYMENT_CONFIRMED', provider.payCheckout('chk_1', 'sub_1', 'pay_1'))).status).toBe(200)
     expect(db.profile()).toMatchObject({ paid: true, asaas_subscription_id: 'sub_1' })
-    // The webhook writes the payment on its own row and leaves the checkout's row as it was.
-    expect(db.attempt('asaas', 'checkout:chk_1')).toMatchObject({ status: 'started' })
+    db.failing.op = undefined
+    expect(db.attempt('asaas', 'checkout:chk_1')).toMatchObject({ status })
+    expect(db.attempt('asaas', 'payment:pay_1')).toMatchObject({ status: 'approved' })
     const before = provider.calls.length
 
     const patron = await openCheckout(db, 'patron-card')

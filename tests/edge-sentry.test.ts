@@ -360,6 +360,86 @@ describe('the hooks given to the SDK', () => {
     }
   }
 
+  it.each([
+    ['encoded email', 'pilot%40example.test', ['pilot', '%40', 'example.test']],
+    ['short purchase token', 'abcd.AO-J1OxBcd123efGHij456', ['abcd', 'AO-J1OxBcd123efGHij456']],
+    ['long purchase token', 'abcd.AO-J1OxBcd123efGHij456KLmn789', ['abcd', 'AO-J1OxBcd123efGHij456KLmn789']],
+  ] as const)('removes the complete %s from free text', async (_kind, value, markers) => {
+    const { beforeSend, beforeSendLog } = await hooks()
+    const message = `checkout for ${value} failed`
+    const event = beforeSend({ exception: { values: [{ value: message }] } }, {})
+    const log = beforeSendLog({ level: 'warn', message }, {})
+    const output = JSON.stringify({ event, log })
+    for (const marker of markers) expect(output).not.toContain(marker)
+    const expected = `checkout for ${REDACTED} failed`
+    expect(event?.exception?.values?.[0].value).toBe(expected)
+    expect(log?.message).toBe(expected)
+  })
+
+  it('keeps paths and diagnostic text around URLs in all hooks', async () => {
+    const { beforeSend, beforeSendLog, beforeBreadcrumb, beforeSendTransaction } = await hooks()
+    const message = 'GET /pay?ref=SampleQ#SampleF via https://example.test/api?ref=RemoteQ#RemoteF failed'
+    const expected = 'GET /pay via https://example.test/api failed'
+    const event = beforeSend({
+      message,
+      exception: { values: [{ value: message }] },
+      logentry: { message },
+      breadcrumbs: [{ message }],
+    }, {})
+    const log = beforeSendLog({ level: 'warn', message }, {})
+    const crumb = beforeBreadcrumb({ message, data: { url: '../retry#RetryF' } }, {})
+    const transaction = beforeSendTransaction({
+      type: 'transaction', transaction: message,
+      spans: [{ span_id: 'a', trace_id: 'b', start_timestamp: 0, description: message, data: { url: '/retry?id=RetryQ' } }],
+    }, {})
+    const output = JSON.stringify({ event, log, crumb, transaction })
+    for (const marker of ['SampleQ', 'SampleF', 'RemoteQ', 'RemoteF', 'RetryQ', 'RetryF']) {
+      expect(output).not.toContain(marker)
+    }
+    expect(event?.message).toBe(expected)
+    expect(event?.exception?.values?.[0].value).toBe(expected)
+    expect(event?.logentry?.message).toBe(expected)
+    expect(event?.breadcrumbs?.[0].message).toBe(expected)
+    expect(log?.message).toBe(expected)
+    expect(crumb).toMatchObject({ message: expected, data: { url: '../retry' } })
+    expect(transaction?.transaction).toBe(expected)
+    expect(transaction?.spans?.[0]).toMatchObject({ description: expected, data: { url: '/retry' } })
+  })
+
+  it('removes a query or fragment from a single path segment', async () => {
+    const { beforeSendLog } = await hooks()
+    const message = 'GET pay#BareFragment via pay?BareQuery failed'
+    const log = beforeSendLog({ level: 'warn', message }, {})
+    expect(JSON.stringify(log)).not.toMatch(/BareFragment|BareQuery/)
+    expect(log?.message).toBe('GET pay via pay failed')
+  })
+
+  it('keeps diagnostic punctuation next to an embedded path', async () => {
+    const { beforeSendLog } = await hooks()
+    const message = 'Error#42 in order?.id (GET /checkout?ref=InsideQ#InsideF) failed'
+    const log = beforeSendLog({ level: 'error', message }, {})
+    expect(log?.message).toBe('Error#42 in order?.id (GET /checkout) failed')
+  })
+
+  it('keeps frame paths and positions without URL parameters', async () => {
+    const { beforeSend } = await hooks()
+    const position = { function: 'checkout', lineno: 37, colno: 12 }
+    const frames = [{
+      filename: '/app.ts?key=FrameQ#FrameF',
+      abs_path: 'https://example.test/mod.ts?ref=AbsoluteQ#AbsoluteF',
+      ...position,
+    }, { filename: 'main.ts#LocalF', abs_path: 'file:///src/main.ts?v=LocalQ', ...position }]
+    const event = beforeSend({ exception: { values: [{ stacktrace: { frames } }] } }, {})
+    const output = JSON.stringify(event)
+    for (const marker of ['FrameQ', 'FrameF', 'AbsoluteQ', 'AbsoluteF', 'LocalQ', 'LocalF']) {
+      expect(output).not.toContain(marker)
+    }
+    expect(event?.exception?.values?.[0].stacktrace?.frames).toEqual([
+      { filename: '/app.ts', abs_path: 'https://example.test/mod.ts', ...position },
+      { filename: 'main.ts', abs_path: 'file:///src/main.ts', ...position },
+    ])
+  })
+
   it('beforeSendTransaction scrubs the transaction name and extra fields', async () => {
     const { beforeSendTransaction } = await hooks()
     const event = beforeSendTransaction({

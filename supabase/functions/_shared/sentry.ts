@@ -69,7 +69,8 @@ function tracesSampleRate(raw: string | undefined): number {
 const TEXT_RULES: RegExp[] = [
   /\beyJ[\w-]+\.[\w-]+\.[\w-]*/g, // JWT
   /\b(?:Bearer|Basic)\s+[^\s"',;]+/gi,
-  /[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/g, // email
+  /[\w.%+-]+(?:@|%40)[\w-]+(?:\.[\w-]+)+/g, // email
+  /(?<![\w+-])[\w+-]+\.AO-[\w+=-]+/g, // Google Play purchase token
   /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, // UUID (account, room, payment)
   /\$aact_[\w$.-]+/g, // Asaas API key
   // Provider ids and keys: cus_…, sub_…, pi_…, evt_…, whsec_…, sk_live_…, pay_…, bill_…, pix_char_….
@@ -85,9 +86,19 @@ const TEXT_RULES: RegExp[] = [
 // Tokens with no known shape: long runs of letters and digits mixed (API keys, purchase tokens).
 const LONG_TOKEN = /[A-Za-z0-9_+=-]{24,}/g
 
+function stripUrlSuffix(word: string): string {
+  const start = word.search(/[?#]/)
+  if (start < 1) return word
+  const path = word.slice(0, start)
+  const suffix = word.slice(start)
+  // Keep diagnostic text such as Error#42 and order?.id.
+  if (!/[/.]/.test(path) && (suffix.startsWith('?.') || /^#\d+$/.test(suffix))) return word
+  return path + (suffix.match(/[),.;\]}]+$/)?.[0] ?? '')
+}
+
 /** `text` with every email, token, id, document, card, phone and IP address replaced by REDACTED. */
 export function scrubText(text: string): string {
-  let out = text
+  let out = text.replace(/[^\s"'<>]+/g, stripUrlSuffix)
   for (const rule of TEXT_RULES) out = out.replace(rule, REDACTED)
   return out.replace(LONG_TOKEN, (token) => (/\d/.test(token) && /[A-Za-z]/.test(token) ? REDACTED : token))
 }
@@ -119,12 +130,9 @@ function scrubOptional<T>(value: T | undefined): T | undefined {
 /** The URL without its query string and fragment, its path scrubbed. */
 function scrubUrl(url: string | undefined): string | undefined {
   if (!url) return undefined
-  try {
-    const parsed = new URL(url)
-    return scrubText(`${parsed.origin}${parsed.pathname}`)
-  } catch {
-    return scrubText(url.split(/[?#]/)[0])
-  }
+  const parsed = URL.parse(url)
+  const path = parsed && parsed.origin !== 'null' ? `${parsed.origin}${parsed.pathname}` : url.split(/[?#]/)[0]
+  return scrubText(path)
 }
 
 function scrubBreadcrumb(crumb: Breadcrumb): Breadcrumb {
@@ -162,6 +170,8 @@ export function scrubEvent<T extends SentryEvent>(event: T): T {
           ...value.stacktrace,
           frames: value.stacktrace.frames?.map((frame) => {
             const copy = { ...frame }
+            if (copy.filename) copy.filename = scrubUrl(copy.filename)
+            if (copy.abs_path) copy.abs_path = scrubUrl(copy.abs_path)
             delete copy.vars
             return copy
           }),

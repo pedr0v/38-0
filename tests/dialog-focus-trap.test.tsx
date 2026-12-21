@@ -871,6 +871,63 @@ describe('a press on text inside the top dialog', () => {
     expect(fireEvent.mouseDown(within(dialog).getByText('Time do coração'))).toBe(true)
   })
 
+  it('leaves a press on an editable area to the browser, and still holds a press on the text beside it', () => {
+    function Panel() {
+      const ref = useRef<HTMLDivElement>(null)
+      const field = useRef<HTMLInputElement>(null)
+      useDialogFocusTrap(ref, { initialFocus: 'none', textPressFocus: field })
+      return (
+        <div ref={ref} role="dialog" aria-modal="true" aria-label="Painel">
+          <p>Texto</p>
+          <div contentEditable suppressContentEditableWarning>Nota</div>
+          <input ref={field} aria-label="Campo" />
+        </div>
+      )
+    }
+    render(<><button type="button">Fora</button><Panel /></>)
+    const field = screen.getByRole('textbox', { name: 'Campo' })
+    outside().focus()
+    expect(fireEvent.mouseDown(screen.getByText('Nota'))).toBe(true)
+    expect(document.activeElement).toBe(outside())
+    expect(fireEvent.mouseDown(screen.getByText('Texto'))).toBe(false)
+    expect(document.activeElement).toBe(field)
+  })
+
+  it('gives a press on the text to the field the dialog names now, after a render changed it', () => {
+    function Panel({ target }: { target: 'none' | 'first' | 'second' }) {
+      const ref = useRef<HTMLDivElement>(null)
+      const first = useRef<HTMLInputElement>(null)
+      const second = useRef<HTMLInputElement>(null)
+      const textPressFocus = target === 'first' ? first : target === 'second' ? second : undefined
+      useDialogFocusTrap(ref, { initialFocus: 'none', textPressFocus })
+      return (
+        <div ref={ref} role="dialog" aria-modal="true" aria-label="Painel">
+          <p>Texto</p>
+          <input ref={first} aria-label="Primeiro" />
+          <input ref={second} aria-label="Segundo" />
+        </div>
+      )
+    }
+    const view = render(<><button type="button">Fora</button><Panel target="none" /></>)
+    const text = screen.getByText('Texto')
+    outside().focus()
+    expect(fireEvent.mouseDown(text)).toBe(true)
+    expect(document.activeElement).toBe(outside())
+
+    view.rerender(<><button type="button">Fora</button><Panel target="first" /></>)
+    expect(fireEvent.mouseDown(text)).toBe(false)
+    expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Primeiro' }))
+
+    view.rerender(<><button type="button">Fora</button><Panel target="second" /></>)
+    expect(fireEvent.mouseDown(text)).toBe(false)
+    expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Segundo' }))
+
+    view.rerender(<><button type="button">Fora</button><Panel target="none" /></>)
+    outside().focus()
+    expect(fireEvent.mouseDown(text)).toBe(true)
+    expect(document.activeElement).toBe(outside())
+  })
+
   it('opens the club list again on a press on the label of the field, as before the prompt held text presses', async () => {
     render(<FavoriteClubModal />)
     const dialog = screen.getByRole('dialog')

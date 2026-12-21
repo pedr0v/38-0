@@ -14,6 +14,11 @@ import { FavoriteClubModal } from '../src/components/FavoriteClubModal'
 import { OnboardingIntro } from '../src/components/onboarding/OnboardingIntro'
 import { OnboardingInvite } from '../src/components/onboarding/OnboardingInvite'
 import { OverlaySheet } from '../src/components/OverlaySheet'
+import { PitchMap } from '../src/components/PitchMap'
+import { StickerCard } from '../src/components/StickerCard'
+import type { Player } from '../src/data/types'
+import { FORMATIONS } from '../src/engine/formations'
+import { useSlotSwap } from '../src/slotSwap'
 import { Home } from '../src/screens/Home'
 import { setLang } from '../src/i18n'
 
@@ -466,6 +471,98 @@ describe('layers of the shared dialog stack', () => {
     fireEvent.keyDown(ok, { key: 'Escape' })
     expect(close).not.toHaveBeenCalled()
     expect(document.activeElement).toBe(ok)
+  })
+})
+
+describe('keys after the trap', () => {
+  it('lets Tab and Escape go on to the listeners of the window and the document, the Escape marked handled', () => {
+    const heard: string[] = []
+    const onWindow = (event: KeyboardEvent) => heard.push(`window ${event.key} ${event.defaultPrevented}`)
+    const onDocument = (event: KeyboardEvent) => heard.push(`document ${event.key} ${event.defaultPrevented}`)
+    window.addEventListener('keydown', onWindow)
+    document.addEventListener('keydown', onDocument)
+    try {
+      const close = vi.fn()
+      render(
+        <>
+          <button type="button">Fora</button>
+          <DialogOverlay ariaLabel="Painel" onClose={close}>
+            <button type="button">Assinar</button>
+            <button type="button">Agora não</button>
+          </DialogOverlay>
+        </>,
+      )
+      const last = screen.getByRole('button', { name: 'Agora não' })
+      last.focus()
+      fireEvent.keyDown(last, { key: 'Tab' })
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Assinar' }))
+      // Taken in the capture phase, from a node behind the dialog.
+      outside().focus()
+      fireEvent.keyDown(outside(), { key: 'Tab' })
+      fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+      expect(close).toHaveBeenCalledTimes(1)
+      expect(heard).toEqual([
+        'document Tab true', 'window Tab true',
+        'document Tab true', 'window Tab true',
+        'document Escape true', 'window Escape true',
+      ])
+    } finally {
+      window.removeEventListener('keydown', onWindow)
+      document.removeEventListener('keydown', onDocument)
+    }
+  })
+
+  it('closes only the dialog over a tap selection on the pitch, and the next Escape lets go of the player', () => {
+    const F433 = FORMATIONS.find((formation) => formation.id === '4-3-3')!
+    const close = vi.fn()
+    function Page({ dialog }: { dialog: boolean }) {
+      const swap = useSlotSwap({ targetsFor: (from) => (from === 1 ? [4] : from === 4 ? [1] : []), onSwap: () => {} })
+      return (
+        <>
+          <PitchMap
+            formation={F433}
+            slots={F433.slots.map((slot, index) => ({ label: slot.label, name: index === 1 ? 'Leandro' : index === 4 ? 'Júnior' : null }))}
+            ariaLabel="XI"
+            swap={swap}
+          />
+          {dialog && <DialogOverlay ariaLabel="Detalhes" onClose={close}><button type="button">Ok</button></DialogOverlay>}
+        </>
+      )
+    }
+    const view = render(<Page dialog={false} />)
+    const leandro = () => screen.getByRole('button', { name: /Leandro/ })
+    fireEvent.click(leandro())
+    expect(leandro().getAttribute('aria-pressed')).toBe('true')
+    view.rerender(<Page dialog />)
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Ok' }), { key: 'Escape' })
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(leandro().getAttribute('aria-pressed')).toBe('true')
+    view.rerender(<Page dialog={false} />)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(leandro().getAttribute('aria-pressed')).toBe('false')
+  })
+
+  it('keeps the menu of a sticker open behind a dialog that Escape closes, and the next Escape closes it', () => {
+    const player: Player = { name: 'Zico', pos: ['MEI'], overall: 95, facts: { role: 'titular' } }
+    const close = vi.fn()
+    function Page({ dialog }: { dialog: boolean }) {
+      return (
+        <>
+          <StickerCard player={player} hidden={false} disabled={false} onClick={() => {}} onSuggestOverall={() => {}} />
+          {dialog && <DialogOverlay ariaLabel="Detalhes" onClose={close}><button type="button">Ok</button></DialogOverlay>}
+        </>
+      )
+    }
+    const view = render(<Page dialog={false} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Opções para Zico' }))
+    expect(screen.getByRole('menu')).toBeTruthy()
+    view.rerender(<Page dialog />)
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Ok' }), { key: 'Escape' })
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('menu')).toBeTruthy()
+    view.rerender(<Page dialog={false} />)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('menu')).toBeNull()
   })
 })
 

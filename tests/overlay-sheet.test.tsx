@@ -287,11 +287,10 @@ describe('OverlaySheet', () => {
     document.body.style.overflow = ''
   })
 
-  it('lets only the top sheet react to Escape and keeps a dialog below it from hearing the key', () => {
-    const below = vi.fn()
+  it('lets only the top sheet react to Escape, and a listener on the document hears it marked handled', () => {
+    const below = vi.fn((event: KeyboardEvent) => event.defaultPrevented)
     const onBottom = vi.fn()
     const onTop = vi.fn()
-    // A DialogOverlay-style listener on the document, in the bubble phase.
     document.addEventListener('keydown', below)
     try {
       render(
@@ -304,7 +303,8 @@ describe('OverlaySheet', () => {
 
       expect(onTop).toHaveBeenCalledOnce()
       expect(onBottom).not.toHaveBeenCalled()
-      expect(below).not.toHaveBeenCalled()
+      expect(below).toHaveBeenCalledOnce()
+      expect(below).toHaveLastReturnedWith(true)
     } finally {
       document.removeEventListener('keydown', below)
     }

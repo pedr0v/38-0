@@ -4,7 +4,6 @@ import {
   useRef,
   type CSSProperties,
   type JSX,
-  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent,
   type PointerEvent,
   type ReactNode,
@@ -14,6 +13,7 @@ import { createPortal } from 'react-dom'
 import { NATIVE_BACK_REQUEST } from '../native'
 import { lockPageScroll } from '../pageScrollLock'
 import { unwatchSheetFields, watchSheetFields } from '../sheetPageHold'
+import { useDialogFocusTrap } from './useDialogFocusTrap'
 import './OverlaySheet.css'
 
 // One shell for the in-place panels: a centered modal, a right drawer or a popover next to the
@@ -41,64 +41,14 @@ export interface OverlaySheetProps {
   children: ReactNode
 }
 
-const FOCUSABLE = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  'iframe',
-  '[tabindex]:not([tabindex="-1"])',
-].join(', ')
-
 // A drag on the handle closes the sheet after this share of the panel height (at most 140px).
 const DRAG_CLOSE_SHARE = 0.25
 const DRAG_CLOSE_MAX_PX = 140
 
 // Sheets can stack (for example an offer above the account drawer). Only the newest open sheet
-// reacts to the keyboard and to the Android back button.
+// reacts to the Android back button and to a click beside a popover. The keyboard follows the stack
+// shared with every dialog (useDialogFocusTrap).
 const openSheets: symbol[] = []
-
-// A browser gives every rendered node a client rect. jsdom has no layout and gives none, so the
-// rect filter applies only when some node has a rect.
-function focusableIn(panel: HTMLElement): HTMLElement[] {
-  const nodes = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)]
-    .filter((node) => !node.closest('[hidden], [inert], [aria-hidden="true"]'))
-  const rendered = nodes.filter((node) => node.getClientRects().length > 0)
-  return rendered.length > 0 ? rendered : nodes
-}
-
-// The shell moves the focus for a key, so the control shows its ring. WebKit goes by what had the
-// focus before: after a click on the text of the sheet, it drew no ring on the control.
-const BY_KEY: FocusOptions = { focusVisible: true }
-
-// Tab and Shift+Tab stay in the panel. The return value tells if the shell moved the focus.
-function trapTab(panel: HTMLElement, backwards: boolean): boolean {
-  const nodes = focusableIn(panel)
-  if (nodes.length === 0) {
-    panel.focus(BY_KEY)
-    return true
-  }
-  const first = nodes[0]
-  const last = nodes[nodes.length - 1]
-  const active = document.activeElement
-  if (!active || !panel.contains(active)) {
-    ;(backwards ? last : first).focus(BY_KEY)
-    return true
-  }
-  // The panel and the scroll area can hold the focus themselves (a click on their text), before the
-  // first control: Shift+Tab from there would leave the panel too.
-  const beforeFirst = !!(active.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)
-  if (backwards && (active === first || beforeFirst)) {
-    last.focus(BY_KEY)
-    return true
-  }
-  if (!backwards && active === last) {
-    first.focus(BY_KEY)
-    return true
-  }
-  return false
-}
 
 export function OverlaySheet({
   open,
@@ -130,48 +80,22 @@ export function OverlaySheet({
 
   useEffect(() => {
     if (!open || typeof document === 'undefined') return
-    const panel = panelRef.current
-    if (!panel) return
     const id = Symbol('overlay-sheet')
     const isTop = () => openSheets[openSheets.length - 1] === id
-    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     sheetIdRef.current = id
+    clickedBesideRef.current = false
     openSheets.push(id)
     const releasePage = lockPageScroll()
-    // Before the focus below: the first node of a sheet can be a text field.
+    // Before the focus moves in (the trap below): the first node of a sheet can be a text field.
     watchSheetFields()
-    // The first focusable node takes the focus, or the one the content marks with
-    // data-sheet-initial-focus (the cancel button of a question that drops something).
-    const focusable = focusableIn(panel)
-    ;(focusable.find((node) => node.hasAttribute('data-sheet-initial-focus')) ?? focusable[0] ?? panel)
-      .focus({ preventScroll: true })
 
-    // The panel handles the keys of its own content (see onPanelKeyDown). This listener handles a
-    // key whose target is outside every modal dialog, for example after the focused node left the
-    // page. The capture phase keeps an older dialog below the sheet from hearing that key.
-    const onDocumentKeyDown = (event: KeyboardEvent) => {
-      if (!isTop()) return
-      const target = event.target instanceof Element ? event.target : null
-      if (target?.closest('[aria-modal="true"]')) return
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        event.stopPropagation()
-        closeRef.current()
-        return
-      }
-      if (event.key !== 'Tab') return
-      event.stopPropagation()
-      if (trapTab(panel, event.shiftKey)) event.preventDefault()
-    }
     const onNativeBack = (event: Event) => {
       if (!isTop()) return
       event.preventDefault()
       closeRef.current()
     }
-    document.addEventListener('keydown', onDocumentKeyDown, true)
     window.addEventListener(NATIVE_BACK_REQUEST, onNativeBack)
     return () => {
-      document.removeEventListener('keydown', onDocumentKeyDown, true)
       window.removeEventListener(NATIVE_BACK_REQUEST, onNativeBack)
       const index = openSheets.indexOf(id)
       if (index >= 0) openSheets.splice(index, 1)
@@ -179,14 +103,21 @@ export function OverlaySheet({
       // Before the body gets its overflow back: a held page restores the lock's own value.
       unwatchSheetFields()
       releasePage()
-      // A click beside a popover may have put the focus on what was clicked: it stays there.
-      const clickedBeside = clickedBesideRef.current
-      clickedBesideRef.current = false
-      const active = document.activeElement
-      const focusMoved = clickedBeside && active instanceof HTMLElement && active !== document.body
-      if (opener?.isConnected && !focusMoved) opener.focus({ preventScroll: true })
     }
   }, [open])
+
+  // After the effect above, so its cleanup gives the focus back once the page is released. The first
+  // control takes the focus, or the one the content marks with data-dialog-initial-focus (the cancel
+  // button of a question that drops something).
+  useDialogFocusTrap(panelRef, {
+    open,
+    onEscape: () => closeRef.current(),
+    // A click beside a popover may have put the focus on what was clicked: it stays there.
+    returnFocus: () => {
+      const active = document.activeElement
+      return !(clickedBesideRef.current && active instanceof HTMLElement && active !== document.body)
+    },
+  })
 
   // The shell of a popover does not cover the side of its anchor (the rail of the desktop shell,
   // see OverlaySheet.css). A click there reaches what it hits, and closes the panel as a click on
@@ -222,26 +153,6 @@ export function OverlaySheet({
   }, [open, desktop, anchor])
 
   if (!open || typeof document === 'undefined') return null
-
-  // React runs this after the handlers of the content. A picker that closes its own list on
-  // Escape stops the event first, so the sheet stays open. A nested modal dialog owns its keys.
-  const onPanelKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    const panel = panelRef.current
-    const id = sheetIdRef.current
-    if (!panel || !id || openSheets[openSheets.length - 1] !== id) return
-    const target = event.target instanceof Element ? event.target : null
-    if (target && target.closest('[aria-modal="true"]') !== panel) return
-    if (event.key === 'Escape') {
-      if (event.defaultPrevented) return
-      event.preventDefault()
-      event.stopPropagation()
-      closeRef.current()
-      return
-    }
-    if (event.key !== 'Tab') return
-    event.stopPropagation()
-    if (trapTab(panel, event.shiftKey)) event.preventDefault()
-  }
 
   const onBackdropMouseDown = (event: MouseEvent<HTMLDivElement>) => {
     pressInsideRef.current = event.target !== event.currentTarget
@@ -301,7 +212,6 @@ export function OverlaySheet({
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        onKeyDown={onPanelKeyDown}
       >
         <div
           className="overlay-sheet-handle"

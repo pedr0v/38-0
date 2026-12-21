@@ -1,112 +1,221 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 
 const FOCUSABLE = [
-  'button:not([disabled])',
   'a[href]',
-  'input:not([disabled])',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
   'select:not([disabled])',
   'textarea:not([disabled])',
+  'iframe',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
 // Dialogs can legitimately nest (for example, the World Cup call-up draft opens the normal
-// position chooser). Only the most recently mounted dialog owns document-level keyboard handling;
-// otherwise one Escape closes both layers and two focus traps fight over Tab.
-const dialogStack: { id: symbol; panel: HTMLElement }[] = []
+// position chooser, or an offer sheet opens over the account drawer). Only the most recently mounted
+// dialog owns document-level keyboard handling; otherwise one Escape closes both layers and two
+// focus traps fight over Tab.
+const dialogStack: { id: symbol; panel: HTMLElement; previous: { current: HTMLElement | null } }[] = []
 
 const topDialogId = () => dialogStack[dialogStack.length - 1]?.id
 
+// The trap moves the focus for a key, so the control shows its ring. WebKit goes by what had the
+// focus before: after a click on the text of a dialog, it drew no ring on the control.
+const BY_KEY: FocusOptions = { focusVisible: true }
+
 export interface DialogFocusTrapOptions {
-  // False leaves the stack, so a layer drawn over this dialog owns Tab and Escape.
+  // False while the dialog is closed, for a hook that stays mounted with it: closing gives the
+  // focus back as an unmount does.
+  open?: boolean
+  // False leaves the stack while the dialog stays open, so a layer drawn over it owns Tab and Escape.
+  // The focus stays where that layer put it, and the dialog keeps its opener for later.
   enabled?: boolean
-  // Called for Escape on the top layer. Without it, Escape is left alone.
+  // Called for Escape on the top layer, unless a control inside already handled the key
+  // (preventDefault). Without it, Escape is left alone.
   onEscape?: () => void
-  // 'first': the first control, else the panel. 'panel': the panel, unless the focus is already
-  // inside it. 'none': the content places the focus itself (autoFocus).
+  // 'first': the control marked data-dialog-initial-focus, else the first control, else the panel.
+  // 'panel': the panel, unless the focus is already inside it. 'none': the content places the focus
+  // itself (autoFocus).
   initialFocus?: 'first' | 'panel' | 'none'
+  // Asked when the dialog closes. False leaves the focus where it is: a click beside a popover put it
+  // on what was clicked.
+  returnFocus?: () => boolean
+  // Shift+Tab on the first control calls this instead of a script focusing the last control, and the
+  // browser finishes the key from where it put the focus. For a panel whose last stop is a frame:
+  // when a script puts the focus on a frame, Firefox keeps every later Shift+Tab inside its document.
+  stepBack?: () => void
+  // Runs once the browser has moved the focus for a Tab or Shift+Tab this layer heard.
+  afterTab?: () => void
 }
 
+// A browser gives every rendered node a client rect. jsdom has no layout and gives none, so the
+// rect filter applies only when some node has a rect.
 function focusableIn(panel: HTMLElement): HTMLElement[] {
-  return [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)]
-    .filter((node) => node.getClientRects().length > 0 && !node.closest('[inert]'))
+  const nodes = [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)]
+    .filter((node) => !node.closest('[hidden], [inert], [aria-hidden="true"]'))
+  const rendered = nodes.filter((node) => node.getClientRects().length > 0)
+  return rendered.length > 0 ? rendered : nodes
+}
+
+// Tab and Shift+Tab stay in the panel. The return value tells if the trap moved the focus.
+function trapTab(panel: HTMLElement, backwards: boolean, stepBack: (() => void) | undefined): boolean {
+  const nodes = focusableIn(panel)
+  if (nodes.length === 0) {
+    panel.focus(BY_KEY)
+    return true
+  }
+  const first = nodes[0]
+  const last = nodes[nodes.length - 1]
+  const active = document.activeElement
+  if (!active || !panel.contains(active)) {
+    ;(backwards ? last : first).focus(BY_KEY)
+    return true
+  }
+  // The panel and a scroll area can hold the focus themselves (a click on their text), before the
+  // first control: Shift+Tab from there would leave the panel too.
+  const beforeFirst = !!(active.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)
+  if (backwards && (active === first || beforeFirst)) {
+    if (stepBack) {
+      stepBack()
+      return false
+    }
+    last.focus(BY_KEY)
+    return true
+  }
+  if (!backwards && active === last) {
+    first.focus(BY_KEY)
+    return true
+  }
+  return false
 }
 
 // Keeps Tab and Shift+Tab inside the panel while it is the top dialog, and gives the focus back to
 // what had it when the top dialog leaves. Returns whether this dialog is the top one right now.
 export function useDialogFocusTrap(
   panelRef: RefObject<HTMLElement | null>,
-  { enabled = true, onEscape, initialFocus = 'first' }: DialogFocusTrapOptions = {},
+  {
+    open = true,
+    enabled = true,
+    onEscape,
+    initialFocus = 'first',
+    returnFocus,
+    stepBack,
+    afterTab,
+  }: DialogFocusTrapOptions = {},
 ): () => boolean {
   const escapeRef = useRef(onEscape)
+  const returnFocusRef = useRef(returnFocus)
+  const stepBackRef = useRef(stepBack)
+  const afterTabRef = useRef(afterTab)
   const dialogId = useRef(Symbol('dialog'))
+  const openRef = useRef(open)
   const enabledRef = useRef(enabled)
+  // What had the focus before the dialog. Kept while a layer covers the dialog, so the dialog still
+  // gives the focus back there when it closes after that layer.
+  const previousRef = useRef<HTMLElement | null>(null)
+  const heldBehindRef = useRef(false)
 
   useEffect(() => {
     escapeRef.current = onEscape
-  }, [onEscape])
+    returnFocusRef.current = returnFocus
+    stepBackRef.current = stepBack
+    afterTabRef.current = afterTab
+  }, [onEscape, returnFocus, stepBack, afterTab])
 
   // Layout effects run before the passive cleanup of the same commit, so the cleanup below reads
-  // the new value: false when the dialog was only disabled, still true when it unmounts.
+  // the new values: closed, only disabled, or still open and enabled when it unmounts.
   useLayoutEffect(() => {
+    openRef.current = open
     enabledRef.current = enabled
-  }, [enabled])
+  }, [open, enabled])
+
+  const active = open && enabled
 
   useEffect(() => {
-    if (!enabled) return
+    if (!active) return
     const id = dialogId.current
-    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const panel = panelRef.current
     if (!panel) return
-    dialogStack.push({ id, panel })
+    const focused = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!heldBehindRef.current || !previousRef.current?.isConnected) previousRef.current = focused
+    heldBehindRef.current = false
+    dialogStack.push({ id, panel, previous: previousRef })
     // React mounts nested passive effects child-first. Keep DOM ancestors below their descendants
     // regardless of that effect order; unrelated dialogs retain their mount order.
     dialogStack.sort((a, b) => a.panel.contains(b.panel) ? -1 : b.panel.contains(a.panel) ? 1 : 0)
     if (topDialogId() === id) {
-      if (initialFocus === 'first') (panel.querySelector<HTMLElement>(FOCUSABLE) ?? panel).focus()
-      else if (initialFocus === 'panel' && !panel.contains(document.activeElement)) panel.focus({ preventScroll: true })
+      if (initialFocus === 'first') {
+        const nodes = focusableIn(panel)
+        ;(nodes.find((node) => node.hasAttribute('data-dialog-initial-focus')) ?? nodes[0] ?? panel)
+          .focus({ preventScroll: true })
+      } else if (initialFocus === 'panel' && !panel.contains(document.activeElement)) {
+        panel.focus({ preventScroll: true })
+      }
     }
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (topDialogId() !== id) return
-      if (event.key === 'Escape' && escapeRef.current) {
+    let tabMoved: number | undefined
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        if (!escapeRef.current || event.defaultPrevented) return
         event.preventDefault()
+        event.stopPropagation()
         escapeRef.current()
         return
       }
       if (event.key !== 'Tab') return
-      const focusable = focusableIn(panel)
-      if (focusable.length === 0) {
-        event.preventDefault()
-        panel.focus()
-        return
-      }
-      const firstNode = focusable[0]
-      const lastNode = focusable[focusable.length - 1]
-      if (!panel.contains(document.activeElement)) {
-        event.preventDefault()
-        ;(event.shiftKey ? lastNode : firstNode).focus()
-        return
-      }
-      if (event.shiftKey && document.activeElement === firstNode) {
-        event.preventDefault()
-        lastNode.focus()
-      } else if (!event.shiftKey && document.activeElement === lastNode) {
-        event.preventDefault()
-        firstNode.focus()
+      event.stopPropagation()
+      if (trapTab(panel, event.shiftKey, stepBackRef.current)) event.preventDefault()
+      if (afterTabRef.current) {
+        window.clearTimeout(tabMoved)
+        tabMoved = window.setTimeout(() => afterTabRef.current?.())
       }
     }
-    document.addEventListener('keydown', onKeyDown)
+    const inside = (event: KeyboardEvent) => event.target instanceof Node && panel.contains(event.target)
+    // A modal dialog that is not in the stack owns its own keys, inside the panel or out of it.
+    const inForeignModal = (event: KeyboardEvent) => {
+      const modal = event.target instanceof Element ? event.target.closest('[aria-modal="true"]') : null
+      return !!modal && !dialogStack.some((entry) => modal.contains(entry.panel))
+    }
+    // A key from inside the panel is handled after the content's own handlers (React's sit on the
+    // root, or on the body for a portal), so a picker that closes its own list on Escape keeps the
+    // dialog open. Stopped on the body, it never reaches the document's listeners.
+    const onPanelKey = (event: KeyboardEvent) => {
+      if (topDialogId() === id && inside(event) && !inForeignModal(event)) handleKey(event)
+    }
+    // A key from outside the panel (the focused node left the page, or sits behind the dialog) is
+    // taken in the capture phase, before a dialog or a shortcut below hears it.
+    const onOutsideKey = (event: KeyboardEvent) => {
+      if (topDialogId() === id && !inside(event) && !inForeignModal(event)) handleKey(event)
+    }
+    document.body.addEventListener('keydown', onPanelKey)
+    document.addEventListener('keydown', onOutsideKey, true)
     return () => {
-      document.removeEventListener('keydown', onKeyDown)
+      window.clearTimeout(tabMoved)
+      document.body.removeEventListener('keydown', onPanelKey)
+      document.removeEventListener('keydown', onOutsideKey, true)
       const wasTopmost = topDialogId() === id
       const index = dialogStack.findIndex((entry) => entry.id === id)
-      if (index >= 0) dialogStack.splice(index, 1)
-      // A disabled dialog stays behind the layer drawn over it, which holds the focus now. Any
-      // other cleanup gives the focus back, StrictMode's simulated unmount included, so the
+      const above = index >= 0 ? dialogStack.splice(index).slice(1) : []
+      dialogStack.push(...above)
+      // A dialog disabled while open stays behind the layer drawn over it, which holds the focus now.
+      // Any other cleanup gives the focus back, StrictMode's simulated unmount included, so the
       // re-run effect captures the opener again instead of the panel's own first control.
-      if (wasTopmost && enabledRef.current && previous?.isConnected) previous.focus()
+      if (openRef.current && !enabledRef.current) {
+        heldBehindRef.current = true
+        return
+      }
+      // A layer above this one that came from a control inside it gets this layer's opener, so it
+      // gives the focus back there when it closes. React cleans up the lower of two layers that
+      // close together first.
+      for (const entry of above) {
+        if (entry.previous.current && panel.contains(entry.previous.current)) entry.previous.current = previousRef.current
+      }
+      const previous = previousRef.current
+      previousRef.current = null
+      if (wasTopmost && previous?.isConnected && returnFocusRef.current?.() !== false) {
+        previous.focus({ preventScroll: true })
+      }
     }
-  }, [enabled, initialFocus, panelRef])
+  }, [active, initialFocus, panelRef])
 
-  return useCallback(() => enabled && topDialogId() === dialogId.current, [enabled])
+  return useCallback(() => active && topDialogId() === dialogId.current, [active])
 }

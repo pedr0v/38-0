@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import './dom-setup'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode, useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -8,10 +8,13 @@ const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown> }))
 vi.mock('../src/authContext', async (importOriginal) => ({ ...(await importOriginal<typeof import('../src/authContext')>()), useAuth: () => mocks.auth }))
 vi.mock('../src/lib/supabase', () => ({ cloudEnabled: true, getSupabase: async () => ({ rpc: async () => ({ data: true, error: null }) }) }))
 
+import { AccountLegalPanel } from '../src/components/AccountLegalPanel'
 import { DialogOverlay } from '../src/components/DialogOverlay'
 import { FavoriteClubModal } from '../src/components/FavoriteClubModal'
 import { OnboardingIntro } from '../src/components/onboarding/OnboardingIntro'
 import { OnboardingInvite } from '../src/components/onboarding/OnboardingInvite'
+import { OverlaySheet } from '../src/components/OverlaySheet'
+import { Home } from '../src/screens/Home'
 import { setLang } from '../src/i18n'
 
 // jsdom has no layout: give every node the rect a browser gives a rendered one.
@@ -206,5 +209,284 @@ describe('the shared focus trap of a dialog', () => {
     expect(document.activeElement).toBe(screen.getByRole('dialog'))
     view.rerender(<><button type="button">Fora</button></>)
     expect(document.activeElement).toBe(outside())
+  })
+})
+
+describe('layers of the shared dialog stack', () => {
+  it('gives the focus back to what had it before the opening screens, after the account sheet came over them and left', () => {
+    function Page({ flow }: { flow: boolean }) {
+      const [account, setAccount] = useState(false)
+      return (
+        <>
+          <button type="button">Fora</button>
+          {flow && <OnboardingIntro onPlay={() => {}} onSignIn={() => setAccount(true)} behind={account} />}
+          {account && (
+            <DialogOverlay ariaLabel="Conta" onClose={() => setAccount(false)}>
+              <button type="button">Entrar</button>
+            </DialogOverlay>
+          )}
+        </>
+      )
+    }
+    const view = render(<Page flow={false} />)
+    outside().focus()
+    view.rerender(<Page flow />)
+    const signIn = screen.getByRole('button', { name: 'Já tenho conta' })
+    signIn.focus()
+    fireEvent.click(signIn)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(document.activeElement).toBe(signIn)
+
+    // The flow kept its opener while the sheet covered it, instead of taking its own button as one.
+    view.rerender(<Page flow={false} />)
+    expect(document.activeElement).toBe(outside())
+  })
+
+  it('leaves the focus in the top dialog when the dialog under it unmounts first', () => {
+    function Page({ lower, upper }: { lower: boolean; upper: boolean }) {
+      return (
+        <>
+          <button type="button">Fora</button>
+          {lower && <DialogOverlay ariaLabel="Embaixo"><button type="button">Embaixo</button></DialogOverlay>}
+          {upper && (
+            <DialogOverlay ariaLabel="Em cima">
+              <button type="button">Primeiro</button>
+              <button type="button">Último</button>
+            </DialogOverlay>
+          )}
+        </>
+      )
+    }
+    const view = render(<Page lower={false} upper={false} />)
+    outside().focus()
+    view.rerender(<Page lower upper />)
+    const first = screen.getByRole('button', { name: 'Primeiro' })
+    expect(document.activeElement).toBe(first)
+
+    // The lower dialog does not send the focus back to the page from under the top one.
+    view.rerender(<Page lower={false} upper />)
+    expect(document.activeElement).toBe(first)
+    expectTabCycle(first, screen.getByRole('button', { name: 'Último' }))
+    // The top dialog came from a control of the lower one, gone now: it gives the focus to the page.
+    view.rerender(<Page lower={false} upper={false} />)
+    expect(document.activeElement).toBe(outside())
+  })
+
+  it('keeps the opener of a layer that came from a dialog sent behind it later', () => {
+    function Page({ behind, help }: { behind: boolean; help: boolean }) {
+      return (
+        <>
+          <button type="button">Fora</button>
+          <OnboardingIntro onPlay={() => {}} onSignIn={() => {}} behind={behind} />
+          {help && <DialogOverlay ariaLabel="Ajuda"><button type="button">Entendi</button></DialogOverlay>}
+        </>
+      )
+    }
+    const view = render(<Page behind={false} help={false} />)
+    const signIn = screen.getByRole('button', { name: 'Já tenho conta' })
+    signIn.focus()
+    view.rerender(<Page behind={false} help />)
+    view.rerender(<Page behind help />)
+    // The opening screens stay on the page, behind: the help gives the focus back to their button.
+    view.rerender(<Page behind help={false} />)
+    expect(document.activeElement).toBe(signIn)
+  })
+
+  it('gives the focus back to the page when a dialog and the one it opened close together', () => {
+    function Page({ open }: { open: boolean }) {
+      const [offer, setOffer] = useState(false)
+      return (
+        <>
+          <button type="button">Fora</button>
+          {open && (
+            <DialogOverlay ariaLabel="Conta">
+              <button type="button" onClick={() => setOffer(true)}>Ver oferta</button>
+              {offer && <DialogOverlay ariaLabel="Oferta"><button type="button">Assinar</button></DialogOverlay>}
+            </DialogOverlay>
+          )}
+        </>
+      )
+    }
+    const view = render(<Page open={false} />)
+    outside().focus()
+    view.rerender(<Page open />)
+    fireEvent.click(screen.getByRole('button', { name: 'Ver oferta' }))
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Assinar' }))
+    view.rerender(<Page open={false} />)
+    expect(document.activeElement).toBe(outside())
+  })
+
+  it('lets a dialog over a sheet own Tab and Escape, then gives the focus back inside the sheet', () => {
+    const closeSheet = vi.fn()
+    function Page() {
+      const [offer, setOffer] = useState(false)
+      return (
+        <>
+          <button type="button">Fora</button>
+          <OverlaySheet open onClose={closeSheet} desktop="modal" labelledBy="conta-title">
+            <h2 id="conta-title">Conta</h2>
+            <button type="button" onClick={() => setOffer(true)}>Ver oferta</button>
+          </OverlaySheet>
+          {offer && (
+            <DialogOverlay ariaLabel="Oferta" onClose={() => setOffer(false)}>
+              <button type="button">Assinar</button>
+              <button type="button">Agora não</button>
+            </DialogOverlay>
+          )}
+        </>
+      )
+    }
+    render(<Page />)
+    const opener = screen.getByRole('button', { name: 'Ver oferta' })
+    opener.focus()
+    fireEvent.click(opener)
+    const join = screen.getByRole('button', { name: 'Assinar' })
+    expect(document.activeElement).toBe(join)
+    expectTabCycle(join, screen.getByRole('button', { name: 'Agora não' }))
+
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Oferta' })).toBeNull()
+    expect(closeSheet).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(opener)
+    fireEvent.keyDown(opener, { key: 'Escape' })
+    expect(closeSheet).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves Escape to a control in the dialog that already handled it', () => {
+    const close = vi.fn()
+    render(
+      <>
+        <button type="button">Fora</button>
+        <DialogOverlay ariaLabel="Painel" onClose={close}>
+          <button type="button" onKeyDown={(event) => { if (event.key === 'Escape') event.preventDefault() }}>Lista</button>
+        </DialogOverlay>
+      </>,
+    )
+    const list = screen.getByRole('button', { name: 'Lista' })
+    fireEvent.keyDown(list, { key: 'Escape' })
+    expect(close).not.toHaveBeenCalled()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(close).toHaveBeenCalledTimes(1)
+  })
+
+  it('leaves the keys of a modal outside the stack to that modal', () => {
+    const close = vi.fn()
+    render(
+      <>
+        <DialogOverlay ariaLabel="Painel" onClose={close}><button type="button">Dentro</button></DialogOverlay>
+        <div role="dialog" aria-modal="true" aria-label="Aviso"><button type="button">Ok</button></div>
+      </>,
+    )
+    const ok = screen.getByRole('button', { name: 'Ok' })
+    ok.focus()
+    expect(fireEvent.keyDown(ok, { key: 'Tab' })).toBe(true)
+    fireEvent.keyDown(ok, { key: 'Escape' })
+    expect(close).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(ok)
+  })
+
+  it('leaves the keys of a modal inside a sheet, and outside the stack, to that modal', () => {
+    const close = vi.fn()
+    render(
+      <OverlaySheet open onClose={close} desktop="modal" labelledBy="conta-title">
+        <h2 id="conta-title">Conta</h2>
+        <button type="button">Sair</button>
+        <div role="dialog" aria-modal="true" aria-label="Aviso"><button type="button">Ok</button></div>
+      </OverlaySheet>,
+    )
+    const ok = screen.getByRole('button', { name: 'Ok' })
+    ok.focus()
+    expect(fireEvent.keyDown(ok, { key: 'Tab' })).toBe(true)
+    fireEvent.keyDown(ok, { key: 'Escape' })
+    expect(close).not.toHaveBeenCalled()
+    expect(document.activeElement).toBe(ok)
+  })
+})
+
+describe('the legal document over the account drawer', () => {
+  const page = { href: 'about:blank', title: 'Termos de uso', opener: null }
+
+  it('wraps a Tab that leaves the frame, and steps Shift+Tab back into it through the catch', () => {
+    render(<><button type="button">Fora</button><AccountLegalPanel page={page} onClose={() => {}} /></>)
+    const close = screen.getByRole('button', { name: 'fechar documento' })
+    const frame = screen.getByTitle('Termos de uso')
+    expect(document.activeElement).toBe(close)
+    // From the close button, the browser moves the focus on into the frame.
+    expect(fireEvent.keyDown(close, { key: 'Tab' })).toBe(true)
+    frame.focus()
+    expect(fireEvent.keyDown(frame, { key: 'Tab' })).toBe(false)
+    expect(document.activeElement).toBe(close)
+    // The catch after the frame takes the focus, and the default action of the key goes on from it.
+    expect(fireEvent.keyDown(close, { key: 'Tab', shiftKey: true })).toBe(true)
+    expect(document.activeElement).toBe(frame.nextElementSibling)
+    // A Tab from outside lands on the close button.
+    outside().focus()
+    expect(fireEvent.keyDown(outside(), { key: 'Tab' })).toBe(false)
+    expect(document.activeElement).toBe(close)
+  })
+
+  it('closes on Escape before the drawer under it, and the next Escape closes the drawer', () => {
+    const closeDrawer = vi.fn()
+    function Drawer() {
+      const [legal, setLegal] = useState(true)
+      return (
+        <OverlaySheet
+          open
+          onClose={closeDrawer}
+          desktop="modal"
+          labelledBy="conta-title"
+          cover={legal && <AccountLegalPanel page={page} onClose={() => setLegal(false)} />}
+        >
+          <h2 id="conta-title">Conta</h2>
+          <div inert={legal}><button type="button">Termos</button></div>
+        </OverlaySheet>
+      )
+    }
+    render(<Drawer />)
+    const close = screen.getByRole('button', { name: 'fechar documento' })
+    expect(document.activeElement).toBe(close)
+    fireEvent.keyDown(close, { key: 'Escape' })
+    expect(screen.queryByTitle('Termos de uso')).toBeNull()
+    expect(closeDrawer).not.toHaveBeenCalled()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(closeDrawer).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('the campaign sheet on the Home', () => {
+  const width = window.innerWidth
+  afterEach(async () => {
+    // The Home asks for the squad pools as it renders. One still in flight when the file ends makes
+    // vitest exit 1 with every test green (EnvironmentTeardownError): unmount, then wait for them.
+    cleanup()
+    await vi.dynamicImportSettled()
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: width })
+  })
+
+  it('keeps Tab and Shift+Tab inside the sheet, closes on Escape and gives the focus back to the chip', async () => {
+    mocks.auth = {
+      ready: true, session: null, userId: null, email: null, isRegistered: false, paid: false, renewsAt: null,
+      provider: null, subscriptionActive: false, displayName: null, displayNameChangedAt: null, cloudEnabled: false,
+    }
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 })
+    vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+      matches: /max-width:\s*(\d+)px/.test(query) ? 390 <= Number(/max-width:\s*(\d+)px/.exec(query)![1]) : false,
+      media: query, onchange: null, addListener: () => {}, removeListener: () => {},
+      addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => false,
+    }))
+    const noop = () => {}
+    const view = render(<><button type="button">Fora</button><Home onStart={noop} onContinue={noop} onTrophies={noop} onMultiplayer={noop} /></>)
+    const chip = view.container.querySelector<HTMLButtonElement>('[data-competition="copa-do-mundo"]')!
+    chip.focus()
+    fireEvent.click(chip)
+    const sheet = within(screen.getByRole('dialog', { name: 'Ficha da campanha' }))
+    const close = sheet.getByRole('button', { name: 'Fechar' })
+    await waitFor(() => expect(document.activeElement).toBe(close))
+    // The choices folded under "Mais opções" are hidden, so the start button is the last stop.
+    expectTabCycle(close, sheet.getByRole('button', { name: /ROLAR O SORTEIO/ }))
+
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Ficha da campanha' })).toBeNull()
+    expect(document.activeElement).toBe(chip)
   })
 })

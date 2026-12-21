@@ -4,6 +4,7 @@ import { L, getLang } from '../i18n'
 import { trackEvent, trackPosthogEvent } from '../analytics'
 import { manageSubscription, pixRecurringAvailable } from '../billing'
 import { manageNativeSubscription, nativePatronBillingConfigured } from '../nativeBilling'
+import type { Confirmation } from '../confirmedRequest'
 import { useConfirmedAction } from '../useConfirmedAction'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { BackButton } from '../components/BackButton'
@@ -99,8 +100,9 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const auth = useAuth()
   const [status, setStatus] = useState<SubscriptionStatus | null>(null)
   const [loading, setLoading] = useState(true)
-  const [busy, setBusy] = useState(false)
-  const confirmedAction = useConfirmedAction(auth.userId)
+  const [otherBusy, setBusy] = useState(false)
+  const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId)
+  const busy = otherBusy || !!pending
   const [msg, setMsg] = useState<string | null>(null)
   const [cancelOpen, setCancelOpen] = useState(false)
   const [mandate, setMandate] = useState<{ brCode: string | null } | null>(null)
@@ -115,19 +117,24 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const [trialConfirm] = useState(trialCancelConfirmRequested)
   useEffect(() => { clearTrialCancelConfirmRequest() }, [])
 
-  const load = useCallback(async () => {
+  const { isSessionCurrent } = auth
+  const load = useCallback(async (origin?: Confirmation) => {
     if (!auth.isRegistered) {
       setStatus(null)
       setLoading(false)
       return
     }
     const next = await fetchSubscriptionStatus()
+    if (isSessionCurrent?.() === false || (origin && !origin.isCurrent())) return
     setStatus(next)
     setLoading(false)
-  }, [auth.isRegistered])
+  }, [auth.isRegistered, isSessionCurrent])
 
   useEffect(() => {
     setLoading(true)
+    setMsg(null)
+    setMandate(null)
+    setCancelOpen(false)
     void load()
   }, [load, userId])
 
@@ -243,10 +250,9 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     }, confirmDowngrade)
   }
 
-  const confirmDowngrade = async () => {
-    setBusy(true)
-    const result = await scheduleDowngrade()
-    setBusy(false)
+  const confirmDowngrade = async (origin: Confirmation) => {
+    const result = await scheduleDowngrade({}, origin)
+    if (!origin.isCurrent()) return
     if (!result.ok) {
       setMsg(L('Não consegui agendar agora.', 'Could not schedule it right now.', 'No pude agendarlo ahora.'))
       return
@@ -268,7 +274,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
           )
         : L('Combinado. Você volta a Membro no fim do ciclo.', 'Done. You go back to Member at the end of the cycle.', 'Listo. Vuelves a Miembro al final del ciclo.'))
     if (result.status) setStatus(result.status)
-    else await load()
+    else await load(origin)
   }
 
   const undoDowngrade = async () => {

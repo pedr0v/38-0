@@ -5,7 +5,7 @@
 // else, or sign out, while the question is open (QA of #90 on 900740d: the profile hub's yes went
 // out with the token of the account that took over the session).
 import './dom-setup'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { useState } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Session } from '@supabase/supabase-js'
@@ -34,6 +34,11 @@ vi.mock('../src/nativeBilling', () => ({
 
 import { AuthProvider } from '../src/auth'
 import { useAuth } from '../src/authContext'
+import { manageSubscription } from '../src/billing'
+import { scheduleDowngrade } from '../src/membershipManage'
+import { setConfirmHost } from '../src/confirm'
+import type { Confirmation } from '../src/confirmedRequest'
+import { useConfirmedAction } from '../src/useConfirmedAction'
 
 const session = (userId: string): Session =>
   ({ user: { id: userId, email: `${userId}@test.invalid` }, access_token: `token-${userId}` }) as Session
@@ -289,4 +294,150 @@ describe('auth.deleteAccount', () => {
     expect(signOut).not.toHaveBeenCalled()
     expect(screen.getByTestId('user').textContent).toBe('user-b')
   })
+})
+
+it('refuses a deletion when another session interrupts the session read without a render of B', async () => {
+  await mount('user-a')
+  getSession.mockImplementationOnce(async () => {
+    authChanged?.('SIGNED_IN', session('user-b'))
+    authChanged?.('SIGNED_IN', stored)
+    return { data: { session: stored }, error: null }
+  })
+  expect(await remove()).toBe('account-changed')
+  expect(invoke).not.toHaveBeenCalled()
+  expect(signOut).not.toHaveBeenCalled()
+})
+
+it.each(['request', 'push cleanup', 'sign-out'])('preserves a new A session during %s', async (step) => {
+  await mount('user-a')
+  const switchBack = () => {
+    authChanged?.('SIGNED_IN', session('user-b'))
+    stored = session('user-a')
+    authChanged?.('SIGNED_IN', stored)
+    localStorage.setItem('sb-test-auth-token', JSON.stringify(stored))
+    localStorage.setItem('38-0:pending-influencer-code:v1', 'NEW')
+  }
+  if (step === 'request') invoke.mockImplementationOnce(async () => { switchBack(); return { error: null } })
+  if (step === 'push cleanup') mocks.forgetPushDevice.mockImplementationOnce(async () => switchBack())
+  if (step === 'sign-out') signOut.mockImplementationOnce(async () => { switchBack(); return { error: new Error() } })
+  expect(await remove()).toBe('ok')
+  expect(invoke).toHaveBeenCalledOnce()
+  if (step === 'request') expect(mocks.forgetPushDevice).not.toHaveBeenCalled()
+  if (step !== 'sign-out') expect(signOut).not.toHaveBeenCalled()
+  expect(screen.getByTestId('user').textContent).toBe('user-a')
+  expect(localStorage.getItem('sb-test-auth-token')).not.toBeNull()
+  expect(localStorage.getItem('38-0:pending-influencer-code:v1')).toBe('NEW')
+})
+
+// Each trace starts with a callback from A. A change permanently revokes that callback.
+const changes = ['same', 'refresh', 'B', 'BA', 'logout-A'] as const
+type Change = typeof changes[number]
+const stages = ['before tap', 'before yes', 'before send'] as const
+type Stage = typeof stages[number]
+function expected(change: Change, stage: Stage, yes: boolean) {
+  const revoked = change !== 'same' && change !== 'refresh'
+  const questions = revoked && stage === 'before tap' ? 0 : 1
+  const actions = yes && (!revoked || stage === 'before send') ? 1 : 0
+  return { questions, actions, sends: revoked ? 0 : actions }
+}
+
+const seed = 0x5e5510
+function traces() {
+  const cases = stages.flatMap(stage => changes.flatMap(change => [true, false].map(yes => ({ stage, change, yes }))))
+  let state = seed
+  for (let i = cases.length - 1; i > 0; i--) {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0
+    const j = state % (i + 1)
+    ;[cases[i], cases[j]] = [cases[j], cases[i]]
+  }
+  return cases
+}
+
+describe(`confirmation model (seed ${seed})`, () => {
+  it.each(traces())('$stage / $change / yes=$yes', async ({ stage, change, yes }) => {
+    const { result } = renderHook(() => {
+      const auth = useAuth()
+      const { ask } = useConfirmedAction(auth.userId)
+      return { auth, ask }
+    }, { wrapper: AuthProvider })
+    await waitFor(() => expect(result.current.auth.userId).toBe('user-a'))
+    const { auth, ask } = result.current
+    const deliver = (at: Stage) => {
+      if (stage !== at || change === 'same') return
+      if (change === 'logout-A') authChanged?.('SIGNED_OUT', null)
+      if (change === 'B' || change === 'BA') authChanged?.('SIGNED_IN', session('user-b'))
+      stored = session(change === 'B' ? 'user-b' : 'user-a')
+      if (change === 'refresh') stored.access_token = 'renewed'
+      if (change !== 'B') authChanged?.(change === 'refresh' ? 'TOKEN_REFRESHED' : 'SIGNED_IN', stored)
+    }
+    const button = document.createElement('button')
+    let answer: (value: boolean) => void = () => {}
+    const host = vi.fn(() => new Promise<boolean>(resolve => { answer = resolve }))
+    const restore = setConfirmHost(host)
+    const action = vi.fn(async (origin: Confirmation) => { await auth.deleteAccount(origin.userId, origin.isCurrent) })
+    invoke.mockResolvedValue({ error: { message: 'refused' } })
+    getSession.mockImplementationOnce(async () => {
+      deliver('before send')
+      return { data: { session: stored }, error: null }
+    })
+    try {
+      await act(async () => { deliver('before tap') })
+      await act(async () => {
+        const tap = () => ask(button, { title: 'Delete?' }, action)
+        const first = tap()
+        const second = tap()
+        deliver('before yes')
+        answer(yes)
+        answer(true)
+        await Promise.all([first, second])
+      })
+      const model = expected(change, stage, yes)
+      expect({ questions: host.mock.calls.length, actions: action.mock.calls.length, sends: invoke.mock.calls.length }).toEqual(model)
+      if (model.sends) expect(invoke.mock.calls[0][1].headers.Authorization).toBe(`Bearer ${stored?.access_token}`)
+    } finally {
+      restore()
+    }
+  })
+})
+
+const operations = [
+  ['asaas-cancel', (origin: Confirmation) => manageSubscription('asaas', origin)],
+  ['abacatepay-cancel', (origin: Confirmation) => manageSubscription('abacatepay', origin)],
+  ['woovi-cancel', (origin: Confirmation) => manageSubscription('woovi', origin)],
+  ['membership-manage', (origin: Confirmation) => scheduleDowngrade({}, origin)],
+] as const
+
+describe.each(operations)('%s', (name, run) => {
+  it.each(['stable', 'changed', 'other tab'])('checks the caller after the session read: %s', async (scenario) => {
+    const { result } = renderHook(useAuth, { wrapper: AuthProvider })
+    await waitFor(() => expect(result.current.userId).toBe('user-a'))
+    const origin = { userId: result.current.userId, isCurrent: result.current.isSessionCurrent! }
+    getSession.mockImplementationOnce(async () => {
+      if (scenario === 'changed') {
+        authChanged?.('SIGNED_IN', session('user-b'))
+        authChanged?.('SIGNED_IN', stored)
+      }
+      if (scenario === 'other tab') stored = session('user-b')
+      return { data: { session: stored }, error: null }
+    })
+    await act(async () => { await run(origin) })
+    if (scenario === 'stable') {
+      expect(invoke).toHaveBeenCalledExactlyOnceWith(name, {
+        headers: { Authorization: 'Bearer token-user-a' },
+        body: name === 'membership-manage' ? { action: 'schedule_downgrade' } : {},
+      })
+    } else expect(invoke).not.toHaveBeenCalled()
+  })
+})
+
+it('finishes local cleanup when signOut broadcasts the expected sign-out', async () => {
+  await mount('user-a')
+  localStorage.setItem('38-0:pending-influencer-code:v1', 'OLD')
+  signOut.mockImplementationOnce(async () => {
+    stored = null
+    authChanged?.('SIGNED_OUT', null)
+    return { error: null }
+  })
+  expect(await remove()).toBe('ok')
+  expect(localStorage.getItem('38-0:pending-influencer-code:v1')).toBeNull()
 })

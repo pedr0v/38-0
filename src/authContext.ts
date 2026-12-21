@@ -3,12 +3,20 @@ import type { Session } from '@supabase/supabase-js'
 import type { BillingProvider } from './billing'
 import type { SignInFailure } from './signInFailure'
 
+export interface DeletionResult {
+  ok: boolean
+  error?: string
+  stale?: boolean
+  signedOut?: () => boolean
+}
+
 export interface AuthValue {
   ready: boolean // The session is resolved.
   paidResolved: boolean // The first profile request for the current user has resolved.
   membershipReady?: boolean // The profile query confirmed membership.
   session: Session | null
   userId: string | null
+  isSessionCurrent?: () => boolean
   email: string | null
   isRegistered: boolean
   paid: boolean // unlocked all re-rolls (no ad gate) via purchase
@@ -46,7 +54,7 @@ export interface AuthValue {
   signInWithApple: () => Promise<{ ok: boolean; error?: string }>
   signOut: () => Promise<void>
   // Deletes `account` only while it is the session of this client, with that session's own token.
-  deleteAccount: (account: string | null) => Promise<{ ok: boolean; error?: string }>
+  deleteAccount: (account: string | null, stillOpen?: () => boolean) => Promise<DeletionResult>
   refreshProfile: () => Promise<boolean> // resolves to the current paid state (for post-checkout polling)
   updateDisplayName: (displayName: string) => Promise<{ ok: boolean; error?: string; nextDisplayNameChangeAt?: string | null }>
   setFavoriteClub: (clubId: string | null) => Promise<{ ok: boolean; error?: string }> // null = skip or clear

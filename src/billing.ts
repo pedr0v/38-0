@@ -1,3 +1,4 @@
+import { invokeConfirmed, type Confirmation } from './confirmedRequest'
 import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
@@ -747,6 +748,7 @@ export async function syncPendingAsaasCheckout(): Promise<PendingCheckoutSyncRes
 //   • asaas  → cancels the Asaas subscription in place; `canceled` signals the UI (access rides until paid_until).
 export async function manageSubscription(
   provider: BillingProvider | null,
+  origin?: Confirmation,
 ): Promise<{ ok: boolean; error?: string; canceled?: boolean; trial?: boolean; accessUntil?: string | null }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
@@ -754,12 +756,14 @@ export async function manageSubscription(
 
   if (provider === 'woovi') {
     const { cancelWooviSubscription } = await import('./wooviBilling')
-    const result = await cancelWooviSubscription()
+    const result = await cancelWooviSubscription(origin)
     return result.ok ? { ...result, canceled: true } : result
   }
 
   if (provider === 'asaas') {
-    const answer: InvokeAnswer = await supabase.functions.invoke('asaas-cancel', { body: {} })
+    const answer: InvokeAnswer = origin
+      ? await invokeConfirmed(supabase, 'asaas-cancel', {}, origin)
+      : await supabase.functions.invoke('asaas-cancel', { body: {} })
     const { data, error } = answer
     if (error) return { ok: false, error: await detailOf(error) }
     // A running free trial is removed, not paused: `trial` says so, and the access ends at
@@ -769,7 +773,9 @@ export async function manageSubscription(
     return { ok: true, canceled: true }
   }
   if (provider === 'abacatepay') {
-    const cancel: InvokeAnswer = await supabase.functions.invoke('abacatepay-cancel', { body: {} })
+    const cancel: InvokeAnswer = origin
+      ? await invokeConfirmed(supabase, 'abacatepay-cancel', {}, origin)
+      : await supabase.functions.invoke('abacatepay-cancel', { body: {} })
     const { error } = cancel
     if (error) return { ok: false, error: await detailOf(error) }
     return { ok: true, canceled: true }

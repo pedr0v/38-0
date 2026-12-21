@@ -2,6 +2,7 @@
 // and the profile hub of the app shell both use them: one place for what deleting does not do to a
 // subscription, and for the refusals of auth.deleteAccount.
 
+import type { DeletionResult } from './authContext'
 import { failureMessage, unavailableMessage } from './backendStatus'
 import { L } from './i18n'
 import { nativeBillingConfigured } from './nativeBilling'
@@ -71,4 +72,11 @@ export function accountDeletionFailure(error?: string): string {
 /** The refusals that say the account asked about is no longer the one on this device. */
 export function accountDeletionLostAccount(error?: string): boolean {
   return error === 'account-changed' || error === 'session-ended'
+}
+
+// A refusal that explains a lost account must survive the profile remount.
+export function reportDeletion(result: DeletionResult, isCurrent: () => boolean): boolean {
+  if (result.stale) return false
+  if (isCurrent()) return true
+  return result.ok ? result.signedOut?.() === true : accountDeletionLostAccount(result.error)
 }

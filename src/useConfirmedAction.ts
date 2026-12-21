@@ -1,67 +1,53 @@
-import { useCallback, useLayoutEffect, useRef } from 'react'
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from './authContext'
 import { askConfirm, type ConfirmRequest } from './confirm'
 import { useLostFocusReturn } from './useLostFocusReturn'
+import type { Confirmation } from './confirmedRequest'
 
-// What the hook holds once its component left the screen: never an account that was asked about,
-// not even `null` (a visitor). A yes that lands after that does nothing.
-const GONE = Symbol('gone')
-
-/**
- * A button that asks first and then calls the server for the account `userId`. The function it
- * returns asks `request` and, on a yes, runs `action` with the account the question was about.
- * While the question is open or the action runs, another tap does nothing: the sheet of the app
- * shell does not stop the code the way the browser's confirm() does.
- *
- * The question belongs to the account and to the component that asked. When the account changes
- * or the component leaves the screen (a sign-in in another tab remounts the whole Perfil tab), the
- * sheet closes with a no, and a yes given on it anyway does nothing.
- *
- * `button` is the control that was tapped. It takes the focus before the question, because Safari
- * does not focus a button on a click and the sheet gives the focus back to what had it. It takes it
- * again after the action, when the focus was lost: a screen disables its buttons while the call
- * runs, and a browser drops the focus of a disabled button to the top of the page.
- */
-export function useConfirmedAction(userId: string | null) {
-  const running = useRef(false)
-  const accountRef = useRef<string | null | typeof GONE>(userId)
-  // The questions this instance has open, withdrawn when it leaves or the account changes.
-  const openRef = useRef(new Set<AbortController>())
-  // Gives the focus back to the button once its action ended, when the focus was lost.
+// React can batch A → B → A. Only the provider sees every transition.
+export function useConfirmedAction(userId: string | null, enabled = true) {
+  const { isSessionCurrent } = useAuth()
+  const owner = useMemo(() => ({ userId, isSessionCurrent, enabled }), [userId, isSessionCurrent, enabled])
+  const active = useRef<typeof owner | null>(null)
+  const running = useRef<AbortController | null>(null)
+  const [pending, setPending] = useState<{ owner: typeof owner; surface?: string } | null>(null)
   const returnLostFocus = useLostFocusReturn()
   useLayoutEffect(() => {
-    const open = openRef.current
-    accountRef.current = userId
+    active.current = owner
     return () => {
-      // Runs before the next account is set, and on unmount. StrictMode mounts twice: the second
-      // mount sets the account again, and nothing is open yet to withdraw.
-      accountRef.current = GONE
-      open.forEach((question) => question.abort())
-      open.clear()
+      active.current = null
+      running.current?.abort()
+      running.current = null
     }
-  }, [userId])
-  return useCallback(async (
+  }, [owner])
+
+  const ask = useCallback(async (
     button: HTMLElement,
     request: ConfirmRequest,
-    action: (account: string | null) => Promise<void>,
+    action: (origin: Confirmation) => Promise<void>,
   ) => {
-    const asked = accountRef.current
-    if (running.current || asked === GONE) return
-    running.current = true
+    const isCurrent = () => active.current === owner && owner.enabled && (owner.isSessionCurrent?.() ?? true)
+    if (running.current || !isCurrent()) return
     const question = new AbortController()
-    openRef.current.add(question)
+    running.current = question
     try {
+      // Safari does not focus the opener on a click. The sheet returns focus to it.
       button.focus({ preventScroll: true })
+      if (!isCurrent()) return
       const yes = await askConfirm(request, question.signal)
-      if (yes && !question.signal.aborted && accountRef.current === asked) {
-        try {
-          await action(asked)
-        } finally {
+      if (!yes || question.signal.aborted || !isCurrent()) return
+      setPending({ owner, surface: request.surface })
+      try {
+        await action({ userId: owner.userId, isCurrent })
+      } finally {
+        if (isCurrent()) {
+          setPending(null)
           returnLostFocus(button)
         }
       }
     } finally {
-      openRef.current.delete(question)
-      running.current = false
+      if (running.current === question) running.current = null
     }
-  }, [returnLostFocus])
+  }, [owner, returnLostFocus])
+  return { ask, pending: pending?.owner === owner ? pending : null }
 }

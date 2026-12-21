@@ -1,3 +1,4 @@
+import { invokeConfirmed, type Confirmation } from './confirmedRequest'
 import { billingCountry, billingRegionPayload } from './billingRegion'
 import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { nativeStoreProvider } from './native'
@@ -198,14 +199,19 @@ type WooviEndpoint = 'woovi-checkout' | 'woovi-status' | 'woovi-cancel'
  */
 const NATIVE_ALLOWED_ENDPOINTS: ReadonlySet<WooviEndpoint> = new Set(['woovi-cancel'])
 
-async function invoke(name: WooviEndpoint, body: Record<string, unknown>): Promise<Record<string, unknown>> {
+async function invoke(name: WooviEndpoint, body: Record<string, unknown>, origin?: Confirmation): Promise<Record<string, unknown>> {
   if (nativeStoreProvider() && !NATIVE_ALLOWED_ENDPOINTS.has(name)) return { ok: false, error: errorMessage('unavailable') }
   const sb = await getSupabase()
   if (!sb) return { ok: false, error: errorMessage('not-configured') }
   try {
-    const { data: auth } = await sb.auth.getSession()
-    if (!auth.session) return { ok: false, error: errorMessage('not-authenticated') }
-    const answer: InvokeAnswer = await sb.functions.invoke(name, { body })
+    let answer: InvokeAnswer
+    if (origin) {
+      answer = await invokeConfirmed(sb, name, body, origin)
+    } else {
+      const { data: auth } = await sb.auth.getSession()
+      if (!auth.session) return { ok: false, error: errorMessage('not-authenticated') }
+      answer = await sb.functions.invoke(name, { body })
+    }
     const { data, error } = answer
     if (error) {
       try {
@@ -278,8 +284,8 @@ export async function getWooviCheckoutStatus(attemptId: string): Promise<WooviSt
   return { ...status, ok: true, paid: result.status === 'paid' } as WooviStatusResult
 }
 
-export async function cancelWooviSubscription(): Promise<{ ok: boolean; error?: string }> {
-  const result = await invoke('woovi-cancel', {})
+export async function cancelWooviSubscription(origin?: Confirmation): Promise<{ ok: boolean; error?: string }> {
+  const result = await invoke('woovi-cancel', {}, origin)
   if (result.ok === false) return result as Failure
   return result.canceled === true ? { ok: true } : { ok: false, error: errorMessage() }
 }

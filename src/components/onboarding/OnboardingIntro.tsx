@@ -4,6 +4,7 @@ import { useNativeBackHandler } from '../../nativeBack'
 import { ImpactStyle, nativeImpact } from '../../nativeFeedback'
 import { usePageScrollLock } from '../../pageScrollLock'
 import { trackOnboardingStep } from '../../shellEvents'
+import { useDialogFocusTrap } from '../useDialogFocusTrap'
 import './Onboarding.css'
 
 const SLIDES = 3
@@ -91,9 +92,8 @@ export function OnboardingIntro({ onPlay, onSignIn, behind = false }: Props) {
   useEffect(() => {
     trackOnboardingStep('slide', 'viewed', slide + 1)
   }, [slide])
-  useEffect(() => {
-    dialogRef.current?.focus({ preventScroll: true })
-  }, [])
+  // Tab stays in the flow. Behind the account sheet, the sheet owns Tab and Escape.
+  useDialogFocusTrap(dialogRef, { enabled: !behind, initialFocus: 'panel' })
 
   const go = (next: number) => {
     const target = Math.max(0, Math.min(SLIDES - 1, next))

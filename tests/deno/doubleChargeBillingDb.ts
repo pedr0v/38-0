@@ -476,8 +476,7 @@ Deno.test({
           assertEquals(closedRow?.context, { replaces: { asaas: 'sub_dc_open_old' } })
           assertEquals(await openKeys(), [])
 
-          // L. Paid and granted: the webhook writes the payment on its own row, and the checkout no
-          // longer counts as open although its own row still says started.
+          // L. A granted payment closes its checkout. Older rows can still say started.
           await openCard('chk_dc_open_2', 'card-annual')
           assertEquals(await openKeys(), ['checkout:chk_dc_open_2'])
           assertEquals(await otherOpenCardCheckout(db, { userId: USERS.openCheckout, own: 'checkout:chk_dc_open_2' }), null)
@@ -485,7 +484,11 @@ Deno.test({
           assert(await applyAsaasPayment(db, cardPaid('pay_dc_open_1', 90, 'sub_dc_open_new', 'chk_dc_open_2'), {
             userId: USERS.openCheckout, initialPaymentId: 'pay_dc_open_1', eventType: 'PAYMENT_CONFIRMED', railDeps: deps,
           }))
-          assertEquals((await attempt(tx, 'asaas', 'checkout:chk_dc_open_2'))?.status, 'started')
+          const paidCheckout = await attempt(tx, 'asaas', 'checkout:chk_dc_open_2')
+          assertEquals([paidCheckout?.status, paidCheckout?.event_type], ['approved', 'CHECKOUT_PAYMENT_ALIAS'])
+          assertEquals(await openKeys(), [])
+          await tx.unsafe(`update public.billing_attempts set status = 'started', event_type = null
+            where provider = 'asaas' and attempt_key = 'checkout:chk_dc_open_2'`)
           assertEquals(await openKeys(), [])
           const askedNothing = providers.calls.length
           assertEquals(await closeOpenCardCheckouts(db, { userId: USERS.openCheckout, plan: BR_CHECKOUT_PLANS.card }, deps), true)
@@ -493,7 +496,16 @@ Deno.test({
 
           // M. Two open at once (two requests at the same moment): each sees the other. And a
           // checkout older than the hour Asaas gives it is not open any more.
+          // A repair after the membership expires must keep the reminder for the next checkout.
+          await tx.unsafe(`update public.profiles set paid = false, paid_until = now() - interval '1 day'
+            where id = $1::uuid`, [USERS.openCheckout])
           await openCard('chk_dc_open_3', 'card')
+          const reminder = async () => (await tx.unsafe(`select attempt_key from public.email_automation_candidate_state
+            where user_id = $1::uuid and campaign = 'checkout-abandoned-v1'`, [USERS.openCheckout]))[0]?.attempt_key
+          assertEquals(await reminder(), 'checkout:chk_dc_open_3')
+          await tx.unsafe(`update public.billing_attempts set status = 'approved', event_type = 'CHECKOUT_PAYMENT_ALIAS'
+            where provider = 'asaas' and attempt_key = 'checkout:chk_dc_open_2'`)
+          assertEquals(await reminder(), 'checkout:chk_dc_open_3')
           await openCard('chk_dc_open_4', 'card-annual')
           assertEquals((await otherOpenCardCheckout(db, { userId: USERS.openCheckout, own: 'checkout:chk_dc_open_3' }))?.attemptKey, 'checkout:chk_dc_open_4')
           assertEquals((await otherOpenCardCheckout(db, { userId: USERS.openCheckout, own: 'checkout:chk_dc_open_4' }))?.attemptKey, 'checkout:chk_dc_open_3')

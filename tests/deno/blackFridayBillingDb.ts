@@ -345,11 +345,15 @@ Deno.test({
           assertEquals(providers.subscriptions.get('sub_bf_e2e_refused')?.value, 59)
           const refusedLedger = async () => (await tx.unsafe(
             `select (select count(*) from public.billing_webhook_events where user_id = $1::uuid)::int as grants,
-                    (select count(*) from public.billing_attempts where user_id = $1::uuid and status = 'approved')::int as payments`,
+                    (select count(*) from public.billing_attempts where user_id = $1::uuid and status = 'approved'
+                      and attempt_key like 'payment:%')::int as payments,
+                    (select count(*) from public.billing_attempts where user_id = $1::uuid and status = 'approved'
+                      and event_type = 'CHECKOUT_PAYMENT_ALIAS' and attempt_key = 'checkout:chk_bf_e2e_refused')::int as checkouts`,
             [USERS.refused],
           ))[0]
           const ledgerBefore = await refusedLedger()
           assertEquals(ledgerBefore.payments, 1)
+          assertEquals(ledgerBefore.checkouts, 1)
           // The row production holds was written before rows carried the subscription: drop it here,
           // so the retry has to find the subscription through the approved payment of the plan.
           await tx.unsafe(`update public.billing_attempts set subscription_id = null, checkout_id = null

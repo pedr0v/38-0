@@ -1,0 +1,49 @@
+{
+ "side": "main",
+ "shell": "mobile",
+ "sc": "drawer",
+ "runs": [
+  {
+   "how": "backdrop",
+   "opener": "app-row is-link",
+   "before": {
+    "drawer": 1,
+    "legal": 0,
+    "ficha": 0,
+    "confirm": 0
+   },
+   "pt": {
+    "x": 8,
+    "y": 8
+   },
+   "after": {
+    "drawer": 0,
+    "legal": 0,
+    "ficha": 0,
+    "confirm": 0
+   },
+   "focusBack": true,
+   "active": "button.app-row.is-link|Abrir conta"
+  },
+  {
+   "how": "escape",
+   "opener": "app-row is-link",
+   "before": {
+    "drawer": 1,
+    "legal": 0,
+    "ficha": 0,
+    "confirm": 0
+   },
+   "pt": null,
+   "after": {
+    "drawer": 0,
+    "legal": 0,
+    "ficha": 0,
+    "confirm": 0
+   },
+   "focusBack": true,
+   "active": "button.app-row.is-link|Abrir conta"
+  }
+ ],
+ "errors": []
+}

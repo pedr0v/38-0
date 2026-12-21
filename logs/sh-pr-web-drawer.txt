@@ -1,0 +1,3 @@
+backdrop  opener app-rail-account before {"drawer":1,"legal":0,"ficha":0,"confirm":0} pt {"x":8,"y":8} after {"drawer":0,"legal":0,"ficha":0,"confirm":0} focusBack true active button.app-rail-account|Abrir conta
+escape    opener app-rail-account before {"drawer":1,"legal":0,"ficha":0,"confirm":0} pt null after {"drawer":0,"legal":0,"ficha":0,"confirm":0} focusBack true active button.app-rail-account|Abrir conta
+errors []

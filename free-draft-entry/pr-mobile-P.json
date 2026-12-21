@@ -1,0 +1,375 @@
+{
+ "side": "pr",
+ "shell": "mobile",
+ "who": "P",
+ "w": 390,
+ "h": 844,
+ "steps": [
+  {
+   "tag": "backdrop",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened backdrop out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "backdrop",
+   "openHow": "pointer",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened backdrop out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "backdrop-top",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened backdrop-top out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "escape",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened escape out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "escape",
+   "openHow": "pointer",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened escape out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "close-press",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened close-press out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "close-press",
+   "openHow": "pointer",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened close-press out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "close-enter",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened close-enter out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "inside-title",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "mid": {
+    "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "tabNext": null,
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened inside-title out:BUTTON.close-paper in:DIV.choice-box"
+  },
+  {
+   "tag": "inside-text",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "mid": {
+    "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "tabNext": null,
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened inside-text out:BUTTON.close-paper in:DIV.choice-box"
+  },
+  {
+   "tag": "inside-select",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "mid": {
+    "s": {
+     "el": "select|BrasileirãoBrasileirão 2026L",
+     "hid": false,
+     "body": false,
+     "inside": true,
+     "inert": false,
+     "open": true,
+     "isOpener": false,
+     "sel": ""
+    },
+    "afterEsc": {
+     "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+     "hid": false,
+     "body": false,
+     "inside": false,
+     "inert": false,
+     "open": false,
+     "isOpener": true,
+     "sel": ""
+    }
+   },
+   "after": {
+    "el": "button.h1a-free-draft|Draft livre (treino)PATRONOm",
+    "hid": false,
+    "body": false,
+    "inside": false,
+    "inert": false,
+    "open": false,
+    "isOpener": true,
+    "sel": ""
+   },
+   "tabNext": "button.h1a-footer-toggle|Modos de jogo",
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened inside-select out:BUTTON.close-paper in:SELECT. out:SELECT. in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.h1a-footer-toggle out:BUTTON.h1a-footer-toggle in:BUTTON.h1a-free-draft"
+  },
+  {
+   "tag": "inside-label",
+   "openHow": "key",
+   "opened": {
+    "el": "button.close-paper.fde-close|Fechar",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "mid": {
+    "el": "select|BrasileirãoBrasileirão 2026L",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "after": {
+    "el": "select|BrasileirãoBrasileirão 2026L",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true,
+    "isOpener": false,
+    "sel": ""
+   },
+   "tabNext": null,
+   "focusLog": "out:BUTTON.h1a-free-draft in:BUTTON.close-paper out:BUTTON.close-paper in:BUTTON.h1a-free-draft out:BUTTON.h1a-free-draft in:BUTTON.close-paper --opened inside-label out:BUTTON.close-paper in:DIV.choice-box out:DIV.choice-box in:SELECT."
+  }
+ ],
+ "errors": [],
+ "blocked": []
+}

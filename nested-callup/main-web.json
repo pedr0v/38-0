@@ -1,0 +1,208 @@
+{
+ "res": {
+  "side": "main",
+  "callupOpen": 1,
+  "callupInitial": {
+   "el": "button.btn.red|Sortear outro elenco (4)",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  "callupTab": {
+   "visited": [
+    "button.btn.draft-perk|★ +1 sorteio · R$12/30 dias",
+    "button.sticker|73GOLNawaf Al-Aqiditocar ⤿Go",
+    "button.sticker|71GOLMohammed Al-Owaistocar ",
+    "button.sticker|70GOLAhmed Al-Kassartocar ⤿G",
+    "button.sticker|74LDSaud Abdulhamidtocar ⤿La",
+    "button.sticker|73ZAGHassan Tambaktitocar ⤿Z"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "opener": "73ZAG/LDSidny Cabraltocar ⤿Jov",
+  "choiceOpen": 1,
+  "choicePt": {
+   "x": 6,
+   "y": 894
+  },
+  "afterChoiceBackdrop": {
+   "choice": 0,
+   "callup": 1,
+   "focusBack": false,
+   "active": {
+    "el": "div.callup-box|pausa da Copa do Mundo2/11VO",
+    "hid": false,
+    "body": false,
+    "inside": true,
+    "inert": false,
+    "open": true
+   }
+  },
+  "callupPt": {
+   "x": 6,
+   "y": 894
+  },
+  "afterCallupBackdrop": {
+   "callup": 1,
+   "focusOnSticker": false,
+   "active": {
+    "el": "body|38–0← Início / Campanha★ Sej",
+    "hid": false,
+    "body": true,
+    "inside": false,
+    "inert": false,
+    "open": true
+   }
+  },
+  "tabAfter": {
+   "visited": [
+    "button.btn.red|Sortear outro elenco (4)",
+    "button.btn.draft-perk|★ +1 sorteio · R$12/30 dias",
+    "button.sticker|78ZAGLogan Costatocar ⤿Zague",
+    "button.sticker|73ZAGRoberto Lopestocar ⤿Zag",
+    "button.sticker|73ZAG/LDSidny Cabraltocar ⤿J",
+    "button.sticker|72ZAGDineytocar ⤿Zagueiro de"
+   ],
+   "leaks": [],
+   "ok": true
+  },
+  "errors": []
+ },
+ "log": [
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.draft-perk|★ +1 sorteio · R$12/30 dias",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.sticker|73GOLNawaf Al-Aqiditocar ⤿Go",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.sticker|71GOLMohammed Al-Owaistocar ",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.sticker|70GOLAhmed Al-Kassartocar ⤿G",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.sticker|74LDSaud Abdulhamidtocar ⤿La",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.sticker|73ZAGHassan Tambaktitocar ⤿Z",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-after-backdrop",
+   "key": "Tab",
+   "i": 0,
+   "el": "button.btn.red|Sortear outro elenco (4)",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-after-backdrop",
+   "key": "Tab",
+   "i": 1,
+   "el": "button.btn.draft-perk|★ +1 sorteio · R$12/30 dias",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-after-backdrop",
+   "key": "Tab",
+   "i": 2,
+   "el": "button.sticker|78ZAGLogan Costatocar ⤿Zague",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-after-backdrop",
+   "key": "Tab",
+   "i": 3,
+   "el": "button.sticker|73ZAGRoberto Lopestocar ⤿Zag",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-after-backdrop",
+   "key": "Tab",
+   "i": 4,
+   "el": "button.sticker|73ZAG/LDSidny Cabraltocar ⤿J",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  },
+  {
+   "tag": "callup-after-backdrop",
+   "key": "Tab",
+   "i": 5,
+   "el": "button.sticker|72ZAGDineytocar ⤿Zagueiro de",
+   "hid": false,
+   "body": false,
+   "inside": true,
+   "inert": false,
+   "open": true
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+backdrop               key     open0 true init button.close-paper.fde-close|F | after open false opener false body true el body|38–0o jornal da campanha per  | tab→ summary|Top 3, ranking e como f
+backdrop               pointer open0 true init button.close-paper.fde-close|F | after open false opener false body true el body|38–0o jornal da campanha per  | tab→ summary|Top 3, ranking e como f
+backdrop-top           key     open0 true init button.close-paper.fde-close|F | after open false opener false body true el body|38–0o jornal da campanha per  | tab→ summary|Top 3, ranking e como f
+escape                 key     open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ body|38–0o jornal da campanha 
+escape                 pointer open0 true init button.close-paper.fde-close|F | after open false opener false body false el section.h1a-solo.h1a-anchor|Jogar   | tab→ summary|Top 3, ranking e como f
+close-press            key     open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ body|38–0o jornal da campanha 
+close-press            pointer open0 true init button.close-paper.fde-close|F | after open false opener false body false el section.h1a-solo.h1a-anchor|Jogar   | tab→ summary|Top 3, ranking e como f
+close-enter            key     open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ body|38–0o jornal da campanha 
+inside-title           key     open0 true init button.close-paper.fde-close|F | after open true opener false body false el div.choice-box.free-draft-entry|Dr | mid {"el":"div.choice-box.free-draft-ent
+inside-text            key     open0 true init button.close-paper.fde-close|F | after open true opener false body false el div.choice-box.free-draft-entry|Dr | mid {"el":"div.choice-box.free-draft-ent
+errors [] blocked 1

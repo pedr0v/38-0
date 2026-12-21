@@ -1,0 +1,3 @@
+backdrop  opener link-btn account-foot-delete before {"drawer":1,"legal":0,"ficha":0,"confirm":1} pt {"x":8,"y":8} after {"drawer":1,"legal":0,"ficha":0,"confirm":0} focusBack true active button.link-btn.account-foot-delete|Apagar conta
+escape    opener link-btn account-foot-delete before {"drawer":1,"legal":0,"ficha":0,"confirm":1} pt null after {"drawer":1,"legal":0,"ficha":0,"confirm":0} focusBack true active button.link-btn.account-foot-delete|Apagar conta
+errors []

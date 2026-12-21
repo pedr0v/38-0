@@ -1,0 +1,11 @@
+backdrop               key     open0 true init button.close-paper.fde-close|F | after open false opener false body true el body|38–0o jornal da campanha per  | tab→ button.site-header-logo|Voltar ao inicio
+backdrop               pointer open0 true init button.close-paper.fde-close|F | after open false opener false body true el body|38–0o jornal da campanha per  | tab→ button.site-header-logo|Voltar ao inicio
+backdrop-top           key     open0 true init button.close-paper.fde-close|F | after open false opener false body true el body|38–0o jornal da campanha per  | tab→ button.site-header-logo|Voltar ao inicio
+escape                 key     open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ button.h1a-member-cta|Assinar →
+escape                 pointer open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ button.h1a-member-cta|Assinar →
+close-press            key     open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ button.h1a-member-cta|Assinar →
+close-press            pointer open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ button.h1a-member-cta|Assinar →
+close-enter            key     open0 true init button.close-paper.fde-close|F | after open false opener true body false el button.h1a-free-draft|Draft livre   | tab→ button.h1a-member-cta|Assinar →
+inside-title           key     open0 true init button.close-paper.fde-close|F | after open true opener false body false el div.choice-box.free-draft-entry|Dr | mid {"el":"div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF","hid":false,"body":false,"inside":true,"inert":false,"open":true,"isOpener":false,"sel":""} | tab→ null
+inside-text            key     open0 true init button.close-paper.fde-close|F | after open true opener false body false el div.choice-box.free-draft-entry|Dr | mid {"el":"div.choice-box.free-draft-entry|Draft livre (treino)PATRONOF","hid":false,"body":false,"inside":true,"inert":false,"open":true,"isOpener":false,"sel":""} | tab→ null
+errors [] blocked 1

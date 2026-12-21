@@ -1,0 +1,26 @@
+== mirror
+   loaded    list false opts 0 top true bottom false active BUTTON#qa-inside|Dentro log []
+   typed     list true opts 1 top true bottom false active INPUT#_r_0_-input|combobox log []
+   esc1      list true opts 1 top false bottom false active INPUT#_r_0_-input|combobox log ["layer-close"]
+   esc2      list false opts 0 top false bottom false active INPUT#_r_0_-input|combobox log ["layer-close"]
+== none
+   typed     list true opts 1 top false bottom false active INPUT#_r_0_-input|combobox log []
+   esc1      list false opts 0 top false bottom false active INPUT#_r_0_-input|combobox log []
+== late
+   typed     list true opts 1 top false bottom false active INPUT#_r_0_-input|combobox log []
+   layer-up  list false opts 0 top true bottom false active BUTTON#qa-inside|Dentro log []
+   esc1      list true opts 1 top false bottom false active INPUT#_r_0_-input|combobox log ["layer-close"]
+   esc2      list false opts 0 top false bottom false active INPUT#_r_0_-input|combobox log ["layer-close"]
+== inside
+   typed     list true opts 1 top false bottom true active INPUT#_r_0_-input|combobox log []
+   esc1      list false opts 0 top false bottom true active INPUT#_r_0_-input|combobox log []
+   esc2      list false opts 0 top false bottom false active BODY log ["outer-close"]
+== inside-layer
+   loaded    list false opts 0 top true bottom true active BUTTON#qa-inside|Dentro log []
+   typed     list true opts 1 top true bottom true active INPUT#_r_0_-input|combobox log []
+   esc1      list true opts 1 top false bottom true active INPUT#_r_0_-input|combobox log ["layer-close"]
+   esc2      list false opts 0 top false bottom true active INPUT#_r_0_-input|combobox log ["layer-close"]
+   esc3      list false opts 0 top false bottom false active BODY log ["layer-close","outer-close"]
+== mirror
+   picked    list false opts 0 top true bottom false active INPUT#_r_0_-input|combobox log ["change:flamengo"]
+errors [{"t":0.15,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"},{"t":3.11,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"},{"t":5.38,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"},{"t":9.09,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"},{"t":11.79,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"},{"t":15.29,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"}]

@@ -1,0 +1,32 @@
+### main web-1366 chromium
+typed Fla list true
+hit SPAN. "Time do coração"
+label press (list open) -> list true active INPUT.
+type m list true value Flam
+Escape list false
+label press (list closed, field focused) -> list true
+events focusin:DIV.choice-box click:SPAN. focusout:DIV.choice-box focusin:INPUT. click:INPUT. mousedown:SPAN. focusout:INPUT. focusin:DIV.choice-box click:SPAN. focusout:DIV.choice-box focusin:INPUT. click:INPUT.
+### main web-1366 webkit
+typed Fla list true
+hit SPAN. "Time do coração"
+label press (list open) -> list true active INPUT.
+type m list true value Flam
+Escape list false
+label press (list closed, field focused) -> list true
+events focusin:DIV.choice-box click:SPAN. click:INPUT. focusout:DIV.choice-box focusin:INPUT. mousedown:SPAN. focusout:INPUT. focusin:DIV.choice-box click:SPAN. click:INPUT. focusout:DIV.choice-box focusin:INPUT.
+### pr web-1366 chromium
+typed Fla list true
+hit SPAN. "Time do coração"
+label press (list open) -> list false active INPUT.
+type m list true value Flam
+Escape list false
+label press (list closed, field focused) -> list false
+events focusin:DIV.choice-box click:SPAN. focusout:DIV.choice-box focusin:INPUT. click:INPUT. mousedown:SPAN. focusout:INPUT. focusin:DIV.choice-box click:SPAN. focusout:DIV.choice-box focusin:INPUT. click:INPUT.
+### pr web-1366 webkit
+typed Fla list true
+hit SPAN. "Time do coração"
+label press (list open) -> list false active INPUT.
+type m list true value Flam
+Escape list false
+label press (list closed, field focused) -> list false
+events focusin:DIV.choice-box click:SPAN. click:INPUT. focusout:DIV.choice-box focusin:INPUT. mousedown:SPAN. focusout:INPUT. focusin:DIV.choice-box click:SPAN. click:INPUT. focusout:DIV.choice-box focusin:INPUT.

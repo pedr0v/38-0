@@ -1,0 +1,28 @@
+{
+ "side": "pr",
+ "shell": "mobile",
+ "br": "chromium",
+ "sc": "skipNoMatch",
+ "cover": null,
+ "before": {
+  "active": "INPUT",
+  "list": false
+ },
+ "btnDisabled": false,
+ "at": {
+  "x": 329,
+  "y": 505
+ },
+ "modalOpen": false,
+ "list": false,
+ "events": "touchend:P.favorite-club-lead@INPUT. mousedown:P.favorite-club-lead@INPUT. mouseup:P.favorite-club-lead@INPUT. click:P.favorite-club-lead@INPUT. touchend:BUTTON.link-btn@INPUT. mousedown:BUTTON.link-btn@INPUT. focusin:BUTTON.link-btn mouseup:BUTTON.link-btn@BUTTON.link-btn click:BUTTON.link-btn@BUTTON.link-btn",
+ "profileWrites": 1,
+ "fnCalls": [
+  "league_invites_list",
+  "league_invites_list",
+  "friend_presence_heartbeat",
+  "set_favorite_club",
+  "claim_account_notice"
+ ],
+ "errors": []
+}

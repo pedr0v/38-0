@@ -1,0 +1,26 @@
+main-mobile-webkit
+ sc stack
+    lower-open                     BUTTON#qa-opener@out top=false lower=true lowerTabindex=-1
+    lower-title-press              SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-tab5                     ["INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower"]
+    layer-open                     INPUT#qa-top-input@top top=true lower=true lowerTabindex=-1
+    top-tab5                       ["INPUT#qa-top-input@top","INPUT#qa-top-input@top","INPUT#qa-top-input@top","INPUT#qa-top-input@top","INPUT#qa-top-input@top"]
+    top-stab5                      ["BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top"]
+    top-text-press                 DIV@top top=true lower=true lowerTabindex=-1
+    top-tab-after-text             INPUT#qa-top-input@top top=true lower=true lowerTabindex=-1
+    layer-escape                   BUTTON#qa-layer-opener@lower top=false lower=true lowerTabindex=-1
+    lower-text-press-after-layer   SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-escape                   BUTTON#qa-opener@out top=false lower=false lowerTabindex=no-node
+ sc held
+    lower-open                     BUTTON#qa-opener@out top=false lower=true lowerTabindex=-1
+    lower-title-press              SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-tab5                     ["INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower","INPUT#qa-lower-input@lower"]
+    layer-open                     INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    top-tab5                       ["INPUT#qa-top-input@top","INPUT#qa-top-input@top","INPUT#qa-top-input@top","INPUT#qa-top-input@top","INPUT#qa-top-input@top"]
+    top-stab5                      ["BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top"]
+    top-text-press                 DIV@top top=true lower=true lowerTabindex=null
+    top-tab-after-text             INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    layer-escape                   BUTTON#qa-layer-opener@lower top=false lower=true lowerTabindex=-1
+    lower-text-press-after-layer   SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-escape                   BUTTON#qa-opener@out top=false lower=false lowerTabindex=no-node
+ errors [] unhandled []

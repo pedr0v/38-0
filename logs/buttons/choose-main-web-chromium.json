@@ -1,0 +1,28 @@
+{
+ "side": "main",
+ "shell": "web",
+ "br": "chromium",
+ "sc": "choose",
+ "picked": "Flamengo",
+ "before": {
+  "active": "INPUT",
+  "list": false
+ },
+ "btnDisabled": false,
+ "at": {
+  "x": 656,
+  "y": 521
+ },
+ "modalOpen": false,
+ "list": false,
+ "events": "mousedown:LI.club-picker-option@INPUT. mouseup:LI.club-picker-option@INPUT. click:LI.club-picker-option@INPUT. mousedown:BUTTON.btn@INPUT. focusin:BUTTON.btn mouseup:BUTTON.btn@BUTTON.btn click:BUTTON.btn@BUTTON.btn",
+ "profileWrites": 1,
+ "fnCalls": [
+  "league_invites_list",
+  "league_invites_list",
+  "friend_presence_heartbeat",
+  "set_favorite_club",
+  "claim_account_notice"
+ ],
+ "errors": []
+}

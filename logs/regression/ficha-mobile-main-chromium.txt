@@ -1,0 +1,12 @@
+main-mobile-visitor-chromium
+ opened       button.close-paper|Fechar inside=true body=false tabindex -1
+ title press  section.new-game-sheet.home-config-sheet|Ficha da campanha inside=true body=false
+ more press   button.home-config-more-toggle|Menos opções4-3-3 · Equilibr inside=true body=false moreOpen true
+ tab x4       undefined
+ stab x4      undefined
+ h3 press     - | tab - | stab -
+ tabindex open -1 after close no-node
+ escape       button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202 inside=false body=false chip true open false
+ fechar       button.h1a-solo-card.is-selected|Copa do MundoClássica ou 202 inside=false body=false chip true
+ heard 2 ["document:Escape","window:Escape"]
+ errors [] unhandled []

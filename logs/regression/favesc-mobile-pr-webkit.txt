@@ -1,0 +1,4 @@
+typed  list true fav true drawer false active INPUT.|combobox opener false
+esc1   list false fav true drawer false active INPUT.|combobox opener false
+esc2   list false fav true drawer false active INPUT.|combobox opener false
+errors []

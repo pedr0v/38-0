@@ -1,0 +1,26 @@
+main-mobile-chromium
+ sc stack
+    lower-open                     BUTTON#qa-opener@out top=false lower=true lowerTabindex=-1
+    lower-title-press              SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-tab5                     ["BUTTON#qa-lower-a@lower","BUTTON#qa-layer-opener@lower","BUTTON#qa-lower-close@lower","INPUT#qa-lower-input@lower","BUTTON#qa-lower-a@lower"]
+    layer-open                     INPUT#qa-top-input@top top=true lower=true lowerTabindex=-1
+    top-tab5                       ["BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top"]
+    top-stab5                      ["INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top"]
+    top-text-press                 DIV@top top=true lower=true lowerTabindex=-1
+    top-tab-after-text             INPUT#qa-top-input@top top=true lower=true lowerTabindex=-1
+    layer-escape                   BUTTON#qa-layer-opener@lower top=false lower=true lowerTabindex=-1
+    lower-text-press-after-layer   SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-escape                   BUTTON#qa-opener@out top=false lower=false lowerTabindex=no-node
+ sc held
+    lower-open                     BUTTON#qa-opener@out top=false lower=true lowerTabindex=-1
+    lower-title-press              SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-tab5                     ["BUTTON#qa-lower-a@lower","BUTTON#qa-layer-opener@lower","BUTTON#qa-lower-close@lower","INPUT#qa-lower-input@lower","BUTTON#qa-lower-a@lower"]
+    layer-open                     INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    top-tab5                       ["BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top"]
+    top-stab5                      ["INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top","BUTTON#qa-top-ok@top","INPUT#qa-top-input@top"]
+    top-text-press                 DIV@top top=true lower=true lowerTabindex=null
+    top-tab-after-text             INPUT#qa-top-input@top top=true lower=true lowerTabindex=null
+    layer-escape                   BUTTON#qa-layer-opener@lower top=false lower=true lowerTabindex=-1
+    lower-text-press-after-layer   SECTION#qa-lower@lower top=false lower=true lowerTabindex=-1
+    lower-escape                   BUTTON#qa-opener@out top=false lower=false lowerTabindex=no-node
+ errors [{"t":0.12,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"},{"t":9.57,"type":"error","text":"[vite] failed to connect to websocket.\nyour current setup:\n  (browser) 127.0.0.1:57841/ <--[HTTP]--> 127.0.0.1:57841/ (server)\n  (browser) 127.0.0.1:57841/ <--[WebSocket (failing)]--> 127.0.0.1:57841/ (server)\nCheck out your Vite / network configuration and https://vite.dev/config/server-options.htm"}] unhandled []

@@ -1,0 +1,9 @@
+pr-web-chromium callup 1 opener "73ZAG/LDSidny Cabraltocar ⤿Jov"
+ opened  button.btn.mini|ZAG 1 inChooser=true inCallup=true body=false chooser=1 callup=1 opener=false
+ tab x6  ["button.btn.mini|ZAG 2","button.btn.mini|ZAG 1","button.btn.mini|ZAG 2","button.btn.mini|ZAG 1","button.btn.mini|ZAG 2","button.btn.mini|ZAG 1"]
+ stab x6 ["button.btn.mini|ZAG 2","button.btn.mini|ZAG 1","button.btn.mini|ZAG 2","button.btn.mini|ZAG 1","button.btn.mini|ZAG 2","button.btn.mini|ZAG 1"]
+ text    - | tab button.btn.mini|ZAG 2 inChooser=true inCallup=true body=false chooser=1 callup=1 opener=false
+ panels  [{"cls":"callup-box","tabindex":"-1"},{"cls":"choice-box","tabindex":"-1"}]
+ escape  button.sticker|73ZAG/LDSidny Cabraltocar ⤿J inChooser=false inCallup=true body=false chooser=0 callup=1 opener=true
+ callup tab ["button.sticker|72ZAGDineytocar ⤿Zagueiro de [CALLUP]","button.sticker|72LEStopiratocar ⤿Lateral-es [CALLUP]","button.sticker|72ZAG/LDJoão Paulo Fernandes [CALLUP]","button.sticker|70ZAGKelvin Pirestocar ⤿Zagu [CALLUP]"]
+ errors [] unhandled []

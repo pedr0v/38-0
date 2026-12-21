@@ -12,6 +12,7 @@
 // The cron (wrangler.jsonc `triggers`, every minute) delivers the deletion queue of the rooms
 // (roomDeletions.ts, migration 0255): each deleted account to every room that must forget it,
 // through the ROOMS binding (RoomDO.accountDeleted).
+import { withSentry } from '@sentry/cloudflare'
 import { WorkerEntrypoint } from 'cloudflare:workers'
 import type { RoomAccountAuth } from '../../../supabase/functions/_shared/mpCore/roomTicket.ts'
 import { openWriteDb } from './db.ts'
@@ -21,6 +22,7 @@ import { roomAccountAuth } from './roomAuth.ts'
 import { deliverAccountDeletions, subscribeRoomAccount, type RoomDeletionStub, type RoomSubscription } from './roomDeletions.ts'
 import { applyRoomEffect, type RoomEffectAnswer } from './roomEffects.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
+import { localTraceRequest, sentryEnabled, workerSentryOptions } from '../../shared/src/sentry.ts'
 
 export class RoomAuth extends WorkerEntrypoint<Env> {
   async subscribeReport(roomId: string, userId: string): Promise<RoomSubscription | null> {
@@ -69,7 +71,7 @@ function deletionLog(line: Record<string, unknown>): void {
   else console.log(text)
 }
 
-export default {
+const handler = {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     return handleRequest(request, env, { waitUntil: (promise) => ctx.waitUntil(promise) })
   },
@@ -81,5 +83,18 @@ export default {
       waitUntil: (promise) => ctx.waitUntil(promise),
       log: deletionLog,
     })
+  },
+} satisfies ExportedHandler<Env>
+
+// withSentry patches the object it gets, so it wraps a copy. Without SENTRY_DSN a request runs the
+// plain handler: no SDK on the path at all.
+const reported = withSentry<Env, unknown, unknown, typeof handler>((env) => workerSentryOptions(env, 'mp-api'), { ...handler })
+
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    return sentryEnabled(env) ? reported.fetch(localTraceRequest(request), env, ctx) : handler.fetch(request, env, ctx)
+  },
+  scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    return (sentryEnabled(env) ? reported : handler).scheduled(controller, env, ctx)
   },
 } satisfies ExportedHandler<Env>

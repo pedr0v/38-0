@@ -1017,6 +1017,7 @@ export async function startFixtureHarness() {
     })
     const roomsConfig = configPath('mp-rooms', {
       name: roomsName,
+      compatibility_flags: ['nodejs_compat'],
       durable_objects: { bindings: [{ name: 'ROOMS', class_name: 'RoomDO' }] },
       migrations: [{ tag: 'v1', new_sqlite_classes: ['RoomDO'] }],
       services: [

@@ -2,6 +2,7 @@
   "name": "mp-room-persistence-fixture",
   "main": "index.ts",
   "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
   "workers_dev": false,
   "preview_urls": false,
   "vars": { "MP_TICKET_SECRET": "test-secret-0123456789-abcdefghijklmnop" },

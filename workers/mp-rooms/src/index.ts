@@ -22,6 +22,7 @@
 // replay pool, a file of the R2 bucket REPLAY_POOLS that the room reads before every input of its
 // lobby and its draft (roomPools.ts); without the file the draft does not start and is tried again,
 // and a confirm keeps the XI it carries (fail-open).
+import { instrumentDurableObjectWithSentry, withSentry } from '@sentry/cloudflare'
 import { DurableObject } from 'cloudflare:workers'
 import { isRoomAccountId, type RoomInit, type RoomLog } from '../../../supabase/functions/_shared/mpCore/room.ts'
 import type { RoomAccountAuth } from '../../../supabase/functions/_shared/mpCore/roomTicket.ts'
@@ -30,6 +31,7 @@ import { RoomPoolHolder, roomPools, type ReplayPoolBucket } from './roomPools.ts
 import { RoomRuntime, roomSendTo, type RoomApplied, type RoomEffectsBinding } from './roomRuntime.ts'
 import { RoomSocketHub, roomClientKey, type RoomSocket, type RoomSocketAttachment } from './roomSockets.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
+import { localTraceRequest, sentryEnabled, workerSentryOptions, type SentryEnv } from '../../shared/src/sentry.ts'
 
 // What the room asks mp-api about the accounts of its ticket sockets: their authorization
 // versions, roles and bans (roomTicket.ts, revocation). The RoomAuth entrypoint of mp-api
@@ -39,7 +41,7 @@ export interface RoomAuthService {
   roomAccountAuth(userIds: string[]): Promise<RoomAccountAuth[]>
 }
 
-export interface RoomEnv {
+export interface RoomEnv extends SentryEnv {
   // Secrets shared with mp-api (`wrangler secret put`, never in git). Unset: every ticket fails
   // and only spectators get in.
   MP_TICKET_SECRET?: string
@@ -81,7 +83,7 @@ function socketOf(ws: WebSocket): RoomSocket {
   }
 }
 
-export class RoomDO extends DurableObject<RoomEnv> {
+class RoomDOBase extends DurableObject<RoomEnv> {
   #runtime?: RoomRuntime
   #sockets?: RoomSocketHub
   // The salt of this incarnation's client keys (roomClientKey): an address is never kept as such.
@@ -247,8 +249,20 @@ export class RoomDO extends DurableObject<RoomEnv> {
   }
 }
 
-export default {
-  fetch(): Response {
+// Without SENTRY_DSN the SDK is initialized disabled and sends nothing; the room answers the same
+// (tests/mp-workers-sentry.test.ts).
+export const RoomDO = instrumentDurableObjectWithSentry((env: RoomEnv) => workerSentryOptions(env, 'mp-rooms'), RoomDOBase)
+
+const handler: { fetch(request: Request, env: RoomEnv, ctx: ExecutionContext): Response } = {
+  fetch() {
     return Response.json({ ok: false, error: 'not-found' }, { status: 404 })
   },
-} satisfies ExportedHandler
+}
+
+const reported = withSentry<RoomEnv, unknown, unknown, typeof handler>((env) => workerSentryOptions(env, 'mp-rooms'), { ...handler })
+
+export default {
+  fetch(request, env, ctx) {
+    return sentryEnabled(env) ? reported.fetch(localTraceRequest(request), env, ctx) : handler.fetch(request, env, ctx)
+  },
+} satisfies ExportedHandler<RoomEnv>

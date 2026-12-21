@@ -7,6 +7,7 @@
 // The host profiles and the <head> rewrite live in functions/_document-head.ts, shared with the
 // short-link documents (functions/d/[id].ts, functions/s/[code].ts).
 import { genericDocumentMeta, profileFor, rewriteDocumentHead } from './_document-head'
+import { reportPagesRequest, type PagesSentryEnv } from './_sentry'
 
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -91,7 +92,19 @@ export function wwwRedirectTarget(url: URL): URL | null {
   return target
 }
 
-export const onRequest: PagesFunction = async (ctx) => {
+export const onRequest: PagesFunction<PagesSentryEnv> = async (ctx) => {
+  const start = Date.now()
+  try {
+    const response = await handle(ctx)
+    reportPagesRequest(ctx, start, { status: response.status })
+    return response
+  } catch (error) {
+    reportPagesRequest(ctx, start, { status: 500, error })
+    throw error
+  }
+}
+
+async function handle(ctx: EventContext<PagesSentryEnv, string, Record<string, unknown>>): Promise<Response> {
   const url = new URL(ctx.request.url)
 
   // Canonicalize at the edge before the static shell is fetched, so crawlers never receive

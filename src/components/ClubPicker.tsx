@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type KeyboardEvent } from 'react'
+import { useId, useMemo, useState, type KeyboardEvent, type Ref } from 'react'
 import { clubById, searchClubs, type Club } from '../data/clubs'
 import { L } from '../i18n'
 
@@ -14,9 +14,10 @@ interface ClubPickerProps {
   autoFocus?: boolean
   disabled?: boolean
   onSubmit?: () => void // Enter with a selected club and a closed list
+  inputRef?: Ref<HTMLInputElement>
 }
 
-export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubmit }: ClubPickerProps) {
+export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubmit, inputRef }: ClubPickerProps) {
   const baseId = useId()
   const inputId = `${baseId}-input`
   const listId = `${baseId}-list`
@@ -74,6 +75,7 @@ export function ClubPicker({ value, onChange, label, autoFocus, disabled, onSubm
       <label className="account-field club-picker-field" htmlFor={inputId}>
         <span>{label}</span>
         <input
+          ref={inputRef}
           id={inputId}
           type="text"
           role="combobox"

@@ -770,6 +770,51 @@ describe('a press on text inside the top dialog', () => {
     view.rerender(<><button type="button">Fora</button><Panel open={false} /></>)
     expect(panel.hasAttribute('tabindex')).toBe(false)
   })
+
+  it('leaves the typing in the club field of the favorite club prompt', () => {
+    render(<><button type="button">Fora</button><FavoriteClubModal /></>)
+    const dialog = screen.getByRole('dialog', { name: 'Qual é o seu time do coração?' })
+    const field = within(dialog).getByRole('combobox')
+    expect(document.activeElement).toBe(field)
+    const blur = vi.fn()
+    field.addEventListener('blur', blur)
+    // The press is held before the browser moves the focus: the field never loses it.
+    expect(fireEvent.mouseDown(screen.getByText('Seus pontos no Desafio do Dia vão somar no ranking de torcidas.'))).toBe(false)
+    expect(document.activeElement).toBe(field)
+    expect(blur).not.toHaveBeenCalled()
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    expect(within(dialog).getByRole('option', { name: /Flamengo/ })).toBeTruthy()
+
+    // From another control of the prompt, a press on the title goes back to the field too.
+    within(dialog).getByRole('button', { name: 'Passar' }).focus()
+    pressTextLikeABrowser(screen.getByRole('heading', { name: 'Qual é o seu time do coração?' }))
+    expect(document.activeElement).toBe(field)
+    // A tap WebKit sends to the panel without a mouse event.
+    dialog.focus()
+    expect(document.activeElement).toBe(field)
+  })
+
+  it('leaves a press on a panel under the top layer alone', () => {
+    function Lower() {
+      const ref = useRef<HTMLDivElement>(null)
+      const field = useRef<HTMLInputElement>(null)
+      useDialogFocusTrap(ref, { initialFocus: 'none', textPressFocus: field })
+      return <div ref={ref} role="dialog" aria-modal="true" aria-label="Embaixo"><p>Texto de baixo</p><input ref={field} aria-label="Campo" /></div>
+    }
+    render(<><Lower /><DialogOverlay ariaLabel="Por cima" onClose={() => {}}><button type="button">Ok</button></DialogOverlay></>)
+    const ok = screen.getByRole('button', { name: 'Ok' })
+    expect(document.activeElement).toBe(ok)
+    expect(fireEvent.mouseDown(screen.getByText('Texto de baixo'))).toBe(true)
+    screen.getByRole('dialog', { name: 'Embaixo' }).focus()
+    expect(document.activeElement).not.toBe(screen.getByRole('textbox', { name: 'Campo' }))
+  })
+
+  it('leaves a press on a control or on the label of the field to the browser', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    expect(fireEvent.mouseDown(within(dialog).getByRole('button', { name: 'Passar' }))).toBe(true)
+    expect(fireEvent.mouseDown(within(dialog).getByText('Time do coração'))).toBe(true)
+  })
 })
 
 describe('the campaign sheet on the Home', () => {

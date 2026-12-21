@@ -9,6 +9,7 @@ vi.mock('../src/authContext', async (importOriginal) => ({ ...(await importOrigi
 vi.mock('../src/lib/supabase', () => ({ cloudEnabled: true, getSupabase: async () => ({ rpc: async () => ({ data: true, error: null }) }) }))
 
 import { AccountLegalPanel } from '../src/components/AccountLegalPanel'
+import { ClubPicker } from '../src/components/ClubPicker'
 import { DialogOverlay } from '../src/components/DialogOverlay'
 import { FavoriteClubModal } from '../src/components/FavoriteClubModal'
 import { OnboardingIntro } from '../src/components/onboarding/OnboardingIntro'
@@ -512,6 +513,25 @@ describe('keys after the trap', () => {
     }
   })
 
+  it('closes only the top layer for an Escape from an open club list behind it', () => {
+    const close = vi.fn()
+    render(
+      <>
+        <ClubPicker value={null} onChange={() => {}} label="Time" />
+        <DialogOverlay ariaLabel="Painel" onClose={close}>
+          <button type="button">Dentro</button>
+        </DialogOverlay>
+      </>,
+    )
+    const field = screen.getByRole('combobox')
+    field.focus()
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    expect(screen.getByRole('listbox')).toBeTruthy()
+    fireEvent.keyDown(field, { key: 'Escape' })
+    expect(close).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('listbox')).toBeTruthy()
+  })
+
   it('closes only the dialog over a tap selection on the pitch, and the next Escape lets go of the player', () => {
     const F433 = FORMATIONS.find((formation) => formation.id === '4-3-3')!
     const close = vi.fn()
@@ -626,14 +646,15 @@ describe('the campaign sheet on the Home', () => {
     Object.defineProperty(window, 'innerWidth', { configurable: true, value: width })
   })
 
-  it('keeps Tab and Shift+Tab inside the sheet, closes on Escape and gives the focus back to the chip', async () => {
+  // Opens the sheet from the World Cup chip of a signed-out Home drawn at this width.
+  async function openSheet(px: number) {
     mocks.auth = {
       ready: true, session: null, userId: null, email: null, isRegistered: false, paid: false, renewsAt: null,
       provider: null, subscriptionActive: false, displayName: null, displayNameChangedAt: null, cloudEnabled: false,
     }
-    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 })
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: px })
     vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
-      matches: /max-width:\s*(\d+)px/.test(query) ? 390 <= Number(/max-width:\s*(\d+)px/.exec(query)![1]) : false,
+      matches: /max-width:\s*(\d+)px/.test(query) ? px <= Number(/max-width:\s*(\d+)px/.exec(query)![1]) : false,
       media: query, onchange: null, addListener: () => {}, removeListener: () => {},
       addEventListener: () => {}, removeEventListener: () => {}, dispatchEvent: () => false,
     }))
@@ -645,11 +666,35 @@ describe('the campaign sheet on the Home', () => {
     const sheet = within(screen.getByRole('dialog', { name: 'Ficha da campanha' }))
     const close = sheet.getByRole('button', { name: 'Fechar' })
     await waitFor(() => expect(document.activeElement).toBe(close))
+    const page = view.container.querySelector<HTMLElement>('.home-dashboard-screen')!
+    return { chip, sheet, close, page }
+  }
+
+  it('keeps Tab and Shift+Tab inside the sheet, closes on Escape and gives the focus back to the chip', async () => {
+    const { chip, sheet, close } = await openSheet(390)
     // The choices folded under "Mais opções" are hidden, so the start button is the last stop.
     expectTabCycle(close, sheet.getByRole('button', { name: /ROLAR O SORTEIO/ }))
 
     fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
     expect(screen.queryByRole('dialog', { name: 'Ficha da campanha' })).toBeNull()
     expect(document.activeElement).toBe(chip)
+  })
+
+  // The dim behind the sheet is the page's ::before: a press on it lands on the page itself.
+  it.each([1366, 390])('keeps the sheet open and the focus inside it on a press beside it (%ipx)', async (px) => {
+    const { sheet, close, page } = await openSheet(px)
+    // A press inside the sheet is not cancelled.
+    expect(fireEvent.mouseDown(sheet.getByRole('heading', { level: 2 }))).toBe(true)
+
+    pressLikeABrowser(page)
+    expect(screen.getByRole('dialog', { name: 'Ficha da campanha' })).toBeTruthy()
+    expect(document.activeElement).toBe(close)
+  })
+
+  it('leaves a press on the page alone while the sheet is closed', async () => {
+    const { page } = await openSheet(1366)
+    fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Ficha da campanha' })).toBeNull()
+    expect(fireEvent.mouseDown(page)).toBe(true)
   })
 })

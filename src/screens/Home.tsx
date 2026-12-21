@@ -85,7 +85,7 @@ import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
 import { useCompetitionLaunch } from '../useCompetitionLaunch'
 import { adsAllowedOnHost } from '../ads'
 import { RankingExplainer } from '../components/RankingExplainer'
-import { useDialogFocusTrap } from '../components/useDialogFocusTrap'
+import { holdFocusOnBackdropPress, useDialogFocusTrap } from '../components/useDialogFocusTrap'
 import { CampaignCard, type CampaignChip } from '../components/home/CampaignCard'
 import { CompetitionsGrid, type HomeCompetitionCard } from '../components/home/CompetitionsGrid'
 import { HomeAd } from '../components/home/HomeAd'
@@ -1538,8 +1538,13 @@ export function Home({
   const jogarLeader = jogarBoard === 'ready' ? topLeaderboardRows[0] ?? null : null
 
   return (
-    // In the app shell the page is the Jogar tab (HomeJogar); the setup sheet is the same.
-    <div className={`home-screen home-dashboard-screen home-1a ${shellJogar ? 'app-page jogar-page ' : ''}${mobileConfigOpen ? 'mobile-config-open' : ''}`}>
+    // In the app shell the page is the Jogar tab (HomeJogar); the setup sheet is the same. The dim
+    // behind the open sheet is this page's ::before, so a press on it lands on the page itself; like
+    // the favorite club prompt, it leaves the sheet open with the focus inside.
+    <div
+      className={`home-screen home-dashboard-screen home-1a ${shellJogar ? 'app-page jogar-page ' : ''}${mobileConfigOpen ? 'mobile-config-open' : ''}`}
+      onMouseDown={mobileConfigOpen ? holdFocusOnBackdropPress : undefined}
+    >
       {shellJogar ? (
         <HomeJogar
           userId={auth.userId}

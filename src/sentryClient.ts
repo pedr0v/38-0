@@ -53,6 +53,18 @@ export function sentryOptions(settings: SentrySettings): BrowserOptions {
     dataCollection: NO_DATA_COLLECTION,
     defaultIntegrations: false,
     integrations: [
+      {
+        name: 'OmitTraceTransaction',
+        setup(client) {
+          // beforeSendSpan only scrubs the item. The header still carries the original root name.
+          client.on('beforeEnvelope', ([header]) => {
+            const { trace } = header
+            if (trace && typeof trace === 'object' && 'transaction' in trace) {
+              header.trace = { ...trace, transaction: undefined }
+            }
+          })
+        },
+      },
       eventFiltersIntegration(),
       functionToStringIntegration(),
       browserApiErrorsIntegration(),

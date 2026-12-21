@@ -2,13 +2,14 @@
 // functions without loading @sentry/browser. Nothing about the player may go out: no
 // account, no e-mail, no token, no query string, no id that could be joined back to a person.
 import type { Breadcrumb, BrowserOptions, ErrorEvent, Log, StackFrame } from '@sentry/browser'
+import { maskPath } from './telemetryPath'
 
 export type StreamedSpanJSON = Parameters<NonNullable<BrowserOptions['beforeSendSpan']>>[0]
 
 export const REDACTED = '[redacted]'
 
 // A relative request can start with a path, a query or a fragment.
-const URL_IN_TEXT = /(?:\/|(?:^|[\s"'(<`])[\w.%~-]*(?=[?#]\S))[^\s"'<>`]+/g
+const URL_IN_TEXT = /(?:\/|\b[\w.%-]+(?=\/)|(?:^|[\s"'(<`])[\w.%~-]*(?=[?#]\S))[^\s"'<>`]+/g
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi
 const BEARER = /\bBearer\s+[^\s"',;]+/gi
 const JWT = /\beyJ[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]*){1,2}/g
@@ -29,7 +30,12 @@ function stripQueryAndFragment(url: string): string {
 
 export function scrubText(text: string): string {
   return text
-    .replace(URL_IN_TEXT, stripQueryAndFragment)
+    .replace(URL_IN_TEXT, (url) => {
+      const path = stripQueryAndFragment(url)
+      if (!path.startsWith('/')) return maskPath('/' + path).slice(1)
+      // In absolute URLs the match starts at the two slashes after the scheme.
+      return path.replace(/^(\/\/[^/]+)?(\/.*)$/, (_, host = '', pathname: string) => host + maskPath(pathname))
+    })
     .replace(BEARER, `Bearer ${REDACTED}`)
     .replace(JWT, REDACTED)
     .replace(EMAIL, REDACTED)

@@ -46,7 +46,7 @@ describe('sentry text scrubbing', () => {
   })
 
   it('strips the query string and the fragment of URLs', () => {
-    expect(scrubUrl(`https://38zero.com.br/multi/ABC?email=${EMAIL}#access_token=${JWT}`)).toBe('https://38zero.com.br/multi/ABC')
+    expect(scrubUrl(`https://38zero.com.br/multi/ABC?email=${EMAIL}#access_token=${JWT}`)).toBe('https://38zero.com.br/multi/:code')
     expect(scrubText(`GET https://api.example.invalid/x?code=abc&state=def failed`)).toBe('GET https://api.example.invalid/x failed')
   })
 })
@@ -82,7 +82,7 @@ describe('sentry event scrubbing', () => {
     expect(frame?.vars).toBeUndefined()
     expect(frame?.context_line).toBeUndefined()
     expect(event.breadcrumbs).toEqual([
-      { category: 'navigation', timestamp: undefined, data: { from: '/s/abc', to: `/multi/${REDACTED}` } },
+      { category: 'navigation', timestamp: undefined, data: { from: '/s/:code', to: '/multi/:code' } },
       { category: 'fetch', timestamp: undefined, level: 'error', type: 'http', data: { method: 'POST', url: '/api/x', status_code: 500 } },
     ])
     expect(event.extra).toEqual({ account: REDACTED, nested: { note: `mail ${REDACTED}` } })
@@ -139,7 +139,7 @@ describe('sentry logs and spans', () => {
       name: `GET /multi/${UUID}`,
       attributes: { 'url.query': `?email=${EMAIL}`, 'url.fragment': 'x', 'user.id': ACCOUNT_ID, 'client.address': '203.0.113.9', 'url.full': `https://38zero.com.br/s/x?email=${EMAIL}` },
     } as unknown as StreamedSpanJSON
-    expect(scrubSpan(span)).toEqual({ name: `GET /multi/${REDACTED}`, attributes: { 'url.full': 'https://38zero.com.br/s/x' } })
+    expect(scrubSpan(span)).toEqual({ name: 'GET /multi/:code', attributes: { 'url.full': 'https://38zero.com.br/s/:code' } })
   })
 })
 
@@ -211,6 +211,13 @@ describe('sentry options', () => {
   })
 
   it.each([
+    ['/multi/BCDFGH?via=invite#private', '/multi/:code'],
+    ['multi/BCDFGH', 'multi/:code'],
+    ['https://app.example.invalid/multi/user/shortname', 'https://app.example.invalid/multi/user/:slug'],
+    ['/s/BCDFGH', '/s/:code'],
+    ['/d/BCDFGH', '/d/:id'],
+    ['/liga/BCDFGH', '/liga/:key'],
+    ['/u/BCDFGH', '/u/:key'],
     ['/match?invite=demo-only#private', '/match'],
     ['/match#private', '/match'],
     ['/match?invite=demo-only', '/match'],
@@ -232,7 +239,8 @@ describe('sentry options', () => {
         'http.response.status_code': 409,
       }
       const event = await beforeSend?.(errorEvent({
-        message, exception: { values: [{ value: message }] }, extra: { attributes },
+        message, request: { url }, extra: { attributes },
+        exception: { values: [{ value: message, stacktrace: { frames: [{ filename: url, abs_path: url }] } }] },
       }), {})
       const log = beforeSendLog?.({ level: 'error', message, attributes })
       const span = beforeSendSpan?.({
@@ -240,7 +248,7 @@ describe('sentry options', () => {
         links: [{ ...ids, attributes }],
       })
       for (const result of [event, log, span]) {
-        expect(JSON.stringify(result)).not.toMatch(/invite|demo-only|private|4321/)
+        expect(JSON.stringify(result)).not.toMatch(/BCDFGH|shortname|invite|demo-only|private|4321/)
       }
       expect(event?.message).toBe(`GET ${path} failed`)
       expect(event?.exception?.values?.[0].value).toBe(`GET ${path} failed`)

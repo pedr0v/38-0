@@ -6,6 +6,7 @@
 // or cut to stay inside the free 1M events/month).
 
 import type { AnalyticsEventName } from './analytics'
+import { maskPath } from './telemetryPath'
 
 export type PosthogProperties = Record<string, unknown>
 export type PosthogEvent = { event: string; properties: PosthogProperties }
@@ -303,21 +304,6 @@ const SDK_KEY_PREFIX = /^\$(session_entry_|initial_)?/
 function isBlockedKey(key: string): boolean {
   const lower = key.toLowerCase()
   return BLOCKED_KEYS.has(lower) || SDK_DERIVED_BLOCKED_KEYS.has(lower.replace(SDK_KEY_PREFIX, ''))
-}
-
-// Public paths that carry a room code, a challenge id, a league invite key, a user key or a
-// profile slug. Any other long hex or id-like segment is masked too, as a safety net.
-function maskPath(pathname: string): string {
-  return pathname
-    .replace(/^\/multi\/user\/[^/]+/i, '/multi/user/:slug')
-    .replace(/^\/multi\/(?!user(\/|$))[^/]+/i, '/multi/:code')
-    .replace(/^\/s\/[^/]+/i, '/s/:code')
-    .replace(/^\/d\/[^/]+/i, '/d/:id')
-    .replace(/^\/liga\/[^/]+/i, '/liga/:key')
-    .replace(/^\/u\/[^/]+/i, '/u/:key')
-    .split('/')
-    .map((segment) => (/^[0-9a-f]{16,}$/i.test(segment) || /^(?=.*\d)[A-Za-z0-9_-]{20,}$/.test(segment) ? ':id' : segment))
-    .join('/')
 }
 
 // Keeps our own URLs with only the allow-listed attribution parameters (safe slugs), masks room

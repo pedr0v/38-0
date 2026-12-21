@@ -68,6 +68,8 @@ export const RUNTIME_ZONES = {
 }
 const ZONE_FILES = Object.keys(RUNTIME_ZONES).map(zone => `${zone}/**/*.{ts,tsx,js,jsx,mjs,cjs}`)
 const SHARED = 'supabase/functions/_shared'
+const MP_API = 'workers/mp-api/src'
+const MP_ROOMS = 'workers/mp-rooms/src'
 
 // The imports across runtime folders that exist by design. Every other one is a finding.
 // A new entry names the modules one by one and says why, in a PR of its own.
@@ -78,14 +80,24 @@ export const RUNTIME_BRIDGES = [
     because: 'The entry of the generated engine bundle: the server replays the engine of src/ (AGENTS.md rule 3).',
   },
   {
-    from: ['workers/**'],
+    from: [`${MP_ROOMS}/roomDeps.ts`],
     to: [`${SHARED}/engineBundle.mjs`, `${SHARED}/engineBundle.d.ts`],
     because: 'The generated engine bundle that the Durable Object rooms run (AGENTS.md rule 3).',
   },
   {
-    from: ['supabase/functions/**', 'workers/**'],
+    from: ['supabase/functions/**'],
     to: ['src/clientBuild.ts', 'src/engine/engineVersion.ts', 'src/engine/engineFingerprint.generated.ts', 'src/engine/engineCompatibility.ts'],
     because: 'The version gate: the server checks a client against the build and engine constants that the client ships.',
+  },
+  {
+    from: [`${MP_API}/probe.ts`],
+    to: ['src/clientBuild.ts', 'src/engine/engineCompatibility.ts', 'src/engine/engineFingerprint.generated.ts', `${SHARED}/engineSchedule.ts`],
+    because: 'The version probe of the Workers API answers with the build, the engine fingerprint and the live engine version that the Edge Functions check.',
+  },
+  {
+    from: [`${MP_API}/roomCreate.ts`, `${MP_API}/roomSettlement.ts`],
+    to: ['src/engine/engineVersion.ts'],
+    because: 'The Workers API creates and settles a room with the engine version of the build, as multiplayer-room does.',
   },
   {
     from: ['supabase/functions/**'],
@@ -93,7 +105,7 @@ export const RUNTIME_BRIDGES = [
     because: 'Import-free modules that the Edge Functions read straight from src/, so the room and the lobby draw the same draft and rotation.',
   },
   {
-    from: ['functions/**'],
+    from: ['functions/_share-document.ts'],
     to: ['src/shareLinks.ts', 'src/shareMeta.ts', 'src/roomShareMeta.ts'],
     because: 'Share links and their previews: the app and the Pages Functions read a link the same way (src/shareLinks.ts).',
   },
@@ -108,12 +120,19 @@ export const RUNTIME_BRIDGES = [
     because: 'One label for a thrown value that is not an Error, so the logs of every runtime read the same (errorLabel.ts).',
   },
   {
-    from: ['workers/**'],
-    to: [
-      `${SHARED}/multiplayerAutoDrafts.ts`, `${SHARED}/multiplayerConfirmDraft.ts`, `${SHARED}/multiplayerLiveRound.ts`,
-      `${SHARED}/multiplayerRoomCreate.ts`, `${SHARED}/multiplayerRoomLimits.ts`,
-    ],
-    because: 'Room rules shared by the two room runtimes, the Edge Function and the Durable Object rooms (issue #1).',
+    from: [`${MP_ROOMS}/roomDeps.ts`],
+    to: [`${SHARED}/multiplayerAutoDrafts.ts`, `${SHARED}/multiplayerConfirmDraft.ts`, `${SHARED}/multiplayerLiveRound.ts`],
+    because: 'The draft and round rules that the Durable Object rooms run, the same code as the Edge Function rooms (issue #1).',
+  },
+  {
+    from: [`${MP_ROOMS}/roomPools.ts`],
+    to: [`${SHARED}/multiplayerAutoDrafts.ts`, `${SHARED}/replayPoolHash.ts`],
+    because: 'The replay pools of the Durable Object rooms: the auto draft and the identity of a pool are decided with the code of the Edge Functions.',
+  },
+  {
+    from: [`${MP_API}/rooms.ts`, `${MP_API}/roomTicketClaims.ts`],
+    to: [`${SHARED}/multiplayerRoomLimits.ts`],
+    because: 'The seat and room limits: the Workers API counts them as multiplayer-room does (issue #1).',
   },
   {
     from: ['src/**'],
@@ -163,30 +182,40 @@ export const RUNTIME_BRIDGES = [
     because: 'The share previews: src/roomShareMeta.ts already loads src/profanity.ts in the Pages Functions, and the document masks a name the same way.',
   },
   {
-    from: ['workers/**'],
-    to: [`${SHARED}/engineSchedule.ts`, `${SHARED}/replayPoolHash.ts`],
-    because: 'The live engine version and the identity of a replay pool: the Durable Object rooms and the Edge Functions decide both with the same code.',
-  },
-  {
-    from: ['workers/**'],
-    to: [`${SHARED}/competitionLaunch.ts`, `${SHARED}/multiplayerCreateLock.ts`, `${SHARED}/multiplayerPrivateRooms.ts`],
-    because: 'Who creates which room and when: the Workers API applies the launch lock and the private room rule of multiplayer-room createRoom (issue #1).',
-  },
-  {
-    from: ['workers/**'],
+    from: [`${MP_API}/roomCreate.ts`],
     to: [
-      `${SHARED}/multiplayerResultRows.ts`, `${SHARED}/rowValues.ts`, `${SHARED}/multiplayerHeadToHead.ts`,
-      `${SHARED}/mpSettlement/compute.ts`, `${SHARED}/mpScoring/index.ts`,
+      `${SHARED}/multiplayerRoomCreate.ts`, `${SHARED}/competitionLaunch.ts`, `${SHARED}/multiplayerCreateLock.ts`,
+      `${SHARED}/multiplayerPrivateRooms.ts`,
     ],
-    because: 'The settlement of a finished room: one code path reads the room row and writes its results, frozen scores and standings, whichever runtime finishes the room (mpSettlement/compute.ts).',
+    because: 'Who creates which room and when: the Workers API applies the create rules, the launch lock and the private room rule of multiplayer-room createRoom (issue #1).',
   },
   {
-    from: ['roomSettlement', 'roomChat', 'roomEffects', 'roomGifts', 'roomNameReset'].map(name => `workers/mp-api/src/${name}.ts`),
+    from: [`${MP_API}/roomSettlement.ts`],
+    to: [`${SHARED}/mpSettlement/compute.ts`, `${SHARED}/multiplayerHeadToHead.ts`],
+    because: 'The settlement of a finished room: one code path computes its results and head to head, whichever runtime finishes the room (mpSettlement/compute.ts).',
+  },
+  {
+    from: [`${MP_API}/roomSettlement.ts`, `${MP_API}/roomChat.ts`, `${MP_API}/roomCreate.ts`, `${MP_API}/roomLists.ts`],
+    to: [`${SHARED}/multiplayerResultRows.ts`],
+    because: 'The result rows of a room: the Workers API reads and lists them as multiplayer-room does.',
+  },
+  {
+    from: [`${MP_API}/roomSettlement.ts`, `${MP_API}/roomTicketClaims.ts`],
+    to: [`${SHARED}/rowValues.ts`],
+    because: 'The readers of a database row value, shared with multiplayer-room so a room row reads the same in both runtimes.',
+  },
+  {
+    from: [`${MP_API}/seasonRanking.ts`],
+    to: [`${SHARED}/mpScoring/index.ts`],
+    because: 'The season ranking: the Workers API scores a room with the scoring code of the Edge Functions (mpScoring).',
+  },
+  {
+    from: ['roomSettlement', 'roomChat', 'roomEffects', 'roomGifts', 'roomNameReset'].map(name => `${MP_API}/${name}.ts`),
     to: [`${SHARED}/mpSettlement/writer.ts`],
     because: 'The writes of a finished room: these five files of the Workers API settle, chat, gift and reset names through the writer that multiplayer-room uses (mpSettlement/writer.ts).',
   },
   {
-    from: ['workers/**'],
+    from: [`${MP_API}/roomTicketClaims.ts`, `${MP_ROOMS}/roomDeps.ts`],
     to: [`${SHARED}/profanity.ts`],
     because: 'The display name filter: a room shows and masks a name the same way in the Edge Function and in the Workers (isProfaneDisplayName).',
   },

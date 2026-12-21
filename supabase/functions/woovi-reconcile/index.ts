@@ -24,6 +24,7 @@ import {
 import { findWooviCheckoutAttempt, processWooviPayment, repairWooviRenewalGaps } from '../_shared/wooviBilling.ts'
 import { patronUpgradeHandler } from '../_shared/patronUpgrade.ts'
 import { isWooviCronAuthorizedRequest } from '../_shared/wooviCron.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 type Target = { correlation_id: string; user_id: string; plan: string; provider_id?: string }
 
@@ -75,7 +76,7 @@ function batchSize(req: Request): Promise<number> {
   })
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('woovi-reconcile', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ ok: false, error: 'method-not-allowed' }, 405)
   if (!isWooviCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -297,4 +298,4 @@ Deno.serve(async (req) => {
     trialsStarted: trials.started, trialRemovals: trials.removed, trialSweepLeft: trials.left,
     asaasWebhookQueue: await webhookQueue,
   })
-})
+}))

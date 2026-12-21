@@ -191,6 +191,7 @@ import {
   type MultiplayerRequestCounts,
 } from '../_shared/multiplayerRequestLog.ts'
 import { errorMessage } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -4536,7 +4537,7 @@ async function heartbeat(admin: AdminClient, body: Row) {
 
 type RequestLogContext = { error?: unknown; isAnonymous?: boolean }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('multiplayer-room', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   const startedAt = performance.now()
   const counts = emptyRequestCounts()
@@ -4554,7 +4555,7 @@ Deno.serve(async (req) => {
     isAnonymous: context.isAnonymous,
   })))
   return response
-})
+}))
 
 async function handleRequest(
   req: Request,

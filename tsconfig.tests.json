@@ -36,6 +36,9 @@
       ],
       "https://deno.land/x/postgresjs@v3.4.7/mod.js": [
         "./node_modules/postgres"
+      ],
+      "npm:@sentry/deno@10.78.2": [
+        "./node_modules/@sentry/deno"
       ]
     }
   },

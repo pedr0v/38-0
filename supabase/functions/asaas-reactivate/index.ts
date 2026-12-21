@@ -7,6 +7,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { reopenRenewalPriceStep } from '../_shared/membershipRails.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
 const ASAAS_API = 'https://api.asaas.com/v3'
@@ -18,7 +19,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('asaas-reactivate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -64,4 +65,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: String(e) }, 400)
   }
-})
+}))

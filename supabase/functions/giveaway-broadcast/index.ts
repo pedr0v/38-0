@@ -12,6 +12,7 @@ import {
   requiredEnv,
   timingSafeEqual,
 } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 // A legacy one-off campaign. Its audience is the whole base, which the engine now refuses.
 const CAMPAIGN = 'giveaway-extended-v1'
@@ -32,7 +33,7 @@ function isGiveawayBroadcastAuthorizedRequest(req: Request): boolean {
   return isCronAuthorizedRequest(req)
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('giveaway-broadcast', async (req) => {
   if (!isGiveawayBroadcastAuthorizedRequest(req)) {
     return json({ ok: false, error: 'unauthorized' }, 401)
   }
@@ -99,4 +100,4 @@ Deno.serve(async (req) => {
     console.error('[giveaway-broadcast]', message)
     return json({ ok: false, error: message }, 502)
   }
-})
+}))

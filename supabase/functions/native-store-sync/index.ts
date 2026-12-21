@@ -3,6 +3,7 @@
 // deliberately does not grant membership; it only prepares webhook attribution and reads state.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { nativeStoreAccountId } from '../_shared/nativeStoreAccount.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -12,7 +13,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('native-store-sync', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   const supa = createClient(
     Deno.env.get('SUPABASE_URL')!,
@@ -35,4 +36,4 @@ Deno.serve(async (req) => {
     .maybeSingle()
   if (error) return json({ error: error.message }, 400)
   return json({ profile: data })
-})
+}))

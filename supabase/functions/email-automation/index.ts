@@ -37,6 +37,7 @@ import { emailUnsubscribeLinks } from '../_shared/emailUnsubscribe.ts'
 import { membershipOf } from '../_shared/membership.ts'
 // @deno-types="../_shared/engineBundle.d.ts"
 import { challengeDayIndex } from '../_shared/engineBundle.mjs'
+import { withSentry } from '../_shared/sentry.ts'
 
 type Provider = 'asaas' | 'abacatepay' | 'stripe' | 'woovi'
 type CandidateProvider = Provider | 'activity'
@@ -1090,7 +1091,7 @@ async function sendResend(args: {
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('email-automation', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   let leaseAdmin: SupabaseClient | null = null
   let leaseToken: string | null = null
@@ -1429,4 +1430,4 @@ Deno.serve(async (req) => {
       }
     }
   }
-})
+}))

@@ -17,8 +17,9 @@ import {
   text,
 } from '../_shared/discord.ts'
 import { buildGrowthWeeklyMessage, GROWTH_REPORT_WEEKS, growthWeekRows } from '../_shared/growthWeekly.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('discord-growth-weekly', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     if (!isCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -63,4 +64,4 @@ Deno.serve(async (req) => {
     console.error('[discord-growth-weekly]', message)
     return json({ ok: false, error: message }, 500)
   }
-})
+}))

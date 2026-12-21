@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import ts from 'typescript'
+import * as sentry from '../supabase/functions/_shared/sentry'
 
 export type EdgeHandler = (request: Request) => Promise<Response>
 
@@ -20,8 +21,9 @@ export function loadEdgeFunction(
   }).outputText
   new Function('require', 'exports', 'Deno', compiled)(
     (dependency: string) => {
-      if (!(dependency in modules)) throw new Error(`Unexpected dependency ${dependency}`)
-      return modules[dependency]
+      const available: Record<string, unknown> = { '../_shared/sentry.ts': sentry, ...modules }
+      if (!(dependency in available)) throw new Error(`Unexpected dependency ${dependency}`)
+      return available[dependency]
     },
     {},
     { env: { get: (key: string) => env[key] }, serve: (value: EdgeHandler) => { handler = value } },

@@ -14,6 +14,7 @@ import {
   requiredEnv,
   text,
 } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const TABLE = 'daily_challenge_scores'
 const SITE_URL = 'https://38zero.com.br'
@@ -231,7 +232,7 @@ async function topRowsForPool(admin: SupabaseReader, challengeDate: string, pool
   return rows.sort(compareRows).slice(0, 3)
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('discord-daily-podium', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     if (!isCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -276,4 +277,4 @@ Deno.serve(async (req) => {
     console.error('[discord-daily-podium]', message)
     return json({ ok: false, error: message }, 500)
   }
-})
+}))

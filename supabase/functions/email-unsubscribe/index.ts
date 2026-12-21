@@ -6,6 +6,7 @@
 // Secrets needed: EMAIL_UNSUB_SECRET.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { handleEmailUnsubscribe } from '../_shared/emailUnsubscribe.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 function requiredEnv(name: string): string {
   const value = Deno.env.get(name)
@@ -13,7 +14,7 @@ function requiredEnv(name: string): string {
   return value
 }
 
-Deno.serve((req) =>
+Deno.serve(withSentry('email-unsubscribe', (req) =>
   handleEmailUnsubscribe(req, {
     secret: () => requiredEnv('EMAIL_UNSUB_SECRET'),
     suppress: async (userId, reason) => {
@@ -28,5 +29,5 @@ Deno.serve((req) =>
       )
       if (error) throw new Error(error.message ?? error.code ?? 'suppressions-write-failed')
     },
-  })
+  }))
 )

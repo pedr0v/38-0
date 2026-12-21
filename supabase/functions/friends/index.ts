@@ -25,6 +25,7 @@ import {
   type FriendshipRelationRow,
 } from '../_shared/friendsCore.ts'
 import { membershipOf } from '../_shared/membership.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -704,7 +705,7 @@ async function markRead(admin: AdminClient, actor: Actor, body: Row) {
   return {}
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('friends', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')
@@ -755,4 +756,4 @@ Deno.serve(async (req) => {
       : 200
     return json({ ok: false, error: message }, status)
   }
-})
+}))

@@ -8,6 +8,8 @@ import { DurationShardSequencer } from './vitest.shard-sequencer'
 // the engine tests stay in the fast default node environment.
 export default defineConfig({
   plugins: [react(), championsPoolAsJson()],
+  // Edge Functions load the Sentry SDK by its Deno npm: specifier; the jsdom transform must still resolve it.
+  resolve: { alias: [{ find: /^npm:@sentry\/deno@10\.78\.2$/, replacement: '@sentry/deno' }] },
   test: {
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['./vitest.setup.ts'],

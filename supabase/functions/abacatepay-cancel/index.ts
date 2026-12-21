@@ -4,6 +4,7 @@
 // Deploy: `supabase functions deploy abacatepay-cancel`.
 // Secrets needed: ABACATEPAY_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ABACATEPAY_KEY = Deno.env.get('ABACATEPAY_API_KEY')
 const ABACATEPAY_API = 'https://api.abacatepay.com/v2'
@@ -32,7 +33,7 @@ function envelopeError(payload: Row): string {
   return text(obj.message) ?? text(obj.code) ?? 'abacatepay-error'
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('abacatepay-cancel', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     if (!ABACATEPAY_KEY) return json({ error: 'abacatepay-not-configured' }, 500)
@@ -83,4 +84,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: String(e) }, 400)
   }
-})
+}))

@@ -15,6 +15,7 @@ import { memberTrialDepsFromEnv, refusedTrialOfCheckout, startCardTrial, trialCh
 import { railDepsFromEnv } from '../_shared/membershipRails.ts'
 import { retryRailReplacementsInBackground } from '../_shared/railReplacementRetry.ts'
 import { errorMessage } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
 // The rails a plan this account paid for was to stop (its card subscription, its Pix mandate) and
@@ -66,7 +67,7 @@ async function checkoutSessionsForUser(admin: BillingDbClient, userId: string): 
   return ids
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('asaas-reconcile', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   let railStops: (() => void) | undefined
   try {
@@ -200,4 +201,4 @@ Deno.serve(async (req) => {
     // for: the player's answer leaves now.
     railStops?.()
   }
-})
+}))

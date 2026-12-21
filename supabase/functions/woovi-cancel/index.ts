@@ -1,5 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { wooviApiBaseUrl, WooviApiError, wooviApiRequest, wooviText } from '../_shared/woovi.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -8,7 +9,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('woovi-cancel', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
   try {
@@ -72,4 +73,4 @@ Deno.serve(async (req) => {
     console.error('[woovi-cancel] failed', message)
     return json({ error: message }, error instanceof WooviApiError && error.status < 500 ? 400 : 502)
   }
-})
+}))

@@ -24,12 +24,13 @@ import {
   type PushResult,
   type TokenCache,
 } from '../_shared/push.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const BATCH_SIZE = 200
 // Provider tokens live as long as the isolate: APNs asks for few new JWTs, FCM for few OAuth calls.
 const tokenCache: TokenCache = {}
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('push-send', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (!isCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
   try {
@@ -92,4 +93,4 @@ Deno.serve(async (req) => {
     console.error('[push-send]', message)
     return json({ ok: false, error: message }, 500)
   }
-})
+}))

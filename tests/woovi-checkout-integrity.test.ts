@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
+import * as sentry from '../supabase/functions/_shared/sentry'
 import * as discord from '../supabase/functions/_shared/discord'
 import * as memberTrial from '../supabase/functions/_shared/memberTrial'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
@@ -33,7 +34,7 @@ function edgeHandler(entry: string, db: unknown, modules: Record<string, unknown
   const compiled = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText
-  const imports: Record<string, unknown> = { 'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db }, ...modules }
+  const imports: Record<string, unknown> = { 'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db }, '../_shared/sentry.ts': sentry, ...modules }
   new Function('require', 'exports', 'Deno', compiled)(
     (name: string) => { if (!(name in imports)) throw new Error(`Unexpected dependency ${name}`); return imports[name] },
     {},

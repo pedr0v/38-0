@@ -89,4 +89,66 @@ describe('the moving round window', () => {
     rerender(<MultiplayerRoundRail roomId="idle" current={1} total={3} complete={false} playerId="me" liveState={null} />)
     expect(sessionStorage.getItem('38-0:round-results:idle:me')).toBeNull()
   })
+
+  describe('what the history keeps from session storage', () => {
+    const key = '38-0:round-results:filter:me'
+    const keptByRead = (stored: string): Record<string, unknown> => {
+      sessionStorage.clear()
+      sessionStorage.setItem(key, stored)
+      // A live round rewrites the history from whatever the reader kept, so the written value shows it.
+      const live = { roundNumber: 50, label: 'Live', createdAt: '2026-12-19T00:00:00Z', status: 'complete', speed: 'normal', fixtures: [], readyPlayerIds: [] } as MultiplayerLiveState
+      render(<MultiplayerRoundRail roomId="filter" current={1} total={3} complete={false} playerId="me" liveState={live} />)
+      return JSON.parse(sessionStorage.getItem(key) ?? '{}') as Record<string, unknown>
+    }
+    const valid = { opponent: 'Kept', score: '2 × 0' }
+
+    it.each([
+      ['round zero', { 0: valid }],
+      ['a round above 100', { 101: valid }],
+      ['a negative round', { '-1': valid }],
+      ['a round that is not a number', { first: valid }],
+    ])('drops %s', (_name, stored) => {
+      expect(keptByRead(JSON.stringify({ ...stored, 7: valid }))).toEqual({ 7: valid, 50: { label: 'Live' } })
+    })
+
+    it('keeps the first and the hundredth round', () => {
+      expect(keptByRead(JSON.stringify({ 1: valid, 100: valid }))).toEqual({ 1: valid, 100: valid, 50: { label: 'Live' } })
+    })
+
+    it.each([
+      ['text', '"text"'],
+      ['a number', '7'],
+      ['null', 'null'],
+      ['an array', JSON.stringify(['skipped', valid])],
+      ['invalid JSON', '{not json'],
+    ])('drops a stored history that is %s', (_name, stored) => {
+      expect(keptByRead(stored)).toEqual({ 50: { label: 'Live' } })
+    })
+
+    it.each([
+      ['text', 'Not a result'],
+      ['a number', 7],
+      ['an array', [valid]],
+      ['null', null],
+    ])('drops a round entry that is %s', (_name, entry) => {
+      expect(keptByRead(JSON.stringify({ 3: entry, 7: valid }))).toEqual({ 7: valid, 50: { label: 'Live' } })
+    })
+
+    it.each([
+      ['no opponent', { score: '2 × 0' }],
+      ['no score', { opponent: 'Kept' }],
+      ['an opponent that is not text', { opponent: 5, score: '2 × 0' }],
+      ['a score that is not text', { opponent: 'Kept', score: 5 }],
+      ['a label that is not text', { label: 5 }],
+      ['a label that is null', { label: null }],
+      ['an empty entry', {}],
+    ])('drops a round entry with %s', (_name, entry) => {
+      expect(keptByRead(JSON.stringify({ 3: entry, 7: valid }))).toEqual({ 7: valid, 50: { label: 'Live' } })
+    })
+
+    it('keeps an entry with only a label and one with only an opponent and a score', () => {
+      const stored = { 3: { label: 'Semi-final' }, 4: valid }
+      expect(keptByRead(JSON.stringify(stored))).toEqual({ ...stored, 50: { label: 'Live' } })
+    })
+  })
 })

@@ -872,6 +872,55 @@ describe('a press on text inside the top dialog', () => {
   })
 })
 
+describe('the club list of the club picker', () => {
+  it('picks the club a press and a click land on', () => {
+    const onChange = vi.fn()
+    render(<><button type="button">Fora</button><ClubPicker value={null} onChange={onChange} label="Time" /></>)
+    const field = screen.getByRole('combobox')
+    act(() => field.focus())
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    const option = screen.getByRole('option', { name: /Flamengo/ })
+    // The press keeps the focus in the field and the list open until the click.
+    expect(fireEvent.mouseDown(option)).toBe(false)
+    expect(document.activeElement).toBe(field)
+    expect(screen.getByRole('listbox')).toBeTruthy()
+    fireEvent.click(option)
+    expect(onChange).toHaveBeenCalledWith('flamengo')
+    expect((field as HTMLInputElement).value).toBe('Flamengo')
+    expect(screen.queryByRole('listbox')).toBeNull()
+  })
+
+  it('picks the club a press and a click land on in the favorite club prompt', () => {
+    render(<FavoriteClubModal />)
+    const dialog = screen.getByRole('dialog')
+    const field = within(dialog).getByRole('combobox')
+    fireEvent.change(field, { target: { value: 'Flam' } })
+    const option = within(dialog).getByRole('option', { name: /Flamengo/ })
+    expect(fireEvent.mouseDown(option)).toBe(false)
+    fireEvent.click(option)
+    expect((field as HTMLInputElement).value).toBe('Flamengo')
+    expect((within(dialog).getByRole('button', { name: 'Escolher' }) as HTMLButtonElement).disabled).toBe(false)
+  })
+
+  it('opens the list again when the field takes the focus after a press outside it', async () => {
+    render(<><button type="button">Fora</button><ClubPicker value={null} onChange={() => {}} label="Time" /></>)
+    const field = screen.getByRole('combobox')
+    act(() => field.focus())
+    fireEvent.change(field, { target: { value: 'Fla' } })
+    expect(screen.getByRole('listbox')).toBeTruthy()
+
+    pressTextLikeABrowser(outside())
+    expect(document.activeElement).toBe(outside())
+    expect(screen.queryByRole('listbox')).toBeNull()
+
+    // Once that press is over, a focus on the field (a Tab, a tap on it) brings the list back.
+    await nextTick()
+    act(() => field.focus())
+    expect(document.activeElement).toBe(field)
+    expect(screen.getByRole('listbox')).toBeTruthy()
+  })
+})
+
 describe('what the trap leaves on the panel and the page', () => {
   function Panel({ open = true, enabled = true, tabIndex, afterTab }: { open?: boolean; enabled?: boolean; tabIndex?: number; afterTab?: () => void }) {
     const ref = useRef<HTMLDivElement>(null)

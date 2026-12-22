@@ -16,8 +16,9 @@
 //      with the same rules.
 //   3. Neither frozen list may have an entry that the base does not have. A change that edits
 //      a file of CONFIG_FILES (a new entry point, a new tool version) may add entries,
-//      listed for the review, but only in files that the change does not add or edit: a config
-//      change cannot explain a finding in code that the same change writes.
+//      but only in files that the change does not add or edit (a config change cannot explain a
+//      finding in code that the same change writes), and only when it declares them in
+//      baseline-growth.json, with the reason (scripts/baseline-growth.mjs).
 //   4. Knip does not report an export with one of the JSDoc tags in TAGS below, used or not. No
 //      such tag may occur more often than in the base.
 //   5. Knip reads only knip.jsonc. Another Knip config file or a `knip` key in package.json fails
@@ -29,6 +30,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, appendFil
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { GROWTH_FILE, GrowthError, checkDeclared, newDeclarations } from './baseline-growth.mjs'
 
 export const KNIP_SUPPRESSIONS = '.knip-suppressions.json'
 export const CYCLES_FILE = 'import-cycles.json'
@@ -182,16 +184,22 @@ const FIX_IN_CODE = [
 
 /**
  * The growth part of the report. With `configChanged`, new entries pass with a notice for the
- * review, except those in `touched`: the files that the change adds or edits.
+ * review when `declared` (the new declarations of baseline-growth.json) has their number, except
+ * those in `touched`: the files that the change adds or edits.
+ * @param {string} baseLabel
+ * @param {{ knip: string[], cycles: string[] }} growth
+ * @param {boolean} configChanged
+ * @param {Set<string>} [touched]
+ * @param {Array<{ list: string, added: number, reason: string }>} [declared]
  */
-export function formatGrowth(baseLabel, growth, configChanged, touched = new Set()) {
-  if (!sizeOf(growth)) return { failed: false, notice: false, lines: [] }
-  if (!configChanged) {
+export function formatGrowth(baseLabel, growth, configChanged, touched = new Set(), declared = []) {
+  if (sizeOf(growth) && !configChanged) {
     const lines = [`The frozen lists have ${sizeOf(growth)} entries that ${baseLabel} does not have:`]
     listGrowth(lines, growth)
     return { failed: true, notice: false, lines: [...lines, '', ...FIX_IN_CODE] }
   }
   const { allowed, blocked } = splitGrowth(growth, touched)
+  const declaration = checkDeclared({ [KNIP_SUPPRESSIONS]: allowed.knip.length, [CYCLES_FILE]: allowed.cycles.length }, declared)
   const lines = []
   if (sizeOf(blocked)) {
     lines.push(`The frozen lists have ${sizeOf(blocked)} entries that ${baseLabel} does not have, in files this change adds or edits:`)
@@ -205,14 +213,18 @@ export function formatGrowth(baseLabel, growth, configChanged, touched = new Set
   }
   if (sizeOf(allowed)) {
     if (lines.length) lines.push('')
-    lines.push(`Allowed, because this change edits ${CONFIG_NAMES}: ${sizeOf(allowed)} new entries in files it does not touch.`)
+    lines.push(`This change edits ${CONFIG_NAMES}, which may explain ${sizeOf(allowed)} new entries in files it does not touch:`)
     listGrowth(lines, allowed)
     lines.push(
       'The review must check that every one comes from that edit (a changed entry point, a new',
       'tool version) and not from new code.',
     )
   }
-  return { failed: sizeOf(blocked) > 0, notice: sizeOf(allowed) > 0, lines }
+  if (declaration.lines.length) {
+    if (lines.length) lines.push('')
+    lines.push(...declaration.lines)
+  }
+  return { failed: sizeOf(blocked) > 0 || declaration.failed, notice: sizeOf(allowed) > 0, lines }
 }
 
 /** The Knip config files and keys under `cwd` other than knip.jsonc. */
@@ -376,13 +388,16 @@ export function findCycles(cwd) {
   }
 }
 
-function frozenAt(cwd, rev) {
-  const show = file => {
-    const tracked = git(cwd, ['ls-tree', '--name-only', rev, '--', file]).trim()
-    return tracked ? git(cwd, ['show', `${rev}:${file}`]) : null
-  }
-  return { knip: knipEntries(show(KNIP_SUPPRESSIONS)), cycles: cycleEntries(show(CYCLES_FILE)) }
+/** The text of `file` in commit `rev`, or null when it is not there. */
+const textAt = (cwd, rev, file) => {
+  const tracked = git(cwd, ['ls-tree', '--name-only', rev, '--', file]).trim()
+  return tracked ? git(cwd, ['show', `${rev}:${file}`]) : null
 }
+
+const frozenAt = (cwd, rev) => ({
+  knip: knipEntries(textAt(cwd, rev, KNIP_SUPPRESSIONS)),
+  cycles: cycleEntries(textAt(cwd, rev, CYCLES_FILE)),
+})
 
 export function main(argv, { cwd = process.cwd(), knip = runKnip, cycles = findCycles } = {}) {
   const out = []
@@ -423,7 +438,8 @@ export function main(argv, { cwd = process.cwd(), knip = runKnip, cycles = findC
     cycles: frozenCycles,
   })
   const configChanged = git(cwd, ['diff', '--name-only', commit, '--', ...CONFIG_FILES]).trim() !== ''
-  const growthReport = formatGrowth(baseLabel, growth, configChanged, configChanged ? touchedFiles(cwd, commit) : new Set())
+  const declared = newDeclarations(textAt(cwd, commit, GROWTH_FILE), readOrNull(join(cwd, GROWTH_FILE)))
+  const growthReport = formatGrowth(baseLabel, growth, configChanged, configChanged ? touchedFiles(cwd, commit) : new Set(), declared)
   if (growthReport.lines.length) out.push('', ...growthReport.lines)
 
   const tagReport = formatTags(baseLabel, treeTags(cwd, commit), treeTags(cwd))
@@ -431,7 +447,7 @@ export function main(argv, { cwd = process.cwd(), knip = runKnip, cycles = findC
 
   const failed = !knipPassed || cycleReport.failed || growthReport.failed || tagReport.failed
   if (!failed) {
-    const against = growthReport.notice ? `new frozen entries allowed by the config change above` : `nothing new against ${baseLabel}`
+    const against = growthReport.notice ? `the new frozen entries above are declared in ${GROWTH_FILE}` : `nothing new against ${baseLabel}`
     out.push(`Dead code check passed: no new Knip finding, ${currentCycles.length} frozen import cycles, ${against}.`)
   }
   return { failed, notice: growthReport.notice, text: out.join('\n').trim() }
@@ -449,7 +465,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = failed ? 1 : 0
   } catch (error) {
     // Exit 2, not 1: a crash must not read as a finding.
-    console.error(`dead-code: ${error instanceof DeadCodeError ? error.message : error.stack}`)
+    console.error(`dead-code: ${error instanceof DeadCodeError || error instanceof GrowthError ? error.message : error.stack}`)
     process.exitCode = 2
   }
 }

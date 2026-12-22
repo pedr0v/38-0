@@ -14,11 +14,16 @@
 // A directive inside a string counts too, because a plain text search cannot tell strings from
 // comments. A test that needs one builds it from parts.
 //
+// A change to a file of CONFIG_FILES may add to eslint-suppressions.json, only in files it does not
+// add or edit, and only when it declares the growth in baseline-growth.json, with the reason
+// (scripts/baseline-growth.mjs).
+//
 // Exit 0: no rule went up. Exit 1: a rule went up. Exit 2: git failed or a file did not parse.
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { GROWTH_FILE, GrowthError, checkDeclared, newDeclarations } from './baseline-growth.mjs'
 
 export const SUPPRESSIONS_FILE = 'eslint-suppressions.json'
 // The rule of a directive that names no rule: it turns off every rule.
@@ -143,30 +148,36 @@ function describeRaise(lines, baseLabel, { raised, places }) {
  * The text the script prints, and whether the check failed. `configChanged` is true when the
  * change edits the lint configuration or the lockfile: a rule turned on, a wider set of files or
  * a new plugin version may then freeze existing errors in eslint-suppressions.json, but only in
- * files the change does not add or edit. `changedFiles` lists the files the change adds, edits,
+ * files the change does not add or edit, and only when `declared` (the new declarations of
+ * baseline-growth.json) has their number. `changedFiles` lists the files the change adds, edits,
  * deletes or renames (both names). A new eslint comment never passes.
  * @param {string} baseLabel
  * @param {*} base
  * @param {*} current
- * @param {{ configChanged?: boolean, changedFiles?: string[] }} [options]
+ * @param {{ configChanged?: boolean, changedFiles?: string[], declared?: Array<{ list: string, added: number, reason: string }> }} [options]
  */
-export function formatReport(baseLabel, base, current, { configChanged = false, changedFiles = [] } = {}) {
+export function formatReport(baseLabel, base, current, { configChanged = false, changedFiles = [], declared = [] } = {}) {
   const all = compareCounts(base, current)
   const changed = new Set(changedFiles)
   const mayNotGrow = entries => entries.filter(entry => entry.source === 'comment' || changed.has(entry.file))
   const failing = configChanged ? compareCounts(mayNotGrow(base), mayNotGrow(current)) : all
   const lines = [`Lint suppressions: ${all.currentTotal} (${bySource(current)}); ${baseLabel} has ${all.baseTotal}.`]
   if (!failing.raised.length) {
+    const added = all.raised.reduce((n, { base: before, current: after }) => n + after - before, 0)
+    const declaration = checkDeclared({ [SUPPRESSIONS_FILE]: added }, declared)
     if (all.raised.length) {
       describeRaise(lines, baseLabel, all)
       lines.push(
         '',
-        `Allowed: this change edits ${CONFIG_FILES.slice(0, -1).join(', ')} or ${CONFIG_FILES.at(-1)}, and the new entries in`,
+        `This change edits ${CONFIG_FILES.slice(0, -1).join(', ')} or ${CONFIG_FILES.at(-1)}, and the new entries in`,
         `${SUPPRESSIONS_FILE} are all in files it does not add or edit. The review must check`,
         'that they come from that edit (a rule turned on, more files linted, a new plugin',
         'version).',
       )
-      return { failed: false, notice: true, text: lines.join('\n') }
+    }
+    if (declaration.lines.length) lines.push('', ...declaration.lines)
+    if (all.raised.length || declaration.failed) {
+      return { failed: declaration.failed, notice: all.raised.length > 0, text: lines.join('\n') }
     }
     if (all.currentTotal < all.baseTotal) lines.push(`${all.baseTotal - all.currentTotal} fewer than the base. Keep going.`)
     return { failed: false, notice: false, text: lines.join('\n') }
@@ -183,7 +194,8 @@ export function formatReport(baseLabel, base, current, { configChanged = false, 
     `     same change, so ${SUPPRESSIONS_FILE} gets smaller.`,
     '  3. If the rule is wrong for this code, change eslint.config.js in a pull request',
     `     of its own and say why there. Only such a change may add to ${SUPPRESSIONS_FILE},`,
-    '     only in files it does not add or edit, and never an eslint comment.',
+    `     only in files it does not add or edit, declared in ${GROWTH_FILE}, and never an`,
+    '     eslint comment.',
     'The count is per rule, so a moved or renamed file keeps its suppressions.',
   )
   return { failed: true, notice: false, text: lines.join('\n') }
@@ -214,16 +226,24 @@ const lines = text => text.split('\n').filter(Boolean)
 // Output of a git command run with -z: one path per NUL, exactly as stored.
 const paths = text => text.split('\0').filter(Boolean)
 
+/** The text of `file` in the working tree, or null when it is not there. */
+function readOrNull(cwd, file) {
+  try {
+    return readFileSync(join(cwd, file), 'utf8')
+  } catch (error) {
+    if (error.code === 'ENOENT') return null
+    throw new BaselineError(`Cannot read ${file}: ${error.message}`)
+  }
+}
+
+/** The text of `file` in commit `rev`, or null when it is not there. */
+const textAt = (cwd, rev, file) =>
+  lines(git(cwd, ['ls-tree', '--name-only', rev, '--', file])).length ? git(cwd, ['show', `${rev}:${file}`]) : null
+
 /** The suppressions of the working tree under `cwd`. */
 export function workingTreeEntries(cwd) {
   const files = paths(git(cwd, [...grepArgs, '--untracked', ...pathspecs], { allowExit1: true }))
-  let suppressionsText = null
-  try {
-    suppressionsText = readFileSync(join(cwd, SUPPRESSIONS_FILE), 'utf8')
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw new BaselineError(`Cannot read ${SUPPRESSIONS_FILE}: ${error.message}`)
-  }
-  return suppressionEntries(suppressionsText, files.map(file => [file, readFileSync(join(cwd, file), 'utf8')]))
+  return suppressionEntries(readOrNull(cwd, SUPPRESSIONS_FILE), files.map(file => [file, readFileSync(join(cwd, file), 'utf8')]))
 }
 
 /** The suppressions of commit `rev` in the repository under `cwd`. */
@@ -231,9 +251,7 @@ export function commitEntries(cwd, rev) {
   const commit = git(cwd, ['rev-parse', '--verify', '--quiet', `${rev}^{commit}`], { allowExit1: true }).trim()
   if (!commit) throw new BaselineError(`The base ${rev} is not a commit here. Fetch it first (in CI: fetch-depth 2, or git fetch).`)
   const files = paths(git(cwd, [...grepArgs, commit, ...pathspecs], { allowExit1: true })).map(line => line.slice(commit.length + 1))
-  const tracked = lines(git(cwd, ['ls-tree', '--name-only', commit, '--', SUPPRESSIONS_FILE]))
-  const suppressionsText = tracked.length ? git(cwd, ['show', `${commit}:${SUPPRESSIONS_FILE}`]) : null
-  return suppressionEntries(suppressionsText, files.map(file => [file, git(cwd, ['show', `${commit}:${file}`])]))
+  return suppressionEntries(textAt(cwd, commit, SUPPRESSIONS_FILE), files.map(file => [file, git(cwd, ['show', `${commit}:${file}`])]))
 }
 
 export function main(argv, cwd = process.cwd()) {
@@ -248,7 +266,8 @@ export function main(argv, cwd = process.cwd()) {
     ...paths(git(cwd, ['diff', '--name-only', '-z', '--no-renames', base])),
     ...paths(git(cwd, ['ls-files', '-z', '--others', '--exclude-standard'])),
   ]
-  return formatReport(label, baseEntries, workingTreeEntries(cwd), { configChanged, changedFiles })
+  const declared = newDeclarations(textAt(cwd, base, GROWTH_FILE), readOrNull(cwd, GROWTH_FILE))
+  return formatReport(label, baseEntries, workingTreeEntries(cwd), { configChanged, changedFiles, declared })
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
@@ -263,7 +282,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = failed ? 1 : 0
   } catch (error) {
     // Exit 2, not 1: a crash must not read as "a rule went up".
-    console.error(`lint-baseline: ${error instanceof BaselineError ? error.message : error.stack}`)
+    console.error(`lint-baseline: ${error instanceof BaselineError || error instanceof GrowthError ? error.message : error.stack}`)
     process.exitCode = 2
   }
 }

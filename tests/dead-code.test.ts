@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
+import { GROWTH_FILE } from '../scripts/baseline-growth.mjs'
 import {
   CYCLES_FILE, DeadCodeError, KNIP_CONFIG_LOCATIONS, KNIP_SUPPRESSIONS, compareCycles, cycleEntries, cycleKey, cycleKeys, cyclesText,
   formatCycles, formatGrowth, formatTags, frozenGrowth, knipEntries, main, splitGrowth, tagCounts,
@@ -91,9 +92,25 @@ describe('reports', () => {
     expect(blocked.lines.join('\n')).toContain(`${KNIP_SUPPRESSIONS}: exports  src/b.ts  bar`)
     expect(blocked.lines.join('\n')).toContain(`${CYCLES_FILE}: a -> b -> a`)
 
-    const allowed = formatGrowth('main', growth, true)
+    const declared = [
+      { list: KNIP_SUPPRESSIONS, added: 1, reason: 'new entry file' },
+      { list: CYCLES_FILE, added: 1, reason: 'new alias' },
+    ]
+    const allowed = formatGrowth('main', growth, true, new Set(), declared)
     expect(allowed).toMatchObject({ failed: false, notice: true })
     expect(allowed.lines.join('\n')).toContain('The review must check')
+    expect(allowed.lines.join('\n')).toContain(`Declared in ${GROWTH_FILE}: ${CYCLES_FILE} +1, new alias`)
+    expect(formatGrowth('main', growth, false, new Set(), declared).failed).toBe(true)
+  })
+
+  it('fails when a config change grows a frozen list without declaring it, and teaches the fix', () => {
+    const growth = { knip: ['exports  src/b.ts  bar', 'exports  src/c.ts  baz'], cycles: [] }
+    const report = formatGrowth('main', growth, true)
+    expect(report).toMatchObject({ failed: true, notice: true })
+    expect(report.lines.join('\n')).toContain(`{ "list": "${KNIP_SUPPRESSIONS}", "added": 2, "reason": "" }`)
+
+    const other = [{ list: CYCLES_FILE, added: 2, reason: 'wrong list' }]
+    expect(formatGrowth('main', growth, true, new Set(), other).failed).toBe(true)
   })
 
   it('says nothing when the lists only shrink', () => {
@@ -114,12 +131,16 @@ describe('reports', () => {
         cycles: ['src/new.ts -> src/x.ts -> src/new.ts'],
       },
     })
-    const report = formatGrowth('main', growth, true, touched)
+    // Declaring all of it does not help: only the entries outside the touched files may be declared.
+    const report = formatGrowth('main', growth, true, touched, [
+      { list: KNIP_SUPPRESSIONS, added: 1, reason: 'config' },
+      { list: CYCLES_FILE, added: 1, reason: 'config' },
+    ])
     expect(report).toMatchObject({ failed: true, notice: true })
     const text = report.lines.join('\n')
     expect(text).toMatch(/in files this change adds or edits:\n {2}\.knip-suppressions\.json: exports {2}src\/new\.ts {2}foo\n/)
     expect(text).toContain(`${CYCLES_FILE}: src/new.ts -> src/x.ts -> src/new.ts`)
-    expect(text).toMatch(/Allowed, .*: 2 new entries in files it does not touch\.\n {2}\.knip-suppressions\.json: types {2}src\/old\.ts {2}Bar\n/)
+    expect(text).toMatch(/This change edits .*, which may explain 2 new entries in files it does not touch:\n {2}\.knip-suppressions\.json: types {2}src\/old\.ts {2}Bar\n/)
   })
 
   it('matches a Knip entry by its whole file name', () => {
@@ -204,13 +225,32 @@ describe('main', () => {
     expect(result.text).toContain(`${KNIP_SUPPRESSIONS}: exports  src/b.ts  bar`)
   })
 
-  it('allows a longer frozen list with a knip.jsonc change, with a notice', () => {
+  const declare = (cwd: string, ...growth: Array<{ list: string, added: number, reason: string }>) =>
+    writeFileSync(join(cwd, GROWTH_FILE), JSON.stringify({ version: 1, growth }))
+
+  it('allows a longer frozen list with a knip.jsonc change that declares it, with a notice', () => {
     const cwd = repo()
     writeFileSync(join(cwd, KNIP_SUPPRESSIONS), suppressions([['src/a.ts', 'exports', 'foo'], ['src/b.ts', 'exports', 'bar']]))
     writeFileSync(join(cwd, 'knip.jsonc'), '{ "entry": ["src/main.ts"] }\n')
-    const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
-    expect(result).toMatchObject({ failed: false, notice: true })
-    expect(result.text).toContain('allowed by the config change')
+    const check = () => main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
+    expect(check()).toMatchObject({ failed: true, notice: true })
+    const first = { list: KNIP_SUPPRESSIONS, added: 1, reason: 'src/main.ts is the only entry' }
+    declare(cwd, first)
+    expect(check()).toMatchObject({ failed: false, notice: true })
+    expect(check().text).toContain(`declared in ${GROWTH_FILE}`)
+    declare(cwd, { ...first, added: 2 })
+    expect(check().failed).toBe(true)
+
+    // Once in the base, the declaration does not cover the next growth.
+    declare(cwd, first)
+    git(cwd, 'add', '.')
+    git(cwd, 'commit', '-q', '-m', 'declared')
+    expect(check()).toMatchObject({ failed: false, notice: false })
+    writeFileSync(join(cwd, KNIP_SUPPRESSIONS), suppressions([['src/a.ts', 'exports', 'foo'], ['src/b.ts', 'exports', 'bar'], ['src/c.ts', 'exports', 'baz']]))
+    writeFileSync(join(cwd, 'knip.jsonc'), '{ "entry": ["src/other.ts"] }\n')
+    expect(check().failed).toBe(true)
+    declare(cwd, first, first)
+    expect(check()).toMatchObject({ failed: false, notice: true })
   })
 
   it('freezes and prunes the cycle list', () => {
@@ -276,6 +316,7 @@ describe('main', () => {
   it('still allows a config change to freeze findings in files it does not touch', () => {
     const cwd = configChange()
     freezeKnip(cwd, ['src/old.ts', 'exports', 'old'])
+    declare(cwd, { list: KNIP_SUPPRESSIONS, added: 1, reason: 'src/main.ts is the only entry' })
     const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
     expect(result).toMatchObject({ failed: false, notice: true })
   })
@@ -287,9 +328,10 @@ describe('main', () => {
     git(cwd, 'commit', '-q', '-m', 'manifest')
     writeFileSync(join(cwd, 'package.json'), '{ "name": "app", "scripts": { "start": "node src/main.ts" } }\n')
     freezeKnip(cwd, ['src/old.ts', 'exports', 'old'])
+    declare(cwd, { list: KNIP_SUPPRESSIONS, added: 1, reason: 'the start script' })
     const result = main(['--base', 'HEAD'], { cwd, knip: passingKnip, cycles: () => ['a -> b -> a'] })
     expect(result).toMatchObject({ failed: false, notice: true })
-    expect(result.text).toContain('Allowed, because this change edits knip.jsonc, package.json or package-lock.json: 1 new entries')
+    expect(result.text).toContain('This change edits knip.jsonc, package.json or package-lock.json, which may explain 1 new entries')
 
     // The manifest is a file the change edits: a dependency it adds and freezes still fails.
     freezeKnip(cwd, ['src/old.ts', 'exports', 'old'], ['package.json', 'devDependencies', 'left-pad'])

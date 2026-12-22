@@ -109,16 +109,18 @@ describe('sentry text scrubbing', () => {
     }
   })
 
-  // Quadratic work on this path runs past the test timeout.
+  // Both texts take milliseconds. Quadratic work takes 15 seconds or more, which the 60-second
+  // timeout of the suite may let through.
+  const LINEAR_WORK_MS = 5_000
+
   it('masks a room code at the end of a very long path', () => {
     const prefix = '/a'.repeat(50_000)
     expect(scrubText(`${prefix}/multi/BCDFGH`) === `${prefix}/multi/:code`).toBe(true)
-  })
+  }, LINEAR_WORK_MS)
 
-  // The same holds here: 60,000 slashes take milliseconds, or many seconds if the cost is quadratic.
   it('reads a very long run of encoded slashes once', () => {
     expect(scrubText('%2F'.repeat(60_000)) === '/'.repeat(60_000)).toBe(true)
-  })
+  }, LINEAR_WORK_MS)
 })
 
 function errorEvent(extra: Partial<ErrorEvent> = {}): ErrorEvent {

@@ -131,15 +131,19 @@ function publish(next: TrialSnapshot) {
   for (const listener of listeners) listener()
 }
 
-function read(userId: string): Promise<MemberTrialStatus | null | undefined> {
+function read(userId: string, isCurrent?: () => boolean): Promise<MemberTrialStatus | null | undefined> {
   const promise: Promise<MemberTrialStatus | null | undefined> = fetchMemberTrialStatus().then(
     (status) => {
-      if (inflight?.promise === promise) inflight = null
+      if (inflight?.promise !== promise) return undefined
+      inflight = null
+      if (isCurrent && !isCurrent()) return undefined
       publish({ ...snapshot, userId, status, loaded: true, failed: false })
       return status
     },
     (error: unknown) => {
-      if (inflight?.promise === promise) inflight = null
+      if (inflight?.promise !== promise) return undefined
+      inflight = null
+      if (isCurrent && !isCurrent()) return undefined
       // A build without the cloud (local dev, a test) has nothing to read: no need to say so.
       if (!(error instanceof Error && error.message === 'cloud-disabled')) console.warn('[member-trial] status failed', error)
       // Not cached: the next reader asks again. Meanwhile nothing shows.
@@ -156,9 +160,9 @@ function read(userId: string): Promise<MemberTrialStatus | null | undefined> {
  * already on its way may predate the change, so this one follows it. Resolves to the status, null
  * without a trial, or undefined when the read failed.
  */
-export function refreshMemberTrialStatus(userId: string): Promise<MemberTrialStatus | null | undefined> {
-  if (inflight?.userId === userId) return inflight.promise.then(() => read(userId))
-  return read(userId)
+export function refreshMemberTrialStatus(userId: string, isCurrent?: () => boolean): Promise<MemberTrialStatus | null | undefined> {
+  const refresh = () => isCurrent && !isCurrent() ? Promise.resolve(undefined) : read(userId, isCurrent)
+  return inflight?.userId === userId ? inflight.promise.then(refresh) : refresh()
 }
 
 function ensureMemberTrialStatus(userId: string) {
@@ -482,10 +486,15 @@ export function useMemberTrialReminder(eligible: boolean): MemberTrialReminder {
 
 // A tap on "Cancelar teste" of the notice opens Minha assinatura with the confirm of the trial block
 // already open. The page reads the request once.
-let cancelRequested = false
-export function requestTrialCancelConfirm() { cancelRequested = true }
-export function trialCancelConfirmRequested(): boolean { return cancelRequested }
-export function clearTrialCancelConfirmRequest() { cancelRequested = false }
+type TrialSession = Pick<AuthValue, 'userId' | 'isSessionCurrent'>
+let cancelRequested: TrialSession | null = null
+export function requestTrialCancelConfirm({ userId, isSessionCurrent }: TrialSession) {
+  cancelRequested = { userId, isSessionCurrent }
+}
+export function trialCancelConfirmRequested(auth: TrialSession): boolean {
+  return cancelRequested?.userId === auth.userId && cancelRequested.isSessionCurrent === auth.isSessionCurrent
+}
+export function clearTrialCancelConfirmRequest() { cancelRequested = null }
 
 /** `trial_canceled`, after the server cancelled a running trial. */
 export function trackTrialCanceled(status: MemberTrialStatus | null, surface: string, now: number) {

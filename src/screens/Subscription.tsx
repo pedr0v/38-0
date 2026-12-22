@@ -101,10 +101,13 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const [status, setStatus] = useState<SubscriptionStatus | null>(null)
   const [loading, setLoading] = useState(true)
   const [otherBusy, setBusy] = useState(false)
-  const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId)
-  const busy = otherBusy || !!pending
+  const { ask: confirmedAction, pending, origin: session } = useConfirmedAction(auth.userId)
+  const [pendingCancel, setPendingCancel] = useState<Confirmation | null>(null)
+  const busy = otherBusy || !!pending || pendingCancel === session
   const [msg, setMsg] = useState<string | null>(null)
-  const [cancelOpen, setCancelOpen] = useState(false)
+  const [cancelOwner, setCancelOwner] = useState<Confirmation | null>(null)
+  const cancelOpen = cancelOwner === session
+  const canceling = useRef<Confirmation | null>(null)
   const [mandate, setMandate] = useState<{ brCode: string | null } | null>(null)
   // The clock the PIX Automático offer judges the paid period by, and the e-mail link that opens it.
   const [openedAt] = useState(() => Date.now())
@@ -113,8 +116,10 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // The free trial (docs/member-trial.md): its block, the end a cancel answered, and whether the
   // notice before the first charge sent the player here to cancel (the confirm then opens at once).
   const trial = useMemberTrialState()
-  const [trialCanceled, setTrialCanceled] = useState<{ until: string | null } | null>(null)
-  const [trialConfirm] = useState(trialCancelConfirmRequested)
+  const [trialResult, setTrialResult] = useState<{ owner: Confirmation; until: string | null } | null>(null)
+  const trialCanceled = trialResult?.owner === session ? trialResult : null
+  const [reminderOwner] = useState(() => trialCancelConfirmRequested(auth) ? session : null)
+  const trialConfirm = reminderOwner === session
   useEffect(() => { clearTrialCancelConfirmRequest() }, [])
 
   const { isSessionCurrent } = auth
@@ -134,7 +139,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     setLoading(true)
     setMsg(null)
     setMandate(null)
-    setCancelOpen(false)
+    setCancelOwner(null)
     void load()
   }, [load, userId])
 
@@ -296,16 +301,29 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const cancelFailed = () => L('Não consegui abrir o cancelamento agora.', 'Could not open the cancellation right now.', 'No pude abrir la cancelación ahora.')
   const renewalCanceled = () => L('Renovação cancelada. Seu acesso continua até a data já paga.', 'Renewal canceled. Your access continues until the date you already paid for.', 'Renovación cancelada. Tu acceso continúa hasta la fecha ya pagada.')
 
-  const cancelForReal = async () => {
+  const runCancellation = async (origin: Confirmation, action: (owner: Confirmation) => Promise<void>) => {
+    if (busy || canceling.current === origin || !origin.isCurrent()) return
+    canceling.current = origin
+    setPendingCancel(origin)
+    try {
+      await action(origin)
+    } finally {
+      if (canceling.current === origin) canceling.current = null
+      if (origin.isCurrent()) setPendingCancel(null)
+    }
+  }
+
+  const cancelForReal = async (origin: Confirmation) => {
     trackEvent('membership_cta_clicked', { surface: 'subscription', action: 'cancel', rail })
-    setBusy(true)
-    const result: { ok: boolean; canceled?: boolean } = rail === 'native' ? await manageNativeSubscription() : await manageSubscription(auth.provider)
-    setBusy(false)
+    const result: { ok: boolean; canceled?: boolean } = rail === 'native'
+      ? await manageNativeSubscription(origin.isCurrent)
+      : await manageSubscription(auth.provider, origin)
+    if (!origin.isCurrent()) return
     if (!result.ok) {
       setMsg(cancelFailed())
       return
     }
-    setCancelOpen(false)
+    setCancelOwner(null)
     // Only a cancel the server made (`canceled`) is called one. On the website Stripe's portal only
     // opens: nothing ends until the member confirms it there. The apps cancel it in place (stripe-cancel).
     setMsg(rail === 'native'
@@ -314,13 +332,13 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
         ? renewalCanceled()
         : L('Abrimos o portal da assinatura. Conclua o cancelamento por lá.', 'We opened the subscription portal. Finish the cancellation there.', 'Abrimos el portal de la suscripción. Completa la cancelación allí.'))
     await auth.refreshProfile()
-    await load()
+    if (origin.isCurrent()) await load(origin)
   }
 
   // The trial's one cancel: no alternatives step. The server removes the subscription with its
   // pending first charge and answers `trial`; the access runs to `accessUntil`. A trial that
   // converted meanwhile was paused like any card plan, and the page says so.
-  const cancelTrial = async () => {
+  const cancelTrial = async (origin: Confirmation) => {
     // An existing Asaas trial can be canceled in place even without store billing. Never open a
     // web portal based on the profile's provider as a fallback inside the app.
     const provider = trial.status?.provider === 'asaas' ? 'asaas' : webBilling ? auth.provider : null
@@ -328,22 +346,21 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
       setMsg(cancelFailed())
       return
     }
-    setBusy(true)
-    const result = await manageSubscription(provider)
-    setBusy(false)
+    const result = await manageSubscription(provider, origin)
+    if (!origin.isCurrent()) return
     if (!result.ok) {
       setMsg(cancelFailed())
       return
     }
     if (result.trial) {
-      setTrialCanceled({ until: result.accessUntil ?? trial.status?.accessUntil ?? null })
+      setTrialResult({ owner: origin, until: result.accessUntil ?? trial.status?.accessUntil ?? null })
       trackTrialCanceled(trial.status, trialConfirm ? 'trial_reminder' : 'subscription', trial.now)
     } else {
       setMsg(renewalCanceled())
     }
     await auth.refreshProfile()
-    if (userId) await refreshMemberTrialStatus(userId)
-    await load()
+    if (origin.isCurrent() && userId) await refreshMemberTrialStatus(userId, isSessionCurrent)
+    if (origin.isCurrent()) await load(origin)
   }
 
   if (!auth.isRegistered) {
@@ -396,7 +413,8 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
           webBilling={webBilling}
           busy={busy}
           startConfirm={trialConfirm}
-          onCancel={cancelTrial}
+          session={session}
+          onCancel={owner => void runCancellation(owner, cancelTrial)}
         />
       )}
       <section className="subscription-card">
@@ -534,7 +552,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
       {showCancel && (
         <footer className="subscription-foot">
           {!cancelOpen ? (
-            <button type="button" className="link-btn subscription-cancel-link" onClick={() => { setCancelOpen(true); trackEvent('membership_cta_clicked', { surface: 'subscription', action: 'cancel_opened' }) }}>
+            <button type="button" className="link-btn subscription-cancel-link" onClick={() => { setCancelOwner(session); trackEvent('membership_cta_clicked', { surface: 'subscription', action: 'cancel_opened' }) }}>
               {L('Cancelar assinatura', 'Cancel subscription', 'Cancelar suscripción')}
             </button>
           ) : (
@@ -571,10 +589,10 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
                 </div>
               )}
               <div className="subscription-cancel-final">
-                <button type="button" className="link-btn subscription-cancel-confirm" disabled={busy} onClick={cancelForReal}>
+                <button type="button" className="link-btn subscription-cancel-confirm" disabled={busy} onClick={() => void runCancellation(cancelOwner, cancelForReal)}>
                   {busy ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Cancelar mesmo assim', 'Cancel anyway', 'Cancelar de todos modos')}
                 </button>
-                <button type="button" className="link-btn" onClick={() => setCancelOpen(false)}>
+                <button type="button" className="link-btn" onClick={() => setCancelOwner(null)}>
                   {L('voltar', 'back', 'volver')}
                 </button>
               </div>

@@ -340,11 +340,12 @@ export async function syncNativePurchases(userId?: string | null): Promise<{ ok:
   return registerNativeStoreAccount()
 }
 
-export async function manageNativeSubscription(): Promise<{ ok: boolean; error?: string }> {
+export async function manageNativeSubscription(isCurrent?: () => boolean): Promise<{ ok: boolean; error?: string }> {
   const ready = await ensureNativeStore()
   if (!ready.ok) return ready
   const platform = await purchasePlatform()
   const { store } = await getPurchaseModule()
+  if (isCurrent && !isCurrent()) return { ok: false, error: 'session-unavailable' }
   const error = await store.manageSubscriptions(platform ?? undefined)
   return error ? { ok: false, error: error.message ?? error.code?.toString() ?? 'manage-failed' } : { ok: true }
 }

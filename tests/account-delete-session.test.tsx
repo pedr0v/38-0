@@ -28,12 +28,15 @@ vi.mock('../src/pushNotifications', async (importOriginal) => ({
 vi.mock('../src/nativeBilling', () => ({
   NATIVE_PURCHASE_SYNCED: 'native-purchase-synced',
   nativeBillingConfigured: () => false,
+  nativePatronBillingConfigured: () => false,
   setNativeStoreUserId: vi.fn(),
   syncNativePurchases: vi.fn(async () => {}),
 }))
 
 import { AuthProvider } from '../src/auth'
-import { useAuth } from '../src/authContext'
+import { AuthCtx, useAuth } from '../src/authContext'
+import { Subscription } from '../src/screens/Subscription'
+import { setLang } from '../src/i18n'
 import { manageSubscription } from '../src/billing'
 import { scheduleDowngrade } from '../src/membershipManage'
 import { setConfirmHost } from '../src/confirm'
@@ -440,4 +443,33 @@ it('finishes local cleanup when signOut broadcasts the expected sign-out', async
   })
   expect(await remove()).toBe('ok')
   expect(localStorage.getItem('38-0:pending-influencer-code:v1')).toBeNull()
+})
+
+function SubscriptionWithProfile() {
+  const auth = useAuth()
+  return <AuthCtx.Provider value={{ ...auth, paid: true, provider: 'asaas' }}>
+    <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} onCheckoutPlan={() => {}} />
+  </AuthCtx.Provider>
+}
+
+it.each(['A → B → A', 'token refresh'])('checks the subscription confirmation during %s', async change => {
+  setLang('pt')
+  render(<AuthProvider><SubscriptionWithProfile /></AuthProvider>)
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
+  const confirm = screen.getByRole('button', { name: 'Cancelar mesmo assim' })
+  await act(async () => {
+    if (change === 'A → B → A') authChanged?.('SIGNED_IN', session('user-b'))
+    stored = { ...session('user-a'), access_token: 'renewed' }
+    authChanged?.(change === 'token refresh' ? 'TOKEN_REFRESHED' : 'SIGNED_IN', stored)
+    confirm.click()
+  })
+  if (change === 'A → B → A') {
+    await screen.findByRole('button', { name: 'Cancelar assinatura' })
+    expect(invoke).not.toHaveBeenCalled()
+  } else {
+    await screen.findByText(/^Renovação cancelada/)
+    expect(invoke).toHaveBeenCalledExactlyOnceWith('asaas-cancel', {
+      body: {}, headers: { Authorization: 'Bearer renewed' },
+    })
+  }
 })

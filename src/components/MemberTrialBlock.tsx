@@ -2,6 +2,7 @@
 // cancel, and its line on the plan card of the account drawer. The words and the rules live in
 // src/memberTrialStatus.ts; the store gate (`webBilling`) comes from the pinned screen that shows them.
 import { useEffect, useRef, useState } from 'react'
+import type { Confirmation } from '../confirmedRequest'
 import { L } from '../i18n'
 import {
   trialCancelLabels,
@@ -22,15 +23,17 @@ interface BlockProps {
   busy: boolean
   /** Opens with the confirm already shown (the "Cancelar teste" of the notice before the first charge). */
   startConfirm?: boolean
-  onCancel: () => void
+  session: Confirmation
+  onCancel: (owner: Confirmation) => void
 }
 
 /**
  * One tap and a confirm in the same block: no second screen and no retention alternatives, since
  * the promise was "cancel with one tap", but a stray tap alone never cancels.
  */
-export function MemberTrialBlock({ status, canceled, webBilling, busy, startConfirm = false, onCancel }: BlockProps) {
-  const [confirm, setConfirm] = useState(startConfirm)
+export function MemberTrialBlock({ status, canceled, webBilling, busy, startConfirm = false, session, onCancel }: BlockProps) {
+  const [owner, setOwner] = useState(startConfirm ? session : null)
+  const confirm = owner === session
   const openButton = useRef<HTMLButtonElement>(null)
   const question = useRef<HTMLParagraphElement>(null)
   const wasOpen = useRef(false)
@@ -53,17 +56,17 @@ export function MemberTrialBlock({ status, canceled, webBilling, busy, startConf
     <h2 id="subscription-trial-title">{trialRunningTitle(status)}</h2>
     <p className="subscription-trial-text">{trialRunningText(status, webBilling)}</p>
     {!confirm ? (
-      <button ref={openButton} type="button" className="btn ghost subscription-trial-cancel" onClick={() => setConfirm(true)}>
+      <button ref={openButton} type="button" className="btn ghost subscription-trial-cancel" onClick={() => setOwner(session)}>
         {labels.open}
       </button>
     ) : (
       <div className="subscription-trial-confirm" role="group" aria-labelledby="subscription-trial-question">
         <p id="subscription-trial-question" ref={question} tabIndex={-1}>{labels.question}</p>
         <div className="subscription-trial-answers">
-          <button type="button" className="btn red subscription-trial-yes" disabled={busy} onClick={onCancel}>
+          <button type="button" className="btn red subscription-trial-yes" disabled={busy} onClick={() => onCancel(owner)}>
             {busy ? labels.busy : labels.confirm}
           </button>
-          <button type="button" className="btn ghost" disabled={busy} onClick={() => setConfirm(false)}>{labels.back}</button>
+          <button type="button" className="btn ghost" disabled={busy} onClick={() => setOwner(null)}>{labels.back}</button>
         </div>
       </div>
     )}

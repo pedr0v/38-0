@@ -21,12 +21,17 @@ export function useConfirmedAction(userId: string | null, enabled = true) {
     }
   }, [owner])
 
+  const origin = useMemo<Confirmation>(() => ({
+    userId: owner.userId,
+    isCurrent: () => active.current === owner && owner.enabled && (owner.isSessionCurrent?.() ?? true),
+  }), [owner])
+
   const ask = useCallback(async (
     button: HTMLElement,
     request: ConfirmRequest,
     action: (origin: Confirmation) => Promise<void>,
   ) => {
-    const isCurrent = () => active.current === owner && owner.enabled && (owner.isSessionCurrent?.() ?? true)
+    const { isCurrent } = origin
     if (running.current || !isCurrent()) return
     const question = new AbortController()
     running.current = question
@@ -38,7 +43,7 @@ export function useConfirmedAction(userId: string | null, enabled = true) {
       if (!yes || question.signal.aborted || !isCurrent()) return
       setPending({ owner, surface: request.surface })
       try {
-        await action({ userId: owner.userId, isCurrent })
+        await action(origin)
       } finally {
         if (isCurrent()) {
           setPending(null)
@@ -48,6 +53,6 @@ export function useConfirmedAction(userId: string | null, enabled = true) {
     } finally {
       if (running.current === question) running.current = null
     }
-  }, [owner, returnLostFocus])
-  return { ask, pending: pending?.owner === owner ? pending : null }
+  }, [origin, owner, returnLostFocus])
+  return { ask, origin, pending: pending?.owner === owner ? pending : null }
 }

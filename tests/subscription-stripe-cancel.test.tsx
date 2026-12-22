@@ -12,7 +12,7 @@
 // keeps the portal.
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import * as sharedBilling from '../supabase/functions/_shared/billing'
 import * as stripeRenewal from '../supabase/functions/_shared/stripeRenewal'
@@ -61,12 +61,13 @@ vi.mock('../src/nativeBilling', () => ({
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
   getSupabase: async () => ({
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'member-1' } } } }) },
+    auth: { getSession: async () => ({ data: { session: { user: { id: 'member-1' }, access_token: 'member-1' } } }) },
     functions: { invoke: server.invoke },
     rpc: server.rpc,
   }),
 }))
 
+const headers = { Authorization: 'Bearer member-1' }
 const PORTAL_URL = 'https://billing.stripe.com/p/session/test_member1'
 /** The end of the period Stripe already charged: renews_at. */
 const PERIOD_END = '2026-12-04T03:00:00.000Z'
@@ -316,7 +317,7 @@ describe('cancelling a Stripe card renewal inside the apps', () => {
 
     await cancelAnyway(container)
     expect((await screen.findByRole('status')).textContent).toBe(RENEWAL_CANCELED)
-    expect(server.invoke.mock.calls).toEqual([['stripe-cancel', { body: {} }]])
+    expect(server.invoke.mock.calls).toEqual([['stripe-cancel', { headers, body: {} }]])
     expect(server.subscriptions).toEqual([{ id: 'sub_member1', customer: 'cus_member1', status: 'active', cancel_at_period_end: true }])
     expect(server.profile.stripe_canceled).toBe(true)
     // No portal session, and nothing opened outside the app.
@@ -418,7 +419,7 @@ describe('cancelling a Stripe card renewal on the website', () => {
 
     await cancelAnyway(container)
     await waitFor(() => expect(page.href).toBe(PORTAL_URL))
-    expect(server.invoke.mock.calls).toEqual([['create-portal', { body: { origin: 'https://38zero.com.br' } }]])
+    expect(server.invoke.mock.calls).toEqual([['create-portal', { headers, body: { origin: 'https://38zero.com.br' } }]])
     expect(server.sessions).toEqual([{ customer: 'cus_member1', return_url: 'https://38zero.com.br/?account=1' }])
     expect((await screen.findByRole('status')).textContent).toBe(PORTAL_OPENED)
     // Nothing ends until the member confirms it in the portal.
@@ -439,7 +440,7 @@ describe('cancelling a Stripe card renewal on the website', () => {
     await cancelAnyway(container)
 
     await waitFor(() => expect(page.href).toBe(PORTAL_URL))
-    expect(server.invoke.mock.calls).toEqual([['create-portal', { body: { origin } }]])
+    expect(server.invoke.mock.calls).toEqual([['create-portal', { headers, body: { origin } }]])
     expect(server.sessions).toEqual([{ customer: 'cus_member1', return_url: `${origin}/?account=1` }])
   })
 
@@ -472,8 +473,24 @@ describe('cancelling an Asaas card renewal on Minha assinatura', () => {
 
     await cancelAnyway(container)
     expect(await screen.findByText(RENEWAL_CANCELED)).toBeTruthy()
-    expect(server.invoke.mock.calls).toEqual([['asaas-cancel', { body: {} }]])
+    expect(server.invoke.mock.calls).toEqual([['asaas-cancel', { headers, body: {} }]])
     expect(page.href).toBe(PAGES[platform])
     expect(await screen.findByText(/^Vence em /)).toBeTruthy()
   })
+})
+
+it('ignores a portal link that arrives after the session changes', async () => {
+  const page = on('web')
+  const reply = Promise.withResolvers<unknown>()
+  server.invoke.mockReturnValueOnce(reply.promise)
+  let current = true
+  const refreshProfile = vi.fn(async () => true)
+  const { container } = renderPage({ isSessionCurrent: () => current, refreshProfile })
+  await cancelAnyway(container)
+  await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+  current = false
+  await act(async () => { reply.resolve({ data: { url: PORTAL_URL }, error: null }) })
+  expect(page.href).toBe(PAGES.web)
+  expect(refreshProfile).not.toHaveBeenCalled()
+  expect(screen.queryByRole('status')).toBeNull()
 })

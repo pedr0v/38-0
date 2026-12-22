@@ -12,6 +12,8 @@ import { Subscription } from '../src/screens/Subscription'
 import { setLang, type Lang } from '../src/i18n'
 import type { SubscriptionRail, SubscriptionStatus } from '../src/membershipTiers'
 
+const confirmation = { userId: 'user-1', isCurrent: expect.any(Function) }
+
 const manageMocks = vi.hoisted(() => ({
   status: null as SubscriptionStatus | null,
   fetchSubscriptionStatus: vi.fn(),
@@ -366,7 +368,7 @@ describe('cancel is always the last door', () => {
     expect(screen.queryByRole('button', { name: /Pausar por 30 dias/ })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar mesmo assim' }))
-    await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith('asaas'))
+    await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith('asaas', confirmation))
     expect(await screen.findByText(/Seu acesso continua até a data já paga/)).toBeTruthy()
   })
 
@@ -376,7 +378,7 @@ describe('cancel is always the last door', () => {
 
     fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar mesmo assim' }))
-    await waitFor(() => expect(nativeMocks.manageNativeSubscription).toHaveBeenCalledOnce())
+    await waitFor(() => expect(nativeMocks.manageNativeSubscription).toHaveBeenCalledExactlyOnceWith(expect.any(Function)))
     expect(billingMocks.manageSubscription).not.toHaveBeenCalled()
   })
 
@@ -504,7 +506,7 @@ describe('the store builds never point at PIX or at the website lifetime price',
       expect(onBenefits).not.toHaveBeenCalled()
 
       fireEvent.click(screen.getByRole('button', { name: 'Cancelar mesmo assim' }))
-      await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith(provider))
+      await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith(provider, confirmation))
       expect(await screen.findByText(/Seu acesso continua até a data já paga/)).toBeTruthy()
     })
 
@@ -617,7 +619,7 @@ describe('the store builds leave the move back to Membro to the website', () => 
 
       // Cancelling the renewal still works, and says nothing about PIX either.
       fireEvent.click(screen.getByRole('button', { name: 'Cancelar mesmo assim' }))
-      await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith(provider))
+      await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith(provider, confirmation))
       expect((await screen.findByRole('status')).textContent).toBe('Renovação cancelada. Seu acesso continua até a data já paga.')
       expect(container.querySelector('.subscription-mandate')).toBeNull()
     })
@@ -841,8 +843,8 @@ describe('the step before cancelling only points at alternatives it shows', () =
         expect(container.textContent).not.toContain('Talvez uma destas resolva')
 
         fireEvent.click(screen.getByRole('button', { name: 'Cancelar mesmo assim' }))
-        if (rail === 'native') await waitFor(() => expect(nativeMocks.manageNativeSubscription).toHaveBeenCalledOnce())
-        else await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith(provider))
+        if (rail === 'native') await waitFor(() => expect(nativeMocks.manageNativeSubscription).toHaveBeenCalledExactlyOnceWith(expect.any(Function)))
+        else await waitFor(() => expect(billingMocks.manageSubscription).toHaveBeenCalledWith(provider, confirmation))
       },
     )
 

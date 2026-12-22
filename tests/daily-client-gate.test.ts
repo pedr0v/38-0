@@ -5,11 +5,13 @@ vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn() }))
 
 import { CLIENT_BUILD_ID } from '../src/clientBuild'
 import { checkDailyClientCurrent } from '../src/dailyClientGate'
+import { multiplayerRolloutFingerprintCompatible } from '../src/engine/engineCompatibility'
 import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 import { ENGINE_VERSION, PREVIOUS_ENGINE_VERSION } from '../src/engine/engineVersion'
-import { activeEngineVersion } from '../src/engineSchedule'
+import { activeEngineVersion, engineVersionStartsAtMs, resetEngineScheduleForTests } from '../src/engineSchedule'
 import { noteServerEngine, resetEngineSkew, serverEngineIdentity } from '../src/engineSkew'
 import { getSupabase } from '../src/lib/supabase'
+import { dailyCompatibleFingerprint } from '../supabase/functions/_shared/dailyCompatibleFingerprints'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
 
@@ -64,23 +66,13 @@ describe('Daily client compatibility preflight', () => {
     expect(home).not.toContain('client_build_id')
   })
 
-  it('uses a recorded identity without invoking client_probe', async () => {
+  it('asks the Daily server before every start, whatever the session already heard', async () => {
+    const client = probeClient(currentIdentity())
+    mockedGetSupabase.mockResolvedValue(client as never)
     noteServerEngine(ENGINE_VERSION, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
 
     await expect(checkDailyClientCurrent()).resolves.toEqual({ status: 'current' })
-
-    expect(mockedGetSupabase).not.toHaveBeenCalled()
-  })
-
-  it('invokes client_probe once when the session has no identity', async () => {
-    const client = probeClient(currentIdentity())
-    mockedGetSupabase.mockResolvedValue(client as never)
-
-    await expect(checkDailyClientCurrent()).resolves.toEqual({ status: 'current' })
-    await expect(checkDailyClientCurrent()).resolves.toEqual({ status: 'current' })
-
-    expect(client.functions.invoke).toHaveBeenCalledOnce()
-    expect(client.functions.invoke).toHaveBeenCalledWith('daily-challenge-submit', {
+    expect(client.functions.invoke).toHaveBeenCalledExactlyOnceWith('daily-challenge-submit', {
       body: {
         action: 'client_probe',
         clientBuildId: CLIENT_BUILD_ID,
@@ -88,29 +80,65 @@ describe('Daily client compatibility preflight', () => {
         engineVersion: activeEngineVersion(),
         engineFingerprint: ENGINE_FINGERPRINT,
       },
+      timeout: 5_000,
     })
-    expect(serverEngineIdentity()).toEqual({
-      version: ENGINE_VERSION,
-      fingerprint: ENGINE_FINGERPRINT,
-      clientBuildId: CLIENT_BUILD_ID,
-      // daily-challenge-submit publishes no accepted list.
-      acceptedClientBuildIds: null,
-    })
+
+    // The server changed engine while the app stayed open.
+    client.functions.invoke.mockResolvedValue({ data: currentIdentity({ engineFingerprint: 'b'.repeat(64) }), error: null })
+    await expect(checkDailyClientCurrent()).resolves.toMatchObject({ status: 'stale', mismatches: ['engine-fingerprint'] })
   })
 
-  it('reports a stale frontend build from the recorded identity', async () => {
-    noteServerEngine(ENGINE_VERSION, ENGINE_FINGERPRINT, '2026-08-08.older')
+  it('stops an older build that the rooms still take and the Daily does not', async () => {
+    // The build of 25/11. Its app asks for the Weekend card when it opens.
+    const olderFingerprint = 'ec7bf5dba25d29743472b8ecff2e575e19cd72c4455e04e20f8dce69e2c540cb'
+    expect(multiplayerRolloutFingerprintCompatible(olderFingerprint)).toBe(true)
+    expect(dailyCompatibleFingerprint(olderFingerprint)).toBe(false)
+
+    vi.resetModules()
+    vi.doMock('../src/engine/engineFingerprint.generated', () => ({ ENGINE_FINGERPRINT: olderFingerprint }))
+    try {
+      // Each function's own rule: the rooms repeat a fingerprint they take, the Daily names its own.
+      const invoke = vi.fn(async (name: string, { body }: { body: { engineFingerprint: string } }) => ({
+        data: currentIdentity({ engineFingerprint: name === 'multiplayer-room' ? body.engineFingerprint : ENGINE_FINGERPRINT }),
+        error: null,
+      }))
+      const { getSupabase: getOlderSupabase } = await import('../src/lib/supabase')
+      vi.mocked(getOlderSupabase).mockResolvedValue({ functions: { invoke } } as never)
+      const { multiplayerRequest } = await import('../src/multiplayerClient')
+      const older = await import('../src/engineSkew')
+      const gate = await import('../src/dailyClientGate')
+
+      await multiplayerRequest('weekend_status')
+      expect(older.serverEngineIdentity().fingerprint).toBe(olderFingerprint)
+
+      await expect(gate.checkDailyClientCurrent()).resolves.toMatchObject({
+        status: 'stale',
+        mismatches: ['engine-fingerprint'],
+        serverEngineFingerprint: ENGINE_FINGERPRINT,
+      })
+      // The rooms still take this build: the refusal of the Daily does not close them.
+      expect(older.engineSkew()).toBeNull()
+    } finally {
+      vi.doUnmock('../src/engine/engineFingerprint.generated')
+      vi.resetModules()
+    }
+  })
+
+  it('reports a stale frontend build', async () => {
+    mockedGetSupabase.mockResolvedValue(probeClient(currentIdentity({ clientBuildId: '2026-08-08.older' })) as never)
 
     await expect(checkDailyClientCurrent()).resolves.toMatchObject({
       status: 'stale',
       mismatches: ['client-build'],
       serverClientBuildId: '2026-08-08.older',
     })
-    expect(mockedGetSupabase).not.toHaveBeenCalled()
   })
 
   it('reports engine version and content mismatches independently', async () => {
-    noteServerEngine(ENGINE_VERSION + 1, 'a'.repeat(64), CLIENT_BUILD_ID)
+    mockedGetSupabase.mockResolvedValue(probeClient(currentIdentity({
+      engineVersion: ENGINE_VERSION + 1,
+      engineFingerprint: 'a'.repeat(64),
+    })) as never)
 
     await expect(checkDailyClientCurrent()).resolves.toMatchObject({
       status: 'stale',
@@ -119,26 +147,26 @@ describe('Daily client compatibility preflight', () => {
   })
 
   it('takes the version live on the server, either of the two this build plays', async () => {
+    const answer = (engineVersion: number) => mockedGetSupabase.mockResolvedValue(probeClient(currentIdentity({ engineVersion })) as never)
     // The eve of engine v8: the functions play the previous version and this build plays it too.
-    noteServerEngine(PREVIOUS_ENGINE_VERSION, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
+    answer(PREVIOUS_ENGINE_VERSION)
     await expect(checkDailyClientCurrent()).resolves.toEqual({ status: 'current' })
-    resetEngineSkew()
-    noteServerEngine(ENGINE_VERSION, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
+    answer(ENGINE_VERSION)
     await expect(checkDailyClientCurrent()).resolves.toEqual({ status: 'current' })
     // A version this build does not play is a stale client (or a server mid-rollback).
-    resetEngineSkew()
-    noteServerEngine(PREVIOUS_ENGINE_VERSION - 1, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
+    answer(PREVIOUS_ENGINE_VERSION - 1)
     await expect(checkDailyClientCurrent()).resolves.toMatchObject({ status: 'stale', mismatches: ['engine-version'] })
   })
 
-  it('does not probe over a partial recorded identity', async () => {
-    noteServerEngine(ENGINE_VERSION, null, null)
-
-    await expect(checkDailyClientCurrent()).resolves.toEqual({
-      status: 'unavailable',
-      error: 'invalid-client-identity',
-    })
-    expect(mockedGetSupabase).not.toHaveBeenCalled()
+  it('takes the start of the next engine version from the answer', async () => {
+    const startsAt = '2027-01-15T03:00:00.000Z'
+    mockedGetSupabase.mockResolvedValue(probeClient(currentIdentity({ engineSchedule: { version: ENGINE_VERSION, startsAt } })) as never)
+    try {
+      await checkDailyClientCurrent()
+      expect(engineVersionStartsAtMs()).toBe(Date.parse(startsAt))
+    } finally {
+      resetEngineScheduleForTests()
+    }
   })
 
   it('keeps identity failure errors stable', async () => {

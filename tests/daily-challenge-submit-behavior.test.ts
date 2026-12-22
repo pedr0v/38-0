@@ -536,12 +536,11 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the engine fingerprint 
       const { noteServerEngine } = await import('../src/engineSkew')
       const note = (step: Step) => noteServerEngine(step.body.engineVersion, step.body.engineFingerprint, step.body.clientBuildId, undefined, step.body.engineSchedule)
       expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
-      expect(invoke).toHaveBeenCalledOnce()
       for (const step of [accepted, refused]) {
         note(step)
         expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
       }
-      note(other)
+      invoke.mockResolvedValue({ data: other.body, error: null })
       expect(await checkDailyClientCurrent()).toMatchObject({ status: 'stale', mismatches: ['engine-fingerprint'] })
     } finally {
       vi.doUnmock('../src/engine/engineFingerprint.generated')

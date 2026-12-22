@@ -288,6 +288,8 @@ describe('ci-changes: this repository', () => {
     expect(jobs.changes).not.toMatch(/^ {4}(?:if|needs):/m)
     expect(jobs.changes).toContain('fetch-depth: 2')
     expect(jobs.changes).toContain('node scripts/ci-changes.mjs')
+    // db:verify looks for the pull request a contract marker cites in the history of the base.
+    expect(jobs.db).toContain('fetch-depth: 0')
     for (const job of JOBS) expect(jobs.changes).toContain(`      ${job}: \${{ steps.decide.outputs.${job} }}`)
     for (const job of ['functions', 'db']) {
       expect(jobs[job]).toContain(`    name: ${job}\n    needs: changes\n    if: needs.changes.outputs.${job} == 'true'\n`)

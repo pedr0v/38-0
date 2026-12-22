@@ -39,6 +39,12 @@ Issues, pull requests, commits, reviews and replies are written in English.
    `format('comment on table %I is %L', t, 'rows of ' || t)`. An object whose
    name is known only when the migration runs does not count as created by it,
    so give a scratch table a literal name.
+   The check also refuses a marker whose `unused-since=` pull request is not
+   merged in the `main` the change starts from: one that does not exist, one
+   still open, or the change itself. It reads this from the git history, so in a
+   shallow clone, or for a pull request of another repository, it prints a
+   warning and does not fail. Whether that pull request reached production, and
+   whether it is the one that stopped using the object, stays with the review.
    A function dropped or renamed and then created again under its old name with
    the same argument types and names, later in the same migration, keeps its
    callers working and is not a contraction, as long as it keeps every default

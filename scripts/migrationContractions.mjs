@@ -616,6 +616,13 @@ function hidesAction(text) {
 
 const MARKER_LINE = /^--\s*contract:(.*)$/i
 const PULL_REQUEST = /^(?:#\d+|https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+)$/
+const OWN_PULL_REQUEST = /^(?:#|https:\/\/github\.com\/pedr0v\/38-0\/pull\/)(\d+)$/i
+
+// The number an unused-since= cites, or null for a pull request of another repository.
+function citedPullRequest(unusedSince) {
+  const match = OWN_PULL_REQUEST.exec(unusedSince)
+  return match ? Number(match[1]) : null
+}
 
 // The `-- contract:` lines of a migration: [{ line, expand, unusedSince, problem }]. Only a line
 // comment of its own at the top level counts, not one inside a string, a body or a block comment.
@@ -659,24 +666,62 @@ const versionNumber = (name) => {
   return version === null ? null : BigInt(version)
 }
 
-// The migrations this change adds, or null when git cannot tell. The base is what the change goes
-// onto: the first parent of a pull request's merge commit (CI checks it out two commits deep) or of
-// a push to main, and the merge base with origin/main on a branch. The working tree counts, new
-// untracked files too. git(args) runs git and returns { status, stdout }.
-export function addedMigrations(git, env = {}) {
-  const output = (args) => {
-    const result = git(args)
-    return result.status === 0 ? result.stdout.trim() : null
-  }
+// Runs git and returns its output, or null when it fails. git(args) returns { status, stdout }.
+const gitOutput = (git) => (args) => {
+  const result = git(args)
+  return result.status === 0 ? result.stdout.trim() : null
+}
+
+// The commit this change goes onto, or null when git cannot tell: the first parent of a pull request's
+// merge commit (what CI checks out) or of a push to main, and the merge base with origin/main anywhere
+// else, where the first parent of a merge is the branch itself.
+function changeBase(output, env) {
   const parents = output(['rev-list', '--parents', '-n', '1', 'HEAD'])?.split(/\s+/) ?? []
-  let base = null
-  if (parents.length > 2 || env.GITHUB_EVENT_NAME === 'push') base = parents[1] ?? null
-  else base = output(['merge-base', 'HEAD', 'origin/main'])
+  if (env.GITHUB_EVENT_NAME === 'push') return parents[1] ?? null
+  if (env.GITHUB_EVENT_NAME === 'pull_request' && parents.length > 2) return parents[1]
+  return output(['merge-base', 'HEAD', 'origin/main'])
+}
+
+// The migrations this change adds to its base, or null when git cannot tell. The working tree counts,
+// new untracked files too.
+export function addedMigrations(git, env = {}) {
+  const output = gitOutput(git)
+  const base = changeBase(output, env)
   if (!base) return null
   const changed = output(['diff', '--name-only', '--no-renames', '--diff-filter=A', base, '--', 'supabase/migrations'])
   const untracked = output(['ls-files', '--others', '--exclude-standard', '--', 'supabase/migrations'])
   if (changed === null || untracked === null) return null
   return new Set(`${changed}\n${untracked}`.split('\n').filter(Boolean).map((path) => path.split('/').pop()))
+}
+
+// The numbers of the pull requests merged before this change, or null when git cannot tell (a shallow
+// clone does not have them all). A pull request reaches main as one commit whose title ends with its
+// number; one in the middle of the title is the pull request it reverts or follows.
+export function mergedPullRequests(git, env = {}) {
+  const output = gitOutput(git)
+  const base = changeBase(output, env)
+  if (!base || output(['rev-parse', '--is-shallow-repository']) !== 'false') return null
+  const titles = output(['log', '--format=%s', base, '--'])
+  if (titles === null) return null
+  return new Set(titles.split('\n').flatMap((title) => /\(#(\d+)\)$/.exec(title.trim())?.slice(1).map(Number) ?? []))
+}
+
+// What the check of unused-since= cannot tell, so it is not refused. merged: see migrationContractionError.
+/**
+ * @param {{ migrations: { name: string, sql: string }[], baseline: Set<string>, merged: Set<number> | null }} input
+ */
+export function unusedSinceWarnings({ migrations, baseline, merged }) {
+  const warnings = merged === null
+    ? ['git cannot tell which pull requests were merged before this change (a shallow clone, or no origin/main), so the unused-since= of a contract marker is not checked. `git fetch --unshallow origin` brings the whole history.']
+    : []
+  for (const { name, sql } of migrations) {
+    if (baseline.has(name)) continue
+    for (const { line, unusedSince, problem } of contractMarkers(sql)) {
+      if (problem || citedPullRequest(unusedSince) !== null) continue
+      warnings.push(`${name}:${line} cites unused-since=${unusedSince}, a pull request of another repository, which this check cannot look up. Check by hand that it was merged and is in production.`)
+    }
+  }
+  return warnings
 }
 
 // One warning per line of a migration outside the baseline with an EXECUTE the check cannot read in full:
@@ -694,12 +739,13 @@ export function migrationExecuteWarnings({ migrations, baseline }) {
 
 // migrations: [{ name, sql }] of supabase/migrations. baseline: the names that predate the rule.
 // added: the names this change adds, or null when that is unknown (an expand migration added in
-// the same change is then not caught).
+// the same change is then not caught). merged: the numbers of the pull requests merged before this
+// change, or null when that is unknown (unused-since= is then not checked).
 // Why db:verify must refuse the migrations, or null.
 /**
- * @param {{ migrations: { name: string, sql: string }[], baseline: Set<string>, added?: Set<string> | null }} input
+ * @param {{ migrations: { name: string, sql: string }[], baseline: Set<string>, added?: Set<string> | null, merged?: Set<number> | null }} input
  */
-export function migrationContractionError({ migrations, baseline, added = null }) {
+export function migrationContractionError({ migrations, baseline, added = null, merged = null }) {
   const names = new Set(migrations.map(({ name }) => name))
   const problems = []
   // The RETURNS clause and the arguments each function has after the migrations read so far, baseline included.
@@ -729,6 +775,10 @@ export function migrationContractionError({ migrations, baseline, added = null }
         problems.push(`${where} cites expand=${marker.expand}, which does not come before ${name}. The expansion ships first.`)
       } else if (added?.has(marker.expand)) {
         problems.push(`${where} cites expand=${marker.expand}, which this same change adds. Ship the expansion and the code that stops using the old object first; contract in a later pull request.`)
+      }
+      const cited = marker.problem ? null : citedPullRequest(marker.unusedSince)
+      if (cited !== null && merged && !merged.has(cited)) {
+        problems.push(`${where} cites unused-since=${marker.unusedSince}, but pull request #${cited} is not merged in the main this change starts from: it does not exist, is not merged yet, or is this very change. Cite the merged pull request that stopped using the old object. If it was merged after this branch started, bring main into the branch.`)
       }
     }
     if (contractions.length > 0 && !markers.some((marker) => !marker.problem)) {

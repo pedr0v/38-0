@@ -4,7 +4,7 @@ import { basename, join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { checkDocker, dockerCheckPlan } from './dockerAvailability.mjs'
 import { replayMigrations } from './migrationReplay.mjs'
-import { addedMigrations, migrationContractionError, migrationExecuteWarnings } from './migrationContractions.mjs'
+import { addedMigrations, mergedPullRequests, migrationContractionError, migrationExecuteWarnings, unusedSinceWarnings } from './migrationContractions.mjs'
 import { migrationVersionError } from './migrationVersions.mjs'
 import { nameFilterParityCases } from './nameFilterParity.mjs'
 import { nameFilterParitySql } from './nameFilterSql.mjs'
@@ -413,18 +413,21 @@ function checkPixMemberToPatron(dbPort) {
 
 // A contraction must keep the code a rollback brings back working (migrationContractions.mjs). It
 // needs no database, so it runs before Docker and also where Docker is missing.
-const added = addedMigrations((gitArgs) => runCommand('git', gitArgs, { timeout: 10_000 }), process.env)
+const git = (gitArgs) => runCommand('git', gitArgs, { timeout: 10_000 })
+const added = addedMigrations(git, process.env)
 if (added === null) {
   console.warn('git cannot tell which migrations this change adds: an expand migration added together with its contraction is not caught.')
 }
+const merged = mergedPullRequests(git, process.env)
+if (merged) console.log(`Contract markers: unused-since= is checked against the pull requests merged before this change (${merged.size}).`)
 const contractionInput = {
   migrations: readdirSync(migrationsDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.sql'))
     .map((entry) => ({ name: entry.name, sql: readFileSync(resolve(migrationsDir, entry.name), 'utf8') })),
   baseline: new Set(JSON.parse(readFileSync(contractionBaselinePath, 'utf8'))),
 }
-for (const warning of migrationExecuteWarnings(contractionInput)) console.warn(`Warning: ${warning}`)
-const contractionError = migrationContractionError({ ...contractionInput, added })
+for (const warning of [...unusedSinceWarnings({ ...contractionInput, merged }), ...migrationExecuteWarnings(contractionInput)]) console.warn(`Warning: ${warning}`)
+const contractionError = migrationContractionError({ ...contractionInput, added, merged })
 if (contractionError) {
   console.error(contractionError)
   process.exit(1)

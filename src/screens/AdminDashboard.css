@@ -288,8 +288,6 @@
   width: fit-content;
   margin: 5px 0 0;
 }
-/* The badge stays yellow in the dark theme, where the ink turns pale. */
-:root[data-theme='dark'] :is(.admin-reports-table, .admin-bans) .member-badge:not(.is-patron) { color: #221c13; }
 .admin-report-actions {
   display: flex;
   flex-direction: column;

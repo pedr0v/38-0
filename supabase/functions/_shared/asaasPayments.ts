@@ -33,7 +33,7 @@ import { factTimestamp, runInBackground } from './posthog.ts'
 import { PROMO_REPEAT, promoRepeatPayment } from './promoOnce.ts'
 import { recordReferralPayment } from './referralBilling.ts'
 import { replaceStripeRail } from './stripeMemberRail.ts'
-import { errorMessage } from './errorLabel.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
 
 export type AsaasPayment = Record<string, unknown>
 export const ASAAS_PAID_STATUSES = new Set(['CONFIRMED', 'RECEIVED', 'RECEIVED_IN_CASH'])
@@ -187,22 +187,20 @@ async function asaasReplacedRails(
   return replacedRailsOf(data?.context)
 }
 
-/**
- * The first invoice of a promo card plan opened through the API (`asaasPromoInvoice.ts`) has no
- * hosted checkout, so no checkout event ever closes its attempt: the paid invoice does, here. The
- * attempt is recorded under the subscription's own ID. Never throws.
- */
-async function closePaidInvoiceAttempt(db: BillingDbClient, subscriptionId: string, payment: AsaasPayment): Promise<void> {
-  if (!isPromoInvoiceId(subscriptionId)) return
+async function closePaidCheckoutAttempt(
+  db: BillingDbClient, userId: string, checkoutId: string, payment: AsaasPayment,
+): Promise<void> {
   try {
     const { error } = await db.from('billing_attempts').update({
       status: 'approved',
       provider_status: asaasText(payment.status) ?? 'CONFIRMED',
+      ...(asaasText(payment.checkoutSession) ? { event_type: 'CHECKOUT_PAYMENT_ALIAS' } : {}),
       updated_at: new Date().toISOString(),
-    }).eq('provider', 'asaas').eq('attempt_key', `checkout:${subscriptionId}`).in('status', ['started'])
-    if (error) console.warn('[asaas] paid invoice attempt not closed', error.code ?? 'unknown')
+    }).eq('provider', 'asaas').eq('user_id', userId).eq('checkout_id', checkoutId)
+      .eq('attempt_key', `checkout:${checkoutId}`).eq('status', 'started')
+    if (error) console.warn('[asaas] paid checkout attempt not closed', error.code ?? 'unknown')
   } catch (error) {
-    console.warn('[asaas] paid invoice attempt not closed', errorMessage(error))
+    console.warn('[asaas] paid checkout attempt not closed', errorName(error))
   }
 }
 
@@ -335,7 +333,8 @@ export async function applyAsaasPayment(
 ): Promise<boolean> {
   const paymentId = asaasText(payment.id)
   if (!paymentId || !asaasPaid(payment)) throw new Error('asaas-payment-not-approved')
-  const checkoutId = asaasText(payment.checkoutSession) ?? options.checkoutId
+  const session = asaasText(payment.checkoutSession)
+  const checkoutId = session ?? options.checkoutId
   const subscriptionId = asaasText(payment.subscription)
   const paymentAt = asaasPaymentAt(payment)
   if (options.recovery && !paymentAt) throw new Error('asaas-payment-date-missing')
@@ -415,10 +414,10 @@ export async function applyAsaasPayment(
     p_lifetime: plan.lifetime,
   })
   if (error) throw new Error(error.message ?? 'asaas-payment-grant-failed')
-  // Only after the grant landed, for the first payment of the subscription (a renewal never runs
-  // it), and also on a duplicate event: a step that failed the first time runs again on the next
-  // event of the same payment.
-  if (maybeInitial && subscriptionId) await closePaidInvoiceAttempt(db, subscriptionId, payment)
+  // A repeated delivery can repair a failed audit update without extending access again.
+  // A promotional invoice has no hosted session. Its first payment uses the subscription ID as the checkout key.
+  const paidCheckout = session ?? (maybeInitial && isPromoInvoiceId(subscriptionId) ? subscriptionId : undefined)
+  if (paidCheckout) await closePaidCheckoutAttempt(db, options.userId, paidCheckout, payment)
   if (maybeInitial && (brRenewalPlan(plan.key) || brPlanReplacesRails(plan.key) || startsCardSubscription(plan, subscriptionId))) {
     await afterOfferGrant(db, { userId: options.userId, plan, checkoutId, subscriptionId }, options.railDeps ?? railDepsFromEnv())
   }

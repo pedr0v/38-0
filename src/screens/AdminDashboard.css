@@ -408,6 +408,9 @@ html.app-shell-rail .admin-members-analytics {
   line-height: 1;
 }
 .admin-analytics-stat small { color: var(--admin-ink-muted); }
+/* The analytics panel stays light in the dark theme, whose red is too pale to read on it. */
+.admin-checkout-health .admin-alert { border-color: #9f2a20; color: #9f2a20; }
+.admin-checkout-health .admin-analytics-stat small { color: var(--admin-ink-secondary); }
 .admin-analytics-filters {
   display: flex;
   align-items: end;

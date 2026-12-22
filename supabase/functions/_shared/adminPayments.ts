@@ -43,6 +43,7 @@ function grantAttemptKey(grant: AdminPaymentGrant): string | null {
 function isPaymentRecord(attempt: AdminPaymentAttempt): boolean {
   const id = attempt.attemptKey ?? ''
   const event = attempt.eventType ?? ''
+  if (event === 'CHECKOUT_PAYMENT_ALIAS') return false
   if (/^(subscription|customer|refund|dispute):/.test(id)) return false
   if (event.startsWith('customer.subscription.') || event.startsWith('refund.') || event.startsWith('charge.dispute.')) return false
   if (attempt.provider === 'woovi' && /^(attempt|event):/.test(id)) return false
@@ -128,12 +129,13 @@ export function adminCheckoutAttempts(
   attempts: readonly AdminPaymentAttempt[],
   payments: readonly AdminPaymentAttempt[] = [],
 ): AdminPaymentAttempt[] {
-  const paidCheckouts = new Set(payments.filter((row) => row.checkoutId)
-    .map((row) => key(row.provider, row.checkoutId!)))
+  const checkoutKey = (row: AdminPaymentAttempt) =>
+    JSON.stringify([row.provider, row.userId, row.checkoutId ?? row.attemptKey])
+  const paidCheckouts = new Set(payments.filter((row) => row.userId && row.checkoutId).map(checkoutKey))
   const checkouts = new Map<string, AdminPaymentAttempt>()
   for (const attempt of attempts) {
     if (!/^(checkout|attempt):/.test(attempt.attemptKey ?? '')) continue
-    const identity = key(attempt.provider, attempt.checkoutId ?? attempt.attemptKey!)
+    const identity = checkoutKey(attempt)
     const current = checkouts.get(identity)
     if (!current || Date.parse(attempt.createdAt ?? '') < Date.parse(current.createdAt ?? '')) {
       checkouts.set(identity, { ...attempt, status: current?.status === 'approved' ? 'approved' : attempt.status })
@@ -141,6 +143,6 @@ export function adminCheckoutAttempts(
   }
   return [...checkouts.values()].map((attempt) => ({
     ...attempt,
-    status: attempt.checkoutId && paidCheckouts.has(key(attempt.provider, attempt.checkoutId)) ? 'approved' : attempt.status,
+    status: attempt.checkoutId && paidCheckouts.has(checkoutKey(attempt)) ? 'approved' : attempt.status,
   }))
 }

@@ -63,6 +63,7 @@ function panelReset({ deleted }: { deleted: boolean }) {
     '../_shared/adminMembers.ts': {},
     '../_shared/billingAudit.ts': {},
     '../_shared/adminPayments.ts': {},
+    '../_shared/adminCheckoutHealth.ts': {},
     '../_shared/membership.ts': {},
   }, { ADMIN_EMAIL: actor.email, SUPABASE_URL: 'https://example.test', SUPABASE_SERVICE_ROLE_KEY: 'service' })
   return {

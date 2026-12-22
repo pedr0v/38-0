@@ -149,6 +149,23 @@ begin
   );
   perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
 
+  -- A refund must not turn a closed checkout into a replacement payment.
+  update public.billing_attempts set event_type = 'CHECKOUT_PAYMENT_ALIAS'
+    where user_id = v_card and attempt_key = 'checkout:sess_pix';
+  update public.billing_attempts set status = 'canceled', event_type = 'PAYMENT_REFUNDED'
+    where user_id = v_card and attempt_key = 'payment:pay_pix';
+  select * into v_after from public.growth_weekly_report(2) report where report.week_start = v_week;
+  perform pg_temp.assert_true(
+    v_after.approved_payments - v_before.approved_payments = 3
+      and v_after.approved_brl - v_before.approved_brl = 22,
+    'the weekly report removes exactly the refunded payment'
+  );
+  perform set_config('request.jwt.claims', json_build_object('role', 'authenticated', 'sub', v_card)::text, true);
+  v_status := public.membership_subscription_status();
+  perform pg_temp.assert_true(jsonb_array_length(v_status->'payments') = 2
+    and v_status->'payments'->0->>'plan' = 'card', 'subscription history keeps both card payments after the Pix refund');
+  perform set_config('request.jwt.claims', '{"role":"service_role"}', true);
+
   -- 4. Only the service role reads the view: it holds every account's payments.
   perform pg_temp.assert_true(
     not has_table_privilege('anon', 'public.billing_payments', 'select')

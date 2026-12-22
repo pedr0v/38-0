@@ -142,6 +142,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [userId])
   const identityRef = useRef<string | null>(null)
   const profileGenerationRef = useRef(0)
+  // Auth events can cross two accounts before React commits a single render.
+  const [generation, setGeneration] = useState(0)
+  const isSessionCurrent = useCallback(() =>
+    identityRef.current === userId && profileGenerationRef.current === generation, [userId, generation])
   // profiles.analytics_opt_out of the signed-in account (0172); undefined until a profile read.
   const analyticsOptOutRef = useRef<boolean | undefined>(undefined)
   const analyticsOptOutSyncRef = useRef<Promise<void>>(Promise.resolve())
@@ -188,6 +192,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (identityRef.current === null && nextUserId) claimAnonymousGameProgress(nextUserId)
       identityRef.current = nextUserId
       profileGenerationRef.current += 1
+      setGeneration(profileGenerationRef.current)
       setActiveStorageUser(nextUserId)
       clearProfileState()
     }
@@ -386,7 +391,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         })
     }
     return () => { cancelled = true }
-  }, [userId, syncAnalyticsChoice])
+  }, [userId, generation, syncAnalyticsChoice])
 
   useEffect(() => {
     if (!userId || !nativeBillingConfigured()) return
@@ -579,7 +584,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // sign out, while the question is open: then nothing is deleted. The call carries the token of
   // the session read here, so it cannot pick up a session adopted while it starts. Each refusal has
   // its own code, told to the player by accountDeletionFailure (src/accountDeletion.ts).
-  const deleteAccount = async (account: string | null) => {
+  const deleteAccount = async (account: string | null, stillOpen?: () => boolean) => {
     const supabase = await getSupabase()
     if (!supabase) return { ok: false, error: 'cloud-disabled' }
     if (!account) {
@@ -606,15 +611,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.warn('[auth] delete-account refused: the session is over')
       return { ok: false, error: 'session-ended' }
     }
+    if (!isSessionCurrent() || (stillOpen && !stillOpen())) {
+      console.warn('[auth] delete-account refused: the session changed')
+      return { ok: false, error: 'account-changed', stale: true }
+    }
     const deletion: InvokeAnswer<unknown> = await supabase.functions.invoke('delete-account', {
       body: {},
       headers: { Authorization: `Bearer ${current.access_token}` },
     })
     const { error } = deletion
     if (error) return { ok: false, error: failureCause(error) }
-    await leaveDeletedAccount(account)
-    return { ok: true }
+    const signedOut = await leaveDeletedAccount(account)
+    return { ok: true, signedOut: signedOut ? isNextSignOut : undefined }
   }
+
+  // The client can broadcast our own sign-out before its promise settles.
+  const isNextSignOut = () => identityRef.current === null && profileGenerationRef.current === generation + 1
 
   // After the delete: this device forgets the deleted account, and only it. Another tab can sign in
   // as someone else before this tab hears of it, so the stored session is read again, after the
@@ -624,13 +636,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // token the client holds.
   const leaveDeletedAccount = async (account: string) => {
     const supabase = await getSupabase()
+    if (!isSessionCurrent()) return
     await forgetPushDevice(account)
+    if (!isSessionCurrent()) return
     const stored = supabase
       ? await supabase.auth.getSession().then(({ data }) => data.session, () => null)
       : null
+    if (!isSessionCurrent()) return
     const survivor = stored && stored.user.id !== account ? stored : null
     if (supabase && !survivor) {
       const failure = await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
+      if (!isSessionCurrent() && !isNextSignOut()) return
       if (failure) {
         // The client keeps the session when the logout call fails, and a reload would open the
         // deleted account again.
@@ -643,7 +659,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearPendingReferral()
       setNativeStoreUserId(null)
     }
-    if (identityRef.current === account) adoptSession(survivor)
+    if (isSessionCurrent()) adoptSession(survivor)
+    return !survivor
   }
 
   const updateDisplayName = async (nextDisplayName: string) => {
@@ -681,6 +698,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     membershipReady: ready && sessionResolved && (!userId || membershipReady),
     session,
     userId,
+    isSessionCurrent,
     email: session?.user?.email ?? null,
     isRegistered: !!session?.user && !session.user.is_anonymous,
     paid: userId ? paid : false,

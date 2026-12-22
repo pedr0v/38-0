@@ -4,6 +4,7 @@
 // and no payment method: the gate is the `webBilling` of Minha assinatura, inlined since tests mock
 // ../native per function.
 import { trackPosthogEvent } from '../analytics'
+import { useAuth } from '../authContext'
 import { L } from '../i18n'
 import {
   checkoutTrialWords,
@@ -49,6 +50,7 @@ interface ReminderProps {
 
 /** The warning TRIAL_REMINDER_DAYS before the first charge (`useMemberTrialReminder`). */
 export function MemberTrialNotice({ status, open, onDismiss, onCancelTrial }: ReminderProps) {
+  const auth = useAuth()
   const dialog = useNoticeDialog(open && !!status)
   if (!open || !status) return null
   const webBilling = !isNativeExperience() && !nativeStoreProvider()
@@ -59,7 +61,7 @@ export function MemberTrialNotice({ status, open, onDismiss, onCancelTrial }: Re
   }
   const cancel = () => {
     trackPosthogEvent('trial_reminder_clicked', { action: 'cancel' })
-    requestTrialCancelConfirm()
+    requestTrialCancelConfirm(auth)
     onDismiss()
     onCancelTrial()
   }

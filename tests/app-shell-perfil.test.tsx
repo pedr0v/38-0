@@ -777,7 +777,7 @@ describe('signing out and deleting the account', () => {
 
     fireEvent.click(row('Apagar conta'))
     fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
-    await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledExactlyOnceWith(USER))
+    await waitFor(() => expect(auth.deleteAccount).toHaveBeenCalledExactlyOnceWith(USER, expect.any(Function)))
     await waitFor(() => expect(harness.events).toContainEqual(['account_deleted', { surface: 'profile_hub' }]))
     expect(auth.signOut).not.toHaveBeenCalled()
     expect(screen.queryByRole('alert')).toBeNull()
@@ -1015,7 +1015,7 @@ describe('signing out and deleting the account', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     fireEvent.click(row('Apagar conta'))
     fireEvent.click(within(await screen.findByRole('dialog', { name: DELETE_QUESTION })).getByRole('button', { name: 'Apagar conta' }))
-    await waitFor(() => expect(second.deleteAccount).toHaveBeenCalledExactlyOnceWith('other-user'))
+    await waitFor(() => expect(second.deleteAccount).toHaveBeenCalledExactlyOnceWith('other-user', expect.any(Function)))
   })
 
   it('a second tap while the question is open asks nothing more', async () => {

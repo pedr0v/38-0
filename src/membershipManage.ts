@@ -1,3 +1,4 @@
+import { invokeConfirmed, type Confirmation } from './confirmedRequest'
 import { getSupabase, type InvokeAnswer, type RpcAnswer } from './lib/supabase'
 import type {
   MembershipDowngradeResult,
@@ -88,10 +89,12 @@ export async function fetchSubscriptionStatus(): Promise<SubscriptionStatus | nu
   return toSubscriptionStatus(data)
 }
 
-async function manage(body: Row): Promise<MembershipDowngradeResult> {
+async function manage(body: Row, origin?: Confirmation): Promise<MembershipDowngradeResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const reply: InvokeAnswer = await supabase.functions.invoke('membership-manage', { body })
+  const reply: InvokeAnswer = origin
+    ? await invokeConfirmed(supabase, 'membership-manage', body, origin)
+    : await supabase.functions.invoke('membership-manage', { body })
   const { data, error } = reply
   if (error) {
     const detail = await (error as { context?: { json?: () => Promise<unknown> } }).context?.json?.()
@@ -119,10 +122,10 @@ async function manage(body: Row): Promise<MembershipDowngradeResult> {
 export function scheduleDowngrade(input: {
   attemptId?: string
   customer?: unknown
-} = {}): Promise<MembershipDowngradeResult> {
-  return manage({ action: 'schedule_downgrade', ...input })
+} = {}, origin?: Confirmation): Promise<MembershipDowngradeResult> {
+  return manage({ action: 'schedule_downgrade', ...input }, origin)
 }
 
-export function cancelDowngrade(): Promise<MembershipDowngradeResult> {
-  return manage({ action: 'cancel_downgrade' })
+export function cancelDowngrade(origin?: Confirmation): Promise<MembershipDowngradeResult> {
+  return manage({ action: 'cancel_downgrade' }, origin)
 }

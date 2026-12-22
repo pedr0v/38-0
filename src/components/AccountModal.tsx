@@ -12,7 +12,8 @@ import {
   NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, nativePatronBillingConfigured, nativeValidationFailedSince,
   nativeValidationSettled, restoreNativePurchases, startNativeCheckout, syncNativePurchases,
 } from '../nativeBilling'
-import { accountDeletionFailure, accountDeletionQuestion } from '../accountDeletion'
+import type { Confirmation } from '../confirmedRequest'
+import { accountDeletionFailure, accountDeletionQuestion, reportDeletion } from '../accountDeletion'
 import { useConfirmedAction } from '../useConfirmedAction'
 import { useLostFocusReturn } from '../useLostFocusReturn'
 import { useMemberTrialIntro } from '../useMemberTrialIntro'
@@ -237,10 +238,10 @@ export function AccountModal({
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
   const [notice, setNotice] = useState<Notice | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [otherBusy, setBusy] = useState(false)
   // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
-  const [runningAction, setRunningAction] = useState<'restore' | 'manage' | 'reactivate' | 'discord' | null>(null)
+  const [otherAction, setRunningAction] = useState<'restore' | 'discord' | null>(null)
   const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
@@ -284,7 +285,12 @@ export function AccountModal({
   const signInsRef = useRef(0)
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
-  const confirmedAction = useConfirmedAction(auth.userId)
+  const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open)
+  const { origin: session } = useConfirmedAction(auth.userId)
+  const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' } | null>(null)
+  const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
+  const busy = otherBusy || !!pending || !!sessionAction
+  const runningAction = pending?.surface === 'account_cancel' ? 'manage' : sessionAction ?? otherAction
   // A code request or a confirmation that leaves the player on the same step gives the focus to the field
   // to correct: its button was disabled while it ran, and the browser dropped the focus to the page.
   const returnLostFocus = useLostFocusReturn()
@@ -860,16 +866,22 @@ export function AccountModal({
       }, openManagement)
       return
     }
-    await openManagement()
+    setSessionRun({ owner: session, action: 'manage' })
+    await openManagement(session)
+    if (session.isCurrent()) setSessionRun(null)
   }
 
-  const openManagement = async () => {
+  const openManagement = async (origin: Confirmation) => {
     void nativeImpact(ImpactStyle.Light)
     if ((auth.provider === 'apple' || auth.provider === 'google') && blockNativeOffline()) return
-    setBusy(true); setRunningAction('manage'); setMsg(null)
+    setMsg(null)
     const base = L('Não consegui abrir o gerenciamento agora.', 'Couldn\'t open management right now.', 'No pude abrir la gestión ahora.')
     try {
-      const r = await manageSubscription(auth.provider)
+      const r = await manageSubscription(auth.provider, origin)
+      if (!origin.isCurrent()) {
+        if (r.canceled && auth.isSessionCurrent?.()) await auth.refreshProfile()
+        return
+      }
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         setMsg(failureMessage(base, r.error))
@@ -878,36 +890,39 @@ export function AccountModal({
       if (r.canceled) {
         void nativeNotify(NotificationType.Success)
         await auth.refreshProfile()
+        if (!origin.isCurrent()) return
         setInfo(L('Assinatura cancelada — você segue membro até o fim do período pago.', 'Subscription canceled — you stay a member until the end of the paid period.', 'Suscripción cancelada — sigues siendo miembro hasta el fin del período pagado.'))
       }
     } catch {
+      if (!origin.isCurrent()) return
       void nativeNotify(NotificationType.Error)
       setMsg(base)
-    } finally {
-      setBusy(false); setRunningAction(null)
     }
   }
 
   const reactivate = async () => {
     if (appStoreBilling) return
     void nativeImpact(ImpactStyle.Light)
-    setBusy(true); setRunningAction('reactivate'); setMsg(null)
+    setSessionRun({ owner: session, action: 'reactivate' }); setMsg(null)
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
-      const r = await reactivateSubscription()
+      const r = await reactivateSubscription(session)
+      // Closing the drawer unmounts it. The profile still belongs to the session that asked.
+      if (r.ok && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
+      if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         setMsg(failureMessage(base, r.error))
         return
       }
-      await auth.refreshProfile()
       void nativeNotify(NotificationType.Success)
       setInfo(L('Assinatura reativada! A renovação volta no fim do período atual.', 'Subscription reactivated! Renewals resume at the end of the current period.', '¡Suscripción reactivada! La renovación vuelve al final del período actual.'))
     } catch {
+      if (!session.isCurrent()) return
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      setBusy(false); setRunningAction(null)
+      if (session.isCurrent()) setSessionRun(null)
     }
   }
 
@@ -1062,12 +1077,12 @@ export function AccountModal({
     }, removeAccount)
   }
 
-  const removeAccount = async (account: string | null) => {
+  const removeAccount = async (origin: Confirmation) => {
     void nativeImpact(ImpactStyle.Medium)
     if (blockNativeOffline()) return
-    setBusy(true); setMsg(null)
-    const r = await auth.deleteAccount(account)
-    setBusy(false)
+    setMsg(null)
+    const r = await auth.deleteAccount(origin.userId, origin.isCurrent)
+    if (!reportDeletion(r, origin.isCurrent)) return
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
       setMsg(accountDeletionFailure(r.error))

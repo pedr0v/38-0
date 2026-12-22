@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
-import { accountDeletionFailure, accountDeletionLostAccount, accountDeletionQuestion } from '../../accountDeletion'
+import { reportDeletion, accountDeletionFailure, accountDeletionLostAccount, accountDeletionQuestion } from '../../accountDeletion'
 import { accountName } from '../../accountName'
 import { trackEvent } from '../../analytics'
 import { useAuth } from '../../authContext'
@@ -80,7 +80,7 @@ export function ProfileHubPhone({
   const [now] = useState(() => Date.now())
   const [haptics, setHaptics] = useState(hapticsEnabled)
   const [helpPage, setHelpPage] = useState<HelpPage | null>(null)
-  const [leaving, setLeaving] = useState<'signout' | 'delete' | null>(null)
+  const [signingOut, setLeaving] = useState<'signout' | null>(null)
   // An object, so that the same sentence said again (a second tap while offline) is a new one.
   const [deleteError, setDeleteError] = useState<{ text: string } | null>(null)
   const deleteErrorRef = useRef<HTMLParagraphElement>(null)
@@ -90,7 +90,8 @@ export function ProfileHubPhone({
   useEffect(() => {
     if (deleteError) deleteErrorRef.current?.scrollIntoView?.({ block: 'nearest' })
   }, [deleteError])
-  const confirmedAction = useConfirmedAction(auth.userId)
+  const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId)
+  const leaving = pending ? 'delete' : signingOut
   // Beside the side rail of a desktop: the same blocks, in two columns.
   const desk = useAppShellRail()
 
@@ -206,26 +207,22 @@ export function ProfileHubPhone({
       confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
       danger: true,
       surface: 'profile_hub_delete',
-    }, async (asked) => {
+    }, async (origin) => {
       void nativeImpact(ImpactStyle.Medium)
       if (blockOffline()) return
-      setLeaving('delete')
-      try {
-        const result = await auth.deleteAccount(asked)
-        if (result.ok) {
-          trackEvent('account_deleted', { surface: 'profile_hub' })
-          void nativeNotify(NotificationType.Success)
-          return
-        }
-        void nativeNotify(NotificationType.Error)
-        const text = accountDeletionFailure(result.error)
-        // The App mounts this tab again when the account leaves the device, with no line and, for
-        // a visitor, no place for one: that is told in the notice of the App.
-        if (accountDeletionLostAccount(result.error)) void showNotice({ text, surface: 'profile_hub_delete' })
-        else setDeleteError({ text })
-      } finally {
-        setLeaving(null)
+      const result = await auth.deleteAccount(origin.userId, origin.isCurrent)
+      if (!reportDeletion(result, origin.isCurrent)) return
+      if (result.ok) {
+        trackEvent('account_deleted', { surface: 'profile_hub' })
+        void nativeNotify(NotificationType.Success)
+        return
       }
+      void nativeNotify(NotificationType.Error)
+      const text = accountDeletionFailure(result.error)
+      // The App mounts this tab again when the account leaves the device, with no line and, for
+      // a visitor, no place for one: that is told in the notice of the App.
+      if (accountDeletionLostAccount(result.error)) void showNotice({ text, surface: 'profile_hub_delete' })
+      else setDeleteError({ text })
     })
   }
 

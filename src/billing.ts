@@ -1,3 +1,4 @@
+import { invokeConfirmed, type Confirmation } from './confirmedRequest'
 import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
@@ -747,6 +748,7 @@ export async function syncPendingAsaasCheckout(): Promise<PendingCheckoutSyncRes
 //   • asaas  → cancels the Asaas subscription in place; `canceled` signals the UI (access rides until paid_until).
 export async function manageSubscription(
   provider: BillingProvider | null,
+  origin?: Confirmation,
 ): Promise<{ ok: boolean; error?: string; canceled?: boolean; trial?: boolean; accessUntil?: string | null }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
@@ -754,12 +756,16 @@ export async function manageSubscription(
 
   if (provider === 'woovi') {
     const { cancelWooviSubscription } = await import('./wooviBilling')
-    const result = await cancelWooviSubscription()
+    const result = await cancelWooviSubscription(origin)
     return result.ok ? { ...result, canceled: true } : result
   }
 
+  const invoke = (name: string, body: Record<string, unknown> = {}): Promise<InvokeAnswer> => origin
+    ? invokeConfirmed(supabase, name, body, origin)
+    : supabase.functions.invoke(name, { body })
+
   if (provider === 'asaas') {
-    const answer: InvokeAnswer = await supabase.functions.invoke('asaas-cancel', { body: {} })
+    const answer = await invoke('asaas-cancel')
     const { data, error } = answer
     if (error) return { ok: false, error: await detailOf(error) }
     // A running free trial is removed, not paused: `trial` says so, and the access ends at
@@ -769,21 +775,22 @@ export async function manageSubscription(
     return { ok: true, canceled: true }
   }
   if (provider === 'abacatepay') {
-    const cancel: InvokeAnswer = await supabase.functions.invoke('abacatepay-cancel', { body: {} })
+    const cancel = await invoke('abacatepay-cancel')
     const { error } = cancel
     if (error) return { ok: false, error: await detailOf(error) }
     return { ok: true, canceled: true }
   }
-  if (provider === 'apple' || provider === 'google') return manageNativeSubscription()
+  if (provider === 'apple' || provider === 'google') return manageNativeSubscription(origin?.isCurrent)
   if (provider === 'stripe' && (isNativeExperience() || nativeStoreProvider())) {
     // The apps never open the portal: it can offer a plan change, and its way back leads to the site's
     // plans and checkout (App Store 3.1.1, Google Play payments). The renewal ends with the paid period.
-    const cancel: InvokeAnswer = await supabase.functions.invoke('stripe-cancel', { body: {} })
+    const cancel = await invoke('stripe-cancel')
     const { error } = cancel
     if (error) return { ok: false, error: await detailOf(error) }
     return { ok: true, canceled: true }
   }
-  const answer: InvokeAnswer = await supabase.functions.invoke('create-portal', { body: { origin: location.origin } })
+  const answer = await invoke('create-portal', { origin: location.origin })
+  if (origin && !origin.isCurrent()) return { ok: false, error: 'session-unavailable' }
   const { data, error } = answer
   if (error) return { ok: false, error: await detailOf(error) }
   const { url }: { url?: unknown } = fieldsOf(data)
@@ -796,10 +803,12 @@ export async function manageSubscription(
 }
 
 // Resume a paused Asaas subscription in place — no re-checkout, no new payment (Asaas keeps the card).
-export async function reactivateSubscription(): Promise<{ ok: boolean; error?: string }> {
+export async function reactivateSubscription(origin?: Confirmation): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const reactivation: InvokeAnswer = await supabase.functions.invoke('asaas-reactivate', { body: {} })
+  const reactivation: InvokeAnswer = origin
+    ? await invokeConfirmed(supabase, 'asaas-reactivate', {}, origin)
+    : await supabase.functions.invoke('asaas-reactivate', { body: {} })
   const { error } = reactivation
   if (error) return { ok: false, error: await detailOf(error) }
   return { ok: true }

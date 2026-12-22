@@ -7,7 +7,7 @@
 // says, and the page it shows next offers nothing to buy.
 import './dom-setup'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { Subscription } from '../src/screens/Subscription'
@@ -18,6 +18,7 @@ const server = vi.hoisted(() => ({
   wooviCanceled: false,
   /** What woovi-cancel answers with when it fails, or null when it cancels. */
   cancelError: null as string | null,
+  stored: { id: 'member-1', token: 'first' },
   invoke: vi.fn(),
   rpc: vi.fn(),
 }))
@@ -42,7 +43,7 @@ vi.mock('../src/nativeBilling', () => ({
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
   getSupabase: async () => ({
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'member-1' } } } }) },
+    auth: { getSession: async () => ({ data: { session: { user: { id: server.stored.id }, access_token: server.stored.token } } }) },
     functions: { invoke: server.invoke },
     rpc: server.rpc,
   }),
@@ -113,12 +114,16 @@ function authValue(overrides: Partial<AuthValue> = {}): AuthValue {
   } as AuthValue
 }
 
-function renderPage(auth: Partial<AuthValue> = {}) {
-  return render(
+function page(auth: Partial<AuthValue>) {
+  return (
     <AuthCtx.Provider value={authValue(auth)}>
       <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} onCheckoutPlan={() => {}} />
-    </AuthCtx.Provider>,
+    </AuthCtx.Provider>
   )
+}
+
+function renderPage(auth: Partial<AuthValue> = {}) {
+  return render(page(auth))
 }
 
 async function cancelAnyway() {
@@ -135,6 +140,7 @@ beforeEach(() => {
   setLang('pt')
   vi.clearAllMocks()
   platformMocks.platform = 'web'
+  server.stored = { id: 'member-1', token: 'first' }
   server.wooviCanceled = false
   server.cancelError = null
   server.rpc.mockImplementation(async (name: string) => name === 'membership_subscription_status'
@@ -157,7 +163,7 @@ describe('cancelling a website PIX Automático renewal on Minha assinatura', () 
 
     await cancelAnyway()
     expect(await screen.findByText('Renovação cancelada. Seu acesso continua até a data já paga.')).toBeTruthy()
-    expect(server.invoke.mock.calls).toEqual([['woovi-cancel', { body: {} }]])
+    expect(server.invoke.mock.calls).toEqual([['woovi-cancel', { body: {}, headers: { Authorization: 'Bearer first' } }]])
     expect(server.wooviCanceled).toBe(true)
     expect(refreshProfile).toHaveBeenCalledOnce()
 
@@ -178,7 +184,7 @@ describe('cancelling a website PIX Automático renewal on Minha assinatura', () 
     expect(screen.getByRole('status').textContent).toBe('Renovação cancelada. Seu acesso continua até a data já paga.')
     // Nor a word about a Pix or a website price anywhere on the page.
     expect(document.body.textContent).not.toMatch(/pix|R\$/i)
-    expect(server.invoke.mock.calls).toEqual([['woovi-cancel', { body: {} }]])
+    expect(server.invoke.mock.calls).toEqual([['woovi-cancel', { body: {}, headers: { Authorization: 'Bearer first' } }]])
   })
 
   it.each(PLATFORMS)('keeps the cancel step open with the usual error when woovi-cancel fails, from %s', async (_where, platform) => {
@@ -188,8 +194,154 @@ describe('cancelling a website PIX Automático renewal on Minha assinatura', () 
     await cancelAnyway()
 
     expect(await screen.findByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
-    expect(server.invoke.mock.calls).toEqual([['woovi-cancel', { body: {} }]])
+    expect(server.invoke.mock.calls).toEqual([['woovi-cancel', { body: {}, headers: { Authorization: 'Bearer first' } }]])
     expect(screen.getByRole('button', { name: 'Cancelar mesmo assim' })).toBeTruthy()
     expect(statusReads()).toBe(1)
+  })
+})
+
+describe('the session that opens the cancellation', () => {
+  it('refuses a different stored account before the auth event arrives', async () => {
+    const refreshProfile = vi.fn(async () => true)
+    renderPage({ refreshProfile })
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
+    server.stored = { id: 'member-2', token: 'second' }
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar mesmo assim' }))
+    await screen.findByRole('status')
+    expect(server.invoke).not.toHaveBeenCalled()
+    expect(refreshProfile).not.toHaveBeenCalled()
+    expect(screen.getByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
+  })
+
+  it('uses the refreshed token once when the member confirms twice', async () => {
+    renderPage()
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
+    server.stored.token = 'renewed'
+    const confirm = screen.getByRole('button', { name: 'Cancelar mesmo assim' })
+    act(() => { confirm.click(); confirm.click() })
+    await screen.findByText(/^Renovação cancelada/)
+    expect(server.invoke).toHaveBeenCalledExactlyOnceWith('woovi-cancel', {
+      body: {}, headers: { Authorization: 'Bearer renewed' },
+    })
+  })
+})
+
+it.each(['member-2', 'member-1'])('keeps a late reply out of the new session for %s', async (userId) => {
+  const reply = Promise.withResolvers<unknown>()
+  const refreshProfile = vi.fn(async () => true)
+  server.invoke.mockReturnValueOnce(reply.promise)
+  let current = true
+  const view = renderPage({ refreshProfile, isSessionCurrent: () => current })
+  await cancelAnyway()
+  await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+  current = false
+  server.stored = { id: userId, token: 'second' }
+  view.rerender(page({ userId, isSessionCurrent: () => true }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
+  const confirm = screen.getByRole('button', { name: 'Cancelar mesmo assim' }) as HTMLButtonElement
+  expect(confirm.disabled).toBe(false)
+  const next = Promise.withResolvers<unknown>()
+  server.invoke.mockReturnValueOnce(next.promise)
+  fireEvent.click(confirm)
+  await waitFor(() => expect(server.invoke).toHaveBeenCalledTimes(2))
+  await act(async () => { reply.resolve({ data: { ok: true }, error: null }) })
+  expect(screen.queryByRole('status')).toBeNull()
+  expect(confirm.disabled).toBe(true)
+  expect(refreshProfile).not.toHaveBeenCalled()
+  expect(statusReads()).toBe(2)
+  await act(async () => { next.resolve(failure('woovi-cancel-failed')) })
+  expect(confirm.disabled).toBe(false)
+  expect(screen.getByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
+})
+
+// App.tsx renders the page only while its screen is shown: leaving it unmounts it.
+describe('the page left before the answer', () => {
+  it.each([
+    ['reads the profile once', true, true, 1],
+    ['does not read the profile after a refusal', true, false, 0],
+    ['does not read the profile once the session changed', false, true, 0],
+  ])('%s', async (_what, sameSession, success, reads) => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const refreshProfile = vi.fn(async () => true)
+    let current = true
+    const view = renderPage({ refreshProfile, isSessionCurrent: () => current })
+    await cancelAnyway()
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.unmount()
+    current = sameSession
+    await act(async () => { reply.resolve(success ? { data: { ok: true, canceled: true }, error: null } : failure('woovi-cancel-failed')) })
+    expect(refreshProfile).toHaveBeenCalledTimes(reads)
+    expect(statusReads()).toBe(1)
+  })
+
+  it('shows nothing of the previous account to the next one', async () => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const before = vi.fn(async () => true)
+    const after = vi.fn(async () => true)
+    let current = true
+    const view = renderPage({ refreshProfile: before, isSessionCurrent: () => current })
+    await cancelAnyway()
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.unmount()
+    current = false
+    server.stored = { id: 'member-2', token: 'second' }
+    renderPage({ userId: 'member-2', refreshProfile: after, isSessionCurrent: () => true })
+    expect(await screen.findByText(/^Renova em /)).toBeTruthy()
+    await act(async () => { reply.resolve({ data: { ok: true, canceled: true }, error: null }) })
+    expect(before).not.toHaveBeenCalled()
+    expect(after).not.toHaveBeenCalled()
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(statusReads()).toBe(2)
+  })
+})
+
+describe('undoing the move back to Membro', () => {
+  const pending = () => ({ ...statusRow(), tier: 'patron', patronUntil: PAID_UNTIL, pendingChange: { kind: 'downgrade-member', effectiveAt: PAID_UNTIL } })
+  const undone = () => ({ data: { ok: true, status: { ...pending(), pendingChange: null } }, error: null })
+  const patron: Partial<AuthValue> = { patron: true, patronUntil: PAID_UNTIL }
+  const undoButton = () => screen.findByRole<HTMLButtonElement>('button', { name: 'desfazer' })
+  beforeEach(() => {
+    server.rpc.mockImplementation(async () => ({ data: pending(), error: null }))
+  })
+
+  it('sends one request with the token of the session on screen', async () => {
+    server.invoke.mockImplementation(async () => undone())
+    renderPage(patron)
+    const undo = await undoButton()
+    act(() => { undo.click(); undo.click() })
+    expect(await screen.findByText('Desfeito. Você segue Patrono.')).toBeTruthy()
+    expect(server.invoke).toHaveBeenCalledExactlyOnceWith('membership-manage', {
+      body: { action: 'cancel_downgrade' }, headers: { Authorization: 'Bearer first' },
+    })
+    expect(screen.queryByRole('button', { name: 'desfazer' })).toBeNull()
+  })
+
+  it('refuses a different stored account before the auth event arrives', async () => {
+    renderPage(patron)
+    const undo = await undoButton()
+    server.stored = { id: 'member-2', token: 'second' }
+    fireEvent.click(undo)
+    expect(await screen.findByText('Não consegui desfazer agora.')).toBeTruthy()
+    expect(server.invoke).not.toHaveBeenCalled()
+  })
+
+  it.each(['member-2', 'member-1'])('keeps a late reply out of the new session for %s', async (userId) => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    let current = true
+    const view = renderPage({ ...patron, isSessionCurrent: () => current })
+    fireEvent.click(await undoButton())
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    current = false
+    server.stored = { id: userId, token: 'second' }
+    view.rerender(page({ ...patron, userId, isSessionCurrent: () => true }))
+    await waitFor(() => expect(statusReads()).toBe(2))
+    expect((await undoButton()).disabled).toBe(false)
+    await act(async () => { reply.resolve(undone()) })
+    expect(screen.queryByText('Desfeito. Você segue Patrono.')).toBeNull()
+    expect((await undoButton()).disabled).toBe(false)
+    expect(statusReads()).toBe(2)
   })
 })

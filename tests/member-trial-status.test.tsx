@@ -15,6 +15,7 @@ import type { SubscriptionStatus } from '../src/membershipTiers'
 const USER = 'user-trial'
 
 const harness = vi.hoisted(() => ({
+  stored: 'user-trial',
   trial: null as unknown,
   trialError: null as unknown,
   cancel: { data: null as unknown, error: null as unknown },
@@ -45,7 +46,7 @@ vi.mock('../src/lib/supabase', async (importOriginal) => {
     apply: () => inert(),
   })
   const auth = {
-    getSession: async () => ({ data: { session: null }, error: null }),
+    getSession: async () => ({ data: { session: { user: { id: harness.stored }, access_token: 'trial-token' } }, error: null }),
     getUser: async () => ({ data: { user: null }, error: null }),
     onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
   }
@@ -204,6 +205,7 @@ beforeEach(() => {
   setLang('pt')
   localStorage.clear()
   sessionStorage.clear()
+  harness.stored = USER
   resetMemberTrialStatusForTests()
   vi.useFakeTimers({ toFake: ['Date'] })
   at('2026-11-22T15:00:00.000Z')
@@ -344,12 +346,16 @@ describe('the status read', () => {
 
 // ─── Minha assinatura ───
 
-function renderSubscription(auth: AuthValue = account()) {
-  return render(
+function subscriptionPage(auth: AuthValue) {
+  return (
     <AuthCtx.Provider value={auth}>
       <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} onCheckoutPlan={() => {}} />
-    </AuthCtx.Provider>,
+    </AuthCtx.Provider>
   )
+}
+
+function renderSubscription(auth: AuthValue = account()) {
+  return render(subscriptionPage(auth))
 }
 
 const trialBlock = () => document.querySelector('.subscription-trial') as HTMLElement | null
@@ -874,5 +880,188 @@ describe('the notice before the first charge', () => {
     // The plan line of the drawer inside the apps: the day, no price.
     setLang('pt')
     expect(trialModule.trialPlanLine(status!, false)).toBe('Teste grátis até 27/11 · 1ª cobrança nesse dia')
+  })
+})
+
+it('checks the stored account before the trial cancellation', async () => {
+  renderSubscription()
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+  harness.stored = 'other'
+  fireEvent.click(screen.getByRole('button', { name: 'Sim, cancelar' }))
+  await screen.findByRole('status')
+  expect(harness.invoke).not.toHaveBeenCalled()
+  expect(posthogCalls('trial_canceled')).toEqual([])
+})
+
+it('keeps an old trial reply out of another account', async () => {
+  const refreshProfile = vi.fn(async () => true)
+  const reply = Promise.withResolvers<unknown>()
+  harness.invoke.mockReturnValueOnce(reply.promise)
+  const view = renderSubscription(account({ refreshProfile }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+  const confirm = screen.getByRole('button', { name: 'Sim, cancelar' })
+  act(() => { confirm.click(); confirm.click() })
+  await waitFor(() => expect(harness.invoke).toHaveBeenCalledExactlyOnceWith('asaas-cancel', {
+    body: {}, headers: { Authorization: 'Bearer trial-token' },
+  }))
+  harness.stored = 'other'
+  view.rerender(subscriptionPage(account({ userId: harness.stored })))
+  await screen.findByRole('button', { name: 'Cancelar teste grátis' })
+  const reads = statusReads()
+  await act(async () => { reply.resolve(harness.cancel) })
+  expect(refreshProfile).not.toHaveBeenCalled()
+  expect(statusReads()).toBe(reads)
+  expect(posthogCalls('trial_canceled')).toEqual([])
+  expect(screen.getByRole('button', { name: 'Cancelar teste grátis' })).toBeTruthy()
+})
+
+it('does not open the trial reminder for the next session', async () => {
+  let current = true
+  const first = account({ isSessionCurrent: () => current })
+  const notice = render(<AuthCtx.Provider value={first}>
+    <MemberTrialNotice status={trialModule.parseMemberTrialStatus(trialRow())} open onDismiss={() => {}} onCancelTrial={() => {}} />
+  </AuthCtx.Provider>)
+  fireEvent.click(screen.getByRole('button', { name: 'Cancelar teste' }))
+  notice.unmount()
+  current = false
+  renderSubscription(account({ isSessionCurrent: () => true }))
+  await waitFor(() => expect(trialBlock()).not.toBeNull())
+  expect(screen.queryByRole('button', { name: 'Sim, cancelar' })).toBeNull()
+})
+
+it('does not replace the next trial with an old status read after cancellation', async () => {
+  const view = renderSubscription()
+  fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+  const reply = Promise.withResolvers<unknown>()
+  harness.rpc.mockReturnValueOnce(reply.promise)
+  fireEvent.click(screen.getByRole('button', { name: 'Sim, cancelar' }))
+  await waitFor(() => expect(statusReads()).toBe(2))
+  harness.stored = 'other'
+  view.rerender(subscriptionPage(account({ userId: harness.stored })))
+  await screen.findByRole('button', { name: 'Cancelar teste grátis' })
+  await act(async () => { reply.resolve({ data: canceledRow(), error: null }) })
+  expect(screen.queryByRole('button', { name: 'Cancelar teste grátis' })).toBeTruthy()
+})
+
+describe('an account that comes back in another session', () => {
+  const session = (overrides: Partial<AuthValue> = {}) => {
+    const state = { live: true }
+    return { state, auth: account({ isSessionCurrent: () => state.live, ...overrides }) }
+  }
+  const cancelOnServer = () => {
+    harness.trial = canceledRow()
+    harness.subscription = subscriptionStatus({ rail: 'pix-once', subscriptionActive: false, renewsAt: null, paidUntil: FIRST_CHARGE })
+  }
+  const signedOut: Partial<AuthValue> = { userId: null, isRegistered: false, paid: false, paidUntil: null, renewsAt: null }
+  const freeOther: Partial<AuthValue> = { userId: 'other', paid: false, paidUntil: null, renewsAt: null, provider: null, subscriptionActive: false }
+  const cancelLink = () => screen.queryByRole('button', { name: 'Cancelar teste grátis' })
+  const expectCanceled = () => {
+    expect(cancelLink()).toBeNull()
+    expect(trialBlock()!.textContent).toContain('Teste cancelado. Você continua membro até 27/11 e nada será cobrado.')
+    expect(screen.getByText('Teste grátis · sem cobrança')).toBeTruthy()
+  }
+
+  describe.each([
+    ['signing out', signedOut],
+    ['another account', freeOther],
+    ['another account on a trial', { userId: 'other' }],
+    ['no session between them', null],
+  ] as const)('after %s', (_between, between) => {
+    it.each(['before', 'after'] as const)('shows the cancelled trial when the cancel answers %s the return', async (when) => {
+      const reply = Promise.withResolvers<unknown>()
+      harness.invoke.mockReturnValueOnce(reply.promise)
+      const refreshProfile = vi.fn(async () => true)
+      let shown = session({ refreshProfile })
+      const view = renderSubscription(shown.auth)
+      const show = async (next: ReturnType<typeof session>) => {
+        shown.state.live = false
+        shown = next
+        harness.stored = next.auth.userId ?? ''
+        view.rerender(subscriptionPage(next.auth))
+        await settle()
+      }
+      const answer = async () => {
+        cancelOnServer()
+        await act(async () => { reply.resolve(harness.cancel) })
+        await settle()
+      }
+      fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Sim, cancelar' }))
+      await waitFor(() => expect(harness.invoke).toHaveBeenCalledOnce())
+
+      if (between) await show(session(between))
+      if (when === 'before') {
+        const reads = statusReads()
+        await answer()
+        if (between) {
+          expect(statusReads()).toBe(reads)
+          expect(refreshProfile).not.toHaveBeenCalled()
+        }
+      }
+      await show(session())
+      if (when === 'after') {
+        expect(cancelLink()).toBeTruthy()
+        await answer()
+        expect(refreshProfile).toHaveBeenCalledOnce()
+      }
+
+      expectCanceled()
+      expect(harness.invoke).toHaveBeenCalledOnce()
+      // Without a session in between, the answer before the return is still the first session's own.
+      expect(posthogCalls('trial_canceled')).toHaveLength(between || when === 'after' ? 0 : 1)
+    })
+  })
+
+  it('reads again on the return, whatever the read of the old session answers', async () => {
+    const first = session()
+    const view = renderSubscription(first.auth)
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+    const old = Promise.withResolvers<unknown>()
+    harness.rpc.mockReturnValueOnce(old.promise)
+    cancelOnServer()
+    fireEvent.click(screen.getByRole('button', { name: 'Sim, cancelar' }))
+    await waitFor(() => expect(statusReads()).toBe(2))
+    first.state.live = false
+    const out = session(signedOut)
+    view.rerender(subscriptionPage(out.auth))
+    await settle()
+    out.state.live = false
+    view.rerender(subscriptionPage(session().auth))
+    await settle()
+    expect(statusReads()).toBe(3)
+    expectCanceled()
+    await act(async () => { old.resolve({ data: trialRow(), error: null }) })
+    await settle()
+    expectCanceled()
+  })
+
+  it('shows nothing of the old session while the read of the return is on its way', async () => {
+    const first = session()
+    const view = renderSubscription(first.auth)
+    await screen.findByRole('button', { name: 'Cancelar teste grátis' })
+    const next = Promise.withResolvers<unknown>()
+    harness.rpc.mockReturnValueOnce(next.promise)
+    first.state.live = false
+    view.rerender(subscriptionPage(session().auth))
+    await settle()
+    expect(cancelLink()).toBeNull()
+    await act(async () => { next.resolve({ data: trialRow(), error: null }) })
+    expect(cancelLink()).toBeTruthy()
+  })
+
+  it.each([
+    ['answer', { data: trialRow({ firstChargeAt: '2026-11-28T15:00:00.000Z' }), error: null }],
+    ['failure', { data: null, error: { message: 'offline' } }],
+  ])('drops the %s of a read whose session ended before the screen changed', async (_kind, late) => {
+    const { state, auth } = session()
+    renderProbes(auth)
+    await waitFor(() => expect(screen.getByTestId('probe-0').textContent).toBe(FIRST_CHARGE))
+    const reply = Promise.withResolvers<unknown>()
+    harness.rpc.mockReturnValueOnce(reply.promise)
+    const refreshed = refreshMemberTrialStatus(USER, auth.isSessionCurrent)
+    state.live = false
+    await act(async () => { reply.resolve(late) })
+    await expect(refreshed).resolves.toBeUndefined()
+    expect(screen.getByTestId('probe-0').textContent).toBe(FIRST_CHARGE)
   })
 })

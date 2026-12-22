@@ -262,7 +262,7 @@ describe.each(QUESTIONS)('$name', (question) => {
     await settle()
     expect(server).toHaveBeenCalledOnce()
     // The drawer deletes the account it asked about, not whatever session is current.
-    if (server === deleteAccount) expect(deleteAccount).toHaveBeenCalledWith('user-1')
+    if (server === deleteAccount) expect(deleteAccount).toHaveBeenCalledWith('user-1', expect.any(Function))
     expect(sheet()).toBeNull()
   })
 
@@ -325,6 +325,37 @@ describe.each(QUESTIONS)('$name', (question) => {
     expect(server).not.toHaveBeenCalled()
   })
 
+  it('ignores a late reply while the new session has a request in flight', async () => {
+    let finish: (value: unknown) => void = () => {}
+    let finishNext: (value: unknown) => void = () => {}
+    server.mockReturnValueOnce(new Promise(resolve => { finish = resolve }))
+      .mockReturnValueOnce(new Promise(resolve => { finishNext = resolve }))
+    const refreshProfile = vi.fn(async () => false)
+    const { opener, rerender } = await mount(question, { auth: { refreshProfile } })
+    const confirm = async (button: HTMLElement) => {
+      fireEvent.click(button)
+      fireEvent.click(within(await openSheet(pt.title)).getByRole('button', { name: pt.yes }))
+      await settle()
+    }
+    await confirm(opener)
+    expect(opener.disabled).toBe(true)
+    rerender(tree(question, authOf(question, { userId: 'user-2' }), true))
+    const next = await screen.findByRole('button', { name: pt.opener }) as HTMLButtonElement
+    await waitFor(() => expect(next.disabled).toBe(false))
+    await confirm(next)
+    expect(server).toHaveBeenCalledTimes(2)
+    loseFocus()
+    const focus = vi.spyOn(next, 'focus')
+    await act(async () => { finish({ ok: true, canceled: true, action: 'authorize-mandate', brCode: 'OLD' }) })
+    expect(next.disabled).toBe(true)
+    expect(focus).not.toHaveBeenCalled()
+    expect(refreshProfile).not.toHaveBeenCalled()
+    expect(onClose).not.toHaveBeenCalled()
+    expect(document.querySelector('.subscription-mandate')).toBeNull()
+    await act(async () => { finishNext({ ok: false, error: 'unavailable' }) })
+    expect(next.disabled).toBe(false)
+  })
+
   it.each([true, false])('with the shell off the browser asks with the whole text (answer: %s)', async (answer) => {
     const browser = vi.spyOn(window, 'confirm').mockReturnValue(answer)
     const { opener } = await mount(question, { shell: false })
@@ -334,6 +365,27 @@ describe.each(QUESTIONS)('$name', (question) => {
     expect(sheet()).toBeNull()
     expect(server).toHaveBeenCalledTimes(answer ? 1 : 0)
   })
+})
+
+it.each([
+  ['reads the profile once', true, { ok: true, canceled: true }, 1],
+  ['does not read the profile after a refusal', true, { ok: false, error: 'refused' }, 0],
+  ['does not read the profile once the session changed', false, { ok: true, canceled: true }, 0],
+])('a drawer closed while the membership is canceled %s', async (_what, sameSession, answer, reads) => {
+  const [question] = QUESTIONS
+  const reply = Promise.withResolvers<unknown>()
+  question.server.mockReturnValueOnce(reply.promise)
+  const refreshProfile = vi.fn(async () => true)
+  let current = true
+  const { opener, unmount } = await mount(question, { auth: { refreshProfile, isSessionCurrent: () => current } })
+  fireEvent.click(opener)
+  fireEvent.click(within(await openSheet(question.copy.pt.title)).getByRole('button', { name: question.copy.pt.yes }))
+  await settle()
+  expect(question.server).toHaveBeenCalledOnce()
+  unmount()
+  current = sameSession
+  await act(async () => { reply.resolve(answer) })
+  expect(refreshProfile).toHaveBeenCalledTimes(reads)
 })
 
 describe('what deleting the account says about the subscription', () => {
@@ -475,7 +527,7 @@ describe('the focus after an action that failed', () => {
     let fail: (error: Error) => void = () => {}
     const action = () => new Promise<void>((_, reject) => { fail = reject })
     function Owner() {
-      const ask = useConfirmedAction('user-1')
+      const { ask } = useConfirmedAction('user-1')
       return <button type="button" onClick={(event) => void ask(event.currentTarget, { title: 'Apagar?' }, action).catch(failed)}>Ask</button>
     }
     vi.spyOn(window, 'confirm').mockReturnValue(true)
@@ -524,8 +576,8 @@ describe('a question belongs to the account and the component that asked (QA of 
   const action = vi.fn<(account: string | null) => Promise<void>>(async () => {})
 
   function Owner({ userId }: { userId: string | null }) {
-    const ask = useConfirmedAction(userId)
-    return <button type="button" onClick={(event) => void ask(event.currentTarget, QUESTION, action)}>Ask</button>
+    const { ask } = useConfirmedAction(userId)
+    return <button type="button" onClick={(event) => void ask(event.currentTarget, QUESTION, origin => action(origin.userId))}>Ask</button>
   }
 
   // The host stays mounted; only the owner comes and goes, as in the App.
@@ -646,7 +698,7 @@ describe('the providers with their own portal', () => {
     setLang('pt')
     render(tree(QUESTIONS[0], account({ provider: 'stripe' }), true))
     fireEvent.click(await screen.findByRole('button', { name: 'Gerenciar / cancelar assinatura' }))
-    await waitFor(() => expect(harness.manageSubscription).toHaveBeenCalledExactlyOnceWith('stripe'))
+    await waitFor(() => expect(harness.manageSubscription).toHaveBeenCalledExactlyOnceWith('stripe', expect.objectContaining({ userId: 'user-1' })))
     expect(harness.sheets).toEqual([])
   })
 })

@@ -10,6 +10,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import type { AuthValue } from '../src/authContext'
 import { setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
+import { draftOpened } from './draftOpened'
 
 const appMocks = vi.hoisted(() => ({
   checkDailyClientCurrent: vi.fn(async () => ({ status: 'current' as const })),
@@ -85,10 +86,6 @@ async function renderApp(auth: AuthValue) {
   render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
   return screen.findByRole('button', { name: 'start the replay' })
 }
-
-// A start outlives its test: it holds the loading screen for a while and then goes to /play, even with the app
-// unmounted. A test that starts a draft waits for it here, or the next test opens the app on /play.
-const draftOpened = () => screen.findByTestId('draft-screen')
 
 /** The archive config of a past day, as the real screen builds it. */
 async function archiveConfig(date: string, over: Partial<GameConfig> = {}): Promise<GameConfig> {

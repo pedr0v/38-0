@@ -40,9 +40,11 @@ const shown = (object) => contained(object).replaceAll(UNKNOWN, '').replace(new 
   return /^[A-Z<>]$/.test(char) ? char.toLowerCase() : '_'
 })
 
-// A dollar-quoted body right after DO runs when the migration runs. A function body runs only when
-// something calls the function.
+// The body right after DO, dollar-quoted or a string, runs when the migration runs. A function body runs
+// only when something calls the function.
 const DO_BEFORE_BODY = new RegExp(`(?:^|[^${WORD}])do\\s*(?:language\\s+[${WORD}]+\\s*)?$`, 'i')
+// DO takes the name of its language as a string too: do language 'plpgsql' $$ … $$.
+const DO_BEFORE_LANGUAGE = new RegExp(`(?:^|[^${WORD}])do\\s+language\\s*$`, 'i')
 // In a DO body, these PL/pgSQL words start a new statement: `if … then alter table …`.
 const PLPGSQL_BREAK = new RegExp(`^(?:begin|declare|then|else|loop|exception)(?![${WORD}])`, 'i')
 
@@ -179,7 +181,7 @@ function formatted([template = '', ...values]) {
     const argument = values[next - 1] ?? ''
     let value = builtSql(argument)
     if (type === 'I') value = identifier(value)
-    else if (type === 'L') value = isKnown(value) ? "''" : contained(unknownName(argument))
+    else if (type === 'L') value = isKnown(value) ? `'${value.replaceAll("'", "''")}'` : contained(unknownName(argument))
     // The spaces that fill the width keep the value apart from the word next to it; one is enough.
     if (Number(width) <= (isKnown(value) ? [...value].length : 0)) return value
     return left ? `${value} ` : ` ${value}`
@@ -205,6 +207,13 @@ function builtSql(expression) {
     if (name === 'quote_ident') return identifier(builtSql(inside))
     return name ? contained(unknownName(text)) : builtSql(inside)
   }).join('')
+}
+
+// code, read from the text of source, on as many lines as source has: on its own lines when their number
+// is the same, all on the first one when an escape or a continued string changes it.
+function onLinesOf(source, code) {
+  const breaks = source.replace(/[^\n]/g, '')
+  return code.replace(/[^\n]/g, '') === breaks ? code : `${code.replace(/\s+/g, ' ')};${breaks}`
 }
 
 // Comments, string literals and dollar-quoted bodies become spaces, newlines kept: a DROP inside a
@@ -247,6 +256,15 @@ function scan(sql, { plpgsql, lineComments }) {
         out += dropped(sql.slice(index, stop))
       }
       index = stop
+    } else if ((rest[0] === "'" || (/^e'/i.test(rest) && !WORD_CHAR.test(out.at(-1) ?? ''))) && DO_BEFORE_BODY.test(out.slice(-80))) {
+      const stop = tokenEnd(sql, sql.indexOf("'", index))
+      const text = sql.slice(index, stop)
+      out += `;${onLinesOf(text, scan(stringValue(text) ?? '', { plpgsql: true, lineComments: null }))};`
+      index = stop
+    } else if (rest[0] === "'" && DO_BEFORE_LANGUAGE.test(out.slice(-80))) {
+      const stop = tokenEnd(sql, index)
+      out += ` ${quotedName(sql.slice(index + 1, stop - 1))} `
+      index = stop
     } else if (rest[0] === "'" || rest[0] === '"') {
       const quote = rest[0]
       const cursor = tokenEnd(sql, index)
@@ -279,14 +297,14 @@ function scan(sql, { plpgsql, lineComments }) {
   return out
 }
 
-// Splits at the top-level commas, outside parentheses.
+// Splits at the top-level commas, outside parentheses and brackets.
 function topLevelParts(text) {
   const parts = []
   let depth = 0
   let start = 0
   for (let index = 0; index < text.length; index += 1) {
-    if (text[index] === '(') depth += 1
-    else if (text[index] === ')') depth -= 1
+    if (text[index] === '(' || text[index] === '[') depth += 1
+    else if (text[index] === ')' || text[index] === ']') depth -= 1
     else if (text[index] === ',' && depth === 0) {
       parts.push(text.slice(start, index).trim())
       start = index + 1
@@ -329,11 +347,14 @@ const TYPE_ALIASES = new Map([
 ])
 const MULTIWORD_TYPE_STARTS = new Set(['timestamp', 'time', 'double', 'character', 'bit', 'interval'])
 
+// Where the default of an argument starts. A string is spaces here, so nothing may follow the word.
+const ARGUMENT_DEFAULT = new RegExp(`(?:(?<=[\\s)\\]])default(?![${WORD}])|=).*$`)
+
 // The argument types of a function, as PostgreSQL identifies it: no names, no defaults, no OUT
 // arguments.
 function argumentTypes(list) {
   return topLevelParts(list).flatMap((argument) => {
-    let words = argument.replace(/\s+(?:default\s|=).*$/, '').trim().split(' ')
+    let words = argument.replace(ARGUMENT_DEFAULT, '').trim().split(' ')
     if (words[0] === 'out') return []
     if (['in', 'inout', 'variadic'].includes(words[0])) words = words.slice(1)
     if (words.length > 1 && !MULTIWORD_TYPE_STARTS.has(words[0])) words = words.slice(1)
@@ -445,7 +466,7 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
       for (const name of topLevelParts(names).map((part) => (what === 'schema' ? part : unqualified(part)))) {
         if (!createdOf[what].has(name)) add(`drop ${what}`, name, line)
       }
-    } else if ((match = /^drop (function|procedure) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
+    } else if ((match = /^drop (function|procedure|routine) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
       for (const signature of functionSignatures(match[2], match[1])) {
         const object = `${signature.name}(${signature.args?.join(', ') ?? '…'})`
         const same = createdFunctions.find((created) => sameSignature(signature, created))
@@ -491,7 +512,7 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
     } else if ((match = new RegExp(`^alter type (${NAME}) (rename|drop attribute|alter attribute|set schema)`).exec(text))) {
       const type = unqualified(match[1])
       if (!createdTypes.has(type)) add(`alter type (${match[2]})`, type, line)
-    } else if ((match = new RegExp(`^alter (function|procedure) (${NAME})\\s*(?:\\((.*?)\\))? (rename to|set schema) `).exec(text))) {
+    } else if ((match = new RegExp(`^alter (function|procedure|routine) (${NAME})\\s*(?:\\((.*?)\\))? (rename to|set schema) `).exec(text))) {
       const renamed = { name: unqualified(match[2]), args: match[3] === undefined ? null : argumentTypes(match[3]) }
       // Rename and wrap: a later statement creates the old name again with the same arguments, so the
       // callers still find it. Without an argument list the signature is unknown, so it still counts.
@@ -509,13 +530,16 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
     } else if ((match = new RegExp(`^alter (view|materialized view) (?:if exists )?(${NAME}) (rename|set schema)`).exec(text))) {
       const view = unqualified(match[2])
       if (!createdViews.has(view)) add(`rename ${match[1]}`, view, line)
+    } else if ((match = new RegExp(`^alter sequence (?:if exists )?(${NAME}) (rename to|set schema) `).exec(text))) {
+      const sequence = unqualified(match[1])
+      if (!createdSequences.has(sequence)) add(`${match[2] === 'rename to' ? 'rename' : 'move'} sequence`, sequence, line)
     }
   }
   return found
 }
 
-// The first word of what an ALTER of a table, type, function or view does.
-const ALTER_ACTION = new RegExp(`^(?:add|drop|alter|rename|set|reset|owner|enable|disable|force|no|not|of|inherit|validate|attach|detach|replica|cluster|security|external|immutable|stable|volatile|leakproof|strict|called|returns|parallel|cost|rows|support|depends)(?![${WORD}])`)
+// The first word of what an ALTER of a table, type, function, view or sequence does.
+const ALTER_ACTION = new RegExp(`^(?:add|drop|alter|rename|set|reset|owner|enable|disable|force|no|not|of|inherit|validate|attach|detach|replica|cluster|security|external|immutable|stable|volatile|leakproof|strict|called|returns|parallel|cost|rows|support|depends|as|increment|minvalue|maxvalue|start|restart|cache|cycle|owned)(?![${WORD}])`)
 const ALTER_COLUMN = new RegExp(`^alter (?:constraint |(?:column )?${COLUMN} (?:type|drop|reset|add|restart|set (?:data type|not null|default|statistics|storage|compression|generated|\\())(?![${WORD}]))`)
 
 // Whether an unknown name in an ALTER TABLE action stands where the words that say which action it is go.
@@ -536,7 +560,7 @@ function hidesAction(text) {
   if (!isKnown(verb) || verb === 'do') return true
   if (verb !== 'drop' && verb !== 'alter') return false
   if (!kind || !isKnown(kind) || (kind === 'materialized' && next !== 'view')) return true
-  if (verb === 'drop' || !/^(?:table|type|function|procedure|view|materialized)$/.test(kind)) return false
+  if (verb === 'drop' || !/^(?:table|type|function|procedure|routine|view|materialized|sequence)$/.test(kind)) return false
   const action = new RegExp(`^alter (?:materialized )?[a-z]+ (?:if exists )?(?:only )?${NAME}(?: ?\\*)?\\s*(?:\\(.*?\\))? (.+)$`).exec(text)?.[1]
   if (action === undefined) return true
   if (kind === 'table') return topLevelParts(action).some(hidesTableAction)

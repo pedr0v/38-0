@@ -76,6 +76,65 @@ describe('contractions', () => {
     ].join('\n'))).toEqual([])
   })
 
+  describe('with a string as the default of an argument', () => {
+    const recreate = (before: string, after: string) => kinds([
+      `drop function public.ranking(${before});`,
+      `create function public.ranking(${after}) returns int language sql as $$ select 1 $$;`,
+    ].join('\n'))
+
+    it.each([
+      ['first', 'text, int, uuid', "p_season text default 'current', p_limit int default 10, p_at uuid default null"],
+      ['in the middle', 'int, text, uuid', "p_limit int, p_season text default 'current', p_at uuid default null"],
+      ['last', 'int, text', "p_limit int, p_season text default 'current'"],
+      ['alone', 'text', "p_season text default 'current'"],
+      ['in capitals', 'text', "p_season text DEFAULT 'current'"],
+      ['with a cast', 'text, jsonb', "p_season text default 'current'::text, p_data jsonb default '{}'::jsonb"],
+      ['an E string', 'text', "p_season text default E'a\\'b'"],
+      ['written with =', 'text, text', "p_season text = 'current', p_scope text='all'"],
+      ['right after the type', 'text[], varchar(9)', "p_seasons text[]default'{}', p_scope varchar(9)default'all'"],
+      ['an array', 'text[], int', "p_seasons text[] default array['a', 'b'], p_limit int default 1"],
+      ['of an argument named default', 'text', "\"default\" text default 'current'"],
+      ['of an argument named like it', 'text', "p_default text default 'default'"],
+      ['next to a type named like it', 'default_kind, text', "p_kind default_kind, p_season text default 'current'"],
+    ])('reads the same arguments as the same function: %s', (_, before, after) => {
+      expect(recreate(before, after)).toEqual([])
+    })
+
+    it('still reports arguments that change', () => {
+      expect(recreate('int, text', "p_limit int, p_season text default 'current', p_scope text default 'all'"))
+        .toEqual(['change the arguments of function ranking(integer, text)'])
+      expect(recreate('int, text', "p_season text default 'current'")).toEqual(['change the arguments of function ranking(integer, text)'])
+      expect(recreate('int, text', "p_limit int, p_season uuid default '00000000-0000-0000-0000-000000000000'"))
+        .toEqual(['change the arguments of function ranking(integer, text)'])
+      expect(recreate('text, int', "p_limit int default 1, p_season text default 'current'"))
+        .toEqual(['change the arguments of function ranking(text, integer)'])
+      expect(recreate('text', "p_seasons text[] default array['a', 'b']")).toEqual(['change the arguments of function ranking(text)'])
+      const sql = "drop function f(text);\ncreate function f(p_season text default 'current') returns int language sql as $$ select 1 $$;"
+      expect(findContractions(sql, { previousReturns: new Map([['f(text)', 'bigint']]) }))
+        .toEqual([{ kind: 'change the return type of function', object: 'f(text)', line: 1 }])
+    })
+  })
+
+  it('counts a routine like the function or procedure it is', () => {
+    expect(kinds('drop routine if exists public.claim(uuid, text), public.settle cascade;')).toEqual([
+      'drop routine claim(uuid, text)', 'drop routine settle(…)',
+    ])
+    expect(kinds('alter routine public.claim(uuid) rename to claim_v1;\nalter routine public.settle set schema private;'))
+      .toEqual(['rename routine claim', 'move routine settle'])
+    const create = 'create function public.claim(p_room uuid, p_scope text default \'all\') returns int language sql as $$ select 1 $$;'
+    expect(kinds(`drop routine public.claim(uuid, text);\n${create}`)).toEqual([])
+    expect(kinds(`drop routine public.claim(uuid);\n${create}`)).toEqual(['change the arguments of routine claim(uuid)'])
+    expect(kinds(`alter routine public.claim(uuid, text) rename to claim_impl;\n${create}`)).toEqual([])
+    expect(kinds('alter routine public.claim(uuid) owner to postgres;')).toEqual([])
+  })
+
+  it('counts a sequence renamed or moved, unless the migration created it', () => {
+    expect(kinds('alter sequence public.ticket_seq rename to tickets_seq;\nalter sequence if exists ticket_seq set schema private;'))
+      .toEqual(['rename sequence ticket_seq', 'move sequence ticket_seq'])
+    expect(kinds('create sequence tmp_seq;\nalter sequence tmp_seq rename to tickets_seq;')).toEqual([])
+    expect(kinds('alter sequence ticket_seq restart with 10;\nalter sequence ticket_seq owned by public.tickets.id;')).toEqual([])
+  })
+
   it('lets a function be renamed and wrapped by a new one with the old name and arguments', () => {
     const wrap = 'create or replace function public.claim(p_room uuid, p_seat int4) returns integer language sql as $$ select 1 $$;'
     expect(kinds([
@@ -192,6 +251,44 @@ describe('contractions', () => {
     ].join('\n'))).toEqual([])
   })
 
+  describe('in the body of a DO written as a string', () => {
+    it('reads a string of each kind, with the language before or after it', () => {
+      expect(kinds("do 'begin drop table rooms; end';")).toEqual(['drop table rooms'])
+      expect(kinds("do'begin drop table rooms; end' language plpgsql;")).toEqual(['drop table rooms'])
+      expect(kinds("DO LANGUAGE plpgsql 'begin drop table rooms; end';")).toEqual(['drop table rooms'])
+      expect(kinds("do language 'plpgsql' 'begin drop table rooms; end';")).toEqual(['drop table rooms'])
+      expect(kinds("do language 'plpgsql' $$ begin drop table rooms; end $$;")).toEqual(['drop table rooms'])
+      expect(kinds("do E'begin\\n drop table \\'\\'; drop table rooms; end';")).toContain('drop table rooms')
+      expect(kinds("do 'begin drop ta'\n'ble rooms; end';")).toEqual(['drop table rooms'])
+    })
+
+    it('reads its doubled quotes, its EXECUTE and the DO an EXECUTE runs', () => {
+      expect(kinds("do 'begin raise notice ''; drop table a;''; drop table b; end';")).toEqual(['drop table b'])
+      expect(kinds("do 'begin execute ''drop table rooms''; end';")).toEqual(['drop table rooms'])
+      expect(kinds("do $$ begin execute 'do ''begin drop table rooms; end'''; end $$;")).toEqual(['drop table rooms'])
+      expect(kinds("do $$ begin execute format('do %L', 'begin raise notice ''drop table a''; drop table b; end'); end $$;")).toEqual(['drop table b'])
+      expect(kinds("do 'begin create function f() returns int language sql as $f$ drop table a $f$; end';")).toEqual([])
+    })
+
+    it('keeps the lines of the migration', () => {
+      const after = 'drop table seats;'
+      const lines = (sql: string) => findContractions(sql).map(({ object, line }) => `${object}:${line}`)
+      expect(lines(`do '\nbegin\n  drop table rooms;\nend';\n${after}`)).toEqual(['rooms:3', 'seats:5'])
+      // An escape or a continued string moves its lines: what it holds counts on the first one.
+      expect(lines(`select 1;\ndo E'begin\\n\\n drop table rooms;\nend';\n${after}`)).toEqual(['rooms:2', 'seats:4'])
+      expect(lines(`select 1;\ndo 'begin '\n'drop table rooms; end';\n${after}`)).toEqual(['rooms:2', 'seats:4'])
+    })
+
+    it('leaves every other string alone', () => {
+      expect(kinds([
+        "comment on table a is 'begin drop table rooms; end';",
+        "insert into a values ('x') on conflict (id) do update set note = 'drop table rooms;';",
+        "select 'do', 'begin drop table rooms; end', doe'begin drop table rooms; end';",
+        "create function f() returns void language plpgsql as 'begin drop table rooms; end';",
+      ].join('\n'))).toEqual([])
+    })
+  })
+
   describe('in the SQL text an EXECUTE of a DO block runs', () => {
     const inDo = (body: string) => kinds(`do $do$ begin\n${body}\nend $do$;`)
 
@@ -201,6 +298,12 @@ describe('contractions', () => {
       expect(inDo("execute E'drop table\\npublic.\"it\\'s\"';")).toEqual(['drop table it_s'])
       expect(inDo("execute 'comment on table a is ''; drop table x;''; drop table b';")).toEqual(['drop table b'])
       expect(inDo("EXECUTE('drop table rooms');")).toEqual(['drop table rooms'])
+    })
+
+    it('reads each kind of contraction', () => {
+      expect(inDo("execute 'drop routine public.claim(uuid)';")).toEqual(['drop routine claim(uuid)'])
+      expect(inDo("execute format('alter sequence public.%I rename to %I', 'ticket_seq', v_name);")).toEqual(['rename sequence ticket_seq'])
+      expect(inDo("execute format('alter sequence %I rename to b', v_name);")).toEqual(['rename sequence <v_name>'])
     })
 
     it('reads format(), with the names it knows and a mark for the ones it does not', () => {
@@ -424,6 +527,10 @@ describe('contractions', () => {
       "execute format('alter function f(int) %I to g', v_action);",
       "execute format('alter type tier drop %I a', v_what);",
       "execute format('do %L', v_body);",
+      "execute 'do ''begin ' || v_body || ' end''';",
+      "execute format('alter routine f(int) %I to g', v_action);",
+      "execute format('alter sequence a %I to b', v_action);",
+      "execute format('alter sequence a set %I old', v_what);",
       "execute format('-- %I', v_name);",
     ])('warns on %s', (body) => {
       expect(warned(body)).toEqual([2])
@@ -449,6 +556,13 @@ describe('contractions', () => {
         "execute format('alter type %I add value %L', v_type, v_value);",
         "execute format('alter view %I owner to %I', v_view, v_role);",
         "execute format('alter publication supabase_realtime add table public.%I', v_table);",
+        "execute format('alter routine %I(int) owner to %I', r.name, v_role);",
+        "execute format('alter sequence %I owner to %I', v_sequence, v_role);",
+        "execute format('alter sequence %I restart with %s', v_sequence, v_next::bigint);",
+        "execute format('alter sequence %I as bigint', v_sequence);",
+        "execute format('alter sequence if exists %I.%I owned by %I.id', v_schema, v_sequence, v_table);",
+        ...['increment by 2', 'minvalue 1', 'maxvalue 9', 'no maxvalue', 'start 1', 'cache 5', 'cycle']
+          .map(option => `execute format('alter sequence %I ${option}', v_sequence);`),
         "execute format('create index on %I (%I)', v_table, v_column);",
         "execute format('grant select on public.%I to %I', v_table, v_role);",
         "execute 'grant select on public.' || quote_ident(v_table) || ' to anon';",
@@ -471,6 +585,8 @@ describe('contractions', () => {
     it('gives the line of each EXECUTE, and does not make db:verify refuse the migration', () => {
       const body = "execute v_a;\nexecute format(\n  '%s; %s',\n  v_b, v_c);\n\nif true then execute v_d; end if;"
       expect(warned(body)).toEqual([2, 3, 7])
+      expect(migrationExecuteWarnings({ migrations: [{ name, sql: "select 1;\ndo '\nbegin\n  execute v_sql;\nend';" }], baseline: new Set() }))
+        .toEqual([expect.stringMatching(/^0101_dynamic\.sql:4 runs an EXECUTE/)])
       const migrations = [{ name, sql: `do $do$ begin\n${body}\nend $do$;` }]
       expect(migrationContractionError({ migrations, baseline: new Set(), added: null })).toBeNull()
     })
@@ -576,10 +692,11 @@ describe('contract markers', () => {
       `select '\n${line}\n';`,
       `create function public.f() returns void language sql as $$\n${line}\n$$;`,
       `do $$ begin\n${line}\nend $$;`,
+      `do 'begin\n${line}\nend';`,
       `/*\n${line}\n*/`,
       `select 1; ${line}`,
       `  ${line}`,
-    ].join('\n')).map(({ line: at }) => at)).toEqual([14])
+    ].join('\n')).map(({ line: at }) => at)).toEqual([17])
   })
 
   it('names what a marker misses', () => {

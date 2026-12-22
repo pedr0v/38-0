@@ -59,6 +59,8 @@ function statusLabel(status: string): string {
   if (status === 'canceled') return 'cancelado'
   if (status === 'error') return 'erro'
   if (status === 'started') return 'pendente'
+  if (status === 'open') return 'aberta'
+  if (status === 'resolved') return 'resolvida'
   return status
 }
 

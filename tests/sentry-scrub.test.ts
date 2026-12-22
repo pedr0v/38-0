@@ -109,7 +109,7 @@ describe('sentry text scrubbing', () => {
     }
   })
 
-  // Both texts take milliseconds. Quadratic work takes 15 seconds or more, which the 60-second
+  // These texts take milliseconds. Quadratic work takes 15 seconds or more, which the 60-second
   // timeout of the suite may let through.
   const LINEAR_WORK_MS = 5_000
 
@@ -120,6 +120,17 @@ describe('sentry text scrubbing', () => {
 
   it('reads a very long run of encoded slashes once', () => {
     expect(scrubText('%2F'.repeat(60_000)) === '/'.repeat(60_000)).toBe(true)
+  }, LINEAR_WORK_MS)
+
+  it.each([
+    ['encoded spaces', 'a%20', 60_000],
+    ['words with a dash and no digit', 'a-', 100_000],
+    ['digits with a dash and no letter', '1-', 100_000],
+    ['token headers with no payload', 'eyJabcde-', 50_000],
+  ])('reads a very long run of %s once and masks what follows it', (_name, unit, times) => {
+    const run = unit.repeat(times)
+    const text = scrubText(`${run} ${EMAIL} ${JWT} /multi/BCDFGH`)
+    expect(text === `${run} ${REDACTED} ${REDACTED} /multi/:code`).toBe(true)
   }, LINEAR_WORK_MS)
 })
 

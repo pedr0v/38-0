@@ -8,19 +8,21 @@ export type StreamedSpanJSON = Parameters<NonNullable<BrowserOptions['beforeSend
 
 export const REDACTED = '[redacted]'
 
-// A relative request can start with a path, a query or a fragment.
-const URL_IN_TEXT = /(?:\/|\b[\w.%-]+(?=\/)|(?:^|[\s"'(<`])[\w.%~-]*(?=[?#]\S))[^\s"'<>`]+/g
-// The domain is optional so that a long run without one is read once: see redactEmails.
+// URL_IN_TEXT, EMAIL, JWT and LONG_OPAQUE also match a run that is not what they look for, and their
+// callbacks keep it as it is. A run that fails to match is read again from each of its words, which
+// takes seconds on a long text.
+// A relative request can start with a path, a query or a fragment. The group is a run with no slash.
+const URL_IN_TEXT = /(?:\/|\b[\w.%-]+(?=\/)|(?:^|[\s"'(<`])[\w.%~-]*(?=[?#]\S))[^\s"'<>`]+|\b([\w.%-]+)/g
 const EMAIL = /[A-Z0-9._%+-]+(@[A-Z0-9.-]+\.[A-Z]{2,})?/gi
 const BEARER = /\bBearer\s+[^\s"',;]+/gi
-const JWT = /\beyJ[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]*){1,2}/g
+const JWT = /\beyJ[A-Za-z0-9_-]{5,}((?:\.[A-Za-z0-9_-]*){1,2})?/g
 const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi
 // A secret passed as name=value or "name": "value" (Supabase, Stripe and OAuth names among them).
 const SECRET_PAIR = /\b(access_token|refresh_token|id_token|token|apikey|api_key|secret|password|authorization|signature)(["']?\s*[:=]\s*["']?)[^\s"'&,;]+/gi
 // Provider keys that look like words: Stripe (sk_/pk_/rk_/whsec_), PostHog (phc_/phx_), GitHub.
 const PREFIXED_KEY = /\b(?:sk|pk|rk|whsec|phc|phx|ghp|gho|sbp)_[A-Za-z0-9_-]{8,}/g
-// Long opaque strings: hex digests, base64 tokens, session ids.
-const LONG_OPAQUE = /\b(?=[A-Za-z0-9_-]*\d)(?=[A-Za-z0-9_-]*[A-Za-z])[A-Za-z0-9_-]{32,}\b/g
+// Long opaque strings: hex digests, base64 tokens, session ids. Only with a letter and a digit.
+const LONG_OPAQUE = /\b[A-Za-z0-9_-]{32,}\b/g
 // Account ids and card numbers (6 or more digits in a row), CPFs and phone numbers.
 const LONG_NUMBER = /\b\d{6,}\b|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|\+\d[\d\s()-]{7,}\d/g
 
@@ -71,16 +73,17 @@ function maskLocation(location: string): string {
 
 export function scrubText(text: string): string {
   return plainSlashes(text)
-    .replace(URL_IN_TEXT, (url) => {
+    .replace(URL_IN_TEXT, (url, word?: string) => {
+      if (word) return word
       const path = stripQueryAndFragment(url)
       return path.startsWith('/') ? maskLocation(path) : maskLocation('/' + path).slice(1)
     })
     .replace(BEARER, `Bearer ${REDACTED}`)
-    .replace(JWT, REDACTED)
+    .replace(JWT, (run, payload?: string) => (payload ? REDACTED : run))
     .replace(SECRET_PAIR, (_, name: string, separator: string) => `${name}${separator}${REDACTED}`)
     .replace(PREFIXED_KEY, REDACTED)
     .replace(UUID, REDACTED)
-    .replace(LONG_OPAQUE, REDACTED)
+    .replace(LONG_OPAQUE, (run) => (/\d/.test(run) && /[A-Za-z]/.test(run) ? REDACTED : run))
     .replace(LONG_NUMBER, REDACTED)
 }
 

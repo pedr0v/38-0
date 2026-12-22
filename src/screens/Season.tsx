@@ -76,6 +76,7 @@ import {
 } from '../share'
 import { LEGACY_CATALOG_REVISION } from '../../supabase/functions/_shared/catalogRevision'
 import { challengeLinkOutcome } from '../shareMeta'
+import { countShortLinkRequest, mayAskShortLinkEarly } from '../shortLinkBudget'
 import { challengeDateLabel, challengeDayFromNumber, groupForDaily } from '../engine/daily'
 import { makeChallenge, encodeChallenge } from '../engine/challenge'
 import { trackEvent, compSlug, getSessionChallengeId, trackPosthogEvent } from '../analytics'
@@ -1890,12 +1891,14 @@ export function Season({
   const shortLinkId = challengeShortLink?.id
   useEffect(() => prebuildCard(), [terminal, season.id, shortLinkId, auth.patron])
 
-  // The short link (/d/<id>) is asked for when the player goes for a share button, not when the
-  // campaign ends: a device has a daily allowance of links, and few campaigns are shared. The share
+  // The short link (/d/<id>) is asked for when the campaign ends, so the first tap already shares it,
+  // while this device asked for few links (shortLinkBudget.ts). Past that, only when the player goes
+  // for a share button: the server limits the links of a day, and few campaigns are shared. The share
   // never waits for it. Until it exists, or when it fails, the long link is shared.
   const prepareShortLink = () => {
     if (!terminal || !challengeToken || shortLinkAskedRef.current === challengeToken) return
     shortLinkAskedRef.current = challengeToken
+    countShortLinkRequest(challengeToken)
     const preview = challengeLinkOutcome({
       phase: season.phase,
       perfect: outcome === 'PERFEITO',
@@ -1907,6 +1910,10 @@ export function Season({
       if (link && shortLinkAskedRef.current === challengeToken) setShortLink({ token: challengeToken, link })
     })
   }
+  const prepareShortLinkEarly = useEffectEvent(() => {
+    if (mayAskShortLinkEarly(challengeToken)) prepareShortLink()
+  })
+  useEffect(() => prepareShortLinkEarly(), [terminal, season.id, challengeToken])
   // A mouse arrives and the keyboard focus lands before the click, so the link has time to come. A
   // finger gives no such notice, and a swipe that starts on a button is not a share: touch counts
   // on the click. The capture phase also covers a screen reader, which may send the click alone.

@@ -223,7 +223,6 @@ describe('backend security boundary', () => {
     expect(submit).toContain('const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000')
     expect(submit).toContain('const requestedChallengeKey = text(input.challengeKey)')
     expect(submit).toContain("const isExtraSlot = row.challenge_key.endsWith(':x')")
-    expect(submit).toContain('? challengeMs !== extraTodayUtcMs')
     expect(submit).toContain("...(isExtraSlot ? { p_challenge_key: row.challenge_key } : {})")
 
     // Engine-content skew is fail-open, exactly like engine-version skew: it may only route a

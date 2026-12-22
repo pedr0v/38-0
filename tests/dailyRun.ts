@@ -9,7 +9,7 @@ import {
   markDailyTraceDuelChoicePending,
   type DailyChallengeTrace,
 } from '../src/dailyLeaderboard'
-import { resolveDailyDuel, type DailyChallenge } from '../src/engine/daily'
+import { resolveDailyDuel, resolveDailyExtraDuel, type DailyChallenge } from '../src/engine/daily'
 import {
   REPLAY_POOL_CONFIGS,
   replayPoolKey,
@@ -36,11 +36,13 @@ type Squads = ReturnType<typeof getPool>
 
 // The Daily of a day, played as the client plays it: duel side A, then the best eligible player of
 // every offer. Returns the trace and the draft. With `moveSeed` the player also moves his signings
-// around after each one ("drag to swap"), and every move goes to the trace.
-export function playDaily(challenge: DailyChallenge, pool: Squads, engineVersion: number, moveSeed?: number): { trace: DailyChallengeTrace; draft: DraftState } {
+// around after each one ("drag to swap"), and every move goes to the trace. The extra of a day has a
+// Duel of its own: `slot` says which of the two `challenge` is.
+export function playDaily(challenge: DailyChallenge, pool: Squads, engineVersion: number, moveSeed?: number, slot: 'main' | 'extra' = 'main'): { trace: DailyChallengeTrace; draft: DraftState } {
   const formation = FORMATIONS.find((item) => item.id === challenge.formationId)!
   const budget = rerollBudget(false, false)
-  let draft = startDailyDuelDraft(pool, formation, mulberry32(challenge.seed), resolveDailyDuel(challenge.dayIndex, pool),
+  let draft = startDailyDuelDraft(pool, formation, mulberry32(challenge.seed),
+    slot === 'extra' ? resolveDailyExtraDuel(challenge.dayIndex, pool) : resolveDailyDuel(challenge.dayIndex, pool),
     budget.total, challenge.stars, potPicksFor(challenge.mode), budget.adGated, engineVersion)
   let trace = markDailyTraceDuelChoicePending(createDailyChallengeTrace({
     formationId: challenge.formationId, style: challenge.style, attempt: 1, encyclopedia: challenge.encyclopedia === true,

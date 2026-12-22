@@ -309,7 +309,7 @@ function chartTickIndexes(length: number): Set<number> {
 function CheckoutHealth({ rows }: { rows: NonNullable<ExtendedAnalytics['checkoutHealth']> }) {
   const stalled = methodOrder.filter((method) => rows[method].alert)
   return (
-    <section aria-labelledby="admin-checkout-title">
+    <section className="admin-checkout-health" aria-labelledby="admin-checkout-title">
       <h3 id="admin-checkout-title">Checkouts nas últimas 48 h</h3>
       <p className="admin-estimate-footnote">Cada checkout aberto nesse período conta como concluído quando o pagamento é aprovado ou o teste grátis começa.</p>
       {stalled.length > 0 && (

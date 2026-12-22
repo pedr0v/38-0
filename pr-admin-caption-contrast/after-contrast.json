@@ -1,0 +1,218 @@
+[
+  {
+    "theme": "light",
+    "applied": "light",
+    "width": 390,
+    ".admin-analytics-eyebrow": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-version": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-stat small": {
+      "count": 7,
+      "ratio": 7.73,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(252,252,251)",
+      "size": "12px"
+    },
+    ".admin-chart-axis-label": {
+      "count": 10,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-chart-empty": {
+      "count": 2,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "16px"
+    },
+    ".admin-members-table td > small": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-payment-history li span": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    }
+  },
+  {
+    "theme": "light",
+    "applied": "light",
+    "width": 1440,
+    ".admin-analytics-eyebrow": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-version": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-stat small": {
+      "count": 7,
+      "ratio": 7.73,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(252,252,251)",
+      "size": "12px"
+    },
+    ".admin-chart-axis-label": {
+      "count": 10,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-chart-empty": {
+      "count": 2,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "16px"
+    },
+    ".admin-members-table td > small": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-payment-history li span": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    }
+  },
+  {
+    "theme": "dark",
+    "applied": "dark",
+    "width": 390,
+    ".admin-analytics-eyebrow": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-version": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-stat small": {
+      "count": 7,
+      "ratio": 7.73,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(252,252,251)",
+      "size": "12px"
+    },
+    ".admin-chart-axis-label": {
+      "count": 10,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-chart-empty": {
+      "count": 2,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "16px"
+    },
+    ".admin-members-table td > small": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-payment-history li span": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    }
+  },
+  {
+    "theme": "dark",
+    "applied": "dark",
+    "width": 1440,
+    ".admin-analytics-eyebrow": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-version": {
+      "count": 1,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "12px"
+    },
+    ".admin-analytics-stat small": {
+      "count": 7,
+      "ratio": 7.73,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(252,252,251)",
+      "size": "12px"
+    },
+    ".admin-chart-axis-label": {
+      "count": 10,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-chart-empty": {
+      "count": 2,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "16px"
+    },
+    ".admin-members-table td > small": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    },
+    ".admin-payment-history li span": {
+      "count": 4,
+      "ratio": 7.53,
+      "text": "rgb(82, 81, 78)",
+      "bg": "rgb(249,249,247)",
+      "size": "11px"
+    }
+  }
+]

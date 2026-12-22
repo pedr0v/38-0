@@ -86,6 +86,10 @@ async function renderApp(auth: AuthValue) {
   return screen.findByRole('button', { name: 'start the replay' })
 }
 
+// A start outlives its test: it holds the loading screen for a while and then goes to /play, even with the app
+// unmounted. A test that starts a draft waits for it here, or the next test opens the app on /play.
+const draftOpened = () => screen.findByTestId('draft-screen')
+
 /** The archive config of a past day, as the real screen builds it. */
 async function archiveConfig(date: string, over: Partial<GameConfig> = {}): Promise<GameConfig> {
   const [{ dailyArchiveConfig }, { dailyChallengeFor }, { dailyDuelDayIndexForDate }] = await Promise.all([
@@ -168,7 +172,7 @@ describe('starting a replay (the re-check of handleStart)', () => {
     // No client probe of daily-challenge-submit: a replay uses no attempt and submits nothing.
     expect(appMocks.checkDailyClientCurrent).not.toHaveBeenCalled()
 
-    await screen.findByTestId('draft-screen', undefined, { timeout: 4000 })
+    await draftOpened()
     expect(location.pathname).toBe('/play')
     // The strip of the campaign names the archive day.
     expect(document.querySelector('.edition-strip-replay')?.textContent).toBe('Arquivo de Desafios · #157 (19/11)')
@@ -204,6 +208,7 @@ describe('starting a replay (the re-check of handleStart)', () => {
     fireEvent.click(start)
     await waitFor(() => expect(appMocks.startDraftFlow).toHaveBeenCalledTimes(1))
     expect(appMocks.startDraftFlow.mock.calls[0][0]).toMatchObject({ daily: challengeNumber(today - 3), dailyReplay: 'archive' })
+    await draftOpened()
   })
 
   it('still asks the client gate for the ranked Daily of the day', async () => {
@@ -218,6 +223,7 @@ describe('starting a replay (the re-check of handleStart)', () => {
     }
     fireEvent.click(await renderApp(PATRON()))
     await waitFor(() => expect(appMocks.checkDailyClientCurrent).toHaveBeenCalledTimes(1))
+    await draftOpened()
   })
 
   it('waits for a ranked Daily in progress instead of taking its place', async () => {
@@ -255,6 +261,7 @@ describe('the streak shield at the start (src/streakShield.ts)', () => {
     await waitFor(() => expect(appMocks.startDraftFlow).toHaveBeenCalledTimes(1))
     expect(appMocks.startDraftFlow.mock.calls[0][0]).toMatchObject({ daily: 157, dailyReplay: 'archive' })
     expect(shieldMocks.beforeDaily).not.toHaveBeenCalled()
+    await draftOpened()
   })
 
   it('still asks for it, and waits for the answer, before the ranked Daily of the day starts', async () => {
@@ -279,5 +286,6 @@ describe('the streak shield at the start (src/streakShield.ts)', () => {
     expect(appMocks.startDraftFlow).not.toHaveBeenCalled()
     await act(async () => { answer('skipped') })
     await waitFor(() => expect(appMocks.startDraftFlow).toHaveBeenCalledTimes(1))
+    await draftOpened()
   })
 })

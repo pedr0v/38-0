@@ -8,7 +8,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, expect, it, vi } from 'vitest'
 import { remoteFlag } from '../src/remoteFlags'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
-import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
+import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminChatReport, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
 import { contrastRatio, createCssResolver, over } from './css-computed'
 
 vi.mock('../src/remoteFlags', { spy: true })
@@ -240,6 +240,51 @@ it.each(['light', 'dark'])('keeps the status pills of the members table at 4.5:1
     for (const pill of [...rendered, ...unused]) {
       const behind = over(css.background(pill).color, css.background(plane).color)
       expect(contrastRatio(css.textColor(pill), behind), `${pill.className} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+    }
+  }
+})
+
+it.each(['light', 'dark'])('keeps the notice of the missing business block at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: memberPanelData() })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  const plane = await screen.findByRole('region', { name: 'Analytics de membros' })
+  const notice = within(plane).getByText('A função admin-members ainda não retornou o bloco de negócio.')
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    const behind = over(css.background(notice).color, css.background(plane).color)
+    expect(contrastRatio(css.textColor(notice), behind), `at ${width} px`).toBeGreaterThanOrEqual(4.5)
+  }
+})
+
+it.each(['light', 'dark'])('keeps the labels of the reports table at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  const report: AdminChatReport & { reason: string } = { id: 'report-1', created_at: '2026-09-10T12:00:00.000Z',
+    reporter_auth_user_id: 'member-1', reporter_name: 'Reporter', room_id: 'room-1', room_code: 'ABCD', message_id: 'message-1',
+    author_auth_user_id: 'member-2', author_player_id: null, author_name: 'Author', author_display_name: null,
+    author_account_deleted: true, membership_tier: 'free', author_banned_until: '2099-01-01T00:00:00.000Z', body: 'message',
+    message_created_at: null, context: null, status: 'open', resolved_at: null, reason: 'spam' }
+  vi.mocked(listChatReports).mockResolvedValue({ ok: true,
+    data: { reports: [report, { ...report, id: 'report-2', status: 'resolved' }], total: 2, limit: 50, offset: 0 } })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Denúncias' }))
+  const table = (await screen.findByText('open')).closest('table')!
+  // The answer to an action shows in the same cell as its buttons.
+  for (const kind of ['success', 'error']) {
+    const feedback = document.createElement('span')
+    feedback.className = `admin-report-feedback is-${kind}`
+    table.querySelector('.admin-report-actions')!.append(feedback)
+  }
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    const card = css.background(table.closest('.admin-table-wrap')!).color
+    for (const selector of ['.admin-pill.is-open', '.admin-pill.is-resolved', '.admin-report-reason-badge', '.admin-chat-ban-badge',
+      '.admin-account-deleted', '.admin-report-feedback.is-success', '.admin-report-feedback.is-error']) {
+      const label = table.querySelector(selector)
+      expect(label, selector).not.toBeNull()
+      expect(contrastRatio(css.textColor(label!), card), `${selector} at ${width} px`).toBeGreaterThanOrEqual(4.5)
     }
   }
 })

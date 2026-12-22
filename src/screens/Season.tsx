@@ -38,7 +38,8 @@ import {
 } from '../engine/roster'
 import type { Pos } from '../data/types'
 import { FORMATIONS, type Formation } from '../engine/formations'
-import { formationOfXI } from '../xiFormation'
+import { dailyWorldCupLineup } from '../engine/dailyReplay'
+import { formationOfXI, inDraftedSlots } from '../xiFormation'
 import { useAppShell, useAppShellRail, useShellPageUnits } from '../appShell'
 import { haptic } from '../haptics'
 import { ImpactStyle, nativeImpact } from '../nativeFeedback'
@@ -814,13 +815,16 @@ export function Season({
 
   const completeWorldCupDraft = () => {
     if (!worldCupDraft || !isDraftDone(worldCupDraft)) return
-    const xi = worldCupDraft.picks.map((p, i) => ({
+    const draftedXI = worldCupDraft.picks.map((p, i) => ({
       pos: worldCupDraft.formation.slots[i].pos,
       name: p!.name,
       overall: p!.overall,
     }))
+    const inDailyOrder = config.daily !== undefined && dailyTrace && !manager
+    const xi = inDailyOrder ? dailyWorldCupLineup(draftedXI, dailyTrace) : draftedXI
     const nextSeason = cloneSeasonForSimulation(season)
     nextSeason.worldCupXI = xi
+    if (inDailyOrder) nextSeason.worldCupDrafted = draftedXI.map((entry) => entry.name)
     nextSeason.worldCupTeam = {
       ...nextSeason.teams[nextSeason.userIndex],
       name: teamName,
@@ -836,6 +840,10 @@ export function Season({
   }
 
   // ───────── Manager Mode helpers ─────────
+  const shownClubXI = (s: SeasonState): XIEntry[] => {
+    const xi = s.xiByTeam[s.userIndex] ?? []
+    return config.daily !== undefined && !manager ? inDraftedSlots(xi, picks) : xi
+  }
   const liveXI = (l: (number | null)[], minute: number, entryMinutes: Record<number, number>): XIEntry[] =>
     managerLineupXI(manager!, formation, season, l, minute, entryMinutes)
 
@@ -1812,7 +1820,7 @@ export function Season({
                 : L(`Não foi dessa vez. O ${brandWord} segue te esperando.`, `Not this time. ${brandWord} is still waiting.`, `No fue esta vez. El ${brandWord} sigue esperándote.`)
 
     // The XI with club/year + overall — drawn from the draft picks (chairman) or the roster (manager).
-    const xi = season.xiByTeam[season.userIndex].map((e) => {
+    const xi = shownClubXI(season).map((e) => {
       const src = picks.find((p) => p.name === e.name) ?? manager?.roster.find((p) => p.name === e.name)
       return { name: e.name, meta: src ? teamLabel(src.club, src.year) : posLabel(e.pos), ovr: e.overall }
     })
@@ -2606,7 +2614,7 @@ export function Season({
           presentation !== null,
           lineup,
           manager?.roster,
-          season.xiByTeam[season.userIndex] ?? [],
+          shownClubXI(season),
         )
       : null
     const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
@@ -2654,7 +2662,7 @@ export function Season({
           seed={(config.seed ?? 1) + season.history.length * 31 + opponent}
           formationId={formation.id}
           style={manager?.style ?? config.style}
-          userPlayerNames={(season.xiByTeam[season.userIndex] ?? []).map((entry) => entry.name)}
+          userPlayerNames={shownClubXI(season).map((entry) => entry.name)}
         />
       )}</MatchPitchMode>
     ) : null
@@ -2790,7 +2798,8 @@ export function Season({
   // watches (chairman mode, and the World Cup matches of a long season).
   const watchedXI = (s: SeasonState, label: string) => {
     const worldCup = s.mode === 'season' && seasonFixtureCompetition(label, s.league) === 'worldCup'
-    return (worldCup && s.worldCupXI) || s.xiByTeam[s.userIndex]
+    if (!worldCup || !s.worldCupXI) return shownClubXI(s)
+    return s.worldCupDrafted ? inDraftedSlots(s.worldCupXI, s.worldCupDrafted.map((name) => ({ name }))) : s.worldCupXI
   }
   const watchedFormation = (s: SeasonState, label: string) => formationOfXI(watchedXI(s, label))
   const renderWatchedLineup = (s: SeasonState, label: string) => {

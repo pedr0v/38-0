@@ -953,6 +953,7 @@ function validOptionalSeasonState(season: Record<string, unknown>, teamCount: nu
   if (season.worldCupTeam !== undefined && !isTeamInfo(season.worldCupTeam)) return false
   if (season.worldCupXI !== undefined && (!Array.isArray(season.worldCupXI) || season.worldCupXI.length === 0 || !season.worldCupXI.every(isXIEntry))) return false
   if ((season.worldCupTeam === undefined) !== (season.worldCupXI === undefined)) return false
+  if (season.worldCupDrafted !== undefined && (!Array.isArray(season.worldCupDrafted) || !season.worldCupDrafted.every((name) => typeof name === 'string'))) return false
   if (season.clubPlayerFormBeforeWorldCup !== undefined && !isNumberMap(season.clubPlayerFormBeforeWorldCup)) return false
   if (season.worldCupPlayerForm !== undefined && !isNumberMap(season.worldCupPlayerForm)) return false
   return true

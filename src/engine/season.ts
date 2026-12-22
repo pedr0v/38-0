@@ -325,6 +325,7 @@ export interface SeasonState {
   worldCupDraftDone?: boolean // Season Mode: mid-calendar national-team call-up draft.
   worldCupTeam?: TeamInfo
   worldCupXI?: XIEntry[]
+  worldCupDrafted?: string[] // The names of the call-up by drafted slot, when `worldCupXI` plays them in another order.
   clubPlayerFormBeforeWorldCup?: Record<string, number>
   worldCupPlayerForm?: Record<string, number>
   // Rankings for the whole championship. Key: "<teamIdx>|<name>".

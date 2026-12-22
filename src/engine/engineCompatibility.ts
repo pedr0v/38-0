@@ -61,6 +61,10 @@ export const MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
   // The build of main at db15858. After it only the Daily verifier counts re-rolls another way
   // (src/engine/dailyReplay.ts), which no room runs: that client plays every room as before.
   '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd',
+  // The build of main at 256ba2f. After it only a Daily campaign changes: the seed of its matches and
+  // the order of its XI read the final line-up (src/engine/dailyReplay.ts), which no room uses: that
+  // client plays every room as before.
+  '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9',
 ] as const
 
 export function multiplayerRolloutFingerprintCompatible(fingerprint: unknown): fingerprint is string {

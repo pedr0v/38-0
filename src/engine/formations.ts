@@ -99,6 +99,15 @@ export const FORMATIONS: Formation[] = [
   },
 ]
 
+/**
+ * The same line-up with the players of each position in the order of `rankOf` (lowest first), ties in
+ * slot order. The positions of the slots do not change.
+ */
+export function orderWithinPositions<T extends { pos: Pos }>(xi: readonly T[], rankOf: (entry: T, slot: number) => number): T[] {
+  const queue = xi.map((entry, slot) => ({ entry, rank: rankOf(entry, slot) })).sort((a, b) => a.rank - b.rank)
+  return xi.map(({ pos }) => queue.splice(queue.findIndex(({ entry }) => entry.pos === pos), 1)[0].entry)
+}
+
 export const SECTOR: Record<Pos, 'def' | 'mid' | 'atk'> = {
   GOL: 'def', LD: 'def', ZAG: 'def', LE: 'def',
   VOL: 'mid', MEI: 'mid',

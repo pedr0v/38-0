@@ -1,0 +1,138 @@
+[
+  {
+    "scenario": "main-390-removed",
+    "replies": [
+      {
+        "paid": false,
+        "trial": {
+          "state": "refused",
+          "reason": "billing-trial-payer-used"
+        }
+      }
+    ],
+    "elapsedMs": [
+      0
+    ],
+    "final": {
+      "refusal": true,
+      "paidParam": false,
+      "member": false,
+      "overflow": 0
+    }
+  },
+  {
+    "scenario": "main-390-current",
+    "replies": [
+      {
+        "paid": false,
+        "trial": {
+          "state": "refused",
+          "reason": "billing-trial-payer-used"
+        }
+      }
+    ],
+    "elapsedMs": [
+      0
+    ],
+    "final": {
+      "refusal": true,
+      "paidParam": false,
+      "member": false,
+      "overflow": 0
+    }
+  },
+  {
+    "scenario": "main-390-paid",
+    "replies": [
+      {
+        "paid": false,
+        "trial": {
+          "state": "refused",
+          "reason": "billing-trial-payer-used"
+        }
+      }
+    ],
+    "elapsedMs": [
+      0
+    ],
+    "final": {
+      "refusal": true,
+      "paidParam": false,
+      "member": false,
+      "overflow": 0
+    }
+  },
+  {
+    "scenario": "pr-390-removed",
+    "replies": [
+      {
+        "paid": false,
+        "reason": "not-paid-yet",
+        "status": "PENDING"
+      },
+      {
+        "paid": false,
+        "reason": "not-paid-yet",
+        "status": "PENDING"
+      },
+      {
+        "paid": true
+      }
+    ],
+    "elapsedMs": [
+      0,
+      6488,
+      14578
+    ],
+    "final": {
+      "refusal": false,
+      "paidParam": false,
+      "member": true,
+      "overflow": 0
+    }
+  },
+  {
+    "scenario": "pr-390-current",
+    "replies": [
+      {
+        "paid": false,
+        "trial": {
+          "state": "refused",
+          "reason": "billing-trial-payer-used"
+        }
+      }
+    ],
+    "elapsedMs": [
+      0
+    ],
+    "final": {
+      "refusal": true,
+      "paidParam": false,
+      "member": false,
+      "overflow": 0
+    }
+  },
+  {
+    "scenario": "pr-390-paid",
+    "replies": [
+      {
+        "paid": false,
+        "reason": "not-paid-yet",
+        "status": "PENDING"
+      },
+      {
+        "paid": true
+      }
+    ],
+    "elapsedMs": [
+      0,
+      6296
+    ],
+    "final": {
+      "refusal": false,
+      "paidParam": false,
+      "member": true,
+      "overflow": 0
+    }
+  }
+]

@@ -361,6 +361,8 @@ describe.each(QUESTIONS)('$name', (question) => {
     const { opener } = await mount(question, { shell: false })
     fireEvent.click(opener)
     await settle()
+    // A yes of the browser's box is only followed on the next task.
+    await settle()
     expect(browser.mock.calls).toEqual([[`${pt.title} ${pt.text}`]])
     expect(sheet()).toBeNull()
     expect(server).toHaveBeenCalledTimes(answer ? 1 : 0)

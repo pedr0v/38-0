@@ -3,6 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
+import { GROWTH_FILE } from '../scripts/baseline-growth.mjs'
 import { EVERY_RULE, compareCounts, directiveRules, formatReport, suppressionEntries } from '../scripts/lint-baseline.mjs'
 
 // scripts/lint-baseline.mjs fails the lint job when a rule has more suppressions than main.
@@ -82,6 +83,9 @@ describe('directiveRules', () => {
   })
 })
 
+const SUPPRESSIONS = 'eslint-suppressions.json'
+const declaration = (added: number) => ({ list: SUPPRESSIONS, added, reason: 'new rule turned on' })
+
 describe('formatReport', () => {
   const base = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
 
@@ -128,25 +132,36 @@ describe('formatReport', () => {
 
   it('lets a lint config change add to eslint-suppressions.json, with a notice, but never a comment', () => {
     const frozen = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2, 'new-rule': 5 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
-    const allowed = formatReport('main', base, frozen, { configChanged: true })
+    const allowed = formatReport('main', base, frozen, { configChanged: true, declared: [declaration(5)] })
     expect(allowed).toMatchObject({ failed: false, notice: true })
     expect(allowed.text).toContain('  new-rule: 0 -> 5')
-    expect(allowed.text).toContain('Allowed: this change edits eslint.config.js, eslint-rules or package-lock.json, and the new entries in')
-    expect(formatReport('main', base, frozen).failed).toBe(true)
+    expect(allowed.text).toContain('This change edits eslint.config.js, eslint-rules or package-lock.json, and the new entries in')
+    expect(allowed.text).toContain(`Declared in ${GROWTH_FILE}: ${SUPPRESSIONS} +5, new rule turned on`)
+    expect(formatReport('main', base, frozen, { declared: [declaration(5)] }).failed).toBe(true)
 
     const comment = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2 } }), [['src/b.ts', `x() // ${D}-line no-alert\ny() // ${D}-line no-alert`]])
-    expect(formatReport('main', base, comment, { configChanged: true }).failed).toBe(true)
+    expect(formatReport('main', base, comment, { configChanged: true, declared: [declaration(1)] }).failed).toBe(true)
+  })
+
+  it('fails when a lint config change adds entries without declaring their number, and teaches the fix', () => {
+    const frozen = suppressionEntries(json({ 'src/a.ts': { 'no-var': 3, 'new-rule': 5 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
+    const report = formatReport('main', base, frozen, { configChanged: true })
+    expect(report).toMatchObject({ failed: true, notice: true })
+    expect(report.text).toContain(`{ "list": "${SUPPRESSIONS}", "added": 6, "reason": "" }`)
+    expect(formatReport('main', base, frozen, { configChanged: true, declared: [declaration(5)] }).failed).toBe(true)
+    expect(formatReport('main', base, frozen, { configChanged: true, declared: [declaration(5), declaration(1)] }).failed).toBe(false)
+    expect(formatReport('main', base, base, { declared: [declaration(5)] })).toMatchObject({ failed: true, notice: false })
   })
 
   it('fails a lint config change that adds to eslint-suppressions.json in files it adds or edits', () => {
     const grown = suppressionEntries(json({ 'src/a.ts': { 'no-var': 2 }, 'src/zznew.ts': { 'no-var': 3 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
-    const added = formatReport('main', base, grown, { configChanged: true, changedFiles: ['package-lock.json', 'src/zznew.ts'] })
+    const added = formatReport('main', base, grown, { configChanged: true, changedFiles: ['package-lock.json', 'src/zznew.ts'], declared: [declaration(3)] })
     expect(added.failed).toBe(true)
     expect(added.text).toContain('  src/zznew.ts  no-var  +3 (eslint-suppressions.json)')
 
     const edited = suppressionEntries(json({ 'src/a.ts': { 'no-var': 3 } }), [['src/b.ts', `x() // ${D}-line no-alert`]])
-    expect(formatReport('main', base, edited, { configChanged: true, changedFiles: ['eslint.config.js', 'src/a.ts'] }).failed).toBe(true)
-    expect(formatReport('main', base, edited, { configChanged: true, changedFiles: ['eslint.config.js'] }).failed).toBe(false)
+    expect(formatReport('main', base, edited, { configChanged: true, changedFiles: ['eslint.config.js', 'src/a.ts'], declared: [declaration(1)] }).failed).toBe(true)
+    expect(formatReport('main', base, edited, { configChanged: true, changedFiles: ['eslint.config.js'], declared: [declaration(1)] }).failed).toBe(false)
   })
 
   it('lets a file that a lint config change renames keep its entries', () => {
@@ -177,7 +192,7 @@ describe('the script on a git repository', () => {
     dirs.push(dir)
     mkdirSync(join(dir, 'src'))
     mkdirSync(join(dir, 'scripts'))
-    cpSync(join(root, 'scripts/lint-baseline.mjs'), join(dir, 'scripts/lint-baseline.mjs'))
+    for (const file of ['scripts/lint-baseline.mjs', 'scripts/baseline-growth.mjs']) cpSync(join(root, file), join(dir, file))
     writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2 } }))
     writeFileSync(join(dir, 'eslint.config.js'), 'export default []\n')
     writeFileSync(join(dir, 'src/a.ts'), `var a = 1\nvar b = 2\nx() // ${D}-line no-alert\n`)
@@ -192,6 +207,8 @@ describe('the script on a git repository', () => {
     const result = spawnSync(process.execPath, ['scripts/lint-baseline.mjs', ...args], { cwd, encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: '' } })
     return { status: result.status, out: result.stdout + result.stderr }
   }
+
+  const declare = (cwd: string, ...growth: object[]) => writeFileSync(join(cwd, GROWTH_FILE), JSON.stringify({ version: 1, growth }))
 
   it('compares the working tree with the base and skips documents', () => {
     const dir = repo()
@@ -214,14 +231,34 @@ describe('the script on a git repository', () => {
     expect(run(dir, '--base', 'HEAD^').status).toBe(0)
   })
 
-  it('allows new entries in eslint-suppressions.json only with a lint config change', () => {
+  it('allows new entries in eslint-suppressions.json only with a lint config change that declares them', () => {
     const dir = repo()
     writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2, 'new-rule': 1 } }))
     expect(run(dir, '--base', 'HEAD').status).toBe(1)
     writeFileSync(join(dir, 'eslint.config.js'), 'export default [{ rules: { "new-rule": "error" } }]\n')
+    expect(run(dir, '--base', 'HEAD').status).toBe(1)
+    declare(dir, declaration(1))
     const allowed = run(dir, '--base', 'HEAD')
     expect(allowed.status).toBe(0)
-    expect(allowed.out).toContain('Allowed: this change edits eslint.config.js')
+    expect(allowed.out).toContain('This change edits eslint.config.js')
+
+    // Once in the base, the declaration does not cover the next growth.
+    git(dir, 'add', '-A')
+    git(dir, 'commit', '--quiet', '-m', 'declared')
+    expect(run(dir, '--base', 'HEAD').status).toBe(0)
+    writeFileSync(join(dir, SUPPRESSIONS), json({ 'src/a.ts': { 'no-var': 2, 'new-rule': 2 } }))
+    writeFileSync(join(dir, 'eslint.config.js'), 'export default [{ rules: { "new-rule": "warn" } }]\n')
+    expect(run(dir, '--base', 'HEAD').status).toBe(1)
+    declare(dir, declaration(1), declaration(1))
+    expect(run(dir, '--base', 'HEAD').status).toBe(0)
+  })
+
+  it('exits 2 with the reason when the declaration is not valid', () => {
+    const dir = repo()
+    declare(dir, { ...declaration(1), reason: ' ' })
+    const result = run(dir, '--base', 'HEAD')
+    expect(result.status).toBe(2)
+    expect(result.out.trim()).toBe(`lint-baseline: ${GROWTH_FILE}: growth[0] needs a "reason".`)
   })
 
   it('counts a change to the local plugin as a lint config change', () => {
@@ -233,6 +270,7 @@ describe('the script on a git repository', () => {
     writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2, 'local/new-rule': 1 } }))
     expect(run(dir, '--base', 'HEAD').status).toBe(1)
     writeFileSync(join(dir, 'eslint-rules/plugin.mjs'), 'export default { rules: { "new-rule": {} } }\n')
+    declare(dir, declaration(1))
     expect(run(dir, '--base', 'HEAD').status).toBe(0)
   })
 
@@ -263,6 +301,7 @@ describe('the script on a git repository', () => {
 
     rmSync(join(dir, 'src/zznew.ts'))
     writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2, '@typescript-eslint/no-explicit-any': 3 } }))
+    declare(dir, declaration(3))
     expect(run(dir, '--base', 'HEAD').status).toBe(0)
     writeFileSync(join(dir, 'src/a.ts'), `var a = 1\nvar b = 2\nx() // ${D}-line no-alert\nexport {}\n`)
     expect(run(dir, '--base', 'HEAD').status).toBe(1)

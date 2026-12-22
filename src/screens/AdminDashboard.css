@@ -315,6 +315,9 @@
   --admin-series-pix: #eb6834;
   --admin-series-store: #1baf7a;
   --admin-series-unknown: #eda100;
+  --admin-status-good: #19713a;
+  --admin-status-warning: #8a6100;
+  --admin-status-bad: #9f2a20;
   margin: 18px calc(50% - 50vw) 0;
   padding: clamp(22px, 4vw, 44px) max(20px, calc((100vw - 1180px) / 2));
   background: var(--admin-plane);
@@ -407,7 +410,7 @@ html.app-shell-rail .admin-members-analytics {
   line-height: 1;
 }
 /* The analytics panel stays light in the dark theme, whose red is too pale to read on it. */
-.admin-checkout-health .admin-alert { border-color: #9f2a20; color: #9f2a20; }
+.admin-checkout-health .admin-alert { border-color: var(--admin-status-bad); color: var(--admin-status-bad); }
 .admin-analytics-filters {
   display: flex;
   align-items: end;
@@ -624,6 +627,15 @@ html.app-shell-rail .admin-members-analytics {
   font-weight: 500;
   letter-spacing: 0.03em;
 }
+/* The panel stays light in the dark theme, so its pills cannot take the theme's colours. */
+.admin-members-analytics .admin-pill.is-active,
+.admin-members-analytics .admin-pill.is-approved { color: var(--admin-status-good); }
+.admin-members-analytics .admin-pill.is-expired,
+.admin-members-analytics .admin-pill.is-started { color: var(--admin-status-warning); }
+.admin-members-analytics .admin-pill.is-rejected,
+.admin-members-analytics .admin-pill.is-error { color: var(--admin-status-bad); }
+.admin-members-analytics .admin-pill.is-canceled,
+.admin-members-analytics .admin-pill.is-unpaid { color: var(--admin-ink-secondary); }
 .admin-payment-history { margin-top: 6px; color: var(--admin-ink-secondary); }
 .admin-payment-history summary { cursor: pointer; font-size: 11px; font-weight: 500; }
 .admin-payment-history ul { min-width: 210px; margin: 6px 0 0; padding: 0; list-style: none; }

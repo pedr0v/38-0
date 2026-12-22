@@ -216,3 +216,30 @@ it.each(['light', 'dark'])('keeps the small texts of the members panel at 4.5:1 
     }
   }
 })
+
+it.each(['light', 'dark'])('keeps the status pills of the members table at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  const data = memberPanelData()
+  const [member] = data.members
+  data.analytics!.filters.filterBy = 'paid_until'
+  data.analytics!.filteredMembers = [member, { ...member, id: 'member-2', memberStatus: 'expired' }, { ...member, id: 'member-3', memberStatus: 'unpaid' }]
+  vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'No período' }))
+  const plane = screen.getByRole('region', { name: 'Analytics de membros' })
+  const rendered = ['membro', 'expirado', 'sem acesso'].map((label) => within(plane).getByText(label))
+  // The panel's sheet also colours the statuses of a payment, which no row shows today.
+  const unused = ['approved', 'started', 'rejected', 'error', 'canceled'].map((status) => {
+    const pill = document.createElement('span')
+    pill.className = `admin-pill is-${status}`
+    return rendered[0].parentElement!.appendChild(pill)
+  })
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    for (const pill of [...rendered, ...unused]) {
+      const behind = over(css.background(pill).color, css.background(plane).color)
+      expect(contrastRatio(css.textColor(pill), behind), `${pill.className} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+    }
+  }
+})

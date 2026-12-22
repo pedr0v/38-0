@@ -6,10 +6,12 @@
 // takes the place of that Daily.
 // The Home offers the draft that is saved when it opens, also after Back from a Daily already open.
 // Only a ranked Daily goes before a season in progress: a replay waits until that season is over.
+// The loading screen shows at the tap, while the ranked Daily still asks the server about this build.
 import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import type { AuthValue } from '../src/authContext'
+import type { DailyClientGateResult } from '../src/dailyClientGate'
 import { setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
 import type { SeasonState } from '../src/engine/season'
@@ -35,9 +37,17 @@ vi.mock('@capacitor/app', () => ({
   },
 }))
 
-vi.mock('../src/dailyClientGate', () => ({
-  checkDailyClientCurrent: async () => ({ status: 'current' as const }),
+const gate = vi.hoisted(() => ({
+  check: vi.fn<() => Promise<DailyClientGateResult>>(),
+  update: vi.fn<() => Promise<boolean>>(),
+  reload: vi.fn(async () => {}),
 }))
+vi.mock('../src/dailyClientGate', () => ({ checkDailyClientCurrent: gate.check }))
+vi.mock('../src/ota', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/ota')>(),
+  applyLatestOtaUpdateNow: gate.update,
+}))
+vi.mock('../src/clientBuildReload', () => ({ reloadForCurrentClientBuild: gate.reload }))
 vi.mock('../src/streakShield', async (importOriginal) => ({
   ...await importOriginal<typeof import('../src/streakShield')>(),
   applyStreakShieldBeforeDaily: async () => 'skipped',
@@ -264,6 +274,9 @@ beforeEach(() => {
   localStorage.clear()
   setLang('en')
   starts.settled = 0
+  gate.check.mockReset().mockResolvedValue({ status: 'current' })
+  gate.update.mockReset().mockResolvedValue(false)
+  gate.reload.mockClear()
   configs.home = ordinary
   gtag = vi.fn()
   ;(window as unknown as { gtag?: unknown }).gtag = gtag
@@ -650,4 +663,94 @@ it('stops offering the ranked Daily when a Career draft took its place', async (
   expect(await savedDraftTeam()).toBe('Career FC')
   await browserBack()
   expect(await homeOffer()).toBeNull()
+}, 20_000)
+
+const STALE: DailyClientGateResult = {
+  status: 'stale', mismatches: ['client-build'], serverClientBuildId: '2026-12-22.1', serverEngineVersion: 8,
+  serverEngineFingerprint: 'a'.repeat(64),
+}
+/** Taps the ranked Daily while the server does not answer. The return value is its answer. */
+async function tapUnansweredDaily() {
+  let answer: (result: DailyClientGateResult) => void = () => {}
+  gate.check.mockImplementationOnce(() => new Promise((resolve) => { answer = resolve }))
+  configs.home = await rankedDaily()
+  await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await waitFor(() => expect(gate.check).toHaveBeenCalledTimes(1))
+  return (result: DailyClientGateResult) => act(async () => {
+    answer(result)
+    await new Promise((done) => setTimeout(done, 0))
+  })
+}
+
+it('shows the loading screen at the tap, before the server answers, and opens one game', async () => {
+  const answer = await tapUnansweredDaily()
+  expect(loadingScreen()).toBeTruthy()
+  // The minimum time already runs: the wait for the server is part of it.
+  expect(minimumWaits).toHaveLength(1)
+  // Longer than the draw takes to say it is ready, and it still does not say so.
+  await act(async () => { await new Promise((done) => setTimeout(done, 1_300)) })
+  expect(loadingScreen()?.textContent).toContain('drawing your opponent...')
+
+  fireEvent.click(screen.getByRole('button', { name: 'start from the Home' }))
+  expect(gate.check).toHaveBeenCalledTimes(1)
+  expect(await attemptsUsed()).toBe(0)
+
+  await answer({ status: 'current' })
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Daily FC')
+  expect(loadingScreen()).toBeNull()
+  expect(await attemptsUsed()).toBe(1)
+  expect(startEvents().sort()).toEqual(['daily_started', 'draft_started'])
+}, 20_000)
+
+it('uses no attempt when Back leaves the loading screen before the server answers', async () => {
+  const answer = await tapUnansweredDaily()
+  expect(loadingScreen()).toBeTruthy()
+
+  await browserBack()
+  expect(location.pathname).toBe('/arquivo')
+  expect(loadingScreen()).toBeNull()
+
+  await answer({ status: 'current' })
+  await vi.dynamicImportSettled()
+  expect(loadingScreen()).toBeNull()
+  expect(starts.settled).toBe(0)
+  expect(await attemptsUsed()).toBe(0)
+  expect(await savedDraftTeam()).toBeUndefined()
+  expect(startEvents()).toEqual([])
+}, 20_000)
+
+it.each([
+  ['site', false, /page will reload/i],
+  ['app', true, /requires the latest app version/i],
+])('takes the loading screen away before the update notice on the %s', async (_where, isNative, text) => {
+  native.enabled = isNative
+  const alerts: { text: string; loading: boolean }[] = []
+  vi.spyOn(window, 'alert').mockImplementation((message) => {
+    alerts.push({ text: String(message), loading: loadingScreen() !== null })
+  })
+  let updated: (applied: boolean) => void = () => {}
+  gate.update.mockImplementationOnce(() => new Promise((resolve) => { updated = resolve }))
+  const answer = await tapUnansweredDaily()
+  expect(loadingScreen()).toBeTruthy()
+
+  await answer(STALE)
+  if (isNative) {
+    // The app downloads its update first, with the loading screen still up.
+    expect(gate.update).toHaveBeenCalledTimes(1)
+    expect(loadingScreen()).toBeTruthy()
+    await act(async () => { updated(false) })
+  }
+  // The app shell tells it in its sheet, the site in the browser's alert().
+  await waitFor(() => expect(alerts.length > 0 || screen.queryByRole('dialog', { name: text }) !== null).toBe(true))
+  expect(loadingScreen()).toBeNull()
+  for (const alert of alerts) {
+    expect(alert.text).toMatch(text)
+    expect(alert.loading).toBe(false)
+  }
+  if (!isNative) await waitFor(() => expect(gate.reload).toHaveBeenCalledWith('2026-12-22.1'))
+  expect(await attemptsUsed()).toBe(0)
+  expect(startEvents()).toEqual([])
 }, 20_000)

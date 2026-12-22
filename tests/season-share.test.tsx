@@ -397,9 +397,12 @@ describe('when the short link is asked for', () => {
     return (link: typeof SHORT_LINK | null = SHORT_LINK) => act(async () => { release(link) })
   }
 
-  // The mouse of the player reaches the primary share button.
-  const aimAtShare = () =>
-    fireEvent.pointerEnter(document.querySelector('.final-actions .share-primary')!, { pointerType: 'mouse' })
+  // The mouse of the player moves onto a button.
+  const moveMouseTo = (button: HTMLElement) => {
+    fireEvent.pointerEnter(button, { pointerType: 'mouse' })
+    fireEvent.pointerMove(button, { pointerType: 'mouse', movementX: 0, movementY: -2 })
+  }
+  const aimAtShare = () => moveMouseTo(document.querySelector<HTMLElement>('.final-actions .share-primary')!)
 
   // One mounted screen that goes from one state, campaign or account to the next.
   function screen(first: SeasonState, rng: Rng, over: Partial<GameConfig> = {}, account?: AuthValue) {
@@ -566,16 +569,35 @@ describe('when the short link is asked for', () => {
 
       // What is around the share buttons is not a share: the replay buttons, a swipe over a button.
       const rematch = action(view.container, 'Revanche (mesmo time)')
-      fireEvent.pointerEnter(rematch, { pointerType: 'mouse' })
+      moveMouseTo(rematch)
       fireEvent.focus(rematch)
       fireEvent.click(rematch)
       for (const name of ['💾 Salvar manchete', 'WhatsApp', 'Instagram']) {
         fireEvent.pointerEnter(action(view.container, name), { pointerType: 'touch' })
         fireEvent.pointerDown(action(view.container, name), { pointerType: 'touch' })
+        fireEvent.pointerMove(action(view.container, name), { pointerType: 'touch', movementX: 0, movementY: -9 })
         fireEvent.pointerCancel(action(view.container, name), { pointerType: 'touch' })
       }
       await settle()
       expect(asked()).toBe(0)
+    })
+
+    // "Pular mesmo assim" ends the campaign and the paper opens under the cursor. The browser sends
+    // pointerenter for a mouse that did not move, and Safari a pointermove of 0 by 0.
+    it.each(['⚔️ Desafiar um amigo', '💾 Salvar manchete', 'WhatsApp'])('asks for none while the cursor rests on %s, and for one when the mouse moves', async (name) => {
+      const { view } = renderSeason('title')
+      const button = action(view.container, name)
+      fireEvent.pointerOver(button, { pointerType: 'mouse' })
+      fireEvent.pointerEnter(button, { pointerType: 'mouse' })
+      fireEvent.pointerMove(button, { pointerType: 'mouse', movementX: 0, movementY: 0 })
+      await settle()
+      expect(asked()).toBe(0)
+
+      for (const movementX of [1, 4, -2]) fireEvent.pointerMove(button, { pointerType: 'mouse', movementX, movementY: 0 })
+      await settle()
+      moveMouseTo(button)
+      expect(asked()).toBe(1)
+      await settle()
     })
 
     it.each([
@@ -591,7 +613,7 @@ describe('when the short link is asked for', () => {
       Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: () => {} })
       vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
       for (const reach of [
-        (button: HTMLElement) => fireEvent.pointerEnter(button, { pointerType: 'mouse' }),
+        moveMouseTo,
         (button: HTMLElement) => fireEvent.focus(button),
         (button: HTMLElement) => fireEvent.click(button),
       ]) {
@@ -610,7 +632,7 @@ describe('when the short link is asked for', () => {
     // "Salvar manchete" is off while a tap waits for the profile of the account. That tap asked for the
     // link of its challenge; another team name makes another challenge, which nobody went to share yet.
     it.each([
-      ['the mouse', (button: HTMLElement) => { fireEvent.pointerEnter(button, { pointerType: 'mouse' }) }],
+      ['the mouse', moveMouseTo],
       ['the focus', (button: HTMLElement) => { fireEvent.focus(button) }],
       ['a touch', (button: HTMLElement) => {
         fireEvent.pointerEnter(button, { pointerType: 'touch' })
@@ -691,7 +713,7 @@ describe('when the short link is asked for', () => {
 
     it('keeps the link of the campaign when the paper is closed and opened again', async () => {
       const { view, button } = renderSeason('title')
-      fireEvent.pointerEnter(button, { pointerType: 'mouse' })
+      moveMouseTo(button)
       await settle()
       fireEvent.click(view.container.querySelector('.close-paper')!)
       expect(view.container.querySelector('.final-actions')).toBeNull()

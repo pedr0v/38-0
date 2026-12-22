@@ -1914,12 +1914,16 @@ export function Season({
     if (mayAskShortLinkEarly(challengeToken)) prepareShortLink()
   })
   useEffect(() => prepareShortLinkEarly(), [terminal, season.id, challengeToken])
-  // A mouse arrives and the keyboard focus lands before the click, so the link has time to come. A
-  // finger gives no such notice, and a swipe that starts on a button is not a share: touch counts
-  // on the click. The capture phase also covers a screen reader, which may send the click alone.
+  // A mouse moves over the button and the keyboard focus lands before the click, so the link has time
+  // to come. A paper that opens under a still cursor is not a share: the browser then sends
+  // pointerenter, and Safari also a pointermove with no movement when the page scrolls or changes. A
+  // finger gives no such notice, and a swipe that starts on a button is not a share: touch counts on
+  // the click. The capture phase also covers a screen reader, which may send the click alone.
   // A button that is off gets none of these: React still sends it the pointer and focus events.
   const shareIntent = {
-    onPointerEnter: (event: ReactPointerEvent) => { if (event.pointerType !== 'touch') prepareShortLink() },
+    onPointerMove: (event: ReactPointerEvent) => {
+      if (event.pointerType !== 'touch' && (event.movementX || event.movementY)) prepareShortLink()
+    },
     onFocus: prepareShortLink,
     onClickCapture: prepareShortLink,
   }

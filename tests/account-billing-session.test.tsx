@@ -5,6 +5,7 @@
 // its answer. Only the network (Supabase) is fake.
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useState } from 'react'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { AuthCtx, type AuthValue } from '../src/authContext'
@@ -91,7 +92,7 @@ it.each([
   expect((await reactivate()).disabled).toBe(false)
 })
 
-it('still reads the profile when the drawer closes before the answer', async () => {
+it('keeps the running button busy when the drawer hides and shows again', async () => {
   const reply = Promise.withResolvers<unknown>()
   server.invoke.mockReturnValueOnce(reply.promise)
   const refreshProfile = vi.fn(async () => true)
@@ -102,9 +103,75 @@ it('still reads the profile when the drawer closes before the answer', async () 
   view.rerender(drawer({ refreshProfile, isSessionCurrent }, false))
   view.rerender(drawer({ refreshProfile, isSessionCurrent }))
   expect((await screen.findByRole<HTMLButtonElement>('button', { name: 'Reativando…' })).disabled).toBe(true)
-  view.rerender(drawer({ refreshProfile, isSessionCurrent }, false))
   await act(async () => { reply.resolve({ data: { ok: true }, error: null }) })
   expect(refreshProfile).toHaveBeenCalledOnce()
+})
+
+// App.tsx renders `{accountOpen && <AccountModal … />}`: closing the drawer unmounts it.
+describe('the drawer closed before the answer', () => {
+  const ok = { data: { ok: true }, error: null }
+
+  it('reads the profile once, and no longer offers to reactivate when it opens again', async () => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const read = vi.fn()
+    const isSessionCurrent = () => true
+    function App({ accountOpen }: { accountOpen: boolean }) {
+      const [subscriptionActive, setSubscriptionActive] = useState(false)
+      const refreshProfile = async () => { read(); setSubscriptionActive(true); return true }
+      return accountOpen && drawer({
+        isSessionCurrent, refreshProfile, subscriptionActive,
+        subscriptionCanceled: !subscriptionActive, subscriptionReactivatable: !subscriptionActive,
+      })
+    }
+    const view = render(<App accountOpen />)
+    fireEvent.click(await reactivate())
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.rerender(<App accountOpen={false} />)
+    expect(screen.queryByRole('button')).toBeNull()
+    await act(async () => { reply.resolve(ok) })
+    expect(read).toHaveBeenCalledOnce()
+
+    view.rerender(<App accountOpen />)
+    expect(await screen.findByRole('button', { name: 'Gerenciar assinatura' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Reativar assinatura' })).toBeNull()
+    expect(read).toHaveBeenCalledOnce()
+  })
+
+  it.each([
+    ['another account', 'member-2'],
+    ['the same account signed in again', 'member-1'],
+  ])('reads and shows nothing for %s', async (_who, userId) => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const before = vi.fn(async () => true)
+    const after = vi.fn(async () => true)
+    let current = true
+    const view = render(drawer({ refreshProfile: before, isSessionCurrent: () => current }))
+    fireEvent.click(await reactivate())
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.unmount()
+    current = false
+    server.stored = { id: userId, token: 'second' }
+    render(drawer({ userId, refreshProfile: after, isSessionCurrent: () => true }))
+    await act(async () => { reply.resolve(ok) })
+    expect(before).not.toHaveBeenCalled()
+    expect(after).not.toHaveBeenCalled()
+    expect(document.body.textContent).not.toMatch(/Assinatura reativada|Não consegui reativar/)
+    expect((await reactivate()).disabled).toBe(false)
+  })
+
+  it('does not read the profile after a refusal', async () => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const refreshProfile = vi.fn(async () => true)
+    const view = render(drawer({ refreshProfile, isSessionCurrent: () => true }))
+    fireEvent.click(await reactivate())
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.unmount()
+    await act(async () => { reply.resolve({ data: null, error: { message: 'refused' } }) })
+    expect(refreshProfile).not.toHaveBeenCalled()
+  })
 })
 
 describe('the Stripe portal', () => {

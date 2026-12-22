@@ -230,9 +230,11 @@ it.each(['member-2', 'member-1'])('keeps a late reply out of the new session for
   const reply = Promise.withResolvers<unknown>()
   const refreshProfile = vi.fn(async () => true)
   server.invoke.mockReturnValueOnce(reply.promise)
-  const view = renderPage({ refreshProfile, isSessionCurrent: () => true })
+  let current = true
+  const view = renderPage({ refreshProfile, isSessionCurrent: () => current })
   await cancelAnyway()
   await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+  current = false
   server.stored = { id: userId, token: 'second' }
   view.rerender(page({ userId, isSessionCurrent: () => true }))
   fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
@@ -250,6 +252,49 @@ it.each(['member-2', 'member-1'])('keeps a late reply out of the new session for
   await act(async () => { next.resolve(failure('woovi-cancel-failed')) })
   expect(confirm.disabled).toBe(false)
   expect(screen.getByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
+})
+
+// App.tsx renders the page only while its screen is shown: leaving it unmounts it.
+describe('the page left before the answer', () => {
+  it.each([
+    ['reads the profile once', true, true, 1],
+    ['does not read the profile after a refusal', true, false, 0],
+    ['does not read the profile once the session changed', false, true, 0],
+  ])('%s', async (_what, sameSession, success, reads) => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const refreshProfile = vi.fn(async () => true)
+    let current = true
+    const view = renderPage({ refreshProfile, isSessionCurrent: () => current })
+    await cancelAnyway()
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.unmount()
+    current = sameSession
+    await act(async () => { reply.resolve(success ? { data: { ok: true, canceled: true }, error: null } : failure('woovi-cancel-failed')) })
+    expect(refreshProfile).toHaveBeenCalledTimes(reads)
+    expect(statusReads()).toBe(1)
+  })
+
+  it('shows nothing of the previous account to the next one', async () => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    const before = vi.fn(async () => true)
+    const after = vi.fn(async () => true)
+    let current = true
+    const view = renderPage({ refreshProfile: before, isSessionCurrent: () => current })
+    await cancelAnyway()
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    view.unmount()
+    current = false
+    server.stored = { id: 'member-2', token: 'second' }
+    renderPage({ userId: 'member-2', refreshProfile: after, isSessionCurrent: () => true })
+    expect(await screen.findByText(/^Renova em /)).toBeTruthy()
+    await act(async () => { reply.resolve({ data: { ok: true, canceled: true }, error: null }) })
+    expect(before).not.toHaveBeenCalled()
+    expect(after).not.toHaveBeenCalled()
+    expect(screen.queryByRole('status')).toBeNull()
+    expect(statusReads()).toBe(2)
+  })
 })
 
 describe('undoing the move back to Membro', () => {

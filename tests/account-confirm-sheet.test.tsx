@@ -367,6 +367,27 @@ describe.each(QUESTIONS)('$name', (question) => {
   })
 })
 
+it.each([
+  ['reads the profile once', true, { ok: true, canceled: true }, 1],
+  ['does not read the profile after a refusal', true, { ok: false, error: 'refused' }, 0],
+  ['does not read the profile once the session changed', false, { ok: true, canceled: true }, 0],
+])('a drawer closed while the membership is canceled %s', async (_what, sameSession, answer, reads) => {
+  const [question] = QUESTIONS
+  const reply = Promise.withResolvers<unknown>()
+  question.server.mockReturnValueOnce(reply.promise)
+  const refreshProfile = vi.fn(async () => true)
+  let current = true
+  const { opener, unmount } = await mount(question, { auth: { refreshProfile, isSessionCurrent: () => current } })
+  fireEvent.click(opener)
+  fireEvent.click(within(await openSheet(question.copy.pt.title)).getByRole('button', { name: question.copy.pt.yes }))
+  await settle()
+  expect(question.server).toHaveBeenCalledOnce()
+  unmount()
+  current = sameSession
+  await act(async () => { reply.resolve(answer) })
+  expect(refreshProfile).toHaveBeenCalledTimes(reads)
+})
+
 describe('what deleting the account says about the subscription', () => {
   it.each([
     ['pt', 'Apagar sua conta e sala de troféus do 38-0?', [

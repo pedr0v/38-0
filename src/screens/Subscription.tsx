@@ -320,7 +320,11 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     const result: { ok: boolean; canceled?: boolean } = rail === 'native'
       ? await manageNativeSubscription(origin.isCurrent)
       : await manageSubscription(auth.provider, origin)
-    if (!origin.isCurrent()) return
+    if (!origin.isCurrent()) {
+      // Leaving the page unmounts it. The profile still belongs to the session that asked.
+      if (result.ok && isSessionCurrent?.()) await auth.refreshProfile()
+      return
+    }
     if (!result.ok) {
       setMsg(cancelFailed())
       return

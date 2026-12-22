@@ -286,7 +286,6 @@ export function AccountModal({
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
   const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open)
-  // Not tied to `open`: a drawer closed while the subscription resumes still reads the profile again.
   const { origin: session } = useConfirmedAction(auth.userId)
   const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' } | null>(null)
   const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
@@ -878,7 +877,10 @@ export function AccountModal({
     const base = L('Não consegui abrir o gerenciamento agora.', 'Couldn\'t open management right now.', 'No pude abrir la gestión ahora.')
     try {
       const r = await manageSubscription(auth.provider, origin)
-      if (!origin.isCurrent()) return
+      if (!origin.isCurrent()) {
+        if (r.canceled && auth.isSessionCurrent?.()) await auth.refreshProfile()
+        return
+      }
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         setMsg(failureMessage(base, r.error))
@@ -904,14 +906,14 @@ export function AccountModal({
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription(session)
+      // Closing the drawer unmounts it. The profile still belongs to the session that asked.
+      if (r.ok && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
       if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         setMsg(failureMessage(base, r.error))
         return
       }
-      await auth.refreshProfile()
-      if (!session.isCurrent()) return
       void nativeNotify(NotificationType.Success)
       setInfo(L('Assinatura reativada! A renovação volta no fim do período atual.', 'Subscription reactivated! Renewals resume at the end of the current period.', '¡Suscripción reactivada! La renovación vuelve al final del período actual.'))
     } catch {

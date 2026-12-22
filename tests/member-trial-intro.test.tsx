@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({ invoke: vi.fn(), trackEvent: vi.fn(), funnel: 
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
   getSupabase: vi.fn(async () => ({
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'buyer' } } } }) },
+    auth: { getSession: async () => ({ data: { session: { user: { id: 'intro-user' } } } }) },
     functions: { invoke: mocks.invoke },
     rpc: async () => ({ data: null, error: null }),
   })),

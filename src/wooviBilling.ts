@@ -1,4 +1,4 @@
-import { invokeConfirmed, type Confirmation } from './confirmedRequest'
+import { invokeConfirmed, SESSION_UNAVAILABLE, type Confirmation } from './confirmedRequest'
 import { billingCountry, billingRegionPayload } from './billingRegion'
 import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { nativeStoreProvider } from './native'
@@ -213,6 +213,7 @@ async function invoke(name: WooviEndpoint, body: Record<string, unknown>, origin
       answer = await sb.functions.invoke(name, { body })
     }
     const { data, error } = answer
+    if (error?.message === SESSION_UNAVAILABLE) return { ok: false, error: offerErrorMessage(SESSION_UNAVAILABLE), code: SESSION_UNAVAILABLE }
     if (error) {
       try {
         const response: unknown = hasJsonBody(error.context) ? await error.context.json() : undefined
@@ -239,11 +240,14 @@ export async function createWooviCheckout(input: {
   context?: CheckoutContext
   /** PIX Automático only: start the mandate when the period already paid ends. */
   start?: WooviCheckoutStartRequest
+  /** The session on screen: the request goes only with it. */
+  owner?: Confirmation
 }): Promise<WooviCheckoutResult> {
   if (billingCountry() !== undefined && billingCountry() !== 'BR') {
     return { ok: false, error: errorMessage('unavailable') }
   }
-  const result = await invoke('woovi-checkout', { ...input, ...billingRegionPayload() })
+  const { owner, ...request } = input
+  const result = await invoke('woovi-checkout', { ...request, ...billingRegionPayload() }, owner)
   if (result.ok === false) {
     const failure = result as Failure
     if (failure.resumeAttemptId) replaceWooviAttempt(input.attemptId, failure.resumeAttemptId)
@@ -270,8 +274,8 @@ function checkoutStart(value: unknown): WooviCheckoutStart | undefined {
   return undefined
 }
 
-export async function getWooviCheckoutStatus(attemptId: string): Promise<WooviStatusResult> {
-  const result = await invoke('woovi-status', { attemptId })
+export async function getWooviCheckoutStatus(attemptId: string, owner?: Confirmation): Promise<WooviStatusResult> {
+  const result = await invoke('woovi-status', { attemptId }, owner)
   if (result.ok === false) return result as Failure
   if (!['pending', 'paid', 'authorized', 'expired', 'canceled', 'failed'].includes(String(result.status))) {
     return { ok: false, error: errorMessage() }

@@ -162,7 +162,7 @@ describe('Woovi account checkout', () => {
     )
 
     await waitFor(() => expect(screen.getByLabelText('woovi-inline').textContent).toContain('pix-recurring:attempt-pix-recurring:Jogador A'))
-    expect(mocks.startCheckout).toHaveBeenCalledWith('pix-recurring')
+    expect(mocks.startCheckout).toHaveBeenCalledWith('pix-recurring', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.getByRole('dialog', { name: 'Pagamento PIX' })).toBeTruthy()
 
     view.rerender(
@@ -184,7 +184,7 @@ describe('Woovi account checkout', () => {
       </AuthCtx.Provider>,
     )
     await waitFor(() => expect(screen.getByLabelText('woovi-inline').textContent).toContain('pix:attempt-pix'))
-    expect(mocks.startCheckout).toHaveBeenLastCalledWith('pix')
+    expect(mocks.startCheckout).toHaveBeenLastCalledWith('pix', { owner: expect.objectContaining({ userId: expect.any(String) }) })
   })
 
   it('refreshes and tracks a server-confirmed payment only for the same open account', async () => {
@@ -242,7 +242,7 @@ describe('Woovi account checkout', () => {
     )
 
     expect(await screen.findByText(note)).toBeTruthy()
-    expect(mocks.startCheckout).toHaveBeenCalledWith('card')
+    expect(mocks.startCheckout).toHaveBeenCalledWith('card', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.queryByText(/Não consegui abrir o pagamento agora/)).toBeNull()
   })
 
@@ -271,7 +271,7 @@ describe('Woovi account checkout', () => {
     )
 
     expect(await screen.findByText(WAIT)).toBeTruthy()
-    expect(mocks.startCheckout).toHaveBeenCalledWith('card')
+    expect(mocks.startCheckout).toHaveBeenCalledWith('card', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.queryByText(/Não consegui abrir o pagamento agora/)).toBeNull()
     expect(screen.queryByText(/billing-card-checkout-pending/)).toBeNull()
   })
@@ -285,7 +285,7 @@ describe('Woovi account checkout', () => {
     )
 
     expect(await screen.findByText(WAIT)).toBeTruthy()
-    expect(mocks.startCheckout).toHaveBeenCalledWith('patron-card', { payerStep: true })
+    expect(mocks.startCheckout).toHaveBeenCalledWith('patron-card', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.queryByText(/Não consegui abrir o pagamento agora/)).toBeNull()
     expect(screen.queryByText(/billing-card-checkout-pending/)).toBeNull()
     // No payer form either: that step belongs to `billing-payer-required` alone.
@@ -323,7 +323,7 @@ describe('Woovi account tier extras', () => {
       </AuthCtx.Provider>,
     )
 
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('patron-pix', { payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('patron-pix', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
   })
 
   it('gifts through a real form, never through a browser prompt', async () => {
@@ -342,7 +342,7 @@ describe('Woovi account tier extras', () => {
     })
     fireEvent.click(screen.getByRole('button', { name: /Presentear Patrono · R\$36/ }))
 
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('gift-patron-pix', { recipient: 'amigo-9', payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('gift-patron-pix', { recipient: 'amigo-9', payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(prompt).not.toHaveBeenCalled()
   })
 
@@ -365,7 +365,7 @@ describe('Woovi account tier extras', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Presentear um amigo' }))
     fireEvent.change(screen.getByPlaceholderText('38zero.com.br/u/craque-10'), { target: { value: 'amigo-9' } })
     fireEvent.click(screen.getByRole('button', { name: /Presentear Membro · R\$12/ }))
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('gift-pix', { recipient: 'amigo-9', payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('gift-pix', { recipient: 'amigo-9', payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
   })
 
   it('leads to Patrono again once the store subscription no longer renews', () => {

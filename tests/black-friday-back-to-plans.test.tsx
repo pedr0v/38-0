@@ -328,7 +328,7 @@ describe('a USD offer on its way to the Stripe checkout', () => {
     noBrazilianRail(document.querySelector<HTMLElement>('.benefits-page .benefits-plan-card')!)
     await buyMemberYear('annual')
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout.mock.calls[0]).toEqual(['black-2026-member-annual-usd', { payerStep: true }])
+    expect(harness.startCheckout.mock.calls[0]).toEqual(['black-2026-member-annual-usd', { payerStep: true, owner: expect.objectContaining({ userId: 'user-black-friday' }) }])
     const drawer = await screen.findByRole('dialog', { name: 'Sua conta' })
     expect(screen.queryByRole('dialog', { name: 'Pagamento PIX' })).toBeNull()
     noBrazilianRail(drawer)
@@ -340,7 +340,7 @@ describe('a USD offer on its way to the Stripe checkout', () => {
     const notice = await screen.findByRole('dialog', { name: 'Black Friday 38-0' })
     noBrazilianRail(notice)
     fireEvent.click(within(notice.querySelector<HTMLElement>('[data-offer="patron-annual"]')!).getByRole('button', { name: 'Cartão' }))
-    await waitFor(() => expect(harness.startCheckout.mock.calls[0]).toEqual(['black-2026-patron-annual-usd', { payerStep: true }]))
+    await waitFor(() => expect(harness.startCheckout.mock.calls[0]).toEqual(['black-2026-patron-annual-usd', { payerStep: true, owner: expect.objectContaining({ userId: 'user-black-friday' }) }]))
     expect(screen.queryByRole('dialog', { name: 'Pagamento PIX' })).toBeNull()
   })
 

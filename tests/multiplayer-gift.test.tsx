@@ -492,6 +492,7 @@ describe('gift checkout inside the room', () => {
       recipient: RIVAL_KEY,
       message: 'boa sorte',
       context: { roomCode: 'ABC123' },
+      owner: expect.objectContaining({ userId: expect.any(String) }),
     }))
     await waitFor(() => expect(wooviMocks.create).toHaveBeenCalledWith({
       plan: 'gift-pix',
@@ -500,6 +501,7 @@ describe('gift checkout inside the room', () => {
       recipient: RIVAL_KEY,
       message: 'boa sorte',
       context: { roomCode: 'ABC123' },
+      owner: expect.objectContaining({ userId: expect.any(String) }),
     }))
     // A one-off gift opens the QR code at once, never the PIX Automático form.
     expect(within(modal).queryByText('Details for Automatic PIX')).toBeNull()

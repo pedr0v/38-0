@@ -1517,7 +1517,7 @@ describe('account drawer · every plan reaches its checkout', () => {
     [{ method: 'pix-recurring', cycle: 'monthly' }, 'pix-recurring'],
   ] as const)('opens the %o intent as the %s plan', async (intent, plan) => {
     renderDrawer(authValue(), { initialCheckoutIntent: intent })
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith(plan))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith(plan, { owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(mocks.startCheckout).toHaveBeenCalledOnce()
   })
 
@@ -1529,7 +1529,7 @@ describe('account drawer · every plan reaches its checkout', () => {
     expect(await screen.findByRole('dialog', { name: 'Pagamento PIX' })).toBeTruthy()
     expect(await screen.findByRole('img', { name: 'QR Code do pagamento PIX' })).toBeTruthy()
     expect(mocks.wooviCreate).toHaveBeenCalledWith(expect.objectContaining({ plan: 'pix', attemptId: 'attempt-pix' }))
-    await waitFor(() => expect(mocks.wooviStatus).toHaveBeenCalledWith('attempt-pix'))
+    await waitFor(() => expect(mocks.wooviStatus).toHaveBeenCalledWith('attempt-pix', expect.objectContaining({ userId: expect.any(String) })))
     await waitFor(() => expect(refreshProfile).toHaveBeenCalledOnce())
     expect(mocks.trackMembershipPurchasedOnce).toHaveBeenCalledOnce()
   })
@@ -1552,7 +1552,7 @@ describe('account drawer · every plan reaches its checkout', () => {
   ] as [MembershipCheckoutRequest, Record<string, string>][])('starts the %o plan request', async (request, options) => {
     renderDrawer(authValue(), { initialCheckoutPlan: request })
     // Every plan request says the drawer can show the card payer step.
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith(request.plan, { ...options, payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith(request.plan, { ...options, payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
     if (request.plan === 'patron-card') return
     // The PIX plans open the Woovi checkout in the drawer. A recurring plan asks for the customer first.
     expect(await screen.findByRole('dialog', { name: 'Pagamento PIX' })).toBeTruthy()
@@ -1654,7 +1654,7 @@ describe('account drawer · every plan reaches its checkout', () => {
     const storeMember = member({ provider: 'apple', subscriptionActive: true, renewsAt: '2031-10-27T12:00:00Z', paidUntil: '2031-10-27T12:00:00Z' })
     const view = renderDrawer(storeMember, { initialCheckoutPlan: { plan: 'native-patron-monthly' } })
 
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('native-patron-monthly', { payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('native-patron-monthly', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(manageLink().disabled).toBe(true)
     expect(manageLink().textContent).toBe('Gerenciar / cancelar assinatura')
     // No other link reads "Abrindo…" either: the Discord role link of a member did, by `busy`.
@@ -1742,7 +1742,7 @@ describe('account drawer · every plan reaches its checkout', () => {
     mocks.native = true
     mocks.nativeExperience = true
     renderDrawer(member({ provider: 'apple', subscriptionActive: true }), { initialCheckoutPlan: { plan: 'native-patron-monthly' } })
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('native-patron-monthly', { payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('native-patron-monthly', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(await screen.findByText(/Compra enviada à App Store/)).toBeTruthy()
   })
 
@@ -1781,7 +1781,7 @@ describe('account drawer · every plan reaches its checkout', () => {
     fireEvent.change(await screen.findByPlaceholderText('código'), { target: { value: '123456' } })
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar' }))
 
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('lifetime-member', { payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('lifetime-member', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(await screen.findByRole('dialog', { name: 'Pagamento PIX' })).toBeTruthy()
   })
 })
@@ -1807,7 +1807,7 @@ describe('account drawer · the card payer step', () => {
   it('shows the payer form instead of an error, then retries with the payer', async () => {
     mocks.startCheckout.mockResolvedValueOnce(payerRequired()).mockResolvedValueOnce({ ok: true })
     render(<Harness />)
-    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith(PLAN, { payerStep: true }))
+    await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith(PLAN, { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
 
     const dialog = await screen.findByRole('dialog', { name: 'Pagamento no cartão' })
     expect(within(dialog).getByText('Dados para pagar no cartão')).toBeTruthy()
@@ -1825,6 +1825,7 @@ describe('account drawer · the card payer step', () => {
     expect(mocks.startCheckout).toHaveBeenLastCalledWith(PLAN, {
       payerStep: true,
       payer: { name: 'Maria da Silva', cpfCnpj: '12345678909' },
+      owner: expect.objectContaining({ userId: expect.any(String) }),
     })
   })
 

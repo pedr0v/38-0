@@ -413,7 +413,7 @@ describe('the account drawer hosts the PIX Automático that starts later', () =>
     renderDrawer({ paidUntil }, { initialCheckoutPlan: { plan: 'pix-recurring', start: 'after-paid-period' } })
 
     await waitFor(() => expect(mocks.inlineProps?.attemptId).toBe('attempt-pix-recurring'))
-    expect(mocks.startCheckout).toHaveBeenCalledWith('pix-recurring', { start: 'after-paid-period', payerStep: true })
+    expect(mocks.startCheckout).toHaveBeenCalledWith('pix-recurring', { start: 'after-paid-period', payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(mocks.inlineProps).toMatchObject({ plan: 'pix-recurring', start: 'after-paid-period' })
     // The host's mirror of the rule: the clock minus the grace days.
     expect(mocks.inlineProps?.firstChargeAt).toBe(at(Date.parse(paidUntil) - 3 * DAY))
@@ -449,7 +449,7 @@ describe('the account drawer hosts the PIX Automático that starts later', () =>
     forgetInline()
     renderDrawer({ paid: false, provider: null }, { initialCheckoutPlan: { plan: 'patron-pix-recurring' } })
     await waitFor(() => expect(mocks.inlineProps?.plan).toBe('patron-pix-recurring'))
-    expect(mocks.startCheckout).toHaveBeenLastCalledWith('patron-pix-recurring', { payerStep: true })
+    expect(mocks.startCheckout).toHaveBeenLastCalledWith('patron-pix-recurring', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(mocks.inlineProps?.start).toBeUndefined()
   })
 
@@ -605,7 +605,7 @@ describe('from the paid one-off PIX to the approved PIX Automático, in the draw
     await waitFor(() => expect(refreshProfile).toHaveBeenCalledTimes(2))
     expect(mocks.trackMembershipPurchasedOnce).toHaveBeenCalledTimes(1)
     expect(mocks.rememberPendingMembershipPurchase).not.toHaveBeenCalled()
-    expect(mocks.getWooviCheckoutStatus).toHaveBeenLastCalledWith(request.attemptId)
+    expect(mocks.getWooviCheckoutStatus).toHaveBeenLastCalledWith(request.attemptId, expect.objectContaining({ userId: 'user-a' }))
 
     // 5. The way back shows the account.
     fireEvent.click(screen.getByRole('button', { name: 'Voltar para minha conta' }))

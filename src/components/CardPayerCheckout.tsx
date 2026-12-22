@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { holdFloatingAds } from '../ads'
 import { startCheckout, type CheckoutPlan } from '../billing'
+import type { Confirmation } from '../confirmedRequest'
 import { L } from '../i18n'
 import { offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED } from '../offerErrors'
 import { CheckoutField } from './CheckoutField'
@@ -10,6 +11,8 @@ export interface CardPayerCheckoutProps {
   plan: CheckoutPlan
   onBack: () => void
   initialName?: string
+  /** The session on screen: the payer's data goes only with it. */
+  owner?: Confirmation
 }
 
 /** A CPF has 11 digits and a CNPJ 14. The server checks the check digits. */
@@ -26,7 +29,7 @@ function documentComplete(value: string): boolean {
  * The payer step of a card offer on Asaas: the processor needs the payer's full name and CPF/CNPJ
  * to create the customer of the charge. The form sends them with the checkout and never keeps them.
  */
-export function CardPayerCheckout({ plan, onBack, initialName = '' }: CardPayerCheckoutProps) {
+export function CardPayerCheckout({ plan, onBack, initialName = '', owner }: CardPayerCheckoutProps) {
   const [name, setName] = useState(initialName)
   const [taxId, setTaxId] = useState('')
   const [submitted, setSubmitted] = useState(false)
@@ -55,7 +58,7 @@ export function CardPayerCheckout({ plan, onBack, initialName = '' }: CardPayerC
     setDocumentRefused(false)
     let result: Awaited<ReturnType<typeof startCheckout>>
     try {
-      result = await startCheckout(plan, { payerStep: true, payer: { name: name.trim(), cpfCnpj: documentDigits(taxId) } })
+      result = await startCheckout(plan, { payerStep: true, payer: { name: name.trim(), cpfCnpj: documentDigits(taxId) }, owner })
     } catch {
       result = { ok: false }
     }

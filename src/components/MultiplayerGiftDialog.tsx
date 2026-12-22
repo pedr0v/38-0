@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { trackEvent, trackMembershipPurchasedOnce } from '../analytics'
 import { useAuth } from '../authContext'
 import { startCheckout, type CheckoutPlan, type CheckoutResult } from '../billing'
+import { SESSION_UNAVAILABLE, sessionOnScreen } from '../confirmedRequest'
 import { L } from '../i18n'
 import { GIFT_MESSAGE_LIMIT } from '../membershipGifts'
 import {
@@ -10,6 +11,7 @@ import {
   membershipTierLabel,
   type MembershipTier,
 } from '../membershipTiers'
+import { offerErrorMessage } from '../offerErrors'
 import type { WooviPlan } from '../wooviBilling'
 import { DialogOverlay } from './DialogOverlay'
 import { WooviPixCheckout } from './WooviPixCheckout'
@@ -18,6 +20,15 @@ import { WooviPixCheckout } from './WooviPixCheckout'
 export const MULTIPLAYER_GIFT_SURFACE = 'multiplayer_gift'
 
 type InlineCheckout = NonNullable<CheckoutResult['inline']>
+
+/** What this dialog did for one account. Another account on screen sees none of it. */
+interface GiftRun {
+  userId: string | null
+  busy?: boolean
+  error?: string
+  checkout?: InlineCheckout
+  paid?: boolean
+}
 
 interface Props {
   tier: MembershipTier
@@ -34,6 +45,7 @@ function checkoutErrorMessage(code: string | undefined): string {
   if (code === 'not-signed-in') {
     return L('Entre na sua conta para presentear.', 'Sign in to send a gift.', 'Inicia sesión para regalar.')
   }
+  if (code === SESSION_UNAVAILABLE) return offerErrorMessage(code)
   return L('Não consegui abrir o pagamento agora.', 'Couldn\'t open checkout right now.', 'No pude abrir el pago ahora.')
 }
 
@@ -42,10 +54,9 @@ export function MultiplayerGiftDialog({ tier, recipient, roomCode, onClose, onSi
   const auth = useAuth()
   const plan = giftPlanFor(tier)
   const [message, setMessage] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-  const [checkout, setCheckout] = useState<InlineCheckout | null>(null)
-  const [paid, setPaid] = useState(false)
+  const [run, setRun] = useState<GiftRun | null>(null)
+  const shown: Partial<GiftRun> = run?.userId === auth.userId ? run : {}
+  const { busy = false, error, checkout, paid } = shown
   const tierName = membershipTierLabel(tier)
   const price = plan ? membershipPlanPriceLabel(plan) : '—'
   const name = recipient.displayName
@@ -56,25 +67,32 @@ export function MultiplayerGiftDialog({ tier, recipient, roomCode, onClose, onSi
       onSignIn()
       return
     }
-    setBusy(true)
-    setError(null)
+    const owner = sessionOnScreen(auth)
+    const attempt: GiftRun = { userId: owner.userId, busy: true }
+    // A late answer never replaces what another account did here since.
+    const settle = (next: GiftRun | null) => setRun((current) => current === attempt ? next : current)
+    setRun(attempt)
     const note = message.trim().slice(0, GIFT_MESSAGE_LIMIT)
     const result = await startCheckout(plan.key as CheckoutPlan, {
+      owner,
       recipient: recipient.userKey,
       ...(note ? { message: note } : {}),
       ...(roomCode ? { context: { roomCode } } : {}),
     })
-    setBusy(false)
+    if (!owner.isCurrent()) {
+      settle(null)
+      return
+    }
     if (!result.ok || !result.inline) {
-      setError(checkoutErrorMessage(result.error))
+      settle({ userId: owner.userId, error: checkoutErrorMessage(result.code ?? result.error) })
       return
     }
     trackEvent('gift_started', { tier, surface: MULTIPLAYER_GIFT_SURFACE })
-    setCheckout(result.inline)
+    settle({ userId: owner.userId, checkout: result.inline })
   }
 
   const markPaid = () => {
-    setPaid(true)
+    setRun((current) => current && { ...current, paid: true })
     trackEvent('gift_paid', { tier, surface: MULTIPLAYER_GIFT_SURFACE })
     trackMembershipPurchasedOnce()
     onPaid?.()
@@ -107,12 +125,13 @@ export function MultiplayerGiftDialog({ tier, recipient, roomCode, onClose, onSi
             recipientName={name}
             message={checkout.message}
             context={checkout.context}
+            owner={sessionOnScreen(auth)}
             backLabel={L('voltar ao presente', 'back to the gift', 'volver al regalo')}
             doneLabel={L('Voltar para a sala', 'Back to the room', 'Volver a la sala')}
             onPaid={markPaid}
             onBack={() => {
               if (paid) onClose()
-              else setCheckout(null)
+              else setRun(null)
             }}
           />
         </div>

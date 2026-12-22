@@ -172,7 +172,9 @@ let accountCount = 0
 /** A signed-in free account with an id of its own: the claims of the page are kept per account. */
 function freeAccount(overrides: Partial<AuthValue> = {}): AuthValue {
   accountCount += 1
-  return authValue({ userId: `trial-user-${accountCount}`, email: 'craque@example.com', isRegistered: true, displayName: 'Craque', ...overrides })
+  const userId = `trial-user-${accountCount}`
+  supabaseMocks.getSession.mockResolvedValue({ data: { session: { user: { id: userId } } } })
+  return authValue({ userId, email: 'craque@example.com', isRegistered: true, displayName: 'Craque', ...overrides })
 }
 
 function renderWith(auth: AuthValue, children: ReactNode) {

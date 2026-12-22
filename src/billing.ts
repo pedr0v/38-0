@@ -1,4 +1,5 @@
-import { invokeConfirmed, type Confirmation } from './confirmedRequest'
+import type { SupabaseClient } from '@supabase/supabase-js'
+import { invokeConfirmed, SESSION_UNAVAILABLE, type Confirmation } from './confirmedRequest'
 import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
@@ -157,6 +158,8 @@ export function pixRecurringPriceLabel(): string {
 }
 const ASAAS_PENDING_KEY = '38-0:asaas-pending-checkout'
 const PENDING_PROVIDER_KEY = '38-0:pending-checkout-provider'
+// The account that left for the checkout. A mark without it is from a page older than the key.
+const PENDING_ACCOUNT_KEY = '38-0:pending-checkout-account'
 const PENDING_RECONCILE_COOLDOWN_MS = 2_500
 
 /**
@@ -372,10 +375,11 @@ function pendingProvider(): 'asaas' | 'abacatepay' | null {
   return null
 }
 
-function setPendingProvider(provider: BillingProvider) {
-  if (provider === 'stripe') return
+function setPendingProvider(provider: BillingProvider, userId: string) {
   try {
     if (typeof sessionStorage === 'undefined') return
+    sessionStorage.setItem(PENDING_ACCOUNT_KEY, userId)
+    if (provider === 'stripe') return
     sessionStorage.setItem(PENDING_PROVIDER_KEY, provider)
     if (provider === 'asaas') sessionStorage.setItem(ASAAS_PENDING_KEY, '1')
   } catch { /* best effort only */ }
@@ -433,15 +437,26 @@ export function stopCheckoutTrip(): void {
   } catch { /* best effort only */ }
 }
 
-export function hasPendingAsaasCheckoutRecovery(): boolean {
-  return !!pendingProvider()
+/** False when another account of this tab left for the checkout: only that account recovers it. */
+export function pendingCheckoutIsOf(userId: string | null): boolean {
+  try {
+    const buyer = typeof sessionStorage === 'undefined' ? null : sessionStorage.getItem(PENDING_ACCOUNT_KEY)
+    return !buyer || buyer === userId
+  } catch { /* sessionStorage can be unavailable in embedded browsers */ }
+  return true
 }
 
-export function clearPendingAsaasCheckoutRecovery() {
+export function hasPendingAsaasCheckoutRecovery(userId: string | null): boolean {
+  return !!pendingProvider() && pendingCheckoutIsOf(userId)
+}
+
+export function clearPendingAsaasCheckoutRecovery(userId: string | null) {
+  if (!pendingCheckoutIsOf(userId)) return
   try {
     if (typeof sessionStorage !== 'undefined') {
       sessionStorage.removeItem(ASAAS_PENDING_KEY)
       sessionStorage.removeItem(PENDING_PROVIDER_KEY)
+      sessionStorage.removeItem(PENDING_ACCOUNT_KEY)
     }
   } catch { /* sessionStorage can be unavailable in embedded browsers */ }
 }
@@ -488,9 +503,10 @@ export type CheckoutResult = {
    * caller that sent `payerStep` for the payer's name and CPF/CNPJ (required) or to fix them (invalid).
    * An open card checkout that could not be closed asks the player to wait: `error` is that sentence
    * for any plan, so a caller shows it as it is. The native codes say the store order did not end:
-   * the store account already holds the plan, or the store gave no answer in time.
+   * the store account already holds the plan, or the store gave no answer in time. `session-unavailable`
+   * says the account changed since the click: nothing opened, and `error` is a whole sentence.
    */
-  code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | typeof CHECKOUT_LEFT | TrialRefusalCode
+  code?: typeof STORE_SUBSCRIPTION_ACTIVE | typeof PAYER_REQUIRED | typeof PAYER_INVALID | typeof CARD_CHECKOUT_PENDING | typeof CHECKOUT_LEFT | typeof SESSION_UNAVAILABLE | TrialRefusalCode
     | typeof NATIVE_ALREADY_SUBSCRIBED | typeof NATIVE_ORDER_TIMEOUT
   /** A checkout that started the 7-day trial: the server's day of the first charge. */
   trial?: { days: number; firstChargeAt: string }
@@ -510,6 +526,8 @@ export interface MembershipCheckoutRequest extends CheckoutOptions {
 }
 
 export interface CheckoutOptions {
+  /** The session on screen at the click: the checkout and its answer are only for it. */
+  owner?: Confirmation
   /** Public identifier of a gift recipient: a 64-hex user key or a multiplayer slug. */
   recipient?: string
   /** Optional note the recipient reads. The server trims it to 140 characters. */
@@ -540,6 +558,16 @@ export interface CheckoutOptions {
   start?: 'after-paid-period'
 }
 
+function sessionChanged(): CheckoutResult {
+  console.warn('[billing] checkout refused: the session is not the one on screen')
+  return { ok: false, error: offerErrorMessage(SESSION_UNAVAILABLE), code: SESSION_UNAVAILABLE }
+}
+
+// Without an origin the request goes with whatever session is stored.
+function invokeFor(supabase: SupabaseClient, name: string, body: Record<string, unknown>, origin?: Confirmation): Promise<InvokeAnswer> {
+  return origin ? invokeConfirmed(supabase, name, body, origin) : supabase.functions.invoke(name, { body })
+}
+
 function nativeCheckoutUnavailable(): CheckoutResult {
   console.warn('[billing] native checkout unavailable')
   return { ok: false, error: L('Pagamento indisponível no app.', 'Payment is unavailable in the app.', 'Pago no disponible en la app.') }
@@ -568,6 +596,9 @@ export async function startCheckout(
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) return { ok: false, error: 'not-signed-in' }
+  const { owner } = options
+  const left = () => !!owner && !owner.isCurrent()
+  if ((owner && session.user.id !== owner.userId) || left()) return sessionChanged()
   await claimPendingReferral().catch((error) => console.warn('[referral] pre-checkout claim failed', error))
   const nativePatron = plan === 'native-patron-monthly' || plan === 'native-patron-annual'
   if (nativePatron && newSubProvider() !== 'apple') return { ok: false, error: 'native-patron-unavailable' }
@@ -613,6 +644,7 @@ export async function startCheckout(
   if (provider === 'woovi' && isWooviCheckoutPlan(plan)) {
     const attemptId = getOrCreateWooviAttempt(session.user.id, plan, options.recipient)
     await waitForMeasurement(measureCheckout())
+    if (left()) return sessionChanged()
     trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier }, { product })
     rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
     return {
@@ -631,18 +663,20 @@ export async function startCheckout(
     await waitForMeasurement(measureCheckout())
     // checkout_started / membership_purchased are tracked inside startNativeCheckout, which the
     // account modal also calls directly.
-    return startNativeCheckout(
+    if (left()) return sessionChanged()
+    const order = await startNativeCheckout(
       plan === 'card-annual' || plan === 'pix-annual' || plan === 'native-patron-annual' ? 'annual' : 'monthly',
       session.user.id,
       nativePatron ? 'patron' : 'member',
       product,
     )
+    return order.error === SESSION_UNAVAILABLE ? sessionChanged() : order
   }
   if (provider === 'asaas') {
     const payer = options.payer ? { payer: { name: options.payer.name.trim(), cpfCnpj: options.payer.cpfCnpj.replace(/\D/g, '') } } : {}
-    res = await supabase.functions.invoke('asaas-checkout', { body: { plan, origin, ...billingRegionPayload(), ...(options.payerStep ? { payerForm: true } : {}), ...payer, ...(trial ? { trial: true } : {}) } })
+    res = await invokeFor(supabase, 'asaas-checkout', { plan, origin, ...billingRegionPayload(), ...(options.payerStep ? { payerForm: true } : {}), ...payer, ...(trial ? { trial: true } : {}) }, owner)
   } else if (provider === 'abacatepay') {
-    res = await supabase.functions.invoke('abacatepay-checkout', { body: { plan, origin, ...billingRegionPayload() } })
+    res = await invokeFor(supabase, 'abacatepay-checkout', { plan, origin, ...billingRegionPayload() }, owner)
   } else {
     // The reduced patron price is a Brazilian (Asaas) discount tied to the lifetime promo, which
     // only sells over PIX. Stripe carries the full patron price only.
@@ -657,8 +691,9 @@ export async function startCheckout(
     // A Stripe offer names the plan only: the server resolves its price and its discount.
     const price = stripeOffer ? undefined : plan === 'patron-card' ? stripePatronPriceId() : stripePriceId()
     if (!price && !stripeOffer) return { ok: false, error: 'billing-not-configured' }
-    res = await supabase.functions.invoke('create-checkout', { body: { ...(price ? { price } : {}), origin, plan, ...billingRegionPayload() } })
+    res = await invokeFor(supabase, 'create-checkout', { ...(price ? { price } : {}), origin, plan, ...billingRegionPayload() }, owner)
   }
+  if (left() || res.error?.message === SESSION_UNAVAILABLE) return sessionChanged()
   if (res.error) {
     const detail = await detailOf(res.error)
     console.error('[billing] checkout failed:', detail)
@@ -681,24 +716,27 @@ export async function startCheckout(
   if (typeof started.firstChargeAt === 'string' && options.confirmFirstCharge && !(await options.confirmFirstCharge(started.firstChargeAt))) {
     return { ok: false, code: CHECKOUT_LEFT }
   }
+  if (left()) return sessionChanged()
   let counted = false
   if (options.stillLeaving) {
     // Back can still cancel the trial while the email visit is pending.
     await waitForMeasurement(recordEmailFunnelEvent('visited'))
+    if (left()) return sessionChanged()
     if (!options.stillLeaving()) return { ok: false, code: CHECKOUT_LEFT }
     counted = takeStoppedTrip(session.user.id, plan)
     // Send both events and start navigation in the same turn.
     if (!counted) void measureCheckout()
-    const restore = keepSessionMarks([ASAAS_PENDING_KEY, PENDING_PROVIDER_KEY, CHECKOUT_AWAY_KEY])
+    const restore = keepSessionMarks([ASAAS_PENDING_KEY, PENDING_PROVIDER_KEY, PENDING_ACCOUNT_KEY, CHECKOUT_AWAY_KEY])
     tripUnderway = { account: session.user.id, plan, restore }
     // The page is gone: a Back on a page the browser kept is a way back from Asaas, not a stop.
     window.addEventListener('pagehide', () => { tripUnderway = null }, { once: true })
   } else {
     await waitForMeasurement(measureCheckout())
+    if (left()) return sessionChanged()
   }
   if (!counted) trackEvent('checkout_started', { provider, cycle: intent.cycle, method: intent.method, plan, tier, ...(trial ? { trial: true } : {}) }, { product })
   rememberPendingMembershipPurchase({ provider, cycle: intent.cycle, method: intent.method, product })
-  setPendingProvider(provider)
+  setPendingProvider(provider, session.user.id)
   location.href = url
   return typeof started.firstChargeAt === 'string'
     ? { ok: true, trial: { days: typeof started.days === 'number' ? started.days : 7, firstChargeAt: started.firstChargeAt } }
@@ -707,12 +745,16 @@ export async function startCheckout(
 
 // Best-effort recovery after returning from the BR hosted Checkout. The server verifies the current
 // user's stored checkout against the provider before granting membership; the client never flips paid locally.
-export async function syncPendingAsaasCheckout(): Promise<PendingCheckoutSyncResult> {
+export async function syncPendingAsaasCheckout(owner?: Confirmation): Promise<PendingCheckoutSyncResult> {
   if (isNativeExperience() || nativeStoreProvider()) return { ok: false, error: 'web-checkout-unavailable' }
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) return { ok: false, error: 'not-signed-in' }
+  if (owner && (session.user.id !== owner.userId || !owner.isCurrent())) {
+    console.warn('[billing] checkout recovery waits: the session is not the one on screen')
+    return { ok: false, error: SESSION_UNAVAILABLE }
+  }
   const provider = pendingProvider() ?? (abacatepayOn() && isBrazilBillingHost() ? 'abacatepay' : 'asaas')
   const reconcileKey = `${session.user.id}:${provider}`
   const inFlight = pendingReconciles.get(reconcileKey)
@@ -724,7 +766,7 @@ export async function syncPendingAsaasCheckout(): Promise<PendingCheckoutSyncRes
 
   const functionName = provider === 'abacatepay' ? 'abacatepay-reconcile' : 'asaas-reconcile'
   const reconcile = (async (): Promise<PendingCheckoutSyncResult> => {
-    const answer: InvokeAnswer = await supabase.functions.invoke(functionName, { body: {} })
+    const answer: InvokeAnswer = await invokeFor(supabase, functionName, {}, owner)
     const { data, error } = answer
     if (error) return { ok: false, error: await detailOf(error) }
     const { paid, trial }: { paid?: unknown; trial?: unknown } = fieldsOf(data)
@@ -760,9 +802,7 @@ export async function manageSubscription(
     return result.ok ? { ...result, canceled: true } : result
   }
 
-  const invoke = (name: string, body: Record<string, unknown> = {}): Promise<InvokeAnswer> => origin
-    ? invokeConfirmed(supabase, name, body, origin)
-    : supabase.functions.invoke(name, { body })
+  const invoke = (name: string, body: Record<string, unknown> = {}) => invokeFor(supabase, name, body, origin)
 
   if (provider === 'asaas') {
     const answer = await invoke('asaas-cancel')
@@ -790,7 +830,7 @@ export async function manageSubscription(
     return { ok: true, canceled: true }
   }
   const answer = await invoke('create-portal', { origin: location.origin })
-  if (origin && !origin.isCurrent()) return { ok: false, error: 'session-unavailable' }
+  if (origin && !origin.isCurrent()) return { ok: false, error: SESSION_UNAVAILABLE }
   const { data, error } = answer
   if (error) return { ok: false, error: await detailOf(error) }
   const { url }: { url?: unknown } = fieldsOf(data)
@@ -806,10 +846,7 @@ export async function manageSubscription(
 export async function reactivateSubscription(origin?: Confirmation): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const reactivation: InvokeAnswer = origin
-    ? await invokeConfirmed(supabase, 'asaas-reactivate', {}, origin)
-    : await supabase.functions.invoke('asaas-reactivate', { body: {} })
-  const { error } = reactivation
+  const { error } = await invokeFor(supabase, 'asaas-reactivate', {}, origin)
   if (error) return { ok: false, error: await detailOf(error) }
   return { ok: true }
 }

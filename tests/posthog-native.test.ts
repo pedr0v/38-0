@@ -56,7 +56,10 @@ vi.mock('capacitor-plugin-cdv-purchase', () => {
   return { store: fake, Platform: { APPLE_APPSTORE: 'ios-appstore', GOOGLE_PLAY: 'android-playstore' }, ProductType: { PAID_SUBSCRIPTION: 'paid subscription' } }
 })
 vi.mock('../src/lib/supabase', () => ({
-  getSupabase: async () => ({ functions: { invoke: (...args: unknown[]) => store.invoke(...args) } }),
+  getSupabase: async () => ({
+    auth: { getSession: async () => ({ data: { session: { access_token: 'token', user: { id: 'user-1' } } } }) },
+    functions: { invoke: (...args: unknown[]) => store.invoke(...args) },
+  }),
 }))
 
 type FakePosthog = {
@@ -618,7 +621,7 @@ describe('store purchases (src/nativeBilling.ts)', () => {
     store.handlers.verified!({ finish })
     await flush()
     expect(finish).toHaveBeenCalledTimes(1)
-    expect(store.invoke).toHaveBeenLastCalledWith('native-store-sync', { body: {} })
+    expect(store.invoke).toHaveBeenLastCalledWith('native-store-sync', { body: {}, headers: { Authorization: 'Bearer token' } })
     expect(captured(ph, 'membership_purchased')).toHaveLength(0)
     // The OTA hold is released all the same.
     expect(billing.nativeStoreBusy()).toBe(false)
@@ -656,6 +659,6 @@ describe('store purchases (src/nativeBilling.ts)', () => {
     store.handlers.verified!({ finish: async () => {} })
     await flush()
     expect(ph.capture).not.toHaveBeenCalled()
-    expect(store.invoke).toHaveBeenCalledWith('native-store-sync', { body: {} })
+    expect(store.invoke).toHaveBeenCalledWith('native-store-sync', { body: {}, headers: { Authorization: 'Bearer token' } })
   })
 })

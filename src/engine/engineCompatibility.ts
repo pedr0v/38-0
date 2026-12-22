@@ -58,6 +58,9 @@ export const MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
   // engine graph's sources: the code it runs is the same, so that client replays and plays every
   // room as before.
   '357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077',
+  // The build of main at db15858. After it only the Daily verifier counts re-rolls another way
+  // (src/engine/dailyReplay.ts), which no room runs: that client plays every room as before.
+  '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd',
 ] as const
 
 export function multiplayerRolloutFingerprintCompatible(fingerprint: unknown): fingerprint is string {

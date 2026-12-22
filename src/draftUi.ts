@@ -65,6 +65,12 @@ export function useMemberRerollGrant<T extends { rerolls: number; rerollsTotal: 
   useEffect(() => { grant() }, [paid, enabled])
 }
 
+export const noOtherSquadText = () => L(
+  'Não há outro elenco para sortear neste pote.',
+  'There is no other squad to draw in this pot.',
+  'No hay otro plantel para sortear en este bombo.',
+)
+
 /**
  * Brings the draft screen back into view when the last pick completes the XI. The album leaves the
  * page at that moment, so a phone that had scrolled down to it was left on the end of the page (the

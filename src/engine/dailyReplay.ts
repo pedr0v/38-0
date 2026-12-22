@@ -590,8 +590,10 @@ function normalizeTrace(value: unknown): DailyChallengeTrace | null {
   return trace
 }
 
-function countRerolls(ops: DailyTraceDraftOp[]): number {
-  return ops.filter((operation) => operation[0] === 'r').length
+// Counted from the credits the replay spent, not from the `r` ops: a tap with no other club left in
+// the pot changes nothing and costs nothing, but clients before the fix wrote it to the trace.
+function needsMemberRerolls(draft: DraftState, encyclopedia: boolean): boolean {
+  return draft.rerollsTotal - draft.rerolls > rerollBudget(encyclopedia, false).total
 }
 
 function duelSideFromDraftOps(ops: DailyTraceDraftOp[]): DailyDuelSide | undefined {
@@ -668,12 +670,15 @@ function needsReplayWorldCupDraft(season: SeasonState): boolean {
     !season.worldCupDraftDone
 }
 
+const MEMBERSHIP_UNCONFIRMED = { ok: false, reason: 'membership-unconfirmed', indeterminate: true } as const
+
 function applyReplayWorldCupChoice(
   cfg: ReplayGameConfig,
   season: SeasonState,
   rng: Rng,
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
+  paidEntitled: boolean,
 ): { ok: true } | { ok: false; reason: string; indeterminate?: boolean } {
   if (trace.w === 'decline') {
     declineSeasonWorldCup(season)
@@ -685,6 +690,7 @@ function applyReplayWorldCupChoice(
   const draft = startWorldCupDraftFromConfig(cfg, rng, pools)
   const applied = applyDraftTraceOps(draft, trace.w, 'worldCup')
   if (!applied.ok) return applied
+  if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
   const xi = xiFromDraft(applied.draft)
   season.worldCupXI = xi
   season.worldCupTeam = {
@@ -746,6 +752,7 @@ function replayDailyChallengeScore(
   row: DailyReplayScoreRow,
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
+  paidEntitled: boolean,
   authoritative?: AuthoritativeDailyChallenge | null,
 ): { ok: true; score: DailyReplayScore } | { ok: false; reason: string; indeterminate?: boolean } {
   const dayIndex = challengeDayFromNumber(row.daily_number)
@@ -812,6 +819,7 @@ function replayDailyChallengeScore(
       )
   const applied = applyDailyDraftTraceOps(draft, trace.d, 'draft')
   if (!applied.ok) return applied
+  if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
   const xi = xiFromDraft(applied.draft)
   const team = buildUserTeam(cfg, xi)
   const seasonBuild = buildSeasonFromConfig(
@@ -829,7 +837,7 @@ function replayDailyChallengeScore(
   let guard = 0
   while (!terminalSeason(season) && guard++ < 240) {
     if (needsReplayWorldCupDraft(season)) {
-      const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools)
+      const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools, paidEntitled)
       if (!callup.ok) return callup
       continue
     }
@@ -882,19 +890,8 @@ export async function verifyDailyChallengeReplay(
   if (trace.e === 1 && row.daily_number < DAILY_ENCYCLOPEDIA_FROM) {
     return { status: 'mismatch', reason: 'encyclopedia-not-allowed' }
   }
-  const traceEncyclopedia = trace.e === 1
-  const maxMemberRerolls = rerollBudget(traceEncyclopedia, true).total
-  const maxFreeRerolls = rerollBudget(traceEncyclopedia, false).total
-  const draftRerolls = countRerolls(trace.d)
-  const worldCupRerolls = Array.isArray(trace.w) ? countRerolls(trace.w) : 0
-  if (draftRerolls > maxMemberRerolls || worldCupRerolls > maxMemberRerolls) {
-    return { status: 'mismatch', reason: 'reroll-budget' }
-  }
   if ((trace.a ?? 1) > 2) return { status: 'mismatch', reason: 'attempt-budget' }
-  const needsMembership = draftRerolls > maxFreeRerolls ||
-    worldCupRerolls > maxFreeRerolls ||
-    (trace.a ?? 1) > 1
-  if (needsMembership && !options.paidEntitled) {
+  if ((trace.a ?? 1) > 1 && !options.paidEntitled) {
     return { status: 'indeterminate', reason: 'membership-unconfirmed' }
   }
 
@@ -903,6 +900,7 @@ export async function verifyDailyChallengeReplay(
       row,
       trace,
       pools,
+      options.paidEntitled,
       options.authoritativeChallenge,
     )
     if (!replay.ok) {

@@ -9,10 +9,16 @@ import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 // engine graph, so its clients must keep playing rooms until they update.
 const MAIN_C73472F_FINGERPRINT = '357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077'
 
+// The build of main at db15858, before the Daily verifier counted only the re-rolls that drew a squad.
+const MAIN_DB15858_FINGERPRINT = '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd'
+
 describe('multiplayer rollout bridge', () => {
-  it('keeps the c73472f production fingerprint compatible with this build', () => {
-    expect(MAIN_C73472F_FINGERPRINT).not.toBe(ENGINE_FINGERPRINT)
-    expect(MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS).toContain(MAIN_C73472F_FINGERPRINT)
-    expect(multiplayerRolloutFingerprintCompatible(MAIN_C73472F_FINGERPRINT)).toBe(true)
+  it.each([
+    ['c73472f', MAIN_C73472F_FINGERPRINT],
+    ['db15858', MAIN_DB15858_FINGERPRINT],
+  ])('keeps the %s fingerprint compatible with this build', (_commit, fingerprint) => {
+    expect(fingerprint).not.toBe(ENGINE_FINGERPRINT)
+    expect(MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS).toContain(fingerprint)
+    expect(multiplayerRolloutFingerprintCompatible(fingerprint)).toBe(true)
   })
 })

@@ -1,3 +1,4 @@
+import { useId, useMemo } from 'react'
 import {
   sign, rosterDraftDone, rerollSquad, canSign, nextSquad, noSignableLeft,
   type RosterDraftState,
@@ -5,8 +6,8 @@ import {
 import { ROSTER_TARGET, PICKS_PER_SQUAD } from '../engine/roster'
 import { L, posLabel } from '../i18n'
 import { trackEvent } from '../analytics'
-import { DraftAlbumPage, DraftDock, DraftMemberPerk, DraftRerollLabel, DraftStatus } from '../components/DraftAlbum'
-import { baseRerollCount, draftFromLabel, draftSectors, useMemberRerollGrant, useShowLineupWhenDone } from '../draftUi'
+import { DraftAlbumPage, DraftDock, DraftMemberPerk, DraftRerollLabel, DraftRerollNotice, DraftStatus } from '../components/DraftAlbum'
+import { baseRerollCount, draftFromLabel, draftSectors, noOtherSquadText, useMemberRerollGrant, useShowLineupWhenDone } from '../draftUi'
 import { ovrTier } from '../ovrTier'
 import type { MemberUpsell } from '../memberCallPrice'
 import { useAppShell } from '../appShell'
@@ -28,10 +29,10 @@ export function RosterDraft({ draft, teamName, encyclopedia, onChange, onDone, o
   // Becoming a member mid-draft grants the member's extra re-roll on the spot.
   useMemberRerollGrant(draft, onChange, encyclopedia)
 
-  const doReroll = () => {
-    if (draft.rerolls <= 0 || draft.picksInCurrent >= PICKS_PER_SQUAD) return
-    onChange(rerollSquad(draft))
-  }
+  const rerolled = useMemo(() => rerollSquad(draft), [draft])
+  const canReroll = rerolled !== draft
+  const noOtherSquad = !done && draft.rerolls > 0 && !canReroll
+  const rerollNoticeId = useId()
   const squad = draft.current
   const avgRating =
     draft.roster.length > 0
@@ -58,16 +59,19 @@ export function RosterDraft({ draft, teamName, encyclopedia, onChange, onDone, o
           count={draft.roster.length}
           total={ROSTER_TARGET}
           note={avgLabel ?? L('monte seu elenco', 'build your squad', 'arma tu plantilla')}
+          notice={noOtherSquad && <DraftRerollNotice id={rerollNoticeId} />}
         >
           {!done && (
             <>
               <button
                 type="button"
                 className="btn red draft-reroll"
-                disabled={draft.rerolls <= 0}
-                onClick={doReroll}
+                disabled={!canReroll}
+                onClick={() => onChange(rerolled)}
+                aria-describedby={noOtherSquad ? rerollNoticeId : undefined}
                 title={
-                  draft.picksInCurrent > 0
+                  noOtherSquad ? noOtherSquadText()
+                    : draft.picksInCurrent > 0
                     ? L('Re-sorteia — como você já contratou 1, leva só 1 do próximo elenco', 'Re-roll — since you already signed 1, you only get 1 from the next squad', 'Vuelve a sortear — como ya fichaste 1, solo te llevas 1 de la próxima plantilla')
                     : L('Rejeita o elenco sorteado e sorteia outro', 'Reject the drawn squad and draw another', 'Rechaza la plantilla sorteada y sortea otra')
                 }

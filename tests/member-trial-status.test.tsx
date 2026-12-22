@@ -1102,4 +1102,18 @@ describe('the answer to the trial cancellation', () => {
     expect(trialBlock()!.dataset.trial).toBe('canceled')
     expect(document.activeElement).toBe(trialBlock())
   })
+
+  it('gives the focus to the result before the account is read again', async () => {
+    const read = Promise.withResolvers<boolean>()
+    const refreshProfile = vi.fn(() => read.promise)
+    renderSubscription(account({ refreshProfile }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+    await confirmAndAnswer(harness.cancel)
+    expect(refreshProfile).toHaveBeenCalledOnce()
+    expect(trialBlock()!.dataset.trial).toBe('canceled')
+    expect(document.activeElement).toBe(trialBlock())
+    await act(async () => { read.resolve(true) })
+    await settle()
+    expect(document.activeElement).toBe(trialBlock())
+  })
 })

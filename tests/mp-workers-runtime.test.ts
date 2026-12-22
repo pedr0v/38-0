@@ -418,12 +418,17 @@ describe('RoomDO persistence in workerd', () => {
     const other = { ...before, code: 'OTHER' }
     const after = room.cmd('ana', 'chat_send', { clientMessageId: 'msg-tx-0001', body: 'oi' }).state
     const send = (path: string, state: typeof before) => fixture.fetch(path, { method: 'POST', body: JSON.stringify(state) })
-    const [oneResponse, twoResponse] = await Promise.all([send('/one/write', before), send('/two/write', other)])
-    expect(oneResponse.status).toBe(200)
-    expect(twoResponse.status).toBe(200)
-    const one = await oneResponse.json() as { generation: string; state: unknown }
+    // Each body is read as its response arrives, not after both have: miniflare wraps undici's Response
+    // and drops the original, and undici cancels the unread body of a Response the GC collected
+    // (https://github.com/cloudflare/workers-sdk/issues/16217).
+    const write = async (path: string, state: typeof before) => {
+      const response = await send(path, state)
+      expect(response.status).toBe(200)
+      return await response.json() as { generation: string; state: unknown }
+    }
+    const [one, two] = await Promise.all([write('/one/write', before), write('/two/write', other)])
     expect(one.state).toEqual(before)
-    expect(await twoResponse.json()).toMatchObject({ state: other })
+    expect(two).toMatchObject({ state: other })
 
     const failed = await send('/one/fail', after)
     expect(failed.status).toBe(409)

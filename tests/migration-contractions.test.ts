@@ -13,6 +13,7 @@ import {
   sqlCode,
   unusedSinceWarnings,
 } from '../scripts/migrationContractions.mjs'
+import { spawnTimeoutMs } from './spawn-timeout'
 
 // A rollback runs the previous code on the database the migrations left, so db:verify refuses a new
 // migration that removes or reshapes what that code reads, unless a contract marker cites the
@@ -1076,8 +1077,9 @@ describe('merged pull requests', () => {
     }
   })
 
-  // db:verify itself, up to the refusal, which comes before it looks for Docker.
-  it('makes db:verify refuse the number of a pull request that is not merged', () => {
+  // The scripts of db:verify in a whole clone with the pull requests above. The jobs of CI that run this
+  // suite have a shallow clone of the real repository, where the script does not read them.
+  function verifyRepository(migrations: Record<string, string>) {
     const source = repository()
     git(source, 'checkout', '--quiet', 'open')
     mkdirSync(join(source, 'supabase/migrations'), { recursive: true })
@@ -1085,14 +1087,36 @@ describe('merged pull requests', () => {
     for (const name of readdirSync(resolve(root, 'scripts')).filter(name => /\.(?:mjs|json)$/.test(name))) {
       writeFileSync(join(source, 'scripts', name), readFileSync(resolve(root, 'scripts', name)))
     }
-    writeFileSync(join(source, 'supabase/migrations/0100_add_display_name.sql'), expand.sql)
-    writeFileSync(join(source, 'supabase/migrations/0101_drop_nick.sql'), `${marker.replace('#140', '#5')}\nalter table public.profiles drop column nick;\n`)
+    for (const [name, sql] of Object.entries(migrations)) writeFileSync(join(source, 'supabase/migrations', name), sql)
     git(source, 'update-ref', 'refs/remotes/origin/main', 'main')
-    const env: Record<string, string | undefined> = { ...process.env }
+    return source
+  }
+  function verify(source: string, extra: Record<string, string> = {}) {
+    const env: Record<string, string | undefined> = { ...process.env, ...extra }
     delete env.GITHUB_EVENT_NAME
-    const result = spawnSync(process.execPath, [join(source, 'scripts/verify-migrations.mjs')], { cwd: source, env, encoding: 'utf8' })
-    expect(result.stdout).toContain('unused-since= is checked against the pull requests merged before this change (1)')
+    delete env.CI
+    return spawnSync(process.execPath, [join(source, 'scripts/verify-migrations.mjs')], { cwd: source, env, encoding: 'utf8', timeout: spawnTimeoutMs() })
+  }
+  const checked = 'Contract markers: unused-since= is checked against the pull requests merged before this change (1).'
+
+  // Up to the refusal, which comes before the script looks for Docker.
+  it('makes db:verify refuse the number of a pull request that is not merged', () => {
+    const result = verify(verifyRepository({
+      [expand.name]: expand.sql,
+      '0101_drop_nick.sql': `${marker.replace('#140', '#5')}\nalter table public.profiles drop column nick;\n`,
+    }))
+    expect(result.stderr).toContain(checked)
     expect(result.stderr).toContain('0101_drop_nick.sql:1 cites unused-since=#5, but pull request #5 is not merged')
     expect(result.status).toBe(1)
+  })
+
+  it('makes db:verify say on stderr that it checked them, and leaves stdout empty without Docker', () => {
+    const bin = temporary()
+    writeFileSync(join(bin, 'docker'), '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+    const result = verify(verifyRepository({ [expand.name]: expand.sql }), { PATH: `${bin}:${process.env.PATH}` })
+    expect(result.stdout).toBe('')
+    expect(result.stderr).toContain(checked)
+    expect(result.stderr).toContain('********** DB VERIFY SKIPPED **********')
+    expect(result.status).toBe(2)
   })
 })

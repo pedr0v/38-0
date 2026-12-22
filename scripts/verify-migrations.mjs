@@ -361,6 +361,7 @@ function checkDoubleCharges(dbPort) {
   console.log('Checking the rails a lifetime purchase and a new card subscription replace against the database...')
   const test = runCommand('deno', [
     'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/doubleChargeBillingDb.ts',
+    'tests/deno/paymentInvariantsDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -419,7 +420,8 @@ if (added === null) {
   console.warn('git cannot tell which migrations this change adds: an expand migration added together with its contraction is not caught.')
 }
 const merged = mergedPullRequests(git, process.env)
-if (merged) console.log(`Contract markers: unused-since= is checked against the pull requests merged before this change (${merged.size}).`)
+// On stderr, like the warnings: without Docker nothing is verified, and stdout stays empty.
+if (merged) console.warn(`Contract markers: unused-since= is checked against the pull requests merged before this change (${merged.size}).`)
 const contractionInput = {
   migrations: readdirSync(migrationsDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.sql'))

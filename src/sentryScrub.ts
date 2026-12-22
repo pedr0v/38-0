@@ -10,7 +10,8 @@ export const REDACTED = '[redacted]'
 
 // A relative request can start with a path, a query or a fragment.
 const URL_IN_TEXT = /(?:\/|\b[\w.%-]+(?=\/)|(?:^|[\s"'(<`])[\w.%~-]*(?=[?#]\S))[^\s"'<>`]+/g
-const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi
+// The domain is optional so that a long run without one is read once: see redactEmails.
+const EMAIL = /[A-Z0-9._%+-]+(@[A-Z0-9.-]+\.[A-Z]{2,})?/gi
 const BEARER = /\bBearer\s+[^\s"',;]+/gi
 const JWT = /\beyJ[A-Za-z0-9_-]{5,}(?:\.[A-Za-z0-9_-]*){1,2}/g
 const UUID = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi
@@ -28,29 +29,54 @@ function stripQueryAndFragment(url: string): string {
   return cut === -1 ? url : url.slice(0, cut)
 }
 
-// The path of a location may start after a host, with or without its scheme: "//host/multi/<code>",
-// "/host/multi/<code>". So the mask runs from each of the first slashes, not only from the first.
-const PATH_STARTS = 4
+// A slash as JSON writes it (`\/`), with more backslashes for each JSON string around it.
+const JSON_SLASH = /\\{1,8}\//g
+// A slash as an encoded URL writes it (`%2F`, `%252F`).
+const ENCODED_SLASH = /%(?:25)*2F/gi
+// An opaque string after an encoded slash. The `2F` counts for its length and as its digit.
+const OPAQUE_AFTER_ENCODED_SLASH = /%(?=[\w-]{32})(?:25)*2F[\w-]+/gi
 
+function plainJsonSlashes(text: string): string {
+  return text.replace(JSON_SLASH, '/')
+}
+
+function redactEmails(text: string): string {
+  return text.replace(EMAIL, (run, domain?: string) => (domain ? REDACTED : run))
+}
+
+// An encoded slash may be part of an e-mail or of an opaque string, so those go first.
+function plainSlashes(text: string): string {
+  return plainJsonSlashes(redactEmails(text).replace(OPAQUE_AFTER_ENCODED_SLASH, `/${REDACTED}`).replace(ENCODED_SLASH, '/'))
+}
+
+// The longest route that maskPath reads: /v1/rooms/public/<code>.
+const ROUTE_SEGMENTS = 4
+
+// The path of a location may start after a host or any other segment, with or without a scheme:
+// "//host/multi/<code>", "/host/a/b/multi/<code>". So the mask runs from each slash, over one route
+// at a time to stay linear on a long text. Each route is read from the original segments: in
+// "/s/multi/<code>", masking `multi` as the code of `/s/` must not hide the route it starts.
 function maskLocation(location: string): string {
-  let out = location
-  let start = out.indexOf('/')
-  for (let i = 0; i < PATH_STARTS && start !== -1; i++) {
-    out = out.slice(0, start) + maskPath(out.slice(start))
-    start = out.indexOf('/', start + 1)
+  const segments = location.replace(/([^:/])\/{2,}/g, '$1/').split('/')
+  const out = [...segments]
+  for (let i = 1; i < segments.length; i++) {
+    const route = segments.slice(i, i + ROUTE_SEGMENTS)
+    const masked = maskPath('/' + route.join('/')).split('/')
+    for (let j = 0; j < route.length; j++) {
+      if (out[i + j] === segments[i + j]) out[i + j] = masked[j + 1]
+    }
   }
-  return out
+  return out.join('/')
 }
 
 export function scrubText(text: string): string {
-  return text
+  return plainSlashes(text)
     .replace(URL_IN_TEXT, (url) => {
       const path = stripQueryAndFragment(url)
       return path.startsWith('/') ? maskLocation(path) : maskLocation('/' + path).slice(1)
     })
     .replace(BEARER, `Bearer ${REDACTED}`)
     .replace(JWT, REDACTED)
-    .replace(EMAIL, REDACTED)
     .replace(SECRET_PAIR, (_, name: string, separator: string) => `${name}${separator}${REDACTED}`)
     .replace(PREFIXED_KEY, REDACTED)
     .replace(UUID, REDACTED)
@@ -67,7 +93,7 @@ export function scrubUrl(url: string): string {
 function urlPath(url: unknown): string {
   if (typeof url !== 'string' || !url) return ''
   try {
-    return scrubText(new URL(url, 'https://placeholder.invalid').pathname)
+    return scrubText(new URL(plainJsonSlashes(url), 'https://placeholder.invalid').pathname)
   } catch {
     return scrubText(stripQueryAndFragment(url))
   }

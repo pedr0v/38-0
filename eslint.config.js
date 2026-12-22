@@ -139,7 +139,7 @@ export const RUNTIME_BRIDGES = [
     because: 'The room protocol and reducer run unchanged in Deno, Workers, Node and the browser bundle (mpCore/protocol.ts).',
   },
   {
-    from: ['src/**', 'workers/**'],
+    from: ['src/**', 'workers/**', 'functions/_sentry.ts'],
     to: [`${SHARED}/errorLabel.ts`],
     because: 'One label for a thrown value that is not an Error, so the logs of every runtime read the same (errorLabel.ts).',
   },
@@ -237,6 +237,11 @@ export const RUNTIME_BRIDGES = [
     from: ['roomSettlement', 'roomChat', 'roomEffects', 'roomGifts', 'roomNameReset'].map(name => `${MP_API}/${name}.ts`),
     to: [`${SHARED}/mpSettlement/writer.ts`],
     because: 'The writes of a finished room: these five files of the Workers API settle, chat, gift and reset names through the writer that multiplayer-room uses (mpSettlement/writer.ts).',
+  },
+  {
+    from: ['functions/_sentry.ts'],
+    to: ['workers/shared/src/sentryScrub.ts'],
+    because: 'One scrub for every Cloudflare error report: the Pages Functions send what the Workers send, with the same ids taken out (sentryScrub.ts imports nothing).',
   },
   {
     from: [`${MP_API}/roomTicketClaims.ts`, `${MP_ROOMS}/roomDeps.ts`],

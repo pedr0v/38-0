@@ -45,6 +45,7 @@
     "tests/cloudflare-assets.test.ts",
     "tests/desktop-shell-first-paint.test.tsx",
     "tests/eslint-local-plugin.test.ts",
+    "tests/fixtures/sentry-worker/index.ts",
     "tests/flags-bump.test.ts",
     "tests/mp-api-chat.test.ts",
     "tests/mp-api-client-flags.test.ts",
@@ -63,6 +64,7 @@
     "tests/mp-room-sockets.test.ts",
     "tests/mp-room-transport.test.ts",
     "tests/mp-workers-deploy.test.ts",
+    "tests/mp-workers-sentry.test.ts",
     "tests/mpRoomPools.ts",
     "tests/mpRoomWire.ts",
     "tests/multiplayer-do-chat-removed.test.tsx",
@@ -73,6 +75,7 @@
     "tests/share-link-edge.test.ts",
     "tests/share-links.test.ts",
     "tests/site-content.test.ts",
+    "tests/worker-sentry-scrub.test.ts",
     "tests/smoke-dist-network.test.ts",
     "tests/types",
     "src/vite-env.d.ts"

@@ -30,7 +30,7 @@
 .admin-alert {
   border: 2px solid var(--red);
   background: rgba(189, 51, 39, 0.12);
-  color: var(--red);
+  color: color-mix(in srgb, var(--red) 80%, var(--ink));
   font-weight: 700;
   padding: 10px 12px;
   margin: 12px 0;
@@ -121,6 +121,11 @@
   min-width: 940px;
   border-collapse: collapse;
   font-size: 14px;
+}
+/* The dark theme's red and green stay under 4.5:1 on the card of these tables, at the size of their labels. */
+:root[data-theme='dark'] .admin-table {
+  --red: #ea7469;
+  --green: var(--green-dark);
 }
 .admin-table th,
 .admin-table td {
@@ -282,6 +287,8 @@
   width: fit-content;
   margin: 5px 0 0;
 }
+/* The badge stays yellow in the dark theme, where the ink turns pale. */
+:root[data-theme='dark'] :is(.admin-reports-table, .admin-bans) .member-badge:not(.is-patron) { color: #221c13; }
 .admin-report-actions {
   display: flex;
   flex-direction: column;
@@ -410,7 +417,7 @@ html.app-shell-rail .admin-members-analytics {
   line-height: 1;
 }
 /* The analytics panel stays light in the dark theme, whose red is too pale to read on it. */
-.admin-checkout-health .admin-alert { border-color: var(--admin-status-bad); color: var(--admin-status-bad); }
+.admin-members-analytics .admin-alert { border-color: var(--admin-status-bad); color: var(--admin-status-bad); }
 .admin-analytics-filters {
   display: flex;
   align-items: end;

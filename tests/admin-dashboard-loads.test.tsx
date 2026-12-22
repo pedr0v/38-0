@@ -6,11 +6,13 @@
 import { readFileSync } from 'node:fs'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
+import { getSupabase } from '../src/lib/supabase'
 import { remoteFlag } from '../src/remoteFlags'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
 import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminChatReport, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
 import { contrastRatio, createCssResolver, over } from './css-computed'
 
+vi.mock('../src/lib/supabase', { spy: true })
 vi.mock('../src/remoteFlags', { spy: true })
 vi.mock('../src/authContext', () => ({
   useAuth: () => ({ cloudEnabled: true, ready: true, isRegistered: true, email: 'admin@example.com' }),
@@ -267,7 +269,7 @@ it.each(['light', 'dark'])('keeps the labels of the reports table at 4.5:1 or mo
     author_account_deleted: true, membership_tier: 'free', author_banned_until: '2099-01-01T00:00:00.000Z', body: 'message',
     message_created_at: null, context: null, status: 'open', resolved_at: null, reason: 'spam' }
   vi.mocked(listChatReports).mockResolvedValue({ ok: true,
-    data: { reports: [report, { ...report, id: 'report-2', status: 'resolved' }], total: 2, limit: 50, offset: 0 } })
+    data: { reports: [report, { ...report, id: 'report-2', status: 'resolved', membership_tier: 'member' }], total: 2, limit: 50, offset: 0 } })
   render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Denúncias' }))
   const table = (await screen.findByText('open')).closest('table')!
@@ -280,11 +282,64 @@ it.each(['light', 'dark'])('keeps the labels of the reports table at 4.5:1 or mo
   for (const width of [390, 1440]) {
     const css = createCssResolver(styles, { width })
     const card = css.background(table.closest('.admin-table-wrap')!).color
-    for (const selector of ['.admin-pill.is-open', '.admin-pill.is-resolved', '.admin-report-reason-badge', '.admin-chat-ban-badge',
+    for (const selector of ['.member-badge', '.admin-pill.is-open', '.admin-pill.is-resolved', '.admin-report-reason-badge', '.admin-chat-ban-badge',
       '.admin-account-deleted', '.admin-report-feedback.is-success', '.admin-report-feedback.is-error']) {
       const label = table.querySelector(selector)
       expect(label, selector).not.toBeNull()
-      expect(contrastRatio(css.textColor(label!), card), `${selector} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+      const behind = over(css.background(label!).color, card)
+      expect(contrastRatio(css.textColor(label!), behind), `${selector} at ${width} px`).toBeGreaterThanOrEqual(4.5)
     }
+  }
+})
+
+it.each(['light', 'dark'])('keeps the alerts outside the members panel at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  vi.mocked(listChatReports).mockResolvedValue({ ok: false, error: 'timeout' })
+  const view = render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Denúncias' }))
+  const alert = await screen.findByText('Erro: timeout')
+  expect(alert.classList).toContain('admin-alert')
+  expect(alert.closest('.admin-members-analytics')).toBeNull()
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    const behind = over(css.background(alert).color, css.background(view.baseElement).color)
+    expect(contrastRatio(css.textColor(alert), behind), `at ${width} px`).toBeGreaterThanOrEqual(4.5)
+  }
+})
+
+it.each(['light', 'dark'])('keeps the labels of the bans table at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  const ban = { auth_user_id: 'member-1', display_name: 'Deleted', account_deleted: true, email: null, is_member: true, is_patron: false,
+    membership_tier: 'member', banned_until: '2099-01-01T00:00:00.000Z', reason: 'spam', created_at: '2026-09-10T12:00:00.000Z', created_by: null }
+  const invoke = async (_name: string, { body }: { body: Record<string, unknown> }) => {
+    if (body.action === 'list_chat_bans') return { data: { bans: [ban, { ...ban, auth_user_id: 'member-2', account_deleted: false }] }, error: null }
+    if (body.action !== 'chat_ban_user') return { data: { promos: [] }, error: null }
+    return body.ban_permanent ? { data: null, error: new Error('timeout') } : { data: { banned_until: ban.banned_until }, error: null }
+  }
+  const supabase = vi.mocked(getSupabase).mockResolvedValue({
+    auth: { getSession: async () => ({ data: { session: {} } }) }, functions: { invoke },
+  } as unknown as Awaited<ReturnType<typeof getSupabase>>)
+  try {
+    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Banidos' }))
+    const table = (await screen.findByText('Deleted', { selector: 'tr:first-child strong' })).closest('table')!
+    fireEvent.click(within(table).getAllByRole('button', { name: 'Ban 24h' })[0])
+    await within(table).findByText('Ban 24h ✓')
+    fireEvent.click(within(table).getAllByRole('button', { name: 'Ban permanente' })[1])
+    await within(table).findByText('timeout')
+    for (const width of [390, 1440]) {
+      const css = createCssResolver(styles, { width })
+      const card = css.background(table.closest('.admin-table-wrap')!).color
+      for (const selector of ['.admin-account-deleted', '.member-badge', '.admin-report-feedback.is-success', '.admin-report-feedback.is-error']) {
+        const label = table.querySelector(selector)
+        expect(label, selector).not.toBeNull()
+        const behind = over(css.background(label!).color, card)
+        expect(contrastRatio(css.textColor(label!), behind), `${selector} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
+  } finally {
+    supabase.mockRestore()
   }
 })

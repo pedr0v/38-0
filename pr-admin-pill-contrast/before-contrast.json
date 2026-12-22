@@ -1,0 +1,254 @@
+[
+  {
+    "theme": "light",
+    "applied": "light",
+    "width": 390,
+    "table": [
+      {
+        "status": "active",
+        "shown": true,
+        "ratio": 5.75,
+        "text": "rgb(25, 113, 58)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "approved",
+        "shown": false,
+        "ratio": 5.75,
+        "text": "rgb(25, 113, 58)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "started",
+        "shown": false,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "rejected",
+        "shown": false,
+        "ratio": 5.43,
+        "text": "rgb(189, 51, 39)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "error",
+        "shown": false,
+        "ratio": 5.43,
+        "text": "rgb(189, 51, 39)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "canceled",
+        "shown": false,
+        "ratio": 9.08,
+        "text": "rgb(77, 68, 53)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "expired",
+        "shown": true,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "unpaid",
+        "shown": true,
+        "ratio": 9.08,
+        "text": "rgb(77, 68, 53)",
+        "bg": "rgb(249,249,247)"
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "applied": "light",
+    "width": 1440,
+    "table": [
+      {
+        "status": "active",
+        "shown": true,
+        "ratio": 5.75,
+        "text": "rgb(25, 113, 58)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "approved",
+        "shown": false,
+        "ratio": 5.75,
+        "text": "rgb(25, 113, 58)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "started",
+        "shown": false,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "rejected",
+        "shown": false,
+        "ratio": 5.43,
+        "text": "rgb(189, 51, 39)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "error",
+        "shown": false,
+        "ratio": 5.43,
+        "text": "rgb(189, 51, 39)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "canceled",
+        "shown": false,
+        "ratio": 9.08,
+        "text": "rgb(77, 68, 53)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "expired",
+        "shown": true,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "unpaid",
+        "shown": true,
+        "ratio": 9.08,
+        "text": "rgb(77, 68, 53)",
+        "bg": "rgb(249,249,247)"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "applied": "dark",
+    "width": 390,
+    "table": [
+      {
+        "status": "active",
+        "shown": true,
+        "ratio": 3.77,
+        "text": "rgb(45, 145, 82)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "approved",
+        "shown": false,
+        "ratio": 3.77,
+        "text": "rgb(45, 145, 82)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "started",
+        "shown": false,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "rejected",
+        "shown": false,
+        "ratio": 3.54,
+        "text": "rgb(226, 85, 72)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "error",
+        "shown": false,
+        "ratio": 3.54,
+        "text": "rgb(226, 85, 72)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "canceled",
+        "shown": false,
+        "ratio": 2.34,
+        "text": "rgb(176, 164, 134)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "expired",
+        "shown": true,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "unpaid",
+        "shown": true,
+        "ratio": 2.34,
+        "text": "rgb(176, 164, 134)",
+        "bg": "rgb(249,249,247)"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "applied": "dark",
+    "width": 1440,
+    "table": [
+      {
+        "status": "active",
+        "shown": true,
+        "ratio": 3.77,
+        "text": "rgb(45, 145, 82)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "approved",
+        "shown": false,
+        "ratio": 3.77,
+        "text": "rgb(45, 145, 82)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "started",
+        "shown": false,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "rejected",
+        "shown": false,
+        "ratio": 3.54,
+        "text": "rgb(226, 85, 72)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "error",
+        "shown": false,
+        "ratio": 3.54,
+        "text": "rgb(226, 85, 72)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "canceled",
+        "shown": false,
+        "ratio": 2.34,
+        "text": "rgb(176, 164, 134)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "expired",
+        "shown": true,
+        "ratio": 1.78,
+        "text": "rgb(240, 179, 19)",
+        "bg": "rgb(249,249,247)"
+      },
+      {
+        "status": "unpaid",
+        "shown": true,
+        "ratio": 2.34,
+        "text": "rgb(176, 164, 134)",
+        "bg": "rgb(249,249,247)"
+      }
+    ]
+  }
+]

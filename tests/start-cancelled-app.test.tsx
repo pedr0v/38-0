@@ -65,8 +65,9 @@ vi.mock('../src/gameFlow', async (importOriginal) => {
 
 /** The configs the stubs of the two screens start. */
 const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown, rematch: null as unknown }))
-// Like the real Home, the draft it is given goes before the saved season.
-vi.mock('../src/screens/Home', async () => {
+// Like the real Home, the draft it is given goes before the saved season. A test that needs the
+// history writes of the real one unmocks it.
+const homeStub = async () => {
   const { saveSummary } = await import('../src/persistence')
   type Props = Parameters<typeof import('../src/screens/Home')['Home']>[0]
   return {
@@ -82,7 +83,7 @@ vi.mock('../src/screens/Home', async () => {
       )
     },
   }
-})
+}
 vi.mock('../src/screens/DailyArchive', () => ({
   DailyArchive: ({ onStart }: { onStart: (config: GameConfig) => void }) => (
     <button type="button" onClick={() => onStart(configs.archive as GameConfig)}>start from the archive</button>
@@ -290,6 +291,7 @@ const startEvents = () => eventNames().filter((name) => START_EVENTS.includes(na
 let gtag: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
+  vi.doMock('../src/screens/Home', homeStub)
   localStorage.clear()
   setLang('en')
   starts.settled = 0
@@ -715,14 +717,22 @@ it.each(replayLoads)('stays in the $what that is on screen after each reload ($l
   expect(await savedGame()).toEqual(before)
 }, 20_000)
 
-it.each(loads)('stays on the Home, with the season on offer, after a reload there ($load)', async ({ lateAuth }) => {
-  await openReplayOverSeason(replays[0])
+it.each(replayLoads)('stays on the Home, with the season on offer, after each reload there, not in the $what left before it ($load)', async ({ lateAuth, ...replay }) => {
+  vi.doUnmock('../src/screens/Home')
+  const before = await openReplayOverSeason(replay)
   while (location.pathname !== '/') await browserBack()
+  const offer = { name: /^Continue: Ordinary FC/ }
+  await screen.findByRole('button', offer, { timeout: 10_000 })
 
-  await reload({ lateAuth })
-  expect(await homeOffer()).toBe('continue the season of Ordinary FC')
-  expect(location.pathname).toBe('/')
-}, 20_000)
+  for (let count = 0; count < 2; count++) {
+    await reload({ lateAuth })
+    await screen.findByRole('button', offer, { timeout: 10_000 })
+    expect(location.pathname).toBe('/')
+    expect(screen.queryByTestId('draft-screen')).toBeNull()
+  }
+  expect(await savedGame()).toEqual(before)
+  expect(await savedDraftTeam()).toBe(replay.team)
+}, 30_000)
 
 it.each(loads)('opens what was on screen last when the app is opened again ($load)', async ({ lateAuth }) => {
   await openReplayOverSeason(replays[0])

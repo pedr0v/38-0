@@ -2061,6 +2061,20 @@ describe('Standalone screens mount', () => {
     expect(competitionButton(view, 'copa-do-brasil').className).not.toContain('is-selected')
   })
 
+  it('Home changes ?play= with the competition and keeps the state of the history entry', () => {
+    setLang('pt')
+    localStorage.clear()
+    const entry = { screen: 'home' }
+    history.replaceState(entry, '', '/')
+    const view = render(createElement(Home, { onStart: noop, onContinue: noop, onTrophies: noop, onMultiplayer: noop }))
+
+    for (const [cardId, playKey] of [['copa-do-brasil', 'copa-do-brasil'], ['brasileirao', 'brasileirao']]) {
+      fireEvent.click(competitionButton(view, cardId))
+      expect(location.search).toBe(`?play=${playKey}`)
+      expect(history.state).toEqual(entry)
+    }
+  })
+
   it.each([
     ['temporada-brasileira', 'temporada-brasileira'],
     ['english-season', 'temporada-inglesa'],

@@ -1799,8 +1799,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           return
         }
       }
-      // The new game takes the slot of the draft in progress. When that drops a ranked Daily or, for a
-      // practice run, a campaign that counts, the player is asked first, and "no" starts nothing.
+      // The new game takes the slot of the draft in progress, and later the one of the season. When that
+      // drops a ranked Daily or, for a practice run, a campaign that counts, the player is asked first,
+      // and "no" starts nothing.
       if (!(await confirmGameStart(cfg, owner))) return
       if (!ownerStillCurrent()) return
       void nativeImpact(ImpactStyle.Light)

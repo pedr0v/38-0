@@ -6,7 +6,7 @@
 // takes the place of that Daily.
 // The Home offers the draft that is saved when it opens, also after Back from a Daily already open.
 // Only a ranked Daily goes before a season in progress: a replay waits until that season is over.
-// A start that would take the place of the saved draft of a ranked Daily asks first.
+// A start that would take the place of a ranked Daily in progress, draft or season, asks first.
 import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -708,6 +708,63 @@ it.each(STARTS_OVER_THE_DAILY)('starts %s over the pending ranked Daily after a 
   await endMinimumWait(2)
   await waitFor(() => expect(location.pathname).toBe('/play'))
   await waitFor(async () => expect(await savedDraftTeam()).toBe(team))
+}, 20_000)
+
+/** The season of the ranked Daily in progress, left with Back: only its campaign is saved. */
+async function leaveRankedSeason() {
+  await openRankedDaily()
+  await finishDraft('Daily FC')
+  await browserBack()
+  expect(await homeOffer()).toBe('continue the season of Daily FC')
+  expect(await savedDraftTeam()).toBeUndefined()
+}
+
+it.each(STARTS_OVER_THE_DAILY)('keeps the season of the ranked Daily when the person says no to %s', async (_what, _team, configure) => {
+  await leaveRankedSeason()
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  const before = await savedGame()
+  configs.home = await configure()
+  await press('start from the Home')
+  await waitFor(() => expect(asked).toHaveBeenCalledTimes(1))
+  await act(async () => { await vi.dynamicImportSettled() })
+
+  expect(asked.mock.calls[0][0]).toMatch(/Daily FC.*attempt.*already used/)
+  expect(starts.settled).toBe(1)
+  expect(loadingScreen()).toBeNull()
+  expect(location.pathname).toBe('/')
+  expect(await savedGame()).toEqual(before)
+  expect(await savedDraftTeam()).toBeUndefined()
+  expect(await attemptsUsed()).toBe(1)
+  await press('continue the season of Daily FC')
+  await screen.findByRole('button', { name: 'rematches of Daily FC' })
+}, 20_000)
+
+it('erases the season of the ranked Daily only when the draft that got a yes is finished', async () => {
+  await leaveRankedSeason()
+  configs.home = ordinary
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(true)
+  await press('start from the Home')
+  await startHeld(2)
+  await endMinimumWait(2)
+  expect(await openedGame()).toContain('Ordinary FC')
+  expect((await savedGame()).config.teamName).toBe('Daily FC')
+
+  await finishDraft('Ordinary FC')
+  expect((await savedGame()).config.teamName).toBe('Ordinary FC')
+  expect(asked).toHaveBeenCalledTimes(1)
+}, 20_000)
+
+it.each(['champion', 'eliminated', 'failed'] as const)('asks nothing when the saved season of the ranked Daily is over (phase %s)', async (phase) => {
+  await leaveRankedSeason()
+  configs.home = ordinary
+  const { loadGame, saveGame } = await import('../src/persistence')
+  const saved = loadGame(USER)!
+  expect(saveGame({ ...saved, season: { ...saved.season, phase } }, USER)).toBe(true)
+  expect(loadGame(USER)).toMatchObject({ config: { daily: saved.config.daily }, season: { phase } })
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  await press('start from the Home')
+  await startHeld(2)
+  expect(asked).not.toHaveBeenCalled()
 }, 20_000)
 
 it.each([

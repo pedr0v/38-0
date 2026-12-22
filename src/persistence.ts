@@ -238,19 +238,27 @@ function matchingDailyRunInProgress(
 }
 
 /**
- * True while this device holds a ranked Daily that already used its attempt and is not over: a
- * draft on its way or a campaign still being played. A replay (src/dailyReplayRun.ts) is not one.
- * `matches` narrows it to one challenge.
+ * The ranked Dailies this device holds that already used their attempt and are not over: the one of
+ * the draft on its way and the one of the campaign still being played. A replay
+ * (src/dailyReplayRun.ts) is not one.
  */
+export function rankedDailyRunsInProgress(scope?: StorageScope): { draft: GameConfig | null; season: GameConfig | null } {
+  const draft = loadDraftSnapshot(scope)
+  const game = loadGame(scope)
+  const playing = game?.season.phase === 'league' || game?.season.phase === 'playoffs'
+  return {
+    draft: draft && isRankedDaily(draft.config) ? draft.config : null,
+    season: game && playing && isRankedDaily(game.config) ? game.config : null,
+  }
+}
+
+/** True while one of them is in progress. `matches` narrows it to one challenge. */
 export function rankedDailyRunInProgress(
   scope?: StorageScope,
   matches: (config: GameConfig & { daily: number }) => boolean = () => true,
 ): boolean {
-  const ranked = (config: GameConfig): boolean => isRankedDaily(config) && matches(config as GameConfig & { daily: number })
-  const draft = loadDraftSnapshot(scope)
-  if (draft && ranked(draft.config)) return true
-  const game = loadGame(scope)
-  return !!game && ranked(game.config) && (game.season.phase === 'league' || game.season.phase === 'playoffs')
+  const { draft, season } = rankedDailyRunsInProgress(scope)
+  return [draft, season].some((config) => !!config && matches(config as GameConfig & { daily: number }))
 }
 
 function matchingDailySubmissionPending(

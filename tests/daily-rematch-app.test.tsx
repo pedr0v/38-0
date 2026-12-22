@@ -11,6 +11,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import type { AuthValue } from '../src/authContext'
 import { setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
+import { draftOpened } from './draftOpened'
 
 const appMocks = vi.hoisted(() => ({
   checkDailyClientCurrent: vi.fn(async () => ({ status: 'current' as const })),
@@ -159,7 +160,7 @@ describe('starting a rematch run (the re-check of handleStart)', () => {
     expect(screen.queryByTestId('plans-page')).toBeNull()
     expect(appMocks.checkDailyClientCurrent).not.toHaveBeenCalled()
 
-    await screen.findByTestId('draft-screen', undefined, { timeout: 4000 })
+    await draftOpened()
     expect(location.pathname).toBe('/play')
     // The strip of the campaign names the rematch and the rival.
     expect(document.querySelector('.edition-strip-replay')?.textContent).toBe('Revanche · #157 (19/11) · contra Fulano')
@@ -218,6 +219,7 @@ describe('starting a rematch run (the re-check of handleStart)', () => {
     // The rematch used no attempt of its own.
     const { dailyAttemptsToday } = await import('../src/persistence')
     expect(dailyAttemptsToday(today.group, today.dayIndex, 'member-1')).toBe(2)
+    await draftOpened()
   })
 
   it('lets a free friend play a rematch of a full Season, the Daily a free account never plays ranked', async () => {
@@ -227,6 +229,7 @@ describe('starting a rematch run (the re-check of handleStart)', () => {
     fireEvent.click(await renderApp(FREE()))
     await waitFor(() => expect(appMocks.startDraftFlow).toHaveBeenCalledTimes(1))
     expect(screen.queryByTestId('plans-page')).toBeNull()
+    await draftOpened()
   })
 
   it('waits for a ranked Daily in progress instead of taking its place', async () => {

@@ -49,6 +49,36 @@ describe('sentry text scrubbing', () => {
     expect(scrubUrl(`https://38zero.com.br/multi/ABC?email=${EMAIL}#access_token=${JWT}`)).toBe('https://38zero.com.br/multi/:code')
     expect(scrubText(`GET https://api.example.invalid/x?code=abc&state=def failed`)).toBe('GET https://api.example.invalid/x failed')
   })
+
+  it.each([
+    ['a repeated slash', '/multi//BCDFGH', '/multi/:code'],
+    ['a repeated slash after a host', 'https://38zero.com.br//multi///BCDFGH', 'https://38zero.com.br/multi/:code'],
+    ['encoded slashes', '%2Fmulti%2FBCDFGH', '/multi/:code'],
+    ['encoded slashes in lower case', 'next=%2fmulti%2fBCDFGH', 'next=/multi/:code'],
+    ['slashes encoded twice', '%252Fmulti%252FBCDFGH', '/multi/:code'],
+    ['JSON-escaped slashes', String.raw`{"url":"https:\/\/38zero.com.br\/multi\/BCDFGH"}`, '{"url":"https://38zero.com.br/multi/:code"}'],
+    ['JSON-escaped slashes inside another JSON string', String.raw`https:\\/\\/38zero.com.br\\/multi\\/BCDFGH`, 'https://38zero.com.br/multi/:code'],
+    ['a segment after the public room list', '/v1/rooms/public/BCDFGH', '/v1/rooms/public/:code'],
+    ['a segment after the own room list', '/v1/rooms/mine/BCDFGH/ws', '/v1/rooms/mine/:code/ws'],
+    ['three extra segments', 'https://38zero.com.br/a/b/c/multi/BCDFGH', 'https://38zero.com.br/a/b/c/multi/:code'],
+    ['many extra segments', '/one/two/three/four/five/six/v1/rooms/BCDFGH/ticket', '/one/two/three/four/five/six/v1/rooms/:code/ticket'],
+  ])('masks a room code behind %s', (_name, url, masked) => {
+    expect(scrubText(`GET ${url} failed`)).toBe(`GET ${masked} failed`)
+    const crumb = scrubBreadcrumb({ category: 'fetch', data: { method: 'GET', url, status_code: 500 } })
+    expect(JSON.stringify(crumb)).not.toContain('BCDFGH')
+  })
+
+  it('keeps the room lists readable', () => {
+    for (const path of ['/v1/rooms/public', '/v1/rooms/mine', '/v1/rooms/public/', 'https://mp-api.example.invalid/v1/rooms/public']) {
+      expect(scrubText(`GET ${path} failed`)).toBe(`GET ${path} failed`)
+    }
+  })
+
+  // Quadratic work on this path runs past the test timeout.
+  it('masks a room code at the end of a very long path', () => {
+    const prefix = '/a'.repeat(50_000)
+    expect(scrubText(`${prefix}/multi/BCDFGH`) === `${prefix}/multi/:code`).toBe(true)
+  })
 })
 
 function errorEvent(extra: Partial<ErrorEvent> = {}): ErrorEvent {

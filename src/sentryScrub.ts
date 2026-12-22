@@ -28,22 +28,31 @@ function stripQueryAndFragment(url: string): string {
   return cut === -1 ? url : url.slice(0, cut)
 }
 
-// The path of a location may start after a host, with or without its scheme: "//host/multi/<code>",
-// "/host/multi/<code>". So the mask runs from each of the first slashes, not only from the first.
-const PATH_STARTS = 4
+// A slash as JSON (`\/`) or an encoded URL (`%2F`, `%252F`) writes it.
+const ESCAPED_SLASH = /\\{1,8}\/|%(?:25)*2F/gi
 
+function plainSlashes(text: string): string {
+  return text.replace(ESCAPED_SLASH, '/')
+}
+
+// The longest route that maskPath reads: /v1/rooms/public/<code>.
+const ROUTE_SEGMENTS = 4
+
+// The path of a location may start after a host or any other segment, with or without a scheme:
+// "//host/multi/<code>", "/host/a/b/multi/<code>". So the mask runs from each slash, over one route
+// at a time to stay linear on a long text.
 function maskLocation(location: string): string {
-  let out = location
-  let start = out.indexOf('/')
-  for (let i = 0; i < PATH_STARTS && start !== -1; i++) {
-    out = out.slice(0, start) + maskPath(out.slice(start))
-    start = out.indexOf('/', start + 1)
+  const segments = location.replace(/([^:/])\/{2,}/g, '$1/').split('/')
+  for (let i = 1; i < segments.length; i++) {
+    const route = segments.slice(i, i + ROUTE_SEGMENTS)
+    const masked = maskPath('/' + route.join('/')).split('/')
+    for (let j = 0; j < route.length; j++) segments[i + j] = masked[j + 1]
   }
-  return out
+  return segments.join('/')
 }
 
 export function scrubText(text: string): string {
-  return text
+  return plainSlashes(text)
     .replace(URL_IN_TEXT, (url) => {
       const path = stripQueryAndFragment(url)
       return path.startsWith('/') ? maskLocation(path) : maskLocation('/' + path).slice(1)
@@ -67,7 +76,7 @@ export function scrubUrl(url: string): string {
 function urlPath(url: unknown): string {
   if (typeof url !== 'string' || !url) return ''
   try {
-    return scrubText(new URL(url, 'https://placeholder.invalid').pathname)
+    return scrubText(new URL(plainSlashes(url), 'https://placeholder.invalid').pathname)
   } catch {
     return scrubText(stripQueryAndFragment(url))
   }

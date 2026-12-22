@@ -803,10 +803,12 @@ export async function manageSubscription(
 }
 
 // Resume a paused Asaas subscription in place — no re-checkout, no new payment (Asaas keeps the card).
-export async function reactivateSubscription(): Promise<{ ok: boolean; error?: string }> {
+export async function reactivateSubscription(origin?: Confirmation): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const reactivation: InvokeAnswer = await supabase.functions.invoke('asaas-reactivate', { body: {} })
+  const reactivation: InvokeAnswer = origin
+    ? await invokeConfirmed(supabase, 'asaas-reactivate', {}, origin)
+    : await supabase.functions.invoke('asaas-reactivate', { body: {} })
   const { error } = reactivation
   if (error) return { ok: false, error: await detailOf(error) }
   return { ok: true }

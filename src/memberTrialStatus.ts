@@ -108,11 +108,16 @@ export function trialDaysLeft(status: MemberTrialStatus, now: number): number {
   return Math.max(0, Math.ceil((Date.parse(status.firstChargeAt) - now) / DAY_MS))
 }
 
-// ─── The shared read: one per account and visit ───
+// ─── The shared read: one per session and visit ───
+
+/** The provider's `isSessionCurrent`: a new function per session, so it also tells two sessions of one account apart. */
+type SessionCheck = AuthValue['isSessionCurrent']
 
 interface TrialSnapshot {
   /** The account of `status`. */
   userId: string | null
+  /** The session `status` was read in. The same account in a later session reads again. */
+  session: SessionCheck
   status: MemberTrialStatus | null
   loaded: boolean
   /** The latest read of `userId` failed: nothing shows, and the next reader asks again. */
@@ -121,9 +126,9 @@ interface TrialSnapshot {
   startedHere: readonly string[]
 }
 
-const EMPTY: TrialSnapshot = { userId: null, status: null, loaded: false, failed: false, startedHere: [] }
+const EMPTY: TrialSnapshot = { userId: null, session: undefined, status: null, loaded: false, failed: false, startedHere: [] }
 let snapshot = EMPTY
-let inflight: { userId: string; promise: Promise<MemberTrialStatus | null | undefined> } | null = null
+let inflight: { userId: string; session: SessionCheck; promise: Promise<MemberTrialStatus | null | undefined> } | null = null
 const listeners = new Set<() => void>()
 
 function publish(next: TrialSnapshot) {
@@ -131,27 +136,27 @@ function publish(next: TrialSnapshot) {
   for (const listener of listeners) listener()
 }
 
-function read(userId: string, isCurrent?: () => boolean): Promise<MemberTrialStatus | null | undefined> {
+function read(userId: string, session: SessionCheck): Promise<MemberTrialStatus | null | undefined> {
   const promise: Promise<MemberTrialStatus | null | undefined> = fetchMemberTrialStatus().then(
     (status) => {
       if (inflight?.promise !== promise) return undefined
       inflight = null
-      if (isCurrent && !isCurrent()) return undefined
-      publish({ ...snapshot, userId, status, loaded: true, failed: false })
+      if (session?.() === false) return undefined
+      publish({ ...snapshot, userId, session, status, loaded: true, failed: false })
       return status
     },
     (error: unknown) => {
       if (inflight?.promise !== promise) return undefined
       inflight = null
-      if (isCurrent && !isCurrent()) return undefined
+      if (session?.() === false) return undefined
       // A build without the cloud (local dev, a test) has nothing to read: no need to say so.
       if (!(error instanceof Error && error.message === 'cloud-disabled')) console.warn('[member-trial] status failed', error)
       // Not cached: the next reader asks again. Meanwhile nothing shows.
-      publish({ ...snapshot, userId, status: null, loaded: false, failed: true })
+      publish({ ...snapshot, userId, session, status: null, loaded: false, failed: true })
       return undefined
     },
   )
-  inflight = { userId, promise }
+  inflight = { userId, session, promise }
   return promise
 }
 
@@ -160,15 +165,25 @@ function read(userId: string, isCurrent?: () => boolean): Promise<MemberTrialSta
  * already on its way may predate the change, so this one follows it. Resolves to the status, null
  * without a trial, or undefined when the read failed.
  */
-export function refreshMemberTrialStatus(userId: string, isCurrent?: () => boolean): Promise<MemberTrialStatus | null | undefined> {
-  const refresh = () => isCurrent && !isCurrent() ? Promise.resolve(undefined) : read(userId, isCurrent)
-  return inflight?.userId === userId ? inflight.promise.then(refresh) : refresh()
+export function refreshMemberTrialStatus(userId: string, session?: SessionCheck): Promise<MemberTrialStatus | null | undefined> {
+  const refresh = () => session?.() === false ? Promise.resolve(undefined) : read(userId, session)
+  return inflight?.userId === userId && inflight.session === session ? inflight.promise.then(refresh) : refresh()
 }
 
-function ensureMemberTrialStatus(userId: string) {
-  if (inflight?.userId === userId) return
-  if (snapshot.userId === userId && snapshot.loaded) return
-  void read(userId)
+/**
+ * A cancel of `userId` answered after its session left the screen. If the account is back, the read
+ * of its return may predate the cancel: reads again in the session that shows it. Any other account
+ * on screen is left alone.
+ */
+export async function rereadReturnedMemberTrial(userId: string): Promise<MemberTrialStatus | null | undefined> {
+  const shown = inflight ?? snapshot
+  return shown.userId === userId ? refreshMemberTrialStatus(userId, shown.session) : undefined
+}
+
+function ensureMemberTrialStatus(userId: string, session: SessionCheck) {
+  if (inflight?.userId === userId && inflight.session === session) return
+  if (snapshot.userId === userId && snapshot.session === session && snapshot.loaded) return
+  void read(userId, session)
 }
 
 /** The trial of this account started on this device: its readers ask before the profile shows the new clock. */
@@ -221,18 +236,19 @@ export interface MemberTrialView {
 
 /**
  * The caller's trial, for the accounts where it can matter (`memberClockMayBeTrial`, or a trial
- * that started on this device in this visit). Every reader shares one read per account and visit.
+ * that started on this device in this visit). Every reader shares one read per session and visit.
  */
 export function useMemberTrialState(): MemberTrialView {
   const auth = useAuth()
   const userId = auth.ready && auth.isRegistered ? auth.userId : null
+  const { isSessionCurrent } = auth
   const [now] = useState(Date.now)
   const state = useSyncExternalStore(subscribe, readSnapshot, readSnapshot)
   const asks = !!userId && (state.startedHere.includes(userId) || memberClockMayBeTrial(auth, now))
   useEffect(() => {
-    if (asks && userId) ensureMemberTrialStatus(userId)
-  }, [asks, userId])
-  const mine = asks && state.userId === userId
+    if (asks && userId) ensureMemberTrialStatus(userId, isSessionCurrent)
+  }, [asks, userId, isSessionCurrent])
+  const mine = asks && state.userId === userId && state.session === isSessionCurrent
   const status = mine ? state.status : null
   return { status, phase: trialPhase(status, now), now, settled: !asks || (mine && (state.loaded || state.failed)) }
 }
@@ -395,9 +411,9 @@ function storeMark(key: string, value: string) {
  * a running trial that started within CHECKOUT_TRIAL_WINDOW_MS is the one this checkout started.
  * Asked only when a purchase would otherwise be counted.
  */
-async function trialStartedByCheckout(userId: string): Promise<CheckoutTrialAnswer | null> {
+async function trialStartedByCheckout(userId: string, session: SessionCheck): Promise<CheckoutTrialAnswer | null> {
   if (!hasPendingMembershipPurchase()) return null
-  const status = await refreshMemberTrialStatus(userId)
+  const status = await refreshMemberTrialStatus(userId, session)
   const now = Date.now()
   if (!status || !trialRuns(trialPhase(status, now))) return null
   if (now - Date.parse(status.startedAt) > CHECKOUT_TRIAL_WINDOW_MS) return null
@@ -416,8 +432,9 @@ export async function settleCheckoutTrial(
   userId: string,
   raw: unknown,
   paid: boolean,
+  session?: SessionCheck,
 ): Promise<{ refused: boolean; notice: CheckoutTrialNotice | null } | null> {
-  const answer = checkoutTrialAnswer(raw) ?? (paid ? await trialStartedByCheckout(userId) : null)
+  const answer = checkoutTrialAnswer(raw) ?? (paid ? await trialStartedByCheckout(userId, session) : null)
   if (!answer) return null
   clearPendingMembershipPurchase()
   if (answer.state === 'refused') {
@@ -438,7 +455,7 @@ export async function settleCheckoutTrial(
   // Marked before the read, so a second poll of the same return never counts it twice.
   storeMark(STARTED_MARK + userId, '1')
   noteMemberTrialStarted(userId)
-  const status = await refreshMemberTrialStatus(userId)
+  const status = await refreshMemberTrialStatus(userId, session)
   trackPosthogEvent('trial_started', { provider: status?.provider || 'asaas', plan: status?.plan || undefined })
   return {
     refused: false,

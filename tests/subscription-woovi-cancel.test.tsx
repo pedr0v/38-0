@@ -251,3 +251,52 @@ it.each(['member-2', 'member-1'])('keeps a late reply out of the new session for
   expect(confirm.disabled).toBe(false)
   expect(screen.getByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
 })
+
+describe('undoing the move back to Membro', () => {
+  const pending = () => ({ ...statusRow(), tier: 'patron', patronUntil: PAID_UNTIL, pendingChange: { kind: 'downgrade-member', effectiveAt: PAID_UNTIL } })
+  const undone = () => ({ data: { ok: true, status: { ...pending(), pendingChange: null } }, error: null })
+  const patron: Partial<AuthValue> = { patron: true, patronUntil: PAID_UNTIL }
+  const undoButton = () => screen.findByRole<HTMLButtonElement>('button', { name: 'desfazer' })
+  beforeEach(() => {
+    server.rpc.mockImplementation(async () => ({ data: pending(), error: null }))
+  })
+
+  it('sends one request with the token of the session on screen', async () => {
+    server.invoke.mockImplementation(async () => undone())
+    renderPage(patron)
+    const undo = await undoButton()
+    act(() => { undo.click(); undo.click() })
+    expect(await screen.findByText('Desfeito. Você segue Patrono.')).toBeTruthy()
+    expect(server.invoke).toHaveBeenCalledExactlyOnceWith('membership-manage', {
+      body: { action: 'cancel_downgrade' }, headers: { Authorization: 'Bearer first' },
+    })
+    expect(screen.queryByRole('button', { name: 'desfazer' })).toBeNull()
+  })
+
+  it('refuses a different stored account before the auth event arrives', async () => {
+    renderPage(patron)
+    const undo = await undoButton()
+    server.stored = { id: 'member-2', token: 'second' }
+    fireEvent.click(undo)
+    expect(await screen.findByText('Não consegui desfazer agora.')).toBeTruthy()
+    expect(server.invoke).not.toHaveBeenCalled()
+  })
+
+  it.each(['member-2', 'member-1'])('keeps a late reply out of the new session for %s', async (userId) => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    let current = true
+    const view = renderPage({ ...patron, isSessionCurrent: () => current })
+    fireEvent.click(await undoButton())
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    current = false
+    server.stored = { id: userId, token: 'second' }
+    view.rerender(page({ ...patron, userId, isSessionCurrent: () => true }))
+    await waitFor(() => expect(statusReads()).toBe(2))
+    expect((await undoButton()).disabled).toBe(false)
+    await act(async () => { reply.resolve(undone()) })
+    expect(screen.queryByText('Desfeito. Você segue Patrono.')).toBeNull()
+    expect((await undoButton()).disabled).toBe(false)
+    expect(statusReads()).toBe(2)
+  })
+})

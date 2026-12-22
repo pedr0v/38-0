@@ -241,7 +241,7 @@ export function AccountModal({
   const [otherBusy, setBusy] = useState(false)
   // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
-  const [otherAction, setRunningAction] = useState<'restore' | 'manage' | 'reactivate' | 'discord' | null>(null)
+  const [otherAction, setRunningAction] = useState<'restore' | 'manage' | 'discord' | null>(null)
   const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
@@ -286,8 +286,11 @@ export function AccountModal({
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
   const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open)
-  const busy = otherBusy || !!pending
-  const runningAction = pending?.surface === 'account_cancel' ? 'manage' : otherAction
+  // Not tied to `open`: a drawer closed while the subscription resumes still reads the profile again.
+  const { origin: session } = useConfirmedAction(auth.userId)
+  const [reactivating, setReactivating] = useState<Confirmation | null>(null)
+  const busy = otherBusy || !!pending || reactivating === session
+  const runningAction = pending?.surface === 'account_cancel' ? 'manage' : reactivating === session ? 'reactivate' : otherAction
   // A code request or a confirmation that leaves the player on the same step gives the focus to the field
   // to correct: its button was disabled while it ran, and the browser dropped the focus to the page.
   const returnLostFocus = useLostFocusReturn()
@@ -897,23 +900,26 @@ export function AccountModal({
   const reactivate = async () => {
     if (appStoreBilling) return
     void nativeImpact(ImpactStyle.Light)
-    setBusy(true); setRunningAction('reactivate'); setMsg(null)
+    setReactivating(session); setMsg(null)
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
-      const r = await reactivateSubscription()
+      const r = await reactivateSubscription(session)
+      if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         setMsg(failureMessage(base, r.error))
         return
       }
       await auth.refreshProfile()
+      if (!session.isCurrent()) return
       void nativeNotify(NotificationType.Success)
       setInfo(L('Assinatura reativada! A renovação volta no fim do período atual.', 'Subscription reactivated! Renewals resume at the end of the current period.', '¡Suscripción reactivada! La renovación vuelve al final del período actual.'))
     } catch {
+      if (!session.isCurrent()) return
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      setBusy(false); setRunningAction(null)
+      if (session.isCurrent()) setReactivating(null)
     }
   }
 

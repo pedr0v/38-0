@@ -1374,7 +1374,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       if (stopped) return
       // A trial checkout (docs/member-trial.md) comes back unpaid: the trial started (the profile is
       // a member, nothing was charged) or was refused. Neither is a purchase to count.
-      const trial = billing ? await settleCheckoutTrial(owner, sync?.trial, paid) : null
+      const trial = billing ? await settleCheckoutTrial(owner, sync?.trial, paid, auth.isSessionCurrent) : null
       if (trial?.notice && !stopped) setCheckoutTrialNotice(trial.notice)
       if (billing && (paid || trial?.refused)) billing.clearPendingAsaasCheckoutRecovery()
       if (paid && billing && !trial) trackMembershipPurchasedOnce()

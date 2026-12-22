@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useEffectEvent, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { useAuth } from '../authContext'
 import { L, getLang } from '../i18n'
 import { trackEvent, trackPosthogEvent } from '../analytics'
@@ -20,6 +20,7 @@ import { outsideAppSubscriptionCopy, PATRON_SUBSCRIPTION_PAGE_SURFACE, patronCal
 import {
   clearTrialCancelConfirmRequest,
   refreshMemberTrialStatus,
+  rereadReturnedMemberTrial,
   trackTrialCanceled,
   trialCancelConfirmRequested,
   trialCanceledRailLabel,
@@ -100,14 +101,13 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const auth = useAuth()
   const [status, setStatus] = useState<SubscriptionStatus | null>(null)
   const [loading, setLoading] = useState(true)
-  const [otherBusy, setBusy] = useState(false)
   const { ask: confirmedAction, pending, origin: session } = useConfirmedAction(auth.userId)
-  const [pendingCancel, setPendingCancel] = useState<Confirmation | null>(null)
-  const busy = otherBusy || !!pending || pendingCancel === session
+  const [pendingRun, setPendingRun] = useState<Confirmation | null>(null)
+  const busy = !!pending || pendingRun === session
   const [msg, setMsg] = useState<string | null>(null)
   const [cancelOwner, setCancelOwner] = useState<Confirmation | null>(null)
   const cancelOpen = cancelOwner === session
-  const canceling = useRef<Confirmation | null>(null)
+  const running = useRef<Confirmation | null>(null)
   const [mandate, setMandate] = useState<{ brCode: string | null } | null>(null)
   // The clock the PIX Automático offer judges the paid period by, and the e-mail link that opens it.
   const [openedAt] = useState(() => Date.now())
@@ -134,6 +134,9 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     setStatus(next)
     setLoading(false)
   }, [auth.isRegistered, isSessionCurrent])
+  // For a reply that outlives its session: the `load` it closed over answers for the old one.
+  const latestLoad = useRef(load)
+  useLayoutEffect(() => { latestLoad.current = load }, [load])
 
   useEffect(() => {
     setLoading(true)
@@ -282,11 +285,10 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     else await load(origin)
   }
 
-  const undoDowngrade = async () => {
+  const undoDowngrade = async (origin: Confirmation) => {
     if (!webBilling) return
-    setBusy(true)
-    const result = await cancelDowngrade()
-    setBusy(false)
+    const result = await cancelDowngrade(origin)
+    if (!origin.isCurrent()) return
     if (!result.ok) {
       setMsg(L('Não consegui desfazer agora.', 'Could not undo it right now.', 'No pude deshacerlo ahora.'))
       return
@@ -295,21 +297,21 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
     setMandate(null)
     setMsg(L('Desfeito. Você segue Patrono.', 'Undone. You stay a Patron.', 'Deshecho. Sigues siendo Patrono.'))
     if (result.status) setStatus(result.status)
-    else await load()
+    else await load(origin)
   }
 
   const cancelFailed = () => L('Não consegui abrir o cancelamento agora.', 'Could not open the cancellation right now.', 'No pude abrir la cancelación ahora.')
   const renewalCanceled = () => L('Renovação cancelada. Seu acesso continua até a data já paga.', 'Renewal canceled. Your access continues until the date you already paid for.', 'Renovación cancelada. Tu acceso continúa hasta la fecha ya pagada.')
 
-  const runCancellation = async (origin: Confirmation, action: (owner: Confirmation) => Promise<void>) => {
-    if (busy || canceling.current === origin || !origin.isCurrent()) return
-    canceling.current = origin
-    setPendingCancel(origin)
+  const runInSession = async (origin: Confirmation, action: (owner: Confirmation) => Promise<void>) => {
+    if (busy || running.current === origin || !origin.isCurrent()) return
+    running.current = origin
+    setPendingRun(origin)
     try {
       await action(origin)
     } finally {
-      if (canceling.current === origin) canceling.current = null
-      if (origin.isCurrent()) setPendingCancel(null)
+      if (running.current === origin) running.current = null
+      if (origin.isCurrent()) setPendingRun(null)
     }
   }
 
@@ -347,7 +349,13 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
       return
     }
     const result = await manageSubscription(provider, origin)
-    if (!origin.isCurrent()) return
+    if (!origin.isCurrent()) {
+      if (result.ok && origin.userId && await rereadReturnedMemberTrial(origin.userId) !== undefined) {
+        await auth.refreshProfile()
+        await latestLoad.current()
+      }
+      return
+    }
     if (!result.ok) {
       setMsg(cancelFailed())
       return
@@ -414,7 +422,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
           busy={busy}
           startConfirm={trialConfirm}
           session={session}
-          onCancel={owner => void runCancellation(owner, cancelTrial)}
+          onCancel={owner => void runInSession(owner, cancelTrial)}
         />
       )}
       <section className="subscription-card">
@@ -447,7 +455,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
               : L('Volta a Membro no fim do ciclo', 'Back to Member at the end of the cycle', 'Vuelve a Miembro al final del ciclo')}
             {webBilling && <>
               <span aria-hidden="true"> · </span>
-              <button type="button" className="link-btn" disabled={busy} onClick={undoDowngrade}>{L('desfazer', 'undo', 'deshacer')}</button>
+              <button type="button" className="link-btn" disabled={busy} onClick={() => void runInSession(session, undoDowngrade)}>{L('desfazer', 'undo', 'deshacer')}</button>
             </>}
           </p>
         )}
@@ -589,7 +597,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
                 </div>
               )}
               <div className="subscription-cancel-final">
-                <button type="button" className="link-btn subscription-cancel-confirm" disabled={busy} onClick={() => void runCancellation(cancelOwner, cancelForReal)}>
+                <button type="button" className="link-btn subscription-cancel-confirm" disabled={busy} onClick={() => void runInSession(cancelOwner, cancelForReal)}>
                   {busy ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Cancelar mesmo assim', 'Cancel anyway', 'Cancelar de todos modos')}
                 </button>
                 <button type="button" className="link-btn" onClick={() => setCancelOwner(null)}>

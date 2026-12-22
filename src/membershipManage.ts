@@ -126,6 +126,6 @@ export function scheduleDowngrade(input: {
   return manage({ action: 'schedule_downgrade', ...input }, origin)
 }
 
-export function cancelDowngrade(): Promise<MembershipDowngradeResult> {
-  return manage({ action: 'cancel_downgrade' })
+export function cancelDowngrade(origin?: Confirmation): Promise<MembershipDowngradeResult> {
+  return manage({ action: 'cancel_downgrade' }, origin)
 }

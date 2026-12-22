@@ -3,6 +3,7 @@
 // replays the engine when the versioned server pool is available, and commits score+trace atomically.
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { cors, json as responseJson, record, requiredEnv, text } from '../_shared/discord.ts'
+import { dailyCompatibleFingerprint } from '../_shared/dailyCompatibleFingerprints.ts'
 import { ruleDailyEngineVersion } from '../_shared/dailyEngineVersionPolicy.ts'
 import {
   agendaEtagStanding,
@@ -56,8 +57,9 @@ const replayPoolCache = new Map<string, Promise<HashedReplayPool<ReplayPoolData>
 const DAILY_POOL_HASHES_MAX_KEYS = 200
 const dailyPoolHashes = new Map<string, string>()
 
+// `engineFingerprint`: the one the request is answered with (answeredEngineFingerprint).
 // `dailyVersion`: the version of the Daily the answer is about, once the request named a valid one.
-function stampedJson(body: unknown, status = 200, dailyVersion?: number): Response {
+function stampedJson(body: unknown, status: number, engineFingerprint: string, dailyVersion?: number): Response {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return responseJson(body, status)
   return responseJson({
     ...body as Row,
@@ -66,18 +68,18 @@ function stampedJson(body: unknown, status = 200, dailyVersion?: number): Respon
     // reads it).
     engineVersion: responseEngineVersion(dailyVersion),
     engineSchedule: engineScheduleStamp(),
-    engineFingerprint: ENGINE_FINGERPRINT,
+    engineFingerprint,
     clientBuildId: CLIENT_BUILD_ID,
   }, status)
 }
 
-function clientProbeResponse(): Response {
+function clientProbeResponse(engineFingerprint: string): Response {
   return new Response(JSON.stringify({
     ok: true,
     clientBuildId: CLIENT_BUILD_ID,
     engineVersion: liveEngineVersion(),
     engineSchedule: engineScheduleStamp(),
-    engineFingerprint: ENGINE_FINGERPRINT,
+    engineFingerprint,
   }), {
     status: 200,
     headers: {
@@ -348,7 +350,10 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
 Deno.serve(withSentry('daily-challenge-submit', async (req) => {
   // Every answer of the request goes through here, the one of the catch below too.
   let answeredDailyVersion: number | undefined
-  const json = (body: unknown, status = 200) => stampedJson(body, status, answeredDailyVersion)
+  // A client of a compatible build gets its own fingerprint back, on every answer: one answer with
+  // another fingerprint is enough for its gate to close the ranked Daily (src/dailyClientGate.ts).
+  let answeredEngineFingerprint: string = ENGINE_FINGERPRINT
+  const json = (body: unknown, status = 200) => stampedJson(body, status, answeredEngineFingerprint, answeredDailyVersion)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ ok: false, error: 'method-not-allowed' }, 405)
   try {
@@ -363,6 +368,7 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
       return json({ ok: false, error: 'invalid-json' }, 422)
     }
     const input = record(parsedInput)
+    if (dailyCompatibleFingerprint(input.engineFingerprint)) answeredEngineFingerprint = input.engineFingerprint
     const admin = createClient(requiredEnv('SUPABASE_URL'), requiredEnv('SUPABASE_SERVICE_ROLE_KEY'), {
       auth: { persistSession: false },
     })
@@ -376,7 +382,7 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
     await refreshEngineSchedule(admin as unknown as EngineScheduleRpc)
     await publishedFingerprints
     // The gate uses this fallback until another Edge response records the server identity.
-    if (text(input.action) === 'client_probe') return clientProbeResponse()
+    if (text(input.action) === 'client_probe') return clientProbeResponse(answeredEngineFingerprint)
 
     const token = bearer(req)
     if (!token) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -515,6 +521,7 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
       ? await agendaEtagStanding(admin as unknown as PublishedValuesRpc, row.challenge_date, isExtraSlot ? 'extra' : 'main', clientAgendaEtag)
       : null
     const fingerprintSkew = clientEngineFingerprint !== null && clientEngineFingerprint !== ENGINE_FINGERPRINT
+      && !dailyCompatibleFingerprint(clientEngineFingerprint)
     const fingerprintStanding = clientEngineFingerprint !== null && fingerprintSkew
       ? engineFingerprintStanding(clientEngineFingerprint)
       : null

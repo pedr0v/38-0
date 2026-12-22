@@ -210,7 +210,7 @@ describe('daily-challenge-submit and the history of what the server published', 
     const awaited = fn.indexOf('await publishedFingerprints')
     expect(publish).toBeGreaterThan(-1)
     expect(awaited).toBeGreaterThan(publish)
-    expect(awaited).toBeLessThan(fn.indexOf("if (text(input.action) === 'client_probe') return clientProbeResponse()"))
+    expect(awaited).toBeLessThan(fn.indexOf("if (text(input.action) === 'client_probe') return clientProbeResponse(answeredEngineFingerprint)"))
   })
 
   it('skips the replay for a declared fingerprint or etag only on its standing', () => {

@@ -13894,6 +13894,7 @@ function duelSideFromDraftOps(ops) {
 }
 function applyDailyDraftTraceOps(draft, ops, label) {
 	let state = draft;
+	let noEffectRerolls = 0;
 	if (ops.length > 80) return {
 		ok: false,
 		reason: `${label}:too-many-ops`
@@ -13904,15 +13905,20 @@ function applyDailyDraftTraceOps(draft, ops, label) {
 				ok: false,
 				reason: `${label}:reroll-after-complete`
 			};
-			if (state.dailyDuel && !state.dailyDuel.selected) {
-				state = reroll(state);
-				continue;
-			}
+			if (state.dailyDuel && !state.dailyDuel.selected) return {
+				ok: false,
+				reason: `${label}:reroll-before-duel`
+			};
 			if (state.rerolls <= 0) return {
 				ok: false,
 				reason: `${label}:reroll-budget`
 			};
-			state = reroll(state);
+			const rerolled = reroll(state);
+			if (rerolled === state && ++noEffectRerolls > 4) return {
+				ok: false,
+				reason: `${label}:no-effect-rerolls`
+			};
+			state = rerolled;
 			continue;
 		}
 		if (operation[0] === "s") {
@@ -13980,7 +13986,7 @@ function applyReplayWorldCupChoice(cfg, season, rng, trace, pools, paidEntitled)
 		reason: "worldcup-trace-missing",
 		indeterminate: true
 	};
-	const applied = applyDraftTraceOps(startWorldCupDraftFromConfig(cfg, rng, pools), trace.w, "worldCup");
+	const applied = applyDailyDraftTraceOps(startWorldCupDraftFromConfig(cfg, rng, pools), trace.w, "worldCup");
 	if (!applied.ok) return applied;
 	if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED;
 	const xi = xiFromDraft(applied.draft);
@@ -14211,7 +14217,7 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "9a83c4ced8f48da7010d7a189691b2c4bf346136478fa8ed573652cfeb793db0";
+var ENGINE_FINGERPRINT = "841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [

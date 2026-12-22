@@ -2,7 +2,6 @@ import { combineWeekendPools, weekendPoolRequirementsFor } from './weekendPool'
 import type { WeekendPoolKind } from '../weekendRotation'
 import type { Squad } from '../data/types'
 import {
-  applyDraftTraceOps,
   sanitizeDraftTraceOps,
   type MultiplayerDraftTraceOp,
 } from '../multiplayerDraft'
@@ -604,22 +603,31 @@ function duelSideFromDraftOps(ops: DailyTraceDraftOp[]): DailyDuelSide | undefin
   return undefined
 }
 
+// The `r` ops of one draft that may draw no squad (the pot has no other club). They cost no credit,
+// but they stay in the seed of the matches (dailyTraceSeedKey) for the runs of the clients that wrote
+// them, so without a ceiling one eleven could try a new campaign with every extra tap. 4 is the
+// largest re-roll budget: those clients never had more than 4 `r` ops accepted, of either kind.
+export const DAILY_NO_EFFECT_REROLLS_MAX = 4
+
 function applyDailyDraftTraceOps(
   draft: DraftState,
   ops: DailyTraceDraftOp[],
   label: string,
 ): { ok: true; draft: DraftState } | { ok: false; reason: string } {
   let state = draft
+  let noEffectRerolls = 0
   if (ops.length > 80) return { ok: false, reason: `${label}:too-many-ops` }
   for (const operation of ops) {
     if (operation[0] === 'r') {
       if (isDraftDone(state)) return { ok: false, reason: `${label}:reroll-after-complete` }
-      if (state.dailyDuel && !state.dailyDuel.selected) {
-        state = reroll(state)
-        continue
-      }
+      // The draft has no credit until the Duel choice, so no screen ever offered this re-roll.
+      if (state.dailyDuel && !state.dailyDuel.selected) return { ok: false, reason: `${label}:reroll-before-duel` }
       if (state.rerolls <= 0) return { ok: false, reason: `${label}:reroll-budget` }
-      state = reroll(state)
+      const rerolled = reroll(state)
+      if (rerolled === state && ++noEffectRerolls > DAILY_NO_EFFECT_REROLLS_MAX) {
+        return { ok: false, reason: `${label}:no-effect-rerolls` }
+      }
+      state = rerolled
       continue
     }
     if (operation[0] === 's') {
@@ -688,7 +696,7 @@ function applyReplayWorldCupChoice(
     return { ok: false, reason: 'worldcup-trace-missing', indeterminate: true }
   }
   const draft = startWorldCupDraftFromConfig(cfg, rng, pools)
-  const applied = applyDraftTraceOps(draft, trace.w, 'worldCup')
+  const applied = applyDailyDraftTraceOps(draft, trace.w, 'worldCup')
   if (!applied.ok) return applied
   if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
   const xi = xiFromDraft(applied.draft)

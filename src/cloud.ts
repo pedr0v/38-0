@@ -5,7 +5,7 @@
 import { getSupabase } from './lib/supabase'
 import { currentDailyHomeDayKey, loadDailyHomeSnapshot } from './dailyHome'
 import {
-  loadRecords, loadCareer, mergeRecords, mergeCareer, writeTrophyRoom, emptyCareer,
+  loadRecords, readCareer, mergeRecords, mergeCareer, writeTrophyRoom, emptyCareer,
   claimAnonymousTrophyRoom, parseRecount, withoutRecount,
   type RecordEntry, type CareerStats,
 } from './records'
@@ -120,7 +120,7 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
   const cloud = pulled.row
   const records = mergeRecords(loadRecords(userId), cloud?.records ?? [])
   const cloudCareer: CareerStats = { ...(cloud?.career ?? emptyCareer()), recount: parseRecount(cloud?.career_recount) }
-  const career = mergeCareer(loadCareer(userId), cloudCareer)
+  const career = mergeCareer(readCareer(userId), cloudCareer)
   const daily_streak = mergeStreak(loadDailyStreak(userId), cloud?.daily_streak ?? EMPTY_STREAK)
   const daily_played = mergeDailyPlayed(loadDailyPlayed(userId), cloud?.daily_played ?? {})
   writeTrophyRoom(records, career, userId)
@@ -144,7 +144,7 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
 export async function pushTrophyRoom(userId: string): Promise<void> {
   const row = {
     records: loadRecords(userId),
-    career: withoutRecount(loadCareer(userId)),
+    career: withoutRecount(readCareer(userId)),
     daily_streak: loadDailyStreak(userId),
     daily_played: loadDailyPlayed(userId),
   }

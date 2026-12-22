@@ -27,13 +27,14 @@ import {
   startDailyDuelDraft,
   type DraftState,
 } from '../src/engine/draft'
-import { mulberry32 } from '../src/engine/rng'
+import { mulberry32, type Rng } from '../src/engine/rng'
 import {
   DAILY_NO_EFFECT_REROLLS_MAX,
   MissingReplayPool,
   REPLAY_POOL_CONFIGS,
   dailyTraceEntrySlotSeedKey,
   dailyTraceSeedKey,
+  dailyWorldCupLineup,
   replayPoolKey,
   requiredPoolsForGroup,
   verifyDailyChallengeReplay as verifyDailyChallengeReplayFromPools,
@@ -73,9 +74,9 @@ import {
 } from '../src/dailyLeaderboard'
 import { ENGINE_VERSION } from '../src/engine/engineVersion'
 import { DRAFT_TRACE_SWAPS_MAX } from '../src/draftTraceSwaps'
-import { draftSwapTargets } from '../src/engine/draftSwap'
+import { draftSwapTargets, swapDraftSlots } from '../src/engine/draftSwap'
 import { replayDraftTraceOps } from '../src/multiplayerDraft'
-import { playCampaign, seasonClientScore, withoutMoves } from './dailyRun'
+import { buildEntrySlotSeason, entrySlotScoreOf, playCampaign, playDaily, seasonClientScore, signedIntoOtherSlots } from './dailyRun'
 import { offeredMoves, playDraftWithSwaps, type DraftRunOp, type DraftSwapRun } from './draftSwapRun'
 import { genericCompetitionText } from '../src/competitionBranding'
 import { registerDisplayTextTransform } from '../src/i18n'
@@ -207,6 +208,7 @@ function playGreedyDraft(
   draft: DraftState,
   rerolls: number,
   record: (op: ['r'] | ['p', number, number]) => void,
+  lastSlotOfPosition = false,
 ): DraftState {
   let state = draft
   for (let i = 0; i < rerolls; i++) {
@@ -222,8 +224,11 @@ function playGreedyDraft(
       .sort((a, b) => b.player.overall - a.player.overall)
     expect(candidates.length).toBeGreaterThan(0)
     const chosen = candidates[0]
-    record(['p', chosen.index, chosen.slots[0]])
-    state = pickPlayer(state, chosen.player, chosen.slots[0])
+    const { slots } = state.formation
+    const same = chosen.slots.filter((slot) => slots[slot].pos === slots[chosen.slots[0]].pos)
+    const slot = lastSlotOfPosition ? same[same.length - 1] : same[0]
+    record(['p', chosen.index, slot])
+    state = pickPlayer(state, chosen.player, slot)
   }
   expect(isDraftDone(state)).toBe(true)
   return state
@@ -242,8 +247,14 @@ interface SeasonRunOptions {
   worldCup: 'decline' | { rerolls: number }
   /** Both drafts are played by a player who moves his signings around, drawn by this seed. */
   moveSeed?: number
-  /** The campaign of a build up to 841decc0 (dailyTraceEntrySlotSeedKey). */
+  /** Without moves: each signing of the first draft takes the last open slot of its position, not the first. */
+  lastSlotOfPosition?: boolean
+  /** The campaign of a build up to 841decc0 (dailyTraceEntrySlotSeedKey), its call-up as drafted. */
   entrySlotSeed?: boolean
+  /** The save of an older build, resumed by this one before the call-up: this build completes the call-up. */
+  resumedBeforeCallUp?: boolean
+  /** After the call-up's last signing, the first two of its players who share a position change places. */
+  exchangeInCallUp?: boolean
 }
 
 // One step of a draft, written to the Daily trace with the helpers the screens call.
@@ -285,7 +296,7 @@ async function playRealSeasonDaily(challenge: DailyChallenge, options: SeasonRun
   const firstDraft = startDraft(pool, formation, mulberry32(cfg.seed!), budget.total, cfg.stars, potPicksFor(cfg.mode), budget.adGated)
   let draft: DraftState
   if (options.moveSeed === undefined) {
-    draft = playGreedyDraft(firstDraft, options.mainRerolls, (op) => { trace = traceStep(trace, op, 'draft') })
+    draft = playGreedyDraft(firstDraft, options.mainRerolls, (op) => { trace = traceStep(trace, op, 'draft') }, options.lastSlotOfPosition)
   } else {
     moves.push(playDraftWithSwaps(firstDraft, {
       seed: options.moveSeed, rerolls: options.mainRerolls, record: (op) => { trace = traceStep(trace, op, 'draft') },
@@ -293,7 +304,9 @@ async function playRealSeasonDaily(challenge: DailyChallenge, options: SeasonRun
     draft = moves[0].draft
   }
   const xi = xiFromDraft(draft)
-  const built = await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, options.entrySlotSeed ? withoutMoves(trace) : trace)
+  const built = options.entrySlotSeed
+    ? await buildEntrySlotSeason(cfg, xi, trace)
+    : await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, trace)
   const season = built.season
   const rng = built.liveRng!
   expect(rng).toBeTruthy()
@@ -315,8 +328,15 @@ async function playRealSeasonDaily(challenge: DailyChallenge, options: SeasonRun
           }))
           worldCupDraft = moves[moves.length - 1].draft
         }
-        // completeWorldCupDraft in Season.tsx, verbatim.
-        const worldCupXI = xiFromDraft(worldCupDraft)
+        if (options.exchangeInCallUp) {
+          const { slots } = worldCupDraft.formation
+          const [from, to] = offeredMoves(worldCupDraft).find(([a, b]) => slots[a].pos === slots[b].pos)!
+          trace = traceStep(trace, ['s', from, to], 'worldCup')
+          worldCupDraft = swapDraftSlots(worldCupDraft, from, to)
+        }
+        // completeWorldCupDraft in Season.tsx.
+        const draftedXI = xiFromDraft(worldCupDraft)
+        const worldCupXI = options.entrySlotSeed && !options.resumedBeforeCallUp ? draftedXI : dailyWorldCupLineup(draftedXI, trace)
         season.worldCupXI = worldCupXI
         season.worldCupTeam = {
           ...season.teams[season.userIndex],
@@ -335,7 +355,7 @@ async function playRealSeasonDaily(challenge: DailyChallenge, options: SeasonRun
     else break
   }
   expect(['champion', 'eliminated', 'failed']).toContain(season.phase)
-  return { trace, score: seasonClientScore(season), moves }
+  return { trace, score: seasonClientScore(season), moves, season: { ...season, id: 0 } }
 }
 
 function rowFor(
@@ -939,7 +959,9 @@ describe('moves of a signed player in a Daily trace', () => {
       paid: false, seed: challenge.seed, daily: challenge.number, dailyAttempt: 1,
     }
     const xi = xiFromDraft(run.draft)
-    const built = await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, options.entrySlotSeed ? withoutMoves(trace) : trace)
+    const built = options.entrySlotSeed
+      ? await buildEntrySlotSeason(cfg, xi, trace)
+      : await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, trace)
     const season = built.season
     const rng = built.liveRng!
     playCampaign(season, rng)
@@ -1032,6 +1054,46 @@ describe('moves of a signed player in a Daily trace', () => {
       }
     })
 
+    it(`${label}: two slots of one position are the same slot, by an exchange or by the signing itself`, async () => {
+      const challenge = challengeOf()
+      const { trace, run, pool, cfg, xi } = await playDailyWithMoves(challenge, { seed: 1, movesPerSigning: 0 })
+      const serverPools = await serverPoolsFor(challenge)
+      const bundlePath = '../supabase/functions/_shared/engineBundle.mjs'
+      const bundle = await import(bundlePath)
+      const campaign = ({ season, liveRng }: { season: SeasonState; liveRng?: Rng }) => {
+        playCampaign(season, liveRng!)
+        return { ...season, id: 0 }
+      }
+      const played = campaign(await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, trace))
+      const otherSlots = signedIntoOtherSlots({ trace, draft: run.draft }).trace.d
+      const exchanged = offeredMoves(run.draft)
+        .filter(([from, to]) => xi[from].pos === xi[to].pos)
+        .map(([from, to]): DraftRunOp[] => [...trace.d, ['s', from, to]])
+      expect(exchanged.length).toBeGreaterThan(0)
+      expect(otherSlots).not.toEqual(trace.d)
+      for (const d of [otherSlots, ...exchanged]) {
+        const same = { ...trace, d }
+        const replayed = replayDraftTraceOps(dailyDraft(challenge, pool), d, 'draft')
+        if (!replayed.ok) throw new Error(replayed.reason)
+        const sameXI = xiFromDraft(replayed.draft)
+        expect(sameXI).not.toEqual(xi)
+        expect(dailyTraceSeedKey(same)).toBe(dailyTraceSeedKey(trace))
+        // The whole campaign, scorers and form included, not only its score.
+        expect(campaign(await buildSeasonFlow(cfg, buildUserTeam(cfg, sameXI), sameXI, undefined, same))).toEqual(played)
+
+        // What an older build gave the same run is still accepted; points of neither campaign are not.
+        const older = seasonClientScore(campaign(await buildEntrySlotSeason(cfg, sameXI, same)))
+        for (const score of [seasonClientScore(played), older]) {
+          const row = rowFor(challenge, score, trace.u)
+          expect(await verifyServerDailyChallengeReplay(row, same, { paidEntitled: false }, serverPools)).toEqual({ status: 'match', score })
+          expect(await bundle.verifyDailyChallengeReplay(row, same, { paidEntitled: false }, serverPools)).toEqual({ status: 'match', score })
+        }
+        const forged = rowFor(challenge, { ...seasonClientScore(played), points: 999 }, trace.u)
+        expect(await verifyServerDailyChallengeReplay(forged, same, { paidEntitled: false }, serverPools))
+          .toEqual({ status: 'mismatch', reason: 'score:points', score: seasonClientScore(played) })
+      }
+    })
+
     it(`${label}: a run with moves played on the entry-slot seed still verifies, and a forged score does not`, async () => {
       const challenge = challengeOf()
       const serverPools = await serverPoolsFor(challenge)
@@ -1103,6 +1165,29 @@ describe('moves of a signed player in a Daily trace', () => {
     })
   }
 
+  // Not the br day: its drafts end with no two players who can take each other's position.
+  for (const [label, challengeOf] of days.slice(1)) {
+    it(`${label}: players who change places between two positions are another team, with another campaign`, async () => {
+      const challenge = challengeOf()
+      let otherScores = 0
+      for (let seed = 1; seed <= 10 && !otherScores; seed++) {
+        const played = await playDailyWithMoves(challenge, { seed, movesPerSigning: 0 })
+        const { trace, run, pool, cfg, xi } = played
+        for (const [from, to] of offeredMoves(run.draft).filter(([a, b]) => xi[a].pos !== xi[b].pos)) {
+          const moved = appendDailyTraceSwap(trace, from, to)
+          expect(dailyTraceSeedKey(moved)).not.toBe(dailyTraceSeedKey(trace))
+          const replayed = replayDraftTraceOps(dailyDraft(challenge, pool), moved.d, 'draft')
+          if (!replayed.ok) throw new Error(replayed.reason)
+          const movedXI = xiFromDraft(replayed.draft)
+          const { season, liveRng } = await buildSeasonFlow(cfg, buildUserTeam(cfg, movedXI), movedXI, undefined, moved)
+          playCampaign(season, liveRng!)
+          if (JSON.stringify(seasonClientScore(season)) !== JSON.stringify(played.score)) otherScores++
+        }
+      }
+      expect(otherScores).toBeGreaterThan(0)
+    })
+  }
+
   it('a Duel does not move while it waits for its choice, and moves after it', async () => {
     const challenge = days[0][1]()
     const pool = await loadChallengePool(challenge)
@@ -1153,12 +1238,129 @@ describe('moves of a signed player in a Daily trace', () => {
     }
   })
 
+  it('season: a run without moves played on the entry-slot seed still verifies, call-up included', async () => {
+    const serverPools = await seasonServerPools()
+    const challenge = dailyChallengeFor('season', DAILY_DUEL_CUTOVER_DAY_INDEX - 2)
+    const options: SeasonRunOptions = {
+      encyclopedia: false, paid: true, mainRerolls: 1, attempt: 1, worldCup: { rerolls: 2 }, lastSlotOfPosition: true,
+    }
+    const older = await playRealSeasonDaily(challenge, { ...options, entrySlotSeed: true })
+    const current = await playRealSeasonDaily(challenge, options)
+    expect(older.trace.d.every((op) => op[0] !== 's')).toBe(true)
+    expect(older.score).not.toEqual(current.score)
+    for (const { trace, score } of [older, current]) {
+      expect(await verifyServerDailyChallengeReplay(rowFor(challenge, score), trace, { paidEntitled: true }, serverPools))
+        .toEqual({ status: 'match', score })
+    }
+    // The squads of the call-up come from the match dice, so the older run is not even playable on the new seed.
+    for (const { trace, score } of [older, current]) {
+      expect(await verifyServerDailyChallengeReplay(rowFor(challenge, { ...score, points: 999 }), trace, { paidEntitled: true }, serverPools))
+        .toMatchObject({ status: 'mismatch' })
+    }
+  })
+
+  // A day of each league on which the order of the call-up reaches the score, not only the scorers: with
+  // a club that has another campaign in each build, and with a club that has the same one in both.
+  for (const [daysBefore, club, sameClub] of [[5, { moveSeed: 7 }, false], [23, {}, true]] as const) {
+    const challenge = dailyChallengeFor('season', DAILY_DUEL_CUTOVER_DAY_INDEX - daysBefore)
+    const options: SeasonRunOptions = { encyclopedia: false, paid: true, mainRerolls: 0, attempt: 1, worldCup: { rerolls: 0 }, ...club }
+
+    it(`season (${challenge.league}): two players of a position exchanged in the call-up give the same campaign`, async () => {
+      const serverPools = await seasonServerPools()
+      const plain = await playRealSeasonDaily(challenge, options)
+      const exchanged = await playRealSeasonDaily(challenge, { ...options, exchangeInCallUp: true })
+      expect(exchanged.trace.w).toEqual([...plain.trace.w as DraftRunOp[], ['s', expect.any(Number), expect.any(Number)]])
+      // The whole campaign, scorers and form of the World Cup included, not only its score.
+      expect(exchanged.season).toEqual(plain.season)
+      for (const { trace, score } of [plain, exchanged]) {
+        expect(await verifyServerDailyChallengeReplay(rowFor(challenge, score), trace, { paidEntitled: true }, serverPools))
+          .toEqual({ status: 'match', score })
+      }
+    })
+
+    it(`season (${challenge.league}): an older campaign verifies with the call-up of either build, resumed before it or not`, async () => {
+      const serverPools = await seasonServerPools()
+      const bundlePath = '../supabase/functions/_shared/engineBundle.mjs'
+      const bundle = await import(bundlePath)
+      const run: SeasonRunOptions = { ...options, exchangeInCallUp: true }
+      const current = await playRealSeasonDaily(challenge, run)
+      const older = await playRealSeasonDaily(challenge, { ...run, entrySlotSeed: true })
+      const resumed = await playRealSeasonDaily(challenge, { ...run, entrySlotSeed: true, resumedBeforeCallUp: true })
+      expect(older.score).not.toEqual(current.score)
+      expect(resumed.score).not.toEqual(older.score)
+      if (sameClub) expect(resumed.season).toEqual(current.season)
+      else expect(resumed.score).not.toEqual(current.score)
+      for (const { trace, score } of [current, older, resumed]) {
+        for (const verify of [verifyServerDailyChallengeReplay, bundle.verifyDailyChallengeReplay]) {
+          expect(await verify(rowFor(challenge, score), trace, { paidEntitled: true }, serverPools)).toEqual({ status: 'match', score })
+          expect(await verify(rowFor(challenge, { ...score, points: 999 }), trace, { paidEntitled: true }, serverPools))
+            .toMatchObject({ status: 'mismatch' })
+        }
+      }
+    })
+  }
+
+  it('verifies the older score of a run whose seed is the same in both rules and only the order of the XI differs', async () => {
+    const challenge = dailyChallengeFor('br', dailyDuelDayIndexForDate('2026-12-05'))
+    const isCup = challenge.mode !== 'season' && isCupMode(challenge.mode)
+    const plain = playDaily(challenge, await loadPool(challenge.league, isCup, ENGINE_VERSION), ENGINE_VERSION)
+    const { slots } = plain.draft.formation
+    const serverPools = await serverPoolsFor(challenge)
+    let otherScores = 0
+    for (const [from, to] of offeredMoves(plain.draft).filter(([a, b]) => slots[a].pos === slots[b].pos)) {
+      const replayed = replayDraftTraceOps(dailyDraft(challenge, await loadChallengePool(challenge)), [...plain.trace.d, ['s', from, to]], 'draft')
+      if (!replayed.ok) throw new Error(replayed.reason)
+      const run = { trace: appendDailyTraceSwap(plain.trace, from, to), draft: replayed.draft }
+      expect(dailyTraceSeedKey(run.trace)).toBe(dailyTraceEntrySlotSeedKey(run.trace))
+      const older = await entrySlotScoreOf(challenge, run, ENGINE_VERSION)
+      const current = await entrySlotScoreOf(challenge, plain, ENGINE_VERSION)
+      if (JSON.stringify(older) !== JSON.stringify(current)) otherScores++
+      for (const score of [older, current]) {
+        expect(await verifyServerDailyChallengeReplay(rowFor(challenge, score, run.trace.u), run.trace, { paidEntitled: false }, serverPools))
+          .toEqual({ status: 'match', score })
+      }
+    }
+    expect(otherScores).toBeGreaterThan(0)
+  })
+
+  it('leaves a run indeterminate when the entry-slot replay cannot finish, even if the new campaign contradicts its score', async () => {
+    const challenge = dailyChallengeFor('br', dailyDuelDayIndexForDate('2026-12-05'))
+    const { trace, score } = await playDailyWithMoves(challenge, { seed: 1 })
+    expect(dailyTraceSeedKey(trace)).not.toBe(dailyTraceEntrySlotSeedKey(trace))
+    let reads = 0
+    let available = Infinity
+    const pools: ReplayPoolSource = {
+      pool(league, isCup) {
+        if (++reads > available) throw new MissingReplayPool(replayPoolKey(league, isCup))
+        return clientReplayPools.pool(league, isCup)
+      },
+    }
+    const verify = (points: number) => {
+      reads = 0
+      return verifyDailyChallengeReplayFromPools(rowFor(challenge, { ...score, points }, trace.u), trace, { paidEntitled: false }, pools)
+    }
+    // An accepted run reads the pools of one replay: with no more than those, only the second one fails.
+    expect(await verify(score.points)).toEqual({ status: 'match', score })
+    const readsOfOneReplay = reads
+    expect(await verify(999)).toEqual({ status: 'mismatch', reason: 'score:points', score })
+    expect(reads).toBe(2 * readsOfOneReplay)
+    available = readsOfOneReplay
+    expect(await verify(score.points)).toEqual({ status: 'match', score })
+    const unfinished = await verify(999)
+    expect(unfinished.status).toBe('indeterminate')
+    expect(unfinished).toMatchObject({ reason: expect.stringContaining('pool-data:') })
+  })
+
   it('reads the final slot of every signing through any chain of moves', () => {
     const key = (d: DraftRunOp[]) => dailyTraceSeedKey({ ...createDailyChallengeTrace({ formationId: '4-3-3', style: 'balanced', attempt: 1 }), d })
     // Into an open slot, whose old slot another player takes later.
     expect(key([['p', 4, 1], ['s', 1, 2], ['r'], ['p', 6, 1]])).toBe(key([['p', 4, 2], ['r'], ['p', 6, 1]]))
     // Three players in a ring, by exchanges.
     expect(key([['p', 4, 1], ['p', 5, 2], ['p', 6, 3], ['s', 1, 2], ['s', 2, 3]])).toBe(key([['p', 4, 3], ['p', 5, 1], ['p', 6, 2]]))
+    // Two slots of one position are one place, in the order of the signings.
+    expect(key([['p', 4, 3], ['p', 5, 2]])).toBe(key([['p', 4, 2], ['p', 5, 3]]))
+    expect(key([['p', 4, 2], ['p', 5, 3], ['s', 2, 3]])).toBe(key([['p', 4, 2], ['p', 5, 3]]))
+    expect(key([['p', 5, 2], ['p', 4, 3]])).not.toBe(key([['p', 4, 2], ['p', 5, 3]]))
     // Another line-up, or another re-roll, is another key.
     expect(key([['p', 4, 1], ['s', 1, 2]])).not.toBe(key([['p', 4, 1]]))
     expect(key([['r'], ['p', 4, 1], ['s', 1, 2]])).not.toBe(key([['p', 4, 2]]))

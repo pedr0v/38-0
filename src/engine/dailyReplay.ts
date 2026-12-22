@@ -31,7 +31,7 @@ import {
   type DraftState,
 } from './draft'
 import { swapDraftSlots } from './draftSwap'
-import { FORMATIONS } from './formations'
+import { FORMATIONS, orderWithinPositions } from './formations'
 import { mulberry32, randomSeed, shuffle, type Rng } from './rng'
 import {
   createSeason,
@@ -412,18 +412,54 @@ function opsWithFinalSlots(ops: readonly DailyTraceDraftOp[]): DailyTraceDraftOp
   return kept
 }
 
+// The slots of one position are the same place to the engine: the players of a position take them in
+// the order they were signed.
+function opsWithCanonicalSlots(ops: readonly DailyTraceDraftOp[], formationId: string): DailyTraceDraftOp[] {
+  const slots = FORMATIONS.find((item) => item.id === formationId)?.slots ?? []
+  const taken = new Set<number>()
+  return opsWithFinalSlots(ops).map((operation) => {
+    if (operation[0] !== 'p') return operation
+    const pos = slots[operation[2]]?.pos
+    const slot = slots.findIndex((candidate, index) => candidate.pos === pos && !taken.has(index))
+    if (slot < 0) return operation
+    taken.add(slot)
+    return ['p', operation[1], slot]
+  })
+}
+
 /**
- * What the seed of the matches reads of a trace. A move of a signed player (`['s', from, to]`) costs
- * nothing, so it must not buy another campaign: a player counts in the slot he ends the draft in,
- * whichever slot he was signed into. A trace without moves keeps its key byte for byte.
+ * What the seed of the matches reads of a trace. Neither a move of a signed player (`['s', from, to]`)
+ * nor the choice between two slots of one position changes the team, so neither may buy another
+ * campaign: a player counts in the position he ends the draft in.
  */
 export function dailyTraceSeedKey(trace: DailyChallengeTrace): string {
-  return traceSeedKey(trace, opsWithFinalSlots(trace.d))
+  return traceSeedKey(trace, opsWithCanonicalSlots(trace.d, trace.f))
+}
+
+// The line-up a Daily campaign plays with. The engine draws scorers, assists and penalty takers by
+// walking the XI in its order, and they feed the form of the players: with one seed, two players of a
+// position in the other order can still end in another score. So the XI follows the slots of the seed.
+function lineupInSigningOrder(xi: XIEntry[], ops: readonly DailyTraceDraftOp[]): XIEntry[] {
+  const signedAt = new Map(opsWithFinalSlots(ops).flatMap((operation, index): [number, number][] => (
+    operation[0] === 'p' ? [[operation[2], index]] : []
+  )))
+  return orderWithinPositions(xi, (_, slot) => signedAt.get(slot) ?? ops.length)
+}
+
+// Whether the slots of a draft already are the ones `lineupInSigningOrder` gives.
+function endsInSigningOrder(ops: readonly DailyTraceDraftOp[], formationId: string): boolean {
+  return JSON.stringify(opsWithFinalSlots(ops)) === JSON.stringify(opsWithCanonicalSlots(ops, formationId))
+}
+
+/** The line-up the World Cup matches of a Daily season play with, by the rule of the club's XI. */
+export function dailyWorldCupLineup(xi: XIEntry[], trace: DailyChallengeTrace): XIEntry[] {
+  return Array.isArray(trace.w) ? lineupInSigningOrder(xi, trace.w) : xi
 }
 
 /**
  * The key of the builds up to 841decc0, which read the slot each player was signed into. Only the
- * verifier uses it. It can go once no such build is in use and no run started on one can still arrive.
+ * verifier uses it, with the XI in the order of its slots, as those builds played it. It can go once no
+ * such build is in use and no run started on one can still arrive.
  */
 export function dailyTraceEntrySlotSeedKey(trace: DailyChallengeTrace): string {
   return traceSeedKey(trace, trace.d.filter((operation) => operation[0] !== 's'))
@@ -435,6 +471,11 @@ export function newMatchRng(): Rng {
 
 function dailyMatchSeed(cfg: ReplayGameConfig, seedKey: string): number {
   return avalanche((cfg.seed ?? 0) ^ hashString(seedKey) ^ 0x3800)
+}
+
+/** The campaign of a run as a build up to 841decc0 plays it. */
+export function entrySlotLiveRng(cfg: ReplayGameConfig, trace: DailyChallengeTrace): Rng {
+  return mulberry32(dailyMatchSeed(cfg, dailyTraceEntrySlotSeedKey(trace)))
 }
 
 function dailyLiveRng(cfg: ReplayGameConfig, trace?: DailyChallengeTrace | null): Rng {
@@ -470,11 +511,12 @@ function bundesligaHistoryStarsField(pots: Squad[][], need: number): Squad[] {
 export function buildSeasonFromConfig(
   cfg: ReplayGameConfig,
   team: TeamInfo,
-  xi: XIEntry[],
+  draftedXI: XIEntry[],
   drawRng: Rng,
   dailyTrace: DailyChallengeTrace | null | undefined,
   pools: ReplayPoolSource,
 ): SeasonBuildResult {
+  const xi = cfg.daily && dailyTrace && !cfg.manager ? lineupInSigningOrder(draftedXI, dailyTrace.d) : draftedXI
   const catalogRevision = usesPositionCatalog(cfg.catalogRevision, pools.engineVersion ?? cfg.engineVersion) ? cfg.catalogRevision : undefined
   const teamCount = teamsForConfig(cfg)
   const need = teamCount - 1
@@ -725,6 +767,7 @@ function applyReplayWorldCupChoice(
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
   paidEntitled: boolean,
+  callUpAsDrafted: boolean,
 ): { ok: true } | { ok: false; reason: string; indeterminate?: boolean } {
   if (trace.w === 'decline') {
     declineSeasonWorldCup(season)
@@ -737,7 +780,8 @@ function applyReplayWorldCupChoice(
   const applied = applyDailyDraftTraceOps(draft, trace.w, 'worldCup')
   if (!applied.ok) return applied
   if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
-  const xi = xiFromDraft(applied.draft)
+  const draftedXI = xiFromDraft(applied.draft)
+  const xi = callUpAsDrafted ? draftedXI : dailyWorldCupLineup(draftedXI, trace)
   season.worldCupXI = xi
   season.worldCupTeam = {
     ...season.teams[season.userIndex],
@@ -794,13 +838,29 @@ function sameReplayScore(row: DailyReplayScoreRow, score: DailyReplayScore): str
   return null
 }
 
+// Which build played each part of a campaign. A build up to 841decc0 seeds the matches with the entry
+// slots and plays both line-ups as drafted. A run it saved before the call-up and this one resumed has
+// its club and its seed, and the call-up of this one.
+interface DailyCampaignRules {
+  entrySlots: boolean
+  callUpAsDrafted: boolean
+}
+
+function olderCampaigns(trace: DailyChallengeTrace): DailyCampaignRules[] {
+  const sameClub = dailyTraceEntrySlotSeedKey(trace) === dailyTraceSeedKey(trace) && endsInSigningOrder(trace.d, trace.f)
+  const sameCallUp = !Array.isArray(trace.w) || endsInSigningOrder(trace.w, trace.f)
+  if (sameClub && sameCallUp) return []
+  const older = { entrySlots: true, callUpAsDrafted: true }
+  return sameClub || sameCallUp ? [older] : [older, { entrySlots: true, callUpAsDrafted: false }]
+}
+
 function replayDailyChallengeScore(
   row: DailyReplayScoreRow,
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
   paidEntitled: boolean,
   authoritative: AuthoritativeDailyChallenge | null | undefined,
-  seedKey: string,
+  { entrySlots, callUpAsDrafted }: DailyCampaignRules,
 ): { ok: true; score: DailyReplayScore } | { ok: false; reason: string; indeterminate?: boolean } {
   const dayIndex = challengeDayFromNumber(row.daily_number)
   const isExtraSlot = row.challenge_key === `${row.challenge_date}:${row.pool}:x`
@@ -874,15 +934,15 @@ function replayDailyChallengeScore(
     team,
     xi,
     drawRngForConfig(cfg),
-    trace,
+    entrySlots ? null : trace,
     pools,
   )
-  const matchRng = mulberry32(dailyMatchSeed(cfg, seedKey))
+  const matchRng = entrySlots ? entrySlotLiveRng(cfg, trace) : dailyLiveRng(cfg, trace)
 
   let guard = 0
   while (!terminalSeason(season) && guard++ < 240) {
     if (needsReplayWorldCupDraft(season)) {
-      const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools, paidEntitled)
+      const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools, paidEntitled, callUpAsDrafted)
       if (!callup.ok) return callup
       continue
     }
@@ -940,23 +1000,23 @@ export async function verifyDailyChallengeReplay(
     return { status: 'indeterminate', reason: 'membership-unconfirmed' }
   }
 
-  const seedKey = dailyTraceSeedKey(trace)
-  const verification = verifyWithSeedKey(row, trace, options, pools, seedKey)
-  const entrySlotSeedKey = dailyTraceEntrySlotSeedKey(trace)
-  if (verification.status === 'match' || entrySlotSeedKey === seedKey) return verification
-  // A run with moves may have been played on the entry-slot seed: by an older build, or by this one
-  // on a campaign it resumed from an older build's save, which no declared fingerprint tells. It is
-  // refused only when both seeds contradict its score.
-  const older = verifyWithSeedKey(row, trace, options, pools, entrySlotSeedKey)
-  return older.status === 'mismatch' ? verification : older
+  const verification = verifyCampaign(row, trace, options, pools, { entrySlots: false, callUpAsDrafted: false })
+  if (verification.status === 'match') return verification
+  // An older build may have played the run, with moves or without, or this one on a campaign it resumed
+  // from an older build's save, which no declared fingerprint tells. It is refused only when every
+  // campaign it can have contradicts its score.
+  const older = olderCampaigns(trace).map((rules) => verifyCampaign(row, trace, options, pools, rules))
+  return older.find(({ status }) => status === 'match') ??
+    older.find(({ status }) => status === 'indeterminate') ??
+    verification
 }
 
-function verifyWithSeedKey(
+function verifyCampaign(
   row: DailyReplayScoreRow,
   trace: DailyChallengeTrace,
   options: { paidEntitled: boolean; authoritativeChallenge?: AuthoritativeDailyChallenge | null },
   pools: ReplayPoolSource,
-  seedKey: string,
+  rules: DailyCampaignRules,
 ): DailyReplayVerification {
   try {
     const replay = replayDailyChallengeScore(
@@ -965,7 +1025,7 @@ function verifyWithSeedKey(
       pools,
       options.paidEntitled,
       options.authoritativeChallenge,
-      seedKey,
+      rules,
     )
     if (!replay.ok) {
       return replay.indeterminate

@@ -13,6 +13,7 @@ import { resolveDailyDuel, resolveDailyExtraDuel, type DailyChallenge } from '..
 import {
   REPLAY_POOL_CONFIGS,
   buildUserTeam,
+  entrySlotLiveRng,
   replayPoolKey,
   requiredPoolsForGroup,
   verifyDailyChallengeReplay,
@@ -40,7 +41,7 @@ import {
   type SeasonState,
   type UserMatch,
 } from '../src/engine/season'
-import { sortTable } from '../src/engine/sim'
+import { sortTable, type XIEntry } from '../src/engine/sim'
 import { FORMATIONS } from '../src/engine/formations'
 import { mulberry32, type Rng } from '../src/engine/rng'
 import { buildSeasonFlow } from '../src/gameFlow'
@@ -169,12 +170,29 @@ export function playCampaign(season: SeasonState, rng: Rng): void {
   expect(['champion', 'eliminated', 'failed']).toContain(season.phase)
 }
 
-/** The trace whose seed key is the entry-slot key of `trace`: what seeds the matches of a build up to 841decc0. */
-export function withoutMoves(trace: DailyChallengeTrace): DailyChallengeTrace {
-  return { ...trace, d: trace.d.filter((op) => op[0] !== 's') }
+/**
+ * The run of playDaily by a player who signs the same players the other way round inside each
+ * position: the last ZAG slot where the run took the first one. No move, the same team.
+ */
+export function signedIntoOtherSlots(run: { trace: DailyChallengeTrace; draft: DraftState }): { trace: DailyChallengeTrace; draft: DraftState } {
+  const { slots } = run.draft.formation
+  const mirrored = slots.map(({ pos }, slot) => {
+    const same = slots.flatMap((other, index) => (other.pos === pos ? [index] : []))
+    return same[same.length - 1 - same.indexOf(slot)]
+  })
+  return {
+    trace: { ...run.trace, d: run.trace.d.map((op) => (op[0] === 'p' ? ['p', op[1], mirrored[op[2]]] : op)) },
+    draft: { ...run.draft, picks: mirrored.map((slot) => run.draft.picks[slot]) },
+  }
 }
 
-/** The score a build up to 841decc0 gives a run of playDaily that has moves. */
+/** The season and the match dice a build up to 841decc0 gives a run: the XI by slot, the seed of the entry slots. */
+export async function buildEntrySlotSeason(cfg: GameConfig, xi: XIEntry[], trace: DailyChallengeTrace): Promise<{ season: SeasonState; liveRng: Rng }> {
+  const { season } = await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi)
+  return { season, liveRng: entrySlotLiveRng(cfg, trace) }
+}
+
+/** The score a build up to 841decc0 gives a run of playDaily. */
 export async function entrySlotScoreOf(challenge: DailyChallenge, run: { trace: DailyChallengeTrace; draft: DraftState }, engineVersion: number): Promise<DailyReplayScore> {
   const cfg: GameConfig = {
     league: challenge.league, mode: challenge.mode, formationId: challenge.formationId, style: challenge.style,
@@ -182,7 +200,7 @@ export async function entrySlotScoreOf(challenge: DailyChallenge, run: { trace: 
     paid: false, seed: challenge.seed, daily: challenge.number, dailyAttempt: 1, engineVersion,
   }
   const xi = xiFromDraft(run.draft)
-  const built = await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, withoutMoves(run.trace))
-  playCampaign(built.season, built.liveRng!)
+  const built = await buildEntrySlotSeason(cfg, xi, run.trace)
+  playCampaign(built.season, built.liveRng)
   return seasonClientScore(built.season)
 }

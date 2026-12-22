@@ -4,17 +4,19 @@
 // names another one, and it replays that client's run instead of skipping the replay.
 //
 // Judged for the Daily only: the rooms have their own list (src/engine/engineCompatibility.ts). An
-// entry needs the same draft and trace, and a match seed the verifier replays: this bundle's, or the
-// entry-slot one of a run with moves (dailyTraceEntrySlotSeedKey in src/engine/dailyReplay.ts).
-// Remove it once that build is no longer in use, and before the verifier stops replaying its seed.
+// entry needs the same draft and trace, and a campaign the verifier replays: this bundle's, or the
+// entry-slot one (dailyTraceEntrySlotSeedKey in src/engine/dailyReplay.ts), which a run without moves
+// can have too. Remove it once that build is no longer in use, and before the verifier stops
+// replaying its campaign.
 //
 // Outside the engine graph, so an edit here does not change the fingerprint. No Deno API: vitest
 // imports this module too.
 const DAILY_COMPATIBLE_ENGINE_FINGERPRINTS: readonly string[] = [
   // The build of main at db15858. After it the engine changed only how the Daily verifier counts the
-  // re-rolls of a trace and the match seed of a run with moves.
+  // re-rolls of a trace, and the match seed and the XI order of a run.
   '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd',
-  // The build of main at 256ba2f. After it the engine changed only the match seed of a run with moves.
+  // The build of main at 256ba2f. After it the engine changed only the match seed and the XI order of
+  // a Daily run.
   '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9',
 ]
 

@@ -22,6 +22,7 @@ import {
 } from './dailyHome'
 import { dailyAgendaEtag } from './dailyAgenda'
 import { draftTraceSwapsLeft } from './draftTraceSwaps'
+import { noteServerEngineSchedule } from './engineSchedule'
 import { noteServerEngine } from './engineSkew'
 import { functionErrorMessage } from './functionError'
 import { reconcileDailyAttempts } from './persistence'
@@ -901,7 +902,13 @@ export async function submitDailyChallengeScore(
         engineSchedule?: unknown
       }
     : null
-  noteServerEngine(response?.engineVersion, response?.engineFingerprint, response?.clientBuildId, undefined, response?.engineSchedule)
+  // The server answers a run of a compatible older build with the fingerprint that run declares, not
+  // with its own. For a run recovered from the outbox that is not this build's: taken as the server's
+  // identity, it would close the ranked Daily to a client that is up to date.
+  const echoesOlderRun = engineFingerprint !== null && engineFingerprint !== ENGINE_FINGERPRINT
+    && response?.engineFingerprint === engineFingerprint
+  if (echoesOlderRun) noteServerEngineSchedule(response?.engineSchedule)
+  else noteServerEngine(response?.engineVersion, response?.engineFingerprint, response?.clientBuildId, undefined, response?.engineSchedule)
   if (error) return { ok: false, error: await functionErrorMessage(error) }
   if (!response?.ok) return { ok: false, error: response?.error ?? 'daily-submit-failed' }
   invalidateDailyHomeSnapshot(input.userId)

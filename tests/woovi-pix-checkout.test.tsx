@@ -161,7 +161,7 @@ describe('WooviPixCheckout', () => {
     expect(screen.getByRole('button', { name: 'voltar às formas de pagamento' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: /cancelar/i })).toBeNull()
     expect(screen.getByText(/Voltar não cancela este PIX/i)).toBeTruthy()
-    await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1'))
+    await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1', undefined))
     expect(onPaid).not.toHaveBeenCalled()
   })
 
@@ -485,8 +485,8 @@ describe('WooviPixCheckout', () => {
     fireEvent.click(screen.getByRole('button', { name: SUBMIT }))
 
     await screen.findByRole('img', { name: 'QR Code do pagamento PIX' })
-    await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-canonical'))
-    expect(wooviMocks.status).not.toHaveBeenCalledWith('attempt-local')
+    await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-canonical', undefined))
+    expect(wooviMocks.status).not.toHaveBeenCalledWith('attempt-local', undefined)
     expect(wooviMocks.create).toHaveBeenCalledTimes(2)
     expect(wooviMocks.create.mock.calls.map(([request]) => request.attemptId)).toEqual([
       'attempt-local',
@@ -607,8 +607,8 @@ describe('WooviPixCheckout', () => {
 
       await screen.findByRole('img', { name: 'QR Code do pagamento PIX' })
       expect(askedAttempts()).toEqual(['attempt-1', 'attempt-open', 'attempt-open', 'attempt-open'])
-      await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-open'))
-      expect(wooviMocks.status).not.toHaveBeenCalledWith('attempt-1')
+      await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-open', undefined))
+      expect(wooviMocks.status).not.toHaveBeenCalledWith('attempt-1', undefined)
       expect(screen.queryByRole('alert')).toBeNull()
     })
 
@@ -625,7 +625,7 @@ describe('WooviPixCheckout', () => {
       await waits.end()
       await screen.findByRole('img', { name: 'QR Code do pagamento PIX' })
       expect(askedAttempts()).toEqual(['attempt-1', 'attempt-open', 'attempt-open', 'attempt-next'])
-      await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-next'))
+      await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-next', undefined))
       expect(screen.queryByRole('alert')).toBeNull()
     })
 
@@ -838,7 +838,7 @@ describe('WooviPixCheckout', () => {
 
     expect(screen.getByText('Dados para o PIX Automático')).toBeTruthy()
     expect(screen.queryByRole('img', { name: 'QR Code do pagamento PIX' })).toBeNull()
-    expect(wooviMocks.status).not.toHaveBeenCalledWith('attempt-old')
+    expect(wooviMocks.status).not.toHaveBeenCalledWith('attempt-old', undefined)
   })
 
   it('selects the copy-and-paste code when the clipboard is blocked', async () => {
@@ -918,7 +918,7 @@ describe('WooviPixCheckout', () => {
     const fresh = wooviMocks.create.mock.calls[1][0].attemptId
     expect(fresh).toMatch(/^[0-9a-f-]{36}$/)
     expect(fresh).not.toBe('attempt-1')
-    await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith(fresh))
+    await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith(fresh, undefined))
     // A reload resumes the code on screen instead of opening a third charge.
     expect(localStorage.getItem(stored)).toBe(fresh)
     expect(events('pix_qr_generated')).toEqual([
@@ -1227,7 +1227,7 @@ describe('WooviPixCheckout', () => {
         sellsAnyAttempt(plan)
         const { onPaid } = renderCheckout({ plan })
         const code = await screen.findByLabelText('PIX Copia e Cola') as HTMLTextAreaElement
-        await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1'))
+        await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1', undefined))
 
         fireEvent.click(screen.getByRole('button', { name: 'Gerar outro código' }))
 
@@ -1259,7 +1259,7 @@ describe('WooviPixCheckout', () => {
         sellsAnyAttempt('lifetime-member')
         const { onPaid } = renderCheckout({ plan: 'lifetime-member' })
         await screen.findByLabelText('PIX Copia e Cola')
-        await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1'))
+        await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1', undefined))
 
         paidInTheBank = true
         fireEvent.click(screen.getByRole('button', { name: 'Gerar outro código' }))
@@ -1283,7 +1283,7 @@ describe('WooviPixCheckout', () => {
         sellsAnyAttempt('lifetime-member')
         const { onPaid } = renderCheckout({ plan: 'lifetime-member' })
         await screen.findByLabelText('PIX Copia e Cola')
-        await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1'))
+        await waitFor(() => expect(wooviMocks.status).toHaveBeenCalledWith('attempt-1', undefined))
 
         fireEvent.click(screen.getByRole('button', { name: 'Gerar outro código' }))
         // The tap was answered: the button is back.

@@ -63,6 +63,7 @@ import { NEW_SOLO_CATALOG_REVISIONS } from './data/catalogAdmission'
 import { allocatedCatalogRevision } from '../supabase/functions/_shared/catalogAllocation'
 import { LEGACY_CATALOG_REVISION } from '../supabase/functions/_shared/catalogRevision'
 import { useAuth } from './authContext'
+import { sessionOnScreen } from './confirmedRequest'
 import {
   appendDailyTracePick,
   appendDailyTraceReroll,
@@ -1352,6 +1353,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // What a trial checkout answered on the way back (started or refused), until the player closes it.
   const [checkoutTrialNotice, setCheckoutTrialNotice] = useState<CheckoutTrialNotice | null>(null)
 
+  // Read at each request: the session can end and come back while the recovery waits.
+  const currentSession = useEffectEvent(() => sessionOnScreen(auth))
   // Coming back from checkout (?paid=1) or the billing portal (?account=1): re-read the
   // profile (the webhook updates it) and pop the account panel. Clean the param so a refresh
   // doesn't re-trigger it. It starts again only when the session or the checkout kind changes.
@@ -1371,7 +1374,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const poll = async () => {
       if (stopped) return
       const billing = paidReturn ? await import('./billing') : null
-      const sync = billing?.hasPendingAsaasCheckoutRecovery() ? await billing.syncPendingAsaasCheckout() : null
+      const sync = billing?.hasPendingAsaasCheckoutRecovery(owner) ? await billing.syncPendingAsaasCheckout(currentSession()) : null
       if (stopped) return
       const paid = await auth.refreshProfile()
       if (stopped) return
@@ -1379,8 +1382,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       // a member, nothing was charged) or was refused. Neither is a purchase to count.
       const trial = billing ? await settleCheckoutTrial(owner, sync?.trial, paid, auth.isSessionCurrent) : null
       if (trial?.notice && !stopped) setCheckoutTrialNotice(trial.notice)
-      if (billing && (paid || trial?.refused)) billing.clearPendingAsaasCheckoutRecovery()
-      if (paid && billing && !trial) trackMembershipPurchasedOnce()
+      // The purchase of another account of this tab is neither this member's to count nor to clear.
+      const bought = !!billing?.pendingCheckoutIsOf(owner)
+      if (billing && (paid || trial?.refused)) billing.clearPendingAsaasCheckoutRecovery(owner)
+      if (paid && bought && !trial) trackMembershipPurchasedOnce()
       if (stopped) return
       tries += 1
       if (!paid && !trial?.refused && tries < PENDING_CHECKOUT_RECOVERY_MAX_ATTEMPTS) {

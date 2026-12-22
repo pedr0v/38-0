@@ -12,7 +12,7 @@ import {
   NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, nativePatronBillingConfigured, nativeValidationFailedSince,
   nativeValidationSettled, restoreNativePurchases, startNativeCheckout, syncNativePurchases,
 } from '../nativeBilling'
-import type { Confirmation } from '../confirmedRequest'
+import { SESSION_UNAVAILABLE, sessionOnScreen, type Confirmation } from '../confirmedRequest'
 import { accountDeletionFailure, accountDeletionQuestion, reportDeletion } from '../accountDeletion'
 import { useConfirmedAction } from '../useConfirmedAction'
 import { useLostFocusReturn } from '../useLostFocusReturn'
@@ -61,7 +61,7 @@ import {
   patronEndsInStore,
   patronNoticeEnd,
 } from '../planExpiry'
-import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
 import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
 import { MembershipGiftForm } from './MembershipGiftForm'
@@ -241,7 +241,7 @@ export function AccountModal({
   const [otherBusy, setBusy] = useState(false)
   // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
-  const [otherAction, setRunningAction] = useState<'restore' | 'discord' | null>(null)
+  const [otherAction, setRunningAction] = useState<'discord' | null>(null)
   const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
@@ -287,7 +287,7 @@ export function AccountModal({
   activeUserIdRef.current = auth.userId
   const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open)
   const { origin: session } = useConfirmedAction(auth.userId)
-  const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' } | null>(null)
+  const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' | 'checkout' | 'restore' } | null>(null)
   const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
   const busy = otherBusy || !!pending || !!sessionAction
   const runningAction = pending?.surface === 'account_cancel' ? 'manage' : sessionAction ?? otherAction
@@ -420,22 +420,25 @@ export function AccountModal({
     return () => { active = false }
   }, [playerSnapshotKey, auth.userId, open])
 
+  // Read at each request: the session can end and come back while the recovery waits.
+  const currentSession = useEffectEvent(() => sessionOnScreen(auth))
   // If the browser already returned from Asaas and the URL param is gone, opening the account modal
   // should still recover a paid checkout. Asaas can take a few seconds to expose the paid charge, so
   // keep polling while this unpaid account panel is visible.
   const recoverPendingCheckout = useEffectEvent(() => {
     if (appStoreBilling || !open || !auth.isRegistered || auth.paid || !auth.userId) return
+    const buyer = auth.userId
     let cancelled = false
     let tries = 0
     let retryTimer: ReturnType<typeof setTimeout> | null = null
     const poll = async () => {
       // The page can clear recovery while the drawer waits for its next retry.
-      if (cancelled || !hasPendingAsaasCheckoutRecovery()) return
-      const r = await syncPendingAsaasCheckout()
+      if (cancelled || !hasPendingAsaasCheckoutRecovery(buyer)) return
+      const r = await syncPendingAsaasCheckout(currentSession())
       if (cancelled) return
       const paid = r.paid ? await auth.refreshProfile() : false
       if (paid) {
-        clearPendingAsaasCheckoutRecovery()
+        clearPendingAsaasCheckoutRecovery(buyer)
         trackMembershipPurchasedOnce()
         return
       }
@@ -711,10 +714,12 @@ export function AccountModal({
     const checkoutUserId = auth.userId
     const nativePatron = plan === 'native-patron-monthly' || plan === 'native-patron-annual'
     if (nativePatron && blockNativeOffline()) return
-    setBusy(true)
+    const owner = sessionOnScreen(auth)
+    setSessionRun({ owner: session, action: 'checkout' })
     setMsg(null)
-    const result = await startCheckout(plan, { ...options, payerStep: true })
-    setBusy(false)
+    const result = await startCheckout(plan, { ...options, payerStep: true, owner })
+    if (session.isCurrent()) setSessionRun(null)
+    if (!owner.isCurrent()) return
     // Asaas needs the payer's name and CPF/CNPJ for this card offer: ask for them here, then retry.
     if (!result.ok && result.code === PAYER_REQUIRED) {
       if (checkoutUserId && modalOpenRef.current && activeUserIdRef.current === checkoutUserId) {
@@ -754,7 +759,8 @@ export function AccountModal({
     if (nativeBillingConfigured() && !nativePrices[intent.cycle]) return false
     void nativeImpact(ImpactStyle.Medium)
     if (nativeBillingConfigured() && blockNativeOffline()) return false
-    setBusy(true); setMsg(null)
+    const owner = sessionOnScreen(auth)
+    setSessionRun({ owner: session, action: 'checkout' }); setMsg(null)
     const base = L('Não consegui abrir o pagamento agora.', 'Couldn\'t open checkout right now.', 'No pude abrir el pago ahora.')
     const checkoutUserId = auth.userId
     try {
@@ -766,18 +772,22 @@ export function AccountModal({
           : { ok: false, error: 'not-signed-in' }
         : intent.trial
           ? await startMemberTrialCheckout(checkoutUserId, () => trialIntro.run((checks) => (
-            startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true, ...checks })
+            startCheckout(checkoutPlanFor(intent.cycle, intent.method), { trial: true, ...checks, owner })
           )))
-          : await startCheckout(checkoutPlanFor(intent.cycle, intent.method))
+          : await startCheckout(checkoutPlanFor(intent.cycle, intent.method), { owner })
+      // The store keeps a purchase of the account that left, and it is linked when that account is back.
+      if (!owner.isCurrent()) return false
       if (!r.ok && appStorePurchase && auth.userId && (r.code === NATIVE_ALREADY_SUBSCRIBED || r.code === NATIVE_ORDER_TIMEOUT)) {
         // The store order did not end: the store account already holds the plan (StoreKit says
         // "You're currently subscribed to this"), or the store gave no answer. Link what the store
         // holds; the membership may already be on this account.
         const timedOut = r.code === NATIVE_ORDER_TIMEOUT
         await syncNativePurchases(auth.userId).catch(() => {})
+        if (!owner.isCurrent()) return false
         let paid = await auth.refreshProfile()
         if (!paid) {
           await nativeValidationSettled()
+          if (!owner.isCurrent()) return false
           if (nativeValidationFailedSince(orderStartedAt)) {
             void nativeNotify(NotificationType.Warning)
             setMsg(storeValidationFailedMessage())
@@ -785,6 +795,7 @@ export function AccountModal({
           }
           paid = await auth.refreshProfile()
         }
+        if (!owner.isCurrent()) return false
         if (paid) {
           void nativeNotify(NotificationType.Success)
           // Only a timed-out order may be a new purchase; an owned plan was bought before.
@@ -806,6 +817,10 @@ export function AccountModal({
       if (r.code === CHECKOUT_LEFT) return false
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
+        if (r.error === SESSION_UNAVAILABLE || r.code === SESSION_UNAVAILABLE) {
+          setMsg(offerErrorMessage(SESSION_UNAVAILABLE))
+          return false
+        }
         // A store subscription refusal already says where the plan changes (0184), and another try gets
         // the same answer: no "could not open" in front of it. An open card checkout says to wait, a
         // whole sentence too.
@@ -826,8 +841,10 @@ export function AccountModal({
       }
       if (appStorePurchase) {
         if (auth.userId) await syncNativePurchases(auth.userId).catch(() => {})
+        if (!owner.isCurrent()) return false
         const paid = auth.userId ? await auth.refreshProfile() : false
         if (!paid) await nativeValidationSettled()
+        if (!owner.isCurrent()) return false
         if (!paid && nativeValidationFailedSince(orderStartedAt)) {
           // The store charged, but our server refused to confirm the receipt: not a pending purchase.
           void nativeNotify(NotificationType.Warning)
@@ -844,11 +861,12 @@ export function AccountModal({
       }
       return true
     } catch {
+      if (!owner.isCurrent()) return false
       void nativeNotify(NotificationType.Error)
       setMsg(base)
       return false
     } finally {
-      setBusy(false)
+      if (session.isCurrent()) setSessionRun(null)
     }
   }
 
@@ -929,15 +947,19 @@ export function AccountModal({
   const restorePurchases = async () => {
     void nativeImpact(ImpactStyle.Light)
     if (blockNativeOffline()) return
-    setBusy(true); setRunningAction('restore'); setMsg(null)
+    const owner = sessionOnScreen(auth)
+    setSessionRun({ owner: session, action: 'restore' }); setMsg(null)
     const restoreStartedAt = Date.now()
     let r: { ok: boolean; error?: string }
     let paid = false
     let unconfirmed = false
     try {
       r = await restoreNativePurchases(auth.userId)
-      if (r.ok) {
-        await syncNativePurchases(auth.userId).catch(() => {})
+      if (r.ok && owner.isCurrent()) {
+        const synced = await syncNativePurchases(auth.userId).catch(() => null)
+        if (synced?.error === SESSION_UNAVAILABLE) r = { ok: false, error: SESSION_UNAVAILABLE }
+      }
+      if (r.ok && owner.isCurrent()) {
         paid = await auth.refreshProfile()
         // The store may hand back a purchase that our server then refuses to confirm: that is not an
         // account without a subscription, and the message must not say so.
@@ -950,10 +972,15 @@ export function AccountModal({
     } catch (e) {
       r = { ok: false, error: e instanceof Error ? e.message : undefined }
     } finally {
-      setBusy(false); setRunningAction(null)
+      if (session.isCurrent()) setSessionRun(null)
     }
+    if (!owner.isCurrent()) return
     if (!r.ok) {
       void nativeNotify(NotificationType.Error)
+      if (r.error === SESSION_UNAVAILABLE) {
+        setMsg(offerErrorMessage(SESSION_UNAVAILABLE))
+        return
+      }
       const base = L('Não consegui restaurar compras agora.', 'Couldn\'t restore purchases right now.', 'No pude restaurar compras ahora.')
       setMsg(failureMessage(base, r.error))
       return
@@ -1978,6 +2005,7 @@ export function AccountModal({
               plan={activePayerCheckout.plan}
               initialName={auth.displayName ?? undefined}
               onBack={() => setPayerCheckout(null)}
+              owner={sessionOnScreen(auth)}
             />
           ) : activeInlineCheckout ? (
             <WooviPixCheckout
@@ -1991,6 +2019,7 @@ export function AccountModal({
               customer={auth.displayName ? { name: auth.displayName } : undefined}
               recipient={activeInlineCheckout.recipient}
               message={activeInlineCheckout.message}
+              owner={sessionOnScreen(auth)}
               onPaid={() => completeWooviPayment(activeInlineCheckout)}
               onBack={() => setInlineCheckout(null)}
               onPlans={() => backToOffers(activeInlineCheckout)}

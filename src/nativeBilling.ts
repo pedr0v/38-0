@@ -1,4 +1,6 @@
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { clearPendingMembershipPurchase, rememberPendingMembershipPurchase, trackEvent, trackMembershipPurchasedOnce } from './analytics'
+import { invokeConfirmed, SESSION_UNAVAILABLE, type Confirmation } from './confirmedRequest'
 import { getSupabase, type InvokeAnswer } from './lib/supabase'
 import { isNativeApp, isNativeStorePreview, nativeStoreProvider } from './native'
 import defaultNativeProductIds from './nativeStoreProducts.json'
@@ -95,6 +97,11 @@ export function setNativeStoreUserId(userId: string | null) {
   nativeStoreUserId = userId
 }
 
+function accountOnScreen(): Confirmation {
+  const userId = nativeStoreUserId
+  return { userId, isCurrent: () => nativeStoreUserId === userId }
+}
+
 function getPurchaseModule(): Promise<PurchaseModule> {
   purchaseModule ??= import('capacitor-plugin-cdv-purchase')
   return purchaseModule
@@ -167,7 +174,7 @@ async function ensureNativeStore(): Promise<{ ok: boolean; error?: string }> {
         .approved((transaction) => { void transaction.verify() })
         .verified((receipt) => {
           void receipt.finish()
-          void supabase.functions.invoke('native-store-sync', { body: {} })
+          void syncStoreAccount(supabase, accountOnScreen())
             .then((result) => {
               window.dispatchEvent(new Event(NATIVE_PURCHASE_SYNCED))
               // invoke() resolves with { error } on an HTTP failure instead of rejecting: without
@@ -215,10 +222,18 @@ async function ensureNativeStore(): Promise<{ ok: boolean; error?: string }> {
   return result
 }
 
-async function registerNativeStoreAccount(): Promise<{ ok: boolean; error?: string }> {
+// The server links the store account to the token's profile. Before an account is on screen (a receipt
+// of the launch) the stored session is the one about to load.
+function syncStoreAccount(supabase: SupabaseClient, owner: Confirmation): Promise<InvokeAnswer> {
+  return owner.userId
+    ? invokeConfirmed(supabase, 'native-store-sync', {}, owner)
+    : supabase.functions.invoke('native-store-sync', { body: {} })
+}
+
+async function registerNativeStoreAccount(owner: Confirmation): Promise<{ ok: boolean; error?: string }> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
-  const answer: InvokeAnswer = await supabase.functions.invoke('native-store-sync', { body: {} })
+  const answer = await syncStoreAccount(supabase, owner)
   return answer.error ? { ok: false, error: answer.error.message } : { ok: true }
 }
 
@@ -259,6 +274,7 @@ export async function startNativeCheckout(
   analyticsProduct: 'membership' | 'gift' = 'membership',
 ): Promise<{ ok: boolean; error?: string; code?: typeof NATIVE_ALREADY_SUBSCRIBED | typeof NATIVE_ORDER_TIMEOUT }> {
   setNativeStoreUserId(userId)
+  const owner = accountOnScreen()
   const ready = await ensureNativeStore()
   if (!ready.ok) return ready
   const platform = await purchasePlatform()
@@ -273,8 +289,9 @@ export async function startNativeCheckout(
   if (product.owned === true || offer.canPurchase === false) {
     return { ok: false, error: NATIVE_ALREADY_SUBSCRIBED, code: NATIVE_ALREADY_SUBSCRIBED }
   }
-  const registered = await registerNativeStoreAccount()
+  const registered = await registerNativeStoreAccount(owner)
   if (!registered.ok) return registered
+  if (!owner.isCurrent()) return { ok: false, error: SESSION_UNAVAILABLE }
   trackNativeCheckoutStarted(cycle, tier, analyticsProduct)
   const checkout = ++checkoutsStarted
   beginNativePurchase()
@@ -331,13 +348,14 @@ export async function restoreNativePurchases(userId?: string | null): Promise<{ 
 
 export async function syncNativePurchases(userId?: string | null): Promise<{ ok: boolean; error?: string }> {
   if (userId !== undefined) setNativeStoreUserId(userId)
+  const owner = accountOnScreen()
   const ready = await ensureNativeStore()
   if (!ready.ok) return ready
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const { store } = await getPurchaseModule()
   await store.update()
-  return registerNativeStoreAccount()
+  return registerNativeStoreAccount(owner)
 }
 
 export async function manageNativeSubscription(isCurrent?: () => boolean): Promise<{ ok: boolean; error?: string }> {
@@ -345,7 +363,7 @@ export async function manageNativeSubscription(isCurrent?: () => boolean): Promi
   if (!ready.ok) return ready
   const platform = await purchasePlatform()
   const { store } = await getPurchaseModule()
-  if (isCurrent && !isCurrent()) return { ok: false, error: 'session-unavailable' }
+  if (isCurrent && !isCurrent()) return { ok: false, error: SESSION_UNAVAILABLE }
   const error = await store.manageSubscriptions(platform ?? undefined)
   return error ? { ok: false, error: error.message ?? error.code?.toString() ?? 'manage-failed' } : { ok: true }
 }

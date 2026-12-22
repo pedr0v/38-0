@@ -32,7 +32,7 @@ vi.mock('capacitor-plugin-cdv-purchase', () => ({
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
   getSupabase: async () => ({
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'synthetic-review-account' } } } }) },
+    auth: { getSession: async () => ({ data: { session: { access_token: 'token', user: { id: 'synthetic-review-account' } } } }) },
     functions: { invoke: fake.invoke },
     rpc: vi.fn(async () => ({ data: null, error: null })),
   }),
@@ -72,7 +72,8 @@ describe('store release billing routing', () => {
     expect(fake.store.initialize).toHaveBeenCalledExactlyOnceWith([platform])
     expect(fake.store.get).toHaveBeenCalledExactlyOnceWith(products[store].annual, platform)
     expect(fake.order).toHaveBeenCalledOnce()
-    expect(fake.invoke).toHaveBeenCalledWith('native-store-sync', { body: {} })
+    // The rehearsal workflow also runs this file on older commits, where the request names no header.
+    expect(fake.invoke).toHaveBeenCalledWith('native-store-sync', expect.objectContaining({ body: {} }))
 
     await expect(restoreNativePurchases('synthetic-review-account')).resolves.toEqual({ ok: true })
     expect(fake.store.restorePurchases).toHaveBeenCalledOnce()

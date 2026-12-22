@@ -40,7 +40,7 @@ vi.mock('capacitor-plugin-cdv-purchase', () => ({
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
   getSupabase: async () => ({
-    auth: { getSession: async () => ({ data: { session: { user: { id: 'synthetic-order-account' } } } }) },
+    auth: { getSession: async () => ({ data: { session: { access_token: 'token', user: { id: 'synthetic-order-account' } } } }) },
     functions: { invoke: fake.invoke },
     rpc: vi.fn(async () => ({ data: null, error: null })),
   }),
@@ -183,7 +183,7 @@ describe('native store orders', () => {
     expect(localStorage.getItem(PENDING_PURCHASE_KEY)).toBeNull()
     // A later Restore reaches `.verified` and is not counted as the purchase that failed.
     await verifiedReceipt()
-    expect(fake.invoke).toHaveBeenCalledWith('native-store-sync', { body: {} })
+    expect(fake.invoke).toHaveBeenCalledWith('native-store-sync', { body: {}, headers: { Authorization: 'Bearer token' } })
     expect(fake.trackPurchased).not.toHaveBeenCalled()
   })
 
@@ -199,7 +199,7 @@ describe('native store orders', () => {
     const receipt = await verifiedReceipt()
 
     expect(receipt.finish).toHaveBeenCalledOnce()
-    expect(fake.invoke).toHaveBeenCalledWith('native-store-sync', { body: {} })
+    expect(fake.invoke).toHaveBeenCalledWith('native-store-sync', { body: {}, headers: { Authorization: 'Bearer token' } })
     expect(fake.trackPurchased).toHaveBeenCalledOnce()
     expect(order.billing.nativeStoreBusy()).toBe(false)
   })

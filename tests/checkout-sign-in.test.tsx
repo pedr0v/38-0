@@ -343,7 +343,7 @@ describe('after the sign-in, the payment of the chosen plan opens by itself', ()
     fireEvent.click(screen.getByRole('button', { name: 'Confirmar' }))
 
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith('card-annual')
+    expect(harness.startCheckout).toHaveBeenCalledWith('card-annual', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     // The e-mail code never left the page, so nothing waits for a redirect.
     expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull()
   })
@@ -365,7 +365,7 @@ describe('after the sign-in, the payment of the chosen plan opens by itself', ()
 
     await signInByEmail(dialog)
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith('pix-recurring')
+    expect(harness.startCheckout).toHaveBeenCalledWith('pix-recurring', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     // The bank authorization opens in the drawer, as it does for a signed-in player.
     expect((await screen.findByTestId('pix-payment')).dataset.plan).toBe('pix-recurring')
   })
@@ -401,7 +401,7 @@ describe('after the sign-in, the payment of the chosen plan opens by itself', ()
     // The session arrives: the drawer opens with the purchase and starts its payment.
     act(() => setAccount({ ready: true, ...SIGNED_IN }))
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith('card-annual')
+    expect(harness.startCheckout).toHaveBeenCalledWith('card-annual', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(await screen.findByRole('dialog', { name: 'Sua conta' })).toBeTruthy()
     // Used once: a reload of this tab opens no second payment.
     expect(sessionStorage.getItem(STORAGE_KEY)).toBeNull()
@@ -421,7 +421,7 @@ describe('after the sign-in, the payment of the chosen plan opens by itself', ()
 
     await comeBackFromProvider({ ready: true, ...SIGNED_IN })
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith('black-2026-member-annual-card', { payerStep: true })
+    expect(harness.startCheckout).toHaveBeenCalledWith('black-2026-member-annual-card', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) })
   })
 
   it('opens no payment when the provider sends the visitor back without an account', async () => {
@@ -565,7 +565,7 @@ describe('an account that already holds the plan gets no second payment after th
 
     act(() => setAccount({ paidResolved: true }))
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith('card-annual')
+    expect(harness.startCheckout).toHaveBeenCalledWith('card-annual', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.queryByText(ALREADY_MEMBER)).toBeNull()
   })
 
@@ -585,7 +585,7 @@ describe('an account that already holds the plan gets no second payment after th
 
       await act(async () => { await vi.advanceTimersByTimeAsync(1) })
       expect(harness.startCheckout).toHaveBeenCalledTimes(1)
-      expect(harness.startCheckout).toHaveBeenCalledWith('card-annual')
+      expect(harness.startCheckout).toHaveBeenCalledWith('card-annual', { owner: expect.objectContaining({ userId: expect.any(String) }) })
     } finally {
       vi.useRealTimers()
     }
@@ -599,11 +599,11 @@ describe('an account that already holds the plan gets no second payment after th
     ['a member sending a gift', YEARLY_MEMBER, { kind: 'plan', request: { plan: 'gift-pix', recipient: 'craque-10' } }, ['gift-pix', { recipient: 'craque-10', payerStep: true }]],
     ['a member buying the lifetime plan', YEARLY_MEMBER, { kind: 'plan', request: { plan: 'lifetime-member' } }, ['lifetime-member', { payerStep: true }]],
     ['a one-off PIX member in the last week', { ...SIGNED_IN, paid: true, paidUntil: inDays(3), provider: 'woovi' }, { kind: 'intent', intent: { method: 'pix', cycle: 'monthly' } }, ['pix']],
-  ] as const)('still opens the payment for %s', async (_case, account, waiting, call) => {
+  ] as const)('still opens the payment for %s', async (_case, account, waiting, [plan, options]) => {
     leftForGoogle(waiting)
     await loadPage('/?code=oauth-answer', { ready: true, ...account })
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith(...call)
+    expect(harness.startCheckout).toHaveBeenCalledWith(plan, { ...options, owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.queryByText(ALREADY_MEMBER)).toBeNull()
   })
 
@@ -628,7 +628,7 @@ describe('an account that already holds the plan gets no second payment after th
     await loadPage('/benefits', { ...YEARLY_MEMBER })
     fireEvent.click(await blackFridayButton('member-annual', 'Cartão'))
     await waitFor(() => expect(harness.startCheckout).toHaveBeenCalledTimes(1))
-    expect(harness.startCheckout).toHaveBeenCalledWith('black-2026-member-annual-card', { payerStep: true })
+    expect(harness.startCheckout).toHaveBeenCalledWith('black-2026-member-annual-card', { payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) })
     expect(screen.queryByText(ALREADY_MEMBER)).toBeNull()
   })
 

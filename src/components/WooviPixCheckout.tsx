@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { holdFloatingAds } from '../ads'
 import { trackPosthogEvent } from '../analytics'
 import { pixRecurringAvailable, type CheckoutContext } from '../billing'
+import type { Confirmation } from '../confirmedRequest'
 import { L } from '../i18n'
 import { membershipPlan, membershipPriceLabel } from '../membershipTiers'
 import { isNativeExperience, nativeStoreProvider } from '../native'
@@ -71,6 +72,8 @@ export interface WooviPixCheckoutProps {
   message?: string
   /** A gift bought inside a multiplayer room. The server announces it in that room. */
   context?: CheckoutContext
+  /** The session on screen: every request of this checkout is only for it. */
+  owner?: Confirmation
   /** Label of the link that leaves an unpaid checkout. */
   backLabel?: string
   /** Label of the button that leaves a paid checkout. */
@@ -267,6 +270,7 @@ export function WooviPixCheckout({
   recipientName: recipientNameHint,
   message,
   context,
+  owner,
   backLabel,
   doneLabel,
   onPaid,
@@ -331,6 +335,9 @@ export function WooviPixCheckout({
   // Read when a code arrives, so a rotated phone never starts the checkout again.
   const layoutRef = useRef(layout)
   useEffect(() => { layoutRef.current = layout }, [layout])
+  // Each render of the host brings a new object: a ref keeps it from opening the checkout again.
+  const ownerRef = useRef(owner)
+  useEffect(() => { ownerRef.current = owner }, [owner])
   const requestGeneration = useRef(0)
   const paidNotified = useRef(false)
   const authorizedNotified = useRef(false)
@@ -400,6 +407,7 @@ export function WooviPixCheckout({
       message,
       ...roomContext,
       ...startRequest,
+      owner: ownerRef.current,
     })
     let askedAttemptId = requestAttemptId
     let result = await ask(askedAttemptId)
@@ -626,7 +634,7 @@ export function WooviPixCheckout({
       if (!active || checking) return
       checking = true
       try {
-        const result = await getWooviCheckoutStatus(statusAttemptId)
+        const result = await getWooviCheckoutStatus(statusAttemptId, ownerRef.current)
         if (!active || generation !== requestGeneration.current) return
         if (!result.ok) {
           setStatusError(true)
@@ -745,7 +753,7 @@ export function WooviPixCheckout({
     setRegenerateNote(null)
     let note: RegenerateNote = 'failed'
     try {
-      const result = await getWooviCheckoutStatus(current.attemptId)
+      const result = await getWooviCheckoutStatus(current.attemptId, ownerRef.current)
       if (generation !== requestGeneration.current) return
       if (result.ok) {
         setStatusError(false)

@@ -249,7 +249,7 @@ describe('membership funnel', () => {
     )
     expect(screen.getByText('Teu acesso de membro vence em 3 dias. Renova agora — os dias somam, você não perde nada 👑')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Renovar com PIX · R$12' }))
-    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('pix'))
+    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('pix', { owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(gtag).toHaveBeenCalledWith('event', 'membership_cta_clicked', expect.objectContaining({ surface: 'renewal_notice' }))
     near.unmount()
 
@@ -424,7 +424,7 @@ describe('membership funnel', () => {
         <AccountModal open onClose={() => {}} initialCheckoutIntent={{ method: 'card', cycle: 'monthly' }} />
       </AuthCtx.Provider>,
     )
-    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('card'))
+    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('card', { owner: expect.objectContaining({ userId: expect.any(String) }) }))
   })
 
   it('keeps annual PIX only on the legacy provider path', () => {
@@ -494,7 +494,7 @@ describe('membership funnel', () => {
           <AccountModal open onClose={() => {}} initialCheckoutIntent={intent} />
         </AuthCtx.Provider>,
       )
-      await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith(plan))
+      await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith(plan, { owner: expect.objectContaining({ userId: expect.any(String) }) }))
       expect(billingMocks.startCheckout).toHaveBeenCalledTimes(1)
       run.unmount()
     }
@@ -556,7 +556,7 @@ describe('membership funnel', () => {
     fireEvent.change(screen.getByPlaceholderText('código'), { target: { value: '12345678' } })
     fireEvent.click(screen.getByRole('button', { name: /Confirmar/i }))
 
-    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('pix-recurring'))
+    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('pix-recurring', { owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(signInWithEmail).toHaveBeenCalledWith('player@test.local', undefined)
     expect(verifyEmailCode).toHaveBeenCalledWith('player@test.local', '12345678')
     expect(gtag).toHaveBeenCalledWith('event', 'auth_code_requested', expect.objectContaining({
@@ -633,7 +633,7 @@ describe('membership funnel', () => {
     fireEvent.click(screen.getByRole('button', { name: /Confirmar/i }))
 
     // After the sign-in the checkout continues with the plan the player picked in the offer.
-    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('pix-recurring'))
+    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('pix-recurring', { owner: expect.objectContaining({ userId: expect.any(String) }) }))
   })
 
   // An account that was a member: the offer opens on the plan of its last payment, and one tap
@@ -669,7 +669,7 @@ describe('membership funnel', () => {
     expect(billingMocks.startCheckout).not.toHaveBeenCalled()
 
     fireEvent.click(yearly)
-    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('card-annual'))
+    await waitFor(() => expect(billingMocks.startCheckout).toHaveBeenCalledWith('card-annual', { owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(billingMocks.startCheckout).toHaveBeenCalledTimes(1)
     expect(manageMocks.status).toHaveBeenCalledTimes(1)
     expect(gtag).toHaveBeenCalledWith('event', 'membership_cta_clicked', expect.objectContaining({

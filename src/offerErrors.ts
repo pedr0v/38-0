@@ -1,3 +1,4 @@
+import { SESSION_UNAVAILABLE } from './confirmedRequest'
 import { L } from './i18n'
 import { storeSubscriptionCopy } from './storeSubscription'
 
@@ -79,10 +80,17 @@ function trialRefusalMessage(code: TrialRefusalCode): string {
  * Player-facing text for the error codes the annual Patrono plan and Black Friday checkouts return
  * (`asaas-checkout`, `woovi-checkout`, `membership_card_offer`, `claim_woovi_checkout_attempt`), and
  * for the store subscription refusal of any plan, the card payer step of `asaas-checkout` and its open
- * card checkout refusal.
+ * card checkout refusal, and for a session that changed under the page.
  * Any other text passes through unchanged, so a provider message still reaches the player.
  */
 export function offerErrorMessage(code: string | undefined): string {
+  if (code === SESSION_UNAVAILABLE) {
+    return L(
+      'Sua conta mudou em outra aba. Confira a conta na tela e tente de novo.',
+      'Your account changed in another tab. Check the account on screen and try again.',
+      'Tu cuenta cambió en otra pestaña. Revisa la cuenta en pantalla e inténtalo de nuevo.',
+    )
+  }
   if (code === STORE_SUBSCRIPTION_ACTIVE) return storeSubscriptionCopy()
   if (isTrialRefusal(code)) return trialRefusalMessage(code)
   if (code === PAYER_REQUIRED) {

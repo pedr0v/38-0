@@ -1,0 +1,280 @@
+// @vitest-environment jsdom
+//
+// Back while the loading screen of a start is up: the person stays on the page they went back to and
+// the game does not open by itself. A ranked Daily that already used its attempt keeps its saved
+// draft, and the Home offers it.
+import './dom-setup'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import type { AuthValue } from '../src/authContext'
+import { setLang } from '../src/i18n'
+import type { GameConfig } from '../src/screens/Home'
+
+type NativeListener = (payload: { canGoBack?: boolean }) => void
+
+const native = vi.hoisted(() => ({ enabled: false, listeners: new Map<string, NativeListener>() }))
+vi.mock('../src/native', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/native')>(),
+  isNativeApp: () => native.enabled,
+  isNativeExperience: () => native.enabled,
+  nativeStoreProvider: () => (native.enabled ? 'google' : null),
+}))
+vi.mock('@capacitor/app', () => ({
+  App: {
+    addListener: async (event: string, listener: NativeListener) => {
+      native.listeners.set(event, listener)
+      return { remove: async () => { if (native.listeners.get(event) === listener) native.listeners.delete(event) } }
+    },
+    getLaunchUrl: async () => null,
+    exitApp: async () => {},
+  },
+}))
+
+vi.mock('../src/dailyClientGate', () => ({
+  checkDailyClientCurrent: async () => ({ status: 'current' as const }),
+}))
+vi.mock('../src/streakShield', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/streakShield')>(),
+  applyStreakShieldBeforeDaily: async () => 'skipped',
+}))
+
+// The real starts, counted: `settled` grows when one has done all it does before the wait ends.
+const starts = vi.hoisted(() => ({ settled: 0 }))
+vi.mock('../src/gameFlow', async (importOriginal) => {
+  const original = await importOriginal<typeof import('../src/gameFlow')>()
+  return {
+    ...original,
+    startDraftFlow: async (...args: Parameters<typeof original.startDraftFlow>) => {
+      const started = await original.startDraftFlow(...args)
+      starts.settled += 1
+      return started
+    },
+    startFreeDraftFlow: async (...args: Parameters<typeof original.startFreeDraftFlow>) => {
+      const started = await original.startFreeDraftFlow(...args)
+      starts.settled += 1
+      return started
+    },
+  }
+})
+
+/** The configs the stubs of the two screens start. */
+const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown }))
+vi.mock('../src/screens/Home', () => ({
+  Home: ({ onStart, onContinue, resumeDraft }: Parameters<typeof import('../src/screens/Home')['Home']>[0]) => (
+    <div>
+      <button type="button" onClick={() => onStart(configs.home as GameConfig)}>start from the Home</button>
+      {resumeDraft && <button type="button" onClick={onContinue}>continue {resumeDraft.teamName}</button>}
+    </div>
+  ),
+}))
+vi.mock('../src/screens/DailyArchive', () => ({
+  DailyArchive: ({ onStart }: { onStart: (config: GameConfig) => void }) => (
+    <button type="button" onClick={() => onStart(configs.archive as GameConfig)}>start from the archive</button>
+  ),
+}))
+vi.mock('../src/screens/Draft', () => ({
+  Draft: () => <p data-testid="draft-screen">draft</p>,
+}))
+
+const USER = 'patron-1'
+const auth = {
+  ready: true, paidResolved: true, session: null, userId: USER, email: 'patron-1@test.local', isRegistered: true,
+  paid: true, patron: true, renewsAt: null, provider: null, subscriptionActive: false, discordId: null,
+  displayName: USER, displayNameChangedAt: null, favoriteClub: null, favoriteClubPrompted: true, cloudEnabled: false,
+  wakeAuth: () => {},
+  signInWithEmail: async () => ({ ok: true }),
+  verifyEmailCode: async () => ({ ok: true }),
+  signInWithGoogle: async () => ({ ok: false }),
+  signInWithApple: async () => ({ ok: false }),
+  signOut: async () => {},
+  deleteAccount: async () => ({ ok: false }),
+  refreshProfile: async () => false,
+  updateDisplayName: async () => ({ ok: false }),
+  setFavoriteClub: async () => ({ ok: false }),
+} as unknown as AuthValue
+
+const ordinary: GameConfig = {
+  league: 'brasileirao', mode: 'roundRobin', formationId: '4-3-3', style: 'balanced',
+  teamName: 'Ordinary FC', encyclopedia: false, manager: false, stars: false, seed: 11,
+}
+const practice: GameConfig = { ...ordinary, teamName: 'Practice FC', practice: true }
+
+async function rankedDaily(): Promise<GameConfig> {
+  const { challengeDayIndex, challengeNumber, dailyChallengeFor } = await import('../src/engine/daily')
+  const today = dailyChallengeFor('br', challengeDayIndex(Date.now()))
+  return {
+    ...ordinary, teamName: 'Daily FC', league: today.league, mode: today.mode, formationId: today.formationId,
+    style: today.style, stars: today.stars, seed: today.seed, daily: challengeNumber(today.dayIndex), dailyAttempt: 1,
+  }
+}
+async function archiveReplay(): Promise<GameConfig> {
+  const [{ dailyArchiveConfig }, { dailyChallengeFor }, { dailyDuelDayIndexForDate }] = await Promise.all([
+    import('../src/dailyArchive'),
+    import('../src/engine/daily'),
+    import('../src/data/dailyDuels'),
+  ])
+  return dailyArchiveConfig(dailyChallengeFor('br', dailyDuelDayIndexForDate('2026-11-19')), 'Replay FC')
+}
+async function attemptsUsed(): Promise<number> {
+  const [{ challengeDayIndex }, { dailyAttemptsToday }] = await Promise.all([
+    import('../src/engine/daily'),
+    import('../src/persistence'),
+  ])
+  return dailyAttemptsToday('br', challengeDayIndex(Date.now()), USER)
+}
+
+/** Opens the app on `path`, with `before` as the page Back goes to. */
+async function openApp(path: string, before: string) {
+  window.history.replaceState(null, '', before)
+  window.history.pushState(null, '', path)
+  const [{ default: App }, { AuthCtx }, { setActiveStorageUser }] = await Promise.all([
+    import('../src/App'),
+    import('../src/authContext'),
+    import('../src/storageScope'),
+  ])
+  setActiveStorageUser(USER)
+  render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
+}
+const press = async (name: string) => { fireEvent.click(await screen.findByRole('button', { name })) }
+const loadingScreen = () => document.querySelector('.draw-loading')
+/** The loading screen is up and the start only waits for its minimum time. */
+async function startHeld(count: number) {
+  await waitFor(() => expect(starts.settled).toBe(count), { timeout: 10_000 })
+  expect(loadingScreen()).toBeTruthy()
+}
+/** The strip over the draft names the game that opened. */
+async function openedGame() {
+  await screen.findByTestId('draft-screen', {}, { timeout: 5_000 })
+  return document.querySelector('.edition-strip')?.textContent
+}
+/** Longer than the minimum time of the loading screen (1,250 ms). */
+const outlastLoading = () => act(async () => { await new Promise((done) => setTimeout(done, 1_500)) })
+const browserBack = () => act(async () => {
+  const gone = new Promise((done) => window.addEventListener('popstate', done, { once: true }))
+  window.history.back()
+  await gone
+})
+const eventNames = () => gtag.mock.calls.filter((call) => call[0] === 'event').map((call) => call[1] as string)
+const START_EVENTS = ['draft_started', 'daily_started', 'daily_archive_started', 'practice_started']
+const startEvents = () => eventNames().filter((name) => START_EVENTS.includes(name))
+
+let gtag: ReturnType<typeof vi.fn>
+
+beforeEach(() => {
+  localStorage.clear()
+  setLang('en')
+  starts.settled = 0
+  configs.home = ordinary
+  gtag = vi.fn()
+  ;(window as unknown as { gtag?: unknown }).gtag = gtag
+})
+
+afterEach(async () => {
+  cleanup()
+  await vi.dynamicImportSettled()
+  native.enabled = false
+  native.listeners.clear()
+  delete (window as unknown as { gtag?: unknown }).gtag
+  window.history.replaceState(null, '', '/')
+  localStorage.clear()
+  vi.resetModules()
+})
+
+it.each([
+  ['an ordinary game', '/', '/arquivo', 'start from the Home', async () => { configs.home = ordinary }],
+  ['a practice run', '/', '/arquivo', 'start from the Home', async () => { configs.home = practice }],
+  ['the ranked Daily', '/', '/arquivo', 'start from the Home', async () => { configs.home = await rankedDaily() }],
+  ['an archive replay', '/arquivo', '/', 'start from the archive', async () => { configs.archive = await archiveReplay() }],
+])('stays on the page Back went to when %s was loading', async (_what, path, before, button, configure) => {
+  await configure()
+  await openApp(path, before)
+  await press(button)
+  await startHeld(1)
+
+  await browserBack()
+  expect(location.pathname).toBe(before)
+  expect(loadingScreen()).toBeNull()
+
+  await outlastLoading()
+  expect(location.pathname).toBe(before)
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+  expect(startEvents()).toEqual([])
+}, 20_000)
+
+it('does the same for the native Back', async () => {
+  native.enabled = true
+  configs.archive = await archiveReplay()
+  await openApp('/', '/')
+  // Reached inside the app, so that native Back has a page to go to.
+  await screen.findByRole('button', { name: 'start from the Home' })
+  await act(async () => {
+    window.history.pushState(null, '', '/arquivo')
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }))
+  })
+  await press('start from the archive')
+  await startHeld(1)
+  await waitFor(() => expect(native.listeners.has('backButton')).toBe(true))
+
+  act(() => { native.listeners.get('backButton')?.({ canGoBack: true }) })
+  await waitFor(() => expect(location.pathname).toBe('/'))
+  expect(loadingScreen()).toBeNull()
+
+  await outlastLoading()
+  expect(location.pathname).toBe('/')
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+}, 20_000)
+
+it('keeps the used attempt and the draft of a ranked Daily, resumable from the Home', async () => {
+  configs.home = await rankedDaily()
+  await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await startHeld(1)
+  expect(await attemptsUsed()).toBe(1)
+
+  await browserBack()
+  await outlastLoading()
+  await act(async () => { window.history.forward() })
+
+  // Another start, left the same way, does not take the offer away.
+  await screen.findByRole('button', { name: 'continue Daily FC' })
+  configs.home = ordinary
+  await press('start from the Home')
+  await startHeld(2)
+  await browserBack()
+  await outlastLoading()
+  await act(async () => { window.history.forward() })
+
+  await press('continue Daily FC')
+  expect(await openedGame()).toContain('Daily FC')
+  expect(location.pathname).toBe('/play')
+  expect(await attemptsUsed()).toBe(1)
+  const { loadDraftSnapshot } = await import('../src/persistence')
+  expect(loadDraftSnapshot(USER)?.config).toMatchObject({ teamName: 'Daily FC', dailyAttempt: 1 })
+}, 20_000)
+
+it('starts again right after a start that was left, and opens only the second game', async () => {
+  configs.archive = await archiveReplay()
+  await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await startHeld(1)
+  await browserBack()
+
+  await press('start from the archive')
+  await startHeld(2)
+  expect(await openedGame()).toContain('Replay FC')
+  expect(location.pathname).toBe('/play')
+  expect(loadingScreen()).toBeNull()
+  expect(startEvents().sort()).toEqual(['daily_archive_started', 'draft_started'])
+}, 20_000)
+
+it('opens the game after the loading screen when nobody goes back', async () => {
+  await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await startHeld(1)
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+
+  expect(await openedGame()).toContain('Ordinary FC')
+  expect(location.pathname).toBe('/play')
+  expect(loadingScreen()).toBeNull()
+  expect(startEvents()).toEqual(['draft_started'])
+}, 20_000)

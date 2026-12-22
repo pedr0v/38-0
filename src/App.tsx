@@ -675,8 +675,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const [discordReturn, setDiscordReturn] = useState<DiscordReturn | null>(discordReturnFromUrl)
   const navigationIndexRef = useRef(0)
   const careerNavigationRef = useRef(0)
+  // Set while the loading screen of a start may still be left (handleStart).
+  const cancelStartRef = useRef<(() => void) | null>(null)
   const beginNavigation = useCallback(() => {
     careerNavigationRef.current += 1
+    cancelStartRef.current?.()
     setCareerError(null)
   }, [])
   const playScreenRef = useRef<Screen>(initialScreen === 'draft' || initialScreen === 'season' ? initialScreen : 'home')
@@ -1580,7 +1583,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     )
   }, [screen, lang, config, careerResume])
 
-  const offeredDraft = careerEnabled && playDraftOffer?.owner === auth.userId ? playDraftOffer.config : null
+  const offeredDraft = playDraftOffer?.owner === auth.userId ? playDraftOffer.config : null
   const handleContinue = async () => {
     const owner = auth.userId
     if (offeredDraft) {
@@ -1657,8 +1660,20 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (!releaseStart) return
     const owner = auth.userId
     const paidAtStart = auth.paid
-    const ownerStillCurrent = requested.careerId ? careerNavigationGuard() : () => activeStorageUser() === owner
-    if (!requested.careerId) setPlayDraftOffer(null)
+    // Back (or any other navigation) before the game opens cancels the start: the person stays on the
+    // page they went to. A Daily that already saved its draft and used its attempt keeps both, and
+    // the Home offers that draft.
+    let cancelled = false
+    let keepStartedDaily: (() => void) | null = null
+    const cancelStart = () => {
+      cancelled = true
+      cancelStartRef.current = null
+      releaseStart()
+      setDrawLoading(null)
+      if (activeStorageUser() === owner) keepStartedDaily?.()
+    }
+    cancelStartRef.current = cancelStart
+    const ownerStillCurrent = requested.careerId ? careerNavigationGuard() : () => !cancelled && activeStorageUser() === owner
     const now = Date.now()
     // A practice run is rebuilt from its five choices: it is never also a Daily, a friend challenge
     // or a manager game, whatever the object that asked for it carried.
@@ -1736,6 +1751,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       // The gate protects an attempt and a submission. A replay has neither and asks the server nothing.
       if (isRankedDaily(cfg)) {
         const clientGate = await checkDailyClientCurrent()
+        if (!ownerStillCurrent()) return
         if (clientGate.status === 'stale') {
           if (isNativeApp()) {
             const updateApplied = await applyLatestOtaUpdateNow()
@@ -1772,7 +1788,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       // Every campaign carries a seed, so any of them can be shared as a "beat this" challenge later.
       // The seed fixes the draft deal and draw; Daily traces derive match RNG from seed + decisions.
       const { engineVersionForNewGame, newGameSeed, startDraftFlow, startFreeDraftFlow } = await import('./gameFlow')
-      if (cfg.careerId && !ownerStillCurrent()) return
+      if (!ownerStillCurrent()) return
       const seed = cfg.seed ?? newGameSeed()
       const engineVersion = engineVersionForNewGame(cfg)
       const gameCfg: GameConfig = {
@@ -1795,7 +1811,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       const nextDailyTrace = gameCfg.daily
         ? createDailyChallengeTrace({ formationId: gameCfg.formationId, style: gameCfg.style, attempt: gameCfg.dailyAttempt, encyclopedia: gameCfg.encyclopedia })
         : null
-      setDailyTrace(nextDailyTrace)
+      if (gameCfg.careerId) setDailyTrace(null)
       if (streakShield) await streakShield
       if (gameCfg.careerId && careerActions &&
           await careerActions.startSavedSquad(gameCfg, ownerStillCurrent, minimumLoading, navigation === 'replace')) return
@@ -1803,8 +1819,23 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         ? await startFreeDraftFlow(gameCfg, ownerStillCurrent)
         : await startDraftFlow(gameCfg, paidAtStart, nextDailyTrace, owner, ownerStillCurrent)
       if (!ownerStillCurrent()) return
+      const holdStarted = () => {
+        setDailyTrace(nextDailyTrace)
+        setConfig(gameCfg)
+        setSeason(null)
+        setDraft(started.draft)
+        setRosterDraft(started.rosterDraft)
+      }
+      if (gameCfg.daily) {
+        keepStartedDaily = () => {
+          holdStarted()
+          setPlayDraftOffer({ owner, config: gameCfg })
+        }
+      }
       await minimumLoading
       if (!ownerStillCurrent()) return
+      cancelStartRef.current = null
+      if (!gameCfg.careerId) setPlayDraftOffer(null)
       setSavedLineup(undefined)
       setSavedWorldCupDraft(null)
       setRng(() => started.rng)
@@ -1853,14 +1884,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           challenge_id: gameCfg.daily ? undefined : sessionChallengeId,
         })
       }
-      setConfig(gameCfg)
-      setSeason(null)
-      setDraft(started.draft)
-      setRosterDraft(started.rosterDraft)
+      holdStarted()
       navigateToScreen('draft', { replace: navigation === 'replace' })
       if (careerDraftSaveFailed) careerActions?.reportStartedDraftSaveFailure()
     } catch (error) {
-      if ((cfg.careerId && !ownerStillCurrent()) || (error instanceof Error && error.message === 'gameplay-owner-changed')) return
+      if (cancelled || (cfg.careerId && !ownerStillCurrent()) || (error instanceof Error && error.message === 'gameplay-owner-changed')) return
       if (error instanceof Error &&
           (error.message === 'daily-draft-persistence-failed' || error.message === 'daily-attempt-persistence-failed')) {
         // Starting a Daily could not persist its resumable draft / attempt charge (storage full or
@@ -1878,8 +1906,12 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       }
       throw error
     } finally {
-      releaseStart()
-      setDrawLoading(null)
+      // A cancelled start already gave both back, and another one may hold them now.
+      if (!cancelled) {
+        cancelStartRef.current = null
+        releaseStart()
+        setDrawLoading(null)
+      }
     }
   }
 

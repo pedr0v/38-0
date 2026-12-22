@@ -23,16 +23,19 @@ const separator = (text) => `;${' '.repeat(text.length - 1)}`
 // rooms, and "a-b" from a_b and from "a;b": PostgreSQL folds an unquoted name to lower case and keeps a
 // quoted one as written. The marks count as part of a word everywhere below; a report shows a capital
 // letter in lower case, < and > as they are (the marks of unknownName) and any other such character as _.
-// UNKNOWN starts a part of a name known only when the migration runs (unknownName).
+// UNKNOWN starts a part known only when the migration runs (unknownName). RAW follows it when that part
+// is joined as it is, so it may hold anything, a ; and another statement too.
 const OPEN = '\uE000'
 const CLOSE = '\uE001'
 const UNKNOWN = '\uE002'
-const MARKS = `${OPEN}${CLOSE}${UNKNOWN}`
+const RAW = '\uE003'
+const MARKS = `${OPEN}${CLOSE}${UNKNOWN}${RAW}`
 const WORD = String.raw`\w$${MARKS}`
 const quotedName = (name) => name.replace(new RegExp(`[^a-z0-9_$\\n${MARKS}]`, 'gu'), (char) => `${OPEN}${char.codePointAt(0).toString(16)}${CLOSE}`)
 const WORD_CHAR = new RegExp(`[${WORD}]`)
 const isKnown = (text) => !text.includes(UNKNOWN)
-const shown = (object) => object.replaceAll(UNKNOWN, '').replace(new RegExp(`${OPEN}([0-9a-f]+)${CLOSE}`, 'g'), (_, code) => {
+const contained = (text) => text.replaceAll(RAW, '')
+const shown = (object) => contained(object).replaceAll(UNKNOWN, '').replace(new RegExp(`${OPEN}([0-9a-f]+)${CLOSE}`, 'g'), (_, code) => {
   const char = String.fromCodePoint(Number.parseInt(code, 16))
   return /^[A-Z<>]$/.test(char) ? char.toLowerCase() : '_'
 })
@@ -151,38 +154,56 @@ function stringValue(text) {
 
 // A part of the SQL text known only when the migration runs reads as one word, <the expression>. Two uses
 // of one expression may name two objects: a variable changes value.
-const unknownName = (expression) => `${UNKNOWN}${quotedName(`<${expression.replace(/\s+/g, ' ').toLowerCase()}>`)}`
+const unknownName = (expression) => `${UNKNOWN}${RAW}${quotedName(`<${expression.replace(/\s+/g, ' ').toLowerCase()}>`)}`
 
-// What quote_ident and the %I of format write.
-const identifier = (name) =>
-  new RegExp(`^[a-z_${MARKS}][a-z0-9_$${MARKS}]*$`).test(name) ? name : `"${name.replaceAll('"', '""')}"`
+// Text the check drops (a string, a comment, a body), except for a RAW part: it may hold the quote that
+// ends that text.
+const dropped = (text) => (text.includes(RAW) ? ` ${unknownName(text)} ` : blank(text))
+
+// What quote_ident and the %I of format write: one name, whatever the value is.
+const identifier = (value) => {
+  const name = contained(value)
+  return new RegExp(`^[a-z_${MARKS}][a-z0-9_$${MARKS}]*$`).test(name) ? name : `"${name.replaceAll('"', '""')}"`
+}
+
+// A value whose type can't hold another statement: a number, or the name of an object PostgreSQL quotes.
+const NUMBER = /^\d+(?:\.\d+)?$/
+const SAFE_CAST = /^[\w$.]+\s*::\s*(?:reg(?:class|proc|procedure|type|role|namespace)|oid|smallint|int|integer|bigint)$/i
 
 function formatted([template = '', ...values]) {
   let next = 0
-  return builtSql(template).replace(/%(?:(\d+)\$)?-?\d*([%sIL])|%/g, (spec, position, type) => {
+  return builtSql(template).replace(/%(?:(\d+)\$)?(-?)(\d*)([%sIL])|%/g, (spec, position, left, width, type) => {
     if (type === undefined) return unknownName(spec)
     if (type === '%') return '%'
     next = position ? Number(position) : next + 1
-    if (type === 'L') return "''"
-    const value = builtSql(values[next - 1] ?? '')
-    return type === 'I' ? identifier(value) : value
+    const argument = values[next - 1] ?? ''
+    let value = builtSql(argument)
+    if (type === 'I') value = identifier(value)
+    else if (type === 'L') value = isKnown(value) ? "''" : contained(unknownName(argument))
+    // The spaces that fill the width keep the value apart from the word next to it; one is enough.
+    if (Number(width) <= (isKnown(value) ? [...value].length : 0)) return value
+    return left ? `${value} ` : ` ${value}`
   })
 }
 
-// The SQL text an expression of EXECUTE builds from strings, ||, format(), concat() and quote_ident().
+// The SQL text an expression of EXECUTE builds from strings, numbers, ||, format(), concat(), quote_ident(),
+// quote_literal() and quote_nullable().
 function builtSql(expression) {
   return splitOutside(withoutComments(expression), '||').map((part) => {
     const text = part.trim().replace(/\s*::\s*text$/i, '')
     const literal = stringValue(text)
     if (literal !== null) return literal
-    const call = /^(?:(?:pg_catalog\s*\.\s*)?(format|concat|quote_ident)\s*)?\(/i.exec(text)
+    if (NUMBER.test(text)) return text
+    if (SAFE_CAST.test(text)) return contained(unknownName(text))
+    const call = /^(?:(?:pg_catalog\s*\.\s*)?(format|concat|quote_ident|quote_literal|quote_nullable)\s*)?\(/i.exec(text)
     const close = call ? findOutside(text, call[0].length, (index) => text[index] === ')') : -1
     if (!call || close !== text.length - 1) return unknownName(text)
     const inside = text.slice(call[0].length, close)
     const name = call[1]?.toLowerCase()
     if (name === 'format') return formatted(splitOutside(inside, ','))
     if (name === 'concat') return splitOutside(inside, ',').map(builtSql).join('')
-    return name === 'quote_ident' ? identifier(builtSql(inside)) : builtSql(inside)
+    if (name === 'quote_ident') return identifier(builtSql(inside))
+    return name ? contained(unknownName(text)) : builtSql(inside)
   }).join('')
 }
 
@@ -206,11 +227,12 @@ function scan(sql, { plpgsql, lineComments }) {
       const comment = sql.slice(index, stop)
       lineComments?.push({ index, text: comment })
       // An unknown part of the text of an EXECUTE may hold the line break that ends the comment.
-      out += isKnown(comment) ? blank(comment) : ` ${unknownName(comment)} `
+      if (isKnown(comment) || comment.includes(RAW)) out += dropped(comment)
+      else out += ` ${contained(unknownName(comment))} `
       index = stop
     } else if (rest.startsWith('/*')) {
       const cursor = tokenEnd(sql, index)
-      out += blank(sql.slice(index, cursor))
+      out += dropped(sql.slice(index, cursor))
       index = cursor
     } else if ((match = /^\$([A-Za-z_][\w]*)?\$/.exec(rest))) {
       const tag = match[0]
@@ -222,7 +244,7 @@ function scan(sql, { plpgsql, lineComments }) {
         out += scan(sql.slice(index + tag.length, bodyEnd), { plpgsql: true, lineComments: null })
         if (end !== -1) out += separator(tag)
       } else {
-        out += blank(sql.slice(index, stop))
+        out += dropped(sql.slice(index, stop))
       }
       index = stop
     } else if (rest[0] === "'" || rest[0] === '"') {
@@ -236,7 +258,7 @@ function scan(sql, { plpgsql, lineComments }) {
         out += `${WORD_CHAR.test(out.at(-1) ?? '') ? ' ' : ''}${quotedName(sql.slice(index + 1, cursor - 1).replaceAll('""', '"'))}`
         if (WORD_CHAR.test(sql[cursor] ?? '')) out += ' '
       } else {
-        out += blank(sql.slice(index, cursor))
+        out += dropped(sql.slice(index, cursor))
       }
       index = cursor
     } else if (plpgsql && !/[\w$]/.test(sql[index - 1] ?? '') && (match = PLPGSQL_BREAK.exec(rest))) {
@@ -496,25 +518,20 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
 const ALTER_ACTION = new RegExp(`^(?:add|drop|alter|rename|set|reset|owner|enable|disable|force|no|not|of|inherit|validate|attach|detach|replica|cluster|security|external|immutable|stable|volatile|leakproof|strict|called|returns|parallel|cost|rows|support|depends)(?![${WORD}])`)
 const ALTER_COLUMN = new RegExp(`^alter (?:constraint |(?:column )?${COLUMN} (?:type|drop|reset|add|restart|set (?:data type|not null|default|statistics|storage|compression|generated|\\())(?![${WORD}]))`)
 
-// Whether an unknown part of an ALTER TABLE action hides which action it is, or whether a new column is
-// not null without a default.
+// Whether an unknown name in an ALTER TABLE action stands where the words that say which action it is go.
 function hidesTableAction(action) {
   if (!ALTER_ACTION.test(action)) return true
   if (isKnown(action)) return false
   const [verb, next = ''] = action.split(' ')
   if (verb === 'set') return !isKnown(next)
-  if (verb === 'alter') return !ALTER_COLUMN.test(action)
-  if (verb === 'rename') return !new RegExp(`^rename (?:to |(?:column |constraint )?${COLUMN} to )`).test(action)
-  if (verb !== 'add' || /^add (?:constraint|check|unique|primary key|foreign key|exclude)\b/.test(action)) return false
-  const definition = new RegExp(`^add (?:column )?(?:if not exists )?${COLUMN} (.*)$`).exec(action)?.[1]
-  return definition === undefined
-    || (!isKnown(definition) && !/\bnot null\b|\bprimary key\b|\bdefault\b|\bgenerated\b/.test(definition))
+  return verb === 'alter' && !ALTER_COLUMN.test(action)
 }
 
-// Whether an unknown part of a statement stands where findContractions reads what the statement does,
-// and not only in a name or a value.
+// Whether an unknown part of a statement may hold a contraction findContractions does not see: a RAW part
+// anywhere, which may add a statement, or a name where the words that say what the statement does go.
 function hidesAction(text) {
   if (isKnown(text)) return false
+  if (text.includes(RAW)) return true
   const [verb, kind = '', next = ''] = text.split(' ')
   if (!isKnown(verb) || verb === 'do') return true
   if (verb !== 'drop' && verb !== 'alter') return false
@@ -592,8 +609,8 @@ export function addedMigrations(git, env = {}) {
   return new Set(`${changed}\n${untracked}`.split('\n').filter(Boolean).map((path) => path.split('/').pop()))
 }
 
-// One warning per line of a migration outside the baseline with an EXECUTE whose statement the check
-// cannot recognize: nothing says whether it is a contraction, so it is not refused.
+// One warning per line of a migration outside the baseline with an EXECUTE the check cannot read in full:
+// nothing says whether it holds a contraction, so it is not refused.
 /**
  * @param {{ migrations: { name: string, sql: string }[], baseline: Set<string> }} input
  */
@@ -601,7 +618,7 @@ export function migrationExecuteWarnings({ migrations, baseline }) {
   return migrations.filter(({ name }) => !baseline.has(name)).flatMap(({ name, sql }) => {
     const lines = new Set(statements(sql).filter(({ text }) => hidesAction(text)).map(({ line }) => line))
     return [...lines].map((line) =>
-      `${name}:${line} runs an EXECUTE whose SQL this check cannot read, so a contraction in it is not reported. Write the DDL as strings in the EXECUTE, or check it by hand. See CONTRIBUTING.md.`)
+      `${name}:${line} runs an EXECUTE whose SQL this check cannot read in full, so a contraction in it may not be reported. Write the DDL as strings in the EXECUTE, with %I or %L for each part known only when it runs, or check it by hand. See CONTRIBUTING.md.`)
   })
 }
 

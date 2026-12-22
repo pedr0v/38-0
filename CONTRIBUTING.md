@@ -27,10 +27,13 @@ Issues, pull requests, commits, reviews and replies are written in English.
    `npm run db:verify` refuses a contraction without it. In an `EXECUTE` it reads
    strings (also one continued on the next line), `||`, `format()`, `concat()` and
    `quote_ident()`, not a text kept in a variable or returned by another function,
-   so write the DDL in the `EXECUTE`. When it cannot tell what an `EXECUTE` does,
-   it prints a warning with the file and line and does not fail: check that
-   statement by hand. An object whose name is known only when the migration runs
-   does not count as created by it, so give a scratch table a literal name.
+   so write the DDL in the `EXECUTE`. Text it does not know, joined with `||` or
+   `%s`, may hold another statement: it then prints a warning with the file and
+   line and does not fail, so check that `EXECUTE` by hand. Pass a name with `%I`
+   or `quote_ident()` and a value with `%L` or `quote_literal()`, which cannot add
+   a statement and give no warning where a name or a value goes. An object whose
+   name is known only when the migration runs does not count as created by it,
+   so give a scratch table a literal name.
    A function renamed and then created again under its old name with the same
    arguments, later in the same migration, keeps its callers working and is not
    a contraction, as long as it also keeps the shape of what it returns: the

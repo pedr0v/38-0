@@ -214,6 +214,16 @@ describe('contractions', () => {
       expect(inDo("execute format('drop table \"%s\"', v_table);")).toEqual(['drop table <v_table>'])
     })
 
+    it('keeps the spaces a width of format() fills', () => {
+      expect(inDo("execute format('%-5stable rooms', 'drop');")).toEqual(['drop table rooms'])
+      expect(inDo("execute format('drop%6stable rooms', '');")).toEqual(['drop table rooms'])
+      expect(inDo("execute format('drop%6s rooms', 'table');")).toEqual(['drop table rooms'])
+      expect(inDo("execute format('drop table%8I', 'rooms');")).toEqual(['drop table rooms'])
+      expect(inDo("execute format('alter table %-9Idrop column nick', v_table);")).toEqual(['drop column <v_table>.nick'])
+      // A value as long as the width gets no space.
+      expect(inDo("execute format('drop table %-3s_old', 'tmp');")).toEqual(['drop table tmp_old'])
+    })
+
     it('keeps a name %I or quote_ident() quotes apart from the unquoted one', () => {
       expect(inDo("create table rooms (id int); execute format('drop table %I', 'Rooms');")).toEqual(['drop table rooms'])
       expect(inDo("create table rooms (id int); execute 'drop table ' || quote_ident('Rooms');")).toEqual(['drop table rooms'])
@@ -276,7 +286,7 @@ describe('contractions', () => {
       expect(kinds(`${block("'alter function public.%I() rename to old', r.name")}\n${block(`${create('%I()')}, r.name`)}`))
         .toEqual(['rename function <r_name>'])
       // An unknown RETURNS may differ from the one an earlier migration gave.
-      const previousReturns = new Map([['f()', '\uE002\uE0003c\uE001v_type\uE0003e\uE001']])
+      const previousReturns = new Map([['f()', '\uE002\uE003\uE0003c\uE001v_type\uE0003e\uE001']])
       const recreate = `drop function f();\n${block("'create function f() returns %s language sql as $f$ select 1 $f$', v_type")}`
       expect(findContractions(recreate, { previousReturns })).toHaveLength(1)
     })
@@ -381,6 +391,40 @@ describe('contractions', () => {
       "execute format('alter table %I add column %I %s', t, c, v_type);",
       "execute format('alter table %I add column %s', t, v_definition);",
       "execute 'alter table profiles add ' || v_rest;",
+      // Text joined as it is may add a statement to the one the check reads.
+      "execute 'select 1' || v_rest;",
+      "execute 'select 1' || chr(59) || ' drop table rooms';",
+      "execute 'create table x (id int)' || v_rest;",
+      "execute format('select 1 %s', v_rest);",
+      "execute format('select 1 %-9s', v_rest);",
+      "execute concat('select 1', v_rest);",
+      "execute 'select count(*) from ' || v_table into n;",
+      "execute format('create index on %I (%s)', v_table, v_columns);",
+      "execute format('alter table %I add constraint %I check (%s)', v_table, v_name, v_check);",
+      "execute format('alter table %I alter column a set default %s', v_table, v_default);",
+      "execute format('alter function public.%I(%s) owner to postgres', r.name, r.args);",
+      "execute 'drop table a' || v_rest;",
+      "execute 'select 1' || (r.data ->> 'x')::regclass || v_rest;",
+      "execute 'select ' || lower(v)::int;",
+      // It may also hold the quote that ends the text around it.
+      "execute format('comment on table a is ''%s''', v_note);",
+      "execute 'select 1 /* ' || v_note || ' */';",
+      "execute 'select 1 -- ' || v_note;",
+      "execute format('select $x$%s$x$', v_note);",
+      "execute format('select 1 as \"%s\"', v_name);",
+      // A name where the words that say what the statement does go.
+      "execute format('%I table rooms', v_verb);",
+      "execute format('drop %I rooms', v_kind);",
+      "execute format('drop materialized %I rooms', v_kind);",
+      "execute format('alter %I rooms set schema old', v_kind);",
+      "execute format('alter table %I', v_table);",
+      "execute format('alter table profiles %I column nick', v_action);",
+      "execute format('alter table profiles set %I old', v_what);",
+      "execute format('alter table profiles alter a %I bigint', v_what);",
+      "execute format('alter function f(int) %I to g', v_action);",
+      "execute format('alter type tier drop %I a', v_what);",
+      "execute format('do %L', v_body);",
+      "execute format('-- %I', v_name);",
     ])('warns on %s', (body) => {
       expect(warned(body)).toEqual([2])
     })
@@ -394,19 +438,27 @@ describe('contractions', () => {
         "execute format('drop policy %I on %I', v_policy, v_table);",
         "execute format('alter table public.%I enable row level security', v_table);",
         "execute format('alter table only %I.%I drop constraint if exists %I', v_schema, v_table, v_name);",
-        "execute format('alter table %I add constraint %I check (%s)', v_table, v_name, v_check);",
-        "execute format('alter table %I add column a int not null default %s, add b text', v_table, v_default);",
-        "execute format('alter table %I alter column %I set default %s, alter %I drop not null', t, c, v, c);",
+        "execute format('alter table %I add constraint %I check (a > %s)', v_table, v_name, 0);",
+        "execute format('alter table %I add column a int not null default %L, add b text', v_table, v_default);",
+        "execute format('alter table %I add column %I %I', t, c, v_type);",
+        "execute format('alter table %I alter column %I set default %L, alter %I drop not null', t, c, v, c);",
         "execute format('alter table %I rename column %I to %I', t, c, v);",
-        "execute format('alter table %I set (fillfactor = %s)', t, v);",
+        "execute format('alter table %I set (fillfactor = %s)', t, v::int);",
         "execute format('alter function %s set search_path = public, extensions', r.oid::regprocedure);",
-        "execute format('alter function public.%I(%s) owner to %I', r.name, r.args, v_role);",
+        "execute format('alter function public.%I(int) owner to %I', r.name, v_role);",
         "execute format('alter type %I add value %L', v_type, v_value);",
         "execute format('alter view %I owner to %I', v_view, v_role);",
         "execute format('alter publication supabase_realtime add table public.%I', v_table);",
-        "execute format('create index on %I (%s)', v_table, v_columns);",
-        "execute format('grant select on %I to %I', v_table, v_role);",
-        "execute 'select count(*) from ' || v_table into n;",
+        "execute format('create index on %I (%I)', v_table, v_column);",
+        "execute format('grant select on public.%I to %I', v_table, v_role);",
+        "execute 'grant select on public.' || quote_ident(v_table) || ' to anon';",
+        "execute format('grant select on %-20I to anon', v_table);",
+        "execute format('comment on table %I is %L', v_table, v_note);",
+        "execute 'comment on table a is ' || quote_literal(v_note);",
+        "execute 'comment on table a is ' || pg_catalog.quote_nullable(v_note);",
+        "execute format('comment on table a is ''the rows of %I''', v_table);",
+        "execute 'select count(*) from ' || r.oid::regclass::text into n;",
+        "execute 'select ' || 1.5 || ', ' || 2;",
         'grant execute on function public.f() to service_role;',
         'revoke execute on all functions in schema public from anon;',
         'create trigger t after insert on rooms for each row execute function public.f();',

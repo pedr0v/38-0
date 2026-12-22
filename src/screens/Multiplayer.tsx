@@ -2698,13 +2698,13 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
   // Code of the room whose "Abandonar de vez" waits for the server. The server records the leave
   // before it answers, so a snapshot or a refusal can report the lost seat first: still an abandon.
   const abandoningRoomRef = useRef<string | null>(null)
-  const trackRoomLeft = useCallback((exit: MultiplayerRoomExit, options?: { roomCode?: string; roomId?: string; beacon?: boolean }) => {
+  const trackRoomLeft = useCallback((exit: MultiplayerRoomExit, options?: { roomCode?: string; roomId?: string }) => {
     const seat = roomLeftSeatRef.current
     if (!seat) return
     if (options?.roomCode && seat.room.code !== options.roomCode) return
     if (options?.roomId && seat.room.id !== options.roomId) return
     const abandoning = abandoningRoomRef.current === seat.room.code && (exit === 'draft_abandoned' || exit === 'seat_lost')
-    trackMultiplayerRoomLeft(seat, abandoning ? 'abandoned' : exit, options?.beacon ? { beacon: true } : undefined)
+    trackMultiplayerRoomLeft(seat, abandoning ? 'abandoned' : exit)
   }, [])
 
   const clearRoomTimers = useCallback(() => {
@@ -3192,21 +3192,27 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
 
   // multiplayer_room_left: the seat of this render, and the ways out that are not a button or a
   // refusal of the server (src/multiplayerRoomLeft.ts lists them all).
+  const roomLeftSeat: MultiplayerRoomLeftSeat | null = room && session && me
+    ? {
+        room,
+        me,
+        spectating: isSpectating,
+        participantRole: isHost ? 'host' : 'guest',
+        humanCount,
+        cpuCount,
+        campaignOver: isPlayerCampaignOver(room.live_state ?? null, me.id),
+      }
+    : null
   useEffect(() => {
-    roomLeftSeatRef.current = room && session && me
-      ? {
-          room,
-          me,
-          spectating: isSpectating,
-          participantRole: isHost ? 'host' : 'guest',
-          humanCount,
-          cpuCount,
-          campaignOver: isPlayerCampaignOver(room.live_state ?? null, me.id),
-        }
-      : null
+    roomLeftSeatRef.current = roomLeftSeat
+  })
+  // Reads the seat of the render on screen, not the ref: the page can go away after the room shows
+  // and before the effect above runs, and nothing sends the event after that.
+  const trackPageClosed = useEffectEvent(() => {
+    if (roomLeftSeat) trackMultiplayerRoomLeft(roomLeftSeat, 'page_closed', { beacon: true })
   })
   useEffect(() => {
-    const onPageHide = () => trackRoomLeft('page_closed', { beacon: true })
+    const onPageHide = () => trackPageClosed()
     window.addEventListener('pagehide', onPageHide)
     return () => {
       window.removeEventListener('pagehide', onPageHide)

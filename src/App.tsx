@@ -1043,6 +1043,12 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       return
     }
     if (existing) {
+      // A draft resumed by a reload on the Home opens above the Home's entry, so Back returns there.
+      if (initialScreen === 'draft' && existing.screen === 'home') {
+        navigationIndexRef.current = existing.index + 1
+        history.pushState(appHistoryState(existing.index + 1, 'draft', null), '', urlForScreen('draft'))
+        return
+      }
       navigationIndexRef.current = existing.index
       if (existing.screen === 'draft' || existing.screen === 'season') playScreenRef.current = existing.screen
       return

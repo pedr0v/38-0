@@ -15,6 +15,7 @@ import { setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
 import type { SeasonState } from '../src/engine/season'
 import { POOLS, runSeason } from './harness'
+import { widthMedia } from './shell-boot'
 
 type NativeListener = (payload: { canGoBack?: boolean }) => void
 
@@ -732,6 +733,63 @@ it.each(replayLoads)('stays on the Home, with the season on offer, after each re
   }
   expect(await savedGame()).toEqual(before)
   expect(await savedDraftTeam()).toBe(replay.team)
+}, 30_000)
+
+const layouts = [
+  { layout: 'the app layout off', width: 800, shell: null },
+  { layout: 'the phone layout', width: 390, shell: 'phone' },
+  { layout: 'the desktop layout', width: 1440, shell: 'rail' },
+]
+const draftsLeft = [
+  { what: 'ordinary draft', team: 'Ordinary FC', open: openOrdinaryDraft },
+  { what: 'ranked Daily', team: 'Daily FC', open: openRankedDaily },
+  {
+    what: 'archive replay with no season', team: 'Replay FC',
+    open: async () => {
+      await replays[0].openReplay()
+      await startHeld(1)
+      await endMinimumWait(1)
+      await screen.findByTestId('draft-screen')
+    },
+  },
+]
+it.each(draftsLeft.flatMap((draft) => layouts.map((layout) => ({ ...draft, ...layout }))))('opens the $what above the Home after each reload there, and Back returns to the Home ($layout)', async ({ team, open, width, shell }) => {
+  await open()
+  const used = await attemptsUsed()
+  vi.doUnmock('../src/screens/Home')
+  const media = vi.spyOn(window, 'matchMedia').mockImplementation(widthMedia(() => width))
+  const entry = () => (window.history.state as { __38zeroNavigation?: unknown } | null)?.__38zeroNavigation
+  const draftOnTop = async () => {
+    await screen.findByTestId('draft-screen', {}, { timeout: 10_000 })
+    expect(await savedDraftTeam()).toBe(team)
+    expect(location.pathname).toBe('/play')
+  }
+  try {
+    await reload()
+    await draftOnTop()
+    const app = document.querySelector('.app')!
+    expect(app.classList.contains('app-shell-on')).toBe(shell !== null)
+    expect(app.classList.contains('app-shell-rail')).toBe(shell === 'rail')
+
+    // The page of the archive is between its replay and the Home.
+    while (location.pathname !== '/') await browserBack()
+    for (let count = 0; count < 2; count++) {
+      await waitFor(() => expect(document.getElementById('home-daily')).toBeTruthy(), { timeout: 10_000 })
+      expect(screen.queryByTestId('draft-screen')).toBeNull()
+      expect(location.pathname).toBe('/')
+      expect(entry()).toEqual({ index: 0, screen: 'home' })
+
+      await reload()
+      await draftOnTop()
+      expect(entry()).toEqual({ index: 1, screen: 'draft' })
+      await browserBack()
+    }
+    await waitFor(() => expect(document.getElementById('home-daily')).toBeTruthy(), { timeout: 10_000 })
+    expect(location.pathname).toBe('/')
+    expect(await attemptsUsed()).toBe(used)
+  } finally {
+    media.mockRestore()
+  }
 }, 30_000)
 
 it.each(loads)('opens what was on screen last when the app is opened again ($load)', async ({ lateAuth }) => {

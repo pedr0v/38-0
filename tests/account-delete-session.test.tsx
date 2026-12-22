@@ -6,7 +6,7 @@
 // out with the token of the account that took over the session).
 import './dom-setup'
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
-import { useState, type ReactNode } from 'react'
+import { useState, type ReactElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Session } from '@supabase/supabase-js'
 
@@ -101,10 +101,21 @@ beforeEach(() => {
   })
 })
 
-async function mount(account: string | null) {
-  render(<AuthProvider><DeleteProbe account={account} /></AuthProvider>)
-  await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-a'))
+/**
+ * The account shows before the effects of its sign-in run (the referral claim drops a code saved
+ * without a signup; the subscription page starts its load). Left pending, they run in the middle
+ * of the test. React runs them before it renders again.
+ */
+async function renderSignedIn(page: ReactElement, shown: () => void) {
+  const tree = <AuthProvider>{page}</AuthProvider>
+  const { rerender } = render(tree)
+  await waitFor(shown)
+  rerender(tree)
 }
+
+const mount = (account: string | null) => renderSignedIn(<DeleteProbe account={account} />, () => {
+  expect(screen.getByTestId('user').textContent).toBe('user-a')
+})
 
 const remove = async () => {
   fireEvent.click(screen.getByRole('button', { name: 'delete' }))
@@ -462,7 +473,7 @@ function SubscriptionWithProfile() {
 
 it.each(['A → B → A', 'token refresh'])('checks the subscription confirmation during %s', async change => {
   setLang('pt')
-  render(<AuthProvider><SubscriptionWithProfile /></AuthProvider>)
+  await renderSignedIn(<SubscriptionWithProfile />, () => { screen.getByRole('button', { name: 'Cancelar assinatura' }) })
   fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
   const confirm = screen.getByRole('button', { name: 'Cancelar mesmo assim' })
   await act(async () => {

@@ -5,8 +5,6 @@
 // best-result mark it keeps on the device. The engine side of a replay (the same deal, no attempt)
 // is in tests/gameFlow-daily.test.ts.
 import './dom-setup'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const backend = vi.hoisted(() => ({
@@ -21,7 +19,6 @@ vi.mock('../src/lib/supabase', async (importOriginal) => ({
 
 import {
   DAILY_ARCHIVE_PAGE_SIZE,
-  DAILY_RANKED_DAYS_BACK,
   confirmDailyArchiveDay,
   dailyArchiveConfig,
   dailyArchiveDays,
@@ -33,7 +30,7 @@ import {
 } from '../src/dailyArchive'
 import { dailyAgendaState, resetDailyAgendaForTests } from '../src/dailyAgenda'
 import { loadDailyDuel } from '../src/dailyDuelNames'
-import { dailyChallengeDateIso } from '../src/dailyLeaderboard'
+import { DAILY_RANKED_DAYS_BACK, dailyChallengeDateIso } from '../src/dailyLeaderboard'
 import {
   DAILY_REPLAY_ATTEMPT,
   dailyReplayLabel,
@@ -157,9 +154,7 @@ describe('the days the archive offers', () => {
   })
 
   it('starts where the ranked window of the server ends', () => {
-    // The main slot of `daily-challenge-submit` refuses a day older than today less two days.
-    const submit = readFileSync(resolve(__dirname, '../supabase/functions/daily-challenge-submit/index.ts'), 'utf8')
-    expect(submit).toContain('challengeMs > todayUtcMs || challengeMs < todayUtcMs - (2 * DAY_MS)')
+    // tests/daily-challenge-submit-behavior.test.ts runs `daily-challenge-submit` against this number.
     expect(DAILY_RANKED_DAYS_BACK).toBe(2)
     const today = challengeDayIndex(NOW)
     expect(dailyArchiveDays(NOW)[0].dayIndex).toBe(today - DAILY_RANKED_DAYS_BACK - 1)

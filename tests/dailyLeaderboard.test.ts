@@ -13,6 +13,7 @@ import {
   DAILY_DUEL_CUTOVER_DAY_INDEX,
   dailyChallengeFor,
   dailyEncyclopediaForChallenge,
+  dailyExtraChallengeFor,
   extraChallengeDayIndex,
   extraChallengeUnlockMs,
 } from '../src/engine/daily'
@@ -832,6 +833,67 @@ describe('daily leaderboard submission', () => {
     expect(pendingDailySubmissions('user-1')).toHaveLength(1)
     expect((await submitDailyChallengeScoreWithRetry(input, [])).error).toBe('replay-mismatch')
     expect(pendingDailySubmissions('user-1')).toEqual([])
+  })
+
+  // Both slots of 2 December 2026, played on that day by the clock of the device. `opens`: when the
+  // slot turns to its next day.
+  it.each([
+    { slot: 'main', opens: '03:00:00.000Z' },
+    { slot: 'extra', opens: '15:00:00.000Z' },
+  ] as const)('drops a refused $slot run only once its day has left the window of the server', async ({ slot, opens }) => {
+    vi.useFakeTimers()
+    const dayIndex = dailyDuelDayIndexForDate('2026-12-02')
+    const challenge = slot === 'extra' ? dailyExtraChallengeFor(dayIndex)! : dailyChallengeFor('br', dayIndex)
+    const input = submission({
+      ...dailyChallengeIdentity({
+        dayIndex, pool: challenge.group, dailyNumber: challenge.number, league: challenge.league, mode: challenge.mode, slot,
+      }),
+      duelSide: 'A',
+      trace: setDailyTraceDuelSide(createDailyChallengeTrace({ formationId: '4-3-3', style: 'balanced', attempt: 1 }), 'A'),
+    })
+    const invoke = vi.fn(async () => ({ data: { ok: false, error: 'invalid-challenge' }, error: null }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    const opensAt = (date: string) => Date.parse(`${date}T${opens}`)
+
+    // A clock ahead of the server's, just after the turn it shows: the server is still on the day
+    // before and refuses the run, which it takes minutes later.
+    vi.setSystemTime(opensAt('2026-12-02') + 60_000)
+    expect(await submitDailyChallengeScoreWithRetry(input, [])).toEqual({ ok: false, error: 'invalid-challenge' })
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+    expect(nextPendingDailyRecoveryDelay('user-1')).toBe(5 * 60_000)
+
+    // The clock was put right: the run is now of a day to come.
+    vi.setSystemTime(opensAt('2026-12-02') - 60_000)
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+
+    // Another run, which ended after the turn and has been refused since: kept to the last moment of
+    // the window, two days after its own, and dropped by the first refusal after it.
+    localStorage.clear()
+    vi.setSystemTime(opensAt('2026-12-03') + 60_000)
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+
+    vi.setSystemTime(opensAt('2026-12-05') - 1)
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+
+    vi.setSystemTime(opensAt('2026-12-05') - 1 + 5 * 60_000)
+    invoke.mockClear()
+    expect(await recoverPendingDailySubmission('user-1')).toEqual({ ok: false, error: 'invalid-challenge' })
+    expect(invoke).toHaveBeenCalledOnce()
+    expect(pendingDailySubmissions('user-1')).toEqual([])
+    expect(nextPendingDailyRecoveryDelay('user-1')).toBeNull()
+  })
+
+  it('keeps a run of a closed day when the server did not refuse it', async () => {
+    vi.useFakeTimers()
+    const input = submission()
+    const invoke = vi.fn(async () => ({ data: null, error: new Error('network unavailable') }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    vi.setSystemTime(new Date('2026-07-10T12:00:00Z'))
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
   })
 
   it('keeps a bounded per-account outbox and removes only the acknowledged completion', async () => {

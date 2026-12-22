@@ -47,8 +47,12 @@ const MAX_BODY_BYTES = 32 * 1024
 const DAILY_ORIGIN_MS = Date.UTC(2026, 5, 16)
 const DAILY_DUEL_CUTOVER_DATE = '2026-07-17'
 const DAY_MS = 24 * 60 * 60 * 1000
-const ROLLOVER_MS = 3 * 60 * 60 * 1000
 const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000
+// How many days before the current one of its slot a run is still taken: one that starts before the
+// rollover and ends after it is an honest late run, in both slots. The client keeps the same number
+// (src/dailyLeaderboard.ts); tests/daily-challenge-submit-behavior.test.ts holds this side to it.
+const DAILY_RANKED_DAYS_BACK = 2
+const CHALLENGE_KEY_SHAPE = /^\d{4}-\d{2}-\d{2}:[a-z]{2,6}(:x)?$/
 const replayPoolCache = new Map<string, Promise<HashedReplayPool<ReplayPoolData> | null>>()
 // The pool hash recorded for a Daily day (record_daily_replay_pool_hash), by
 // `${challengeDate}:${engineVersion}:${group}`. A recorded hash never changes, so an entry does not
@@ -302,10 +306,10 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
     : null
   // The engine's day index owns rollover semantics (including the one-off early opening of the
   // first Duel day). Hand-rolling `now - 3h` here rejected early-window submissions as "future".
-  const currentChallengeDate = new Date(challengeDayIndex(Date.now()) * DAY_MS + ROLLOVER_MS).toISOString().slice(0, 10)
-  const todayUtcMs = Date.parse(`${currentChallengeDate}T00:00:00.000Z`)
-  const currentExtraChallengeDate = new Date(Date.now() - EXTRA_ROLLOVER_MS).toISOString().slice(0, 10)
-  const extraTodayUtcMs = Date.parse(`${currentExtraChallengeDate}T00:00:00.000Z`)
+  const sentDayIndex = challengeMs / DAY_MS
+  const currentDayIndex = isExtraSlot
+    ? Math.floor((Date.now() - EXTRA_ROLLOVER_MS) / DAY_MS)
+    : challengeDayIndex(Date.now())
   if (
     !challengeDate || !pool || !challengeKey || !VALID_POOLS.has(pool) || !dailyNumber || !league || !mode
     || (suppliedChallengeKey
@@ -313,10 +317,14 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
       && requestedChallengeKey !== `${mainChallengeKey}:x`)
     || !Number.isFinite(challengeMs) || new Date(challengeMs).toISOString().slice(0, 10) !== challengeDate
     || dailyNumber !== canonicalNumber
-    || (isExtraSlot
-      ? challengeMs !== extraTodayUtcMs
-      : challengeMs > todayUtcMs || challengeMs < todayUtcMs - (2 * DAY_MS))
+    || sentDayIndex > currentDayIndex || sentDayIndex < currentDayIndex - DAILY_RANKED_DAYS_BACK
   ) {
+    console.warn('[daily-challenge-submit] invalid-challenge', JSON.stringify({
+      // Client input: only a value with the shape of a key goes to the log.
+      challengeKey: challengeKey && CHALLENGE_KEY_SHAPE.test(challengeKey) ? challengeKey : null,
+      slot: isExtraSlot ? 'extra' : 'main',
+      currentDay: new Date(currentDayIndex * DAY_MS).toISOString().slice(0, 10),
+    }))
     throw new Error('invalid-challenge')
   }
   const validCompetition = (

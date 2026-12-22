@@ -678,6 +678,38 @@ describe('AuthProvider identity isolation', () => {
     await waitFor(() => expect(screen.getByTestId('store-state').textContent).toBe('true|apple|false'))
   })
 
+  it.each([
+    ['apple', { apple_original_transaction_id: 'tx-1' }],
+    ['google', { google_purchase_token: 'token-1' }],
+  ])('counts a paid %s subscription as active unless the store said that it does not renew', async (provider, purchase) => {
+    const maybeSingle = vi.fn(async (): Promise<{ data: Record<string, unknown>; error: null }> => ({ data: {}, error: null }))
+    mocks.getSupabase.mockResolvedValue({
+      auth: {
+        getSession: vi.fn(async () => ({ data: { session: session('store-member') } })),
+        onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
+      },
+      from: vi.fn(() => ({ select: () => ({ eq: () => ({ maybeSingle }) }) })),
+    })
+    function BillingProbe() {
+      const auth = useAuth()
+      return <span data-testid="store-billing">{String(auth.paid)}|{auth.provider ?? 'none'}|{String(auth.subscriptionActive)}</span>
+    }
+    const paid = { paid: true, paid_until: new Date(Date.now() + 20 * 86_400_000).toISOString(), ...purchase }
+    // A profile from before the column has no key, and a purchase that the store has not described yet has null.
+    const cases: Array<[column: Record<string, unknown>, active: boolean]> = [
+      [{}, true],
+      [{ native_subscription_renews: null }, true],
+      [{ native_subscription_renews: true }, true],
+      [{ native_subscription_renews: false }, false],
+    ]
+    for (const [column, active] of cases) {
+      maybeSingle.mockResolvedValue({ data: { ...paid, ...column }, error: null })
+      const view = render(<AuthProvider><BillingProbe /></AuthProvider>)
+      await waitFor(() => expect(screen.getByTestId('store-billing').textContent).toBe(`true|${provider}|${active}`))
+      view.unmount()
+    }
+  })
+
   it('tells the screens which Patrono period the App Store sold, and none for a store Member plan', async () => {
     const later = new Date(Date.now() + 20 * 86_400_000).toISOString()
     const storeProfile = {

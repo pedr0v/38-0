@@ -1304,7 +1304,7 @@ export function AccountModal({
 
   const statusNotice = notice ?? discordReturnNotice
   const statusLine = statusNotice
-    ? <p ref={statusLineRef} className="account-msg" tabIndex={-1} role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
+    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
     : null
   const legalLinks = (
     <p className="account-terms account-auth-terms">

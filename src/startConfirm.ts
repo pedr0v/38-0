@@ -27,7 +27,7 @@ export function progressReplacedByPractice(scope?: StorageScope): GameConfig | n
  * The ranked Daily whose draft in progress the start of `next` would replace. Null for a Career
  * game, which has slots of its own.
  */
-export function rankedDailyReplacedBy(next: Pick<GameConfig, 'careerId'>, scope?: StorageScope): GameConfig | null {
+function rankedDailyReplacedBy(next: Pick<GameConfig, 'careerId'>, scope?: StorageScope): GameConfig | null {
   if (next.careerId) return null
   const draft = loadDraftSnapshot(scope)
   return draft && isRankedDaily(draft.config) ? draft.config : null

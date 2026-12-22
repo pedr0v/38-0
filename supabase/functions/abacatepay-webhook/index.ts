@@ -10,6 +10,7 @@ import { abacatepayAttemptStatus } from '../_shared/billingAudit.ts'
 import { brAccessPeriodMs, brVisiblePeriodMs } from '../_shared/brPlans.ts'
 import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, resolveBillingUser, type AttemptRow } from '../_shared/membership.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const WEBHOOK_SECRET = Deno.env.get('ABACATEPAY_WEBHOOK_SECRET')
 const HMAC_KEY = Deno.env.get('ABACATEPAY_HMAC_KEY')
@@ -71,7 +72,7 @@ async function verifySignature(rawBody: string, signature: string | null, hmacKe
   return timingSafeEqual(expected, signature)
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('abacatepay-webhook', async (req) => {
   if (!WEBHOOK_SECRET) return new Response('missing webhook secret', { status: 500 })
   if (!HMAC_KEY) return new Response('missing webhook HMAC key', { status: 500 })
   if (!timingSafeEqual(new URL(req.url).searchParams.get('webhookSecret') ?? '', WEBHOOK_SECRET)) {
@@ -237,4 +238,4 @@ Deno.serve(async (req) => {
     return new Response(`db error: ${e}`, { status: 500 })
   }
   return new Response('ok', { status: 200 })
-})
+}))

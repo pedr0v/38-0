@@ -12,6 +12,7 @@ import {
   requiredEnv,
   timingSafeEqual,
 } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const CAMPAIGN = 'multiplayer-launch-v1'
 const FROM = '38-0 <naoresponda@38zero.com.br>'
@@ -31,7 +32,7 @@ function isMultiplayerBroadcastAuthorizedRequest(req: Request): boolean {
   return isCronAuthorizedRequest(req)
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('multiplayer-broadcast', async (req) => {
   if (!isMultiplayerBroadcastAuthorizedRequest(req)) {
     return json({ ok: false, error: 'unauthorized' }, 401)
   }
@@ -121,4 +122,4 @@ Deno.serve(async (req) => {
     console.error('[multiplayer-broadcast]', message)
     return json({ ok: false, error: message }, 502)
   }
-})
+}))

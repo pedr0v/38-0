@@ -10,6 +10,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient, safeCheckoutOrigin, brazilCheckoutMarket } from '../_shared/billing.ts'
 import { brPlanFromRequest, type BrCheckoutPlan } from '../_shared/brPlans.ts'
 import { recordBillingAttempt } from '../_shared/membership.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ABACATEPAY_KEY = Deno.env.get('ABACATEPAY_API_KEY')
 const ABACATEPAY_API = 'https://api.abacatepay.com/v2'
@@ -69,7 +70,7 @@ async function abacatePost(path: string, body: Row): Promise<{ data: Row; error?
   return { data: record(payload.data) }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('abacatepay-checkout', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -165,4 +166,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: String(e) }, 400)
   }
-})
+}))

@@ -27,8 +27,9 @@ import {
   type ScheduledPosthogEvent,
 } from '../_shared/posthogSync.ts'
 import { errorMessage } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('posthog-sync', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (!isCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
   if (!posthogEnabled()) return json({ ok: true, skipped: true, reason: 'posthog-disabled' })
@@ -99,4 +100,4 @@ Deno.serve(async (req) => {
   // A failed read is logged and retried by the next run; the cron never needs a 500 to recover.
   // `allowed` passed the opt-out check (sent unless dry); `skipped` did not.
   return json({ ok: true, dry, counts, allowed, skipped, errors })
-})
+}))

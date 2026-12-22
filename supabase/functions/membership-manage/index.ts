@@ -11,6 +11,7 @@ import {
   scheduleDowngrade,
   type MembershipRail,
 } from '../_shared/membershipManage.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -41,7 +42,7 @@ const CALLER_ERRORS: ReadonlySet<string> = new Set([
   'woovi-mandate-missing',
 ])
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('membership-manage', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
 
@@ -111,4 +112,4 @@ Deno.serve(async (req) => {
     console.error('[membership-manage] failed', message)
     return json({ error: 'membership-manage-failed' }, 502)
   }
-})
+}))

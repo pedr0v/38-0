@@ -5,8 +5,9 @@
 // Secrets needed: DISCORD_CLIENT_ID, DISCORD_STATE_SECRET.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { cors, edgeFunctionUrl, json, requiredEnv, signDiscordState } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('discord-link', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -31,4 +32,4 @@ Deno.serve(async (req) => {
     console.error('[discord-link]', message)
     return json({ error: message }, 400)
   }
-})
+}))

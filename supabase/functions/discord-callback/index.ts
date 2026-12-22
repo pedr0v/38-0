@@ -15,6 +15,7 @@ import {
   text,
   verifyDiscordState,
 } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 function callbackError(error: unknown): Response {
   const message = error instanceof Error ? error.message : String(error)
@@ -65,7 +66,7 @@ async function fetchDiscordUserId(accessToken: string): Promise<string> {
   return id
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('discord-callback', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   const url = new URL(req.url)
   const denied = url.searchParams.get('error')
@@ -108,4 +109,4 @@ Deno.serve(async (req) => {
   } catch (error) {
     return callbackError(error)
   }
-})
+}))

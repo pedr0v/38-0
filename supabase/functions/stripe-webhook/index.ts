@@ -33,6 +33,7 @@ import {
   stripeSubscriptionReplaced,
 } from '../_shared/stripeOffers.ts'
 import { errorName } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY')
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, { apiVersion: '2024-06-20' }) : null
@@ -275,7 +276,7 @@ async function recordStripeEvent(event: Stripe.Event) {
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('stripe-webhook', async (req) => {
   if (!stripe) return new Response('missing Stripe secret key', { status: 500 })
   if (!webhookSecret) return new Response('missing Stripe webhook secret', { status: 500 })
   const sig = req.headers.get('stripe-signature')
@@ -532,4 +533,4 @@ Deno.serve(async (req) => {
     return new Response('previous subscription not ended yet; resend', { status: 503 })
   }
   return new Response('ok', { status: 200 })
-})
+}))

@@ -15,6 +15,7 @@ import {
   requiredEnv,
   timingSafeEqual,
 } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const DRY_RUN_SAMPLE_LINK_COUNT = 3
 // A placeholder with the shape of a token, only to count the links a real one would reach.
@@ -36,7 +37,7 @@ function isEmailBroadcastAuthorizedRequest(req: Request): boolean {
   return isCronAuthorizedRequest(req)
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('email-broadcast', async (req) => {
   if (!isEmailBroadcastAuthorizedRequest(req)) {
     return json({ ok: false, error: 'unauthorized' }, 401)
   }
@@ -86,4 +87,4 @@ Deno.serve(async (req) => {
     console.error('[email-broadcast]', message)
     return json({ ok: false, error: message }, 502)
   }
-})
+}))

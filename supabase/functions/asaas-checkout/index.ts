@@ -64,6 +64,7 @@ import {
   settlePromoChargeForCard,
   type OpenPromoCharge,
 } from '../_shared/promoCharges.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
 const ASAAS_API = 'https://api.asaas.com/v3'
@@ -110,7 +111,7 @@ function promoInvoiceMode(): 'on' | 'strict' | 'off' {
   return mode === 'off' || mode === 'strict' ? mode : 'on'
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('asaas-checkout', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -542,4 +543,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: String(e) }, 400)
   }
-})
+}))

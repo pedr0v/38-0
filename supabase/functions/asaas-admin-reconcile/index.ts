@@ -8,6 +8,7 @@ import { recoverTrialCheckouts } from '../_shared/trialCheckoutRecovery.ts'
 import { sinceDay, trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
 import { asaasWebhookQueueReport } from '../_shared/asaasWebhookQueue.ts'
 import { timingSafeEqual } from '../_shared/webhookSecret.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 // One `railSteps`, `doubleCharge` or `trialCheckouts` call has this long for everything it asks of Asaas and Woovi,
 // so its answer leaves before the platform ends the request (150 s) and before
@@ -17,7 +18,7 @@ import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 const RAIL_STEPS_BUDGET_MS = 100_000
 
 // Maintenance requires the service role. The default operation only reads data.
-Deno.serve(async (req) => {
+Deno.serve(withSentry('asaas-admin-reconcile', async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
   const authorization = req.headers.get('Authorization') ?? ''
   const token = authorization.match(/^Bearer (\S+)$/)?.[1]
@@ -174,4 +175,4 @@ Deno.serve(async (req) => {
     console.error('[asaas-admin-reconcile] reconciliation failed', String(error))
     return Response.json({ error: String(error) }, { status: 500 })
   }
-})
+}))

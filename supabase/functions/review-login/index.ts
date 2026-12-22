@@ -6,6 +6,7 @@
 //   supabase functions deploy review-login
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { reviewCredentialMatches } from '../_shared/reviewLogin.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -15,7 +16,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('review-login', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') {
     console.warn('[review-login] rejected unsupported method')
@@ -59,4 +60,4 @@ Deno.serve(async (req) => {
     console.error('[review-login] unexpected failure', error instanceof Error ? error.message : String(error))
     return json({ error: 'review-login-unavailable' }, 503)
   }
-})
+}))

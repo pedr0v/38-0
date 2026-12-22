@@ -13,6 +13,7 @@ import {
   sleep,
   text,
 } from '../_shared/discord.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ROLE_CALL_DELAY_MS = 350
 const OUTBOX_BATCH_SIZE = 50
@@ -133,7 +134,7 @@ async function processRoleOutbox(admin: DiscordAdmin, deadlineMs: number): Promi
   return { processed, failed }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('discord-revalidate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     if (!isCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -181,4 +182,4 @@ Deno.serve(async (req) => {
     console.error('[discord-revalidate]', message)
     return json({ ok: false, error: message }, 500)
   }
-})
+}))

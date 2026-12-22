@@ -137,18 +137,26 @@ async function openApp(path: string, before: string) {
 }
 const press = async (name: string) => { fireEvent.click(await screen.findByRole('button', { name })) }
 const loadingScreen = () => document.querySelector('.draw-loading')
-/** The loading screen is up and the start only waits for its minimum time. */
+/** The minimum time of the loading screen in App. Its timers do not run here: each test ends them. */
+const MINIMUM_LOADING_MS = 1_250
+let minimumWaits: (() => void)[] = []
+/** The loading screen is up and the start, the `count`th of the test, only waits for its minimum time. */
 async function startHeld(count: number) {
   await waitFor(() => expect(starts.settled).toBe(count), { timeout: 10_000 })
+  expect(minimumWaits).toHaveLength(count)
   expect(loadingScreen()).toBeTruthy()
 }
+/** Ends the minimum time of the `count`th start and lets everything that waited for it run. */
+const endMinimumWait = (count: number) => act(async () => {
+  minimumWaits[count - 1]()
+  await new Promise((done) => setTimeout(done, 0))
+  await vi.dynamicImportSettled()
+})
 /** The strip over the draft names the game that opened. */
 async function openedGame() {
   await screen.findByTestId('draft-screen', {}, { timeout: 5_000 })
   return document.querySelector('.edition-strip')?.textContent
 }
-/** Longer than the minimum time of the loading screen (1,250 ms). */
-const outlastLoading = () => act(async () => { await new Promise((done) => setTimeout(done, 1_500)) })
 const browserBack = () => act(async () => {
   const gone = new Promise((done) => window.addEventListener('popstate', done, { once: true }))
   window.history.back()
@@ -167,11 +175,19 @@ beforeEach(() => {
   configs.home = ordinary
   gtag = vi.fn()
   ;(window as unknown as { gtag?: unknown }).gtag = gtag
+  minimumWaits = []
+  const realSetTimeout = globalThis.setTimeout
+  vi.stubGlobal('setTimeout', (callback: () => void, ms?: number, ...args: []) => {
+    if (ms !== MINIMUM_LOADING_MS) return realSetTimeout(callback, ms, ...args)
+    minimumWaits.push(callback)
+    return 0
+  })
 })
 
 afterEach(async () => {
   cleanup()
   await vi.dynamicImportSettled()
+  vi.unstubAllGlobals()
   native.enabled = false
   native.listeners.clear()
   delete (window as unknown as { gtag?: unknown }).gtag
@@ -195,7 +211,7 @@ it.each([
   expect(location.pathname).toBe(before)
   expect(loadingScreen()).toBeNull()
 
-  await outlastLoading()
+  await endMinimumWait(1)
   expect(location.pathname).toBe(before)
   expect(screen.queryByTestId('draft-screen')).toBeNull()
   expect(startEvents()).toEqual([])
@@ -219,7 +235,7 @@ it('does the same for the native Back', async () => {
   await waitFor(() => expect(location.pathname).toBe('/'))
   expect(loadingScreen()).toBeNull()
 
-  await outlastLoading()
+  await endMinimumWait(1)
   expect(location.pathname).toBe('/')
   expect(screen.queryByTestId('draft-screen')).toBeNull()
 }, 20_000)
@@ -232,7 +248,7 @@ it('keeps the used attempt and the draft of a ranked Daily, resumable from the H
   expect(await attemptsUsed()).toBe(1)
 
   await browserBack()
-  await outlastLoading()
+  await endMinimumWait(1)
   await act(async () => { window.history.forward() })
 
   // Another start, left the same way, does not take the offer away.
@@ -241,7 +257,7 @@ it('keeps the used attempt and the draft of a ranked Daily, resumable from the H
   await press('start from the Home')
   await startHeld(2)
   await browserBack()
-  await outlastLoading()
+  await endMinimumWait(2)
   await act(async () => { window.history.forward() })
 
   await press('continue Daily FC')
@@ -261,6 +277,11 @@ it('starts again right after a start that was left, and opens only the second ga
 
   await press('start from the archive')
   await startHeld(2)
+  await endMinimumWait(1)
+  expect(location.pathname).toBe('/arquivo')
+  expect(loadingScreen()).toBeTruthy()
+
+  await endMinimumWait(2)
   expect(await openedGame()).toContain('Replay FC')
   expect(location.pathname).toBe('/play')
   expect(loadingScreen()).toBeNull()
@@ -273,6 +294,7 @@ it('opens the game after the loading screen when nobody goes back', async () => 
   await startHeld(1)
   expect(screen.queryByTestId('draft-screen')).toBeNull()
 
+  await endMinimumWait(1)
   expect(await openedGame()).toContain('Ordinary FC')
   expect(location.pathname).toBe('/play')
   expect(loadingScreen()).toBeNull()

@@ -9018,6 +9018,8 @@ table.standings {
   padding: 3px 7px;
   font: 700 12px 'Courier Prime', monospace;
 }
+/* The counter stays yellow in the dark theme, where the ink turns pale. */
+:root[data-theme='dark'] .friends-section-head > span { color: #221c13; }
 .friends-list {
   display: grid;
   gap: 8px;

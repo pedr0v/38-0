@@ -8,7 +8,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, expect, it, vi } from 'vitest'
 import { remoteFlag } from '../src/remoteFlags'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
-import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminDashboardData } from '../src/admin'
+import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
 import { contrastRatio, createCssResolver, over } from './css-computed'
 
 vi.mock('../src/remoteFlags', { spy: true })
@@ -168,5 +168,51 @@ it.each(['light', 'dark'])('keeps the checkout warning and captions at 4.5:1 or 
     }
   } finally {
     flag.mockRestore()
+  }
+})
+
+function memberPanelData(): AdminDashboardData {
+  const data = checkoutHealthData()
+  const payment: AdminPayment = { provider: 'stripe', attemptKey: 'attempt-1', userId: 'member-1', status: 'approved', amount: 12,
+    currency: 'BRL', plan: 'monthly', paymentAt: '2026-09-10T12:00:00.000Z', paymentSequence: 1, method: 'card' }
+  const member: AdminMember = { id: 'member-1', email: 'member-1@example.com', createdAt: null, lastSignInAt: null,
+    memberStatus: 'active', paid: true, provider: 'stripe', renewsAt: null, paidUntil: '2026-10-10T12:00:00.000Z',
+    asaasCanceled: false, stripeCustomerId: null, asaasCustomerId: null, asaasSubscriptionId: null, asaasCheckoutId: null,
+    nativeStorePlatform: null, nativeProductId: null, appleOriginalTransactionId: null, googleOrderId: null, attempts: 1,
+    approvedPayments: 1, pendingAttempts: 0, failedAttempts: 0, latestAttemptAt: null, latestAttemptStatus: 'approved',
+    paymentHistory: [payment] }
+  data.activeMembers = [member]
+  data.members = [member]
+  data.analytics!.filteredMembers = [member]
+  data.analytics!.paymentsPerDay = [{ date: '2026-09-10', payments: 1, newMembers: 1, repeatPayments: 0, deletedAccounts: 0, revenueBrl: 12 }]
+  return data
+}
+
+it.each(['light', 'dark'])('keeps the small texts of the members panel at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: memberPanelData() })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  const plane = await screen.findByRole('region', { name: 'Analytics de membros' })
+  const probe = plane.appendChild(document.createElement('span'))
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    // SVG text is painted by `fill`, which the resolver does not read: resolve its value as a colour.
+    const ink = (text: Element) => {
+      const fill = css.winners(text).get('fill')
+      if (!fill) return css.textColor(text)
+      probe.style.color = fill.value
+      return createCssResolver(styles, { width }).textColor(probe)
+    }
+    for (const selector of ['.admin-analytics-stat small', '.admin-analytics-eyebrow', '.admin-analytics-version',
+      '.admin-chart-axis-label', '.admin-chart-empty', '.admin-members-table td > small', '.admin-payment-history li span']) {
+      const texts = [...plane.querySelectorAll(selector)]
+      expect(texts, selector).not.toHaveLength(0)
+      for (const text of texts) {
+        const box = text.closest('.admin-analytics-stat') ?? plane
+        const behind = over(css.background(box).color, css.background(plane).color)
+        expect(contrastRatio(ink(text), behind), `${selector} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
   }
 })

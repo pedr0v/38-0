@@ -361,6 +361,7 @@ function checkDoubleCharges(dbPort) {
   console.log('Checking the rails a lifetime purchase and a new card subscription replace against the database...')
   const test = runCommand('deno', [
     'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/doubleChargeBillingDb.ts',
+    'tests/deno/paymentInvariantsDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,

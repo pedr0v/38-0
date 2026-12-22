@@ -418,12 +418,13 @@ export function AccountModal({
   // should still recover a paid checkout. Asaas can take a few seconds to expose the paid charge, so
   // keep polling while this unpaid account panel is visible.
   const recoverPendingCheckout = useEffectEvent(() => {
-    if (appStoreBilling || !open || !auth.isRegistered || auth.paid || !auth.userId || !hasPendingAsaasCheckoutRecovery()) return
+    if (appStoreBilling || !open || !auth.isRegistered || auth.paid || !auth.userId) return
     let cancelled = false
     let tries = 0
     let retryTimer: ReturnType<typeof setTimeout> | null = null
     const poll = async () => {
-      if (cancelled) return
+      // The page can clear recovery while the drawer waits for its next retry.
+      if (cancelled || !hasPendingAsaasCheckoutRecovery()) return
       const r = await syncPendingAsaasCheckout()
       if (cancelled) return
       const paid = r.paid ? await auth.refreshProfile() : false

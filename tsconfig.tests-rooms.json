@@ -9,6 +9,7 @@
   },
   "include": [
     "tests/fixtures/mp-room-workerd/index.ts",
+    "tests/match-invariants.test.ts",
     "tests/mp-api-settlement.test.ts",
     "tests/mp-core-room-rounds.test.ts",
     "tests/mp-core-room-store.test.ts",

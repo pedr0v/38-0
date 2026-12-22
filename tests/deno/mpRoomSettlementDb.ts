@@ -141,6 +141,49 @@ function liveStateOf(room: RoomFixture, round: number, complete: boolean) {
   }
 }
 
+async function checkMatchHistory(sql: SqlClient, room: RoomFixture, a: SqlClient, b: SqlClient) {
+  const first = sink(a)
+  const second = sink(b)
+  const scores = [
+    { homeGoals: 1, awayGoals: 1 },
+    { homeGoals: 0, awayGoals: 0, penaltyHomeGoals: 4, penaltyAwayGoals: 5 },
+    { homeGoals: 2, awayGoals: 1 },
+  ]
+  const expected = new Map<number, (number | null)[]>()
+  const trace: string[] = []
+  async function check() {
+    const rows = await sql.unsafe(`select round_number,
+      case when user_a_id = $2 then user_a_goals else user_b_goals end as home,
+      case when user_a_id = $2 then user_b_goals else user_a_goals end as away,
+      array_position($3::text[]::uuid[], winner_user_id) as winner,
+      user_a_id = least($2::uuid, $4::uuid) and user_b_id = greatest($2::uuid, $4::uuid) as pair
+      from public.multiplayer_head_to_head_matches where room_id = $1 order by round_number`,
+    [room.roomId, room.users[0], `{${room.users.join(',')}}`, room.users[1]])
+    assertEquals(rows.map(row => [row.round_number, row.home, row.away, row.winner, row.pair]),
+      [...expected].sort(([left], [right]) => left - right).map(([round, result]) => [round, ...result, true]),
+      `match history ${trace.join(' -> ')}`)
+  }
+  for (const round of [2, 1, 3]) {
+    const envelope = roundEnvelope(room, 20 + round, round)
+    const live = envelope.effect.liveState
+    live.fixtures = [live.fixtures[0]]
+    const score = scores[round - 1]
+    Object.assign(live.fixtures[0], score)
+    const delta = score.homeGoals - score.awayGoals || (score.penaltyHomeGoals ?? 0) - (score.penaltyAwayGoals ?? 0)
+    expected.set(round, [score.homeGoals, score.awayGoals, delta === 0 ? null : delta > 0 ? 1 : 2])
+    const answers = await Promise.all([first.apply(envelope), second.apply({ ...envelope, attempt: 2 })])
+    trace.push(`round ${round} twice`)
+    for (const answer of answers) assertEquals(answer, { status: 'answered', ok: true })
+    assertEquals([first.logs.at(-1)?.written, second.logs.at(-1)?.written].sort(), [0, 1])
+    await check()
+    const late = roundEnvelope(room, 20 + round, round, 3)
+    late.effect.liveState.fixtures = [{ ...late.effect.liveState.fixtures[0], homeGoals: delta > 0 ? 0 : 6, awayGoals: delta > 0 ? 6 : 0 }]
+    trace.push(`conflicting round ${round}`)
+    assertEquals(await first.apply(late), { status: 'answered', ok: true })
+    await check()
+  }
+}
+
 function resultsEnvelope(room: RoomFixture, seq: number, attempt = 1, overrides: Record<string, unknown> = {}) {
   const id = `${room.roomId}:${seq}`
   return {
@@ -860,6 +903,7 @@ Deno.test({
             await client.unsafe(`set search_path = ''`)
             assertEquals((await client.unsafe('select current_user::text as role'))[0].role, 'mp_api_writer')
           }
+          await checkMatchHistory(sql, room.current, a, b)
           const left = sink(a)
           const right = sink(b)
           const answers = await Promise.all([left.apply(resultsEnvelope(room.current, 40)), right.apply(resultsEnvelope(room.current, 40))])

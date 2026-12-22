@@ -724,6 +724,49 @@ describe('the return from a trial checkout', () => {
     expect(localStorage.getItem(`38-0:trial-7d:refused:${USER}`)).toBe('billing-trial-payer-used')
   })
 
+  it('stops the open drawer retry when the page clears recovery after a current refusal', async () => {
+    vi.useFakeTimers({ now: Date.now(), toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    const profile = Promise.withResolvers<boolean>()
+    harness.clearRecovery.mockImplementation(() => { harness.pendingRecovery = false })
+    harness.sync.mockResolvedValue({ ok: true, paid: false, trial: { state: 'refused', reason: 'billing-trial-payer-used' } })
+    await renderApp(account({
+      paid: false, paidUntil: null, renewsAt: null, subscriptionActive: false, refreshProfile: () => profile.promise,
+    }), '/?paid=1')
+    // Hold the page response until the drawer has scheduled its own retry.
+    await act(async () => { await vi.dynamicImportSettled() })
+    expect(harness.sync).toHaveBeenCalledTimes(2)
+    expect(harness.pendingRecovery).toBe(true)
+    await act(async () => {
+      profile.resolve(false)
+      await vi.dynamicImportSettled()
+    })
+    const notice = screen.getByRole('dialog', { name: 'Teste grátis não disponível' })
+    expect(harness.pendingRecovery).toBe(false)
+    fireEvent.click(within(notice).getByRole('button', { name: 'Entendi' }))
+    await act(async () => { await vi.advanceTimersByTimeAsync(6_600) })
+    expect(screen.getByRole('dialog', { name: 'Sua conta' })).toBeTruthy()
+    expect(screen.queryByRole('dialog', { name: 'Teste grátis não disponível' })).toBeNull()
+    expect(harness.sync).toHaveBeenCalledTimes(2)
+    expect(harness.purchased).not.toHaveBeenCalled()
+  })
+
+  it('recovers a late payment in the drawer despite an older trial refusal', async () => {
+    vi.useFakeTimers({ now: Date.now(), toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+    localStorage.setItem(`38-0:trial-7d:refused:${USER}`, 'billing-trial-payer-used')
+    const refreshProfile = vi.fn(async () => true)
+    renderDrawer(account({ paid: false, paidUntil: null, renewsAt: null, subscriptionActive: false, refreshProfile }))
+    await act(async () => { await vi.advanceTimersByTimeAsync(2_000) })
+    expect(harness.sync).toHaveBeenCalledTimes(2)
+    expect(harness.clearRecovery).not.toHaveBeenCalled()
+    expect(refreshProfile).not.toHaveBeenCalled()
+    harness.sync.mockResolvedValue({ ok: true, paid: true })
+    await act(async () => { await vi.advanceTimersByTimeAsync(4_000) })
+    expect(harness.sync).toHaveBeenCalledTimes(3)
+    expect(refreshProfile).toHaveBeenCalledTimes(1)
+    expect(harness.clearRecovery).toHaveBeenCalledTimes(1)
+    expect(harness.purchased).toHaveBeenCalledTimes(1)
+  })
+
   it('keeps offering the trial after a refusal that says nothing of the payer for good', async () => {
     harness.sync.mockResolvedValue({ ok: true, paid: false, trial: { state: 'refused', reason: 'billing-trial-check-failed' } })
     await renderApp(account({ paid: false, paidUntil: null, renewsAt: null, subscriptionActive: false, refreshProfile: async () => false }), '/?paid=1')

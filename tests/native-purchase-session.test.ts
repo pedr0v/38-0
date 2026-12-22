@@ -123,7 +123,8 @@ describe('a store sync', () => {
   it('goes with the token of the session on screen', async () => {
     const billing = await appleBilling()
     await expect(billing.syncNativePurchases(A.id)).resolves.toEqual({ ok: true })
-    expect(synced).toEqual(['token-a'])
+    // Named in the request: the stored session can change between the check and the send.
+    expect(fake.invoke).toHaveBeenCalledExactlyOnceWith('native-store-sync', { body: {}, headers: { Authorization: 'Bearer token-a' } })
   })
 
   it('registers nothing for another stored account, and works once the session on screen is back', async () => {

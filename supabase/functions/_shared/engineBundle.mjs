@@ -13730,24 +13730,66 @@ function avalanche(seed) {
 	hash ^= hash >>> 15;
 	return hash >>> 0;
 }
-function dailyTraceSeedKey(trace) {
+function traceSeedKey(trace, draftOps) {
 	return JSON.stringify({
 		v: trace.v,
 		f: trace.f,
 		s: trace.s,
 		a: trace.a ?? 1,
 		...trace.u ? { u: trace.u } : {},
-		d: trace.d.filter((operation) => operation[0] !== "s")
+		d: draftOps
 	});
+}
+function opsWithFinalSlots(ops) {
+	const kept = [];
+	const signingAt = /* @__PURE__ */ new Map();
+	for (const operation of ops) {
+		if (operation[0] !== "s") {
+			if (operation[0] === "p") signingAt.set(operation[2], kept.length);
+			kept.push(operation);
+			continue;
+		}
+		const [, from, to] = operation;
+		const moved = signingAt.get(from);
+		const other = signingAt.get(to);
+		signingAt.delete(from);
+		signingAt.delete(to);
+		if (moved !== void 0) signingAt.set(to, moved);
+		if (other !== void 0) signingAt.set(from, other);
+	}
+	for (const [slot, index] of signingAt) {
+		const signing = kept[index];
+		if (signing[0] === "p") kept[index] = [
+			"p",
+			signing[1],
+			slot
+		];
+	}
+	return kept;
+}
+/**
+* What the seed of the matches reads of a trace. A move of a signed player (`['s', from, to]`) costs
+* nothing, so it must not buy another campaign: a player counts in the slot he ends the draft in,
+* whichever slot he was signed into. A trace without moves keeps its key byte for byte.
+*/
+function dailyTraceSeedKey(trace) {
+	return traceSeedKey(trace, opsWithFinalSlots(trace.d));
+}
+/**
+* The key of the builds up to 841decc0, which read the slot each player was signed into. Only the
+* verifier uses it. It can go once no such build is in use and no run started on one can still arrive.
+*/
+function dailyTraceEntrySlotSeedKey(trace) {
+	return traceSeedKey(trace, trace.d.filter((operation) => operation[0] !== "s"));
 }
 function newMatchRng() {
 	return mulberry32(randomSeed());
 }
-function dailyTraceMatchSeed(cfg, trace) {
-	return avalanche((cfg.seed ?? 0) ^ hashString(dailyTraceSeedKey(trace)) ^ 14336);
+function dailyMatchSeed(cfg, seedKey) {
+	return avalanche((cfg.seed ?? 0) ^ hashString(seedKey) ^ 14336);
 }
 function dailyLiveRng(cfg, trace) {
-	if (cfg.daily && trace && cfg.seed !== void 0) return mulberry32(dailyTraceMatchSeed(cfg, trace));
+	if (cfg.daily && trace && cfg.seed !== void 0) return mulberry32(dailyMatchSeed(cfg, dailyTraceSeedKey(trace)));
 	return newMatchRng();
 }
 function drawRngForConfig(cfg, currentRng) {
@@ -14044,7 +14086,7 @@ function sameReplayScore(row, score) {
 	if (row.isPerfect !== score.isPerfect) return "is_perfect";
 	return null;
 }
-function replayDailyChallengeScore(row, trace, pools, paidEntitled, authoritative) {
+function replayDailyChallengeScore(row, trace, pools, paidEntitled, authoritative, seedKey) {
 	const dayIndex = challengeDayFromNumber(row.daily_number);
 	const isExtraSlot = row.challenge_key === `${row.challenge_date}:${row.pool}:x`;
 	const expected = authoritative ?? (isExtraSlot ? dailyExtraChallengeFor(dayIndex) : dailyChallengeFor(row.pool, dayIndex));
@@ -14099,14 +14141,8 @@ function replayDailyChallengeScore(row, trace, pools, paidEntitled, authoritativ
 	if (!applied.ok) return applied;
 	if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED;
 	const xi = xiFromDraft(applied.draft);
-	const seasonBuild = buildSeasonFromConfig(cfg, buildUserTeam(cfg, xi), xi, drawRngForConfig(cfg), trace, pools);
-	const season = seasonBuild.season;
-	const matchRng = seasonBuild.liveRng;
-	if (!matchRng) return {
-		ok: false,
-		reason: "match-rng",
-		indeterminate: true
-	};
+	const { season } = buildSeasonFromConfig(cfg, buildUserTeam(cfg, xi), xi, drawRngForConfig(cfg), trace, pools);
+	const matchRng = mulberry32(dailyMatchSeed(cfg, seedKey));
 	let guard = 0;
 	while (!terminalSeason(season) && guard++ < 240) {
 		if (needsReplayWorldCupDraft(season)) {
@@ -14185,8 +14221,16 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 		status: "indeterminate",
 		reason: "membership-unconfirmed"
 	};
+	const seedKey = dailyTraceSeedKey(trace);
+	const verification = verifyWithSeedKey(row, trace, options, pools, seedKey);
+	const entrySlotSeedKey = dailyTraceEntrySlotSeedKey(trace);
+	if (verification.status === "match" || entrySlotSeedKey === seedKey) return verification;
+	const older = verifyWithSeedKey(row, trace, options, pools, entrySlotSeedKey);
+	return older.status === "mismatch" ? verification : older;
+}
+function verifyWithSeedKey(row, trace, options, pools, seedKey) {
 	try {
-		const replay = replayDailyChallengeScore(row, trace, pools, options.paidEntitled, options.authoritativeChallenge);
+		const replay = replayDailyChallengeScore(row, trace, pools, options.paidEntitled, options.authoritativeChallenge, seedKey);
 		if (!replay.ok) return replay.indeterminate ? {
 			status: "indeterminate",
 			reason: replay.reason
@@ -14217,7 +14261,7 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9";
+var ENGINE_FINGERPRINT = "ff5c66677e92f209d7a8940a27f17f6bdb7ac90c20f213e7bc9cca601e51a685";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -14240,7 +14284,8 @@ var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
 	"ac97336dd2d7c26d3725f537a84966e9dd477d35ba908511b81cd2e1d1cf96d5",
 	"339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20",
 	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077",
-	"6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd"
+	"6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd",
+	"841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9"
 ];
 function multiplayerRolloutFingerprintCompatible(fingerprint) {
 	return typeof fingerprint === "string" && MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS.some((candidate) => candidate === fingerprint);

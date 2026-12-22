@@ -7,4 +7,4 @@
 // Annotated `string` on purpose. Without it TypeScript narrows the value to a literal type, and
 // every comparison against it (including the bootstrap empty-value guard) becomes a TS2367
 // "no overlap" error — a build-time value must not masquerade as a compile-time constant.
-export const ENGINE_FINGERPRINT: string = '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9'
+export const ENGINE_FINGERPRINT: string = 'ff5c66677e92f209d7a8940a27f17f6bdb7ac90c20f213e7bc9cca601e51a685'

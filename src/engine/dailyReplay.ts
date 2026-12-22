@@ -376,31 +376,69 @@ function avalanche(seed: number): number {
   return hash >>> 0
 }
 
-export function dailyTraceSeedKey(trace: DailyChallengeTrace): string {
+function traceSeedKey(trace: DailyChallengeTrace, draftOps: readonly DailyTraceDraftOp[]): string {
   return JSON.stringify({
     v: trace.v,
     f: trace.f,
     s: trace.s,
     a: trace.a ?? 1,
     ...(trace.u ? { u: trace.u } : {}),
-    // The signings and the re-rolls, as always. A move of a signed player (`['s', from, to]`) is
-    // left out: it costs nothing and can be undone, so if it fed the seed of the matches the same
-    // eleven would have as many campaigns as there are ways to shuffle it. A trace without moves
-    // keeps its key byte for byte.
-    d: trace.d.filter((operation) => operation[0] !== 's'),
+    d: draftOps,
   })
+}
+
+// The signings and the re-rolls in their order, each signing with the slot its player ends the draft in.
+function opsWithFinalSlots(ops: readonly DailyTraceDraftOp[]): DailyTraceDraftOp[] {
+  const kept: DailyTraceDraftOp[] = []
+  const signingAt = new Map<number, number>()
+  for (const operation of ops) {
+    if (operation[0] !== 's') {
+      if (operation[0] === 'p') signingAt.set(operation[2], kept.length)
+      kept.push(operation)
+      continue
+    }
+    const [, from, to] = operation
+    const moved = signingAt.get(from)
+    const other = signingAt.get(to)
+    signingAt.delete(from)
+    signingAt.delete(to)
+    if (moved !== undefined) signingAt.set(to, moved)
+    if (other !== undefined) signingAt.set(from, other)
+  }
+  for (const [slot, index] of signingAt) {
+    const signing = kept[index]
+    if (signing[0] === 'p') kept[index] = ['p', signing[1], slot]
+  }
+  return kept
+}
+
+/**
+ * What the seed of the matches reads of a trace. A move of a signed player (`['s', from, to]`) costs
+ * nothing, so it must not buy another campaign: a player counts in the slot he ends the draft in,
+ * whichever slot he was signed into. A trace without moves keeps its key byte for byte.
+ */
+export function dailyTraceSeedKey(trace: DailyChallengeTrace): string {
+  return traceSeedKey(trace, opsWithFinalSlots(trace.d))
+}
+
+/**
+ * The key of the builds up to 841decc0, which read the slot each player was signed into. Only the
+ * verifier uses it. It can go once no such build is in use and no run started on one can still arrive.
+ */
+export function dailyTraceEntrySlotSeedKey(trace: DailyChallengeTrace): string {
+  return traceSeedKey(trace, trace.d.filter((operation) => operation[0] !== 's'))
 }
 
 export function newMatchRng(): Rng {
   return mulberry32(randomSeed())
 }
 
-function dailyTraceMatchSeed(cfg: ReplayGameConfig, trace: DailyChallengeTrace): number {
-  return avalanche((cfg.seed ?? 0) ^ hashString(dailyTraceSeedKey(trace)) ^ 0x3800)
+function dailyMatchSeed(cfg: ReplayGameConfig, seedKey: string): number {
+  return avalanche((cfg.seed ?? 0) ^ hashString(seedKey) ^ 0x3800)
 }
 
 function dailyLiveRng(cfg: ReplayGameConfig, trace?: DailyChallengeTrace | null): Rng {
-  if (cfg.daily && trace && cfg.seed !== undefined) return mulberry32(dailyTraceMatchSeed(cfg, trace))
+  if (cfg.daily && trace && cfg.seed !== undefined) return mulberry32(dailyMatchSeed(cfg, dailyTraceSeedKey(trace)))
   return newMatchRng()
 }
 
@@ -761,7 +799,8 @@ function replayDailyChallengeScore(
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
   paidEntitled: boolean,
-  authoritative?: AuthoritativeDailyChallenge | null,
+  authoritative: AuthoritativeDailyChallenge | null | undefined,
+  seedKey: string,
 ): { ok: true; score: DailyReplayScore } | { ok: false; reason: string; indeterminate?: boolean } {
   const dayIndex = challengeDayFromNumber(row.daily_number)
   const isExtraSlot = row.challenge_key === `${row.challenge_date}:${row.pool}:x`
@@ -830,7 +869,7 @@ function replayDailyChallengeScore(
   if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
   const xi = xiFromDraft(applied.draft)
   const team = buildUserTeam(cfg, xi)
-  const seasonBuild = buildSeasonFromConfig(
+  const { season } = buildSeasonFromConfig(
     cfg,
     team,
     xi,
@@ -838,9 +877,7 @@ function replayDailyChallengeScore(
     trace,
     pools,
   )
-  const season = seasonBuild.season
-  const matchRng = seasonBuild.liveRng
-  if (!matchRng) return { ok: false, reason: 'match-rng', indeterminate: true }
+  const matchRng = mulberry32(dailyMatchSeed(cfg, seedKey))
 
   let guard = 0
   while (!terminalSeason(season) && guard++ < 240) {
@@ -903,6 +940,24 @@ export async function verifyDailyChallengeReplay(
     return { status: 'indeterminate', reason: 'membership-unconfirmed' }
   }
 
+  const seedKey = dailyTraceSeedKey(trace)
+  const verification = verifyWithSeedKey(row, trace, options, pools, seedKey)
+  const entrySlotSeedKey = dailyTraceEntrySlotSeedKey(trace)
+  if (verification.status === 'match' || entrySlotSeedKey === seedKey) return verification
+  // A run with moves may have been played on the entry-slot seed: by an older build, or by this one
+  // on a campaign it resumed from an older build's save, which no declared fingerprint tells. It is
+  // refused only when both seeds contradict its score.
+  const older = verifyWithSeedKey(row, trace, options, pools, entrySlotSeedKey)
+  return older.status === 'mismatch' ? verification : older
+}
+
+function verifyWithSeedKey(
+  row: DailyReplayScoreRow,
+  trace: DailyChallengeTrace,
+  options: { paidEntitled: boolean; authoritativeChallenge?: AuthoritativeDailyChallenge | null },
+  pools: ReplayPoolSource,
+  seedKey: string,
+): DailyReplayVerification {
   try {
     const replay = replayDailyChallengeScore(
       row,
@@ -910,6 +965,7 @@ export async function verifyDailyChallengeReplay(
       pools,
       options.paidEntitled,
       options.authoritativeChallenge,
+      seedKey,
     )
     if (!replay.ok) {
       return replay.indeterminate

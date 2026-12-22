@@ -29,7 +29,7 @@ import { DAILY_ENGINE_SWITCH_WINDOW_DAYS } from '../supabase/functions/_shared/d
 import { DAILY_PUBLISHED_VALUE_WINDOW_DAYS } from '../supabase/functions/_shared/dailyPublishedValues'
 import { AGENDA_SKEW_NOTE, ENGINE_FINGERPRINT_NOTE } from '../supabase/functions/_shared/leaderboardVerifyPlan'
 import { replayPoolContentHash } from '../supabase/functions/_shared/replayPoolHash'
-import { playDaily, replayPoolObjectFor, replayPoolsFor, replayedScoreOf, type DailyRunRow } from './dailyRun'
+import { entrySlotScoreOf, playDaily, replayPoolObjectFor, replayPoolsFor, replayedScoreOf, type DailyRunRow } from './dailyRun'
 
 const root = process.cwd()
 const harness = join(root, 'tests/deno/daily-challenge-submit-harness.ts')
@@ -363,8 +363,10 @@ const before = (ms: number) => new Date(Date.parse(NOON) - ms).toISOString()
 // Values no server ever published, and values a server did.
 const INVENTED = 'd'.repeat(64)
 const BUNDLE_BEFORE = 'b'.repeat(64)
-// The build of main at db15858, which plays the Daily as this bundle does.
+// The build of main at db15858, whose runs this bundle replays.
 const COMPATIBLE = '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd'
+// The build of main at 256ba2f, whose runs this bundle replays too.
+const COMPATIBLE_256BA2F = '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9'
 const ETAG_NOW = 'e'.repeat(64)
 const ETAG_BEFORE = 'f'.repeat(64)
 
@@ -483,7 +485,7 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the engine fingerprint 
 
   it('replays a run of a compatible build, whatever the history says of its fingerprint', () => {
     expect(COMPATIBLE).not.toBe(ENGINE_FINGERPRINT)
-    expect([COMPATIBLE, INVENTED, ENGINE_FINGERPRINT, undefined].map(dailyCompatibleFingerprint)).toEqual([true, false, false, false])
+    expect([COMPATIBLE, COMPATIBLE_256BA2F, INVENTED, ENGINE_FINGERPRINT, undefined].map(dailyCompatibleFingerprint)).toEqual([true, true, false, false, false])
     // Replaced a minute ago (another fingerprint would skip the replay), never on record, no history.
     const cases: [Row[], Partial<Scenario>][] = [
       [[{ fingerprint: COMPATIBLE, replaced_at: before(MINUTE_MS) }], {}],
@@ -496,6 +498,45 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the engine fingerprint 
       expect(honest.body).not.toHaveProperty('verifyNote')
       expect([forgedScore.status, forgedScore.body.error]).toEqual([422, 'replay-mismatch'])
       expect(logged(forgedScore, 'replay-mismatch')).toMatchObject({ unaccepted: {} })
+    }
+  }, 120_000)
+
+  it('verifies a run with moves played on the entry-slot seed, on the day and from the offline queue', async () => {
+    // A run whose two campaigns differ, so that only the entry-slot replay can verify the older one.
+    let older: { run: Run; score: DailyReplayScore } | undefined
+    for (let moveSeed = 1; moveSeed <= 20 && !older; moveSeed++) {
+      const run = await playedRun(DAY, ENGINE_VERSION, moveSeed)
+      const pool = await loadPool(run.challenge.league, run.challenge.mode === 'season' ? false : isCupMode(run.challenge.mode), ENGINE_VERSION)
+      const score = await entrySlotScoreOf(run.challenge, playDaily(run.challenge, pool, ENGINE_VERSION, moveSeed), ENGINE_VERSION)
+      if (JSON.stringify(score) !== JSON.stringify(run.score)) older = { run, score }
+    }
+    if (!older) throw new Error('no seed in 1..20 gives a run whose two campaigns differ')
+    const { run: moved, score } = older
+    const undeclared = body(moved, ENGINE_VERSION, score)
+    delete undeclared.engineFingerprint
+    const requests = () => [
+      { ...body(moved, ENGINE_VERSION, score), engineFingerprint: COMPATIBLE },
+      { ...body(moved, ENGINE_VERSION, score), engineFingerprint: COMPATIBLE_256BA2F },
+      // Resumed on this build from an older build's save: it declares this build's fingerprint.
+      body(moved, ENGINE_VERSION, score),
+      // Queued before the client declared a fingerprint.
+      undeclared,
+      // Played on this build.
+      body(moved, ENGINE_VERSION),
+    ]
+    for (const now of [NOON, noonOf(dayAfter(DAY, DAILY_RANKED_DAYS_BACK))]) {
+      const steps = submit(requests(), [], { now, storage: { [moved.object]: moved.file }, rpc: moved.recorded })
+      for (const [index, step] of steps.entries()) {
+        expect(step.body, `${now} ${index} ${JSON.stringify(step.body)}`).toMatchObject({ ok: true, verified: true })
+        expect(committed(step)).toMatchObject({ p_verified: true, p_points: index === 4 ? moved.score.points : score.points })
+      }
+    }
+    const impossible = { ...score, points: 999 }
+    for (const step of submit([
+      { ...body(moved, ENGINE_VERSION, impossible), engineFingerprint: COMPATIBLE }, body(moved, ENGINE_VERSION, impossible),
+    ], [], { storage: { [moved.object]: moved.file }, rpc: moved.recorded })) {
+      expect(step.status, JSON.stringify(step.body)).toBe(422)
+      expect(committed(step)).toBeUndefined()
     }
   }, 120_000)
 

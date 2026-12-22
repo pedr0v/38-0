@@ -6,6 +6,7 @@
 // takes the place of that Daily.
 // The Home offers the draft that is saved when it opens, also after Back from a Daily already open.
 // Only a ranked Daily goes before a season in progress: a replay waits until that season is over.
+// A start that would take the place of the saved draft of a ranked Daily asks first.
 import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -279,6 +280,7 @@ beforeEach(() => {
 afterEach(async () => {
   cleanup()
   await vi.dynamicImportSettled()
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
   native.enabled = false
   native.listeners.clear()
@@ -340,9 +342,10 @@ it('keeps the used attempt and the draft of a ranked Daily, resumable from the H
   await endMinimumWait(1)
   await act(async () => { window.history.forward() })
 
-  // Another start, left the same way, does not take the offer away.
+  // Another start, left the same way after a yes to the question, does not take the offer away.
   await screen.findByRole('button', { name: 'continue Daily FC' })
   configs.home = ordinary
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
   await press('start from the Home')
   await startHeld(2)
   await browserBack()
@@ -650,4 +653,87 @@ it('stops offering the ranked Daily when a Career draft took its place', async (
   expect(await savedDraftTeam()).toBe('Career FC')
   await browserBack()
   expect(await homeOffer()).toBeNull()
+}, 20_000)
+
+/** The other ranked Daily of the day: the extra challenge, with an attempt of its own. */
+async function extraDaily(): Promise<GameConfig> {
+  const { challengeNumber, dailyExtraChallengeFor, extraChallengeDayIndex } = await import('../src/engine/daily')
+  const extra = dailyExtraChallengeFor(extraChallengeDayIndex(Date.now()))!
+  return {
+    ...ordinary, teamName: 'Extra FC', league: extra.league, mode: extra.mode, formationId: extra.formationId,
+    style: extra.style, stars: extra.stars, seed: extra.seed, daily: challengeNumber(extra.dayIndex), dailyAttempt: 1, dailySlot: 'x',
+  }
+}
+const friendChallenge: GameConfig = { ...ordinary, teamName: 'Challenge FC', seed: 42, challenge: true }
+const managerGame: GameConfig = { ...ordinary, teamName: 'Manager FC', manager: true }
+
+const STARTS_OVER_THE_DAILY = [
+  ['an ordinary game', 'Ordinary FC', async () => ordinary],
+  ['a manager game', 'Manager FC', async () => managerGame],
+  ['a friend challenge', 'Challenge FC', async () => friendChallenge],
+  ['the extra ranked Daily', 'Extra FC', extraDaily],
+  ['a second attempt at the same Daily', 'Second FC', async () => ({ ...await rankedDaily(), teamName: 'Second FC', dailyAttempt: 2 })],
+  ['a practice run', 'Practice FC', async () => practice],
+] as const
+
+it.each(STARTS_OVER_THE_DAILY)('keeps the pending ranked Daily when the person says no to %s', async (_what, _team, configure) => {
+  await openRankedDaily()
+  await browserBack()
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  const { loadDraftSnapshot } = await import('../src/persistence')
+  const before = loadDraftSnapshot(USER)
+  configs.home = await configure()
+  await press('start from the Home')
+  await waitFor(() => expect(asked).toHaveBeenCalledTimes(1))
+  await act(async () => { await vi.dynamicImportSettled() })
+
+  expect(asked.mock.calls[0][0]).toMatch(/Daily FC.*attempt.*already used/)
+  expect(starts.settled).toBe(1)
+  expect(loadingScreen()).toBeNull()
+  expect(location.pathname).toBe('/')
+  expect(loadDraftSnapshot(USER)).toEqual(before)
+  expect(await attemptsUsed()).toBe(1)
+  await press('continue Daily FC')
+  expect(await openedGame()).toContain('Daily FC')
+}, 20_000)
+
+it.each(STARTS_OVER_THE_DAILY)('starts %s over the pending ranked Daily after a yes', async (_what, team, configure) => {
+  await openRankedDaily()
+  await browserBack()
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(true)
+  configs.home = await configure()
+  await press('start from the Home')
+  await startHeld(2)
+  expect(asked).toHaveBeenCalledTimes(1)
+  await endMinimumWait(2)
+  await waitFor(() => expect(location.pathname).toBe('/play'))
+  await waitFor(async () => expect(await savedDraftTeam()).toBe(team))
+}, 20_000)
+
+it.each([
+  ['nothing is saved', async () => {}],
+  ['a season is in progress', () => savedSeason('league')],
+  ['an ordinary draft is saved', async () => {
+    const [{ saveDraftSnapshot }, { startDraftFlow }] = await Promise.all([import('../src/persistence'), import('../src/gameFlow')])
+    const saved = { ...ordinary, teamName: 'Older FC' }
+    const { draft } = await startDraftFlow(saved, true, null, USER)
+    expect(saveDraftSnapshot({ config: saved, draft, rosterDraft: null }, USER)).toBe(true)
+    starts.settled = 0
+  }],
+])('asks nothing before an ordinary game, a friend challenge or a ranked Daily when %s', async (_what, prepare) => {
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+  await prepare()
+  await openApp('/arquivo', '/')
+  await browserBack()
+  const before = await savedDraftTeam()
+  let count = 0
+  for (const config of [ordinary, friendChallenge, await rankedDaily()]) {
+    configs.home = config
+    await press('start from the Home')
+    await startHeld(count += 1)
+    await traverse('forward')
+    await browserBack()
+    if (config.daily === undefined) expect(await savedDraftTeam()).toBe(before)
+  }
+  expect(asked).not.toHaveBeenCalled()
 }, 20_000)

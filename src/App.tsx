@@ -120,7 +120,7 @@ import type { BenefitsOfferFocus } from './screens/Benefits'
 import { acquireSingleFlight } from './startGate'
 import { PATRON_FREE_DRAFT_SURFACE } from './patronOffer'
 import { countsForRecords, practiceConfig, practiceStartAllowed } from './practiceRun'
-import { confirmPracticeStart } from './practiceStart'
+import { confirmGameStart } from './startConfirm'
 import { activeStorageUser, storageOwnerReadyForRender } from './storageScope'
 import {
   isValidUserKey,
@@ -1757,10 +1757,6 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         openBenefitsScreen(PATRON_FREE_DRAFT_SURFACE)
         return
       }
-      // A practice run takes the save and the draft in progress of a campaign: when one of them
-      // counts, the player is asked first, and "no" starts nothing.
-      if (practice && !(await confirmPracticeStart(owner))) return
-      if (!ownerStillCurrent()) return
       const access = cfg.daily !== undefined
         // A rematch is the Patrono's invitation: the friend plays it free, whatever the competition.
         ? dailyChallengeAccess(cfg.league, cfg.mode, paidAtStart || rematchStart, now)
@@ -1803,6 +1799,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           return
         }
       }
+      // The new game takes the slot of the draft in progress. When that drops a ranked Daily or, for a
+      // practice run, a campaign that counts, the player is asked first, and "no" starts nothing.
+      if (!(await confirmGameStart(cfg, owner))) return
+      if (!ownerStillCurrent()) return
       void nativeImpact(ImpactStyle.Light)
       setDrawLoading({ league: cfg.league, mode: cfg.mode })
       const minimumLoading = delay(1250)

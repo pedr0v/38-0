@@ -32,18 +32,21 @@ import { createDailyChallengeTrace } from '../src/dailyLeaderboard'
 import { getPool, loadPool } from '../src/data/squads'
 import type { Squad } from '../src/data/types'
 import { draftFromLabel } from '../src/draftUi'
+import { challengeDayIndex, challengeNumber, dailyChallengeFor } from '../src/engine/daily'
 import { isDraftDone, type DraftState } from '../src/engine/draft'
 import { ENGINE_VERSION } from '../src/engine/engineVersion'
 import { FORMATIONS } from '../src/engine/formations'
 import { freeDraftCandidates, placeFreeDraftPlayer, startFreeDraft } from '../src/engine/freeDraft'
+import { competitionName } from '../src/engine/sim'
+import { startDraftFlow } from '../src/gameFlow'
 import { setLang } from '../src/i18n'
 import { PATRON_FREE_DRAFT_SURFACE, isPatronCallSurface } from '../src/patronOffer'
-import { clearDraftSnapshot, loadDraftSnapshot, loadGame, saveDraftSnapshot, saveGame, saveSummary, type SaveData } from '../src/persistence'
+import { clearDraftSnapshot, clearSave, loadDraftSnapshot, loadGame, saveDraftSnapshot, saveGame, saveSummary, type SaveData } from '../src/persistence'
 import { practiceCompetitions } from '../src/practiceCompetitions'
 import {
   countsForRecords, freeDraftName, freeDraftPitch, practiceConfig, practiceEventFlag, practiceRunNotice, practiceStartAllowed,
 } from '../src/practiceRun'
-import { confirmPracticeStart, progressReplacedByPractice } from '../src/practiceStart'
+import { confirmGameStart, progressReplacedByPractice } from '../src/startConfirm'
 import { FREE_DRAFT_PAGE, FreeDraft } from '../src/screens/FreeDraft'
 import { Home, type GameConfig } from '../src/screens/Home'
 import { runSeason, POOLS } from './harness'
@@ -563,7 +566,7 @@ describe('the picker of the XI', () => {
   })
 })
 
-// A practice run is kept in the save and in the draft slot of any campaign (src/practiceStart.ts).
+// A practice run is kept in the save and in the draft slot of any campaign (src/startConfirm.ts).
 describe('the question before a practice run takes the place of a campaign', () => {
   const counting = (teamName: string): GameConfig => {
     const config: GameConfig = { ...practiceConfig({ ...TICKET, teamName }), seed: 42, engineVersion: ENGINE_VERSION }
@@ -603,9 +606,9 @@ describe('the question before a practice run takes the place of a campaign', () 
     const asked = vi.fn(async () => false)
     const release = setConfirmHost(asked)
     try {
-      expect(confirmPracticeStart('u-patron')).toBe(true)
+      expect(confirmGameStart(practice(), 'u-patron')).toBe(true)
       keepSave(practice())
-      expect(confirmPracticeStart('u-patron')).toBe(true)
+      expect(confirmGameStart(practice(), 'u-patron')).toBe(true)
       expect(asked).not.toHaveBeenCalled()
     } finally {
       release()
@@ -618,7 +621,7 @@ describe('the question before a practice run takes the place of a campaign', () 
     for (const yes of [false, true]) {
       const release = setConfirmHost(async (request) => { asked.push(request); return yes })
       try {
-        const answer = confirmPracticeStart('u-patron')
+        const answer = confirmGameStart(practice(), 'u-patron')
         expect(answer).toBeInstanceOf(Promise)
         expect(await answer).toBe(yes)
       } finally {
@@ -636,5 +639,66 @@ describe('the question before a practice run takes the place of a campaign', () 
     })
     // Asking changes nothing in the slots.
     expect(loadGame('u-patron')?.config.teamName).toBe('Real FC')
+  })
+
+  /** The draft of today's Daily, saved as its start saves it. */
+  async function keepDailyDraft(teamName: string, replay: Pick<GameConfig, 'dailyReplay'> = {}): Promise<GameConfig> {
+    const today = dailyChallengeFor('br', challengeDayIndex(Date.now()))
+    const config: GameConfig = {
+      league: today.league, mode: today.mode, formationId: today.formationId, style: today.style, teamName, encyclopedia: false,
+      manager: false, stars: today.stars, seed: today.seed, daily: challengeNumber(today.dayIndex), dailyAttempt: 1, ...replay,
+    }
+    const trace = createDailyChallengeTrace({ formationId: config.formationId, style: config.style, attempt: 1, encyclopedia: false })
+    await startDraftFlow(config, true, trace, 'u-patron')
+    expect(loadDraftSnapshot('u-patron')?.config).toMatchObject({ teamName, daily: config.daily })
+    return config
+  }
+
+  it('says in the three languages that the attempt of a ranked Daily is already used', async () => {
+    const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const daily = await keepDailyDraft('Desafio FC')
+    const said = (next: GameConfig, lang: 'pt' | 'en' | 'es') => {
+      setLang(lang)
+      expect(confirmGameStart(next, 'u-patron')).toBe(false)
+      return asked.mock.lastCall![0]
+    }
+    try {
+      for (const [lang, used] of [['pt', 'já foi usada'], ['en', 'is already used'], ['es', 'ya se usó']] as const) {
+        const over = said(counting('Outro FC'), lang)
+        expect(over).toContain(`Desafio FC · ${competitionName(daily.league, daily.mode)}`)
+        expect(over).toContain(used)
+        expect(said(practice(), lang)).toContain(used)
+        // A campaign in the save hides nothing of the Daily behind it.
+        keepSave(counting('Real FC'))
+        expect(said(practice(), lang)).toMatch(new RegExp(`Real FC.*${used}`))
+        clearSave('u-patron')
+      }
+    } finally {
+      asked.mockRestore()
+      setLang('pt')
+    }
+  })
+
+  it('asks before an ordinary game only for the draft of a ranked Daily, and never before a Career game', async () => {
+    const asked = vi.fn(async () => false)
+    const release = setConfirmHost(asked)
+    const next = counting('Outro FC')
+    try {
+      keepSave(counting('Real FC'))
+      for (const kept of [counting('Sorteio FC'), practice()]) {
+        keepDraft(kept)
+        expect(confirmGameStart(next, 'u-patron')).toBe(true)
+      }
+      await keepDailyDraft('Arquivo FC', { dailyReplay: 'archive' })
+      expect(confirmGameStart(next, 'u-patron')).toBe(true)
+      await keepDailyDraft('Desafio FC')
+      expect(confirmGameStart({ ...next, careerId: 'career-1' }, 'u-patron')).toBe(true)
+      expect(confirmGameStart(next, 'u-other')).toBe(true)
+      expect(asked).not.toHaveBeenCalled()
+      expect(confirmGameStart(next, 'u-patron')).toBeInstanceOf(Promise)
+      expect(asked).toHaveBeenCalledTimes(1)
+    } finally {
+      release()
+    }
   })
 })

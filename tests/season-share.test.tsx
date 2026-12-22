@@ -45,7 +45,7 @@ import type { Squad } from '../src/data/types'
 import type { HeadlineCard } from '../src/share'
 import type { GameConfig } from '../src/screens/Home'
 import { HEADLINE_CARD_PROFILE_WAIT_MS } from '../src/useHeadlineCardOnDemand'
-import { buildUser, draftXI, fieldFor, POOLS, runSeason } from './harness'
+import { buildUser, draftXI, fieldFor, playLeaguePhaseRound, POOLS, runSeason, startSeason } from './harness'
 import { recordHeadlineCardCanvas } from './headline-card-canvas'
 
 const SEED = 731
@@ -401,11 +401,66 @@ describe('when the short link is asked for', () => {
   const aimAtShare = () =>
     fireEvent.pointerEnter(document.querySelector('.final-actions .share-primary')!, { pointerType: 'mouse' })
 
+  // One mounted screen that goes from one state, campaign or account to the next.
+  function screen(first: SeasonState, rng: Rng, over: Partial<GameConfig> = {}, account?: AuthValue) {
+    const tree = (season: SeasonState, config: GameConfig, auth?: AuthValue) => {
+      const paper = createElement(Season, {
+        season, config, picks: [] as PickedPlayer[], teamName: config.teamName, encyclopedia: false, rng,
+        onChange: noop, onHome: noop, onRematch: noop,
+      })
+      return auth ? createElement(AuthCtx.Provider, { value: auth }, paper) : paper
+    }
+    const view = render(tree(first, paperConfig(first, over), account))
+    return {
+      view,
+      show: (season: SeasonState, next: Partial<GameConfig> = {}, auth?: AuthValue) =>
+        view.rerender(tree(season, paperConfig(season, next), auth)),
+    }
+  }
+
   // Campaigns of this device that asked for their link `ago` milliseconds back.
   function askedBefore(count: number, ago = 60_000) {
     localStorage.setItem(REQUESTS_KEY, JSON.stringify(
       Array.from({ length: count }, (_, n) => ({ token: `campaign-${n}`, at: Date.now() - ago }))))
   }
+
+  it.each(['league', 'playoffs'] as const)('asks for none before the campaign ends (%s), and for one when it does', async (phase) => {
+    const { s: season, rng } = startSeason('champions', 'champions', POOLS.champions(), SEED, 0)!
+    for (let round = 0; season.phase === 'league' && (phase === 'playoffs' || round < 3); round++) playLeaguePhaseRound(season, rng)
+    expect(season.phase).toBe(phase)
+    const { view, show } = screen(season, rng)
+    await settle()
+    expect(view.container.querySelector('.final-actions')).toBeNull()
+    expect(asked()).toBe(0)
+    expect(localStorage.getItem(REQUESTS_KEY)).toBeNull()
+
+    show({ ...season, phase: 'eliminated' })
+    await settle()
+    expect(asked()).toBe(1)
+  })
+
+  it('never shares the link of one campaign from another shown on the same screen', async () => {
+    const { season, rng } = finishedSeason('title')
+    const { view, show } = screen(season, rng)
+    const share = () => act(async () => { fireEvent.click(view.container.querySelector('.final-actions .share-primary')!) })
+    await settle()
+    await share()
+    expect(writeText.mock.lastCall![0]).toMatch(LINK_LINE)
+
+    // The next campaign has no link yet: the long one goes out, and the card prints none.
+    const answer = heldLink()
+    show(finishedSeason('out').season, { seed: SEED + 1 })
+    await settle()
+    expect(asked()).toBe(2)
+    await share()
+    expect(writeText.mock.lastCall![0]).toMatch(LONG_LINK_LINE)
+    expect(shareHarness.buildHeadlineCard.mock.lastCall![0].linkId).toBeUndefined()
+
+    await answer({ id: 'n3xt0ne', url: 'https://38zero.com.br/d/n3xt0ne' })
+    await share()
+    expect(writeText.mock.lastCall![0]).toMatch(/\/d\/n3xt0ne$/)
+    await settle()
+  })
 
   describe('while the device asked for few links', () => {
     it.each(['perfect', 'title', 'out'] as const)('asks when the campaign ends, and the first tap shares the short link in the text and the image (%s)', async (result) => {
@@ -550,6 +605,47 @@ describe('when the short link is asked for', () => {
         await settle()
         view.unmount()
       }
+    })
+
+    // "Salvar manchete" is off while a tap waits for the profile of the account. That tap asked for the
+    // link of its challenge; another team name makes another challenge, which nobody went to share yet.
+    it.each([
+      ['the mouse', (button: HTMLElement) => { fireEvent.pointerEnter(button, { pointerType: 'mouse' }) }],
+      ['the focus', (button: HTMLElement) => { fireEvent.focus(button) }],
+      ['a touch', (button: HTMLElement) => {
+        fireEvent.pointerEnter(button, { pointerType: 'touch' })
+        fireEvent.pointerDown(button, { pointerType: 'touch' })
+        fireEvent.pointerUp(button, { pointerType: 'touch' })
+        fireEvent.click(button)
+      }],
+    ])('asks for none when %s reaches the save button while it is off, and asks once it is on again', async (_what, reach) => {
+      Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: () => 'blob:card' })
+      Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: () => {} })
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+      const account = (paidResolved: boolean) => ({
+        ready: true, paidResolved, userId: 'user-1', email: 'player@test.local', isRegistered: true, displayName: 'Player',
+        paid: false, patron: false, cloudEnabled: false,
+      } as AuthValue)
+      const { season, rng } = finishedSeason('title')
+      const { view, show } = screen(season, rng, {}, account(false))
+      const save = action(view.container, '💾 Salvar manchete') as HTMLButtonElement
+      await act(async () => { fireEvent.click(save) })
+      expect(save.disabled).toBe(true)
+      show(season, { teamName: 'OTHER XI' }, account(false))
+      expect(save.disabled).toBe(true)
+      shareHarness.createShortLink.mockClear()
+
+      reach(save)
+      await settle()
+      expect(asked()).toBe(0)
+
+      show(season, { teamName: 'OTHER XI' }, account(true))
+      await settle()
+      expect(save.disabled).toBe(false)
+      expect(asked()).toBe(0)
+      reach(save)
+      expect(asked()).toBe(1)
+      await settle()
     })
 
     it('opens the share sheet inside the tap with the long link while the short one is on its way, then with the short one', async () => {

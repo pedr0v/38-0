@@ -1917,6 +1917,7 @@ export function Season({
   // A mouse arrives and the keyboard focus lands before the click, so the link has time to come. A
   // finger gives no such notice, and a swipe that starts on a button is not a share: touch counts
   // on the click. The capture phase also covers a screen reader, which may send the click alone.
+  // A button that is off gets none of these: React still sends it the pointer and focus events.
   const shareIntent = {
     onPointerEnter: (event: ReactPointerEvent) => { if (event.pointerType !== 'touch') prepareShortLink() },
     onFocus: prepareShortLink,
@@ -3948,7 +3949,7 @@ export function Season({
                       'Whoever opens the link gets the same draw and tries to beat your run.',
                       'Quien abra el enlace recibe el mismo sorteo e intenta superar tu campaña.')}
               </p>
-              <button className="btn" {...shareIntent} onClick={saveCard} disabled={cardOnDemand.waiting} aria-busy={cardOnDemand.waiting || undefined}>
+              <button className="btn" {...(cardOnDemand.waiting ? undefined : shareIntent)} onClick={saveCard} disabled={cardOnDemand.waiting} aria-busy={cardOnDemand.waiting || undefined}>
                 {cardOnDemand.waiting
                   ? headlineCardWaitingLabel()
                   : <>💾 {L('Salvar manchete', 'Save the headline', 'Guardar el titular')}</>}

@@ -65,6 +65,12 @@
   .app.app-shell-on .draft-shell-actions .btn { flex: 0 1 auto; }
 }
 
+.app.app-shell-on .draft-screen.has-tray .draft-reroll-notice { flex: 1 1 100%; }
+
+@media (min-width: 641px) {
+  .app.app-shell-on .draft-screen.has-tray .draft-reroll-notice { text-align: right; }
+}
+
 /* The notice of a room stays above the tray. */
 .app.app-shell-on:has(.draft-tray) .multiplayer-msg {
   bottom: calc(18px + var(--shell-bottombar-h, 76px));

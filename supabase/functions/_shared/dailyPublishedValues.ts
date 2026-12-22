@@ -13,6 +13,9 @@
 // replaced it. Any other value is replayed on what the server publishes now (the current bundle,
 // the published agenda), and the only refusal is the one of the replay (`replay-mismatch`).
 //
+// A fingerprint of _shared/dailyCompatibleFingerprints.ts never gets here: its build plays the Daily
+// as the current bundle does, so its runs are always replayed.
+//
 // The server keeps what it published (migration daily_published_values):
 // - daily_engine_fingerprints: daily-challenge-submit writes the fingerprint of its own bundle when
 //   an instance starts (publish_daily_engine_fingerprint). A deploy with another bundle replaces the

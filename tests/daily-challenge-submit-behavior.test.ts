@@ -13,7 +13,7 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { DENO_MODULE_FLAGS } from '../scripts/denoModules.mjs'
 
 import { dailyDuelDayIndexForDate } from '../src/data/dailyDuels'
@@ -24,6 +24,7 @@ import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 import { ENGINE_VERSION, ENGINE_VERSION_STARTS_AT, PREVIOUS_ENGINE_VERSION } from '../src/engine/engineVersion'
 import { isCupMode } from '../src/engine/sim'
 import { DAILY_RANKED_DAYS_BACK, type DailyChallengeTrace } from '../src/dailyLeaderboard'
+import { dailyCompatibleFingerprint } from '../supabase/functions/_shared/dailyCompatibleFingerprints'
 import { DAILY_ENGINE_SWITCH_WINDOW_DAYS } from '../supabase/functions/_shared/dailyEngineVersionPolicy'
 import { DAILY_PUBLISHED_VALUE_WINDOW_DAYS } from '../supabase/functions/_shared/dailyPublishedValues'
 import { AGENDA_SKEW_NOTE, ENGINE_FINGERPRINT_NOTE } from '../supabase/functions/_shared/leaderboardVerifyPlan'
@@ -362,6 +363,8 @@ const before = (ms: number) => new Date(Date.parse(NOON) - ms).toISOString()
 // Values no server ever published, and values a server did.
 const INVENTED = 'd'.repeat(64)
 const BUNDLE_BEFORE = 'b'.repeat(64)
+// The build of main at db15858, which plays the Daily as this bundle does.
+const COMPATIBLE = '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd'
 const ETAG_NOW = 'e'.repeat(64)
 const ETAG_BEFORE = 'f'.repeat(64)
 
@@ -476,6 +479,75 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the engine fingerprint 
     expect([short.status, short.body.error]).toEqual([422, 'replay-mismatch'])
     expect([upper.status, upper.body.error]).toEqual([422, 'replay-mismatch'])
     expect(logged(short, 'replay-mismatch')).toMatchObject({ unaccepted: {} })
+  }, 120_000)
+
+  it('replays a run of a compatible build, whatever the history says of its fingerprint', () => {
+    expect(COMPATIBLE).not.toBe(ENGINE_FINGERPRINT)
+    expect([COMPATIBLE, INVENTED, ENGINE_FINGERPRINT, undefined].map(dailyCompatibleFingerprint)).toEqual([true, false, false, false])
+    // Replaced a minute ago (another fingerprint would skip the replay), never on record, no history.
+    const cases: [Row[], Partial<Scenario>][] = [
+      [[{ fingerprint: COMPATIBLE, replaced_at: before(MINUTE_MS) }], {}],
+      [[], {}],
+      [[], { rpcFail: ['publish_daily_engine_fingerprint'] }],
+    ]
+    for (const [history, extra] of cases) {
+      const [honest, forgedScore] = submit([withFingerprint(COMPATIBLE), withFingerprint(COMPATIBLE, cheat)], history, extra)
+      expect(honest.body, JSON.stringify(honest.body)).toMatchObject({ ok: true, verified: true })
+      expect(honest.body).not.toHaveProperty('verifyNote')
+      expect([forgedScore.status, forgedScore.body.error]).toEqual([422, 'replay-mismatch'])
+      expect(logged(forgedScore, 'replay-mismatch')).toMatchObject({ unaccepted: {} })
+    }
+  }, 120_000)
+
+  it('answers a compatible build with its own fingerprint, and any other request with the one of this bundle', () => {
+    const probe = (extra: Row): Row => ({ action: 'client_probe', ...extra })
+    const withoutFingerprint = withFingerprint(ENGINE_FINGERPRINT)
+    delete withoutFingerprint.engineFingerprint
+    const answered = (requests: Row[]) => submit(requests).map((step) => [step.status, step.body.engineFingerprint])
+    // The probe, an accepted run, a refused one, and a request refused before the run is read.
+    expect(answered([
+      probe({ engineFingerprint: COMPATIBLE }),
+      withFingerprint(COMPATIBLE),
+      withFingerprint(COMPATIBLE, cheat),
+      { ...withFingerprint(COMPATIBLE), expectedUserId: 'someone-else' },
+    ])).toEqual([[200, COMPATIBLE], [200, COMPATIBLE], [422, COMPATIBLE], [409, COMPATIBLE]])
+    // After the requests above the instance keeps nothing of them.
+    expect(answered([
+      probe({ engineFingerprint: COMPATIBLE }),
+      probe({ engineFingerprint: INVENTED }), probe({}), probe({ engineFingerprint: [COMPATIBLE] }),
+      withFingerprint(INVENTED), withoutFingerprint,
+    ])).toEqual([[200, COMPATIBLE], ...Array.from({ length: 5 }, () => [200, ENGINE_FINGERPRINT])])
+  }, 120_000)
+
+  it('keeps the ranked Daily open for a client of a compatible build, after its submission too', async () => {
+    const [probe, accepted, refused, other] = submit([
+      { action: 'client_probe', engineFingerprint: COMPATIBLE },
+      withFingerprint(COMPATIBLE),
+      withFingerprint(COMPATIBLE, cheat),
+      { action: 'client_probe', engineFingerprint: INVENTED },
+    ])
+    // The client's own modules, built as that build was.
+    vi.resetModules()
+    vi.doMock('../src/engine/engineFingerprint.generated', () => ({ ENGINE_FINGERPRINT: COMPATIBLE }))
+    const invoke = vi.fn(async () => ({ data: probe.body, error: null }))
+    vi.doMock('../src/lib/supabase', () => ({ getSupabase: async () => ({ functions: { invoke } }) }))
+    try {
+      const { checkDailyClientCurrent } = await import('../src/dailyClientGate')
+      const { noteServerEngine } = await import('../src/engineSkew')
+      const note = (step: Step) => noteServerEngine(step.body.engineVersion, step.body.engineFingerprint, step.body.clientBuildId, undefined, step.body.engineSchedule)
+      expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
+      expect(invoke).toHaveBeenCalledOnce()
+      for (const step of [accepted, refused]) {
+        note(step)
+        expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
+      }
+      note(other)
+      expect(await checkDailyClientCurrent()).toMatchObject({ status: 'stale', mismatches: ['engine-fingerprint'] })
+    } finally {
+      vi.doUnmock('../src/engine/engineFingerprint.generated')
+      vi.doUnmock('../src/lib/supabase')
+      vi.resetModules()
+    }
   }, 120_000)
 })
 

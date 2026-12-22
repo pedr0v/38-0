@@ -2,7 +2,6 @@ import { combineWeekendPools, weekendPoolRequirementsFor } from './weekendPool'
 import type { WeekendPoolKind } from '../weekendRotation'
 import type { Squad } from '../data/types'
 import {
-  applyDraftTraceOps,
   sanitizeDraftTraceOps,
   type MultiplayerDraftTraceOp,
 } from '../multiplayerDraft'
@@ -590,8 +589,10 @@ function normalizeTrace(value: unknown): DailyChallengeTrace | null {
   return trace
 }
 
-function countRerolls(ops: DailyTraceDraftOp[]): number {
-  return ops.filter((operation) => operation[0] === 'r').length
+// Counted from the credits the replay spent, not from the `r` ops: a tap with no other club left in
+// the pot changes nothing and costs nothing, but clients before the fix wrote it to the trace.
+function needsMemberRerolls(draft: DraftState, encyclopedia: boolean): boolean {
+  return draft.rerollsTotal - draft.rerolls > rerollBudget(encyclopedia, false).total
 }
 
 function duelSideFromDraftOps(ops: DailyTraceDraftOp[]): DailyDuelSide | undefined {
@@ -602,22 +603,31 @@ function duelSideFromDraftOps(ops: DailyTraceDraftOp[]): DailyDuelSide | undefin
   return undefined
 }
 
+// The `r` ops of one draft that may draw no squad (the pot has no other club). They cost no credit,
+// but they stay in the seed of the matches (dailyTraceSeedKey) for the runs of the clients that wrote
+// them, so without a ceiling one eleven could try a new campaign with every extra tap. 4 is the
+// largest re-roll budget: those clients never had more than 4 `r` ops accepted, of either kind.
+export const DAILY_NO_EFFECT_REROLLS_MAX = 4
+
 function applyDailyDraftTraceOps(
   draft: DraftState,
   ops: DailyTraceDraftOp[],
   label: string,
 ): { ok: true; draft: DraftState } | { ok: false; reason: string } {
   let state = draft
+  let noEffectRerolls = 0
   if (ops.length > 80) return { ok: false, reason: `${label}:too-many-ops` }
   for (const operation of ops) {
     if (operation[0] === 'r') {
       if (isDraftDone(state)) return { ok: false, reason: `${label}:reroll-after-complete` }
-      if (state.dailyDuel && !state.dailyDuel.selected) {
-        state = reroll(state)
-        continue
-      }
+      // The draft has no credit until the Duel choice, so no screen ever offered this re-roll.
+      if (state.dailyDuel && !state.dailyDuel.selected) return { ok: false, reason: `${label}:reroll-before-duel` }
       if (state.rerolls <= 0) return { ok: false, reason: `${label}:reroll-budget` }
-      state = reroll(state)
+      const rerolled = reroll(state)
+      if (rerolled === state && ++noEffectRerolls > DAILY_NO_EFFECT_REROLLS_MAX) {
+        return { ok: false, reason: `${label}:no-effect-rerolls` }
+      }
+      state = rerolled
       continue
     }
     if (operation[0] === 's') {
@@ -668,12 +678,15 @@ function needsReplayWorldCupDraft(season: SeasonState): boolean {
     !season.worldCupDraftDone
 }
 
+const MEMBERSHIP_UNCONFIRMED = { ok: false, reason: 'membership-unconfirmed', indeterminate: true } as const
+
 function applyReplayWorldCupChoice(
   cfg: ReplayGameConfig,
   season: SeasonState,
   rng: Rng,
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
+  paidEntitled: boolean,
 ): { ok: true } | { ok: false; reason: string; indeterminate?: boolean } {
   if (trace.w === 'decline') {
     declineSeasonWorldCup(season)
@@ -683,8 +696,9 @@ function applyReplayWorldCupChoice(
     return { ok: false, reason: 'worldcup-trace-missing', indeterminate: true }
   }
   const draft = startWorldCupDraftFromConfig(cfg, rng, pools)
-  const applied = applyDraftTraceOps(draft, trace.w, 'worldCup')
+  const applied = applyDailyDraftTraceOps(draft, trace.w, 'worldCup')
   if (!applied.ok) return applied
+  if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
   const xi = xiFromDraft(applied.draft)
   season.worldCupXI = xi
   season.worldCupTeam = {
@@ -746,6 +760,7 @@ function replayDailyChallengeScore(
   row: DailyReplayScoreRow,
   trace: DailyChallengeTrace,
   pools: ReplayPoolSource,
+  paidEntitled: boolean,
   authoritative?: AuthoritativeDailyChallenge | null,
 ): { ok: true; score: DailyReplayScore } | { ok: false; reason: string; indeterminate?: boolean } {
   const dayIndex = challengeDayFromNumber(row.daily_number)
@@ -812,6 +827,7 @@ function replayDailyChallengeScore(
       )
   const applied = applyDailyDraftTraceOps(draft, trace.d, 'draft')
   if (!applied.ok) return applied
+  if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED
   const xi = xiFromDraft(applied.draft)
   const team = buildUserTeam(cfg, xi)
   const seasonBuild = buildSeasonFromConfig(
@@ -829,7 +845,7 @@ function replayDailyChallengeScore(
   let guard = 0
   while (!terminalSeason(season) && guard++ < 240) {
     if (needsReplayWorldCupDraft(season)) {
-      const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools)
+      const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools, paidEntitled)
       if (!callup.ok) return callup
       continue
     }
@@ -882,19 +898,8 @@ export async function verifyDailyChallengeReplay(
   if (trace.e === 1 && row.daily_number < DAILY_ENCYCLOPEDIA_FROM) {
     return { status: 'mismatch', reason: 'encyclopedia-not-allowed' }
   }
-  const traceEncyclopedia = trace.e === 1
-  const maxMemberRerolls = rerollBudget(traceEncyclopedia, true).total
-  const maxFreeRerolls = rerollBudget(traceEncyclopedia, false).total
-  const draftRerolls = countRerolls(trace.d)
-  const worldCupRerolls = Array.isArray(trace.w) ? countRerolls(trace.w) : 0
-  if (draftRerolls > maxMemberRerolls || worldCupRerolls > maxMemberRerolls) {
-    return { status: 'mismatch', reason: 'reroll-budget' }
-  }
   if ((trace.a ?? 1) > 2) return { status: 'mismatch', reason: 'attempt-budget' }
-  const needsMembership = draftRerolls > maxFreeRerolls ||
-    worldCupRerolls > maxFreeRerolls ||
-    (trace.a ?? 1) > 1
-  if (needsMembership && !options.paidEntitled) {
+  if ((trace.a ?? 1) > 1 && !options.paidEntitled) {
     return { status: 'indeterminate', reason: 'membership-unconfirmed' }
   }
 
@@ -903,6 +908,7 @@ export async function verifyDailyChallengeReplay(
       row,
       trace,
       pools,
+      options.paidEntitled,
       options.authoritativeChallenge,
     )
     if (!replay.ok) {

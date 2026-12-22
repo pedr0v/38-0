@@ -13883,8 +13883,8 @@ function normalizeTrace(value) {
 	}
 	return trace;
 }
-function countRerolls(ops) {
-	return ops.filter((operation) => operation[0] === "r").length;
+function needsMemberRerolls(draft, encyclopedia) {
+	return draft.rerollsTotal - draft.rerolls > rerollBudget(encyclopedia, false).total;
 }
 function duelSideFromDraftOps(ops) {
 	const firstPick = ops.find((operation) => operation[0] === "p");
@@ -13894,6 +13894,7 @@ function duelSideFromDraftOps(ops) {
 }
 function applyDailyDraftTraceOps(draft, ops, label) {
 	let state = draft;
+	let noEffectRerolls = 0;
 	if (ops.length > 80) return {
 		ok: false,
 		reason: `${label}:too-many-ops`
@@ -13904,15 +13905,20 @@ function applyDailyDraftTraceOps(draft, ops, label) {
 				ok: false,
 				reason: `${label}:reroll-after-complete`
 			};
-			if (state.dailyDuel && !state.dailyDuel.selected) {
-				state = reroll(state);
-				continue;
-			}
+			if (state.dailyDuel && !state.dailyDuel.selected) return {
+				ok: false,
+				reason: `${label}:reroll-before-duel`
+			};
 			if (state.rerolls <= 0) return {
 				ok: false,
 				reason: `${label}:reroll-budget`
 			};
-			state = reroll(state);
+			const rerolled = reroll(state);
+			if (rerolled === state && ++noEffectRerolls > 4) return {
+				ok: false,
+				reason: `${label}:no-effect-rerolls`
+			};
+			state = rerolled;
 			continue;
 		}
 		if (operation[0] === "s") {
@@ -13965,7 +13971,12 @@ function needsReplayWorldCupDraft(season) {
 	const fixture = season.mode === "season" && season.phase === "league" ? season.seasonSchedule?.[season.round] : void 0;
 	return !!fixture && seasonFixtureCompetition(fixture.label, season.league) === "worldCup" && !season.worldCupDraftDone;
 }
-function applyReplayWorldCupChoice(cfg, season, rng, trace, pools) {
+var MEMBERSHIP_UNCONFIRMED = {
+	ok: false,
+	reason: "membership-unconfirmed",
+	indeterminate: true
+};
+function applyReplayWorldCupChoice(cfg, season, rng, trace, pools, paidEntitled) {
 	if (trace.w === "decline") {
 		declineSeasonWorldCup(season);
 		return { ok: true };
@@ -13975,8 +13986,9 @@ function applyReplayWorldCupChoice(cfg, season, rng, trace, pools) {
 		reason: "worldcup-trace-missing",
 		indeterminate: true
 	};
-	const applied = applyDraftTraceOps(startWorldCupDraftFromConfig(cfg, rng, pools), trace.w, "worldCup");
+	const applied = applyDailyDraftTraceOps(startWorldCupDraftFromConfig(cfg, rng, pools), trace.w, "worldCup");
 	if (!applied.ok) return applied;
+	if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED;
 	const xi = xiFromDraft(applied.draft);
 	season.worldCupXI = xi;
 	season.worldCupTeam = {
@@ -14032,7 +14044,7 @@ function sameReplayScore(row, score) {
 	if (row.isPerfect !== score.isPerfect) return "is_perfect";
 	return null;
 }
-function replayDailyChallengeScore(row, trace, pools, authoritative) {
+function replayDailyChallengeScore(row, trace, pools, paidEntitled, authoritative) {
 	const dayIndex = challengeDayFromNumber(row.daily_number);
 	const isExtraSlot = row.challenge_key === `${row.challenge_date}:${row.pool}:x`;
 	const expected = authoritative ?? (isExtraSlot ? dailyExtraChallengeFor(dayIndex) : dailyChallengeFor(row.pool, dayIndex));
@@ -14085,6 +14097,7 @@ function replayDailyChallengeScore(row, trace, pools, authoritative) {
 	const rerolls = rerollBudget(cfg.encyclopedia, true).total;
 	const applied = applyDailyDraftTraceOps(isDailyDuel ? startDailyDuelDraft(pool, formation, mulberry32(expected.seed), isExtraSlot ? resolveDailyExtraDuel(dayIndex, pool) : resolveDailyDuel(dayIndex, pool), rerolls, expected.stars, potPicksFor(cfg.mode), 0, pools.engineVersion) : startDraft(pool, formation, mulberry32(expected.seed), rerolls, expected.stars, potPicksFor(cfg.mode), 0, pools.engineVersion), trace.d, "draft");
 	if (!applied.ok) return applied;
+	if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED;
 	const xi = xiFromDraft(applied.draft);
 	const seasonBuild = buildSeasonFromConfig(cfg, buildUserTeam(cfg, xi), xi, drawRngForConfig(cfg), trace, pools);
 	const season = seasonBuild.season;
@@ -14097,7 +14110,7 @@ function replayDailyChallengeScore(row, trace, pools, authoritative) {
 	let guard = 0;
 	while (!terminalSeason(season) && guard++ < 240) {
 		if (needsReplayWorldCupDraft(season)) {
-			const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools);
+			const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools, paidEntitled);
 			if (!callup.ok) return callup;
 			continue;
 		}
@@ -14164,25 +14177,16 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 		status: "mismatch",
 		reason: "encyclopedia-not-allowed"
 	};
-	const traceEncyclopedia = trace.e === 1;
-	const maxMemberRerolls = rerollBudget(traceEncyclopedia, true).total;
-	const maxFreeRerolls = rerollBudget(traceEncyclopedia, false).total;
-	const draftRerolls = countRerolls(trace.d);
-	const worldCupRerolls = Array.isArray(trace.w) ? countRerolls(trace.w) : 0;
-	if (draftRerolls > maxMemberRerolls || worldCupRerolls > maxMemberRerolls) return {
-		status: "mismatch",
-		reason: "reroll-budget"
-	};
 	if ((trace.a ?? 1) > 2) return {
 		status: "mismatch",
 		reason: "attempt-budget"
 	};
-	if ((draftRerolls > maxFreeRerolls || worldCupRerolls > maxFreeRerolls || (trace.a ?? 1) > 1) && !options.paidEntitled) return {
+	if ((trace.a ?? 1) > 1 && !options.paidEntitled) return {
 		status: "indeterminate",
 		reason: "membership-unconfirmed"
 	};
 	try {
-		const replay = replayDailyChallengeScore(row, trace, pools, options.authoritativeChallenge);
+		const replay = replayDailyChallengeScore(row, trace, pools, options.paidEntitled, options.authoritativeChallenge);
 		if (!replay.ok) return replay.indeterminate ? {
 			status: "indeterminate",
 			reason: replay.reason
@@ -14213,7 +14217,7 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd";
+var ENGINE_FINGERPRINT = "841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -14235,7 +14239,8 @@ var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
 	"fb31fed7b3f1e28152ba67d45f12d532516ac8d3d5897dc0bd32710ab0fcf597",
 	"ac97336dd2d7c26d3725f537a84966e9dd477d35ba908511b81cd2e1d1cf96d5",
 	"339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20",
-	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077"
+	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077",
+	"6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd"
 ];
 function multiplayerRolloutFingerprintCompatible(fingerprint) {
 	return typeof fingerprint === "string" && MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS.some((candidate) => candidate === fingerprint);

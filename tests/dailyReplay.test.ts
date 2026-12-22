@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { DAILY_DUEL_CALENDAR } from '../src/data/dailyDuelCalendar'
+import type { Squad } from '../src/data/types'
 import { describe, expect, it } from 'vitest'
 import {
   challengeDayFromNumber,
@@ -28,6 +29,7 @@ import {
 } from '../src/engine/draft'
 import { mulberry32 } from '../src/engine/rng'
 import {
+  DAILY_NO_EFFECT_REROLLS_MAX,
   MissingReplayPool,
   REPLAY_POOL_CONFIGS,
   dailyTraceSeedKey,
@@ -1150,5 +1152,161 @@ describe('moves of a signed player in a Daily trace', () => {
     expect(dailyTraceAllowsSwap({ ...full, w: full.d }, 'worldCup')).toBe(false)
     // With every move spent the trace still holds a whole draft: 11 signings, 4 re-rolls.
     expect(full.d.length + 11 + rerollBudget(false, true).total).toBeLessThanOrEqual(80)
+  })
+})
+
+// Clients before the fix wrote every tap on the re-roll button to the trace, also the ones that found
+// no other club in the pot and changed nothing. Only a re-roll that drew a squad costs a credit.
+describe('re-rolls that drew no squad in a Daily trace', () => {
+  // The 20 clubs of this day make pots of 5, so a pot runs out of other clubs inside the draft.
+  const SMALL_POOL_DAY = dailyDuelDayIndexForDate('2026-07-25')
+
+  /**
+   * The day as a client before the fix plays it: `effective` re-rolls as soon as they draw a squad,
+   * then `empty` taps where the pot has no other club, all of them in the trace.
+   */
+  async function playWithRerolls(options: { effective: number; empty: number; credits: number }) {
+    const challenge = dailyChallengeFor('br', SMALL_POOL_DAY)
+    const pool = await loadChallengePool(challenge)
+    const encyclopedia = challenge.encyclopedia ?? false
+    const formation = FORMATIONS.find((f) => f.id === challenge.formationId)!
+    let draft = startDailyDuelDraft(pool, formation, mulberry32(challenge.seed), resolveDailyDuel(challenge.dayIndex, pool),
+      options.credits, challenge.stars, potPicksFor(challenge.mode), 0)
+    let trace = markDailyTraceDuelChoicePending(createDailyChallengeTrace({
+      formationId: challenge.formationId, style: challenge.style, attempt: 1, encyclopedia,
+    }))
+    let { effective, empty } = options
+    while (!isDraftDone(draft)) {
+      while (effective > 0 && reroll(draft) !== draft) {
+        trace = appendDailyTraceReroll(trace)
+        draft = reroll(draft)
+        effective--
+      }
+      while (empty > 0 && draft.rerolls > 0 && reroll(draft) === draft) {
+        trace = appendDailyTraceReroll(trace)
+        empty--
+      }
+      const [chosen] = draft.current.players
+        .map((player, index) => ({ player, index, slots: eligibleSlotsFor(player, draft) }))
+        .filter((candidate) => candidate.slots.length > 0)
+        .sort((a, b) => b.player.overall - a.player.overall)
+      trace = appendDailyTracePick(trace, chosen.index, chosen.slots[0])
+      draft = pickPlayer(draft, chosen.player, chosen.slots[0])
+    }
+    expect({ effective, empty }).toEqual({ effective: 0, empty: 0 })
+
+    const cfg: GameConfig = {
+      league: challenge.league, mode: challenge.mode, formationId: challenge.formationId, style: challenge.style,
+      teamName: 'Small pool XI', encyclopedia, manager: false, stars: challenge.stars,
+      paid: false, seed: challenge.seed, daily: challenge.number, dailyAttempt: 1,
+    }
+    const xi = xiFromDraft(draft)
+    const built = await buildSeasonFlow(cfg, buildUserTeam(cfg, xi), xi, undefined, trace)
+    while (built.season.phase === 'league') playLeagueRound(built.season, built.liveRng!)
+    const score = seasonClientScore(built.season)
+    const row = rowFor(challenge, score, trace.u)
+    const serverPools: ReplayPoolData = {
+      engineVersion: ENGINE_VERSION, pool: 'br', pools: { [replayPoolKey(challenge.league, false)]: pool },
+    }
+    const verify = async (paidEntitled: boolean) => {
+      const server = await verifyServerDailyChallengeReplay(row, trace, { paidEntitled }, serverPools)
+      expect(await verifyDailyChallengeReplay(row, trace, { paidEntitled })).toEqual(server)
+      return server
+    }
+    return { trace, score, verify }
+  }
+
+  const free = rerollBudget(false, false).total
+  const member = rerollBudget(false, true).total
+
+  it('accepts the honest score of a free player with empty taps over every budget, up to the ceiling', async () => {
+    const run = await playWithRerolls({ effective: 1, empty: DAILY_NO_EFFECT_REROLLS_MAX, credits: free })
+    expect(run.trace.d.filter((op) => op[0] === 'r').length).toBeGreaterThan(member)
+    expect(await run.verify(false)).toEqual({ status: 'match', score: run.score })
+  })
+
+  it('refuses one empty tap over the ceiling, whatever the score and the membership', async () => {
+    // Each tap is another seed of the matches for the same eleven.
+    const run = await playWithRerolls({ effective: 0, empty: DAILY_NO_EFFECT_REROLLS_MAX + 1, credits: free })
+    for (const paidEntitled of [false, true]) {
+      expect(await run.verify(paidEntitled)).toEqual({ status: 'mismatch', reason: 'draft:no-effect-rerolls' })
+    }
+  })
+
+  it('refuses a re-roll while the Duel waits for its choice', async () => {
+    const run = await playWithRerolls({ effective: 0, empty: 0, credits: free })
+    expect(await run.verify(false)).toEqual({ status: 'match', score: run.score })
+    run.trace.d.unshift(['r'])
+    for (const paidEntitled of [false, true]) {
+      expect(await run.verify(paidEntitled)).toEqual({ status: 'mismatch', reason: 'draft:reroll-before-duel' })
+    }
+  })
+
+  it('does not ask for a membership when only the empty taps pass the free budget', async () => {
+    const run = await playWithRerolls({ effective: free - 1, empty: 2, credits: free })
+    expect(run.trace.d.filter((op) => op[0] === 'r')).toHaveLength(member)
+    expect(await run.verify(false)).toEqual({ status: 'match', score: run.score })
+  })
+
+  it('still asks for the membership when the re-rolls that drew a squad pass the free budget', async () => {
+    const run = await playWithRerolls({ effective: member, empty: 0, credits: member })
+    expect(await run.verify(false)).toEqual({ status: 'indeterminate', reason: 'membership-unconfirmed' })
+    expect(await run.verify(true)).toEqual({ status: 'match', score: run.score })
+  })
+
+  it('still refuses more re-rolls that drew a squad than any budget has', async () => {
+    const run = await playWithRerolls({ effective: member + 1, empty: 0, credits: member + 1 })
+    for (const paidEntitled of [false, true]) {
+      expect(await run.verify(paidEntitled)).toEqual({ status: 'mismatch', reason: 'draft:reroll-budget' })
+    }
+  })
+
+  it('counts the World Cup call-up on its own, with the same rule', async () => {
+    const challenge = dailyChallengeFor('season', DAILY_DUEL_CUTOVER_DAY_INDEX - 2)
+    const { trace, score } = await playRealSeasonDaily(challenge, {
+      encyclopedia: false, paid: true, mainRerolls: 1, attempt: 1, worldCup: { rerolls: member },
+    })
+    const row = rowFor(challenge, score)
+    expect(await verifyDailyChallengeReplay(row, trace, { paidEntitled: false }))
+      .toEqual({ status: 'indeterminate', reason: 'membership-unconfirmed' })
+    const over = { ...trace, w: [['r'] as ['r'], ...(trace.w as Exclude<typeof trace.w, 'decline' | undefined>)] }
+    expect(await verifyDailyChallengeReplay(row, over, { paidEntitled: true }))
+      .toEqual({ status: 'mismatch', reason: 'worldCup:reroll-budget' })
+  })
+
+  it('puts the same ceiling on the empty taps of the World Cup call-up', async () => {
+    const challenge = dailyChallengeFor('season', DAILY_DUEL_CUTOVER_DAY_INDEX - 2)
+    const { trace, score } = await playRealSeasonDaily(challenge, {
+      encyclopedia: false, paid: false, mainRerolls: 0, attempt: 1, worldCup: { rerolls: 0 },
+    })
+    const row = rowFor(challenge, score)
+    // The real World Cup pots never run out in a call-up, so this one has one club per signing, each
+    // a copy of the same squad: the last signing has no other club to draw.
+    const formation = FORMATIONS.find((f) => f.id === challenge.formationId)!
+    const lineupOf = (squad: Squad) => formation.slots.reduce<number[]>((chosen, slot) => {
+      const index = squad.players.findIndex((player, i) => !chosen.includes(i) && player.pos.includes(slot.pos))
+      return index < 0 ? chosen : [...chosen, index]
+    }, [])
+    const nation = (await loadPool('wc2026', false, ENGINE_VERSION)).find((squad) => lineupOf(squad).length === formation.slots.length)!
+    const nations = formation.slots.map((_, copy) => ({
+      ...nation,
+      id: `${nation.id}-${copy}`,
+      players: nation.players.map((player) => ({ ...player, name: `${player.name} ${copy}` })),
+    }))
+    const pools: ReplayPoolSource = {
+      pool: (league, isCup) => league === 'wc2026' ? nations : clientReplayPools.pool(league, isCup),
+    }
+    const picks = lineupOf(nation).map((player, slot): ['p', number, number] => ['p', player, slot])
+    const verify = (emptyTaps: number, claimed: DailyReplayScoreRow) => verifyDailyChallengeReplayFromPools(claimed, {
+      ...trace,
+      w: [...picks.slice(0, -1), ...Array.from({ length: emptyTaps }, () => ['r']), ...picks.slice(-1)],
+    }, { paidEntitled: false }, pools)
+
+    const without = await verify(0, row)
+    if (!('score' in without) || !without.score) throw new Error(`the call-up did not replay: ${JSON.stringify(without)}`)
+    const honest = rowFor(challenge, without.score)
+    expect(await verify(DAILY_NO_EFFECT_REROLLS_MAX, honest)).toEqual({ status: 'match', score: without.score })
+    expect(await verify(DAILY_NO_EFFECT_REROLLS_MAX + 1, honest))
+      .toEqual({ status: 'mismatch', reason: 'worldCup:no-effect-rerolls' })
   })
 })

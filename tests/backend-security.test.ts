@@ -120,7 +120,7 @@ describe('backend security boundary', () => {
   it('serves the Daily compatibility probe publicly and without cache/auth/quota side effects', () => {
     const fn = read('supabase/functions/daily-challenge-submit/index.ts')
     const parsedInput = fn.indexOf('const input = record(parsedInput)')
-    const probe = fn.indexOf("if (text(input.action) === 'client_probe') return clientProbeResponse()")
+    const probe = fn.indexOf("if (text(input.action) === 'client_probe') return clientProbeResponse(answeredEngineFingerprint)")
     const auth = fn.indexOf('const token = bearer(req)')
     const quota = fn.indexOf("admin.rpc('begin_daily_challenge_submission'")
 

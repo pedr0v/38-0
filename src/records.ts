@@ -341,7 +341,11 @@ function sanitizeCareer(value: unknown): CareerStats | null {
   }
 }
 
-export function loadCareer(scope?: StorageScope): CareerStats {
+/**
+ * The stored career, seeded from the records when there is none. Throws when the browser refuses the
+ * read: whoever writes the career back or sends it to the cloud must not take that for an empty one.
+ */
+export function readCareer(scope?: StorageScope): CareerStats {
   const careerKey = scopedStorageKey(CAREER_KEY, scope)
   const raw = localStorage.getItem(careerKey)
   if (raw) {
@@ -362,11 +366,27 @@ export function loadCareer(scope?: StorageScope): CareerStats {
   return seeded
 }
 
+/** The career to show: empty when the browser refuses the read. To write or sync it, use readCareer. */
+export function loadCareer(scope?: StorageScope): CareerStats {
+  try {
+    return readCareer(scope)
+  } catch {
+    return emptyCareer()
+  }
+}
+
 export function saveRecord(entry: RecordEntry, scope?: StorageScope): void {
-  // Read the career before this entry is pushed: loadCareer() seeds from the records as they stand
+  // Read the career before this entry is pushed: readCareer() seeds from the records as they stand
   // now, so accumulating the new entry once can never double-count it.
   const records = loadRecords(scope)
-  const next = withCampaign(records, loadCareer(scope), entry)
+  let career: CareerStats
+  try {
+    career = readCareer(scope)
+  } catch (error) {
+    console.warn('[records] campaign not saved: the stored career could not be read', error)
+    return
+  }
+  const next = withCampaign(records, career, entry)
   if (!next) return
   try {
     localStorage.setItem(scopedStorageKey(CAREER_KEY, scope), JSON.stringify(next.career))
@@ -521,11 +541,11 @@ export function writeTrophyRoom(records: RecordEntry[], career: CareerStats, sco
 // A server recount belongs to the account it was computed for, so the account's copy wins.
 export function claimAnonymousTrophyRoom(userId: string): void {
   const anonymousRecords = loadRecords(null)
-  const anonymousCareer = loadCareer(null)
+  const anonymousCareer = readCareer(null)
   if (anonymousRecords.length === 0 && anonymousCareer.campaigns === 0) return
   writeTrophyRoom(
     mergeRecords(loadRecords(userId), anonymousRecords),
-    mergeCareer(loadCareer(userId), withoutRecount(anonymousCareer)),
+    mergeCareer(readCareer(userId), withoutRecount(anonymousCareer)),
     userId,
   )
   localStorage.removeItem(scopedStorageKey(KEY, null))

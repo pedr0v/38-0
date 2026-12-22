@@ -5,7 +5,6 @@ import { MembershipBadge } from '../components/MembershipBadge'
 import { PatronPerkCall } from '../components/PatronPerkCall'
 import {
   DAILY_ARCHIVE_PAGE_SIZE,
-  DAILY_RANKED_DAYS_BACK,
   confirmDailyArchiveDay,
   dailyArchiveConfig,
   dailyArchiveDays,
@@ -13,6 +12,7 @@ import {
   loadDailyArchiveResults,
   type DailyArchiveResult,
 } from '../dailyArchive'
+import { DAILY_RANKED_DAYS_BACK } from '../dailyLeaderboard'
 import { loadDailyDuelNames, scheduledDailyDuelNames, type DailyDuelNames } from '../dailyDuelNames'
 import { challengeDateLabel, type DailyChallenge } from '../engine/daily'
 import { competitionName } from '../engine/sim'

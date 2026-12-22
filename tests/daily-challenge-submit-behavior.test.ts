@@ -18,12 +18,12 @@ import { DENO_MODULE_FLAGS } from '../scripts/denoModules.mjs'
 
 import { dailyDuelDayIndexForDate } from '../src/data/dailyDuels'
 import { loadPool } from '../src/data/squads'
-import { dailyChallengeFor, type DailyChallenge } from '../src/engine/daily'
+import { dailyChallengeFor, dailyExtraChallengeFor, type DailyChallenge } from '../src/engine/daily'
 import { verifyDailyChallengeReplay, type DailyReplayScore, type REPLAY_POOL_CONFIGS } from '../src/engine/dailyReplay'
 import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 import { ENGINE_VERSION, ENGINE_VERSION_STARTS_AT, PREVIOUS_ENGINE_VERSION } from '../src/engine/engineVersion'
 import { isCupMode } from '../src/engine/sim'
-import type { DailyChallengeTrace } from '../src/dailyLeaderboard'
+import { DAILY_RANKED_DAYS_BACK, type DailyChallengeTrace } from '../src/dailyLeaderboard'
 import { DAILY_ENGINE_SWITCH_WINDOW_DAYS } from '../supabase/functions/_shared/dailyEngineVersionPolicy'
 import { DAILY_PUBLISHED_VALUE_WINDOW_DAYS } from '../supabase/functions/_shared/dailyPublishedValues'
 import { AGENDA_SKEW_NOTE, ENGINE_FINGERPRINT_NOTE } from '../supabase/functions/_shared/leaderboardVerifyPlan'
@@ -109,15 +109,16 @@ interface Run {
 }
 
 // A Daily of `date` drafted on the pools of `engineVersion`, with the score its replay gives. With
-// `moveSeed`, by a player who also moves his signings around ("drag to swap").
-async function playedRun(date: string, engineVersion: number, moveSeed?: number): Promise<Run> {
+// `moveSeed`, by a player who also moves his signings around ("drag to swap"). `slot`: the main
+// Daily of the date, or its extra.
+async function playedRun(date: string, engineVersion: number, moveSeed?: number, slot: 'main' | 'extra' = 'main'): Promise<Run> {
   const dayIndex = dailyDuelDayIndexForDate(date)
-  const challenge = dailyChallengeFor('br', dayIndex)
+  const challenge = slot === 'extra' ? dailyExtraChallengeFor(dayIndex)! : dailyChallengeFor('br', dayIndex)
   const isCup = challenge.mode === 'season' ? false : isCupMode(challenge.mode)
-  const { trace } = playDaily(challenge, await loadPool(challenge.league, isCup, engineVersion), engineVersion, moveSeed)
+  const { trace } = playDaily(challenge, await loadPool(challenge.league, isCup, engineVersion), engineVersion, moveSeed, slot)
   const row = {
     challenge_date: date,
-    challenge_key: `${date}:${challenge.group}`,
+    challenge_key: `${date}:${challenge.group}${slot === 'extra' ? ':x' : ''}`,
     pool: challenge.group,
     daily_number: challenge.number,
     league: challenge.league,
@@ -689,5 +690,84 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: moves of a signed playe
       // Refused before the run is claimed.
       expect(rpcNames(step)).not.toContain('begin_daily_challenge_submission')
     }
+  }, 120_000)
+})
+
+// Which days are taken: today and the DAILY_RANKED_DAYS_BACK days before it, the number the client
+// drops a refused run by, for both slots, each on its own clock (the main Daily turns at 03:00 UTC,
+// the extra at 15:00 UTC).
+describe.skipIf(!denoAvailable)('daily-challenge-submit: the days a ranked run is taken (Deno)', () => {
+  const DAY = '2026-12-02'
+  let main: Run
+  let extra: Run
+  beforeAll(async () => {
+    scratch = mkdtempSync(join(tmpdir(), '38-0-daily-submit-'))
+    main = await playedRun(DAY, ENGINE_VERSION)
+    extra = await playedRun(DAY, ENGINE_VERSION, undefined, 'extra')
+  }, 120_000)
+  afterAll(() => {
+    rmSync(scratch, { recursive: true, force: true })
+  })
+
+  const sendAt = (played: Run, now: string, requests: Row[] = [body(played, ENGINE_VERSION)]) => run({
+    now,
+    storage: { [played.object]: played.file },
+    rpc: played.recorded,
+    requests,
+  })
+  const at = (days: number, time: string) => `${dayAfter(DAY, days)}T${time}Z`
+
+  it('takes an extra that ends after the extra of the next day opened, and still replays it', () => {
+    const [honest, cheat] = sendAt(extra, at(1, '15:01:00.000'), [
+      body(extra, ENGINE_VERSION),
+      body(extra, ENGINE_VERSION, forged(extra.score)),
+    ])
+    expect(honest.status, JSON.stringify(honest.body)).toBe(200)
+    expect(honest.body).toMatchObject({ ok: true, verified: true })
+    expect(committed(honest)).toMatchObject({
+      p_challenge_date: DAY,
+      p_challenge_key: extra.row.challenge_key,
+      p_points: extra.score.points,
+      p_verified: true,
+    })
+    expect(logged(honest, 'invalid-challenge')).toBeNull()
+    expect([cheat.status, cheat.body.error]).toEqual([422, 'replay-mismatch'])
+    expect(committed(cheat)).toBeUndefined()
+  }, 120_000)
+
+  it.each([
+    ['main', '03:00:00.000', '02:59:59.999'],
+    ['extra', '15:00:00.000', '14:59:59.999'],
+  ] as const)('takes the %s slot from its opening to the end of the last day of the window, and no other time', (slot, opens, lastMoment) => {
+    const closes = DAILY_RANKED_DAYS_BACK + 1
+    const played = slot === 'extra' ? extra : main
+    for (const now of [at(0, opens), at(closes, lastMoment)]) {
+      const [step] = sendAt(played, now)
+      expect(step.status, `${now} ${JSON.stringify(step.body)}`).toBe(200)
+    }
+    for (const [now, currentDay] of [[at(0, lastMoment), dayAfter(DAY, -1)], [at(closes, opens), dayAfter(DAY, closes)]]) {
+      const [step] = sendAt(played, now)
+      expect([step.status, step.body.error], now).toEqual([422, 'invalid-challenge'])
+      // Refused before the run is claimed.
+      expect(rpcNames(step)).not.toContain('begin_daily_challenge_submission')
+      // The whole line: nothing in it says who the player is.
+      expect(logged(step, 'invalid-challenge')).toEqual({ challengeKey: played.row.challenge_key, slot, currentDay })
+    }
+  }, 120_000)
+
+  it('does not log a key that has no shape of a key', () => {
+    const keys = [
+      `${DAY}:${userId}`,
+      // A valid key of each slot with text after it.
+      `${main.row.challenge_key}:${userId}`,
+      `${extra.row.challenge_key}:${userId}`,
+    ]
+    const steps = sendAt(extra, noonOf(DAY), keys.map((challengeKey) => ({ ...body(extra, ENGINE_VERSION), challengeKey })))
+    expect(steps).toHaveLength(keys.length)
+    steps.forEach((step, i) => {
+      expect([step.status, step.body.error], keys[i]).toEqual([422, 'invalid-challenge'])
+      expect(logged(step, 'invalid-challenge'), keys[i]).toEqual({ challengeKey: null, slot: 'main', currentDay: DAY })
+      expect(step.warns.join('\n'), keys[i]).not.toContain(userId)
+    })
   }, 120_000)
 })

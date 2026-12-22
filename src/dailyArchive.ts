@@ -2,6 +2,7 @@ import { dailyDuelDayIndexForDate } from './data/dailyDuels'
 import { fetchPublishedDailyAgenda, type DailyAgendaEntry } from './dailyAgenda'
 import { loadDailyDuel } from './dailyDuelNames'
 import {
+  DAILY_RANKED_DAYS_BACK,
   dailyChallengeDateIso,
   shouldReplaceDailyChallengeScore,
   type DailyChallengeScoreFields,
@@ -40,15 +41,6 @@ const ENGINE_FIRST_DAILY_DATE: Readonly<Record<number, string>> = { 7: '2026-10-
 /** How many days the list shows before "Ver mais". */
 export const DAILY_ARCHIVE_PAGE_SIZE = 30
 
-/**
- * How many days before today the server still takes a ranked run of the main slot
- * (`daily-challenge-submit`: `challengeMs < todayUtcMs - (2 * DAY_MS)` is refused). A day inside
- * that window is not an archive day: a ranked run of it can still be open on another device, and
- * a replay would show its pots, its Duel and its opponents before that run ends.
- * tests/daily-archive.test.ts reads the server line.
- */
-export const DAILY_RANKED_DAYS_BACK = 2
-
 /** The oldest day the archive offers: the first whole Daily of the oldest version this build plays. */
 export function dailyArchiveFirstDay(): number {
   const known = ENGINE_FIRST_DAILY_DATE[PREVIOUS_ENGINE_VERSION]
@@ -75,7 +67,8 @@ export function dailyReplayChallenge(day: number, now: number): DailyChallenge |
  * The past Dailies this build replays, newest first: the main slot of every day from the first one
  * the ranking no longer takes (`DAILY_RANKED_DAYS_BACK`) back to `dailyArchiveFirstDay`, without
  * the days `dailyReplayChallenge` leaves out. Today's Daily is never here: it is played on the
- * Home, ranked.
+ * Home, ranked. Nor is a day the server still takes: a ranked run of it can still be open on
+ * another device, and a replay would show its pots, its Duel and its opponents before that run ends.
  */
 export function dailyArchiveDays(now: number): DailyChallenge[] {
   const first = dailyArchiveFirstDay()

@@ -146,3 +146,24 @@ it.each([
   expect(refreshA).not.toHaveBeenCalled()
   expect(document.body.textContent).not.toMatch(/Assinatura ativada|Compra enviada|Compra restaurada|Nenhuma assinatura|Não consegui|mudou em outra aba/)
 })
+
+it('leaves the store to B when a restore of A ends with B on screen', async () => {
+  const ended = Promise.withResolvers<undefined>()
+  fake.store.restorePurchases.mockReturnValueOnce(ended.promise)
+  let current = true
+  const view = render(drawer(account({ isSessionCurrent: () => current })))
+  fireEvent.click(await button('Restaurar compras'))
+  await waitFor(() => expect(fake.store.restorePurchases).toHaveBeenCalledOnce())
+  // The account the store puts on an order.
+  const { applicationUsername } = fake.store as unknown as { applicationUsername: () => string | undefined }
+  expect(applicationUsername()).toBe(A.id)
+
+  current = false
+  fake.stored = B
+  setNativeStoreUserId(B.id)
+  view.rerender(drawer(account({ userId: B.id })))
+  await act(async () => { ended.resolve(undefined) })
+  await drained()
+  expect(applicationUsername()).toBe(B.id)
+  expect(fake.store.update).not.toHaveBeenCalled()
+})

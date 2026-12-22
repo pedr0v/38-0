@@ -152,6 +152,18 @@ describe('a store sync', () => {
 })
 
 describe('a confirmed receipt', () => {
+  it('of the launch, before an account is on screen, syncs with the stored session', async () => {
+    const billing = await appleBilling()
+    const announced = vi.fn()
+    window.addEventListener(billing.NATIVE_PURCHASE_SYNCED, announced, { once: true })
+    // The prices open the store before the profile is loaded.
+    await billing.nativePriceLabel('monthly')
+    const receipt = await verifiedReceipt()
+    expect(receipt.finish).toHaveBeenCalledOnce()
+    expect(synced).toEqual(['token-a'])
+    expect(announced).toHaveBeenCalledOnce()
+  })
+
   it('syncs the account that bought and counts the purchase', async () => {
     const billing = await appleBilling()
     await billing.startNativeCheckout('monthly', A.id)

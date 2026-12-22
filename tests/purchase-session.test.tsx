@@ -90,6 +90,7 @@ afterEach(() => {
 const card = { initialCheckoutIntent: { method: 'card', cycle: 'monthly' } } as DrawerProps
 const pix = { initialCheckoutIntent: { method: 'pix', cycle: 'monthly' } } as DrawerProps
 const plan = { initialCheckoutPlan: { plan: 'patron-card' } } as DrawerProps
+const trial = { initialCheckoutIntent: { method: 'card', cycle: 'monthly', trial: true } } as DrawerProps
 
 describe('a checkout the drawer starts', () => {
   it.each([['card', card], ['plan', plan]])('opens with the token of the session on screen (%s)', async (_name, props) => {
@@ -108,6 +109,38 @@ describe('a checkout the drawer starts', () => {
     expect(location.href).not.toBe(checkoutUrl)
     expect(localStorage.getItem(PENDING_PURCHASE)).toBeNull()
     expect(sessionStorage.getItem(PENDING_PROVIDER)).toBeNull()
+  })
+
+  it.each([['card', card], ['plan', plan]])('is refused when the stored session changes after the first check (%s)', async (_name, props) => {
+    // The referral claim runs between the check of the session and the request.
+    localStorage.setItem('38-0:referral-signup-intent:v1', JSON.stringify({
+      token: 'synthetic', code: 'AMIGO-10', source: 'link', flow: 'email', email: null, expiresAt: '2999-01-01T00:00:00.000Z',
+    }))
+    server.rpc.mockImplementation(async (name: string) => {
+      if (name === 'referral_claim_signup') server.stored = B
+      return { data: null, error: { message: 'not in this test' } }
+    })
+    render(drawer(account(), props))
+    await waitFor(() => expect(server.rpc).toHaveBeenCalledWith('referral_claim_signup', expect.anything()))
+    await drained()
+    expect(tokens('asaas-checkout')).toEqual([])
+    expect(await screen.findByText(CHANGED)).toBeTruthy()
+    expect(location.href).not.toBe(checkoutUrl)
+  })
+
+  it.each([
+    ['opens with the token of the session on screen', A, ['token-a']],
+    ['is refused when another account is stored while its sheet is open', B, []],
+  ])('of a free trial %s', async (_name, stored, expected) => {
+    localStorage.setItem(`38-0:trial-7d:${A.id}`, JSON.stringify({ variant: 'trial', cohort: 'new', at: '2026-11-18T15:00:00.000Z' }))
+    render(drawer(account(), trial))
+    const goOn = await screen.findByRole('button', { name: /Asaas/ })
+    expect(sent).toEqual([])
+    server.stored = stored
+    fireEvent.click(goOn)
+    await waitFor(() => expect(sent.length > 0 || !!screen.queryByText(CHANGED)).toBe(true))
+    expect(tokens('asaas-checkout')).toEqual(expected)
+    expect(!!screen.queryByText(CHANGED)).toBe(stored === B)
   })
 
   it.each([

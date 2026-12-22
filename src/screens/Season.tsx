@@ -1,7 +1,7 @@
 import { CampaignMembershipOffer, DailyRetryAction } from '../components/CampaignMembershipOffer'
 import { titleWinOfferCopy } from '../components/titleWinOfferCopy'
 import { OnboardingResultCard } from '../components/onboarding/OnboardingResultCard'
-import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import { HdCardPerk } from '../components/HdCardPerk'
 import { HeadlineCardFailed } from '../components/HeadlineCardFailed'
@@ -501,8 +501,8 @@ export function Season({
   // A pre-built image only counts for the print it was drawn for: the account may resolve, or change, after it.
   // Until the account is known no image counts: the standard print is not the card of a Patrono.
   const cardBlob = card?.seasonId === season.id && card.patron === cardOnDemand.print?.patron ? card.blob : null
-  const [shortLink, setShortLink] = useState<{ seasonId: number; link: ShortLink } | null>(null) // /d/<id>, see effect below
-  const challengeShortLink = shortLink?.seasonId === season.id ? shortLink.link : null
+  const [shortLink, setShortLink] = useState<{ token: string; link: ShortLink } | null>(null) // /d/<id>, see prepareShortLink below
+  const shortLinkAskedRef = useRef('') // the challenge token of the last request
   // Skip shortcuts (group stage / straight to the end) both work — but every time you
   // reach for one, a cheeky "it's addictive, it ruins the fun" warning pops up first,
   // escalating with each attempt. The nag is shared between both buttons.
@@ -1721,7 +1721,7 @@ export function Season({
   // A Daily Challenge is ALREADY the same challenge for everyone that day, so it needs no per-result
   // link — the share just brags the score and points friends to today's daily. A NORMAL campaign gets
   // a personal "beat this" link: a self-contained payload that replays the same draft deal + draw.
-  // The short link /d/<id> carries the same token once createShortLink() made it (effect below).
+  // The short link /d/<id> carries the same token once createShortLink() made it (prepareShortLink below).
   // Practice and Career do not produce campaign challenge links.
   // A seed link replays on A (gameFlow, catalogRevisionForConfig): a campaign of any other catalog
   // revision (B, C, D) makes none, or the friend would play another pool under the same seed.
@@ -1736,6 +1736,7 @@ export function Season({
         engineV: gameEngineVersion(config.engineVersion),
       }))
     : ''
+  const challengeShortLink = shortLink?.token === challengeToken ? shortLink.link : null
   const challengeLink = challengeToken ? challengeShareUrl(challengeToken, getLang(), challengeShortLink) : ''
   // The link of every share: the challenge link. A Daily run has none and links the site. So does a
   // save from before campaign seeds (June 2026), which cannot make a challenge link.
@@ -1875,8 +1876,8 @@ export function Season({
   // Pre-build the shareable card the moment the campaign ends, so the share buttons can fire
   // navigator.share() synchronously inside the click — iOS Safari voids the gesture (and silently
   // downloads instead of sharing) if the image is awaited after the tap. When the short link arrives
-  // (effect below), the card is built again: its footer bar prints the link. It is built again too
-  // when the account turns out to be a Patrono, or stops being one.
+  // (prepareShortLink below), the card is built again: its footer bar prints the link. It is built
+  // again too when the account turns out to be a Patrono, or stops being one.
   const terminal = season.phase === 'champion' || season.phase === 'eliminated' || season.phase === 'failed'
   const prebuildCard = useEffectEvent(() => {
     // The final papers for practice and Career have no share button.
@@ -1889,11 +1890,12 @@ export function Season({
   const shortLinkId = challengeShortLink?.id
   useEffect(() => prebuildCard(), [terminal, season.id, shortLinkId, auth.patron])
 
-  // The short link (/d/<id>) is prepared at the same moment and for the same reason: the share
-  // buttons need it inside the tap. Until it exists, or when it fails, the long link is shared.
-  const prepareShortLink = useEffectEvent(() => {
-    if (!terminal || !challengeToken) return
-    let alive = true
+  // The short link (/d/<id>) is asked for when the player goes for a share button, not when the
+  // campaign ends: a device has a daily allowance of links, and few campaigns are shared. The share
+  // never waits for it. Until it exists, or when it fails, the long link is shared.
+  const prepareShortLink = () => {
+    if (!terminal || !challengeToken || shortLinkAskedRef.current === challengeToken) return
+    shortLinkAskedRef.current = challengeToken
     const preview = challengeLinkOutcome({
       phase: season.phase,
       perfect: outcome === 'PERFEITO',
@@ -1902,11 +1904,17 @@ export function Season({
       trophies: summaryMode ? seasonTrophies : undefined,
     })
     void createShortLink('challenge', { token: challengeToken, ...preview }).then((link) => {
-      if (alive && link) setShortLink({ seasonId: season.id, link })
+      if (link && shortLinkAskedRef.current === challengeToken) setShortLink({ token: challengeToken, link })
     })
-    return () => { alive = false }
-  })
-  useEffect(() => prepareShortLink(), [terminal, season.id, challengeToken])
+  }
+  // A mouse arrives and the keyboard focus lands before the click, so the link has time to come. A
+  // finger gives no such notice, and a swipe that starts on a button is not a share: touch counts
+  // on the click. The capture phase also covers a screen reader, which may send the click alone.
+  const shareIntent = {
+    onPointerEnter: (event: ReactPointerEvent) => { if (event.pointerType !== 'touch') prepareShortLink() },
+    onFocus: prepareShortLink,
+    onClickCapture: prepareShortLink,
+  }
 
   // "Save the headline" — saves the card image (download). On mobile the user gets the file; on desktop
   // it downloads. Uses the pre-built blob so it's instant. The event goes out with the file: a tap
@@ -3918,7 +3926,7 @@ export function Season({
               {counts && <>
               {/* The primary share button leads. Both labels sit in one grid cell, so the button keeps
                   its size when "Copiado" replaces the label. aria-live reads the change aloud. */}
-              <button type="button" className="btn green share-primary" onClick={() => void sharePrimary()} aria-live="polite">
+              <button type="button" className="btn green share-primary" {...shareIntent} onClick={() => void sharePrimary()} aria-live="polite">
                 <span aria-hidden={copied || undefined}>⚔️ {primaryShareLabel(primaryOutcome)}</span>
                 <span aria-hidden={!copied || undefined}>✔ {L('Copiado', 'Copied', 'Copiado')}</span>
               </button>
@@ -3933,7 +3941,7 @@ export function Season({
                       'Whoever opens the link gets the same draw and tries to beat your run.',
                       'Quien abra el enlace recibe el mismo sorteo e intenta superar tu campaña.')}
               </p>
-              <button className="btn" onClick={saveCard} disabled={cardOnDemand.waiting} aria-busy={cardOnDemand.waiting || undefined}>
+              <button className="btn" {...shareIntent} onClick={saveCard} disabled={cardOnDemand.waiting} aria-busy={cardOnDemand.waiting || undefined}>
                 {cardOnDemand.waiting
                   ? headlineCardWaitingLabel()
                   : <>💾 {L('Salvar manchete', 'Save the headline', 'Guardar el titular')}</>}
@@ -3946,7 +3954,7 @@ export function Season({
                   {L('📰 manchete pronta — solta no grupo', '📰 headline ready — drop it in the group', '📰 titular listo — suéltalo en el grupo')}
                 </div>
               )}
-              <div className="share-socials">
+              <div className="share-socials" {...shareIntent}>
                 <span className="share-socials-label">{L('Compartilhar', 'Share', 'Compartir')}</span>
                 {nativeApp ? (
                   <button className="btn social-btn" onClick={() => shareTo('native')}>

@@ -24,6 +24,7 @@ import {
 } from '../src/multiplayerMedals'
 import { multiplayerPublicProfileFromRow } from '../src/multiplayerProfile'
 import { playersWithRoomSessionFrames } from '../supabase/functions/_shared/multiplayerRoomSession'
+import { contrastRatio, createCssResolver } from './css-computed'
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8')
 const readPatronMigration = () => read('supabase/migrations/0116_patron_frames_and_loadout.sql')
@@ -34,6 +35,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup()
+  delete document.documentElement.dataset.theme
 })
 
 describe('patron frame registry', () => {
@@ -206,6 +208,33 @@ describe('membership badge', () => {
 
     const free = render(<MembershipBadge tier="none" />)
     expect(free.container.querySelector('.member-badge')).toBeNull()
+  })
+
+  it.each(['light', 'dark'])('keeps the text of the member badge at 4.5:1 or more in %s mode', (theme) => {
+    document.documentElement.dataset.theme = theme
+    const styles = ['src/index.css', 'src/screens/MultiplayerProfile.css', 'src/screens/PassportApp.css', 'src/components/WeekendLeague.css'].map(read)
+    const badge = <MembershipBadge tier="member" />
+    const view = render(
+      <>
+        <p>{badge}</p>
+        <div className="public-room">{badge}</div>
+        <div className="club-profile-membership">{badge}</div>
+        <div className="pass-rank-row">{badge}</div>
+        <div className="weekend-league-top"><span className="team-name-label is-member">{badge}</span></div>
+        <div className="friends-person-button">{badge}</div>
+        <div className="player-seat"><span className="seat-badge-row">{badge}</span></div>
+      </>,
+    )
+    const badges = [...view.container.querySelectorAll('.member-badge')]
+    expect(badges).toHaveLength(7)
+    for (const width of [390, 1440]) {
+      const css = createCssResolver(styles, { width })
+      for (const label of badges) {
+        const behind = css.background(label).color
+        expect(behind.a, 'the badge is opaque').toBe(1)
+        expect(contrastRatio(css.textColor(label), behind), `.${label.parentElement!.className} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+      }
+    }
   })
 
   it('reads the tier from a row and prefers patron over member', () => {

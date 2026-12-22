@@ -5,6 +5,7 @@ import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supa
 import { cors, json as responseJson, record, requiredEnv, text } from '../_shared/discord.ts'
 import { dailyCompatibleFingerprint } from '../_shared/dailyCompatibleFingerprints.ts'
 import { ruleDailyEngineVersion } from '../_shared/dailyEngineVersionPolicy.ts'
+import { currentDailyDayIndex, isDailyDayTaken } from '../_shared/dailyRankedWindow.ts'
 import {
   agendaEtagStanding,
   engineFingerprintStanding,
@@ -26,7 +27,6 @@ import {
 import {
   ENGINE_FINGERPRINT,
   type AuthoritativeDailyChallenge,
-  challengeDayIndex,
   type ReplayPoolData,
   validateDailyChallengeIdentity,
   verifyDailyChallengeReplay,
@@ -48,11 +48,6 @@ const MAX_BODY_BYTES = 32 * 1024
 const DAILY_ORIGIN_MS = Date.UTC(2026, 5, 16)
 const DAILY_DUEL_CUTOVER_DATE = '2026-07-17'
 const DAY_MS = 24 * 60 * 60 * 1000
-const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000
-// How many days before the current one of its slot a run is still taken: one that starts before the
-// rollover and ends after it is an honest late run, in both slots. The client keeps the same number
-// (src/dailyLeaderboard.ts); tests/daily-challenge-submit-behavior.test.ts holds this side to it.
-const DAILY_RANKED_DAYS_BACK = 2
 const CHALLENGE_KEY_SHAPE = /^\d{4}-\d{2}-\d{2}:[a-z]{2,6}(:x)?$/
 const replayPoolCache = new Map<string, Promise<HashedReplayPool<ReplayPoolData> | null>>()
 // The pool hash recorded for a Daily day (record_daily_replay_pool_hash), by
@@ -306,12 +301,8 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
   const canonicalNumber = Number.isFinite(challengeMs)
     ? Math.floor((challengeMs - DAILY_ORIGIN_MS) / DAY_MS) + 1
     : null
-  // The engine's day index owns rollover semantics (including the one-off early opening of the
-  // first Duel day). Hand-rolling `now - 3h` here rejected early-window submissions as "future".
-  const sentDayIndex = challengeMs / DAY_MS
-  const currentDayIndex = isExtraSlot
-    ? Math.floor((Date.now() - EXTRA_ROLLOVER_MS) / DAY_MS)
-    : challengeDayIndex(Date.now())
+  const slot = isExtraSlot ? 'extra' : 'main'
+  const nowMs = Date.now()
   if (
     !challengeDate || !pool || !challengeKey || !VALID_POOLS.has(pool) || !dailyNumber || !league || !mode
     || (suppliedChallengeKey
@@ -319,13 +310,13 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
       && requestedChallengeKey !== `${mainChallengeKey}:x`)
     || !Number.isFinite(challengeMs) || new Date(challengeMs).toISOString().slice(0, 10) !== challengeDate
     || dailyNumber !== canonicalNumber
-    || sentDayIndex > currentDayIndex || sentDayIndex < currentDayIndex - DAILY_RANKED_DAYS_BACK
+    || !isDailyDayTaken(challengeMs / DAY_MS, slot, nowMs)
   ) {
     console.warn('[daily-challenge-submit] invalid-challenge', JSON.stringify({
       // Client input: only a value with the shape of a key goes to the log.
       challengeKey: challengeKey && CHALLENGE_KEY_SHAPE.test(challengeKey) ? challengeKey : null,
-      slot: isExtraSlot ? 'extra' : 'main',
-      currentDay: new Date(currentDayIndex * DAY_MS).toISOString().slice(0, 10),
+      slot,
+      currentDay: new Date(currentDailyDayIndex(slot, nowMs) * DAY_MS).toISOString().slice(0, 10),
     }))
     throw new Error('invalid-challenge')
   }

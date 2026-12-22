@@ -22,6 +22,7 @@ import {
   applyVerificationVerdicts,
   fetchVerificationCandidates,
 } from '../_shared/leaderboardVerifyBatch.ts'
+import { dailyVerifyDates } from '../_shared/dailyRankedWindow.ts'
 import { membershipAt } from '../_shared/membership.ts'
 import { isReplayPoolHash, judgeOnRecordedPool, withReplayPoolContentHash, type HashedReplayPool } from '../_shared/replayPoolHash.ts'
 import { dailyEngineVersion, refreshEngineSchedule, type EngineScheduleRpc } from '../_shared/engineSchedule.ts'
@@ -35,9 +36,11 @@ import {
 import { withSentry } from '../_shared/sentry.ts'
 
 const DAY_MS = 24 * 3_600_000
-const ROLLOVER_MS = 3 * 3_600_000
 const REPLAY_POOLS_BUCKET = 'replay-pools'
 const DEFAULT_MAX_ROWS = 240
+// The newest days of dailyVerifyDates: the current day of the main Daily and the one before it, which
+// is the current day of the extra until 15:00 UTC.
+const CURRENT_DATES = 2
 const replayPoolCache = new Map<string, Promise<HashedReplayPool<ReplayPoolData> | null>>()
 
 interface ScoreRow extends VerificationScoreRow {
@@ -170,15 +173,6 @@ function replayRow(row: ScoreRow) {
   }
 }
 
-function challengeDateIso(dayIndex: number): string {
-  return new Date(dayIndex * DAY_MS + ROLLOVER_MS).toISOString().slice(0, 10)
-}
-
-function targetChallengeDates(nowMs = Date.now()): string[] {
-  const current = Math.floor((nowMs - ROLLOVER_MS) / DAY_MS)
-  return [challengeDateIso(current), challengeDateIso(current - 1)]
-}
-
 function maxRows(): number {
   const parsed = Number.parseInt(Deno.env.get('LEADERBOARD_VERIFY_MAX_ROWS') ?? '', 10)
   return Number.isFinite(parsed) && parsed > 0 ? parsed : DEFAULT_MAX_ROWS
@@ -188,8 +182,9 @@ function replayPoolPath(pool: string, engineVersion: number): string {
   return `v${engineVersion}/${pool}.json`
 }
 
-// A Daily plays the engine version of its day (engineVersionForDailyDay): on the day the next version
-// starts, yesterday's rows replay on the previous version's pools and today's on the new ones.
+// A Daily plays the engine version of its day (engineVersionForDailyDay): when the next version
+// starts, the rows of the days before it replay on the previous version's pools and today's on the
+// new ones.
 function challengeDateEngineVersion(challengeDate: string): number {
   return dailyEngineVersion(Math.floor(Date.parse(`${challengeDate}T00:00:00Z`) / DAY_MS))
 }
@@ -275,6 +270,131 @@ function replayPool(admin: SupabaseClient, pool: string, engineVersion: number):
   return cached
 }
 
+// Judges the unsettled rows of `dates` and writes their verdicts.
+async function verifyDates(admin: SupabaseClient, dates: readonly string[]) {
+  // One batch per engine version: the dates share one except in the first days of a version.
+  const datesByVersion = new Map<number, string[]>()
+  for (const date of dates) {
+    const engineVersion = challengeDateEngineVersion(date)
+    datesByVersion.set(engineVersion, [...(datesByVersion.get(engineVersion) ?? []), date])
+  }
+  const batches = await Promise.all([...datesByVersion].map(async ([engineVersion, versionDates]) => {
+    const data = await fetchVerificationCandidates(admin, versionDates, maxRows(), engineVersion)
+    const bundles = data
+      .map(candidateBundle)
+      .filter((bundle): bundle is CandidateBundle => !!bundle)
+    const plans = planVerificationBatch(
+      bundles.map((bundle) => bundle.row),
+      bundles.flatMap((bundle) => bundle.trace ? [bundle.trace] : []),
+      bundles.flatMap((bundle) => bundle.profile ? [bundle.profile] : []),
+      engineVersion,
+    )
+    return { engineVersion, bundles, plans }
+  }))
+  const agendaByScore = new Map(batches.flatMap(({ bundles }) =>
+    bundles.map((bundle) => [`${bundle.row.challenge_key}:${bundle.row.user_id}`, bundle.agenda] as const)))
+  const plans = batches.flatMap(({ engineVersion, plans }) => plans.map((plan) => ({ ...plan, engineVersion })))
+  const replayPlans = plans.filter((plan) => plan.action === 'replay')
+  const groups = [...new Set(replayPlans.map((plan) => `${plan.engineVersion}:${replayPoolGroup(plan.row.pool, plan.row.league)}`))]
+  const poolEntries = await Promise.all(groups.map(async (key) => {
+    const [engineVersion, group] = [Number(key.slice(0, key.indexOf(':'))), key.slice(key.indexOf(':') + 1)]
+    return [key, await replayPool(admin, group, engineVersion)] as const
+  }))
+  const poolsByGroup = new Map(poolEntries)
+  const startPoolHashes = replayPlans.length > 0 ? await dailyStartPoolHashes(admin, dates) : new Map<string, string>()
+  const verdicts: Array<{
+    challenge_key: string
+    user_id: string
+    verified: boolean | null
+    verify_note: string | null
+  }> = []
+  let verified = 0
+  let rejected = 0
+  let skipped = 0
+
+  for (const plan of plans) {
+    if (plan.action === 'leave') {
+      skipped++
+      continue
+    }
+    if (plan.action === 'apply') {
+      verdicts.push({
+        challenge_key: plan.row.challenge_key,
+        user_id: plan.row.user_id,
+        verified: null,
+        verify_note: plan.verifyNote,
+      })
+      skipped++
+      continue
+    }
+
+    const group = replayPoolGroup(plan.row.pool, plan.row.league)
+    const replayPools = poolsByGroup.get(`${plan.engineVersion}:${group}`)
+    if (!replayPools) {
+      verdicts.push({
+        challenge_key: plan.row.challenge_key,
+        user_id: plan.row.user_id,
+        verified: null,
+        verify_note: 'indeterminate:replay-pool-unavailable',
+      })
+      skipped++
+      continue
+    }
+    const replayed = await verifyDailyChallengeReplay(
+      replayRow(plan.row),
+      plan.trace,
+      {
+        paidEntitled: membershipAt(plan.profile, plan.row.created_at),
+        authoritativeChallenge: agendaByScore.get(`${plan.row.challenge_key}:${plan.row.user_id}`) ?? null,
+      },
+      replayPools,
+    ).catch((replayError: unknown) => ({
+      status: 'indeterminate' as const,
+      reason: `exception:${replayError instanceof Error ? replayError.message : String(replayError)}`,
+    }))
+    // verified = false only on the pool the Daily day started on: a row of a day whose pool
+    // changed since (a replay-pools upload) or was never recorded stays verified = null.
+    const result = judgeOnRecordedPool(
+      replayed,
+      startPoolHashes.get(`${plan.row.challenge_date}:${plan.engineVersion}:${group}`) ?? null,
+      replayPools.contentHash,
+    )
+    if (result.status === 'match') {
+      verdicts.push({
+        challenge_key: plan.row.challenge_key,
+        user_id: plan.row.user_id,
+        verified: true,
+        verify_note: null,
+      })
+      verified++
+    } else if (result.status === 'mismatch') {
+      verdicts.push({
+        challenge_key: plan.row.challenge_key,
+        user_id: plan.row.user_id,
+        verified: false,
+        verify_note: result.reason,
+      })
+      rejected++
+    } else {
+      verdicts.push({
+        challenge_key: plan.row.challenge_key,
+        user_id: plan.row.user_id,
+        verified: null,
+        verify_note: `indeterminate:${result.reason}`.slice(0, 160),
+      })
+      console.warn('[leaderboard-verify] replay indeterminate', JSON.stringify({
+        challengeKey: plan.row.challenge_key,
+        userId: plan.row.user_id,
+        reason: result.reason,
+      }))
+      skipped++
+    }
+  }
+
+  await applyVerificationVerdicts(admin, verdicts)
+  return { datesByVersion, considered: plans.length, verified, rejected, skipped }
+}
+
 Deno.serve(withSentry('leaderboard-verify', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
@@ -284,138 +404,25 @@ Deno.serve(withSentry('leaderboard-verify', async (req) => {
       requiredEnv('SUPABASE_SERVICE_ROLE_KEY'),
       { auth: { persistSession: false } },
     )
-    const dates = targetChallengeDates()
+    const dates = dailyVerifyDates(Date.now())
     await refreshEngineSchedule(admin as unknown as EngineScheduleRpc)
-    // One batch per engine version: the two dates share one except on the day a version starts.
-    const datesByVersion = new Map<number, string[]>()
-    for (const date of dates) {
-      const engineVersion = challengeDateEngineVersion(date)
-      datesByVersion.set(engineVersion, [...(datesByVersion.get(engineVersion) ?? []), date])
-    }
-    const batches = await Promise.all([...datesByVersion].map(async ([engineVersion, versionDates]) => {
-      const data = await fetchVerificationCandidates(admin, versionDates, maxRows(), engineVersion)
-      const bundles = data
-        .map(candidateBundle)
-        .filter((bundle): bundle is CandidateBundle => !!bundle)
-      const plans = planVerificationBatch(
-        bundles.map((bundle) => bundle.row),
-        bundles.flatMap((bundle) => bundle.trace ? [bundle.trace] : []),
-        bundles.flatMap((bundle) => bundle.profile ? [bundle.profile] : []),
-        engineVersion,
-      )
-      return { engineVersion, bundles, plans }
-    }))
-    const agendaByScore = new Map(batches.flatMap(({ bundles }) =>
-      bundles.map((bundle) => [`${bundle.row.challenge_key}:${bundle.row.user_id}`, bundle.agenda] as const)))
-    const plans = batches.flatMap(({ engineVersion, plans }) => plans.map((plan) => ({ ...plan, engineVersion })))
-    const replayPlans = plans.filter((plan) => plan.action === 'replay')
-    const groups = [...new Set(replayPlans.map((plan) => `${plan.engineVersion}:${replayPoolGroup(plan.row.pool, plan.row.league)}`))]
-    const poolEntries = await Promise.all(groups.map(async (key) => {
-      const [engineVersion, group] = [Number(key.slice(0, key.indexOf(':'))), key.slice(key.indexOf(':') + 1)]
-      return [key, await replayPool(admin, group, engineVersion)] as const
-    }))
-    const poolsByGroup = new Map(poolEntries)
-    const startPoolHashes = replayPlans.length > 0 ? await dailyStartPoolHashes(admin, dates) : new Map<string, string>()
-    const verdicts: Array<{
-      challenge_key: string
-      user_id: string
-      verified: boolean | null
-      verify_note: string | null
-    }> = []
-    let verified = 0
-    let rejected = 0
-    let skipped = 0
-
-    for (const plan of plans) {
-      if (plan.action === 'leave') {
-        skipped++
-        continue
-      }
-      if (plan.action === 'apply') {
-        verdicts.push({
-          challenge_key: plan.row.challenge_key,
-          user_id: plan.row.user_id,
-          verified: null,
-          verify_note: plan.verifyNote,
-        })
-        skipped++
-        continue
-      }
-
-      const group = replayPoolGroup(plan.row.pool, plan.row.league)
-      const replayPools = poolsByGroup.get(`${plan.engineVersion}:${group}`)
-      if (!replayPools) {
-        verdicts.push({
-          challenge_key: plan.row.challenge_key,
-          user_id: plan.row.user_id,
-          verified: null,
-          verify_note: 'indeterminate:replay-pool-unavailable',
-        })
-        skipped++
-        continue
-      }
-      const replayed = await verifyDailyChallengeReplay(
-        replayRow(plan.row),
-        plan.trace,
-        {
-          paidEntitled: membershipAt(plan.profile, plan.row.created_at),
-          authoritativeChallenge: agendaByScore.get(`${plan.row.challenge_key}:${plan.row.user_id}`) ?? null,
-        },
-        replayPools,
-      ).catch((replayError: unknown) => ({
-        status: 'indeterminate' as const,
-        reason: `exception:${replayError instanceof Error ? replayError.message : String(replayError)}`,
-      }))
-      // verified = false only on the pool the Daily day started on: a row of a day whose pool
-      // changed since (a replay-pools upload) or was never recorded stays verified = null.
-      const result = judgeOnRecordedPool(
-        replayed,
-        startPoolHashes.get(`${plan.row.challenge_date}:${plan.engineVersion}:${group}`) ?? null,
-        replayPools.contentHash,
-      )
-      if (result.status === 'match') {
-        verdicts.push({
-          challenge_key: plan.row.challenge_key,
-          user_id: plan.row.user_id,
-          verified: true,
-          verify_note: null,
-        })
-        verified++
-      } else if (result.status === 'mismatch') {
-        verdicts.push({
-          challenge_key: plan.row.challenge_key,
-          user_id: plan.row.user_id,
-          verified: false,
-          verify_note: result.reason,
-        })
-        rejected++
-      } else {
-        verdicts.push({
-          challenge_key: plan.row.challenge_key,
-          user_id: plan.row.user_id,
-          verified: null,
-          verify_note: `indeterminate:${result.reason}`.slice(0, 160),
-        })
-        console.warn('[leaderboard-verify] replay indeterminate', JSON.stringify({
-          challengeKey: plan.row.challenge_key,
-          userId: plan.row.user_id,
-          reason: result.reason,
-        }))
-        skipped++
-      }
-    }
-
-    await applyVerificationVerdicts(admin, verdicts)
+    // Two passes: the current days are judged and written before the older ones are read, so whatever
+    // is unsettled there neither takes a row of their batch nor delays or loses their verdicts.
+    const passes = [
+      await verifyDates(admin, dates.slice(0, CURRENT_DATES)),
+      await verifyDates(admin, dates.slice(CURRENT_DATES)),
+    ]
+    const total = (count: 'considered' | 'verified' | 'rejected' | 'skipped') => passes.reduce((sum, pass) => sum + pass[count], 0)
 
     return json({
       ok: true,
       engineVersion: ENGINE_VERSION,
-      engineVersions: Object.fromEntries([...datesByVersion].flatMap(([version, versionDates]) => versionDates.map((date) => [date, version]))),
+      engineVersions: Object.fromEntries(passes.flatMap((pass) => [...pass.datesByVersion].flatMap(([version, versionDates]) => versionDates.map((date) => [date, version])))),
       dates,
-      considered: plans.length,
-      verified,
-      rejected,
-      skipped,
+      considered: total('considered'),
+      verified: total('verified'),
+      rejected: total('rejected'),
+      skipped: total('skipped'),
     })
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)

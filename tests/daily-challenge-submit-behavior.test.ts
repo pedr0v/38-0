@@ -40,14 +40,15 @@ const denoAvailable = spawnSync('deno', ['--version'], { stdio: 'ignore' }).stat
 
 type Row = Record<string, unknown>
 type Step = { status: number; body: Row; warns: string[]; rpcCalls: { name: string; args: Row }[]; downloads: string[] }
+type VerifyStep = Step & { reads: string[] }
 type Scenario = { now: string; storage?: Record<string, string>; rpc?: Row; rpcFail?: string[]; requests: Row[] }
 
 const userId = '11111111-1111-4111-8111-111111111111'
 let scratch = ''
 let scenarioCount = 0
 
-function runDeno(file: string) {
-  return spawnSync('deno', ['run', '--cached-only', ...RUN_FLAGS, harness, file], {
+function runDeno(script: string, file: string) {
+  return spawnSync('deno', ['run', '--cached-only', ...RUN_FLAGS, script, file], {
     cwd: root,
     encoding: 'utf8',
     timeout: 60_000,
@@ -59,9 +60,24 @@ function runDeno(file: string) {
   })
 }
 
-function run(scenario: Scenario): Step[] {
+function runHarness<T extends Step>(script: string, marker: string, scenario: Row): T[] {
   const file = join(scratch, `scenario-${scenarioCount++}.json`)
-  writeFileSync(file, JSON.stringify({
+  writeFileSync(file, JSON.stringify(scenario))
+  let result = runDeno(script, file)
+  // First run on a machine whose Deno cache lacks the function's modules: fetch them once, checked
+  // against deno.lock (the same modules `npm run functions:check` downloads), then run offline again.
+  if (result.status !== 0 && /cache|cached-only/i.test(result.stderr)) {
+    const cache = spawnSync('deno', ['cache', '--allow-import', ...LOCK_FLAGS, script], { cwd: root, encoding: 'utf8', timeout: 120_000 })
+    if (cache.status !== 0) throw new Error(`deno cache failed for ${script}:\n${cache.stderr}`)
+    result = runDeno(script, file)
+  }
+  const line = result.stdout.split('\n').find((entry) => entry.startsWith(marker))
+  if (!line) throw new Error(`harness failed (exit ${result.status}):\n${result.stderr}\n${result.stdout}`)
+  return JSON.parse(line.slice(marker.length)) as T[]
+}
+
+function run(scenario: Scenario): Step[] {
+  return runHarness(harness, RESULT_MARKER, {
     user: { id: userId },
     rpc: {
       // The start of ENGINE_VERSION, as the database gives it.
@@ -77,18 +93,7 @@ function run(scenario: Scenario): Step[] {
     now: scenario.now,
     storage: scenario.storage,
     requests: scenario.requests,
-  }))
-  let result = runDeno(file)
-  // First run on a machine whose Deno cache lacks the function's modules: fetch them once, checked
-  // against deno.lock (the same modules `npm run functions:check` downloads), then run offline again.
-  if (result.status !== 0 && /cache|cached-only/i.test(result.stderr)) {
-    const cache = spawnSync('deno', ['cache', '--allow-import', ...LOCK_FLAGS, harness], { cwd: root, encoding: 'utf8', timeout: 120_000 })
-    if (cache.status !== 0) throw new Error(`deno cache failed for the daily-challenge-submit harness:\n${cache.stderr}`)
-    result = runDeno(file)
-  }
-  const line = result.stdout.split('\n').find((entry) => entry.startsWith(RESULT_MARKER))
-  if (!line) throw new Error(`harness failed (exit ${result.status}):\n${result.stderr}\n${result.stdout}`)
-  return JSON.parse(line.slice(RESULT_MARKER.length)) as Step[]
+  })
 }
 
 interface Run {
@@ -841,5 +846,157 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the days a ranked run i
       expect(logged(step, 'invalid-challenge'), keys[i]).toEqual({ challengeKey: null, slot: 'main', currentDay: DAY })
       expect(step.warns.join('\n'), keys[i]).not.toContain(userId)
     })
+  }, 120_000)
+})
+
+// leaderboard-verify settles the runs that daily-challenge-submit took without a verdict, so it has
+// to look at every day that one takes. Both real functions run here at the same instant: a window
+// that moves on one side only fails these tests.
+describe.skipIf(!denoAvailable)('leaderboard-verify: the days a ranked run is taken (Deno)', () => {
+  const DAY = '2026-12-10'
+  beforeAll(() => {
+    scratch = mkdtempSync(join(tmpdir(), '38-0-daily-window-'))
+  })
+  afterAll(() => {
+    rmSync(scratch, { recursive: true, force: true })
+  })
+
+  const verifyAt = (now: string, scenario: { candidates?: Row[]; tables?: Row; storage?: Record<string, string> } = {}) =>
+    runHarness<VerifyStep>(join(root, 'tests/deno/leaderboard-verify-harness.ts'), '@@leaderboard-verify-harness@@', {
+      now,
+      rpc: {
+        engine_version_starts_at: ENGINE_VERSION_STARTS_AT,
+        daily_verify_candidates: scenario.candidates ?? [],
+        daily_apply_verdicts: scenario.candidates?.length ?? 0,
+      },
+      tables: scenario.tables,
+      storage: scenario.storage,
+    })[0]
+
+  // The days around DAY the real daily-challenge-submit takes at `now`, newest first. No pool
+  // object: a run it takes is committed with verified = null, one of those the cron is for.
+  const takenAt = (now: string) => {
+    const days = [2, 1, 0, -1, -2, -3, -4, -5].map((offset) => dayAfter(DAY, offset))
+    const sent = (['main', 'extra'] as const).flatMap((slot) => days.map((day) => ({ slot, day })))
+    const steps = run({
+      now,
+      requests: sent.map(({ slot, day }) => {
+        const dayIndex = dailyDuelDayIndexForDate(day)
+        const challenge = slot === 'extra' ? dailyExtraChallengeFor(dayIndex)! : dailyChallengeFor('br', dayIndex)
+        submissions += 1
+        return {
+          submissionId: `00000000-0000-4000-8000-${String(submissions).padStart(12, '0')}`,
+          expectedUserId: userId,
+          challengeDate: day,
+          challengeKey: `${day}:${challenge.group}${slot === 'extra' ? ':x' : ''}`,
+          pool: challenge.group,
+          dailyNumber: challenge.number,
+          league: challenge.league,
+          mode: challenge.mode,
+          duelSide: 'A',
+          points: 18,
+          wins: 6,
+          draws: 0,
+          losses: 0,
+          goalDifference: 12,
+          trace: { v: 1, f: '4-3-3', s: 'balanced', u: 'A', d: [] },
+          engineVersion: ENGINE_VERSION,
+          engineFingerprint: ENGINE_FINGERPRINT,
+        }
+      }),
+    })
+    const taken = { main: [] as string[], extra: [] as string[] }
+    steps.forEach((step, i) => {
+      const { slot, day } = sent[i]
+      if (step.body.error === 'invalid-challenge') return
+      expect([step.status, step.body.verifyNote], `${slot} ${day} ${JSON.stringify(step.body)}`).toEqual([200, 'indeterminate:replay-pool-unavailable'])
+      taken[slot].push(day)
+    })
+    return taken
+  }
+
+  // The main Daily turns at 03:00 UTC, the extra at 15:00 UTC: in between, the extra is a day behind.
+  it.each([
+    ['at the turn of the main Daily', `${DAY}T03:00:00.000Z`, -1],
+    ['before the turn of the extra', `${DAY}T14:59:59.999Z`, -1],
+    ['at the turn of the extra', `${DAY}T15:00:00.000Z`, 0],
+    ['before the next turn of the main Daily', `${dayAfter(DAY, 1)}T02:59:59.999Z`, 0],
+  ] as const)('covers every day both slots are taken for %s', (_when, now, extraDay) => {
+    const taken = takenAt(now)
+    expect(taken).toEqual({
+      main: [0, -1, -2].map((offset) => dayAfter(DAY, offset)),
+      extra: [0, -1, -2].map((offset) => dayAfter(DAY, extraDay + offset)),
+    })
+
+    const step = verifyAt(now)
+    expect(step.status, JSON.stringify(step.body)).toBe(200)
+    const dates = step.body.dates as string[]
+    expect(dates).toEqual(expect.arrayContaining([...taken.main, ...taken.extra]))
+    // The fourth day stays until 03:00 UTC, so a run taken just before 15:00 UTC is still seen.
+    expect(dates).toEqual([0, -1, -2, -3].map((offset) => dayAfter(DAY, offset)))
+    // The older days have a batch of their own, read after the verdicts of the current ones are
+    // written. In a batch, daily_verify_candidates follows the order of the days: newest first.
+    expect(rpcArgs(step, 'daily_verify_candidates')).toEqual([dates.slice(0, 2), dates.slice(2)]
+      .map((days) => ({ p_dates: days, p_limit: 240, p_engine_version: ENGINE_VERSION })))
+    expect(rpcNames(step)).toEqual(['daily_verify_candidates', 'daily_apply_verdicts', 'daily_verify_candidates', 'daily_apply_verdicts'])
+  }, 120_000)
+
+  it('asks for each day on the engine version it was played', () => {
+    const step = verifyAt(noonOf(FIRST_V8_DAY))
+    expect(rpcArgs(step, 'daily_verify_candidates').map((args) => [args.p_engine_version, args.p_dates])).toEqual([
+      [ENGINE_VERSION, [FIRST_V8_DAY]],
+      [PREVIOUS_ENGINE_VERSION, [LAST_V7_DAY]],
+      [PREVIOUS_ENGINE_VERSION, [dayAfter(LAST_V7_DAY, -1), dayAfter(LAST_V7_DAY, -2)]],
+    ])
+  }, 120_000)
+
+  it('settles an extra of the oldest day only on proof', async () => {
+    const played = await playedRun(DAY, ENGINE_VERSION, undefined, 'extra')
+    const now = `${dayAfter(DAY, 3)}T14:30:00.000Z`
+    const candidate = (score: DailyReplayScore) => {
+      const { duelSide, ...row } = played.row
+      return {
+        row: {
+          ...row,
+          duel_side: duelSide,
+          user_id: userId,
+          points: score.points,
+          wins: score.wins,
+          draws: score.draws,
+          losses: score.losses,
+          goal_difference: score.goalDifference,
+          final_position: score.finalPosition,
+          won_title: score.wonTitle,
+          is_perfect: score.isPerfect,
+          created_at: now,
+          verify_note: 'indeterminate:replay-pool-unavailable',
+        },
+        trace: { challenge_key: played.row.challenge_key, user_id: userId, engine_version: ENGINE_VERSION, trace: played.trace },
+        profile: { id: userId },
+        agenda: null,
+      }
+    }
+    const hashes = {
+      daily_replay_pool_hashes: [{
+        challenge_date: DAY,
+        engine_version: ENGINE_VERSION,
+        pool_group: played.object.slice(played.object.indexOf('/') + 1, -'.json'.length),
+        pool_hash: played.recorded.record_daily_replay_pool_hash,
+      }],
+    }
+    const storage = { [played.object]: played.file }
+    const verdict = (score: DailyReplayScore, scenario: { tables?: Row; storage?: Record<string, string> }) => {
+      const step = verifyAt(now, { candidates: [candidate(score)], ...scenario })
+      const [{ verified, verify_note: note }] = rpcArgs(step, 'daily_apply_verdicts').flatMap((args) => (args.p_verdicts ?? []) as Row[])
+      return { verified, note, step }
+    }
+
+    expect(verdict(played.score, { tables: hashes, storage })).toMatchObject({ verified: true, note: null })
+    const cheat = verdict(forged(played.score), { tables: hashes, storage })
+    expect(cheat).toMatchObject({ verified: false, note: expect.stringMatching(/^score:/) })
+    expect(cheat.step.reads.find((read) => read.startsWith('daily_replay_pool_hashes?'))).toContain(DAY)
+    // Without the whole proof the run stays taken, with the reason in its note.
+    expect(verdict(forged(played.score), { storage })).toMatchObject({ verified: null, note: expect.stringMatching(/^indeterminate:replay-pool-unrecorded:/) })
+    expect(verdict(forged(played.score), { tables: hashes })).toMatchObject({ verified: null, note: 'indeterminate:replay-pool-unavailable' })
   }, 120_000)
 })

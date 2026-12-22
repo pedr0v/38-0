@@ -21,6 +21,7 @@ import {
 } from '../_shared/billingAudit.ts'
 import { applyBillingEvent, definedRow, type AttemptRow, type BillingEvent } from '../_shared/membership.ts'
 import { nativeStoreAccountId, requireRestorableNativeStoreAccount } from '../_shared/nativeStoreAccount.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -409,7 +410,7 @@ function validatorResponse(e: Entitlement) {
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('native-store-validate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -444,4 +445,4 @@ Deno.serve(async (req) => {
     const message = e instanceof Error ? e.message : String(e)
     return json({ validator: { ok: false, message }, error: message }, 400)
   }
-})
+}))

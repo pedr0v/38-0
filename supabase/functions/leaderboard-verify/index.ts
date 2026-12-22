@@ -32,6 +32,7 @@ import {
   type ReplayPoolData,
   verifyDailyChallengeReplay,
 } from '../_shared/engineBundle.mjs'
+import { withSentry } from '../_shared/sentry.ts'
 
 const DAY_MS = 24 * 3_600_000
 const ROLLOVER_MS = 3 * 3_600_000
@@ -274,7 +275,7 @@ function replayPool(admin: SupabaseClient, pool: string, engineVersion: number):
   return cached
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('leaderboard-verify', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     if (!isCronAuthorizedRequest(req)) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -421,4 +422,4 @@ Deno.serve(async (req) => {
     console.error('[leaderboard-verify]', message)
     return json({ ok: false, error: message, engineVersion: ENGINE_VERSION }, 500)
   }
-})
+}))

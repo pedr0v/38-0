@@ -5,6 +5,7 @@ import {
   loadFocusPaymentProof, reconcileFocusInvoice, validateFiscalTemplate, type FocusEnvironment, type FocusPayment,
 } from '../_shared/focusInvoice.ts'
 import { wooviApiBaseUrl, wooviApiRequest, WooviApiError } from '../_shared/woovi.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 interface InvoiceRow extends FocusPayment {
   id: string
@@ -15,7 +16,7 @@ interface InvoiceRow extends FocusPayment {
   attempts: number
 }
 
-Deno.serve(async req => {
+Deno.serve(withSentry('focus-invoice-reconcile', async req => {
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
   const serviceRole = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
   const cronSecret = Deno.env.get('FOCUS_NFE_CRON_SECRET') ?? ''
@@ -157,4 +158,4 @@ Deno.serve(async req => {
     }
   }))
   return json({ ok: true, environment, ...counts })
-})
+}))

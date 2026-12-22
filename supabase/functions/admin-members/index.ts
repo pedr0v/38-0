@@ -43,6 +43,7 @@ import {
 import { asaasAttemptStatus, stripeAttemptStatus } from '../_shared/billingAudit.ts'
 import { adminCheckoutAttempts } from '../_shared/adminPayments.ts'
 import { membershipOf } from '../_shared/membership.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -1084,7 +1085,7 @@ async function recordReferralPayout(adminClient: unknown, body: Row, adminEmail:
   return { payout_id: data }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('admin-members', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const allowedEmail = Deno.env.get('ADMIN_EMAIL') ?? DEFAULT_ADMIN_EMAIL
@@ -1560,4 +1561,4 @@ Deno.serve(async (req) => {
     console.error('[admin-members]', e)
     return json({ error: String(e) }, 400)
   }
-})
+}))

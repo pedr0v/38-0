@@ -14,6 +14,7 @@ import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { stripeRenewalCancelable } from '../_shared/stripeRenewal.ts'
 import { NOT_AN_ERROR } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY')
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, { apiVersion: '2024-06-20' }) : null
@@ -53,7 +54,7 @@ function failure(error: unknown): string {
   return typeof status === 'number' ? `${status} ${error.message}` : error.message
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('stripe-cancel', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
   try {
@@ -96,4 +97,4 @@ Deno.serve(async (req) => {
     console.error('[stripe-cancel] failed', failure(error))
     return json({ error: 'stripe-cancel-failed' }, 502)
   }
-})
+}))

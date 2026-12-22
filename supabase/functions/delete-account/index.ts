@@ -5,6 +5,7 @@
 // Deploy:
 //   supabase functions deploy delete-account
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -14,7 +15,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('delete-account', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -35,4 +36,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: e instanceof Error ? e.message : String(e) }, 400)
   }
-})
+}))

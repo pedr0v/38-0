@@ -52,6 +52,7 @@ import {
   type WooviRecurringStart,
 } from '../_shared/woovi.ts'
 import { errorMessage } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -108,7 +109,7 @@ function claimFailure(error: { code?: string; message?: string }): Response {
   return json({ error: 'woovi-attempt-write-failed' }, 500)
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('woovi-checkout', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
   try {
@@ -598,4 +599,4 @@ Deno.serve(async (req) => {
     console.error('[woovi-checkout] failed', error instanceof WooviApiError ? error.diagnostic : message)
     return json({ error: message }, status)
   }
-})
+}))

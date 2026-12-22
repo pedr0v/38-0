@@ -31,6 +31,7 @@ import {
   verifyDailyChallengeReplay,
 } from '../_shared/engineBundle.mjs'
 import { CLIENT_BUILD_ID } from '../../../src/clientBuild.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 type Row = Record<string, unknown>
 const REPLAY_POOLS_BUCKET = 'replay-pools'
@@ -344,7 +345,7 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('daily-challenge-submit', async (req) => {
   // Every answer of the request goes through here, the one of the catch below too.
   let answeredDailyVersion: number | undefined
   const json = (body: unknown, status = 200) => stampedJson(body, status, answeredDailyVersion)
@@ -648,4 +649,4 @@ Deno.serve(async (req) => {
       : message.startsWith('invalid-') || message.includes('submission id reused') ? 422 : 500
     return json({ ok: false, error: message }, status)
   }
-})
+}))

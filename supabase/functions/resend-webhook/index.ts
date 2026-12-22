@@ -9,6 +9,7 @@ import {
   emailProviderEventRpcArgs,
   handleResendWebhook,
 } from '../_shared/resendWebhook.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 function requiredEnv(name: string): string {
   const value = Deno.env.get(name)
@@ -16,7 +17,7 @@ function requiredEnv(name: string): string {
   return value
 }
 
-Deno.serve((req) =>
+Deno.serve(withSentry('resend-webhook', (req) =>
   handleResendWebhook(req, {
     secret: () => Deno.env.get('RESEND_WEBHOOK_SECRET'),
     record: async (event) => {
@@ -29,5 +30,5 @@ Deno.serve((req) =>
       if (error) throw new Error(error.message ?? error.code ?? 'record-email-provider-event-failed')
       return emailProviderEventResult(data)
     },
-  })
+  }))
 )

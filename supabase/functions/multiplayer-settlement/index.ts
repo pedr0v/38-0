@@ -29,6 +29,7 @@ import { settlementSql } from '../_shared/mpSettlement/postgres.ts'
 import { sweepSettlements } from '../_shared/mpSettlement/sweep.ts'
 import { record } from '../_shared/rowValues.ts'
 import { errorMessage } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 function authorized(req: Request): boolean {
   const secret = Deno.env.get('MP_SETTLEMENT_CRON_SECRET')?.trim() ?? ''
@@ -41,7 +42,7 @@ function limitFrom(body: unknown): number {
   return typeof requested === 'number' && Number.isInteger(requested) ? Math.max(1, Math.min(requested, 50)) : 20
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('multiplayer-settlement', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ ok: false, error: 'method-not-allowed' }, 405)
   if (!authorized(req)) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -59,4 +60,4 @@ Deno.serve(async (req) => {
     console.error('mp-settlement-sweep-failed', errorMessage(error).slice(0, 300))
     return json({ ok: false, error: 'sweep-failed' }, 500)
   }
-})
+}))

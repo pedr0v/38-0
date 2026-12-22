@@ -8,6 +8,7 @@ import { asBillingDbClient, type BillingDbClient } from '../_shared/billing.ts'
 import { abacatepayAttemptStatus } from '../_shared/billingAudit.ts'
 import { brAccessPeriodMs, brVisiblePeriodMs } from '../_shared/brPlans.ts'
 import { applyBillingEvent, recordBillingAttempt, resolveBillingPlan, type AttemptRow } from '../_shared/membership.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const ABACATEPAY_KEY = Deno.env.get('ABACATEPAY_API_KEY')
 const ABACATEPAY_API = 'https://api.abacatepay.com/v2'
@@ -78,7 +79,7 @@ async function checkoutIdsForUser(admin: BillingDbClient, userId: string): Promi
   return ids
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('abacatepay-reconcile', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supa = createClient(
@@ -158,4 +159,4 @@ Deno.serve(async (req) => {
   } catch (e) {
     return json({ error: String(e) }, 400)
   }
-})
+}))

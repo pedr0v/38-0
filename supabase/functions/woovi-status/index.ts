@@ -21,6 +21,7 @@ import {
 import { processWooviPayment } from '../_shared/wooviBilling.ts'
 import { patronUpgradeHandler } from '../_shared/patronUpgrade.ts'
 import { NOT_AN_ERROR } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -41,7 +42,7 @@ function publicStatus(providerStatus: string | undefined): 'pending' | 'expired'
   return 'pending'
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('woovi-status', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ error: 'method-not-allowed' }, 405)
   let admin: SupabaseClient | undefined
@@ -236,4 +237,4 @@ Deno.serve(async (req) => {
     console.error('[woovi-status] failed', message)
     return json({ error: message }, error instanceof WooviApiError && error.status < 500 ? 400 : 502)
   }
-})
+}))

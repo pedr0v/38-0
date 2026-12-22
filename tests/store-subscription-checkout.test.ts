@@ -10,6 +10,7 @@ import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasPromoInvoice from '../supabase/functions/_shared/asaasPromoInvoice'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
+import * as sentry from '../supabase/functions/_shared/sentry'
 import * as cardCheckouts from '../supabase/functions/_shared/cardCheckouts'
 import * as checkoutEligibility from '../supabase/functions/_shared/checkoutEligibility'
 import * as membership from '../supabase/functions/_shared/membership'
@@ -47,7 +48,7 @@ function edgeHandler(entry: string, db: unknown, modules: Record<string, unknown
   const compiled = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText
-  const imports: Record<string, unknown> = { 'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db }, ...modules }
+  const imports: Record<string, unknown> = { 'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db }, '../_shared/sentry.ts': sentry, ...modules }
   new Function('require', 'exports', 'Deno', compiled)(
     (name: string) => { if (!(name in imports)) throw new Error(`Unexpected dependency ${name}`); return imports[name] },
     {},

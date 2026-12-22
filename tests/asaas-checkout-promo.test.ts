@@ -10,6 +10,7 @@ import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasPromoInvoice from '../supabase/functions/_shared/asaasPromoInvoice'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
+import * as sentry from '../supabase/functions/_shared/sentry'
 import * as cardCheckouts from '../supabase/functions/_shared/cardCheckouts'
 import * as checkoutEligibility from '../supabase/functions/_shared/checkoutEligibility'
 import * as membership from '../supabase/functions/_shared/membership'
@@ -42,6 +43,7 @@ function checkoutHandler(db: unknown) {
   }).outputText
   const modules: Record<string, unknown> = {
     'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db },
+    '../_shared/sentry.ts': sentry,
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/asaasPromoInvoice.ts': asaasPromoInvoice,
     '../_shared/billing.ts': billing,

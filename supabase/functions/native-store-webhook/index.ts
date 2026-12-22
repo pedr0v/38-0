@@ -21,6 +21,7 @@ import { applyBillingEvent, definedRow, recordBillingAttempt, resolveBillingUser
 import { nativeStoreAccountId, userIdFromStoreAccount } from '../_shared/nativeStoreAccount.ts'
 import { factTimestamp } from '../_shared/posthog.ts'
 import { webhookSecretAuthorized } from '../_shared/webhookSecret.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -425,7 +426,7 @@ async function handleGoogle(body: Row) {
   return { ok: true, provider: 'google', userId, paid: entitlement.paid, eventType, eventId: entitlement.eventId }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('native-store-webhook', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   const auth = authorized(req)
   if (!auth.ok) return json({ error: auth.error }, auth.status ?? 500)
@@ -440,4 +441,4 @@ Deno.serve(async (req) => {
     console.error('[native-store-webhook]', message)
     return json({ error: message }, 400)
   }
-})
+}))

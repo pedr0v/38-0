@@ -2,6 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { membershipOf } from '../_shared/membership.ts'
 import { NAME_NOT_ALLOWED, isDisplayNameNotAllowed } from '../_shared/nameFilter.ts'
 import { sanitizeDisplayName } from '../_shared/profanity.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const DISPLAY_NAME_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000
 const cors = {
@@ -31,7 +32,7 @@ function cleanDisplayName(v: unknown): string {
   return name
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('profile-name', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')
@@ -97,4 +98,4 @@ Deno.serve(async (req) => {
     console.error('[profile-name]', message)
     return json({ ok: false, error: message }, message === 'invalid-display-name' ? 400 : 200)
   }
-})
+}))

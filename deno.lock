@@ -2934,6 +2934,7 @@
         "npm:@eslint/js@^10.0.1",
         "npm:@sentry/browser@^11.29.0",
         "npm:@sentry/cloudflare@^11.29.0",
+        "npm:@sentry/deno@10.78.2",
         "npm:@sentry/vite-plugin@^11.29.0",
         "npm:@supabase/supabase-js@^2.108.2",
         "npm:@testing-library/dom@^10.4.1",

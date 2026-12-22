@@ -24,6 +24,7 @@ import { timingSafeEqual } from '../_shared/webhookSecret.ts'
 import { reverseReferralPayment } from '../_shared/referralBilling.ts'
 import { ASAAS_EVENT_MIN_FAILURES, answerBy, asaasWebhookFailureAnswered, boundedFetch, deadlineFetch, settleBy } from '../_shared/asaasWebhookQueue.ts'
 import { errorName } from '../_shared/errorLabel.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN')
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')
@@ -92,7 +93,7 @@ async function writeMarker(mark: (deadline: number) => Promise<void>, seen: Deli
   if (reason) console.error('[asaas-webhook] answered failure needs reconcile, marker write failed', JSON.stringify({ ...seen, reason }))
 }
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('asaas-webhook', async (req) => {
   const arrived = Date.now()
   const deadline = arrived + ASAAS_CALLS_BUDGET_MS
   const eventDeadline = arrived + EVENT_BUDGET_MS
@@ -119,7 +120,7 @@ Deno.serve(async (req) => {
     console.error('[asaas-webhook] out of time; answered 500, so Asaas will retry', JSON.stringify(seen))
     return new Response('out of time', { status: 500 })
   }, () => delivery.markAnswered && writeMarker(delivery.markAnswered, seen))
-})
+}))
 
 async function deliver(req: Request, delivery: Delivery): Promise<Response> {
   const { deadline, eventDeadline, seen } = delivery

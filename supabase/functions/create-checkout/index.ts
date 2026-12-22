@@ -30,6 +30,7 @@ import {
   stripeOfferQuoteOf,
   type StripeOfferPlanKey,
 } from '../_shared/stripeOffers.ts'
+import { withSentry } from '../_shared/sentry.ts'
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, { apiVersion: '2024-06-20' })
 
@@ -53,7 +54,7 @@ const OFFER_CONFLICT_CODES = new Set([
   'billing-store-subscription-active',
 ])
 
-Deno.serve(async (req) => {
+Deno.serve(withSentry('create-checkout', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
     // The anon client scoped to the caller's JWT resolves who they are.
@@ -143,7 +144,7 @@ Deno.serve(async (req) => {
     console.error('[create-checkout] failed', String(e))
     return json({ error: String(e) }, 400)
   }
-})
+}))
 
 /**
  * Black Friday in US dollars (0188): Membro anual, Patrono anual and the Membro -> Patrono upgrade,

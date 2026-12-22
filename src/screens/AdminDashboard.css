@@ -308,7 +308,6 @@
   --admin-plane: #f9f9f7;
   --admin-ink: #0b0b0b;
   --admin-ink-secondary: #52514e;
-  --admin-ink-muted: #898781;
   --admin-grid: #e1e0d9;
   --admin-axis: #c3c2b7;
   --admin-border: rgba(11, 11, 11, 0.10);
@@ -361,7 +360,7 @@ html.app-shell-rail .admin-members-analytics {
 }
 .admin-analytics-eyebrow,
 .admin-analytics-version {
-  color: var(--admin-ink-muted);
+  color: var(--admin-ink-secondary);
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -407,10 +406,8 @@ html.app-shell-rail .admin-members-analytics {
   font-weight: 500;
   line-height: 1;
 }
-.admin-analytics-stat small { color: var(--admin-ink-muted); }
 /* The analytics panel stays light in the dark theme, whose red is too pale to read on it. */
 .admin-checkout-health .admin-alert { border-color: #9f2a20; color: #9f2a20; }
-.admin-checkout-health .admin-analytics-stat small { color: var(--admin-ink-secondary); }
 .admin-analytics-filters {
   display: flex;
   align-items: end;
@@ -540,7 +537,7 @@ html.app-shell-rail .admin-members-analytics {
 .admin-chart-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
 .admin-chart-grid { stroke: var(--admin-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .admin-chart-axis-label {
-  fill: var(--admin-ink-muted);
+  fill: var(--admin-ink-secondary);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 11px;
   font-variant-numeric: tabular-nums;
@@ -573,7 +570,7 @@ html.app-shell-rail .admin-members-analytics {
 .admin-chart-tooltip span { display: block; color: inherit; }
 .admin-chart-tooltip strong { font-weight: 500; }
 .admin-chart-tooltip span { margin-top: 2px; opacity: 0.78; }
-.admin-chart-empty { min-height: 170px; padding-top: 70px; color: var(--admin-ink-muted); text-align: center; }
+.admin-chart-empty { min-height: 170px; padding-top: 70px; color: var(--admin-ink-secondary); text-align: center; }
 .admin-estimate-footnote {
   margin: 24px 0 34px;
   padding-left: 12px;
@@ -617,7 +614,7 @@ html.app-shell-rail .admin-members-analytics {
 .admin-members-table td > strong,
 .admin-members-table td > small { display: block; }
 .admin-members-table td > strong { font-weight: 500; }
-.admin-members-table td > small { margin-top: 2px; color: var(--admin-ink-muted); font-size: 11px; }
+.admin-members-table td > small { margin-top: 2px; color: var(--admin-ink-secondary); font-size: 11px; }
 .admin-members-analytics .admin-pill {
   min-height: 22px;
   border-width: 1px;
@@ -633,7 +630,7 @@ html.app-shell-rail .admin-members-analytics {
 .admin-payment-history li { padding: 5px 0; border-top: 1px solid var(--admin-grid); }
 .admin-payment-history li strong,
 .admin-payment-history li span { display: block; color: var(--admin-ink); font-size: 11px; font-weight: 500; }
-.admin-payment-history li span { margin-top: 1px; color: var(--admin-ink-muted); font-weight: 400; }
+.admin-payment-history li span { margin-top: 1px; color: var(--admin-ink-secondary); font-weight: 400; }
 
 @media (max-width: 760px) {
   .admin-head,

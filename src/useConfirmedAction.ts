@@ -4,8 +4,11 @@ import { askConfirm, type ConfirmRequest } from './confirm'
 import { useLostFocusReturn } from './useLostFocusReturn'
 import type { Confirmation } from './confirmedRequest'
 
+const nextTask = () => new Promise<void>((resolve) => { setTimeout(resolve, 0) })
+
 // React can batch A → B → A. Only the provider sees every transition.
-export function useConfirmedAction(userId: string | null, enabled = true) {
+// `result` finds what an action left on the page, for the focus of a button it took away.
+export function useConfirmedAction(userId: string | null, enabled = true, result?: () => HTMLElement | null) {
   const { isSessionCurrent } = useAuth()
   const owner = useMemo(() => ({ userId, isSessionCurrent, enabled }), [userId, isSessionCurrent, enabled])
   const active = useRef<typeof owner | null>(null)
@@ -26,10 +29,13 @@ export function useConfirmedAction(userId: string | null, enabled = true) {
     isCurrent: () => active.current === owner && owner.enabled && (owner.isSessionCurrent?.() ?? true),
   }), [owner])
 
+  // `lost` tells the player why a yes given to the browser's own box did nothing: the session ended
+  // or changed while the box was open. The sheet of the app shell closes by itself then.
   const ask = useCallback(async (
     button: HTMLElement,
     request: ConfirmRequest,
     action: (origin: Confirmation) => Promise<void>,
+    lost?: (origin: Confirmation) => Promise<void>,
   ) => {
     const { isCurrent } = origin
     if (running.current || !isCurrent()) return
@@ -39,20 +45,30 @@ export function useConfirmedAction(userId: string | null, enabled = true) {
       // Safari does not focus the opener on a click. The sheet returns focus to it.
       button.focus({ preventScroll: true })
       if (!isCurrent()) return
-      const yes = await askConfirm(request, question.signal)
-      if (!yes || question.signal.aborted || !isCurrent()) return
+      const answer = askConfirm(request, question.signal)
+      if (!await answer) return
+      if (answer === true) {
+        // The browser's own box holds the page. The sign-in another tab made meanwhile, stored
+        // session included, is only seen here from the next task on.
+        await nextTask()
+        if (!isCurrent()) {
+          await lost?.(origin)
+          return
+        }
+      }
+      if (question.signal.aborted || !isCurrent()) return
       setPending({ owner, surface: request.surface })
       try {
         await action(origin)
       } finally {
         if (isCurrent()) {
           setPending(null)
-          returnLostFocus(button)
+          returnLostFocus(button, null, result)
         }
       }
     } finally {
       if (running.current === question) running.current = null
     }
-  }, [origin, owner, returnLostFocus])
+  }, [origin, owner, result, returnLostFocus])
   return { ask, origin, pending: pending?.owner === owner ? pending : null }
 }

@@ -5,8 +5,8 @@
 // else, or sign out, while the question is open (QA of #90 on 900740d: the profile hub's yes went
 // out with the token of the account that took over the session).
 import './dom-setup'
-import { act, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
-import { useState } from 'react'
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
+import { useState, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Session } from '@supabase/supabase-js'
 
@@ -14,7 +14,8 @@ const mocks = vi.hoisted(() => ({ getSupabase: vi.fn(), forgetPushDevice: vi.fn(
 
 vi.mock('../src/lib/supabase', () => ({ cloudEnabled: true, getSupabase: mocks.getSupabase }))
 vi.mock('../src/cloud', () => ({ syncTrophyRoom: vi.fn(async () => ({ ok: true })), pushTrophyRoom: vi.fn(async () => {}) }))
-vi.mock('../src/native', () => ({
+vi.mock('../src/native', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/native')>(),
   isNativeApp: () => false,
   isNativeExperience: () => false,
   nativeStoreProvider: () => null,
@@ -25,7 +26,8 @@ vi.mock('../src/pushNotifications', async (importOriginal) => ({
   ...await importOriginal<typeof import('../src/pushNotifications')>(),
   forgetPushDevice: mocks.forgetPushDevice,
 }))
-vi.mock('../src/nativeBilling', () => ({
+vi.mock('../src/nativeBilling', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/nativeBilling')>(),
   NATIVE_PURCHASE_SYNCED: 'native-purchase-synced',
   nativeBillingConfigured: () => false,
   nativePatronBillingConfigured: () => false,
@@ -33,8 +35,14 @@ vi.mock('../src/nativeBilling', () => ({
   syncNativePurchases: vi.fn(async () => {}),
 }))
 
+vi.mock('../src/accountPlayerSnapshot', () => ({
+  loadAccountPlayerSnapshot: vi.fn(async () => ({ profile: null, series: null, titles: null, passport: null })),
+  forgetAccountPlayerSnapshots: vi.fn(),
+}))
+
 import { AuthProvider } from '../src/auth'
 import { AuthCtx, useAuth } from '../src/authContext'
+import { AccountModal } from '../src/components/AccountModal'
 import { Subscription } from '../src/screens/Subscription'
 import { setLang } from '../src/i18n'
 import { manageSubscription } from '../src/billing'
@@ -472,4 +480,76 @@ it.each(['A → B → A', 'token refresh'])('checks the subscription confirmatio
       body: {}, headers: { Authorization: 'Bearer renewed' },
     })
   }
+})
+
+// The browser's own box holds the page. What another tab did meanwhile (its stored session and its
+// broadcast) reaches this one in the first task after the answer.
+describe("an account change while the browser's own question is open", () => {
+  const LOST = 'Você entrou em outra conta. Nada foi apagado.'
+  const drawer = <AccountModal open onClose={() => {}} />
+  const subscription = <Subscription onBack={() => {}} onSignIn={() => {}} onBenefits={() => {}} onCheckoutPlan={() => {}} />
+
+  function Page({ profile, children }: { profile: object; children: ReactNode }) {
+    const auth = useAuth()
+    return <AuthCtx.Provider value={{ ...auth, ...profile }}>
+      <span data-testid="user">{auth.userId ?? 'none'}</span>
+      {children}
+    </AuthCtx.Provider>
+  }
+
+  /** Answers yes to the question `button` opens, after `next` took over the session in another tab. */
+  async function confirmWhile(next: Session | null | undefined, button: string, page: ReactNode, profile: object = {}) {
+    setLang('pt')
+    const confirm = vi.spyOn(window, 'confirm').mockImplementation(() => {
+      if (next !== undefined) setTimeout(() => otherTab(next), 0)
+      return true
+    })
+    confirm.mockClear()
+    render(<AuthProvider><Page profile={profile}>{page}</Page></AuthProvider>)
+    fireEvent.click(await screen.findByRole('button', { name: button }))
+    expect(confirm).toHaveBeenCalledOnce()
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)) })
+  }
+
+  it('deletes nothing and says so when another account signed in', async () => {
+    await confirmWhile(session('user-b'), 'Apagar conta', drawer)
+    expect(invoke).not.toHaveBeenCalled()
+    expect(signOut).not.toHaveBeenCalled()
+    expect(screen.getByTestId('user').textContent).toBe('user-b')
+    expect(screen.getByText(LOST)).toBeTruthy()
+  })
+
+  it('deletes nothing and says so when the account signed out', async () => {
+    await confirmWhile(null, 'Apagar conta', drawer)
+    expect(invoke).not.toHaveBeenCalled()
+    expect(screen.getByTestId('user').textContent).toBe('none')
+    expect(screen.getByText('Sua sessão terminou. Nada foi apagado. Entre de novo para apagar a conta.')).toBeTruthy()
+  })
+
+  it('still deletes the account when nothing changed', async () => {
+    await confirmWhile(undefined, 'Apagar conta', drawer)
+    expect(invoke).toHaveBeenCalledExactlyOnceWith('delete-account', { body: {}, headers: { Authorization: 'Bearer token-user-a' } })
+    expect(screen.getByTestId('user').textContent).toBe('none')
+  })
+
+  const asaas = { paid: true, provider: 'asaas', subscriptionActive: true }
+  const patron = { paid: true, patron: true, provider: 'asaas', subscriptionActive: true }
+  it.each([
+    ['cancellation', 'asaas-cancel', 'Cancelar assinatura', drawer, asaas],
+    ['move back to Membro', 'membership-manage', 'Voltar para Membro no fim do ciclo', subscription, patron],
+  ])('sends the %s only while the account is the same', async (_what, name, button, page, profile) => {
+    vi.mocked((await mocks.getSupabase()).rpc).mockResolvedValue({ data: {
+      tier: 'patron', rail: 'asaas-card', lifetimeMember: false, lifetimePatron: false, renewsAt: null, paidUntil: null,
+      patronUntil: null, memberSince: null, subscriptionActive: true, subscriptionCanceled: false, currentPlanKey: null,
+      savedMemberDays: 0, pendingChange: null, payments: [], gifts: [],
+    }, error: null })
+    const sent = () => invoke.mock.calls.filter(([called]) => called === name)
+    await confirmWhile(session('user-b'), button, page, profile)
+    expect(sent()).toEqual([])
+    cleanup()
+    stored = session('user-a')
+    await confirmWhile(undefined, button, page, profile)
+    expect(sent()).toHaveLength(1)
+    expect(sent()[0][1].headers).toEqual({ Authorization: 'Bearer token-user-a' })
+  })
 })

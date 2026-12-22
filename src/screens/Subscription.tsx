@@ -6,6 +6,7 @@ import { manageSubscription, pixRecurringAvailable } from '../billing'
 import { manageNativeSubscription, nativePatronBillingConfigured } from '../nativeBilling'
 import type { Confirmation } from '../confirmedRequest'
 import { useConfirmedAction } from '../useConfirmedAction'
+import { useLostFocusReturn } from '../useLostFocusReturn'
 import { isNativeExperience, nativeStoreProvider } from '../native'
 import { BackButton } from '../components/BackButton'
 import { MemberTrialBlock } from '../components/MemberTrialBlock'
@@ -101,7 +102,11 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const auth = useAuth()
   const [status, setStatus] = useState<SubscriptionStatus | null>(null)
   const [loading, setLoading] = useState(true)
-  const { ask: confirmedAction, pending, origin: session } = useConfirmedAction(auth.userId)
+  const msgRef = useRef<HTMLParagraphElement>(null)
+  const canceledTrialRef = useRef<HTMLElement>(null)
+  const actionResult = useCallback(() => msgRef.current ?? canceledTrialRef.current, [])
+  const { ask: confirmedAction, pending, origin: session } = useConfirmedAction(auth.userId, true, actionResult)
+  const returnLostFocus = useLostFocusReturn()
   const [pendingRun, setPendingRun] = useState<Confirmation | null>(null)
   const busy = !!pending || pendingRun === session
   const [msg, setMsg] = useState<string | null>(null)
@@ -303,19 +308,22 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   const cancelFailed = () => L('Não consegui abrir o cancelamento agora.', 'Could not open the cancellation right now.', 'No pude abrir la cancelación ahora.')
   const renewalCanceled = () => L('Renovação cancelada. Seu acesso continua até a data já paga.', 'Renewal canceled. Your access continues until the date you already paid for.', 'Renovación cancelada. Tu acceso continúa hasta la fecha ya pagada.')
 
-  const runInSession = async (origin: Confirmation, action: (owner: Confirmation) => Promise<void>) => {
+  const runInSession = async (button: HTMLElement, origin: Confirmation, action: (owner: Confirmation, button: HTMLElement) => Promise<void>) => {
     if (busy || running.current === origin || !origin.isCurrent()) return
     running.current = origin
     setPendingRun(origin)
     try {
-      await action(origin)
+      await action(origin, button)
     } finally {
       if (running.current === origin) running.current = null
-      if (origin.isCurrent()) setPendingRun(null)
+      if (origin.isCurrent()) {
+        setPendingRun(null)
+        returnLostFocus(button, null, actionResult)
+      }
     }
   }
 
-  const cancelForReal = async (origin: Confirmation) => {
+  const cancelForReal = async (origin: Confirmation, button: HTMLElement) => {
     trackEvent('membership_cta_clicked', { surface: 'subscription', action: 'cancel', rail })
     const result: { ok: boolean; canceled?: boolean } = rail === 'native'
       ? await manageNativeSubscription(origin.isCurrent)
@@ -337,6 +345,8 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
       : result.canceled
         ? renewalCanceled()
         : L('Abrimos o portal da assinatura. Conclua o cancelamento por lá.', 'We opened the subscription portal. Finish the cancellation there.', 'Abrimos el portal de la suscripción. Completa la cancelación allí.'))
+    // The button is already gone, and the reads below can take a while.
+    returnLostFocus(button, null, actionResult)
     await auth.refreshProfile()
     if (origin.isCurrent()) await load(origin)
   }
@@ -344,7 +354,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // The trial's one cancel: no alternatives step. The server removes the subscription with its
   // pending first charge and answers `trial`; the access runs to `accessUntil`. A trial that
   // converted meanwhile was paused like any card plan, and the page says so.
-  const cancelTrial = async (origin: Confirmation) => {
+  const cancelTrial = async (origin: Confirmation, button: HTMLElement) => {
     // An existing Asaas trial can be canceled in place even without store billing. Never open a
     // web portal based on the profile's provider as a fallback inside the app.
     const provider = trial.status?.provider === 'asaas' ? 'asaas' : webBilling ? auth.provider : null
@@ -365,11 +375,13 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
       return
     }
     if (result.trial) {
+      setMsg(null)
       setTrialResult({ owner: origin, until: result.accessUntil ?? trial.status?.accessUntil ?? null })
       trackTrialCanceled(trial.status, trialConfirm ? 'trial_reminder' : 'subscription', trial.now)
     } else {
       setMsg(renewalCanceled())
     }
+    returnLostFocus(button, null, actionResult)
     await auth.refreshProfile()
     if (origin.isCurrent() && userId) await refreshMemberTrialStatus(userId, isSessionCurrent)
     if (origin.isCurrent()) await load(origin)
@@ -426,7 +438,8 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
           busy={busy}
           startConfirm={trialConfirm}
           session={session}
-          onCancel={owner => void runInSession(owner, cancelTrial)}
+          onCancel={(owner, button) => void runInSession(button, owner, cancelTrial)}
+          resultRef={canceledTrialRef}
         />
       )}
       <section className="subscription-card">
@@ -459,7 +472,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
               : L('Volta a Membro no fim do ciclo', 'Back to Member at the end of the cycle', 'Vuelve a Miembro al final del ciclo')}
             {webBilling && <>
               <span aria-hidden="true"> · </span>
-              <button type="button" className="link-btn" disabled={busy} onClick={() => void runInSession(session, undoDowngrade)}>{L('desfazer', 'undo', 'deshacer')}</button>
+              <button type="button" className="link-btn" disabled={busy} onClick={(event) => void runInSession(event.currentTarget, session, undoDowngrade)}>{L('desfazer', 'undo', 'deshacer')}</button>
             </>}
           </p>
         )}
@@ -601,7 +614,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
                 </div>
               )}
               <div className="subscription-cancel-final">
-                <button type="button" className="link-btn subscription-cancel-confirm" disabled={busy} onClick={() => void runInSession(cancelOwner, cancelForReal)}>
+                <button type="button" className="link-btn subscription-cancel-confirm" disabled={busy} onClick={(event) => void runInSession(event.currentTarget, cancelOwner, cancelForReal)}>
                   {busy ? L('Abrindo…', 'Opening…', 'Abriendo…') : L('Cancelar mesmo assim', 'Cancel anyway', 'Cancelar de todos modos')}
                 </button>
                 <button type="button" className="link-btn" onClick={() => setCancelOwner(null)}>
@@ -613,7 +626,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
         </footer>
       )}
     </>}
-    {msg && <p className="subscription-msg" role="status" aria-live="polite">{msg}</p>}
+    {msg && <p ref={msgRef} className="subscription-msg" tabIndex={-1} role="status" aria-live="polite">{msg}</p>}
     {/* The PIX code is a payment outside the store: inside the apps it never renders, whatever filled
         the mandate (today only the website move back to Membro does). */}
     {webBilling && mandate?.brCode && (

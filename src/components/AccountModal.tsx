@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useRef, useState, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useEffectEvent, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { useAuth } from '../authContext'
 import {
   startCheckout, manageSubscription, reactivateSubscription, billingConfigured, priceLabel, pixAvailable,
@@ -285,7 +285,9 @@ export function AccountModal({
   const signInsRef = useRef(0)
   modalOpenRef.current = open
   activeUserIdRef.current = auth.userId
-  const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open)
+  const statusLineRef = useRef<HTMLParagraphElement>(null)
+  const actionResult = useCallback(() => statusLineRef.current, [])
+  const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open, actionResult)
   const { origin: session } = useConfirmedAction(auth.userId)
   const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' | 'checkout' | 'restore' } | null>(null)
   const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
@@ -884,9 +886,13 @@ export function AccountModal({
       }, openManagement)
       return
     }
+    const button = event.currentTarget
     setSessionRun({ owner: session, action: 'manage' })
     await openManagement(session)
-    if (session.isCurrent()) setSessionRun(null)
+    if (session.isCurrent()) {
+      setSessionRun(null)
+      returnLostFocus(button, null, actionResult)
+    }
   }
 
   const openManagement = async (origin: Confirmation) => {
@@ -918,7 +924,8 @@ export function AccountModal({
     }
   }
 
-  const reactivate = async () => {
+  const reactivate = async (event: MouseEvent<HTMLButtonElement>) => {
+    const button = event.currentTarget
     if (appStoreBilling) return
     void nativeImpact(ImpactStyle.Light)
     setSessionRun({ owner: session, action: 'reactivate' }); setMsg(null)
@@ -940,7 +947,10 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      if (session.isCurrent()) setSessionRun(null)
+      if (session.isCurrent()) {
+        setSessionRun(null)
+        returnLostFocus(button, null, actionResult)
+      }
     }
   }
 
@@ -1093,7 +1103,8 @@ export function AccountModal({
   }
 
   // Offline is told before the question, and again after the yes (removeAccount): the connection
-  // can drop while the sheet is open.
+  // can drop while the sheet is open. A session lost during the question goes to removeAccount too:
+  // auth.deleteAccount refuses it and says what became of the account.
   const deleteAccount = (event: MouseEvent<HTMLButtonElement>) => {
     if (blockNativeOffline()) return
     void confirmedAction(event.currentTarget, {
@@ -1101,7 +1112,7 @@ export function AccountModal({
       confirmLabel: L('Apagar conta', 'Delete account', 'Borrar cuenta'),
       danger: true,
       surface: 'account_delete',
-    }, removeAccount)
+    }, removeAccount, removeAccount)
   }
 
   const removeAccount = async (origin: Confirmation) => {
@@ -1320,7 +1331,7 @@ export function AccountModal({
 
   const statusNotice = notice ?? discordReturnNotice
   const statusLine = statusNotice
-    ? <p className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
+    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
     : null
   const legalLinks = (
     <p className="account-terms account-auth-terms">

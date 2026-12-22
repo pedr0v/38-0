@@ -12,6 +12,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { Subscription } from '../src/screens/Subscription'
 import { setLang } from '../src/i18n'
+import { loseFocus } from './lostFocus'
 
 const server = vi.hoisted(() => ({
   /** profiles.woovi_canceled, which woovi-cancel sets. */
@@ -343,5 +344,79 @@ describe('undoing the move back to Membro', () => {
     expect(screen.queryByText('Desfeito. Você segue Patrono.')).toBeNull()
     expect((await undoButton()).disabled).toBe(false)
     expect(statusReads()).toBe(2)
+  })
+})
+
+// A running request disables its button, and the browser drops the focus to the page.
+describe('the focus after a request on Minha assinatura', () => {
+  const patronRow = (pendingChange: unknown) => ({ ...statusRow(), tier: 'patron', patronUntil: PAID_UNTIL, pendingChange })
+  const downgrade = { kind: 'downgrade-member', effectiveAt: PAID_UNTIL }
+  const patron: Partial<AuthValue> = { patron: true, patronUntil: PAID_UNTIL }
+  const focused = () => document.activeElement?.textContent
+
+  /** Clicks `button` and answers its request once the browser dropped the focus. */
+  async function answerAfterLosingFocus(button: HTMLElement, answer: unknown) {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    button.focus()
+    fireEvent.click(button)
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    expect((button as HTMLButtonElement).disabled).toBe(true)
+    loseFocus()
+    await act(async () => { reply.resolve(answer) })
+  }
+
+  async function openCancelStep() {
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
+    return screen.getByRole('button', { name: 'Cancelar mesmo assim' })
+  }
+
+  it('returns to the cancel button after an error', async () => {
+    renderPage()
+    await answerAfterLosingFocus(await openCancelStep(), failure('woovi-cancel-failed'))
+    expect(await screen.findByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
+    expect(focused()).toBe('Cancelar mesmo assim')
+  })
+
+  it('goes to the result as soon as the plan is cancelled, before the account is read again', async () => {
+    const read = Promise.withResolvers<boolean>()
+    renderPage({ refreshProfile: () => read.promise })
+    await answerAfterLosingFocus(await openCancelStep(), { data: { ok: true, canceled: true }, error: null })
+    expect(focused()).toBe('Renovação cancelada. Seu acesso continua até a data já paga.')
+    await act(async () => { read.resolve(true) })
+    expect(focused()).toBe('Renovação cancelada. Seu acesso continua até a data já paga.')
+  })
+
+  it.each([
+    ['the button after an error', failure('refused'), 'desfazer'],
+    ['the result once it is undone', { data: { ok: true, status: patronRow(null) }, error: null }, 'Desfeito. Você segue Patrono.'],
+  ])('goes to %s of the move back to Membro', async (_where, answer, place) => {
+    server.rpc.mockImplementation(async () => ({ data: patronRow(downgrade), error: null }))
+    renderPage(patron)
+    await answerAfterLosingFocus(await screen.findByRole('button', { name: 'desfazer' }), answer)
+    expect(focused()).toBe(place)
+  })
+
+  it('goes to the result once the move back to Membro is scheduled', async () => {
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    server.rpc.mockImplementation(async () => ({ data: patronRow(null), error: null }))
+    renderPage(patron)
+    await answerAfterLosingFocus(
+      await screen.findByRole('button', { name: 'Voltar para Membro no fim do ciclo' }),
+      { data: { ok: true, action: 'scheduled', status: patronRow(downgrade) }, error: null },
+    )
+    expect(focused()).toBe('Combinado. Você volta a Membro no fim do ciclo.')
+  })
+
+  it('stays where the player moved it meanwhile', async () => {
+    renderPage()
+    const button = await openCancelStep()
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    fireEvent.click(button)
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    screen.getByRole('button', { name: '← voltar' }).focus()
+    await act(async () => { reply.resolve(failure('woovi-cancel-failed')) })
+    expect(focused()).toBe('← voltar')
   })
 })

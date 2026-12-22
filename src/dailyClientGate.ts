@@ -24,19 +24,7 @@ function validFingerprint(value: unknown): value is string {
 /** After this long without an answer the gate has no opinion and the run starts. */
 const PROBE_TIMEOUT_MS = 5_000
 
-/**
- * Asks daily-challenge-submit which engine it runs before a new run consumes an attempt.
- *
- * Always the Daily's own answer, never the identity of engineSkew.ts: multiplayer-room gives an
- * older build its own fingerprint back while the rooms still take it, and the Daily takes fewer
- * builds than the rooms do. The answer stays out of engineSkew.ts for the same reason: it would
- * close the rooms to a build they take.
- *
- * This is a compatibility signal for legitimate stale clients, not tamper resistance: modified
- * JavaScript can spoof every request field. Score validation and replay verification remain
- * server-authoritative and independent from this preflight.
- */
-export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> {
+async function probeDailyServer(): Promise<DailyClientGateResult> {
   try {
     const supabase = await getSupabase()
     if (!supabase) return { status: 'unavailable', error: 'client-identity-unavailable' }
@@ -90,5 +78,32 @@ export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> 
       status: 'unavailable',
       error: error instanceof Error ? error.message : 'client-identity-failed',
     }
+  }
+}
+
+/**
+ * Asks daily-challenge-submit which engine it runs before a new run consumes an attempt.
+ *
+ * Always the Daily's own answer, never the identity of engineSkew.ts: multiplayer-room gives an
+ * older build its own fingerprint back while the rooms still take it, and the Daily takes fewer
+ * builds than the rooms do. The answer stays out of engineSkew.ts for the same reason: it would
+ * close the rooms to a build they take.
+ *
+ * This is a compatibility signal for legitimate stale clients, not tamper resistance: modified
+ * JavaScript can spoof every request field. Score validation and replay verification remain
+ * server-authoritative and independent from this preflight.
+ *
+ * The limit is around the whole probe because the `timeout` of `invoke` only aborts the function
+ * request: before it, supabase-js refreshes an expired session over the network with no limit.
+ */
+export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<DailyClientGateResult>((resolve) => {
+    timer = setTimeout(() => resolve({ status: 'unavailable', error: 'client-identity-timeout' }), PROBE_TIMEOUT_MS)
+  })
+  try {
+    return await Promise.race([probeDailyServer(), timeout])
+  } finally {
+    clearTimeout(timer)
   }
 }

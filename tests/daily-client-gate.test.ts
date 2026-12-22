@@ -197,6 +197,39 @@ describe('Daily client compatibility preflight', () => {
     })
   })
 
+  // invoke refreshes an expired session before its own timeout can abort anything.
+  it.each([
+    ['the function call', () => mockedGetSupabase.mockResolvedValue({
+      functions: { invoke: vi.fn(() => new Promise(() => {})) },
+    } as never)],
+    ['the client', () => mockedGetSupabase.mockReturnValue(new Promise(() => {}))],
+  ])('answers unavailable after 5 seconds when %s never settles', async (_label, hang) => {
+    vi.useFakeTimers()
+    try {
+      hang()
+      const answered = vi.fn()
+      void checkDailyClientCurrent().then(answered)
+
+      await vi.advanceTimersByTimeAsync(4_999)
+      expect(answered).not.toHaveBeenCalled()
+      await vi.advanceTimersByTimeAsync(1)
+      expect(answered).toHaveBeenCalledExactlyOnceWith({ status: 'unavailable', error: 'client-identity-timeout' })
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('leaves no timer running after an answer', async () => {
+    vi.useFakeTimers()
+    try {
+      mockedGetSupabase.mockResolvedValue(probeClient(currentIdentity()) as never)
+      await expect(checkDailyClientCurrent()).resolves.toEqual({ status: 'current' })
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   // Unavailable is the fail-open answer: the Daily still plays and the server decides.
   it.each([
     ['null', null],

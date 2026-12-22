@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn() }))
@@ -11,6 +13,7 @@ import { getSupabase } from '../src/lib/supabase'
 import { resetFriendsStore } from '../src/friendsStore'
 import { Friends } from '../src/screens/Friends'
 import { MultiplayerProfile } from '../src/screens/MultiplayerProfile'
+import { contrastRatio, createCssResolver } from './css-computed'
 
 const mockedGetSupabase = vi.mocked(getSupabase)
 const myUserKey = 'a'.repeat(64)
@@ -194,6 +197,33 @@ describe('Friends screen', () => {
     expect(await screen.findByText('Rivaldo')).toBeTruthy()
     expect(screen.getByLabelText(L('3 não lidas', '3 unread', '3 sin leer')).textContent).toBe('3')
     expect(invoke).toHaveBeenCalledWith('friends', { body: { action: 'overview' } })
+  })
+
+  it('keeps the friend counter at 4.5:1 or more in both themes', async () => {
+    const invoke = vi.fn(async () => ({
+      data: overview({ friends: [{ userKey: rivalUserKey, displayName: 'Rivaldo', isMember: false, unread: 0, lastMessageId: null, lastMessageAt: null }] }),
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue(clientWithInvoke(invoke) as never)
+    const view = renderFriends(authValue({ userId: 'account-1', isRegistered: true }))
+    await screen.findByText('Rivaldo')
+    const counter = view.container.querySelector('.friends-section-head > span')!
+    expect(counter.textContent).toBe('1')
+
+    const styles = [readFileSync(join(process.cwd(), 'src/index.css'), 'utf8')]
+    try {
+      for (const theme of ['light', 'dark']) {
+        document.documentElement.dataset.theme = theme
+        for (const width of [390, 1440]) {
+          const css = createCssResolver(styles, { width })
+          const behind = css.background(counter).color
+          expect(behind.a, 'the counter is opaque').toBe(1)
+          expect(contrastRatio(css.textColor(counter), behind), `${theme} at ${width} px`).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    } finally {
+      delete document.documentElement.dataset.theme
+    }
   })
 
   it('accepts an incoming request with the contracted function body and then refetches', async () => {

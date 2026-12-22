@@ -8,7 +8,8 @@
 //
 // Scenario (first argument: the path of a JSON file, pools are too large for an argument):
 //   now       the instant every run is made at (ISO)
-//   rpc       { <name>: body } for POST /rest/v1/rpc/<name> (default null)
+//   rpc       { <name>: body } for POST /rest/v1/rpc/<name> (default null); of
+//             daily_verify_candidates, only the rows of the days the call asks for are answered
 //   tables    { <table>: rows } for GET /rest/v1/<table> (every row, filters are not applied)
 //   storage   { <object path in the bucket>: <local file> } for the `replay-pools` bucket
 //   runs      how many times the cron is called (default 1)
@@ -47,8 +48,13 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   if (url.origin !== SUPABASE_URL) return json({ message: 'unexpected host' }, 599)
   const rpc = url.pathname.match(/^\/rest\/v1\/rpc\/([a-z0-9_]+)$/)
   if (rpc) {
-    rpcCalls.push({ name: rpc[1], args: await request.clone().json().catch(() => null) })
-    return json(scenario.rpc?.[rpc[1]] ?? null)
+    const args = await request.clone().json().catch(() => null)
+    rpcCalls.push({ name: rpc[1], args })
+    const answer = scenario.rpc?.[rpc[1]] ?? null
+    if (rpc[1] === 'daily_verify_candidates' && Array.isArray(answer)) {
+      return json(answer.filter((bundle) => args?.p_dates?.includes(bundle.row.challenge_date)))
+    }
+    return json(answer)
   }
   const object = url.pathname.match(/^\/storage\/v1\/object\/replay-pools\/(.+)$/)
   if (object) {

@@ -182,13 +182,103 @@ describe('contractions', () => {
       { kind: 'drop column', object: 'profiles.legacy_name', line: 9 },
       { kind: 'drop table', object: 'rooms', line: 9 },
     ])
-    // A function body inside a DO block and a string run later or never: they stay blank.
+    // A function body inside a DO block and a string no EXECUTE runs: they stay blank.
     expect(kinds([
       'do $$ begin',
-      '  execute \'alter table public.profiles drop column nick\';',
+      '  raise notice \'alter table public.profiles drop column nick\';',
       '  create function public.f() returns void language sql as $f$ drop table public.rooms $f$;',
       'end $$;',
     ].join('\n'))).toEqual([])
+  })
+
+  describe('in the SQL text an EXECUTE of a DO block runs', () => {
+    const inDo = (body: string) => kinds(`do $do$ begin\n${body}\nend $do$;`)
+
+    it('reads a string of each kind', () => {
+      expect(inDo("execute 'alter table public.profiles drop column nick';")).toEqual(['drop column profiles.nick'])
+      expect(inDo('execute $sql$ drop table public.rooms $sql$;')).toEqual(['drop table rooms'])
+      expect(inDo("execute E'drop table\\npublic.\"it\\'s\"';")).toEqual(['drop table it_s'])
+      expect(inDo("execute 'comment on table a is ''; drop table x;''; drop table b';")).toEqual(['drop table b'])
+      expect(inDo("EXECUTE('drop table rooms');")).toEqual(['drop table rooms'])
+    })
+
+    it('reads format(), with the names it knows and a mark for the ones it does not', () => {
+      expect(inDo("execute format('alter table public.%I drop column %I', 'profiles', 'nick');")).toEqual(['drop column profiles.nick'])
+      expect(inDo("execute pg_catalog.format('alter table %2$I.%1$I rename to %3$s', 'rooms', 'public', 'old');")).toEqual(['rename table rooms'])
+      expect(inDo("execute format('drop table public.%I', v_table);")).toEqual(['drop table <v_table>'])
+      expect(inDo("execute format('drop function %s', r.oid::regprocedure);")).toEqual(['drop function <r_oid__regprocedure>(…)'])
+      expect(inDo("execute format('alter table profiles add column a text default %L, drop column b', 'x, drop column c');"))
+        .toEqual(['drop column profiles.b'])
+      expect(inDo("execute format('select ''%%I''; drop table %I', 'rooms');")).toEqual(['drop table rooms'])
+      expect(inDo("execute format('drop table \"%s\"', v_table);")).toEqual(['drop table <v_table>'])
+    })
+
+    it('keeps a name %I or quote_ident() quotes apart from the unquoted one', () => {
+      expect(inDo("create table rooms (id int); execute format('drop table %I', 'Rooms');")).toEqual(['drop table rooms'])
+      expect(inDo("create table rooms (id int); execute 'drop table ' || quote_ident('Rooms');")).toEqual(['drop table rooms'])
+      expect(inDo("create table \"Rooms\" (id int); execute format('drop table %I', 'Rooms');")).toEqual([])
+    })
+
+    it('reads a concatenation', () => {
+      expect(inDo("execute 'alter table ' || quote_ident('profiles') || ' drop column ' || quote_ident(v_column);"))
+        .toEqual(['drop column profiles.<v_column>'])
+      expect(inDo("execute 'drop table ' /* || ; */ || v_schema || '.' || (v_table || '_old')::text; -- gone"))
+        .toEqual(['drop table <v_schema>.<v_table>_old'])
+      expect(inDo("execute concat('drop ', 'table ', 'rooms');")).toEqual(['drop table rooms'])
+    })
+
+    it('stops at USING, INTO and LOOP, and goes on with the statement after it', () => {
+      expect(inDo("execute 'drop table a' using v_id; drop table b;")).toEqual(['drop table a', 'drop table b'])
+      expect(inDo("execute 'select 1' into v_n; alter table c drop column d;")).toEqual(['drop column c.d'])
+      expect(inDo("for r in execute 'select 1' loop drop table e; end loop;")).toEqual(['drop table e'])
+    })
+
+    it('gives the line of the EXECUTE and keeps the lines after it', () => {
+      expect(findContractions([
+        'do $$', 'begin', "  if true then execute format('", '    drop table %I', "  ', v_table);", '  end if;',
+        '  drop table rooms;', 'end $$;', 'drop table seats;',
+      ].join('\n'))).toEqual([
+        { kind: 'drop table', object: '<v_table>', line: 3 },
+        { kind: 'drop table', object: 'rooms', line: 7 },
+        { kind: 'drop table', object: 'seats', line: 9 },
+      ])
+    })
+
+    it('reports nothing that keeps the old shape working', () => {
+      expect(inDo([
+        "execute format('alter table public.%I enable row level security', v_table);",
+        "execute format('alter table public.%I drop constraint %I', v_table, v_constraint);",
+        "execute format('alter publication supabase_realtime drop table public.%I', v_table);",
+        "execute replace(definition, 'drop table a', 'drop table b');",
+        "execute 'create temp table scratch (id int)'; execute 'drop table scratch';",
+        "execute format('create table %I (id int)', v_new); execute format('drop table %I', v_new);",
+        "execute $f$ create function public.f() returns void language sql as $$ drop table rooms $$ $f$;",
+        'grant execute on function public.f() to service_role;',
+        'create trigger t after insert on rooms for each row execute function public.f();',
+      ].join('\n'))).toEqual([])
+      // Text no DO block runs stays blank.
+      expect(kinds("create function public.g() returns void language plpgsql as $$ begin execute 'drop table rooms'; end $$;")).toEqual([])
+    })
+
+    it('knows a function an EXECUTE creates again, and what it returns', () => {
+      const recreate = 'drop function public.board(integer);\n'
+        + "do $do$ begin execute $f$ create function public.board(p_limit int) returns integer language sql as $$ select 1 $$ $f$; end $do$;"
+      expect(kinds(recreate)).toEqual([])
+      expect(findContractions(recreate, { previousReturns: new Map([['board(integer)', 'bigint']]) }))
+        .toEqual([{ kind: 'change the return type of function', object: 'board(integer)', line: 1 }])
+    })
+
+    it('makes db:verify refuse the migration without a marker', () => {
+      const migration = {
+        name: '0101_drop_nick.sql',
+        sql: "do $$ begin execute format('alter table public.%I drop column nick', 'profiles'); end $$;\n",
+      }
+      const error = (sql: string) => migrationContractionError({
+        migrations: [expand, { ...migration, sql }], baseline: new Set([expand.name]), added: new Set([migration.name]),
+      })
+      expect(error(migration.sql)).toContain('0101_drop_nick.sql:1 drop column profiles.nick')
+      expect(error(`${marker}\n${migration.sql}`)).toBeNull()
+    })
   })
 
   it('reads quoted names with a schema like unquoted ones', () => {

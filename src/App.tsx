@@ -80,7 +80,7 @@ import { loadDailyHomeSnapshot } from './dailyHome'
 import { checkDailyClientCurrent } from './dailyClientGate'
 import { reloadForCurrentClientBuild } from './clientBuildReload'
 import { challengeDayFromNumber, challengeDayIndex, groupForDaily } from './engine/daily'
-import { DAILY_REPLAY_ATTEMPT, dailyReplayLabel, dailyRematchRun, isDailyReplay, isRankedDaily } from './dailyReplayRun'
+import { DAILY_REPLAY_ATTEMPT, dailyReplayLabel, dailyRematchRun, isDailyReplay, isRankedDaily, sameDailyRun } from './dailyReplayRun'
 import { dailyRematchWaitText, dailyRematchWaitsForRanked } from './dailyRematch'
 import { PATRON_DAILY_ARCHIVE_SURFACE } from './patronOffer'
 import { applyStreakShieldBeforeDaily, useAutomaticStreakShield } from './streakShield'
@@ -1461,11 +1461,17 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
 
   // Play and Career share the live game state, but save in separate slots. On return to Play,
   // hydrate an ordinary draft or land on Home, where an ordinary season can be resumed.
+  // There is one draft slot: a draft in memory shown again would be saved over a ranked Daily whose
+  // loading screen was left, with its attempt already used. That Daily is the draft of Play then.
   const playReturn = useCallback((href: string, target: Screen): DraftSnapshot | null | undefined => {
-    if (!config?.careerId || normalizedPath(new URL(href, location.origin).pathname) !== '/play') return
-    const saved = target === 'draft' && auth.ready && storageOwner === auth.userId ? loadDraftSnapshot(storageOwner) : null
-    return saved && !saved.config.careerId ? saved : null
-  }, [config?.careerId, storageOwner, auth.ready, auth.userId])
+    if (normalizedPath(new URL(href, location.origin).pathname) !== '/play') return
+    const stored = target === 'draft' && auth.ready && storageOwner === auth.userId ? loadDraftSnapshot(storageOwner) : null
+    const saved = stored && !stored.config.careerId ? stored : null
+    if (config?.careerId) return saved
+    if (!saved) return
+    const nothingInMemory = !draft && !rosterDraft
+    return nothingInMemory || (isRankedDaily(saved.config) && !sameDailyRun(saved.config, config)) ? saved : undefined
+  }, [config, draft, rosterDraft, storageOwner, auth.ready, auth.userId])
 
   const restorePlayDraft = useCallback((saved: DraftSnapshot) => {
     setConfig(saved.config)
@@ -1482,6 +1488,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const url = new URL(href, location.origin)
     setCareerResume(careerEnabled && normalizedPath(url.pathname) === '/carreira/jogo' ? {} : null)
     if (playDraft) restorePlayDraft(playDraft)
+    // The draft in memory takes the slot again: the one the Home offered is gone.
+    else if (nextScreen === 'draft') setPlayDraftOffer(null)
     setMultiplayerCode(nextScreen === 'multiplayer' ? multiplayerCodeFromUrl(url.href) : null)
     setMultiplayerProfileSlug(nextScreen === 'playerProfile' ? multiplayerProfileSlugFromUrl(url.href) : null)
     setProfileUserKey(nextScreen === 'profile' ? profileUserKeyFromUrl(url.href) : null)
@@ -1819,19 +1827,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         ? await startFreeDraftFlow(gameCfg, ownerStillCurrent)
         : await startDraftFlow(gameCfg, paidAtStart, nextDailyTrace, owner, ownerStillCurrent)
       if (!ownerStillCurrent()) return
-      const holdStarted = () => {
-        setDailyTrace(nextDailyTrace)
-        setConfig(gameCfg)
-        setSeason(null)
-        setDraft(started.draft)
-        setRosterDraft(started.rosterDraft)
-      }
-      if (gameCfg.daily) {
-        keepStartedDaily = () => {
-          holdStarted()
-          setPlayDraftOffer({ owner, config: gameCfg })
-        }
-      }
+      // The game in memory stays: Back may have gone to its season (see also playReturn).
+      if (gameCfg.daily) keepStartedDaily = () => setPlayDraftOffer({ owner, config: gameCfg })
       await minimumLoading
       if (!ownerStillCurrent()) return
       cancelStartRef.current = null
@@ -1884,7 +1881,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           challenge_id: gameCfg.daily ? undefined : sessionChallengeId,
         })
       }
-      holdStarted()
+      setDailyTrace(nextDailyTrace)
+      setConfig(gameCfg)
+      setSeason(null)
+      setDraft(started.draft)
+      setRosterDraft(started.rosterDraft)
       navigateToScreen('draft', { replace: navigation === 'replace' })
       if (careerDraftSaveFailed) careerActions?.reportStartedDraftSaveFailure()
     } catch (error) {
@@ -1953,6 +1954,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         savedAt: formatSaveTimestamp(),
       }, owner)
       if (seasonSaved) clearDraftSnapshot(owner)
+      setPlayDraftOffer(null)
       setPicks(nextPicks)
       setSavedWorldCupDraft(null)
       if (built.liveRng) setRng(() => built.liveRng!)
@@ -1998,6 +2000,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         savedAt: formatSaveTimestamp(),
       }, owner)
       if (seasonSaved) clearDraftSnapshot(owner)
+      setPlayDraftOffer(null)
       if (built.liveRng) setRng(() => built.liveRng!)
       setSavedWorldCupDraft(null)
       setSeason(built.season)

@@ -346,6 +346,7 @@ export const DRAW_LOADING_READY_TICK = 9
 export const NATIVE_BOOT_COMPLETE_TICK = 12
 
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+const seasonOver = ({ phase }: SeasonState) => phase === 'champion' || phase === 'eliminated' || phase === 'failed'
 
 export function DrawLoading(props: DrawLoadingProps) {
   const [tick, setTick] = useState(0)
@@ -1186,8 +1187,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // The in-memory campaign is finished: it only reads state and (for a Daily) submits its result —
   // it never writes into a campaign slot again, so adopting it across an anonymous -> account
   // sign-in is safe even when the account has its own progress.
-  const inMemoryCampaignOver = screen === 'season' && !!season &&
-    (season.phase === 'champion' || season.phase === 'eliminated' || season.phase === 'failed')
+  const inMemoryCampaignOver = screen === 'season' && !!season && seasonOver(season)
 
   // Auth resolves after the app tree mounts. Never keep account A's in-memory run when the owner
   // changes to B; load only the new owner's scoped draft. Anonymous -> account is the one exception:
@@ -1592,12 +1592,17 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }, [screen, lang, config, careerResume])
 
   // The Home offers what is in the draft slot when it opens. A season may have cleared the draft
-  // offered before, and a Daily left by Back stays there with its attempt used. Any other draft is
-  // offered only when the way out of Career put it here (leaveCampaign).
+  // offered before, and a Daily left by Back stays there. A ranked one goes before the saved season,
+  // because its attempt is used. A replay uses none, so it waits until that season is over. Any
+  // other draft is offered only when the way out of Career put it here (leaveCampaign).
   useLayoutEffect(() => {
     if (screen !== 'home' || !auth.ready || storageOwner !== auth.userId) return
     const saved = loadDraftSnapshot(storageOwner)
-    setPlayDraftOffer((offer) => saved && !saved.config.careerId && (offer || saved.config.daily !== undefined)
+    const seasonFirst = () => {
+      const game = isDailyReplay(saved?.config) ? loadGame(storageOwner) : null
+      return !!game && !seasonOver(game.season)
+    }
+    setPlayDraftOffer((offer) => saved && !saved.config.careerId && (offer || saved.config.daily !== undefined) && !seasonFirst()
       ? { owner: storageOwner, config: saved.config }
       : null)
   }, [screen, auth.ready, auth.userId, storageOwner])

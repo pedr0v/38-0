@@ -5,6 +5,7 @@
 // draft, and the Home offers it. The game Back went to at /play stays there, and what it saves never
 // takes the place of that Daily.
 // The Home offers the draft that is saved when it opens, also after Back from a Daily already open.
+// Only a ranked Daily goes before a season in progress: a replay waits until that season is over.
 import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -389,7 +390,10 @@ it('opens the game after the loading screen when nobody goes back', async () => 
   expect(startEvents()).toEqual(['draft_started'])
 }, 20_000)
 
-it.each(['champion', 'league'] as const)('keeps the season Back went to (phase %s) when a rematch was loading', async (phase) => {
+it.each([
+  ['champion', 'continue Rematch FC'],
+  ['league', 'continue the season of Ordinary FC'],
+] as const)('keeps the season Back went to (phase %s) when a rematch was loading', async (phase, offer) => {
   await savedSeason(phase)
   configs.rematch = await rematch()
   await openApp('/play', '/')
@@ -406,8 +410,10 @@ it.each(['champion', 'league'] as const)('keeps the season Back went to (phase %
   expect(startEvents()).toEqual([])
 
   await browserBack()
-  await press('continue Rematch FC')
-  expect(await openedGame()).toContain('Rematch FC')
+  expect(await homeOffer()).toBe(offer)
+  await press(offer)
+  if (phase === 'league') await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  else expect(await openedGame()).toContain('Rematch FC')
 }, 20_000)
 
 it('keeps the draft of a ranked Daily behind the unfinished season the person went to', async () => {
@@ -564,4 +570,84 @@ it('offers the season, not the draft, once the draft of the ranked Daily is fini
   await browserBack()
   expect(await homeOffer()).toBe('continue the season of Daily FC')
   expect(await savedDraftTeam()).toBeUndefined()
+}, 20_000)
+
+/** The saved campaign, without the marks each autosave writes again. */
+async function savedGame() {
+  const { config, season, userXI } = (await import('../src/persistence')).loadGame(USER)!
+  return { config, season, userXI }
+}
+
+it.each([
+  {
+    what: 'archive replay', team: 'Replay FC',
+    openReplay: async () => {
+      configs.archive = await archiveReplay()
+      await openApp('/arquivo', '/')
+      await press('start from the archive')
+    },
+  },
+  {
+    what: 'rematch', team: 'Rematch FC',
+    openReplay: async () => {
+      configs.rematch = await rematch()
+      await openApp('/play', '/')
+      await press('rematches of Ordinary FC')
+      await press('start the rematch')
+    },
+  },
+])('offers the season in progress, not the $what that was open when Back went to the Home', async ({ team, openReplay }) => {
+  await savedSeason('league')
+  const before = await savedGame()
+  await openReplay()
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain(team)
+
+  while (location.pathname !== '/') await browserBack()
+  expect(await homeOffer()).toBe('continue the season of Ordinary FC')
+  expect(await savedGame()).toEqual(before)
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(location.pathname).toBe('/play')
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+// A season that ends leaves its slot, so a finished one is there only when it was not opened again.
+it.each(['champion', 'failed'] as const)('offers the archive replay that was open over a finished season still saved (phase %s)', async (phase) => {
+  await savedSeason(phase)
+  configs.archive = await archiveReplay()
+  await openApp('/arquivo', '/')
+  await press('start from the archive')
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Replay FC')
+
+  while (location.pathname !== '/') await browserBack()
+  expect((await savedGame()).season.phase).toBe(phase)
+  expect(await homeOffer()).toBe('continue Replay FC')
+}, 20_000)
+
+it('offers the ranked Daily that was open before the season in progress', async () => {
+  await savedSeason('league')
+  await openRankedDaily()
+  await browserBack()
+  expect(await homeOffer()).toBe('continue Daily FC')
+  await press('continue Daily FC')
+  expect(await openedGame()).toContain('Daily FC')
+  expect(await attemptsUsed()).toBe(1)
+}, 20_000)
+
+it('stops offering the ranked Daily when a Career draft took its place', async () => {
+  await openRankedDaily()
+  await browserBack()
+  expect(await homeOffer()).toBe('continue Daily FC')
+
+  await openPage('/arquivo')
+  const { loadDraftSnapshot, saveDraftSnapshot } = await import('../src/persistence')
+  const saved = loadDraftSnapshot(USER)!
+  saveDraftSnapshot({ ...saved, config: { ...ordinary, mode: 'season', teamName: 'Career FC', careerId: 'career-1' }, dailyTrace: undefined }, USER)
+  expect(await savedDraftTeam()).toBe('Career FC')
+  await browserBack()
+  expect(await homeOffer()).toBeNull()
 }, 20_000)

@@ -9,12 +9,13 @@ const REQUIRED_PUBLIC_ENV = ['VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY']
 export function readProductionEnv(root = process.cwd(), { allowUnconfigured = false } = {}) {
   const env = loadEnv('production', root, '')
   const posthogKey = env.VITE_POSTHOG_KEY?.trim() ?? ''
+  const sentryDsn = env.VITE_SENTRY_DSN?.trim() ?? ''
   const nativeBuild = env.VITE_NATIVE_APP === '1'
   // The public snapshot can build the existing local-only web app. Empty, partial, or
   // malformed configuration is not the same as an absent pair; native builds stay strict.
   if (allowUnconfigured && env.VITE_NATIVE_APP?.trim() !== '1' &&
       REQUIRED_PUBLIC_ENV.every((name) => env[name] === undefined)) {
-    return { posthogKey, nativeBuild }
+    return { posthogKey, sentryDsn, nativeBuild }
   }
   const missing = REQUIRED_PUBLIC_ENV.filter((name) => !env[name]?.trim())
 
@@ -40,6 +41,7 @@ export function readProductionEnv(root = process.cwd(), { allowUnconfigured = fa
     anonKey: env.VITE_SUPABASE_ANON_KEY,
     projectRef: supabaseUrl.hostname.split('.')[0],
     posthogKey,
+    sentryDsn,
     nativeBuild,
   }
 }
@@ -71,6 +73,35 @@ export async function assertDistPosthog(root, { posthogKey = '', nativeBuild = f
     for (const [key] of source.matchAll(POSTHOG_PROJECT_KEY)) {
       if (key !== posthogKey) {
         throw new Error(`Production build blocked: ${file.slice(root.length + 1)} has a PostHog project key other than VITE_POSTHOG_KEY.`)
+      }
+    }
+  }
+}
+
+const SENTRY_DSN = /https?:\/\/[0-9a-f]{32}(?::[0-9a-f]{32})?@[^\s'"`/]+\/(?:[^\s'"`/]+\/)*\d+/gi
+
+// Sourcemaps are uploaded to Sentry and deleted (vite.config.ts); one left in dist would publish the
+// original source next to the bundle. The only Sentry DSN allowed in dist is VITE_SENTRY_DSN: any
+// other would send production errors to another project. Messages never print a DSN.
+export async function assertDistSentry(root, { sentryDsn = '' } = {}) {
+  const dist = resolve(root, 'dist')
+  let entries = []
+  try {
+    entries = await readdir(dist, { withFileTypes: true, recursive: true })
+  } catch {
+    return
+  }
+  for (const entry of entries) {
+    if (!entry.isFile()) continue
+    const file = resolve(entry.parentPath, entry.name)
+    if (entry.name.endsWith('.map')) {
+      throw new Error(`Production build blocked: ${file.slice(root.length + 1)} is a sourcemap; dist must not ship .map files.`)
+    }
+    if (!/\.(js|html)$/.test(entry.name)) continue
+    const source = await readFile(file, 'utf8')
+    for (const [dsn] of source.matchAll(SENTRY_DSN)) {
+      if (dsn !== sentryDsn) {
+        throw new Error(`Production build blocked: ${file.slice(root.length + 1)} has a Sentry DSN other than VITE_SENTRY_DSN.`)
       }
     }
   }
@@ -122,6 +153,7 @@ async function main() {
     if (supabaseConfigured) await assertDistContainsSupabase(root, config)
     else await distJavaScriptFiles(root)
     await assertDistPosthog(root, config)
+    await assertDistSentry(root, config)
     console.log(supabaseConfigured
       ? `Supabase dist check passed for project ${config.projectRef}.`
       : 'Local-only web dist check passed (Supabase not configured).')

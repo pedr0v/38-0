@@ -45,6 +45,12 @@ interface ImportMetaEnv {
   readonly VITE_POSTHOG_REPLAY_SAMPLE_RATE?: string
   // 1 = PostHog in the iOS app (#4). Only after the App Privacy answers are published.
   readonly VITE_POSTHOG_NATIVE_ENABLED?: string
+  // Sentry (src/sentry.ts). Blank DSN = Sentry stays off and its chunk is never loaded.
+  readonly VITE_SENTRY_DSN?: string
+  // Blank = production in a production build, development otherwise.
+  readonly VITE_SENTRY_ENVIRONMENT?: string
+  // Fraction of page loads traced. Blank or invalid = 0.02; capped at 0.1.
+  readonly VITE_SENTRY_TRACES_SAMPLE_RATE?: string
 }
 
 // Short commit of the build (vite.config.ts), part of the analytics app_version. Empty when unknown.

@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv, type PluginOption } from 'vite'
 import react from '@vitejs/plugin-react'
+import { sentryVitePlugin } from '@sentry/vite-plugin'
 import { execFileSync } from 'child_process'
 import { existsSync } from 'fs'
 import { resolve } from 'path'
@@ -9,6 +10,7 @@ import { nativeCompetitionBranding } from './vite.native-competition-branding'
 import { siteContentPages } from './vite.site-content'
 import { dailyDuelNamesTable } from './vite.daily-duel-names'
 import { unsubscribePage } from './vite.unsubscribe-page'
+import { sentryRelease } from './src/sentryRelease'
 
 // Dev-only: serve the static SEO landing pages at their clean (extensionless) URLs, the same way
 // Cloudflare Pages does in production (via public/_redirects + .html auto-serving). Without this,
@@ -54,11 +56,31 @@ function buildSha(env: Record<string, string>): string {
   }
 }
 
+// Sourcemaps exist only for the Sentry upload: with SENTRY_AUTH_TOKEN, SENTRY_ORG and SENTRY_PROJECT the
+// build emits hidden maps (no sourceMappingURL in the files), uploads them under the client's release
+// and deletes them from dist/. Without all three the build is unchanged and emits no maps.
+// scripts/assert-production-env.mjs --dist fails on any .map left in dist/.
+function sentrySourcemaps(env: Record<string, string>, command: string): PluginOption[] | null {
+  const authToken = env.SENTRY_AUTH_TOKEN?.trim()
+  const org = env.SENTRY_ORG?.trim()
+  const project = env.SENTRY_PROJECT?.trim()
+  if (command !== 'build' || !authToken || !org || !project) return null
+  return sentryVitePlugin({
+    org,
+    project,
+    authToken,
+    telemetry: false,
+    release: { name: sentryRelease(buildSha(env)), inject: false, setCommits: false },
+    sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+  }) as PluginOption[]
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const nativeBuild = env.VITE_NATIVE_APP === '1'
   const playReference = command === 'build' && process.env.CAREER_PLAY_REFERENCE === '1'
+  const sentry = sentrySourcemaps(env, command)
   return {
     define: {
       __BUILD_SHA__: JSON.stringify(buildSha(env)),
@@ -66,6 +88,7 @@ export default defineConfig(({ command, mode }) => {
     },
     build: {
       manifest: !playReference,
+      sourcemap: sentry ? 'hidden' : false,
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'index.html'),
@@ -86,6 +109,7 @@ export default defineConfig(({ command, mode }) => {
       squadLanguagePools(),
       dailyDuelNamesTable(),
       asyncStylesheetLinks(),
+      sentry,
     ],
   }
 })

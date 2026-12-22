@@ -66,11 +66,12 @@ describe('Cloudflare Pages asset and security policy', () => {
       exclude: string[]
     }
 
-    expect(routes.include).toEqual(['/', '/index.html', '/multi', '/multi/*', '/assets/*', '/fonts/*', '/d/*', '/s/*', '/api/billing-region', '/ingest/*'])
+    expect(routes.include).toEqual(['/', '/index.html', '/multi', '/multi/*', '/assets/*', '/fonts/*', '/d/*', '/s/*', '/api/billing-region', '/api/sentry-tunnel', '/ingest/*'])
     expect(routes.exclude).toEqual([])
     expect(existsSync(resolve(rootDir, 'functions/assets/[[path]].ts'))).toBe(true)
     expect(existsSync(resolve(rootDir, 'functions/fonts/[[path]].ts'))).toBe(true)
     expect(existsSync(resolve(rootDir, 'functions/ingest/[[path]].ts'))).toBe(true)
+    expect(existsSync(resolve(rootDir, 'functions/api/sentry-tunnel.ts'))).toBe(true)
 
     expect(isDocumentPath('/')).toBe(true)
     expect(isDocumentPath('/index.html')).toBe(true)

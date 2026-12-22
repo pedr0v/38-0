@@ -25,8 +25,12 @@ Issues, pull requests, commits, reviews and replies are written in English.
    `-- contract: expand=<the expand migration>.sql unused-since=#<the pull request in production that stopped using it>`
    as a comment line of its own, outside any `DO` block or function body.
    `npm run db:verify` refuses a contraction without it. In an `EXECUTE` it reads
-   strings, `||`, `format()`, `concat()` and `quote_ident()`, not a text kept in a
-   variable or returned by another function, so write the DDL in the `EXECUTE`.
+   strings (also one continued on the next line), `||`, `format()`, `concat()` and
+   `quote_ident()`, not a text kept in a variable or returned by another function,
+   so write the DDL in the `EXECUTE`. When it cannot tell what an `EXECUTE` does,
+   it prints a warning with the file and line and does not fail: check that
+   statement by hand. An object whose name is known only when the migration runs
+   does not count as created by it, so give a scratch table a literal name.
    A function renamed and then created again under its old name with the same
    arguments, later in the same migration, keeps its callers working and is not
    a contraction, as long as it also keeps the shape of what it returns: the

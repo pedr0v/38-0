@@ -6,6 +6,7 @@ import {
   contractMarkers,
   findContractions,
   migrationContractionError,
+  migrationExecuteWarnings,
   sqlCode,
 } from '../scripts/migrationContractions.mjs'
 
@@ -227,6 +228,59 @@ describe('contractions', () => {
       expect(inDo("execute concat('drop ', 'table ', 'rooms');")).toEqual(['drop table rooms'])
     })
 
+    it('joins a string and its continuation on a later line, as PostgreSQL does', () => {
+      expect(inDo("execute 'drop table '\n  'rooms';")).toEqual(['drop table rooms'])
+      expect(inDo("execute format(\n  'alter table public.%I '\n  'drop column %I', 'profiles', 'nick');")).toEqual(['drop column profiles.nick'])
+      expect(inDo("execute 'drop ' -- it's one; string --------------------------------\n\n  -- still\n  'table ' \n 'it''s';")).toEqual(['drop table it'])
+      // The escapes of E'…' hold in its continuation too.
+      expect(inDo("execute E'comment on table a is '\n'\\'x\\'; drop table b';")).toEqual(['drop table b'])
+      // The statement after a continued string keeps its line.
+      expect(findContractions("do $$ begin\nexecute 'drop table '\n'a';\ndrop table b;\nend $$;")).toEqual([
+        { kind: 'drop table', object: 'a', line: 2 },
+        { kind: 'drop table', object: 'b', line: 4 },
+      ])
+    })
+
+    it('decodes the escapes of an E string', () => {
+      expect(inDo("execute E'drop\\x20table\\040\\u0072oom\\U00000073';")).toEqual(['drop table rooms'])
+      expect(inDo("execute E'drop\\ftable\\r\\nrooms';")).toEqual(['drop table rooms'])
+      expect(inDo("execute E'drop table a\\UFFFFFFFF';")).toHaveLength(1)
+    })
+
+    it('does not count an object with an unknown name as created', () => {
+      const loop = (body: string) => `for r in select name from t loop execute format(${body}, r.name); end loop;`
+      const block = (body: string) => `do $$ begin ${loop(body)} end $$;`
+      expect(inDo(`${loop("'create table public.%I (id int)'")}\n${loop("'drop table public.%I'")}`)).toEqual(['drop table <r_name>'])
+      expect(kinds(`${block("'create table public.%I (id int)'")}\n${block("'drop table public.%I'")}`)).toEqual(['drop table <r_name>'])
+      expect(kinds(`${block("'create table %I (id int)'")}\n${block("'alter table %I drop column a'")}`)).toEqual(['drop column <r_name>.a'])
+      for (const what of ['view', 'type', 'sequence', 'domain', 'schema']) {
+        expect(kinds(`${block(`'create ${what} %I'`)}\n${block(`'drop ${what} %I'`)}`)).toEqual([`drop ${what} <r_name>`])
+      }
+      // A name known only in part is not known either.
+      expect(inDo(`${loop("'create table tmp_%s (id int)'")}\n${loop("'drop table tmp_%s'")}`)).toEqual(['drop table tmp_<r_name>'])
+      // The default one statement sets may be on another table.
+      expect(inDo(`${loop("'alter table %I alter a set default 0'")}\n${loop("'alter table %I alter a set not null'")}`))
+        .toEqual(['set not null without default <r_name>.a'])
+      expect(inDo(loop("'alter table %I alter a set default 0, alter a set not null'"))).toEqual([])
+      // A name PostgreSQL quotes for its < is known.
+      expect(kinds('create table "a<b" (id int); drop table "a<b";')).toEqual([])
+    })
+
+    it('does not count a function with an unknown name or argument list as created', () => {
+      const block = (body: string) => `do $$ begin execute format(${body}); end $$;`
+      const create = (signature: string) => `'create function public.${signature} returns int language sql as $f$ select 1 $f$'`
+      expect(kinds(`${block(`${create('%I()')}, r.name`)}\n${block("'drop function public.%I()', r.name")}`))
+        .toEqual(['change the arguments of function <r_name>()'])
+      expect(kinds(`${block(`${create('f(%s)')}, v_args`)}\n${block("'drop function public.f(%s)', v_args")}`))
+        .toEqual(['change the arguments of function f(<v_args>)'])
+      expect(kinds(`${block("'alter function public.%I() rename to old', r.name")}\n${block(`${create('%I()')}, r.name`)}`))
+        .toEqual(['rename function <r_name>'])
+      // An unknown RETURNS may differ from the one an earlier migration gave.
+      const previousReturns = new Map([['f()', '\uE002\uE0003c\uE001v_type\uE0003e\uE001']])
+      const recreate = `drop function f();\n${block("'create function f() returns %s language sql as $f$ select 1 $f$', v_type")}`
+      expect(findContractions(recreate, { previousReturns })).toHaveLength(1)
+    })
+
     it('stops at USING, INTO and LOOP, and goes on with the statement after it', () => {
       expect(inDo("execute 'drop table a' using v_id; drop table b;")).toEqual(['drop table a', 'drop table b'])
       expect(inDo("execute 'select 1' into v_n; alter table c drop column d;")).toEqual(['drop column c.d'])
@@ -251,7 +305,6 @@ describe('contractions', () => {
         "execute format('alter publication supabase_realtime drop table public.%I', v_table);",
         "execute replace(definition, 'drop table a', 'drop table b');",
         "execute 'create temp table scratch (id int)'; execute 'drop table scratch';",
-        "execute format('create table %I (id int)', v_new); execute format('drop table %I', v_new);",
         "execute $f$ create function public.f() returns void language sql as $$ drop table rooms $$ $f$;",
         'grant execute on function public.f() to service_role;',
         'create trigger t after insert on rooms for each row execute function public.f();',
@@ -278,6 +331,101 @@ describe('contractions', () => {
       })
       expect(error(migration.sql)).toContain('0101_drop_nick.sql:1 drop column profiles.nick')
       expect(error(`${marker}\n${migration.sql}`)).toBeNull()
+    })
+  })
+
+  describe('warnings about an EXECUTE it cannot read', () => {
+    const name = '0101_dynamic.sql'
+    const warned = (body: string) => {
+      const sql = `do $do$ begin\n${body}\nend $do$;`
+      return migrationExecuteWarnings({ migrations: [{ name, sql }], baseline: new Set() })
+        .map(warning => Number(/^0101_dynamic\.sql:(\d+) runs an EXECUTE/.exec(warning)?.[1]))
+    }
+
+    it.each([
+      'execute v_sql;',
+      "execute 'drop table rooms'::varchar;",
+      "execute cast('drop table rooms' as text);",
+      "execute concat_ws(' ', 'drop table', 'rooms');",
+      "execute U&'drop table rooms';",
+      "execute replace(definition, 'drop table a', 'drop table b');",
+      "execute format(v_template, 'rooms');",
+      "execute format('drop table%*s', 9, 'rooms');",
+      "execute case when v then 'drop table ' || 'a' else 'drop table b' end;",
+      "for r in execute v_sql loop null; end loop;",
+      // Known text first, and the unknown part where the action should be.
+      "execute 'alter table profiles' || chr(10) || 'drop column nick';",
+      "execute 'alter table profiles ' || chr(10) || 'drop column nick';",
+      "execute 'alter table profiles drop' || chr(10) || 'column nick';",
+      "execute 'alter table profiles alter column a' || chr(10) || 'type bigint';",
+      "execute 'alter table profiles alter column a ' || v_change;",
+      "execute 'alter table profiles set' || chr(10) || 'schema old';",
+      "execute 'alter table profiles set ' || v_rest;",
+      "execute 'alter table profiles rename a' || chr(10) || 'to b';",
+      "execute 'alter table profiles enable row level security, ' || v_rest;",
+      "execute 'alter table ' || v_rest;",
+      "execute 'alter ' || v_rest;",
+      "execute 'drop' || chr(10) || 'table rooms';",
+      "execute 'drop table' || chr(10) || 'rooms';",
+      "execute 'drop materialized' || chr(10) || 'view rooms';",
+      "execute 'drop materialized ' || v_rest;",
+      "execute 'alter function f(int)' || chr(10) || 'rename to g';",
+      "execute 'alter function f' || chr(10) || 'rename to g';",
+      "execute 'alter type tier ' || v_rest;",
+      "execute 'alter view v set ' || v_rest;",
+      "execute 'select 1; ' || v_rest;",
+      "execute '-- note' || chr(10) || 'drop table rooms';",
+      "execute 'do $x$ begin ' || v_body || ' end $x$';",
+      "execute 'do ' || quote_literal(v_body);",
+      // A new column whose definition may be not null without a default.
+      "execute format('alter table %I add column %I %s', t, c, v_type);",
+      "execute format('alter table %I add column %s', t, v_definition);",
+      "execute 'alter table profiles add ' || v_rest;",
+    ])('warns on %s', (body) => {
+      expect(warned(body)).toEqual([2])
+    })
+
+    it('stays quiet when only a name or a value is unknown', () => {
+      expect(warned([
+        "execute 'alter table profiles '\n  'enable row level security';",
+        "execute format('drop table public.%I', v_table);",
+        "execute format('drop function %s', r.oid::regprocedure);",
+        "execute format('drop materialized view %I', v_view);",
+        "execute format('drop policy %I on %I', v_policy, v_table);",
+        "execute format('alter table public.%I enable row level security', v_table);",
+        "execute format('alter table only %I.%I drop constraint if exists %I', v_schema, v_table, v_name);",
+        "execute format('alter table %I add constraint %I check (%s)', v_table, v_name, v_check);",
+        "execute format('alter table %I add column a int not null default %s, add b text', v_table, v_default);",
+        "execute format('alter table %I alter column %I set default %s, alter %I drop not null', t, c, v, c);",
+        "execute format('alter table %I rename column %I to %I', t, c, v);",
+        "execute format('alter table %I set (fillfactor = %s)', t, v);",
+        "execute format('alter function %s set search_path = public, extensions', r.oid::regprocedure);",
+        "execute format('alter function public.%I(%s) owner to %I', r.name, r.args, v_role);",
+        "execute format('alter type %I add value %L', v_type, v_value);",
+        "execute format('alter view %I owner to %I', v_view, v_role);",
+        "execute format('alter publication supabase_realtime add table public.%I', v_table);",
+        "execute format('create index on %I (%s)', v_table, v_columns);",
+        "execute format('grant select on %I to %I', v_table, v_role);",
+        "execute 'select count(*) from ' || v_table into n;",
+        'grant execute on function public.f() to service_role;',
+        'revoke execute on all functions in schema public from anon;',
+        'create trigger t after insert on rooms for each row execute function public.f();',
+        'create trigger u after insert on rooms for each row execute procedure "F"();',
+      ].join('\n'))).toEqual([])
+      const outside = "create function f() returns void language plpgsql as $$ begin execute v_sql; end $$;"
+      expect(migrationExecuteWarnings({ migrations: [{ name, sql: outside }], baseline: new Set() })).toEqual([])
+    })
+
+    it('gives the line of each EXECUTE, and does not make db:verify refuse the migration', () => {
+      const body = "execute v_a;\nexecute format(\n  '%s; %s',\n  v_b, v_c);\n\nif true then execute v_d; end if;"
+      expect(warned(body)).toEqual([2, 3, 7])
+      const migrations = [{ name, sql: `do $do$ begin\n${body}\nend $do$;` }]
+      expect(migrationContractionError({ migrations, baseline: new Set(), added: null })).toBeNull()
+    })
+
+    it('says nothing about a migration of the baseline, nor about the repository today', () => {
+      expect(migrationExecuteWarnings({ migrations: [{ name, sql: 'do $$ begin execute v_sql; end $$;' }], baseline: new Set([name]) })).toEqual([])
+      expect(migrationExecuteWarnings({ migrations: repoMigrations, baseline })).toEqual([])
     })
   })
 

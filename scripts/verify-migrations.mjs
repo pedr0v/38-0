@@ -4,7 +4,7 @@ import { basename, join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { checkDocker, dockerCheckPlan } from './dockerAvailability.mjs'
 import { replayMigrations } from './migrationReplay.mjs'
-import { addedMigrations, migrationContractionError } from './migrationContractions.mjs'
+import { addedMigrations, migrationContractionError, migrationExecuteWarnings } from './migrationContractions.mjs'
 import { migrationVersionError } from './migrationVersions.mjs'
 import { nameFilterParityCases } from './nameFilterParity.mjs'
 import { nameFilterParitySql } from './nameFilterSql.mjs'
@@ -417,13 +417,14 @@ const added = addedMigrations((gitArgs) => runCommand('git', gitArgs, { timeout:
 if (added === null) {
   console.warn('git cannot tell which migrations this change adds: an expand migration added together with its contraction is not caught.')
 }
-const contractionError = migrationContractionError({
+const contractionInput = {
   migrations: readdirSync(migrationsDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.sql'))
     .map((entry) => ({ name: entry.name, sql: readFileSync(resolve(migrationsDir, entry.name), 'utf8') })),
   baseline: new Set(JSON.parse(readFileSync(contractionBaselinePath, 'utf8'))),
-  added,
-})
+}
+for (const warning of migrationExecuteWarnings(contractionInput)) console.warn(`Warning: ${warning}`)
+const contractionError = migrationContractionError({ ...contractionInput, added })
 if (contractionError) {
   console.error(contractionError)
   process.exit(1)

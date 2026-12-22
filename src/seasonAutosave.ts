@@ -5,7 +5,7 @@ import type { RosterPlayer } from './engine/roster'
 import { rngState, type Rng } from './engine/rng'
 import type { SeasonState } from './engine/season'
 import type { DailyChallengeTrace } from './dailyLeaderboard'
-import { clearDraftSnapshot, clearSave, formatSaveTimestamp, saveGame } from './persistence'
+import { clearDraftBehindSeason, clearSave, formatSaveTimestamp, saveGame } from './persistence'
 import type { GameConfig } from './screens/Home'
 import type { StorageScope } from './storageScope'
 
@@ -64,6 +64,6 @@ export function useSeasonAutosave({
       rngState: serializedRngState ?? undefined,
       savedAt: formatSaveTimestamp(),
     }, storageScope)
-    if (saved && !config.careerId) clearDraftSnapshot(storageScope)
+    if (saved && !config.careerId) clearDraftBehindSeason(config, storageScope)
   }, [season, config, formationId, lineup, managerRoster, picks, worldCupDraft, rng, dailyTrace, storageScope, enabled, broadcasting, isOver])
 }

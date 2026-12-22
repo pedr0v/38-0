@@ -21,7 +21,7 @@ import { countsForRecords } from './practiceRun'
 import { activeStorageUser, scopedStorageKey, type StorageScope } from './storageScope'
 import { storedEngineVersion } from './engineSchedule'
 import { LEGACY_CATALOG_REVISION } from '../supabase/functions/_shared/catalogRevision'
-import { isRankedDaily } from './dailyReplayRun'
+import { isRankedDaily, sameDailyRun } from './dailyReplayRun'
 import {
   dailyChallengeKey,
   pendingDailySubmissions,
@@ -574,6 +574,16 @@ export function loadDraftSnapshot(scope?: StorageScope): DraftSnapshot | null {
 
 export function clearDraftSnapshot(scope?: StorageScope): void {
   try { localStorage.removeItem(scopedStorageKey(DRAFT_KEY, scope)) } catch { /* ignore */ }
+}
+
+/**
+ * Clears the draft a saved season makes obsolete. A Daily that was started from this season and left
+ * on its loading screen keeps its draft: the Home offers it, and a ranked one already used its attempt.
+ */
+export function clearDraftBehindSeason(season: GameConfig, scope?: StorageScope): void {
+  const saved = loadDraftSnapshot(scope)
+  if (saved && saved.config.daily !== undefined && !sameDailyRun(saved.config, season)) return
+  clearDraftSnapshot(scope)
 }
 
 // Promote a completed draft without requiring the large draft deck and season snapshot to coexist

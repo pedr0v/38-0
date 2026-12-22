@@ -43,6 +43,15 @@ export function isDailyReplay(config: DailyRunConfig | null | undefined): boolea
   return !!config && config.daily !== undefined && !!config.dailyReplay
 }
 
+type DailyRunIdentity = Pick<GameConfig, 'daily' | 'dailySlot' | 'dailyAttempt' | 'dailyReplay' | 'dailyRematch' | 'league' | 'mode' | 'seed'>
+
+/** True when both configs are the same run of the same Daily, from its draft to its season. */
+export function sameDailyRun(a: DailyRunIdentity, b: DailyRunIdentity | null | undefined): boolean {
+  return !!b && a.daily !== undefined && a.daily === b.daily && a.dailySlot === b.dailySlot &&
+    a.dailyAttempt === b.dailyAttempt && a.dailyReplay === b.dailyReplay && a.dailyRematch?.id === b.dailyRematch?.id &&
+    a.league === b.league && a.mode === b.mode && a.seed === b.seed
+}
+
 /**
  * The rematch a replay run answers, or null: an archive run, a ranked Daily, any other game, and
  * a rematch run without the id of its row (it could never send its result).

@@ -903,8 +903,8 @@ export async function submitDailyChallengeScore(
       }
     : null
   // The server answers a run of a compatible older build with the fingerprint that run declares, not
-  // with its own. For a run recovered from the outbox that is not this build's: taken as the server's
-  // identity, it would close the ranked Daily to a client that is up to date.
+  // with its own. For a run recovered from the outbox that is neither this build's nor the server's,
+  // so it says nothing about what the server runs now.
   const echoesOlderRun = engineFingerprint !== null && engineFingerprint !== ENGINE_FINGERPRINT
     && response?.engineFingerprint === engineFingerprint
   if (echoesOlderRun) noteServerEngineSchedule(response?.engineSchedule)

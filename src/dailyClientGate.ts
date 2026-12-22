@@ -1,8 +1,7 @@
 import { CLIENT_BUILD_ID, serverAcceptsThisClientBuild, validClientBuildId } from './clientBuild'
 import { ENGINE_FINGERPRINT } from './engine/engineFingerprint.generated'
 import { isSupportedEngineVersion } from './engine/engineVersion'
-import { activeEngineVersion } from './engineSchedule'
-import { noteServerEngine, serverEngineIdentity } from './engineSkew'
+import { activeEngineVersion, noteServerEngineSchedule } from './engineSchedule'
 import { getSupabase, type InvokeAnswer } from './lib/supabase'
 
 export type DailyClientMismatch = 'client-build' | 'engine-version' | 'engine-fingerprint'
@@ -22,48 +21,32 @@ function validFingerprint(value: unknown): value is string {
   return typeof value === 'string' && /^[0-9a-f]{64}$/.test(value)
 }
 
-/**
- * Checks the recorded server identity before a new run consumes an attempt.
- *
- * This is a compatibility signal for legitimate stale clients, not tamper resistance: modified
- * JavaScript can spoof every request field. Score validation and replay verification remain
- * server-authoritative and independent from this preflight.
- */
-export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> {
+/** After this long without an answer the gate has no opinion and the run starts. */
+const PROBE_TIMEOUT_MS = 5_000
+
+async function probeDailyServer(): Promise<DailyClientGateResult> {
   try {
-    const recorded = serverEngineIdentity()
-    const hasRecordedIdentity = recorded.version !== null
-      || recorded.fingerprint !== null
-      || recorded.clientBuildId !== null
-    let serverClientBuildId: unknown = recorded.clientBuildId
-    let serverEngineVersion: unknown = recorded.version
-    let serverEngineFingerprint: unknown = recorded.fingerprint
-    let probedIdentity = false
-    let engineSchedule: unknown
+    const supabase = await getSupabase()
+    if (!supabase) return { status: 'unavailable', error: 'client-identity-unavailable' }
+    const probe: InvokeAnswer = await supabase.functions.invoke('daily-challenge-submit', {
+      body: {
+        action: 'client_probe',
+        clientBuildId: CLIENT_BUILD_ID,
+        engineVersion: activeEngineVersion(),
+        engineFingerprint: ENGINE_FINGERPRINT,
+      },
+      timeout: PROBE_TIMEOUT_MS,
+    })
+    const { data, error } = probe
+    if (error) return { status: 'unavailable', error: error.message }
 
-    if (!hasRecordedIdentity) {
-      const supabase = await getSupabase()
-      if (!supabase) return { status: 'unavailable', error: 'client-identity-unavailable' }
-      const probe: InvokeAnswer = await supabase.functions.invoke('daily-challenge-submit', {
-        body: {
-          action: 'client_probe',
-          clientBuildId: CLIENT_BUILD_ID,
-          engineVersion: activeEngineVersion(),
-          engineFingerprint: ENGINE_FINGERPRINT,
-        },
-      })
-      const { data, error } = probe
-      if (error) return { status: 'unavailable', error: error.message }
-
-      const response = data && typeof data === 'object' ? data as Record<string, unknown> : {}
-      if (response.ok !== true) return { status: 'unavailable', error: 'invalid-client-identity' }
-      serverClientBuildId = response.clientBuildId
-      serverEngineVersion = response.engineVersion
-      serverEngineFingerprint = response.engineFingerprint
-      engineSchedule = response.engineSchedule
-      probedIdentity = true
-    }
-
+    const response = data && typeof data === 'object' ? data as Record<string, unknown> : {}
+    if (response.ok !== true) return { status: 'unavailable', error: 'invalid-client-identity' }
+    const {
+      clientBuildId: serverClientBuildId,
+      engineVersion: serverEngineVersion,
+      engineFingerprint: serverEngineFingerprint,
+    } = response
     if (
       !validClientBuildId(serverClientBuildId) ||
       typeof serverEngineVersion !== 'number' || !Number.isInteger(serverEngineVersion) || serverEngineVersion < 1 ||
@@ -71,9 +54,7 @@ export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> 
     ) {
       return { status: 'unavailable', error: 'invalid-client-identity' }
     }
-    if (probedIdentity) {
-      noteServerEngine(serverEngineVersion, serverEngineFingerprint, serverClientBuildId, undefined, engineSchedule)
-    }
+    noteServerEngineSchedule(response.engineSchedule)
 
     const mismatches: DailyClientMismatch[] = []
     // Same rule as multiplayer (clientBuildCompatible). daily-challenge-submit publishes no
@@ -97,5 +78,32 @@ export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> 
       status: 'unavailable',
       error: error instanceof Error ? error.message : 'client-identity-failed',
     }
+  }
+}
+
+/**
+ * Asks daily-challenge-submit which engine it runs before a new run consumes an attempt.
+ *
+ * Always the Daily's own answer, never the identity of engineSkew.ts: multiplayer-room gives an
+ * older build its own fingerprint back while the rooms still take it, and the Daily takes fewer
+ * builds than the rooms do. The answer stays out of engineSkew.ts for the same reason: it would
+ * close the rooms to a build they take.
+ *
+ * This is a compatibility signal for legitimate stale clients, not tamper resistance: modified
+ * JavaScript can spoof every request field. Score validation and replay verification remain
+ * server-authoritative and independent from this preflight.
+ *
+ * The limit is around the whole probe because the `timeout` of `invoke` only aborts the function
+ * request: before it, supabase-js refreshes an expired session over the network with no limit.
+ */
+export async function checkDailyClientCurrent(): Promise<DailyClientGateResult> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timeout = new Promise<DailyClientGateResult>((resolve) => {
+    timer = setTimeout(() => resolve({ status: 'unavailable', error: 'client-identity-timeout' }), PROBE_TIMEOUT_MS)
+  })
+  try {
+    return await Promise.race([probeDailyServer(), timeout])
+  } finally {
+    clearTimeout(timer)
   }
 }

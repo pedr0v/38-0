@@ -389,7 +389,7 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
     // submission picks the version of the Daily's day. Cached per instance; never throws.
     await refreshEngineSchedule(admin as unknown as EngineScheduleRpc)
     await publishedFingerprints
-    // The gate uses this fallback until another Edge response records the server identity.
+    // src/dailyClientGate.ts asks this before every ranked Daily.
     if (text(input.action) === 'client_probe') return clientProbeResponse(answeredEngineFingerprint)
 
     const token = bearer(req)

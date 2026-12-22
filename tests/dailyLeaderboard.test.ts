@@ -1040,15 +1040,16 @@ describe('daily leaderboard submission', () => {
 
     // The queued run is the first answer of the session, then one that comes after the identity is known.
     for (const known of [null, ENGINE_FINGERPRINT]) {
-      expect(serverEngineIdentity().fingerprint).toBe(known)
+      if (known) noteServerEngine(ENGINE_VERSION, known, CLIENT_BUILD_ID)
       expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, olderFingerprint)).toBe(true)
       expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
       expect(invoke.mock.lastCall?.[1].body.engineFingerprint).toBe(olderFingerprint)
+      expect(serverEngineIdentity().fingerprint).toBe(known)
       expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
     }
   })
 
-  it('becomes stale when the answer to a queued run of an unlisted build brings another server fingerprint', async () => {
+  it('records the server fingerprint that the answer to a queued run of an unlisted build brings', async () => {
     const unlistedFingerprint = 'a'.repeat(64)
     const serverFingerprint = 'b'.repeat(64)
     const invoke = vi.fn<Invoke>(async () => ({
@@ -1062,18 +1063,12 @@ describe('daily leaderboard submission', () => {
       error: null,
     }))
     mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
-    // With an identity on record the gate does not probe, so only the answer below can change it.
     noteServerEngine(ENGINE_VERSION, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
-    expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
 
     expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, unlistedFingerprint)).toBe(true)
     expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
 
-    expect(await checkDailyClientCurrent()).toMatchObject({
-      status: 'stale',
-      mismatches: ['engine-fingerprint'],
-      serverEngineFingerprint: serverFingerprint,
-    })
+    expect(serverEngineIdentity().fingerprint).toBe(serverFingerprint)
     expect(invoke).toHaveBeenCalledOnce()
     expect(invoke.mock.calls[0][1].body.engineFingerprint).toBe(unlistedFingerprint)
   })

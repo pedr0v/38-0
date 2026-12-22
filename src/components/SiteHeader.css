@@ -188,8 +188,10 @@
   white-space: nowrap;
 }
 
+/* The PATRONO badge keeps the colours of the patron palette. */
+.site-header-account-text .site-header-tier:not(.member-badge) { color: var(--green-dark); }
+
 .site-header-account-text .site-header-tier {
-  color: var(--green-dark);
   font-family: 'Courier Prime', monospace;
   font-size: 11px;
   font-weight: 700;

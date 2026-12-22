@@ -657,13 +657,12 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--popover {
   white-space: nowrap;
 }
 
-.app-rail-account-text .app-rail-tier {
-  color: var(--ink-soft);
-  font: 700 11px/1.3 'Courier Prime', monospace;
-}
+.app-rail-account-text .app-rail-tier { font: 700 11px/1.3 'Courier Prime', monospace; }
 
-.app-rail-account.is-member .app-rail-account-text .app-rail-tier { color: var(--green-dark); }
-:root[data-theme='dark'] .app-rail-account.is-member .app-rail-account-text .app-rail-tier { color: #5fc886; }
+/* The colours of the plain text; the PATRONO badge keeps the patron palette. */
+.app-rail-account-text .app-rail-tier:not(.member-badge) { color: var(--ink-soft); }
+.app-rail-account.is-member .app-rail-account-text .app-rail-tier:not(.member-badge) { color: var(--green-dark); }
+:root[data-theme='dark'] .app-rail-account.is-member .app-rail-account-text .app-rail-tier:not(.member-badge) { color: #5fc886; }
 
 .app-rail-account-text .member-badge.app-rail-tier {
   align-self: flex-start;

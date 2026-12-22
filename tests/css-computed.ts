@@ -4,11 +4,11 @@
 // a frame colour. This resolves the cascade (importance, specificity, then order), inheritance,
 // custom properties and var() for `color`, `-webkit-text-fill-color` and the background (colour
 // and gradient layers) of an element, and of a ::before that fills it from behind its text.
-// An @media rule counts by viewport width, reduced motion and hover. Any other media feature fails
-// the lookup, so a rule can never hide from a test.
+// An @media rule counts by viewport width, reduced motion and hover, and by height when the test
+// gives one. Any other media feature fails the lookup, so a rule can never hide from a test.
 
 export interface Rgba { r: number; g: number; b: number; a: number }
-export interface CssEnvironment { width: number; reducedMotion?: boolean; hover?: boolean }
+export interface CssEnvironment { width: number; height?: number; reducedMotion?: boolean; hover?: boolean }
 type Specificity = [number, number, number]
 interface Declaration { property: string; value: string; important: boolean }
 interface StyleRule { selectors: string[]; declarations: Declaration[]; media: string[]; order: number }
@@ -176,6 +176,7 @@ function mediaMatches(query: string, env: CssEnvironment): boolean {
     const [name, raw] = feature.split(':').map((piece) => piece.trim())
     if (name === 'max-width') return env.width <= parseFloat(raw)
     if (name === 'min-width') return env.width >= parseFloat(raw)
+    if (name === 'max-height' && env.height !== undefined) return env.height <= parseFloat(raw)
     if (name === 'prefers-reduced-motion') return (raw === 'reduce') === (env.reducedMotion ?? false)
     if (name === 'hover') return (raw === 'hover') === (env.hover ?? false)
     throw new Error(`css-computed: unsupported @media ${query}`)

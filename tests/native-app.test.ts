@@ -776,7 +776,7 @@ describe('native app configuration', () => {
     expect(membership).toContain("db.from('profiles').upsert(row, { onConflict: 'id' })")
     expect(sync).toContain('native_subscription_status,native_subscription_renews')
     expect(sync).toContain('native_store_account_id: nativeStoreAccountId(user.id)')
-    expect(nativeBilling).toContain('const registered = await registerNativeStoreAccount()')
+    expect(nativeBilling).toContain('const registered = await registerNativeStoreAccount(owner)')
     expect(nativeBilling).toContain('if (!registered.ok) return registered')
     expect(nativeBilling).toContain('if (!result.ok) initializePromise = null')
     expect(nativeBilling).toContain('store-init-failed')

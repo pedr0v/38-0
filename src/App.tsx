@@ -1591,6 +1591,16 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     )
   }, [screen, lang, config, careerResume])
 
+  // The Home offers what is in the draft slot when it opens. A season may have cleared the draft
+  // offered before, and a Daily left by Back stays there with its attempt used. Any other draft is
+  // offered only when the way out of Career put it here (leaveCampaign).
+  useLayoutEffect(() => {
+    if (screen !== 'home' || !auth.ready || storageOwner !== auth.userId) return
+    const saved = loadDraftSnapshot(storageOwner)
+    setPlayDraftOffer((offer) => saved && !saved.config.careerId && (offer || saved.config.daily !== undefined)
+      ? { owner: storageOwner, config: saved.config }
+      : null)
+  }, [screen, auth.ready, auth.userId, storageOwner])
   const offeredDraft = playDraftOffer?.owner === auth.userId ? playDraftOffer.config : null
   const handleContinue = async () => {
     const owner = auth.userId

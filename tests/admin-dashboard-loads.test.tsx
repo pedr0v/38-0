@@ -9,7 +9,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { getSupabase } from '../src/lib/supabase'
 import { remoteFlag } from '../src/remoteFlags'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
-import { fetchAdminDashboard, listChatModerationLog, listChatReports, type AdminChatReport, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
+import { fetchAdminDashboard, fetchAdminReferrals, listChatModerationLog, listChatReports, type AdminChatReport, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
 import { contrastRatio, createCssResolver, over } from './css-computed'
 
 vi.mock('../src/lib/supabase', { spy: true })
@@ -20,6 +20,7 @@ vi.mock('../src/authContext', () => ({
 vi.mock('../src/admin', async (original) => ({
   ...await original<typeof import('../src/admin')>(),
   fetchAdminDashboard: vi.fn(),
+  fetchAdminReferrals: vi.fn(),
   listChatReports: vi.fn(),
   listChatModerationLog: vi.fn(),
 }))
@@ -272,7 +273,9 @@ it.each(['light', 'dark'])('keeps the labels of the reports table at 4.5:1 or mo
     data: { reports: [report, { ...report, id: 'report-2', status: 'resolved', membership_tier: 'member' }], total: 2, limit: 50, offset: 0 } })
   render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Denúncias' }))
-  const table = (await screen.findByText('open')).closest('table')!
+  const table = (await screen.findByText('aberta')).closest('table')!
+  expect(table.querySelector('.admin-pill.is-open')?.textContent).toBe('aberta')
+  expect(table.querySelector('.admin-pill.is-resolved')?.textContent).toBe('resolvida')
   // The answer to an action shows in the same cell as its buttons.
   for (const kind of ['success', 'error']) {
     const feedback = document.createElement('span')
@@ -341,5 +344,24 @@ it.each(['light', 'dark'])('keeps the labels of the bans table at 4.5:1 or more 
     }
   } finally {
     supabase.mockRestore()
+  }
+})
+
+it.each(['light', 'dark'])('keeps the links of the admin tables at 4.5:1 or more in %s mode', async (theme) => {
+  document.documentElement.dataset.theme = theme
+  mockLists()
+  vi.mocked(fetchAdminReferrals).mockResolvedValue({ ok: true, data: {
+    codes: [{ id: 'code-1', code: 'GOAL-20', influencer_name: 'Creator', influencer_email: null, active: true, commission_bps: 2000, created_at: '2026-09-01T00:00:00Z' }],
+    attributions: [], purchases: [], payouts: [] } })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  fireEvent.click(await screen.findByRole('button', { name: 'Referrals' }))
+  const link = await screen.findByRole('link', { name: /ref=GOAL-20/ })
+  const table = link.closest('.admin-table')!
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    const card = css.background(table.closest('.admin-table-wrap')!).color
+    // Without a colour of its own a link takes the browser's blue, not the ink of its cell.
+    const ink = css.winners(link).has('color') ? css.textColor(link) : { r: 0, g: 0, b: 238, a: 1 }
+    expect(contrastRatio(ink, card), `at ${width} px`).toBeGreaterThanOrEqual(4.5)
   }
 })

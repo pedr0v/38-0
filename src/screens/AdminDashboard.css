@@ -127,6 +127,7 @@
   --red: #ea7469;
   --green: var(--green-dark);
 }
+:root[data-theme='dark'] .admin-table a { color: var(--blue); }
 .admin-table th,
 .admin-table td {
   text-align: left;

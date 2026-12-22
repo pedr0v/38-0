@@ -1421,7 +1421,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       const url = new URL(location.href)
       url.searchParams.delete('paid')
       url.searchParams.delete('account')
-      history.replaceState(appHistoryState(navigationIndexRef.current, screen), '', url.pathname + url.search)
+      history.replaceState(history.state, '', url.pathname + url.search)
     }
     return () => {
       stopped = true

@@ -210,6 +210,12 @@ async function loadApp({ lateAuth = false } = {}) {
   const as = (value: AuthValue) => <AuthCtx.Provider value={value}><App /></AuthCtx.Provider>
   const app = render(as(lateAuth ? { ...auth, ready: false, userId: null, isRegistered: false } : auth))
   if (lateAuth) app.rerender(as(auth))
+  return {
+    switchAccount: (userId: string) => {
+      setActiveStorageUser(userId)
+      app.rerender(as({ ...auth, userId }))
+    },
+  }
 }
 /** Opens the app on `path`, with `before` as the page Back goes to. */
 async function openApp(path: string, before: string) {
@@ -225,7 +231,7 @@ async function closeApp() {
 /** Loads the page again on the history entry on view, which keeps its state. */
 async function reload(options?: Parameters<typeof loadApp>[0]) {
   await closeApp()
-  await loadApp(options)
+  return loadApp(options)
 }
 /** Loads the app on an entry it did not write, as the return from a checkout does. */
 async function openAgain(path: string, options?: Parameters<typeof loadApp>[0]) {
@@ -733,6 +739,49 @@ it.each(loads)('opens what was on screen last when the app is opened again ($loa
   await openAgain('/play', { lateAuth })
   await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
   expect(screen.queryByTestId('draft-screen')).toBeNull()
+}, 20_000)
+
+const returns = ['/?paid=1', '/?paid=0', '/?account=1'].flatMap((path) => loads.map((load) => ({ path, ...load })))
+it.each(returns)('stays in the replay that is on screen after the return at $path and each reload ($load)', async ({ path, lateAuth }) => {
+  const before = await openReplayOverSeason(replays[0])
+  await openAgain(path, { lateAuth })
+  expect(await openedGame()).toContain('Replay FC')
+  for (let count = 0; count < 2; count++) {
+    await reload({ lateAuth })
+    expect(await openedGame()).toContain('Replay FC')
+    expect(location.pathname + location.search).toBe('/play')
+  }
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+it.each([
+  { stamps: 'the same time', savedAtMs: 1_000 },
+  { stamps: 'no time', savedAtMs: undefined },
+])('opens the season when the app is opened again and both saves carry $stamps', async ({ savedAtMs }) => {
+  await openReplayOverSeason(replays[0])
+  await closeApp()
+  const stamped = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index)!)
+    .filter((key) => localStorage.getItem(key)!.includes('"savedAtMs"'))
+  expect(stamped).toHaveLength(2)
+  for (const key of stamped) localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), savedAtMs }))
+
+  await openAgain('/play')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+}, 20_000)
+
+it('leaves the older replay of the other account closed when the account changes with a replay on screen', async () => {
+  await openReplayOverSeason(replays[0])
+  const { switchAccount } = await reload()
+  expect(await openedGame()).toContain('Replay FC')
+  const { loadDraftSnapshot, loadGame, saveDraftSnapshot, saveGame } = await import('../src/persistence')
+  saveDraftSnapshot({ ...loadDraftSnapshot(USER)!, savedAtMs: 1_000 }, 'patron-2')
+  saveGame({ ...loadGame(USER)!, savedAtMs: 2_000 }, 'patron-2')
+
+  switchAccount('patron-2')
+  await screen.findByRole('button', { name: 'start from the archive' })
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+  expect(loadDraftSnapshot('patron-2')?.config.teamName).toBe('Replay FC')
 }, 20_000)
 
 it.each(loads)('resumes the ranked Daily left for the season in progress after a reload, with the same attempt ($load)', async ({ lateAuth }) => {

@@ -10,7 +10,7 @@ const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000
 // How many days before the current one of its slot a run is still taken: one that starts before the
 // rollover and ends after it is an honest late run, in both slots. The client keeps the same number
 // (src/dailyLeaderboard.ts); tests/daily-challenge-submit-behavior.test.ts holds this side to it.
-export const DAILY_RANKED_DAYS_BACK = 2
+const DAILY_RANKED_DAYS_BACK = 2
 
 export function currentDailyDayIndex(slot: 'main' | 'extra', nowMs: number): number {
   // The engine's day index owns rollover semantics (including the one-off early opening of the

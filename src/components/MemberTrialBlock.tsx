@@ -1,7 +1,7 @@
 // The free trial on the two plan surfaces: its block at the top of Minha assinatura, with the one
 // cancel, and its line on the plan card of the account drawer. The words and the rules live in
 // src/memberTrialStatus.ts; the store gate (`webBilling`) comes from the pinned screen that shows them.
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type Ref } from 'react'
 import type { Confirmation } from '../confirmedRequest'
 import { L } from '../i18n'
 import {
@@ -24,14 +24,16 @@ interface BlockProps {
   /** Opens with the confirm already shown (the "Cancelar teste" of the notice before the first charge). */
   startConfirm?: boolean
   session: Confirmation
-  onCancel: (owner: Confirmation) => void
+  onCancel: (owner: Confirmation, button: HTMLElement) => void
+  /** The cancelled trial, which takes the focus of the button that cancelled it. */
+  resultRef: Ref<HTMLElement>
 }
 
 /**
  * One tap and a confirm in the same block: no second screen and no retention alternatives, since
  * the promise was "cancel with one tap", but a stray tap alone never cancels.
  */
-export function MemberTrialBlock({ status, canceled, webBilling, busy, startConfirm = false, session, onCancel }: BlockProps) {
+export function MemberTrialBlock({ status, canceled, webBilling, busy, startConfirm = false, session, onCancel, resultRef }: BlockProps) {
   const [owner, setOwner] = useState(startConfirm ? session : null)
   const confirm = owner === session
   const openButton = useRef<HTMLButtonElement>(null)
@@ -46,7 +48,7 @@ export function MemberTrialBlock({ status, canceled, webBilling, busy, startConf
   }, [confirm])
 
   if (canceled) {
-    return <section className="subscription-trial is-canceled" data-trial="canceled" role="status">
+    return <section ref={resultRef} className="subscription-trial is-canceled" data-trial="canceled" role="status" tabIndex={-1}>
       <p className="subscription-trial-text">{trialCanceledText(canceled.until)}</p>
     </section>
   }
@@ -63,7 +65,7 @@ export function MemberTrialBlock({ status, canceled, webBilling, busy, startConf
       <div className="subscription-trial-confirm" role="group" aria-labelledby="subscription-trial-question">
         <p id="subscription-trial-question" ref={question} tabIndex={-1}>{labels.question}</p>
         <div className="subscription-trial-answers">
-          <button type="button" className="btn red subscription-trial-yes" disabled={busy} onClick={() => onCancel(owner)}>
+          <button type="button" className="btn red subscription-trial-yes" disabled={busy} onClick={(event) => onCancel(owner, event.currentTarget)}>
             {busy ? labels.busy : labels.confirm}
           </button>
           <button type="button" className="btn ghost" disabled={busy} onClick={() => setOwner(null)}>{labels.back}</button>

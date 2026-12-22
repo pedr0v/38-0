@@ -9,14 +9,16 @@ import { clearFocusedControl } from './focusClearance'
  *
  * The function it returns takes the control to focus and, when it is another one, the button the
  * action disabled. It is state and not a direct focus(): the screen enables its controls in the same
- * render, and a disabled control takes no focus.
+ * render, and a disabled control takes no focus. `result` finds what the action left on the page: it
+ * takes the focus when the action took the control away.
  */
 export function useLostFocusReturn() {
-  const [ended, setEnded] = useState<{ target: HTMLElement; from: HTMLElement | null } | null>(null)
+  const [ended, setEnded] = useState<{ target: HTMLElement; from: HTMLElement | null; result?: () => HTMLElement | null } | null>(null)
   useEffect(() => {
     if (!ended) return
-    const { target, from } = ended
-    if (!target.isConnected) return
+    const { from, result } = ended
+    const target = ended.target.isConnected ? ended.target : result?.()
+    if (!target) return
     // A sheet above the control can lose its own focus the same way (its save button, disabled while
     // it saves): the focus never goes to a control behind it. The newest sheet is last in the page.
     const top = [...document.querySelectorAll('[aria-modal="true"]')].at(-1)
@@ -28,7 +30,7 @@ export function useLostFocusReturn() {
     // The scroll was prevented: a control under a fixed head or foot of its sheet comes out from under it.
     clearFocusedControl(target)
   }, [ended])
-  return useCallback((target: HTMLElement | null, from: HTMLElement | null = null) => {
-    if (target) setEnded({ target, from })
+  return useCallback((target: HTMLElement | null, from: HTMLElement | null = null, result?: () => HTMLElement | null) => {
+    if (target) setEnded({ target, from, result })
   }, [])
 }

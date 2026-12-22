@@ -11,6 +11,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { AccountModal } from '../src/components/AccountModal'
 import { setLang } from '../src/i18n'
+import { loseFocus } from './lostFocus'
 
 const server = vi.hoisted(() => ({ stored: { id: 'member-1', token: 'first' }, invoke: vi.fn() }))
 
@@ -229,5 +230,48 @@ describe('the Stripe portal', () => {
     expect(location.href).not.toBe(portal)
     expect(document.body.textContent).not.toMatch(/Não consegui abrir/)
     expect((await manage()).disabled).toBe(false)
+  })
+})
+
+// A running request disables its button, and the browser drops the focus to the page.
+describe('the focus after a request of the drawer', () => {
+  async function answerAfterLosingFocus(button: HTMLButtonElement, answer: unknown) {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    button.focus()
+    fireEvent.click(button)
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    expect(button.disabled).toBe(true)
+    loseFocus()
+    await act(async () => { reply.resolve(answer) })
+  }
+  const refused = { data: null, error: { message: 'refused' } }
+
+  it('returns to "Reativar assinatura" after an error', async () => {
+    render(drawer())
+    await answerAfterLosingFocus(await reactivate(), refused)
+    expect(await screen.findByText(/^Não consegui reativar agora\./)).toBeTruthy()
+    expect(document.activeElement).toBe(await reactivate())
+  })
+
+  it('goes to the result when reactivating takes the button away', async () => {
+    function Page() {
+      const [reactivatable, setReactivatable] = useState(true)
+      return drawer({
+        subscriptionReactivatable: reactivatable, provider: reactivatable ? 'asaas' : null,
+        refreshProfile: async () => { setReactivatable(false); return true },
+      }, true, {})
+    }
+    render(<Page />)
+    await answerAfterLosingFocus(await reactivate(), { data: { ok: true }, error: null })
+    expect(screen.queryByRole('button', { name: 'Reativar assinatura' })).toBeNull()
+    expect(document.activeElement?.textContent).toMatch(DONE)
+  })
+
+  it('returns to "Gerenciar / cancelar assinatura" when the portal does not open', async () => {
+    render(drawer({ provider: 'stripe', subscriptionActive: true, subscriptionReactivatable: false }, true, {}))
+    const button = await screen.findByRole<HTMLButtonElement>('button', { name: 'Gerenciar / cancelar assinatura' })
+    await answerAfterLosingFocus(button, refused)
+    expect(document.activeElement).toBe(button)
   })
 })

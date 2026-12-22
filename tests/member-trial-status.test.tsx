@@ -10,6 +10,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { AuthValue } from '../src/authContext'
 import { setLang, type Lang } from '../src/i18n'
+import { loseFocus } from './lostFocus'
 import type { SubscriptionStatus } from '../src/membershipTiers'
 
 const USER = 'user-trial'
@@ -1063,5 +1064,42 @@ describe('an account that comes back in another session', () => {
     await act(async () => { reply.resolve(late) })
     await expect(refreshed).resolves.toBeUndefined()
     expect(screen.getByTestId('probe-0').textContent).toBe(FIRST_CHARGE)
+  })
+})
+
+describe('the answer to the trial cancellation', () => {
+  const refused = { data: null, error: { message: 'refused' } }
+  const confirmButton = () => screen.getByRole<HTMLButtonElement>('button', { name: 'Sim, cancelar' })
+
+  /** Confirms the cancellation and answers it once the browser dropped the focus of the disabled button. */
+  async function confirmAndAnswer(answer: unknown) {
+    const reply = Promise.withResolvers<unknown>()
+    harness.invoke.mockReturnValueOnce(reply.promise)
+    const button = confirmButton()
+    fireEvent.click(button)
+    expect(button.disabled).toBe(true)
+    loseFocus()
+    await act(async () => { reply.resolve(answer) })
+    await settle()
+  }
+
+  it('clears the error of the first try when the second one cancels', async () => {
+    renderSubscription()
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+    await confirmAndAnswer(refused)
+    expect(screen.getByText('Não consegui abrir o cancelamento agora.')).toBeTruthy()
+    await confirmAndAnswer(harness.cancel)
+    expect(trialBlock()!.textContent).toContain('Teste cancelado.')
+    expect(screen.queryByText('Não consegui abrir o cancelamento agora.')).toBeNull()
+  })
+
+  it('returns the focus to the button after an error, and gives it to the result after the cancel', async () => {
+    renderSubscription()
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar teste grátis' }))
+    await confirmAndAnswer(refused)
+    expect(document.activeElement).toBe(confirmButton())
+    await confirmAndAnswer(harness.cancel)
+    expect(trialBlock()!.dataset.trial).toBe('canceled')
+    expect(document.activeElement).toBe(trialBlock())
   })
 })

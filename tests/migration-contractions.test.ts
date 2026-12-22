@@ -115,6 +115,76 @@ describe('contractions', () => {
     })
   })
 
+  describe('with the arguments an earlier migration gave the function', () => {
+    const body = 'returns int language sql as $$ select 1 $$;'
+    const found = (before: string, sql: string) => migrationContractionError({
+      migrations: [{ name: '0100_ranking.sql', sql: before }, { name: '0101_ranking.sql', sql }],
+      baseline: new Set(['0100_ranking.sql']),
+      added: null,
+    })?.split('\n').filter(line => line.startsWith('  0101_ranking.sql:')).map(line => line.trim().replace('0101_ranking.sql:', '')) ?? []
+    const recreate = (types: string, before: string, after: string) => found(
+      `create function public.ranking(${before}) ${body}`,
+      `drop function public.ranking(${types});\ncreate function public.ranking(${after}) ${body}`,
+    )
+
+    it.each([
+      ['a new name', 'text', 'p_period text', 'p_scope text', ['1 rename argument of function ranking(text).p_period']],
+      ['a new name and a new default', 'text', 'p_period text', "p_scope text default 'x'", ['1 rename argument of function ranking(text).p_period']],
+      ['no name any more', 'text', 'p_period text', 'text', ['1 rename argument of function ranking(text).p_period']],
+      ['a name in capitals', 'text', 'p_period text', '"P_period" text', ['1 rename argument of function ranking(text).p_period']],
+      ['names that change places', 'text, text', 'a text, b text', 'b text, a text',
+        ['1 rename argument of function ranking(text, text).a', '1 rename argument of function ranking(text, text).b']],
+      ['the second name', 'int, timestamptz', 'p_limit int, p_at timestamptz', 'p_limit integer, p_since timestamp with time zone',
+        ['1 rename argument of function ranking(integer, timestamp with time zone).p_at']],
+      ['the name of an inout argument', 'int', 'inout total int', 'inout points int', ['1 rename argument of function ranking(integer).total']],
+      ['no default any more', 'text', "p_period text default 'week'", 'p_period text', ['1 remove argument default of function ranking(text).p_period']],
+      ['no default written with =', 'text, int', 'p_period text, p_limit int = 10', 'p_period text, p_limit int',
+        ['1 remove argument default of function ranking(text, integer).p_limit']],
+      ['no default without a name', 'int, int', 'int, int default 10', 'int, int', ['1 remove argument default of function ranking(integer, integer).$2']],
+      ['a new name and no default', 'int', 'p_limit int default 10', 'p_max int',
+        ['1 rename argument of function ranking(integer).p_limit', '1 remove argument default of function ranking(integer).p_limit']],
+    ])('reports %s', (_, types, before, after, expected) => {
+      expect(recreate(types, before, after)).toEqual(expected)
+    })
+
+    it.each([
+      ['the same arguments', 'text, int', "p_period text default 'week', p_limit int", "p_period text default 'week', p_limit integer"],
+      ['a new default', 'text, int', 'p_period text, p_limit int', "p_period text default 'week', p_limit int default 10"],
+      ['another default', 'text', "p_period text default 'week'", "p_period text default 'month'"],
+      ['a default written another way', 'text', "p_period text default 'week'", "P_PERIOD text = 'week'"],
+      ['a name where there was none', 'text', 'text', 'p_period text'],
+      ['no names at all', 'text, double precision', 'text, double precision', 'text, double precision'],
+      ['another name of an out argument', 'text', 'p_period text, out a int', 'p_period text, out b int'],
+    ])('reports nothing for %s', (_, types, before, after) => {
+      expect(recreate(types, before, after)).toEqual([])
+    })
+
+    it('compares a function renamed and wrapped, and one an EXECUTE creates', () => {
+      const before = `create function public.claim(p_room uuid) ${body}`
+      expect(found(before, `alter function public.claim(uuid) rename to claim_impl;\ncreate function public.claim(p_id uuid) ${body}`))
+        .toEqual(['1 rename argument of function claim(uuid).p_room'])
+      expect(found(before, `alter function public.claim(uuid) rename to claim_impl;\ncreate function public.claim(p_room uuid) ${body}`)).toEqual([])
+      const execute = (name: string) => `drop routine public.claim(uuid);\ndo $do$ begin execute ${name}; end $do$;`
+      expect(found(before, execute(`'create function public.claim(p_id uuid) ${body}'`))).toEqual(['1 rename argument of routine claim(uuid).p_room'])
+      expect(found(before, execute(`format('create function public.claim(%I uuid) ${body}', v_name)`)))
+        .toEqual(['1 rename argument of routine claim(uuid).p_room'])
+    })
+
+    it('compares the last definition before the migration with the last one in it', () => {
+      const create = (name: string) => `create function public.claim(${name} uuid) ${body}`
+      const drop = 'drop function public.claim(uuid);'
+      expect(found(`${create('p_old')}\n${drop}\n${create('p_room')}`, `${drop}\n${create('p_room')}`)).toEqual([])
+      expect(found(create('p_room'), `${drop} ${create('p_room')}\n${drop} ${create('p_id')}`))
+        .toEqual(['1 rename argument of function claim(uuid).p_room', '2 rename argument of function claim(uuid).p_room'])
+      expect(found(create('p_room'), `${drop} ${create('p_id')}\n${drop} ${create('p_room')}`)).toEqual([])
+      expect(found(create('p_room'), `alter function public.claim(uuid) rename to claim_impl;\n${create('p_id')}\n${drop}\n${create('p_room')}`)).toEqual([])
+    })
+
+    it('says nothing about a function no earlier migration creates', () => {
+      expect(found('select 1;', `drop function public.claim(uuid);\ncreate function public.claim(p_id uuid) ${body}`)).toEqual([])
+    })
+  })
+
   it('counts a routine like the function or procedure it is', () => {
     expect(kinds('drop routine if exists public.claim(uuid, text), public.settle cascade;')).toEqual([
       'drop routine claim(uuid, text)', 'drop routine settle(…)',
@@ -133,6 +203,20 @@ describe('contractions', () => {
       .toEqual(['rename sequence ticket_seq', 'move sequence ticket_seq'])
     expect(kinds('create sequence tmp_seq;\nalter sequence tmp_seq rename to tickets_seq;')).toEqual([])
     expect(kinds('alter sequence ticket_seq restart with 10;\nalter sequence ticket_seq owned by public.tickets.id;')).toEqual([])
+  })
+
+  it('counts a schema or a domain renamed, or a domain moved, unless the migration created it', () => {
+    expect(kinds('alter schema legacy rename to old;\nalter domain public.email rename to mail;\nalter domain "Email" set schema private;'))
+      .toEqual(['rename schema legacy', 'rename domain email', 'move domain email'])
+    expect(kinds([
+      'create schema scratch;', 'alter schema scratch rename to old;',
+      'create domain public.tmp_email as text;', 'alter domain tmp_email rename to mail;',
+    ].join('\n'))).toEqual([])
+    expect(kinds([
+      'alter schema legacy owner to postgres;',
+      'alter domain email rename constraint a to b;',
+      'alter domain email drop not null;',
+    ].join('\n'))).toEqual([])
   })
 
   it('lets a function be renamed and wrapped by a new one with the old name and arguments', () => {
@@ -262,6 +346,27 @@ describe('contractions', () => {
       expect(kinds("do 'begin drop ta'\n'ble rooms; end';")).toEqual(['drop table rooms'])
     })
 
+    it('reads the name of the language in a string of any kind', () => {
+      for (const language of ["'plpgsql'", "E'plpgsql'", "e'plpg\\x73ql'", '$$plpgsql$$', '$l$plpgsql$l$', '"plpgsql"', "'plpg'\n'sql'"]) {
+        for (const text of ['$$ begin drop table rooms; end $$', "'begin drop table rooms; end'", "E'begin drop table rooms; end'"]) {
+          expect(kinds(`do language ${language} ${text};`)).toEqual(['drop table rooms'])
+          expect(kinds(`do ${text} language ${language};`)).toEqual(['drop table rooms'])
+        }
+      }
+      expect(findContractions("do language 'plpg'\n'sql' $$ begin\ndrop table rooms; end $$;\ndrop table seats;").map(({ line }) => line)).toEqual([3, 4])
+    })
+
+    it('reads a body after a comment of any length', () => {
+      for (const comment of [`/* ${'why '.repeat(50)}*/`, `-- ${'why '.repeat(50)}\n`, `\n${'  -- one more line of the reason\n'.repeat(20)}`]) {
+        for (const text of ['$$ begin drop table rooms; end $$', "'begin drop table rooms; end'"]) {
+          expect(kinds(`do ${comment} ${text};`)).toEqual(['drop table rooms'])
+          expect(kinds(`do ${comment} language ${comment} plpgsql ${comment} ${text};`)).toEqual(['drop table rooms'])
+          expect(kinds(`comment on table a is ${comment} ${text};`)).toEqual([])
+        }
+        expect(kinds(`do language ${comment} E'plpgsql' ${comment} $$ begin drop table rooms; end $$;`)).toEqual(['drop table rooms'])
+      }
+    })
+
     it('reads its doubled quotes, its EXECUTE and the DO an EXECUTE runs', () => {
       expect(kinds("do 'begin raise notice ''; drop table a;''; drop table b; end';")).toEqual(['drop table b'])
       expect(kinds("do 'begin execute ''drop table rooms''; end';")).toEqual(['drop table rooms'])
@@ -284,6 +389,7 @@ describe('contractions', () => {
         "comment on table a is 'begin drop table rooms; end';",
         "insert into a values ('x') on conflict (id) do update set note = 'drop table rooms;';",
         "select 'do', 'begin drop table rooms; end', doe'begin drop table rooms; end';",
+        "select undo $$ begin drop table rooms; end $$, a.language E'plpgsql', 'begin drop table rooms; end';",
         "create function f() returns void language plpgsql as 'begin drop table rooms; end';",
       ].join('\n'))).toEqual([])
     })
@@ -304,6 +410,13 @@ describe('contractions', () => {
       expect(inDo("execute 'drop routine public.claim(uuid)';")).toEqual(['drop routine claim(uuid)'])
       expect(inDo("execute format('alter sequence public.%I rename to %I', 'ticket_seq', v_name);")).toEqual(['rename sequence ticket_seq'])
       expect(inDo("execute format('alter sequence %I rename to b', v_name);")).toEqual(['rename sequence <v_name>'])
+    })
+
+    it('reads a schema or a domain renamed', () => {
+      expect(inDo("execute 'alter schema legacy rename to old';")).toEqual(['rename schema legacy'])
+      expect(inDo("execute format('alter schema %I rename to old', v_name);")).toEqual(['rename schema <v_name>'])
+      expect(inDo("execute format('alter domain public.%I rename to %I', 'email', v_name);")).toEqual(['rename domain email'])
+      expect(inDo("execute 'alter domain email set schema old';")).toEqual(['move domain email'])
     })
 
     it('reads format(), with the names it knows and a mark for the ones it does not', () => {
@@ -531,6 +644,9 @@ describe('contractions', () => {
       "execute format('alter routine f(int) %I to g', v_action);",
       "execute format('alter sequence a %I to b', v_action);",
       "execute format('alter sequence a set %I old', v_what);",
+      "execute format('alter schema a %I to b', v_action);",
+      "execute format('alter domain a %I to b', v_action);",
+      "execute format('alter domain a set %I old', v_what);",
       "execute format('-- %I', v_name);",
     ])('warns on %s', (body) => {
       expect(warned(body)).toEqual([2])
@@ -563,6 +679,11 @@ describe('contractions', () => {
         "execute format('alter sequence if exists %I.%I owned by %I.id', v_schema, v_sequence, v_table);",
         ...['increment by 2', 'minvalue 1', 'maxvalue 9', 'no maxvalue', 'start 1', 'cache 5', 'cycle']
           .map(option => `execute format('alter sequence %I ${option}', v_sequence);`),
+        "execute format('alter schema %I owner to %I', v_schema, v_role);",
+        "execute format('alter domain %I add constraint %I check (value > 0)', v_domain, v_name);",
+        "execute format('alter domain %I validate constraint %I', v_domain, v_name);",
+        "execute format('alter domain %I.%I drop constraint if exists %I', v_schema, v_domain, v_name);",
+        "execute format('alter domain %I set default %L', v_domain, v_default);",
         "execute format('create index on %I (%I)', v_table, v_column);",
         "execute format('grant select on public.%I to %I', v_table, v_role);",
         "execute 'grant select on public.' || quote_ident(v_table) || ' to anon';",

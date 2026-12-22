@@ -17,8 +17,9 @@ Issues, pull requests, commits, reviews and replies are written in English.
 5. A migration keeps the code deployed before it working, because a rollback of
    the deploy runs that code on the new database. Removing or reshaping what the
    code reads (dropping a column, table, function, sequence or domain, renaming,
-   changing a column type, the arguments of an RPC or the columns it returns,
-   `SET NOT NULL` without a default), also inside a `DO` block (its body in `$$`
+   changing a column type, the arguments of an RPC (their types, their names or a
+   default that goes away) or the columns it returns, `SET NOT NULL` without a
+   default), also inside a `DO` block (its body in `$$`
    or in a string) and in the SQL text an `EXECUTE` there runs, ships in three
    pull requests: expand (add the new shape next to the old one), migrate (move
    the code off the old object and deploy it), then contract, in a migration of
@@ -38,10 +39,11 @@ Issues, pull requests, commits, reviews and replies are written in English.
    `format('comment on table %I is %L', t, 'rows of ' || t)`. An object whose
    name is known only when the migration runs does not count as created by it,
    so give a scratch table a literal name.
-   A function renamed and then created again under its old name with the same
-   arguments, later in the same migration, keeps its callers working and is not
-   a contraction, as long as it also keeps the shape of what it returns: the
-   same `RETURNS`, or a `RETURNS TABLE` that only adds columns. A changed return
+   A function dropped or renamed and then created again under its old name with
+   the same argument types and names, later in the same migration, keeps its
+   callers working and is not a contraction, as long as it keeps every default
+   (a new one is fine) and the shape of what it returns: the same `RETURNS`, or a
+   `RETURNS TABLE` that only adds columns. A changed return
    type is a contraction. The migrations listed in
    `scripts/migration-contraction-baseline.json` predate the rule; never add to
    that list.

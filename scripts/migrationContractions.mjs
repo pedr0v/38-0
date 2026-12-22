@@ -42,9 +42,9 @@ const shown = (object) => contained(object).replaceAll(UNKNOWN, '').replace(new 
 
 // The body right after DO, dollar-quoted or a string, runs when the migration runs. A function body runs
 // only when something calls the function.
-const DO_BEFORE_BODY = new RegExp(`(?:^|[^${WORD}])do\\s*(?:language\\s+[${WORD}]+\\s*)?$`, 'i')
+const DO_BEFORE_BODY = /(?:^| )do(?: language [^ ]+)?$/
 // DO takes the name of its language as a string too: do language 'plpgsql' $$ … $$.
-const DO_BEFORE_LANGUAGE = new RegExp(`(?:^|[^${WORD}])do\\s+language\\s*$`, 'i')
+const DO_BEFORE_LANGUAGE = /(?:^| )do language$/
 // In a DO body, these PL/pgSQL words start a new statement: `if … then alter table …`.
 const PLPGSQL_BREAK = new RegExp(`^(?:begin|declare|then|else|loop|exception)(?![${WORD}])`, 'i')
 
@@ -60,6 +60,21 @@ const CONTINUED = new RegExp(`^${CONTINUATION}`)
 const STRING_PARTS = new RegExp(`''|${CONTINUATION}`, 'g')
 const ESCAPE_STRING_PARTS = new RegExp(
   String.raw`''|${CONTINUATION}|\\(?:x([0-9A-Fa-f]{1,2})|u([0-9A-Fa-f]{4})|U([0-9A-Fa-f]{8})|([0-7]{1,3})|(.))`, 'gs')
+
+// The last three words of code, as many as DO_BEFORE_BODY reads, in lower case with one space between
+// them; fewer when something else stands before one. A comment is spaces in code, however long it is.
+function lastWords(code) {
+  const words = []
+  let index = code.length
+  while (words.length < 3) {
+    while (index > 0 && /\s/.test(code[index - 1])) index -= 1
+    const end = index
+    while (index > 0 && WORD_CHAR.test(code[index - 1])) index -= 1
+    if (index === end) break
+    words.unshift(code.slice(index, end).toLowerCase())
+  }
+  return words.join(' ')
+}
 
 const dollarTag = (sql, index) => (sql[index] === '$' ? /^\$(?:[A-Za-z_]\w*)?\$/.exec(sql.slice(index))?.[0] : undefined)
 
@@ -224,6 +239,10 @@ export function sqlCode(sql) {
   return scan(sql, { plpgsql: false, lineComments: [] })
 }
 
+// Whether '…', E'…' or $tag$…$tag$ starts at index; out is the code before it.
+const startsString = (sql, index, out) =>
+  sql[index] === "'" || dollarTag(sql, index) !== undefined || (/^e'/i.test(sql.slice(index, index + 2)) && !WORD_CHAR.test(out.at(-1) ?? ''))
+
 // lineComments collects the line comments outside every string and body: [{ index, text }].
 function scan(sql, { plpgsql, lineComments }) {
   let out = ''
@@ -243,11 +262,16 @@ function scan(sql, { plpgsql, lineComments }) {
       const cursor = tokenEnd(sql, index)
       out += dropped(sql.slice(index, cursor))
       index = cursor
+    } else if (startsString(sql, index, out) && DO_BEFORE_LANGUAGE.test(lastWords(out))) {
+      const stop = tokenEnd(sql, /^e/i.test(rest) ? index + 1 : index)
+      const text = sql.slice(index, stop)
+      out += ` ${quotedName(stringValue(text) ?? '')}${text.replace(/[^\n]/g, '')} `
+      index = stop
     } else if ((match = /^\$([A-Za-z_][\w]*)?\$/.exec(rest))) {
       const tag = match[0]
       const end = sql.indexOf(tag, index + tag.length)
       const stop = end === -1 ? sql.length : end + tag.length
-      if (DO_BEFORE_BODY.test(out.slice(-80))) {
+      if (DO_BEFORE_BODY.test(lastWords(out))) {
         const bodyEnd = end === -1 ? sql.length : end
         out += separator(tag)
         out += scan(sql.slice(index + tag.length, bodyEnd), { plpgsql: true, lineComments: null })
@@ -256,14 +280,10 @@ function scan(sql, { plpgsql, lineComments }) {
         out += dropped(sql.slice(index, stop))
       }
       index = stop
-    } else if ((rest[0] === "'" || (/^e'/i.test(rest) && !WORD_CHAR.test(out.at(-1) ?? ''))) && DO_BEFORE_BODY.test(out.slice(-80))) {
+    } else if (startsString(sql, index, out) && DO_BEFORE_BODY.test(lastWords(out))) {
       const stop = tokenEnd(sql, sql.indexOf("'", index))
       const text = sql.slice(index, stop)
       out += `;${onLinesOf(text, scan(stringValue(text) ?? '', { plpgsql: true, lineComments: null }))};`
-      index = stop
-    } else if (rest[0] === "'" && DO_BEFORE_LANGUAGE.test(out.slice(-80))) {
-      const stop = tokenEnd(sql, index)
-      out += ` ${quotedName(sql.slice(index + 1, stop - 1))} `
       index = stop
     } else if (rest[0] === "'" || rest[0] === '"') {
       const quote = rest[0]
@@ -350,16 +370,33 @@ const MULTIWORD_TYPE_STARTS = new Set(['timestamp', 'time', 'double', 'character
 // Where the default of an argument starts. A string is spaces here, so nothing may follow the word.
 const ARGUMENT_DEFAULT = new RegExp(`(?:(?<=[\\s)\\]])default(?![${WORD}])|=).*$`)
 
-// The argument types of a function, as PostgreSQL identifies it: no names, no defaults, no OUT
-// arguments.
-function argumentTypes(list) {
+// The arguments a caller of a function passes, so no OUT ones: [{ name, type, hasDefault }], where name
+// is null when the argument has none.
+function inputArguments(list) {
   return topLevelParts(list).flatMap((argument) => {
     let words = argument.replace(ARGUMENT_DEFAULT, '').trim().split(' ')
     if (words[0] === 'out') return []
     if (['in', 'inout', 'variadic'].includes(words[0])) words = words.slice(1)
-    if (words.length > 1 && !MULTIWORD_TYPE_STARTS.has(words[0])) words = words.slice(1)
+    const name = words.length > 1 && !MULTIWORD_TYPE_STARTS.has(words[0]) ? words[0] : null
+    if (name !== null) words = words.slice(1)
     const type = unqualified(words.join(' ').replace(/\s*\(\s*/g, '(').replace(/\s*\)/g, ')'))
-    return [TYPE_ALIASES.get(type) ?? type]
+    return [{ name, type: TYPE_ALIASES.get(type) ?? type, hasDefault: ARGUMENT_DEFAULT.test(argument) }]
+  })
+}
+
+// The argument types of a function, as PostgreSQL identifies it.
+const argumentTypes = (list) => inputArguments(list).map(({ type }) => type)
+
+// What breaks the callers of a function whose arguments keep their types: [{ kind, argument }]. The app
+// calls an RPC by the names of its arguments, and may leave out one with a default. A name for an argument
+// that had none, and a new default, keep every call working.
+function argumentChanges(before, after) {
+  return before.flatMap(({ name, hasDefault }, position) => {
+    const argument = name ?? `$${position + 1}`
+    const changes = []
+    if (name !== null && (name !== after[position].name || !isKnown(name))) changes.push({ kind: 'rename argument', argument })
+    if (hasDefault && !after[position].hasDefault) changes.push({ kind: 'remove argument default', argument })
+    return changes
   })
 }
 
@@ -408,19 +445,22 @@ function keepsReturnShape(before, after) {
   return topLevelParts(old[2]).every((column) => nextColumns.has(column))
 }
 
-// The functions and procedures a migration creates: [{ name, args, returns, index }], where index is
-// the place of the statement in the migration.
+// The functions and procedures a migration creates: [{ name, args, inputs, returns, index }], where args
+// are the types of inputs and index is the place of the statement in the migration.
 export function functionDefinitions(sql) {
   return statements(sql).flatMap(({ text, index }) => {
     const match = new RegExp(`^create (?:or replace )?(?:function|procedure) (${NAME})\\s*\\((.*?)\\)\\s*((?:returns|language|as|security|set|stable|immutable|volatile)\\b.*|$)`).exec(text)
-    return match ? [{ name: unqualified(match[1]), args: argumentTypes(match[2]), returns: returnsClause(match[3]), index }] : []
+    if (!match) return []
+    const inputs = inputArguments(match[2])
+    return [{ name: unqualified(match[1]), args: inputs.map(({ type }) => type), inputs, returns: returnsClause(match[3]), index }]
   })
 }
 
 // Every contraction of a migration: { kind, object, line }. previousReturns maps `name(arg types)`
 // to the RETURNS clause the earlier migrations gave that function; with it, a function dropped and
 // created again with the same arguments counts too when its new RETURNS breaks the old callers.
-export function findContractions(sql, { previousReturns = new Map() } = {}) {
+// previousInputs maps it to its arguments, and a new name or a lost default of one counts the same way.
+export function findContractions(sql, { previousReturns = new Map(), previousInputs = new Map() } = {}) {
   const list = statements(sql)
   const createdTables = new Set()
   const createdViews = new Set()
@@ -459,6 +499,16 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
 
   const found = []
   const add = (kind, object, line) => found.push({ kind, object: shown(object), line })
+  // A function the migration removes under its old name and creates again with the same argument types.
+  const addRecreated = (keyword, created, line) => {
+    const key = signatureKey(created)
+    const object = `${created.name}(${created.args.join(', ')})`
+    const before = previousReturns.get(key)
+    if (before !== undefined && !keepsReturnShape(before, created.returns)) add(`change the return type of ${keyword}`, object, line)
+    for (const { kind, argument } of argumentChanges(previousInputs.get(key) ?? [], created.inputs)) {
+      add(`${kind} of ${keyword}`, `${object}.${argument}`, line)
+    }
+  }
   for (const { text, line, index } of list) {
     let match
     if ((match = /^drop (table|view|materialized view|type|sequence|domain|schema) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
@@ -469,10 +519,9 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
     } else if ((match = /^drop (function|procedure|routine) (?:if exists )?(.*?)(?: cascade| restrict)?$/.exec(text))) {
       for (const signature of functionSignatures(match[2], match[1])) {
         const object = `${signature.name}(${signature.args?.join(', ') ?? '…'})`
-        const same = createdFunctions.find((created) => sameSignature(signature, created))
+        const same = createdFunctions.findLast((created) => sameSignature(signature, created))
         if (same) {
-          const before = previousReturns.get(signatureKey(same))
-          if (before !== undefined && !keepsReturnShape(before, same.returns)) add(`change the return type of ${match[1]}`, object, line)
+          addRecreated(match[1], same, line)
           continue
         }
         const recreated = createdFunctions.some((created) => created.name === signature.name)
@@ -517,28 +566,25 @@ export function findContractions(sql, { previousReturns = new Map() } = {}) {
       // Rename and wrap: a later statement creates the old name again with the same arguments, so the
       // callers still find it. Without an argument list the signature is unknown, so it still counts.
       const wrapper = match[4] === 'rename to'
-        ? createdFunctions.find((created) => created.index > index && sameSignature(renamed, created))
+        ? createdFunctions.findLast((created) => created.index > index && sameSignature(renamed, created))
         : undefined
       if (wrapper) {
-        const before = previousReturns.get(signatureKey(wrapper))
-        if (before !== undefined && !keepsReturnShape(before, wrapper.returns)) {
-          add(`change the return type of ${match[1]}`, `${wrapper.name}(${wrapper.args.join(', ')})`, line)
-        }
+        addRecreated(match[1], wrapper, line)
         continue
       }
       add(`${match[4] === 'rename to' ? 'rename' : 'move'} ${match[1]}`, unqualified(match[2]), line)
     } else if ((match = new RegExp(`^alter (view|materialized view) (?:if exists )?(${NAME}) (rename|set schema)`).exec(text))) {
       const view = unqualified(match[2])
       if (!createdViews.has(view)) add(`rename ${match[1]}`, view, line)
-    } else if ((match = new RegExp(`^alter sequence (?:if exists )?(${NAME}) (rename to|set schema) `).exec(text))) {
-      const sequence = unqualified(match[1])
-      if (!createdSequences.has(sequence)) add(`${match[2] === 'rename to' ? 'rename' : 'move'} sequence`, sequence, line)
+    } else if ((match = new RegExp(`^alter (sequence|domain|schema) (?:if exists )?(${NAME}) (rename to|set schema) `).exec(text))) {
+      const name = unqualified(match[2])
+      if (!createdOf[match[1]].has(name)) add(`${match[3] === 'rename to' ? 'rename' : 'move'} ${match[1]}`, name, line)
     }
   }
   return found
 }
 
-// The first word of what an ALTER of a table, type, function, view or sequence does.
+// The first word of what an ALTER of a table, type, function, view, sequence, domain or schema does.
 const ALTER_ACTION = new RegExp(`^(?:add|drop|alter|rename|set|reset|owner|enable|disable|force|no|not|of|inherit|validate|attach|detach|replica|cluster|security|external|immutable|stable|volatile|leakproof|strict|called|returns|parallel|cost|rows|support|depends|as|increment|minvalue|maxvalue|start|restart|cache|cycle|owned)(?![${WORD}])`)
 const ALTER_COLUMN = new RegExp(`^alter (?:constraint |(?:column )?${COLUMN} (?:type|drop|reset|add|restart|set (?:data type|not null|default|statistics|storage|compression|generated|\\())(?![${WORD}]))`)
 
@@ -560,7 +606,7 @@ function hidesAction(text) {
   if (!isKnown(verb) || verb === 'do') return true
   if (verb !== 'drop' && verb !== 'alter') return false
   if (!kind || !isKnown(kind) || (kind === 'materialized' && next !== 'view')) return true
-  if (verb === 'drop' || !/^(?:table|type|function|procedure|routine|view|materialized|sequence)$/.test(kind)) return false
+  if (verb === 'drop' || !/^(?:table|type|function|procedure|routine|view|materialized|sequence|domain|schema)$/.test(kind)) return false
   const action = new RegExp(`^alter (?:materialized )?[a-z]+ (?:if exists )?(?:only )?${NAME}(?: ?\\*)?\\s*(?:\\(.*?\\))? (.+)$`).exec(text)?.[1]
   if (action === undefined) return true
   if (kind === 'table') return topLevelParts(action).some(hidesTableAction)
@@ -656,17 +702,21 @@ export function migrationExecuteWarnings({ migrations, baseline }) {
 export function migrationContractionError({ migrations, baseline, added = null }) {
   const names = new Set(migrations.map(({ name }) => name))
   const problems = []
-  // The RETURNS clause each function has after the migrations read so far, baseline included.
+  // The RETURNS clause and the arguments each function has after the migrations read so far, baseline included.
   const previousReturns = new Map()
+  const previousInputs = new Map()
   const remember = (sql) => {
-    for (const definition of functionDefinitions(sql)) previousReturns.set(signatureKey(definition), definition.returns)
+    for (const definition of functionDefinitions(sql)) {
+      previousReturns.set(signatureKey(definition), definition.returns)
+      previousInputs.set(signatureKey(definition), definition.inputs)
+    }
   }
   for (const { name, sql } of [...migrations].sort((left, right) => left.name.localeCompare(right.name))) {
     if (baseline.has(name)) {
       remember(sql)
       continue
     }
-    const contractions = findContractions(sql, { previousReturns: new Map(previousReturns) })
+    const contractions = findContractions(sql, { previousReturns, previousInputs })
     remember(sql)
     const markers = contractMarkers(sql)
     for (const marker of markers) {

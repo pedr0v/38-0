@@ -756,9 +756,18 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the days a ranked run i
   }, 120_000)
 
   it('does not log a key that has no shape of a key', () => {
-    const [step] = sendAt(extra, noonOf(DAY), [{ ...body(extra, ENGINE_VERSION), challengeKey: `${DAY}:${userId}` }])
-    expect([step.status, step.body.error]).toEqual([422, 'invalid-challenge'])
-    expect(logged(step, 'invalid-challenge')).toEqual({ challengeKey: null, slot: 'main', currentDay: DAY })
-    expect(step.warns.join('\n')).not.toContain(userId)
+    const keys = [
+      `${DAY}:${userId}`,
+      // A valid key of each slot with text after it.
+      `${main.row.challenge_key}:${userId}`,
+      `${extra.row.challenge_key}:${userId}`,
+    ]
+    const steps = sendAt(extra, noonOf(DAY), keys.map((challengeKey) => ({ ...body(extra, ENGINE_VERSION), challengeKey })))
+    expect(steps).toHaveLength(keys.length)
+    steps.forEach((step, i) => {
+      expect([step.status, step.body.error], keys[i]).toEqual([422, 'invalid-challenge'])
+      expect(logged(step, 'invalid-challenge'), keys[i]).toEqual({ challengeKey: null, slot: 'main', currentDay: DAY })
+      expect(step.warns.join('\n'), keys[i]).not.toContain(userId)
+    })
   }, 120_000)
 })

@@ -18,18 +18,27 @@ Issues, pull requests, commits, reviews and replies are written in English.
    the deploy runs that code on the new database. Removing or reshaping what the
    code reads (dropping a column, table, function, sequence or domain, renaming,
    changing a column type, the arguments of an RPC or the columns it returns,
-   `SET NOT NULL` without a default), also inside a `DO` block, ships in
-   three pull requests: expand (add the new shape next to the old one), migrate
-   (move the code off the old object and deploy it), then contract, in a
-   migration of its own with the line
+   `SET NOT NULL` without a default), also inside a `DO` block and in the SQL
+   text an `EXECUTE` there runs, ships in three pull requests: expand (add the
+   new shape next to the old one), migrate (move the code off the old object and
+   deploy it), then contract, in a migration of its own with the line
    `-- contract: expand=<the expand migration>.sql unused-since=#<the pull request in production that stopped using it>`
    as a comment line of its own, outside any `DO` block or function body.
-   `npm run db:verify` refuses a contraction without it. A function renamed and
-   then created again under its old name with the same arguments, later in the
-   same migration, keeps its callers working and is not a contraction, as long
-   as it also keeps the shape of what it returns: the same `RETURNS`, or a
-   `RETURNS TABLE` that only adds columns. A changed return type is a
-   contraction. The migrations listed in
+   `npm run db:verify` refuses a contraction without it. In an `EXECUTE` it reads
+   strings (also one continued on the next line), `||`, `format()`, `concat()` and
+   `quote_ident()`, not a text kept in a variable or returned by another function,
+   so write the DDL in the `EXECUTE`. Text it does not know, joined with `||` or
+   `%s`, may hold another statement: it then prints a warning with the file and
+   line and does not fail, so check that `EXECUTE` by hand. Pass a name with `%I`
+   or `quote_ident()` and a value with `%L` or `quote_literal()`, which cannot add
+   a statement and give no warning where a name or a value goes. An object whose
+   name is known only when the migration runs does not count as created by it,
+   so give a scratch table a literal name.
+   A function renamed and then created again under its old name with the same
+   arguments, later in the same migration, keeps its callers working and is not
+   a contraction, as long as it also keeps the shape of what it returns: the
+   same `RETURNS`, or a `RETURNS TABLE` that only adds columns. A changed return
+   type is a contraction. The migrations listed in
    `scripts/migration-contraction-baseline.json` predate the rule; never add to
    that list.
 6. Say in the pull request what changed and which commands you ran, with their

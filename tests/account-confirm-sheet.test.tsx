@@ -677,7 +677,7 @@ describe('the providers with their own portal', () => {
     setLang('pt')
     render(tree(QUESTIONS[0], account({ provider: 'stripe' }), true))
     fireEvent.click(await screen.findByRole('button', { name: 'Gerenciar / cancelar assinatura' }))
-    await waitFor(() => expect(harness.manageSubscription).toHaveBeenCalledExactlyOnceWith('stripe'))
+    await waitFor(() => expect(harness.manageSubscription).toHaveBeenCalledExactlyOnceWith('stripe', expect.objectContaining({ userId: 'user-1' })))
     expect(harness.sheets).toEqual([])
   })
 })

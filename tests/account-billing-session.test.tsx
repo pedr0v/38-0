@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 //
-// "Reativar assinatura" in the account drawer, through the real billing code: the request belongs to
-// the session on screen, and so does its answer. Only the network (Supabase) is fake.
+// "Reativar assinatura" and "Gerenciar / cancelar assinatura" (the Stripe portal) in the account
+// drawer, through the real billing code: the request belongs to the session on screen, and so does
+// its answer. Only the network (Supabase) is fake.
 import './dom-setup'
-import { beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { AuthCtx, type AuthValue } from '../src/authContext'
@@ -28,7 +29,7 @@ vi.mock('../src/accountPlayerSnapshot', () => ({
 const PAID_UNTIL = '2031-10-27T12:00:00.000Z'
 const DONE = /^Assinatura reativada!/
 
-function drawer(overrides: Partial<AuthValue> = {}, open = true) {
+function drawer(overrides: Partial<AuthValue> = {}, open = true, page: { onManageSubscription?: () => void } = { onManageSubscription: () => {} }) {
   const auth = {
     ready: true, paidResolved: true, membershipReady: true, session: null, userId: 'member-1', email: 'member@test.local',
     isRegistered: true, paid: true, renewsAt: PAID_UNTIL, paidUntil: PAID_UNTIL, patron: false, patronUntil: null,
@@ -37,7 +38,7 @@ function drawer(overrides: Partial<AuthValue> = {}, open = true) {
     favoriteClub: 'flamengo', favoriteClubPrompted: true, cloudEnabled: true, wakeAuth: () => {},
     refreshProfile: async () => true, ...overrides,
   } as AuthValue
-  return <AuthCtx.Provider value={auth}><AccountModal open={open} onClose={() => {}} onManageSubscription={() => {}} /></AuthCtx.Provider>
+  return <AuthCtx.Provider value={auth}><AccountModal open={open} onClose={() => {}} {...page} /></AuthCtx.Provider>
 }
 const reactivate = () => screen.findByRole<HTMLButtonElement>('button', { name: 'Reativar assinatura' })
 
@@ -104,4 +105,62 @@ it('still reads the profile when the drawer closes before the answer', async () 
   view.rerender(drawer({ refreshProfile, isSessionCurrent }, false))
   await act(async () => { reply.resolve({ data: { ok: true }, error: null }) })
   expect(refreshProfile).toHaveBeenCalledOnce()
+})
+
+describe('the Stripe portal', () => {
+  const portal = `${location.href.split('#')[0]}#stripe-portal`
+  const MANAGE = 'Gerenciar / cancelar assinatura'
+  const manage = () => screen.findByRole<HTMLButtonElement>('button', { name: MANAGE })
+  const stripeDrawer = (overrides: Partial<AuthValue> = {}) => drawer({
+    provider: 'stripe', subscriptionActive: true, subscriptionCanceled: false, subscriptionReactivatable: false, ...overrides,
+  }, true, {})
+
+  beforeEach(() => { server.invoke.mockResolvedValue({ data: { url: portal }, error: null }) })
+  afterEach(() => { history.replaceState(null, '', location.pathname) })
+
+  it('opens with the token of the session on screen', async () => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    render(stripeDrawer())
+    fireEvent.click(await manage())
+    expect((await screen.findByRole<HTMLButtonElement>('button', { name: 'Abrindo…' })).disabled).toBe(true)
+    await act(async () => { reply.resolve({ data: { url: portal }, error: null }) })
+    expect(location.href).toBe(portal)
+    expect(server.invoke).toHaveBeenCalledExactlyOnceWith('create-portal', {
+      body: { origin: location.origin }, headers: { Authorization: 'Bearer first' },
+    })
+    expect((await manage()).disabled).toBe(false)
+  })
+
+  it('refuses a different stored account before the auth event arrives', async () => {
+    render(stripeDrawer())
+    const button = await manage()
+    server.stored = { id: 'member-2', token: 'second' }
+    fireEvent.click(button)
+    expect(await screen.findByText(/^Não consegui abrir o gerenciamento agora\./)).toBeTruthy()
+    expect(server.invoke).not.toHaveBeenCalled()
+    expect(location.href).not.toBe(portal)
+    expect((await manage()).disabled).toBe(false)
+  })
+
+  it.each([
+    ['member-2', 'answer', { data: { url: portal }, error: null }],
+    ['member-1', 'answer', { data: { url: portal }, error: null }],
+    ['member-2', 'refusal', { data: null, error: { message: 'refused' } }],
+  ])('keeps out of the new session for %s a late %s', async (userId, _kind, late) => {
+    const reply = Promise.withResolvers<unknown>()
+    server.invoke.mockReturnValueOnce(reply.promise)
+    let current = true
+    const view = render(stripeDrawer({ isSessionCurrent: () => current }))
+    fireEvent.click(await manage())
+    await waitFor(() => expect(server.invoke).toHaveBeenCalledOnce())
+    current = false
+    server.stored = { id: userId, token: 'second' }
+    view.rerender(stripeDrawer({ userId, isSessionCurrent: () => true }))
+    expect((await manage()).disabled).toBe(false)
+    await act(async () => { reply.resolve(late) })
+    expect(location.href).not.toBe(portal)
+    expect(document.body.textContent).not.toMatch(/Não consegui abrir/)
+    expect((await manage()).disabled).toBe(false)
+  })
 })

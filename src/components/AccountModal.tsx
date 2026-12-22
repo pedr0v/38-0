@@ -241,7 +241,7 @@ export function AccountModal({
   const [otherBusy, setBusy] = useState(false)
   // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
-  const [otherAction, setRunningAction] = useState<'restore' | 'manage' | 'discord' | null>(null)
+  const [otherAction, setRunningAction] = useState<'restore' | 'discord' | null>(null)
   const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
@@ -288,9 +288,10 @@ export function AccountModal({
   const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId, open)
   // Not tied to `open`: a drawer closed while the subscription resumes still reads the profile again.
   const { origin: session } = useConfirmedAction(auth.userId)
-  const [reactivating, setReactivating] = useState<Confirmation | null>(null)
-  const busy = otherBusy || !!pending || reactivating === session
-  const runningAction = pending?.surface === 'account_cancel' ? 'manage' : reactivating === session ? 'reactivate' : otherAction
+  const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' } | null>(null)
+  const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
+  const busy = otherBusy || !!pending || !!sessionAction
+  const runningAction = pending?.surface === 'account_cancel' ? 'manage' : sessionAction ?? otherAction
   // A code request or a confirmation that leaves the player on the same step gives the focus to the field
   // to correct: its button was disabled while it ran, and the browser dropped the focus to the page.
   const returnLostFocus = useLostFocusReturn()
@@ -865,18 +866,19 @@ export function AccountModal({
       }, openManagement)
       return
     }
-    await openManagement()
+    setSessionRun({ owner: session, action: 'manage' })
+    await openManagement(session)
+    if (session.isCurrent()) setSessionRun(null)
   }
 
-  const openManagement = async (origin?: Confirmation) => {
+  const openManagement = async (origin: Confirmation) => {
     void nativeImpact(ImpactStyle.Light)
     if ((auth.provider === 'apple' || auth.provider === 'google') && blockNativeOffline()) return
-    if (!origin) { setBusy(true); setRunningAction('manage') }
     setMsg(null)
     const base = L('Não consegui abrir o gerenciamento agora.', 'Couldn\'t open management right now.', 'No pude abrir la gestión ahora.')
     try {
-      const r = origin ? await manageSubscription(auth.provider, origin) : await manageSubscription(auth.provider)
-      if (origin && !origin.isCurrent()) return
+      const r = await manageSubscription(auth.provider, origin)
+      if (!origin.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
         setMsg(failureMessage(base, r.error))
@@ -885,22 +887,20 @@ export function AccountModal({
       if (r.canceled) {
         void nativeNotify(NotificationType.Success)
         await auth.refreshProfile()
-        if (origin && !origin.isCurrent()) return
+        if (!origin.isCurrent()) return
         setInfo(L('Assinatura cancelada — você segue membro até o fim do período pago.', 'Subscription canceled — you stay a member until the end of the paid period.', 'Suscripción cancelada — sigues siendo miembro hasta el fin del período pagado.'))
       }
     } catch {
-      if (origin && !origin.isCurrent()) return
+      if (!origin.isCurrent()) return
       void nativeNotify(NotificationType.Error)
       setMsg(base)
-    } finally {
-      if (!origin) { setBusy(false); setRunningAction(null) }
     }
   }
 
   const reactivate = async () => {
     if (appStoreBilling) return
     void nativeImpact(ImpactStyle.Light)
-    setReactivating(session); setMsg(null)
+    setSessionRun({ owner: session, action: 'reactivate' }); setMsg(null)
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription(session)
@@ -919,7 +919,7 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(base)
     } finally {
-      if (session.isCurrent()) setReactivating(null)
+      if (session.isCurrent()) setSessionRun(null)
     }
   }
 

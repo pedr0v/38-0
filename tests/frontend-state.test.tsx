@@ -13,6 +13,7 @@ import {
   claimAnonymousGameProgress,
   claimAnonymousDailyProgress,
   clearAnonymousGameClaimResult,
+  clearDraftBehindSeason,
   clearDraftSnapshot,
   dailyAttemptsToday,
   dailyPerfectToday,
@@ -707,6 +708,39 @@ describe('persisted payload validation', () => {
     expect(promoteDraftToGame(save)).toBe(false)
     expect(loadDraftSnapshot()?.draft?.potPos).toEqual([0])
     setItem.mockRestore()
+  })
+
+  describe('the draft behind a saved season', () => {
+    const daily = dailySeasonConfig(1)
+    const archive: GameConfig = { ...daily, dailyReplay: 'archive', dailyAttempt: 99 }
+    const rematch: GameConfig = { ...archive, dailyReplay: 'rematch', dailyRematch: { id: 'rematch-1', rivalName: 'Rival' } }
+    const ordinary: GameConfig = { ...daily, daily: undefined, dailyAttempt: undefined }
+    const draftLeftAfter = (draft: GameConfig, season: GameConfig) => {
+      const dailyTrace = draft.daily === undefined ? undefined : { v: 1 as const, f: '4-3-3', s: 'balanced' as const, a: draft.dailyAttempt, d: [] }
+      expect(saveDraftSnapshot({ config: draft, draft: validDraft, rosterDraft: null, dailyTrace })).toBe(true)
+      expect(loadDraftSnapshot()?.config.daily).toBe(draft.daily)
+      clearDraftBehindSeason(season)
+      return loadDraftSnapshot() !== null
+    }
+
+    it.each([
+      ['ranked Daily', daily],
+      ['archive replay', archive],
+      ['rematch', rematch],
+      ['ordinary game', ordinary],
+    ])('is cleared when it is the one of that season: %s', (_what, config) => {
+      expect(draftLeftAfter(config, { ...config })).toBe(false)
+    })
+
+    it.each([
+      ['a ranked Daily behind an ordinary season', daily, ordinary],
+      ['a ranked Daily behind the archive replay of its day', daily, archive],
+      ['a ranked Daily behind the Daily of another day', daily, { ...daily, daily: 2 }],
+      ['the second attempt behind the first', { ...daily, dailyAttempt: 2 }, daily],
+      ['a rematch behind another rematch', rematch, { ...rematch, dailyRematch: { id: 'rematch-2', rivalName: 'Rival' } }],
+    ])('stays when it is another Daily: %s', (_what, draft, season) => {
+      expect(draftLeftAfter(draft, season)).toBe(true)
+    })
   })
 })
 

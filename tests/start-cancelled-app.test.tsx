@@ -4,6 +4,8 @@
 // the game does not open by itself. A ranked Daily that already used its attempt keeps its saved
 // draft, and the Home offers it. The game Back went to at /play stays there, and what it saves never
 // takes the place of that Daily.
+// The Home offers the draft that is saved when it opens, also after Back from a Daily already open.
+// Only a ranked Daily goes before a season in progress: a replay waits until that season is over.
 import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -62,14 +64,24 @@ vi.mock('../src/gameFlow', async (importOriginal) => {
 
 /** The configs the stubs of the two screens start. */
 const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown, rematch: null as unknown }))
-vi.mock('../src/screens/Home', () => ({
-  Home: ({ onStart, onContinue, resumeDraft }: Parameters<typeof import('../src/screens/Home')['Home']>[0]) => (
-    <div>
-      <button type="button" onClick={() => onStart(configs.home as GameConfig)}>start from the Home</button>
-      {resumeDraft && <button type="button" onClick={onContinue}>continue {resumeDraft.teamName}</button>}
-    </div>
-  ),
-}))
+// Like the real Home, the draft it is given goes before the saved season.
+vi.mock('../src/screens/Home', async () => {
+  const { saveSummary } = await import('../src/persistence')
+  type Props = Parameters<typeof import('../src/screens/Home')['Home']>[0]
+  return {
+    Home: ({ onStart, onContinue, resumeDraft }: Props) => {
+      const season = saveSummary(USER)
+      return (
+        <div>
+          <button type="button" onClick={() => onStart(configs.home as GameConfig)}>start from the Home</button>
+          {resumeDraft
+            ? <button type="button" onClick={onContinue}>continue {resumeDraft.teamName}</button>
+            : season && <button type="button" onClick={onContinue}>continue the season of {season.teamName}</button>}
+        </div>
+      )
+    },
+  }
+})
 vi.mock('../src/screens/DailyArchive', () => ({
   DailyArchive: ({ onStart }: { onStart: (config: GameConfig) => void }) => (
     <button type="button" onClick={() => onStart(configs.archive as GameConfig)}>start from the archive</button>
@@ -94,9 +106,27 @@ vi.mock('../src/screens/Season', async () => {
     },
   }
 })
-vi.mock('../src/screens/Draft', () => ({
-  Draft: () => <p data-testid="draft-screen">draft</p>,
-}))
+vi.mock('../src/screens/Draft', async () => {
+  const { eligibleSlotsFor, isDraftDone, pickPlayer } = await import('../src/engine/draft')
+  type Props = Parameters<typeof import('../src/screens/Draft')['Draft']>[0]
+  const filled = (draft: Props['draft']) => {
+    let state = draft
+    while (!isDraftDone(state)) {
+      const player = state.current.players.find((candidate) => eligibleSlotsFor(candidate, state).length > 0)!
+      state = pickPlayer(state, player, eligibleSlotsFor(player, state)[0])
+    }
+    return state
+  }
+  return {
+    Draft: ({ draft, onChange, onDone }: Props) => (
+      <div data-testid="draft-screen">
+        {isDraftDone(draft)
+          ? <button type="button" onClick={() => onDone()}>finish the draft</button>
+          : <button type="button" onClick={() => onChange(filled(draft))}>pick the XI</button>}
+      </div>
+    ),
+  }
+})
 
 const USER = 'patron-1'
 const auth = {
@@ -180,6 +210,22 @@ async function openApp(path: string, before: string) {
   setActiveStorageUser(USER)
   render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
 }
+/** What the Home offers to continue. */
+const homeOffer = async () => {
+  await screen.findByRole('button', { name: 'start from the Home' })
+  return screen.queryByRole('button', { name: /^continue/ })?.textContent ?? null
+}
+/** Finishes the open draft, which opens the season of `team`. */
+async function finishDraft(team: string) {
+  await press('pick the XI')
+  await press('finish the draft')
+  await screen.findByRole('button', { name: `rematches of ${team}` }, { timeout: 10_000 })
+}
+/** Goes to another page of the open app. */
+const openPage = (path: string) => act(async () => {
+  window.history.pushState(null, '', path)
+  window.dispatchEvent(new PopStateEvent('popstate', { state: null }))
+})
 const press = async (name: string) => { fireEvent.click(await screen.findByRole('button', { name })) }
 const loadingScreen = () => document.querySelector('.draw-loading')
 /** The minimum time of the loading screen in App. Its timers do not run here: each test ends them. */
@@ -269,10 +315,7 @@ it('does the same for the native Back', async () => {
   await openApp('/', '/')
   // Reached inside the app, so that native Back has a page to go to.
   await screen.findByRole('button', { name: 'start from the Home' })
-  await act(async () => {
-    window.history.pushState(null, '', '/arquivo')
-    window.dispatchEvent(new PopStateEvent('popstate', { state: null }))
-  })
+  await openPage('/arquivo')
   await press('start from the archive')
   await startHeld(1)
   await waitFor(() => expect(native.listeners.has('backButton')).toBe(true))
@@ -347,7 +390,10 @@ it('opens the game after the loading screen when nobody goes back', async () => 
   expect(startEvents()).toEqual(['draft_started'])
 }, 20_000)
 
-it.each(['champion', 'league'] as const)('keeps the season Back went to (phase %s) when a rematch was loading', async (phase) => {
+it.each([
+  ['champion', 'continue Rematch FC'],
+  ['league', 'continue the season of Ordinary FC'],
+] as const)('keeps the season Back went to (phase %s) when a rematch was loading', async (phase, offer) => {
   await savedSeason(phase)
   configs.rematch = await rematch()
   await openApp('/play', '/')
@@ -364,8 +410,10 @@ it.each(['champion', 'league'] as const)('keeps the season Back went to (phase %
   expect(startEvents()).toEqual([])
 
   await browserBack()
-  await press('continue Rematch FC')
-  expect(await openedGame()).toContain('Rematch FC')
+  expect(await homeOffer()).toBe(offer)
+  await press(offer)
+  if (phase === 'league') await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  else expect(await openedGame()).toContain('Rematch FC')
 }, 20_000)
 
 it('keeps the draft of a ranked Daily behind the unfinished season the person went to', async () => {
@@ -416,10 +464,7 @@ it('opens the ranked Daily, not the older draft, when the person goes to the dra
 it('keeps the ordinary draft Back went to when an archive replay was loading', async () => {
   configs.archive = await archiveReplay()
   await openOrdinaryDraft()
-  await act(async () => {
-    window.history.pushState(null, '', '/arquivo')
-    window.dispatchEvent(new PopStateEvent('popstate', { state: null }))
-  })
+  await openPage('/arquivo')
   await press('start from the archive')
   await startHeld(2)
 
@@ -433,4 +478,176 @@ it('keeps the ordinary draft Back went to when an archive replay was loading', a
   await browserBack()
   await screen.findByRole('button', { name: 'start from the Home' })
   expect(screen.queryByRole('button', { name: /^continue/ })).toBeNull()
+}, 20_000)
+
+it.each([
+  {
+    what: 'day of the archive', team: 'Replay FC', button: 'start from the archive', configure: archiveReplay,
+    open: () => openApp('/arquivo', '/'),
+    openAgain: () => openPage('/arquivo'),
+  },
+  {
+    what: 'rematch', team: 'Rematch FC', button: 'start the rematch', configure: rematch,
+    open: async () => {
+      await savedSeason('league')
+      await openApp('/play', '/')
+      await press('rematches of Ordinary FC')
+    },
+    openAgain: () => press('rematches of Rematch FC'),
+  },
+])('offers the season, not the draft it cleared, when the same $what was started again and left', async ({ team, button, configure, open, openAgain }) => {
+  configs.archive = configs.rematch = await configure()
+  await open()
+  await press(button)
+  await startHeld(1)
+  await endMinimumWait(1)
+  await finishDraft(team)
+
+  await openAgain()
+  await press(button)
+  await startHeld(2)
+  expect(await savedDraftTeam()).toBe(team)
+  await browserBack()
+  await endMinimumWait(2)
+  await screen.findByRole('button', { name: `rematches of ${team}` })
+  expect(await savedDraftTeam()).toBeUndefined()
+
+  while (location.pathname !== '/') await browserBack()
+  expect(await homeOffer()).toBe(`continue the season of ${team}`)
+  await press(`continue the season of ${team}`)
+  await screen.findByRole('button', { name: `rematches of ${team}` })
+  expect(location.pathname).toBe('/play')
+}, 20_000)
+
+/** The ranked Daily open at /play, with the Home under it. */
+async function openRankedDaily() {
+  configs.home = await rankedDaily()
+  await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Daily FC')
+}
+
+it('offers the ranked Daily that was open when Back went to the Home, as many times as it is left', async () => {
+  await openRankedDaily()
+  await browserBack()
+  expect(location.pathname).toBe('/')
+  expect(await homeOffer()).toBe('continue Daily FC')
+
+  await traverse('forward')
+  expect(await openedGame()).toContain('Daily FC')
+  await browserBack()
+  await press('continue Daily FC')
+  expect(await openedGame()).toContain('Daily FC')
+  expect(await savedDraftTeam()).toBe('Daily FC')
+  expect(await attemptsUsed()).toBe(1)
+}, 20_000)
+
+it('offers the ranked Daily on the Home after a reload on another page', async () => {
+  await openRankedDaily()
+  cleanup()
+  await openApp('/arquivo', '/')
+  await screen.findByRole('button', { name: 'start from the archive' })
+  await browserBack()
+  await press('continue Daily FC')
+  expect(await openedGame()).toContain('Daily FC')
+  expect(await attemptsUsed()).toBe(1)
+}, 20_000)
+
+it('offers nothing after the person abandons the ranked Daily', async () => {
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  await openRankedDaily()
+  await press('Back to home')
+  expect(await homeOffer()).toBeNull()
+  expect(await savedDraftTeam()).toBeUndefined()
+  expect(await attemptsUsed()).toBe(1)
+}, 20_000)
+
+it('offers the season, not the draft, once the draft of the ranked Daily is finished', async () => {
+  await openRankedDaily()
+  await finishDraft('Daily FC')
+  await browserBack()
+  expect(await homeOffer()).toBe('continue the season of Daily FC')
+  expect(await savedDraftTeam()).toBeUndefined()
+}, 20_000)
+
+/** The saved campaign, without the marks each autosave writes again. */
+async function savedGame() {
+  const { config, season, userXI } = (await import('../src/persistence')).loadGame(USER)!
+  return { config, season, userXI }
+}
+
+it.each([
+  {
+    what: 'archive replay', team: 'Replay FC',
+    openReplay: async () => {
+      configs.archive = await archiveReplay()
+      await openApp('/arquivo', '/')
+      await press('start from the archive')
+    },
+  },
+  {
+    what: 'rematch', team: 'Rematch FC',
+    openReplay: async () => {
+      configs.rematch = await rematch()
+      await openApp('/play', '/')
+      await press('rematches of Ordinary FC')
+      await press('start the rematch')
+    },
+  },
+])('offers the season in progress, not the $what that was open when Back went to the Home', async ({ team, openReplay }) => {
+  await savedSeason('league')
+  const before = await savedGame()
+  await openReplay()
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain(team)
+
+  while (location.pathname !== '/') await browserBack()
+  expect(await homeOffer()).toBe('continue the season of Ordinary FC')
+  expect(await savedGame()).toEqual(before)
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(location.pathname).toBe('/play')
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+// A season that ends leaves its slot, so a finished one is there only when it was not opened again.
+it.each(['champion', 'failed'] as const)('offers the archive replay that was open over a finished season still saved (phase %s)', async (phase) => {
+  await savedSeason(phase)
+  configs.archive = await archiveReplay()
+  await openApp('/arquivo', '/')
+  await press('start from the archive')
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Replay FC')
+
+  while (location.pathname !== '/') await browserBack()
+  expect((await savedGame()).season.phase).toBe(phase)
+  expect(await homeOffer()).toBe('continue Replay FC')
+}, 20_000)
+
+it('offers the ranked Daily that was open before the season in progress', async () => {
+  await savedSeason('league')
+  await openRankedDaily()
+  await browserBack()
+  expect(await homeOffer()).toBe('continue Daily FC')
+  await press('continue Daily FC')
+  expect(await openedGame()).toContain('Daily FC')
+  expect(await attemptsUsed()).toBe(1)
+}, 20_000)
+
+it('stops offering the ranked Daily when a Career draft took its place', async () => {
+  await openRankedDaily()
+  await browserBack()
+  expect(await homeOffer()).toBe('continue Daily FC')
+
+  await openPage('/arquivo')
+  const { loadDraftSnapshot, saveDraftSnapshot } = await import('../src/persistence')
+  const saved = loadDraftSnapshot(USER)!
+  saveDraftSnapshot({ ...saved, config: { ...ordinary, mode: 'season', teamName: 'Career FC', careerId: 'career-1' }, dailyTrace: undefined }, USER)
+  expect(await savedDraftTeam()).toBe('Career FC')
+  await browserBack()
+  expect(await homeOffer()).toBeNull()
 }, 20_000)

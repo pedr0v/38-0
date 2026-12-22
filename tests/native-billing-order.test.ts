@@ -22,6 +22,7 @@ const fake = vi.hoisted(() => {
       validator: undefined as undefined | ((receipt: unknown, callback: (payload: { ok: boolean }) => void) => void),
       get: vi.fn(() => ({ owned: product.owned, getOffer: () => ({ order, canPurchase: product.canPurchase }) })),
       initialize: vi.fn(async () => []),
+      manageSubscriptions: vi.fn(async () => undefined),
       register: vi.fn(),
       restorePurchases: vi.fn(async () => undefined),
       update: vi.fn(async () => undefined),
@@ -257,5 +258,29 @@ describe('native store orders', () => {
     await billing.nativeValidationSettled(1_000)
     expect(callback).toHaveBeenCalledWith({ ok: true, data: { id: 'synthetic' } })
     expect(billing.nativeValidationFailedSince(since)).toBe(false)
+  })
+})
+
+describe('store subscription management', () => {
+  async function manageApple(isCurrent: () => boolean) {
+    await appleBilling()
+    const { manageSubscription } = await import('../src/billing')
+    return manageSubscription('apple', { userId: 'synthetic-order-account', isCurrent })
+  }
+
+  it('opens the store for the session that asked', async () => {
+    await expect(manageApple(() => true)).resolves.toEqual({ ok: true })
+    expect(fake.store.manageSubscriptions).toHaveBeenCalledExactlyOnceWith('ios-appstore')
+  })
+
+  it('keeps the store closed when the session changes during initialization', async () => {
+    let current = true
+    fake.store.initialize.mockImplementationOnce(async () => {
+      current = false
+      return []
+    })
+    await expect(manageApple(() => current)).resolves.toMatchObject({ ok: false })
+    expect(fake.store.initialize).toHaveBeenCalledOnce()
+    expect(fake.store.manageSubscriptions).not.toHaveBeenCalled()
   })
 })

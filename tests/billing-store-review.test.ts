@@ -101,19 +101,3 @@ describe('store release billing routing', () => {
     expect(location.href).toBe(before)
   })
 })
-
-it('keeps the store closed when the session changes during initialization', async () => {
-  const { nativeRuntimeOf } = await import('./native-runtime')
-  restoreRuntime = nativeRuntimeOf({ store: 'apple' })
-  const { manageSubscription } = await import('../src/billing')
-  let current = true
-  fake.store.initialize.mockImplementationOnce(async () => {
-    current = false
-    return []
-  })
-  const result = await manageSubscription('apple', {
-    userId: 'synthetic-review-account', isCurrent: () => current,
-  })
-  expect(fake.store.manageSubscriptions).not.toHaveBeenCalled()
-  expect(result.ok).toBe(false)
-})

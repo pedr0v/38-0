@@ -23,7 +23,8 @@ import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 import { ENGINE_VERSION, PREVIOUS_ENGINE_VERSION } from '../src/engine/engineVersion'
 import { CLIENT_BUILD_ID } from '../src/clientBuild'
 import { checkDailyClientCurrent } from '../src/dailyClientGate'
-import { resetEngineSkew, serverEngineIdentity } from '../src/engineSkew'
+import { engineVersionStartsAtMs, resetEngineScheduleForTests } from '../src/engineSchedule'
+import { noteServerEngine, resetEngineSkew, serverEngineIdentity } from '../src/engineSkew'
 import {
   appendDailyTracePick,
   appendDailyTraceSwap,
@@ -130,6 +131,7 @@ beforeEach(() => {
   localStorage.clear()
   setActiveStorageUser(null)
   resetEngineSkew()
+  resetEngineScheduleForTests()
 })
 
 afterEach(() => {
@@ -1044,6 +1046,60 @@ describe('daily leaderboard submission', () => {
       expect(invoke.mock.lastCall?.[1].body.engineFingerprint).toBe(olderFingerprint)
       expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
     }
+  })
+
+  it('becomes stale when the answer to a queued run of an unlisted build brings another server fingerprint', async () => {
+    const unlistedFingerprint = 'a'.repeat(64)
+    const serverFingerprint = 'b'.repeat(64)
+    const invoke = vi.fn<Invoke>(async () => ({
+      data: {
+        ok: true,
+        row: row({ points: 10, verified: null }),
+        clientBuildId: CLIENT_BUILD_ID,
+        engineVersion: ENGINE_VERSION,
+        engineFingerprint: serverFingerprint,
+      },
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    // With an identity on record the gate does not probe, so only the answer below can change it.
+    noteServerEngine(ENGINE_VERSION, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
+    expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
+
+    expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, unlistedFingerprint)).toBe(true)
+    expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
+
+    expect(await checkDailyClientCurrent()).toMatchObject({
+      status: 'stale',
+      mismatches: ['engine-fingerprint'],
+      serverEngineFingerprint: serverFingerprint,
+    })
+    expect(invoke).toHaveBeenCalledOnce()
+    expect(invoke.mock.calls[0][1].body.engineFingerprint).toBe(unlistedFingerprint)
+  })
+
+  it('takes the engine schedule of an answer that repeats the fingerprint of an older queued run', async () => {
+    const olderFingerprint = 'a'.repeat(64)
+    const startsAt = '2027-01-15T03:00:00.000Z'
+    const invoke = vi.fn<Invoke>(async () => ({
+      data: {
+        ok: true,
+        row: row({ points: 10 }),
+        clientBuildId: CLIENT_BUILD_ID,
+        engineVersion: ENGINE_VERSION,
+        engineFingerprint: olderFingerprint,
+        engineSchedule: { version: ENGINE_VERSION, startsAt },
+      },
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    expect(engineVersionStartsAtMs()).not.toBe(Date.parse(startsAt))
+
+    expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, olderFingerprint)).toBe(true)
+    expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
+
+    expect(engineVersionStartsAtMs()).toBe(Date.parse(startsAt))
+    expect(serverEngineIdentity().fingerprint).toBeNull()
   })
 
   it('drops malformed local outbox data without invoking the verifier', async () => {

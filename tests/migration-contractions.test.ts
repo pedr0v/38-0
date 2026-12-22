@@ -1,13 +1,17 @@
-import { readFileSync, readdirSync } from 'node:fs'
-import { resolve } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { afterAll, describe, expect, it } from 'vitest'
 import {
   addedMigrations,
   contractMarkers,
   findContractions,
+  mergedPullRequests,
   migrationContractionError,
   migrationExecuteWarnings,
   sqlCode,
+  unusedSinceWarnings,
 } from '../scripts/migrationContractions.mjs'
 
 // A rollback runs the previous code on the database the migrations left, so db:verify refuses a new
@@ -855,6 +859,53 @@ describe('db:verify refusal of contractions', () => {
       .toContain('which this same change adds')
   })
 
+  describe('with the pull requests merged before the change', () => {
+    const merged = new Set([140, 150])
+    const cites = (unusedSince: string) => ({ ...contraction, sql: `select 1;\n${marker.replace('#140', unusedSince)}\n${contraction.sql}` })
+    const errorOf = (unusedSince: string, known: Set<number> | null = merged) =>
+      migrationContractionError({ migrations: [expand, cites(unusedSince)], baseline: new Set([expand.name]), added: new Set([contraction.name]), merged: known })
+
+    it('accepts a merged one, by number or by link', () => {
+      expect(errorOf('#140')).toBeNull()
+      expect(errorOf('https://github.com/pedr0v/38-0/pull/140')).toBeNull()
+      expect(errorOf('https://github.com/Pedr0v/38-0/pull/150')).toBeNull()
+    })
+
+    it.each(['#999999', '#14', '#1400', 'https://github.com/pedr0v/38-0/pull/999999', 'https://github.com/Pedr0v/38-0/pull/999999'])('refuses %s, which is not one of them', (unusedSince) => {
+      const number = /\d+$/.exec(unusedSince)?.[0]
+      const error = errorOf(unusedSince)
+      expect(error).toContain(`0101_drop_nick.sql:2 cites unused-since=${unusedSince}, but pull request #${number} is not merged`)
+      expect(error).toContain('Cite the merged pull request that stopped using the old object.')
+    })
+
+    it('reports a wrong expansion and a wrong pull request together', () => {
+      const migration = { ...contraction, sql: `-- contract: expand=0099_gone.sql unused-since=#999999\n${contraction.sql}` }
+      const error = migrationContractionError({ migrations: [migration], baseline: new Set(), merged })
+      expect(error).toContain('cites expand=0099_gone.sql')
+      expect(error).toContain('cites unused-since=#999999')
+    })
+
+    it('does not refuse when git cannot tell, and warns', () => {
+      expect(errorOf('#999999', null)).toBeNull()
+      const warnings = unusedSinceWarnings({ migrations: [expand, cites('#999999')], baseline: new Set(), merged: null })
+      expect(warnings).toHaveLength(1)
+      expect(warnings[0]).toMatch(/^git cannot tell which pull requests were merged .* is not checked/)
+    })
+
+    it.each(['https://github.com/pedr0v/38-0-private/pull/140', 'https://github.com/other/38-0/pull/999999'])('warns about %s, of another repository, without refusing it', (link) => {
+      expect(errorOf(link)).toBeNull()
+      const warnings = unusedSinceWarnings({ migrations: [expand, cites(link)], baseline: new Set([expand.name]), merged })
+      expect(warnings).toEqual([expect.stringContaining(`0101_drop_nick.sql:2 cites unused-since=${link}, a pull request of another repository`)])
+    })
+
+    it('has no warning for a checked, a malformed or a baseline marker', () => {
+      const link = cites('https://github.com/other/repo/pull/1')
+      expect(unusedSinceWarnings({ migrations: [cites('#140'), cites('#999999'), cites('soon')], baseline: new Set(), merged })).toEqual([])
+      expect(unusedSinceWarnings({ migrations: [link], baseline: new Set([link.name]), merged })).toEqual([])
+      expect(migrationContractionError({ migrations: [cites('#999999')], baseline: new Set([contraction.name]), merged })).toBeNull()
+    })
+  })
+
   it('refuses a malformed marker even with nothing to contract', () => {
     const migration = { name: '0101_note.sql', sql: '-- contract: expand=0100_add_display_name.sql\nselect 1;\n' }
     expect(migrationContractionError({ migrations: [expand, migration], baseline: new Set(), added: null }))
@@ -925,6 +976,19 @@ describe('added migrations', () => {
     }))).toEqual(new Set(['0271_b.sql']))
   })
 
+  it('diffs a branch that merged main from the merge base too, not from the branch itself', () => {
+    const calls: string[][] = []
+    const run: Git = (args) => {
+      calls.push(args)
+      return git({ 'rev-list': 'merge branch main\n', 'merge-base': 'main\n', diff: '', 'ls-files': '' })(args)
+    }
+    for (const env of [{}, { GITHUB_EVENT_NAME: 'workflow_dispatch' }]) {
+      calls.length = 0
+      expect(addedMigrations(run, env)).toEqual(new Set())
+      expect(calls.find(args => args[0] === 'diff')).toContain('main')
+    }
+  })
+
   it('diffs a push to main from the first parent of the pushed commit', () => {
     const calls: string[][] = []
     const run: Git = (args) => {
@@ -939,5 +1003,96 @@ describe('added migrations', () => {
   it('says it cannot tell when git has no base', () => {
     expect(addedMigrations(git({ 'rev-list': 'head\n', 'merge-base': null }))).toBeNull()
     expect(addedMigrations(git({ 'rev-list': null }), { GITHUB_EVENT_NAME: 'push' })).toBeNull()
+  })
+})
+
+describe('merged pull requests', () => {
+  const dirs: string[] = []
+  afterAll(() => {
+    for (const dir of dirs) rmSync(dir, { recursive: true, force: true })
+  })
+  const temporary = () => {
+    const dir = mkdtempSync(join(tmpdir(), 'merged-pull-requests-'))
+    dirs.push(dir)
+    return dir
+  }
+  const git = (cwd: string, ...args: string[]) =>
+    execFileSync('git', ['-c', 'user.name=ci', '-c', 'user.email=ci@example.invalid', '-c', 'commit.gpgsign=false', '-c', 'protocol.file.allow=always', ...args], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+  const commit = (dir: string, ...messages: string[]) =>
+    git(dir, 'commit', '--quiet', '--allow-empty', ...messages.flatMap(message => ['-m', message]))
+  const read = (cwd: string, event?: string) =>
+    mergedPullRequests((args: string[]) => spawnSync('git', args, { cwd, encoding: 'utf8' }), { GITHUB_EVENT_NAME: event })
+
+  // main with #1, #3 (a revert of #2, which never landed here) and #4, and a pull request that is still
+  // open: its own commits say (#5) and (#6). `merge` is what CI checks out for it.
+  function repository() {
+    const dir = temporary()
+    git(dir, 'init', '--quiet', '--initial-branch=main')
+    commit(dir, 'Initial commit')
+    commit(dir, 'Add the display name (#1)', 'It follows (#7)')
+    git(dir, 'checkout', '--quiet', '-b', 'open')
+    commit(dir, 'Drop the nick (#5)')
+    commit(dir, 'Fix the review (#6)')
+    git(dir, 'checkout', '--quiet', 'main')
+    commit(dir, 'Revert "Read the display name (#2)" (#3)')
+    commit(dir, 'Write both names (#4)')
+    git(dir, 'checkout', '--quiet', '-b', 'merge')
+    git(dir, 'merge', '--quiet', '--no-ff', '-m', 'Merge open into main', 'open')
+    return dir
+  }
+  function clone(source: string, branch: string, ...options: string[]) {
+    const dir = temporary()
+    git(tmpdir(), 'clone', '--quiet', ...options, '--branch', branch, `file://${source}`, dir)
+    return dir
+  }
+
+  it('reads the number at the end of each title of the base of a pull request, not its own', () => {
+    expect(read(clone(repository(), 'merge'), 'pull_request')).toEqual(new Set([1, 3, 4]))
+  })
+
+  it('leaves out the pushed commit itself', () => {
+    expect(read(clone(repository(), 'main'), 'push')).toEqual(new Set([1, 3]))
+  })
+
+  it('reads main where a branch started, and all of it once the branch merged main', () => {
+    const source = repository()
+    expect(read(clone(source, 'open'))).toEqual(new Set([1]))
+    const dir = clone(source, 'open')
+    git(dir, 'merge', '--quiet', '--no-ff', '-m', 'Merge main into open', 'origin/main')
+    expect(read(dir)).toEqual(new Set([1, 3, 4]))
+    expect(read(dir, 'workflow_dispatch')).toEqual(new Set([1, 3, 4]))
+  })
+
+  it('says it cannot tell in a shallow clone, without a base or when git does not answer', () => {
+    expect(read(clone(repository(), 'merge', '--depth', '2'), 'pull_request')).toBeNull()
+    expect(read(temporary(), 'pull_request')).toBeNull()
+    const withoutMain = clone(repository(), 'open')
+    git(withoutMain, 'update-ref', '-d', 'refs/remotes/origin/main')
+    expect(read(withoutMain)).toBeNull()
+    const failing = (command: string) => (args: string[]) =>
+      args[0] === command ? { status: null, stdout: '' } : { status: 0, stdout: args[0] === 'rev-parse' ? 'false\n' : 'head base\n' }
+    for (const command of ['rev-list', 'rev-parse', 'log']) {
+      expect(mergedPullRequests(failing(command), { GITHUB_EVENT_NAME: 'push' }), command).toBeNull()
+    }
+  })
+
+  // db:verify itself, up to the refusal, which comes before it looks for Docker.
+  it('makes db:verify refuse the number of a pull request that is not merged', () => {
+    const source = repository()
+    git(source, 'checkout', '--quiet', 'open')
+    mkdirSync(join(source, 'supabase/migrations'), { recursive: true })
+    mkdirSync(join(source, 'scripts'))
+    for (const name of readdirSync(resolve(root, 'scripts')).filter(name => /\.(?:mjs|json)$/.test(name))) {
+      writeFileSync(join(source, 'scripts', name), readFileSync(resolve(root, 'scripts', name)))
+    }
+    writeFileSync(join(source, 'supabase/migrations/0100_add_display_name.sql'), expand.sql)
+    writeFileSync(join(source, 'supabase/migrations/0101_drop_nick.sql'), `${marker.replace('#140', '#5')}\nalter table public.profiles drop column nick;\n`)
+    git(source, 'update-ref', 'refs/remotes/origin/main', 'main')
+    const env: Record<string, string | undefined> = { ...process.env }
+    delete env.GITHUB_EVENT_NAME
+    const result = spawnSync(process.execPath, [join(source, 'scripts/verify-migrations.mjs')], { cwd: source, env, encoding: 'utf8' })
+    expect(result.stdout).toContain('unused-since= is checked against the pull requests merged before this change (1)')
+    expect(result.stderr).toContain('0101_drop_nick.sql:1 cites unused-since=#5, but pull request #5 is not merged')
+    expect(result.status).toBe(1)
   })
 })

@@ -28,13 +28,25 @@ function stripQueryAndFragment(url: string): string {
   return cut === -1 ? url : url.slice(0, cut)
 }
 
+// The path of a location may start after a host, with or without its scheme: "//host/multi/<code>",
+// "/host/multi/<code>". So the mask runs from each of the first slashes, not only from the first.
+const PATH_STARTS = 4
+
+function maskLocation(location: string): string {
+  let out = location
+  let start = out.indexOf('/')
+  for (let i = 0; i < PATH_STARTS && start !== -1; i++) {
+    out = out.slice(0, start) + maskPath(out.slice(start))
+    start = out.indexOf('/', start + 1)
+  }
+  return out
+}
+
 export function scrubText(text: string): string {
   return text
     .replace(URL_IN_TEXT, (url) => {
       const path = stripQueryAndFragment(url)
-      if (!path.startsWith('/')) return maskPath('/' + path).slice(1)
-      // In absolute URLs the match starts at the two slashes after the scheme.
-      return path.replace(/^(\/\/[^/]+)?(\/.*)$/, (_, host = '', pathname: string) => host + maskPath(pathname))
+      return path.startsWith('/') ? maskLocation(path) : maskLocation('/' + path).slice(1)
     })
     .replace(BEARER, `Bearer ${REDACTED}`)
     .replace(JWT, REDACTED)
@@ -176,14 +188,82 @@ export function scrubLog(log: Log): Log | null {
   return { ...log, message: scrubText(String(log.message)), attributes: scrubFields(log.attributes) }
 }
 
+// The only attributes a span may carry; any other is dropped, also one that a new SDK version adds.
+// Never list what describes an element of the page (`browser.web_vital.inp.target`, `.lcp.element`,
+// `.lcp.id`, `.lcp.url`, `.cls.source.N`, `ui.*`, `browser.script.invoker`): the SDK builds it from
+// aria-label, title, alt and name, which hold room codes and player names.
+const SPAN_ATTRIBUTES = new Set([
+  'sentry.op',
+  'sentry.origin',
+  'sentry.kind',
+  'sentry.source',
+  'sentry.exclusive_time',
+  'sentry.trace_lifecycle',
+  'sentry.transaction',
+  'sentry.segment.id',
+  'sentry.segment.name',
+  'sentry.segment.name.source',
+  'sentry.pageload.span_id',
+  'sentry.link.type',
+  'sentry.idle_span_finish_reason',
+  'sentry.cancellation_reason',
+  'sentry.release',
+  'sentry.environment',
+  'sentry.sdk.name',
+  'sentry.sdk.version',
+  'url.full',
+  'url.path',
+  'url.domain',
+  'url.scheme',
+  'server.address',
+  'http.request.method',
+  'http.request.same_origin',
+  'http.request.time_to_first_byte',
+  'http.response.status_code',
+  'http.response.size',
+  'http.response.body.size',
+  'http.response.body.decoded_size',
+  'resource.render_blocking_status',
+  'network.protocol.name',
+  'network.protocol.version',
+  'network.connection.effective_type',
+  'browser.navigation.type',
+  'browser.paint.type',
+  'browser.script.invoker_type',
+  'browser.script.source_char_position',
+  'code.file.path',
+  'code.function.name',
+  'browser.web_vital.fp.value',
+  'browser.web_vital.fcp.value',
+  'browser.web_vital.ttfb.value',
+  'browser.web_vital.ttfb.request_time',
+  'browser.web_vital.cls.value',
+  'browser.web_vital.inp.value',
+  'browser.web_vital.inp.interaction_type',
+  'browser.web_vital.inp.input_delay',
+  'browser.web_vital.inp.processing_duration',
+  'browser.web_vital.inp.presentation_delay',
+  'browser.web_vital.lcp.value',
+  'browser.web_vital.lcp.load_time',
+  'browser.web_vital.lcp.render_time',
+  'browser.web_vital.lcp.size',
+  'browser.web_vital.lcp.resource_load_delay',
+  'browser.web_vital.lcp.resource_load_duration',
+  'browser.web_vital.lcp.element_render_delay',
+])
+
+function scrubSpanAttributes(attributes: object = {}): Record<string, unknown> {
+  return scrubFields(Object.fromEntries(Object.entries(attributes).filter(([key]) => SPAN_ATTRIBUTES.has(key))))
+}
+
 export function scrubSpan(span: StreamedSpanJSON): StreamedSpanJSON {
   return {
     ...span,
     name: scrubText(span.name),
-    attributes: scrubFields(span.attributes),
+    attributes: scrubSpanAttributes(span.attributes),
     ...(span.links && { links: span.links.map((link) => ({
       ...link,
-      ...(link.attributes && { attributes: scrubFields(link.attributes) }),
+      ...(link.attributes && { attributes: scrubSpanAttributes(link.attributes) }),
     })) }),
   }
 }

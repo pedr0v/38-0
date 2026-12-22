@@ -122,6 +122,9 @@ describe('sentry breadcrumbs', () => {
     for (const crumb of crumbs) expect(scrubBreadcrumb(crumb)).toBeNull()
     expect(scrubBreadcrumb({ category: 'xhr', data: { method: 'GET', url: 'https://h.example.invalid/a?b=1' } }))
       .toMatchObject({ type: 'http', data: { method: 'GET', url: '/a', status_code: undefined } })
+    for (const url of ['38zero.com.br/multi/BCDFGH', 'https://mp-api.example.invalid/v1/rooms/BCDFGH/ticket']) {
+      expect(JSON.stringify(scrubBreadcrumb({ category: 'fetch', data: { method: 'GET', url, status_code: 500 } }))).not.toContain('BCDFGH')
+    }
   })
 })
 
@@ -140,6 +143,23 @@ describe('sentry logs and spans', () => {
       attributes: { 'url.query': `?email=${EMAIL}`, 'url.fragment': 'x', 'user.id': ACCOUNT_ID, 'client.address': '203.0.113.9', 'url.full': `https://38zero.com.br/s/x?email=${EMAIL}` },
     } as unknown as StreamedSpanJSON
     expect(scrubSpan(span)).toEqual({ name: 'GET /multi/:code', attributes: { 'url.full': 'https://38zero.com.br/s/:code' } })
+  })
+})
+
+describe('sentry span attributes', () => {
+  it('sends only the listed ones, on the span and on its links', () => {
+    const attributes = {
+      'browser.web_vital.inp.value': 120,
+      'browser.web_vital.inp.target': 'button[aria-label="Copiar BCDFGH"]',
+      'browser.web_vital.lcp.element': 'img[alt="Zyxplayer"]',
+      'browser.web_vital.lcp.id': 'avatar-Zyxplayer',
+      'browser.web_vital.lcp.url': 'https://img.example.invalid/Zyxplayer.png',
+      'browser.web_vital.cls.source.1': 'div[title="Zyxplayer"]',
+      'attribute.of.a.future.sdk': 'Zyxplayer',
+    }
+    const span = { name: 'Click', attributes, links: [{ attributes }] } as unknown as StreamedSpanJSON
+    const kept = { 'browser.web_vital.inp.value': 120 }
+    expect(scrubSpan(span)).toEqual({ name: 'Click', attributes: kept, links: [{ attributes: kept }] })
   })
 })
 
@@ -218,6 +238,17 @@ describe('sentry options', () => {
     ['/d/BCDFGH', '/d/:id'],
     ['/liga/BCDFGH', '/liga/:key'],
     ['/u/BCDFGH', '/u/:key'],
+    ['/v1/rooms/BCDFGH', '/v1/rooms/:code'],
+    ['/v1/rooms/BCDFGH/ticket', '/v1/rooms/:code/ticket'],
+    ['https://mp-api.example.invalid/v1/rooms/BCDFGH/ticket', 'https://mp-api.example.invalid/v1/rooms/:code/ticket'],
+    ['wss://mp-api.example.invalid/v1/rooms/BCDFGH/ws?ticket=private', 'wss://mp-api.example.invalid/v1/rooms/:code/ws'],
+    ['/v1/rooms/public', '/v1/rooms/public'],
+    ['/v1/rooms/mine', '/v1/rooms/mine'],
+    ['38zero.com.br/multi/BCDFGH', '38zero.com.br/multi/:code'],
+    ['38zero.com.br/multi/BCDFGH?via=invite#private', '38zero.com.br/multi/:code'],
+    ['//38zero.com.br/multi/BCDFGH', '//38zero.com.br/multi/:code'],
+    ['localhost:5173/multi/BCDFGH', 'localhost:5173/multi/:code'],
+    ['mp-api.example.invalid/v1/rooms/BCDFGH/ws', 'mp-api.example.invalid/v1/rooms/:code/ws'],
     ['/match?invite=demo-only#private', '/match'],
     ['/match#private', '/match'],
     ['/match?invite=demo-only', '/match'],
@@ -254,10 +285,11 @@ describe('sentry options', () => {
       expect(event?.exception?.values?.[0].value).toBe(`GET ${path} failed`)
       expect(log?.message).toBe(`GET ${path} failed`)
       expect(span?.name).toBe(`GET ${path}`)
-      for (const result of [log, span, span?.links?.[0]]) {
-        expect(result?.attributes).toEqual({
-          'url.full': path, 'http.url': 'match', 'account.id': REDACTED, 'http.response.status_code': 409,
-        })
+      expect(log?.attributes).toEqual({
+        'url.full': path, 'http.url': 'match', 'account.id': REDACTED, 'http.response.status_code': 409,
+      })
+      for (const result of [span, span?.links?.[0]]) {
+        expect(result?.attributes).toEqual({ 'url.full': path, 'http.response.status_code': 409 })
       }
     },
   )

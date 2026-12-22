@@ -14,6 +14,7 @@ import {
 } from '../src/sentryScrub'
 import { SAME_ORIGIN_ONLY, sentryOptions } from '../src/sentryClient'
 import type { SentrySettings } from '../src/sentry'
+import { maskPath } from '../src/telemetryPath'
 
 // Fake values only: shaped like the real thing, never real.
 const EMAIL = 'jogador.teste@example.com'
@@ -58,6 +59,9 @@ describe('sentry text scrubbing', () => {
     ['slashes encoded twice', '%252Fmulti%252FBCDFGH', '/multi/:code'],
     ['JSON-escaped slashes', String.raw`{"url":"https:\/\/38zero.com.br\/multi\/BCDFGH"}`, '{"url":"https://38zero.com.br/multi/:code"}'],
     ['JSON-escaped slashes inside another JSON string', String.raw`https:\\/\\/38zero.com.br\\/multi\\/BCDFGH`, 'https://38zero.com.br/multi/:code'],
+    ['slashes escaped by four JSON strings', '/multi/BCDFGH'.replaceAll('/', `${'\\'.repeat(8)}/`), '/multi/:code'],
+    ['another route word and a repeated slash', '/s//multi/BCDFGH', '/s/:code/:code'],
+    ['another route word and an encoded slash', '/liga%2Fv1/rooms/BCDFGH', '/liga/:key/rooms/:code'],
     ['a segment after the public room list', '/v1/rooms/public/BCDFGH', '/v1/rooms/public/:code'],
     ['a segment after the own room list', '/v1/rooms/mine/BCDFGH/ws', '/v1/rooms/mine/:code/ws'],
     ['three extra segments', 'https://38zero.com.br/a/b/c/multi/BCDFGH', 'https://38zero.com.br/a/b/c/multi/:code'],
@@ -66,6 +70,27 @@ describe('sentry text scrubbing', () => {
     expect(scrubText(`GET ${url} failed`)).toBe(`GET ${masked} failed`)
     const crumb = scrubBreadcrumb({ category: 'fetch', data: { method: 'GET', url, status_code: 500 } })
     expect(JSON.stringify(crumb)).not.toContain('BCDFGH')
+  })
+
+  it('masks a room code behind a room list in any letter case', () => {
+    expect(maskPath('/V1/Rooms/PUBLIC/BCDFGH')).toBe('/v1/rooms/PUBLIC/:code')
+  })
+
+  it('reads JSON-escaped slashes before it takes the path of a breadcrumb', () => {
+    const url = String.raw`\\/multi\\/BCDFGH`
+    expect(scrubBreadcrumb({ category: 'navigation', data: { from: url, to: '/' } })?.data).toEqual({ from: '/multi/:code', to: '/' })
+  })
+
+  it.each([
+    ['an e-mail with an encoded slash', 'user%2Ftag@example.com', REDACTED],
+    ['an e-mail with a slash encoded twice', 'user%252Ftag@example.com', REDACTED],
+    ['two e-mails in a row', 'one@example.com_two@example.com', `${REDACTED}${REDACTED}`],
+    ['letters after an encoded slash', `%2F${'abcdefgh'.repeat(4)}`, `/${REDACTED}`],
+    ['letters after a slash encoded twice', `%252F${'abcdefg'.repeat(4)}`, `/${REDACTED}`],
+  ])('redacts the whole of %s', (_name, text, redacted) => {
+    expect(scrubText(`GET ${text} failed`)).toBe(`GET ${redacted} failed`)
+    const crumb = scrubBreadcrumb({ category: 'fetch', data: { method: 'GET', url: `/x/${text}`, status_code: 500 } })
+    expect(crumb?.data?.url).toBe(`/x/${redacted}`.replace('//', '/'))
   })
 
   it('keeps the room lists readable', () => {

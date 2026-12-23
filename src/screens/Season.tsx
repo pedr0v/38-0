@@ -53,7 +53,7 @@ import {
   playGroupRound, playGroupRoundPartial, commitUserGroupMatch, userMatchOutcome,
   playSeasonRound, playSeasonRoundPartial, commitUserSeasonMatch,
   seasonFixtureCompetition, seasonCompetitionName, seasonCompetitionSummaries, seasonCompetitionTable, seasonTrophyCount, requiredSeasonTrophies,
-  declineSeasonWorldCup, managerMidSeasonDraftReady, seasonEliminationStage, seasonFixtureDisplayLabel,
+  declineSeasonWorldCup, managerMidSeasonDraftReady, seasonEliminationStage,
   neutralVenueForCompetition, neutralVenueForMatchLabel, neutralVenueForPlayoffStage, neutralVenueForSeasonFixture,
   type GoalEvent, type PendingUserFixture, type SeasonState, type UserMatch, type Tie, type Stage, type SeasonCompetitionKey,
 } from '../engine/season'
@@ -68,6 +68,7 @@ import {
 import { ratingsFromXI, type TeamInfo } from '../engine/team'
 import { matchVenueCity, bucketFromLabel, bucketFromGameNumber } from '../engine/venues'
 import { regularPhaseShape } from '../engine/leagues'
+import { fixtureDisplayLabel } from '../fixtureLabel'
 import { saveRecord } from '../records'
 import { countsForRecords, practiceEventFlag, practiceRunNotice } from '../practiceRun'
 import {
@@ -1705,7 +1706,7 @@ export function Season({
         }
       : null
   const lastStage = lastMatch ? seasonEliminationStage(lastMatch.label) : ''
-  const displayFixtureLabel = (label: string): string => seasonFixtureDisplayLabel(label, season.league)
+  const displayFixtureLabel = (label: string): string => fixtureDisplayLabel(season, label)
   const verdict: { icon: string; text: string } | undefined =
     summaryMode
       ? undefined

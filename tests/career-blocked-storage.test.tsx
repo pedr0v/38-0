@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 //
-// A browser that refuses to read localStorage (getItem throws): every screen that shows the career
-// opens without it, and nothing takes "could not read" for "empty". The stored career and its cloud
-// copy stay as they are.
+// A browser that refuses to read localStorage (getItem throws), whole or only the key of the records:
+// every screen that shows the career opens without it, and nothing takes "could not read" for "empty".
+// The stored records, the stored career and their cloud copy stay as they are.
 import './dom-setup'
 import { act, cleanup, render, screen } from '@testing-library/react'
 import { createElement, type ReactElement } from 'react'
@@ -41,7 +41,7 @@ import { createSeason } from '../src/engine/season'
 import { MODE_CONFIG } from '../src/engine/sim'
 import { squadToTeam, xiEntries } from '../src/engine/team'
 import { setLang } from '../src/i18n'
-import { emptyCareer, loadCareer, RECORDS_CHANGED, saveRecord, type RecordEntry } from '../src/records'
+import { claimAnonymousTrophyRoom, emptyCareer, loadCareer, loadRecords, RECORDS_CHANGED, saveRecord, type RecordEntry } from '../src/records'
 import { CareerStats } from '../src/screens/CareerStats'
 import { Season } from '../src/screens/Season'
 import { Trophies } from '../src/screens/Trophies'
@@ -54,10 +54,18 @@ const campaign = (over: Partial<RecordEntry> = {}): RecordEntry => ({
   teamName: 'Antigo', mode: 'roundRobin', league: 'english', w: 20, d: 10, l: 8, outcome: 'CAMPEÃO', date: '2026-10-01', streak: 4, games: 38, ...over,
 })
 
-/** Refuses the reads of localStorage; writes still work, which is what could lose the career. */
-function refuseReads() {
+const GUEST_RECORDS = '38-0:campanhas'
+const ACCOUNT_RECORDS = `38-0:campanhas:user:${USER}`
+const RECORDS_KEYS = [GUEST_RECORDS, ACCOUNT_RECORDS]
+
+/** Refuses the reads of localStorage (of `keys` only, when given); writes still work, which is what could lose the career. */
+function refuseReads(keys?: string[]) {
   const store = Object.hasOwn(localStorage, 'getItem') ? localStorage : Storage.prototype
-  return vi.spyOn(store, 'getItem').mockImplementation(() => { throw new DOMException('denied', 'SecurityError') })
+  const read = store.getItem
+  return vi.spyOn(store, 'getItem').mockImplementation(function (this: Storage, key: string) {
+    if (!keys || keys.includes(key)) throw new DOMException('denied', 'SecurityError')
+    return read.call(this, key)
+  })
 }
 
 const stored = () => Object.fromEntries(['38-0:campanhas', '38-0:carreira'].flatMap((key) => [key, `${key}:user:${USER}`])
@@ -108,12 +116,15 @@ afterEach(() => {
   localStorage.clear()
 })
 
-describe('screens with the career when the browser refuses to read the storage', () => {
+describe.each([
+  { refusal: 'the storage', keys: undefined },
+  { refusal: 'only the records', keys: RECORDS_KEYS },
+])('screens with the career when the browser refuses to read $refusal', ({ keys }) => {
   it('opens the final paper of a campaign and leaves the stored career alone', async () => {
     const before = stored()
     const changed = vi.fn()
     window.addEventListener(RECORDS_CHANGED, changed)
-    const refused = refuseReads()
+    const refused = refuseReads(keys)
     try {
       const { container } = open(finalPaper())
       await act(async () => { await new Promise((done) => setTimeout(done, 30)) })
@@ -129,7 +140,7 @@ describe('screens with the career when the browser refuses to read the storage',
 
   it('opens the trophy room', () => {
     const before = stored()
-    const refused = refuseReads()
+    const refused = refuseReads(keys)
     const { container } = open(createElement(Trophies, { onBack: noop }))
     expect(container.querySelector('h1, h2')).not.toBeNull()
     refused.mockRestore()
@@ -138,7 +149,7 @@ describe('screens with the career when the browser refuses to read the storage',
 
   it('opens the career statistics of a Patrono', async () => {
     const before = stored()
-    const refused = refuseReads()
+    const refused = refuseReads(keys)
     open(createElement(CareerStats, { onBack: noop }), account({ userId: USER, isRegistered: true, paid: true, patron: true, cloudEnabled: true }))
     await act(async () => {})
     expect(screen.getByRole('heading', { level: 1, name: 'Estatísticas de carreira' })).toBeTruthy()
@@ -148,7 +159,7 @@ describe('screens with the career when the browser refuses to read the storage',
 
   it('opens the Perfil tab on a phone', async () => {
     const before = stored()
-    const refused = refuseReads()
+    const refused = refuseReads(keys)
     const { container } = open(createElement(AppShellProvider, {
       value: true,
       children: createElement(ProfileHubPhone, {
@@ -197,5 +208,78 @@ describe('the stored career when the browser refuses to read it', () => {
     expect(result).toEqual({ ok: false })
     expect(stored()).toEqual(before)
     expect(cloud.pushes).toEqual([])
+  })
+})
+
+describe('the stored records when the browser refuses to read only their key', () => {
+  it('read as an empty list and are there again once the reads work', () => {
+    const refused = refuseReads(RECORDS_KEYS)
+    expect(loadRecords(null)).toEqual([])
+    refused.mockRestore()
+    expect(loadRecords(null).map((record) => record.teamName)).toEqual(['Antigo'])
+  })
+
+  it('are not replaced by a campaign that ends meanwhile', () => {
+    const before = stored()
+    const refused = refuseReads(RECORDS_KEYS)
+    expect(() => saveRecord(campaign({ teamName: 'Novo' }), null)).not.toThrow()
+    refused.mockRestore()
+    expect(stored()).toEqual(before)
+  })
+
+  it('are not pushed to the cloud as an empty list', async () => {
+    const refused = refuseReads(RECORDS_KEYS)
+    await pushTrophyRoom(USER).catch(noop)
+    refused.mockRestore()
+    expect(cloud.pushes).toEqual([])
+  })
+
+  it.each([
+    { bucket: 'visitor and the account', keys: RECORDS_KEYS },
+    { bucket: 'visitor', keys: [GUEST_RECORDS] },
+    { bucket: 'account', keys: [ACCOUNT_RECORDS] },
+  ])('are not replaced by the cloud copy at sign-in when the $bucket cannot be read', async ({ keys }) => {
+    const before = stored()
+    cloud.row = { records: [campaign({ teamName: 'Da nuvem' })], career: { ...emptyCareer(), campaigns: 1, games: 38 } }
+    const refused = refuseReads(keys)
+    const result = await syncTrophyRoom(USER).catch(() => ({ ok: false }))
+    refused.mockRestore()
+    expect(result).toEqual({ ok: false })
+    expect(stored()).toEqual(before)
+    expect(cloud.pushes).toEqual([])
+  })
+
+  it('are not replaced by the cloud copy at sign-in when there is nothing of a visitor to claim', async () => {
+    localStorage.removeItem(GUEST_RECORDS)
+    localStorage.removeItem('38-0:carreira')
+    const before = localStorage.getItem(ACCOUNT_RECORDS)
+    cloud.row = { records: [campaign({ teamName: 'Da nuvem' })], career: { ...emptyCareer(), campaigns: 1, games: 38 } }
+    const refused = refuseReads([ACCOUNT_RECORDS])
+    const result = await syncTrophyRoom(USER).catch(() => ({ ok: false }))
+    refused.mockRestore()
+    expect(result).toEqual({ ok: false })
+    expect(localStorage.getItem(ACCOUNT_RECORDS)).toBe(before)
+    expect(cloud.pushes).toEqual([])
+  })
+
+  it.each([
+    { bucket: 'visitor', keys: [GUEST_RECORDS] },
+    { bucket: 'account', keys: [ACCOUNT_RECORDS] },
+  ])('are neither removed nor replaced by the claim when the $bucket cannot be read', ({ keys }) => {
+    const before = stored()
+    const refused = refuseReads(keys)
+    expect(() => claimAnonymousTrophyRoom(USER)).toThrow('denied')
+    refused.mockRestore()
+    expect(stored()).toEqual(before)
+  })
+
+  it('do not seed an empty career when none is stored', () => {
+    localStorage.removeItem('38-0:carreira')
+    const refused = refuseReads(RECORDS_KEYS)
+    expect(loadCareer(null)).toEqual(emptyCareer())
+    saveRecord(campaign({ teamName: 'Novo' }), null)
+    refused.mockRestore()
+    expect(localStorage.getItem('38-0:carreira')).toBeNull()
+    expect(loadCareer(null).campaigns).toBe(1)
   })
 })

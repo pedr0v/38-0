@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { act, cleanup, render } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { Mesh, MeshStandardMaterial, type Scene, type Texture } from 'three'
@@ -21,6 +23,10 @@ vi.mock('three', async (original) => {
     constructor() { renderers.push(this) }
   } }
 })
+vi.mock('react-dom', async (original) => {
+  const dom = await original<typeof import('react-dom')>()
+  return { ...dom, flushSync: vi.fn(dom.flushSync) }
+})
 import { MatchPitch3D } from '../src/components/MatchPitch3D'
 
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); renderers.length = 0 })
@@ -34,7 +40,10 @@ function mockAnimationFrames() {
   let nextFrame: FrameRequestCallback = noop
   vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => { nextFrame = callback; return 1 })
   vi.spyOn(window, 'cancelAnimationFrame').mockImplementation(noop)
-  return (time: number) => act(() => nextFrame(time))
+  return Object.assign((time: number) => act(() => nextFrame(time)), {
+    /** Runs the frame alone, as the browser does right before it paints: only what React has committed by then is on screen. */
+    beforePaint: (time: number) => nextFrame(time),
+  })
 }
 
 it('updates the articulated kits and tactics on one renderer and releases its context on unmount', () => {
@@ -192,4 +201,69 @@ it('keeps a slot that was empty at the goal without a name in its replay', () =>
   }
   expect([...replayed].some(name => name.startsWith('Test FC #'))).toBe(true)
   expect(replayed.has('New')).toBe(false)
+})
+
+it('switches the badge and the name in the same painted frame when a replay starts and when it ends', async () => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onReplayEnd = vi.fn()
+  const goal = { event: { minute: 12, team: 'user', scorer: 'Scorer' }, index: 0, ready: true } as const
+  const names = (prefix: string) => Array.from({ length: 11 }, (_, slot) => `${prefix} ${slot}`)
+  const props = {
+    clock: 12, matchEnd: 90, home: true, speed: 'fast' as const,
+    leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    onReady: noop, onUnavailable: noop, onGoal, onReplayAvailable: noop,
+  }
+  const endReplay = { current: noop }
+  const replayEnded = () => { onReplayEnd(); endReplay.current() }
+  function Broadcast({ scored }: { scored: boolean }) {
+    const [replaying, setReplaying] = useState(false)
+    endReplay.current = () => setReplaying(false)
+    return <>
+      <button onClick={() => setReplaying(true)}>Watch replay</button>
+      <MatchPitch3D {...props} nextGoal={scored ? null : goal} userPlayerNames={names(scored ? 'New' : 'Old')}
+        isReplay={replaying} paused={replaying} onReplayEnd={replayEnded} />
+    </>
+  }
+  const view = render(<Broadcast scored={false} />)
+  const onScreen = () => ({
+    badge: view.container.querySelector('.match-pitch-3d-replay-badge')?.textContent === 'REPLAY',
+    name: view.container.querySelector('.match-pitch-3d-hud strong')?.textContent ?? '',
+  })
+  let time = performance.now()
+  for (let i = 0; i < 200 && !onGoal.mock.calls.length; i++) frame(time += 32)
+  view.rerender(<Broadcast scored />)
+  for (let i = 0; i < 600 && !onScreen().name.startsWith('New '); i++) frame(time += 32)
+  expect(onScreen()).toEqual({ badge: false, name: expect.stringMatching(/^New /) })
+
+  const environment = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
+  environment.IS_REACT_ACT_ENVIRONMENT = false
+  try {
+    vi.mocked(flushSync).mockClear()
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0))
+    const paint = async () => {
+      frame.beforePaint(time += 32)
+      const painted = onScreen()
+      await settle()
+      return painted
+    }
+    view.container.querySelector('button')?.click()
+    await settle()
+    const painted = [await paint()]
+    expect(painted[0]).toEqual({ badge: true, name: expect.stringMatching(/^Old /) })
+    expect(flushSync).toHaveBeenCalledOnce()
+
+    for (let i = 0; i < 200 && painted.at(-1)?.badge; i++) painted.push(await paint())
+    expect(painted.filter(({ badge, name }) => badge && name.startsWith('New '))).toEqual([])
+    expect(painted.at(-1)).toEqual({ badge: false, name: expect.stringMatching(/^New /) })
+    for (let i = 0; i < 20; i++) await paint()
+    expect(flushSync).toHaveBeenCalledTimes(2)
+  } finally {
+    environment.IS_REACT_ACT_ENVIRONMENT = true
+  }
+  expect(onReplayEnd).toHaveBeenCalledOnce()
+  expect(onGoal).toHaveBeenCalledOnce()
+  expect(renderers).toHaveLength(1)
 })

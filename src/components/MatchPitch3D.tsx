@@ -1288,10 +1288,11 @@ export function MatchPitch3D({
       const shownOffside = sim.action === 'offside' ? sim.activeOffside : null
       const shownFoulCard = Boolean(shownFoul?.cardShown)
       const shownWhistle = sim.action === 'halftime' || sim.action === 'fulltime'
+      const replaySwitched = live.isReplay !== lastReplayShown
       let frameHud: LiveHudState | undefined
       if ((syncLiveMoments && (scored || penaltyTriggered)) || now - lastHudSync > 180 || shownGoal !== lastGoalShown || shownFoul !== lastFoulShown ||
           shownOffside !== lastOffsideShown || shownFoulCard !== lastFoulCardShown || shownWhistle !== lastWhistleShown ||
-          live.isReplay !== lastReplayShown) {
+          replaySwitched) {
         lastGoalShown = shownGoal
         lastFoulShown = shownFoul
         lastOffsideShown = shownOffside
@@ -1378,8 +1379,11 @@ export function MatchPitch3D({
         flushSync(() => publishFrame(promise))
         return
       }
-      publishFrame()
+      // Ask for the next frame first: a synchronous commit can unmount the scene, which cancels it.
       rafId = window.requestAnimationFrame(animate)
+      // The REPLAY badge and the picture switch in this paint; a batched label would miss it.
+      if (frameHud && replaySwitched) flushSync(() => setHud(frameHud))
+      publishFrame()
     }
     rafId = window.requestAnimationFrame(animate)
 

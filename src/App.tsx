@@ -1811,7 +1811,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       if (!ownerStillCurrent()) return
       // The gate protects an attempt and a submission. A replay has neither and asks the server nothing.
       const asksServer = isRankedDaily(cfg)
-      // The answer can take seconds: the loading screen shows at the tap, and its minimum time runs
+      // The answer can take seconds: the loading screen shows before it, and its minimum time runs
       // while the server answers.
       void nativeImpact(ImpactStyle.Light)
       setDrawLoading({ league: cfg.league, mode: cfg.mode, waiting: asksServer })
@@ -1820,17 +1820,15 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         const clientGate = await checkDailyClientCurrent()
         if (!ownerStillCurrent()) return
         if (clientGate.status === 'stale') {
+          // The update of the app may download for minutes, and the Home stays usable meanwhile.
           // alert() stops the painting, so the loading screen gets a moment to leave the page first.
-          const leaveLoading = async () => {
-            setDrawLoading(null)
-            await delay(50)
-            return ownerStillCurrent()
-          }
+          setDrawLoading(null)
+          await delay(50)
+          if (!ownerStillCurrent()) return
           if (isNativeApp()) {
             const updateApplied = await applyLatestOtaUpdateNow()
             if (!ownerStillCurrent()) return
             if (!updateApplied) {
-              if (!(await leaveLoading())) return
               await showNotice({ surface: 'daily_update', text: L(
                 'Este Desafio do Dia exige a versão mais recente do app. Atualize o aplicativo e tente novamente.',
                 'This Daily Challenge requires the latest app version. Update the app and try again.',
@@ -1840,7 +1838,6 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           } else {
             // The reload waits for the player to close the notice: the sheet, unlike alert(), does
             // not stop the code while it is open.
-            if (!(await leaveLoading())) return
             await showNotice({ surface: 'daily_update', text: L(
               'O jogo foi atualizado. A página será recarregada para iniciar o Desafio do Dia na versão mais recente.',
               'The game has been updated. The page will reload before starting the Daily Challenge on the latest version.',

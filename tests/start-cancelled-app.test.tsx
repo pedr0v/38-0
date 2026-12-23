@@ -1127,6 +1127,7 @@ it('shows the loading screen at the tap, before the server answers, and opens on
 
   await answer({ status: 'current' })
   await startHeld(1)
+  await waitFor(() => expect(loadingScreen()?.textContent).toContain('your sheet is ready!'))
   await endMinimumWait(1)
   expect(await openedGame()).toContain('Daily FC')
   expect(loadingScreen()).toBeNull()
@@ -1167,9 +1168,7 @@ it.each([
 
   await answer(STALE)
   if (isNative) {
-    // The app downloads its update first, with the loading screen still up.
-    expect(gate.update).toHaveBeenCalledTimes(1)
-    expect(loadingScreen()).toBeTruthy()
+    await waitFor(() => expect(gate.update).toHaveBeenCalledTimes(1))
     await act(async () => { updated(false) })
   }
   // The app shell tells it in its sheet, the site in the browser's alert().
@@ -1182,4 +1181,71 @@ it.each([
   if (!isNative) await waitFor(() => expect(gate.reload).toHaveBeenCalledWith('2026-12-22.1'))
   expect(await attemptsUsed()).toBe(0)
   expect(startEvents()).toEqual([])
+}, 20_000)
+
+it('leaves the Home usable while the app downloads its update, and shows no notice after the person moved on', async () => {
+  native.enabled = true
+  await savedSeason('league')
+  const alerts = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  let updated: (applied: boolean) => void = () => {}
+  const loadingAtDownload: boolean[] = []
+  gate.update.mockImplementationOnce(() => new Promise((resolve) => {
+    loadingAtDownload.push(loadingScreen() !== null)
+    updated = resolve
+  }))
+  const answer = await tapUnansweredDaily()
+  expect(loadingScreen()).toBeTruthy()
+
+  await answer(STALE)
+  await waitFor(() => expect(loadingAtDownload).toEqual([false]))
+  expect(loadingScreen()).toBeNull()
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+
+  await act(async () => {
+    updated(false)
+    await new Promise((done) => setTimeout(done, 100))
+  })
+  expect(alerts).not.toHaveBeenCalled()
+  expect(screen.queryByRole('dialog', { name: /requires the latest app version/i })).toBeNull()
+  expect(location.pathname).toBe('/play')
+  expect(await attemptsUsed()).toBe(0)
+  expect(startEvents()).toEqual([])
+}, 20_000)
+
+it.each([
+  ['the extra ranked Daily', extraDaily],
+  ['an ordinary game', async () => ordinary],
+])('asks before the loading screen of %s, and a no neither shows it nor asks the server', async (_what, configure) => {
+  await openRankedDaily()
+  await browserBack()
+  expect(gate.check).toHaveBeenCalledTimes(1)
+  let answer: (yes: boolean) => void = () => {}
+  const { setConfirmHost } = await import('../src/confirm')
+  const asked = vi.fn(() => new Promise<boolean>((resolve) => { answer = resolve }))
+  const removeHost = setConfirmHost(asked)
+  let shown = 0
+  const observer = new MutationObserver(() => { if (loadingScreen()) shown += 1 })
+  observer.observe(document.body, { childList: true, subtree: true })
+  try {
+    configs.home = await configure()
+    await press('start from the Home')
+    await waitFor(() => expect(asked).toHaveBeenCalledTimes(1))
+    expect(loadingScreen()).toBeNull()
+    await act(async () => {
+      answer(false)
+      await new Promise((done) => setTimeout(done, 0))
+      await vi.dynamicImportSettled()
+    })
+  } finally {
+    observer.disconnect()
+    removeHost()
+  }
+
+  expect(shown).toBe(0)
+  // Only the start of the Daily itself reached the server and the loading screen.
+  expect(gate.check).toHaveBeenCalledTimes(1)
+  expect(minimumWaits).toHaveLength(1)
+  expect(starts.settled).toBe(1)
+  expect(await savedDraftTeam()).toBe('Daily FC')
 }, 20_000)

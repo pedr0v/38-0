@@ -38,6 +38,7 @@ export function confirmGameStart(
   const daily = rankedDailyRunsInProgress(scope)
   if (!countsForRecords(next)) return confirmPracticeStart(daily, scope)
   if (!daily.draft && !daily.season) return true
+  const both = !!daily.draft && !!daily.season
   const lost: string[] = []
   if (daily.draft) {
     const challenge = campaignName(daily.draft)
@@ -55,7 +56,7 @@ export function confirmGameStart(
       `La temporada de ${challenge} se borra cuando termines el nuevo draft y no se puede retomar.`,
     ))
   }
-  lost.push(daily.draft && daily.season
+  lost.push(both
     ? L(
         'As tentativas dos dois Desafios já foram usadas e não voltam.',
         'The attempts of both Challenges are already used and do not come back.',
@@ -67,14 +68,22 @@ export function confirmGameStart(
         'El intento del Desafío ya se usó y no se recupera.',
       ))
   return askConfirm({
-    title: L(
-      'Começar outro jogo e perder o Desafio do Dia em andamento?',
-      'Start another game and lose the Daily Challenge in progress?',
-      '¿Empezar otra partida y perder el Desafío del Día en curso?',
-    ),
+    title: both
+      ? L(
+          'Começar outro jogo e perder os dois Desafios do Dia em andamento?',
+          'Start another game and lose both Daily Challenges in progress?',
+          '¿Empezar otra partida y perder los dos Desafíos del Día en curso?',
+        )
+      : L(
+          'Começar outro jogo e perder o Desafio do Dia em andamento?',
+          'Start another game and lose the Daily Challenge in progress?',
+          '¿Empezar otra partida y perder el Desafío del Día en curso?',
+        ),
     text: lost.join(' '),
     confirmLabel: L('Apagar e começar', 'Erase and start', 'Borrar y empezar'),
-    cancelLabel: L('Manter o Desafio', 'Keep the Challenge', 'Mantener el Desafío'),
+    cancelLabel: both
+      ? L('Manter os dois Desafios', 'Keep both Challenges', 'Mantener los dos Desafíos')
+      : L('Manter o Desafio', 'Keep the Challenge', 'Mantener el Desafío'),
     danger: true,
     surface: 'daily_in_progress',
   })

@@ -742,6 +742,55 @@ describe('the question before a practice run takes the place of a campaign', () 
     }
   })
 
+  it('names both ranked Dailies in the question and in its keep button only when a draft and a season are pending', async () => {
+    const asked: ConfirmRequest[] = []
+    const release = setConfirmHost(async (request) => { asked.push(request); return false })
+    const said = async (next: GameConfig, lang: 'pt' | 'en' | 'es') => {
+      setLang(lang)
+      expect(await confirmGameStart(next, 'u-patron')).toBe(false)
+      const { title, confirmLabel, cancelLabel } = asked.at(-1)!
+      return [title, confirmLabel, cancelLabel]
+    }
+    const texts = {
+      pt: {
+        one: ['Começar outro jogo e perder o Desafio do Dia em andamento?', 'Apagar e começar', 'Manter o Desafio'],
+        both: ['Começar outro jogo e perder os dois Desafios do Dia em andamento?', 'Apagar e começar', 'Manter os dois Desafios'],
+        practice: ['Começar o treino e apagar a campanha em andamento?', 'Apagar e treinar', 'Manter a campanha'],
+      },
+      en: {
+        one: ['Start another game and lose the Daily Challenge in progress?', 'Erase and start', 'Keep the Challenge'],
+        both: ['Start another game and lose both Daily Challenges in progress?', 'Erase and start', 'Keep both Challenges'],
+        practice: ['Start the practice run and erase the campaign in progress?', 'Erase and practice', 'Keep the campaign'],
+      },
+      es: {
+        one: ['¿Empezar otra partida y perder el Desafío del Día en curso?', 'Borrar y empezar', 'Mantener el Desafío'],
+        both: ['¿Empezar otra partida y perder los dos Desafíos del Día en curso?', 'Borrar y empezar', 'Mantener los dos Desafíos'],
+        practice: ['¿Empezar la práctica y borrar la campaña en curso?', 'Borrar y practicar', 'Mantener la campaña'],
+      },
+    }
+    const expectAll = async (ordinary: 'one' | 'both') => {
+      for (const lang of ['pt', 'en', 'es'] as const) {
+        expect(await said(counting('Outro FC'), lang)).toEqual(texts[lang][ordinary])
+        expect(await said(practice(), lang)).toEqual(texts[lang].practice)
+      }
+      setLang('pt')
+    }
+    try {
+      await keepDailyDraft('Desafio FC')
+      await expectAll('one')
+      // An ordinary season beside the draft is not a second Challenge.
+      keepSave(counting('Real FC'))
+      await expectAll('one')
+      keepDailySave('Liga FC', 'league')
+      await expectAll('both')
+      clearDraftSnapshot('u-patron')
+      await expectAll('one')
+    } finally {
+      release()
+      setLang('pt')
+    }
+  })
+
   it('asks before an ordinary game for the season of a ranked Daily only while it is played, and never before a Career game', () => {
     const asked = vi.fn(async () => false)
     const release = setConfirmHost(asked)

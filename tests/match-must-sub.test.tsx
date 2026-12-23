@@ -7,7 +7,7 @@
 // substitution (the match played on with him), and moving him into another slot left the forced
 // substitution pointing at a healthy player, who then went off instead.
 import './dom-setup'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -60,9 +60,10 @@ import { autoPickLineup, lineupToXI, type RosterPlayer } from '../src/engine/ros
 import { createSeason, type SeasonState } from '../src/engine/season'
 import { MODE_CONFIG } from '../src/engine/sim'
 import { squadToTeam, xiEntries } from '../src/engine/team'
-import { setLang } from '../src/i18n'
+import { LANGS, setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
 import { Season } from '../src/screens/Season'
+import { noticeDisplayText } from '../src/storedNames'
 import { buildUser, fieldFor, POOLS } from './harness'
 
 const F433 = FORMATIONS.find((formation) => formation.id === '4-3-3')!
@@ -150,7 +151,7 @@ function stoppedByForcedSub(slot: number, kind: 'injury' | 'arrest' = 'injury', 
   } else {
     untilForcedSub(kind === 'injury' ? 'Lesão em campo' : 'PRESO em campo')
   }
-  return { roster, lineup, name: (s: number) => roster[lineup[s]!].name, outName: roster[out].name }
+  return { roster, lineup, name: (s: number) => roster[lineup[s]!].name, outName: roster[out].name, season: () => current }
 }
 
 // One render per tick of the clock, as in a browser, until the match stops for a forced substitution.
@@ -308,5 +309,27 @@ describe('the substitute dialog of a forced substitution', () => {
     fireEvent.click(rows()[PD])
     expect(dialogNote()).toBe('Sem substituições restantes — só dá pra remanejar quem já está em campo.')
     expect(onPitchChoices().length).toBe(9)
+  })
+})
+
+describe('the arrest of the keeper', () => {
+  it('signs Marcelo Lomba at full time, with a notice that follows the language', () => {
+    const stored = LANGS.map((lang) => {
+      const { season } = stoppedByForcedSub(GOL, 'arrest')
+      fireEvent.click(button(/Tocar com um a menos/))
+      fireEvent.click(playOn())
+      const skip = button(/Pular pro fim/)
+      setLang(lang)
+      fireEvent.click(skip)
+      for (let i = 0; i < 10 && !season().history.length; i++) act(() => { vi.advanceTimersByTime(240) })
+      cleanup()
+      setLang('pt')
+      return season().history[0].incidents!.find((notice) => notice.icon === '🧤')!.text
+    })
+    expect(stored[LANGS.indexOf('pt')]).toMatch(/^Marcelo Lomba chega/)
+    for (const [index, lang] of LANGS.entries()) {
+      setLang(lang)
+      expect(stored.map(noticeDisplayText)).toEqual(LANGS.map(() => stored[index]))
+    }
   })
 })

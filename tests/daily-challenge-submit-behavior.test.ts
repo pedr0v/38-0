@@ -374,6 +374,8 @@ const COMPATIBLE = '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc
 const COMPATIBLE_256BA2F = '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9'
 // The build of main at 9841dea, which plays the Daily as this bundle does.
 const COMPATIBLE_9841DEA = '913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9'
+// The build of main at 1950d16, which plays the Daily as this bundle does too.
+const COMPATIBLE_1950D16 = '095bcaa1626b49973558e94375ba593c78c9fb1c528ccc57c49e64fb8928615b'
 const ETAG_NOW = 'e'.repeat(64)
 const ETAG_BEFORE = 'f'.repeat(64)
 
@@ -492,7 +494,7 @@ describe.skipIf(!denoAvailable)('daily-challenge-submit: the engine fingerprint 
 
   it('replays a run of a compatible build, whatever the history says of its fingerprint', () => {
     expect(COMPATIBLE).not.toBe(ENGINE_FINGERPRINT)
-    expect([COMPATIBLE, COMPATIBLE_256BA2F, COMPATIBLE_9841DEA, INVENTED, ENGINE_FINGERPRINT, undefined].map(dailyCompatibleFingerprint)).toEqual([true, true, true, false, false, false])
+    expect([COMPATIBLE, COMPATIBLE_256BA2F, COMPATIBLE_9841DEA, COMPATIBLE_1950D16, INVENTED, ENGINE_FINGERPRINT, undefined].map(dailyCompatibleFingerprint)).toEqual([true, true, true, true, false, false, false])
     // Replaced a minute ago (another fingerprint would skip the replay), never on record, no history.
     const cases: [Row[], Partial<Scenario>][] = [
       [[{ fingerprint: COMPATIBLE, replaced_at: before(MINUTE_MS) }], {}],

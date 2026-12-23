@@ -6,9 +6,9 @@ import { simulatePenaltyIncidents } from '../src/engine/penalties'
 import { mulberry32 } from '../src/engine/rng'
 import { autoPickLineup, generateMatchIncidents, type RosterPlayer } from '../src/engine/roster'
 import { squadToTeam, xiEntries } from '../src/engine/team'
-import { getLang, LANGS, setLang, type Lang } from '../src/i18n'
+import { getLang, LANGS, NATION_NAMES, setLang, teamLabelLocalized, type Lang } from '../src/i18n'
 import { noticeDisplayText, teamDisplayName } from '../src/storedNames'
-import { POOLS } from './harness'
+import { playLeaguePhaseRound, POOLS, startSeason } from './harness'
 
 const original = getLang()
 afterEach(() => setLang(original))
@@ -38,6 +38,36 @@ describe('stored team names', () => {
     )
     expect(pt).not.toEqual(en)
     expect(es).not.toEqual(en)
+  })
+
+  it.each(NATIONAL_POOLS)('every nation of %s has a name in Portuguese and Spanish', (pool) => {
+    const nations = new Set(POOLS[pool]().map((squad) => squad.club))
+    expect([...nations].filter((nation) => !Object.hasOwn(NATION_NAMES, nation))).toEqual([])
+  })
+
+  it('no two nations share a name, in one language or across them', () => {
+    const owners = new Map<string, Set<string>>()
+    for (const nation of Object.keys(NATION_NAMES)) {
+      for (const name of Object.values(teamLabelLocalized(nation, 2026))) owners.set(name, (owners.get(name) ?? new Set()).add(nation))
+    }
+    expect([...owners].filter(([, nations]) => nations.size > 1).map(([name, nations]) => [name, ...nations])).toEqual([])
+  })
+
+  it('translates the nations a save kept in English because they had no translation', () => {
+    const saved = [
+      'Czech Republic 1996', 'FR Yugoslavia 2000', 'Georgia 2024', 'Greece 2004', 'Russia 2008', 'Slovakia 2016',
+      'Slovenia 2024', 'Bolivia 1963', 'Honduras 2001', 'Venezuela 2011',
+    ]
+    const [pt, en, es] = LANGS.map((lang) => inLang(lang, () => saved.map((name) => teamDisplayName({ name, isUser: false }))))
+    expect(pt).toEqual([
+      'República Tcheca 1996', 'RF Iugoslávia 2000', 'Geórgia 2024', 'Grécia 2004', 'Rússia 2008', 'Eslováquia 2016',
+      'Eslovênia 2024', 'Bolívia 1963', 'Honduras 2001', 'Venezuela 2011',
+    ])
+    expect(en).toEqual(saved)
+    expect(es).toEqual([
+      'República Checa 1996', 'RF Yugoslavia 2000', 'Georgia 2024', 'Grecia 2004', 'Rusia 2008', 'Eslovaquia 2016',
+      'Eslovenia 2024', 'Bolivia 1963', 'Honduras 2001', 'Venezuela 2011',
+    ])
   })
 
   it('keeps every club as it is', () => {
@@ -116,6 +146,16 @@ describe('stored match notices', () => {
     expect(shown[LANGS.indexOf('pt')]).toMatch(/^INACREDITÁVEL: a polícia/)
     expect(shown[LANGS.indexOf('en')]).toMatch(/^UNBELIEVABLE: the police/)
     expect(shown[LANGS.indexOf('es')]).toMatch(/^INCREÍBLE: la policía/)
+  })
+
+  it('the arrest of Bruno in a match without a manager, and the keeper who comes on, follow the language', () => {
+    const [pt] = expectToFollow(() => {
+      const { s, rng } = startSeason('roundRobin', 'brasileirao', POOLS.brasileirao(), 1, 0)!
+      s.xiByTeam[s.userIndex].find((player) => player.pos === 'GOL')!.name = 'Bruno'
+      while (s.phase === 'league' && !s.brunoArrested) playLeaguePhaseRound(s, rng)
+      return s.history.at(-1)!.incidents!.filter((notice) => ['🚔', '🧤'].includes(notice.icon)).map((notice) => notice.text)
+    }, noticeDisplayText)
+    expect(pt).toEqual([expect.stringMatching(/^INACREDITÁVEL: a polícia/), expect.stringMatching(/^Entra Marcelo Lomba no gol/)])
   })
 
   it('shows a text it does not know as it was stored', () => {

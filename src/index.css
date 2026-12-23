@@ -5627,7 +5627,8 @@ table.standings {
   margin-bottom: 20px;
 }
 .trophy-marquee.is-perfect { background: var(--yellow); color: #221c13; }
-.marquee-label {
+.marquee-label,
+.marquee-goal {
   font-family: 'Courier Prime', monospace;
   text-transform: uppercase;
   font-size: 12px;
@@ -5635,6 +5636,7 @@ table.standings {
   color: var(--ink-soft);
 }
 .trophy-marquee.is-perfect .marquee-label,
+.trophy-marquee.is-perfect .marquee-goal,
 .trophy-marquee.is-perfect .marquee-note { color: #221c13; }
 .marquee-score {
   font-family: 'Anton', sans-serif;
@@ -5658,18 +5660,8 @@ table.standings {
   background: repeating-linear-gradient(90deg, var(--green) 0 12px, var(--green-dark) 12px 24px);
 }
 .marquee-goal {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding-right: 8px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  color: var(--ink);
-  mix-blend-mode: difference;
-  filter: invert(1);
+  margin-bottom: 4px;
+  text-align: right;
 }
 .marquee-note {
   margin-top: 12px;

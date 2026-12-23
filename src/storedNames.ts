@@ -1,23 +1,12 @@
 import type { TeamInfo } from './engine/team'
-import { L, teamLabel, teamLabelLocalized } from './i18n'
+import { L, NATION_NAMES, teamLabel, teamLabelLocalized } from './i18n'
 
 // The engine stores the name of an opponent and the notices of a match in the language the match
 // was played in, and saves keep them. The screens read the stored text in any of the three
 // languages and write it again in the current one.
 
-// The nations of NATION_NAMES (src/i18n.ts, an input of the engine fingerprint, does not export it).
-const NATIONS = [
-  'Algeria', 'Argentina', 'Australia', 'Austria', 'Belgium', 'Bosnia and Herzegovina', 'Brazil', 'Bulgaria',
-  'Cameroon', 'Canada', 'Cape Verde', 'Chile', 'Colombia', 'Costa Rica', 'Croatia', 'Curacao', 'Czechia',
-  'Czechoslovakia', 'DR Congo', 'Denmark', 'Ecuador', 'Egypt', 'England', 'France', 'Germany', 'Ghana', 'Haiti',
-  'Hungary', 'Iceland', 'Iran', 'Iraq', 'Italy', 'Ivory Coast', 'Japan', 'Jordan', 'Mexico', 'Morocco',
-  'Netherlands', 'New Zealand', 'Nigeria', 'North Korea', 'Northern Ireland', 'Norway', 'Panama', 'Paraguay',
-  'Peru', 'Poland', 'Portugal', 'Qatar', 'Republic of Ireland', 'Romania', 'Saudi Arabia', 'Scotland', 'Senegal',
-  'South Africa', 'South Korea', 'Soviet Union', 'Spain', 'Sweden', 'Switzerland', 'Tunisia', 'Turkey', 'Ukraine',
-  'United States', 'Uruguay', 'Uzbekistan', 'Wales', 'West Germany', 'Yugoslavia',
-]
 const NATION_BY_NAME = new Map(
-  NATIONS.flatMap((nation) => Object.values(teamLabelLocalized(nation, 2026)).map((name) => [name, nation] as const)),
+  Object.keys(NATION_NAMES).flatMap((nation) => Object.values(teamLabelLocalized(nation, 2026)).map((name) => [name, nation] as const)),
 )
 
 /** The name of a team in the current language: a nation is translated, a club and the player's own team are not. */

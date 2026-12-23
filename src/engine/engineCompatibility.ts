@@ -68,6 +68,9 @@ export const MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
   // The build of main at 9841dea. After it only the displayed name of the Champions league phase
   // changes (src/engine/season.ts), which no room reads: that client plays every room as before.
   '913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9',
+  // The build of main at 1950d16. After it only the displayed names of ten national teams change
+  // (src/i18n.ts), which no draw, rating or simulation step reads: that client plays every room as before.
+  '095bcaa1626b49973558e94375ba593c78c9fb1c528ccc57c49e64fb8928615b',
 ] as const
 
 export function multiplayerRolloutFingerprintCompatible(fingerprint: unknown): fingerprint is string {

@@ -2948,6 +2948,10 @@ var NATION_NAMES = {
 		pt: "Bélgica",
 		es: "Bélgica"
 	},
+	Bolivia: {
+		pt: "Bolívia",
+		es: "Bolivia"
+	},
 	"Bosnia and Herzegovina": {
 		pt: "Bósnia e Herzegovina",
 		es: "Bosnia y Herzegovina"
@@ -2992,6 +2996,10 @@ var NATION_NAMES = {
 		pt: "Curaçao",
 		es: "Curazao"
 	},
+	"Czech Republic": {
+		pt: "República Tcheca",
+		es: "República Checa"
+	},
 	Czechia: {
 		pt: "Tchéquia",
 		es: "Chequia"
@@ -3020,9 +3028,17 @@ var NATION_NAMES = {
 		pt: "Inglaterra",
 		es: "Inglaterra"
 	},
+	"FR Yugoslavia": {
+		pt: "RF Iugoslávia",
+		es: "RF Yugoslavia"
+	},
 	France: {
 		pt: "França",
 		es: "Francia"
+	},
+	Georgia: {
+		pt: "Geórgia",
+		es: "Georgia"
 	},
 	Germany: {
 		pt: "Alemanha",
@@ -3032,9 +3048,17 @@ var NATION_NAMES = {
 		pt: "Gana",
 		es: "Ghana"
 	},
+	Greece: {
+		pt: "Grécia",
+		es: "Grecia"
+	},
 	Haiti: {
 		pt: "Haiti",
 		es: "Haití"
+	},
+	Honduras: {
+		pt: "Honduras",
+		es: "Honduras"
 	},
 	Hungary: {
 		pt: "Hungria",
@@ -3132,6 +3156,10 @@ var NATION_NAMES = {
 		pt: "Romênia",
 		es: "Rumanía"
 	},
+	Russia: {
+		pt: "Rússia",
+		es: "Rusia"
+	},
 	"Saudi Arabia": {
 		pt: "Arábia Saudita",
 		es: "Arabia Saudita"
@@ -3143,6 +3171,14 @@ var NATION_NAMES = {
 	Senegal: {
 		pt: "Senegal",
 		es: "Senegal"
+	},
+	Slovakia: {
+		pt: "Eslováquia",
+		es: "Eslovaquia"
+	},
+	Slovenia: {
+		pt: "Eslovênia",
+		es: "Eslovenia"
 	},
 	"South Africa": {
 		pt: "África do Sul",
@@ -3191,6 +3227,10 @@ var NATION_NAMES = {
 	Uzbekistan: {
 		pt: "Uzbequistão",
 		es: "Uzbekistán"
+	},
+	Venezuela: {
+		pt: "Venezuela",
+		es: "Venezuela"
 	},
 	Wales: {
 		pt: "País de Gales",
@@ -14321,7 +14361,7 @@ function verifyCampaign(row, trace, options, pools, rules) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "095bcaa1626b49973558e94375ba593c78c9fb1c528ccc57c49e64fb8928615b";
+var ENGINE_FINGERPRINT = "300ace44011153a592a226857fb05fa4dfab1e713b5bd835dc91473a5843e68e";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -14346,7 +14386,8 @@ var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
 	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077",
 	"6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd",
 	"841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9",
-	"913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9"
+	"913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9",
+	"095bcaa1626b49973558e94375ba593c78c9fb1c528ccc57c49e64fb8928615b"
 ];
 function multiplayerRolloutFingerprintCompatible(fingerprint) {
 	return typeof fingerprint === "string" && MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS.some((candidate) => candidate === fingerprint);

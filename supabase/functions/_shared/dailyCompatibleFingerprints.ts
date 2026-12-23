@@ -21,6 +21,9 @@ const DAILY_COMPATIBLE_ENGINE_FINGERPRINTS: readonly string[] = [
   // The build of main at 9841dea. After it the engine changed only the displayed name of the Champions
   // league phase: the draft, the trace and the campaign are this bundle's.
   '913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9',
+  // The build of main at 1950d16. After it the engine changed only the displayed names of ten national
+  // teams: the draft, the trace and the campaign are this bundle's.
+  '095bcaa1626b49973558e94375ba593c78c9fb1c528ccc57c49e64fb8928615b',
 ]
 
 export function dailyCompatibleFingerprint(fingerprint: unknown): fingerprint is string {

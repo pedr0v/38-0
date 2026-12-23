@@ -429,10 +429,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let removeStateListener: (() => void) | null = null
     const foreground = nativeForegroundSync(async () => {
       try {
-        await syncNativePurchases(userId)
-        if (active) await loadProfile(userId)
+        const synced = await syncNativePurchases(userId)
+        if (!synced.ok) console.warn('[auth] native foreground purchase sync failed:', synced.error)
+        if (!active) return false
+        const profileBefore = appliedProfileRequestRef.current
+        await loadProfile(userId)
+        return synced.ok && appliedProfileRequestRef.current !== profileBefore
       } catch (e) {
         console.warn('[auth] native foreground purchase sync failed:', e)
+        return false
       }
     }, () => nativeStoreBusy() || takeSubscriptionScreenReturn())
     void CapacitorApp.addListener('appStateChange', (state) => {

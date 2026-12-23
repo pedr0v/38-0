@@ -278,6 +278,49 @@ it.each([
   }))
 })
 
+// The line-up the manager reads in the pause panel: one name per slot, none in the slot of a player sent off.
+const shownLineup = (view: { container: HTMLElement }) => [...view.container.querySelectorAll('.pause-panel .slot-row .slot-name')]
+  .map((name) => name.classList.contains('empty') ? undefined : name.textContent)
+const lastPitch = () => club.viewer.mock.lastCall![0] as Parameters<typeof import('../src/components/MatchPitchViewer')['MatchPitchViewer']>[0]
+
+it('names the players of the current line-up and formation in a manager club match', async () => {
+  const view = start({ mode: 'season' })
+  await choosePitch()
+  const drafted = view.clubXI.map((player) => player.name)
+  fireEvent.click(screen.getByRole('button', { name: /Take a break/ }))
+  expect(shownLineup(view)).toEqual(drafted)
+
+  fireEvent.click(screen.getByRole('button', { name: '4-4-2' }))
+  const reshaped = shownLineup(view)
+  expect(reshaped).not.toEqual(drafted)
+  expect(lastPitch()).toMatchObject({ formationId: '4-4-2', userPlayerNames: reshaped })
+
+  const slot = 9
+  fireEvent.click(view.container.querySelectorAll('.pause-panel .slot-row')[slot])
+  const substitute = [...document.querySelectorAll('.choice-list .slot-btn')].find((row) => !row.querySelector('.already-on'))!
+  const substituteName = substitute.querySelector('.slot-name')!.textContent!
+  expect(drafted).not.toContain(substituteName)
+  fireEvent.click(substitute)
+  const substituted = reshaped.map((name, index) => index === slot ? substituteName : name)
+  expect(shownLineup(view)).toEqual(substituted)
+  expect(lastPitch().userPlayerNames).toEqual(substituted)
+})
+
+it('leaves the slot of a player sent off without a name and the others in place', async () => {
+  const slot = 6
+  const probe = start({ mode: 'season' })
+  act(() => probe.unmount())
+  flags.sentOffIdx = probe.lineup[slot]!
+  const view = start({ mode: 'season' })
+  await choosePitch()
+  await waitFor(() => expect(lastPitch().nextFoul?.ready).toBe(true), { timeout: 5000 })
+  act(() => lastPitch().onFoul?.(lastPitch().nextFoul!))
+  await waitFor(() => expect(shownLineup(view)).toHaveLength(11), { timeout: 5000 })
+  const names = view.clubXI.map((player, index) => index === slot ? undefined : player.name)
+  expect(shownLineup(view)).toEqual(names)
+  expect(lastPitch().userPlayerNames).toEqual(names)
+})
+
 it('keeps the viewer absent when its independent flag is off', async () => {
   flags.enabled = false
   start()

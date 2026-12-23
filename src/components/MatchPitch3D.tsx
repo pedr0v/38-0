@@ -27,6 +27,8 @@ import './MatchPitch3D.css'
 
 type CameraMode = 'tv' | 'tactical' | 'goal'
 
+type PlayerNames = readonly (string | undefined)[]
+
 interface Props {
   nextGoal: Sim3DGoal | null
   nextFoul?: Sim3DFoul | null
@@ -50,7 +52,8 @@ interface Props {
   seed?: number
   formationId?: string
   style?: PlayStyle
-  userPlayerNames?: readonly string[]
+  // By slot of the formation; an empty slot (a man down after a red card, an injury or an arrest) has no name.
+  userPlayerNames?: PlayerNames
   isReplay?: boolean
   syncLiveMoments?: boolean
   isBroadcastOverlayPending?: () => boolean
@@ -625,15 +628,17 @@ interface LiveHudState {
   action: Sim3DAction
   possession: 'left' | 'right'
   carrierSlotIndex: number
+  replayPlayerNames?: PlayerNames
   activeGoal: { side: 'left' | 'right'; scorer: string; minute: number; isFreeKick?: boolean } | null
   activeFoul: { side: 'left' | 'right'; playerName: string; card: 'yellow' | 'red' | 'none'; minute: number; cardShown: boolean; isPenalty?: boolean } | null
   activeOffside: { side: 'left' | 'right'; slotIndex: number } | null
   addedTime: string | null
 }
 
-function recordReplayFrame(sim: Sim3DState, time: number) {
+function recordReplayFrame(sim: Sim3DState, time: number, userPlayerNames?: PlayerNames) {
   return {
     time,
+    userPlayerNames,
     ball: { ...sim.ball },
     players: sim.players.map((player) => ({ ...player })),
     action: sim.action,
@@ -672,12 +677,12 @@ export function MatchPitch3D({
 
   const cameraModeRef = useRef<CameraMode>(cameraMode)
   const hudOpenRef = useRef<boolean>(hudOpen)
-  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style })
+  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames })
   useEffect(() => { cameraModeRef.current = cameraMode }, [cameraMode])
   useEffect(() => { hudOpenRef.current = hudOpen }, [hudOpen])
   useLayoutEffect(() => {
-    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style }
-  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style])
+    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames }
+  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames])
 
   const kitState = JSON.stringify(kits ?? null)
   const kitsRef = useRef({ kits, key: kitState })
@@ -686,7 +691,7 @@ export function MatchPitch3D({
   const userSide = home ? 'left' : 'right'
   const teamPlayerLabel = (side: 'left' | 'right', slotIndex: number) =>
     side === userSide
-      ? (userPlayerNames?.[slotIndex] ?? `${home ? leftName : rightName} #${slotIndex + 1}`)
+      ? ((hud.replayPlayerNames ?? userPlayerNames)?.[slotIndex] ?? `${home ? leftName : rightName} #${slotIndex + 1}`)
       : `${side === 'left' ? leftName : rightName} #${slotIndex + 1}`
   const hudSide = hud.activeGoal?.side ?? hud.activeOffside?.side ?? (hud.activeFoul?.playerName
     ? (hud.activeFoul.isPenalty ? (hud.activeFoul.side === 'left' ? 'right' : 'left') : hud.activeFoul.side)
@@ -785,6 +790,7 @@ export function MatchPitch3D({
     let lastOffsideShown: Sim3DState['activeOffside'] = null
     let lastFoulCardShown = false
     let lastWhistleShown = false
+    let lastReplayShown = false
     let lastAddedTime: string | null = null
     onReplayAvailable(null)
 
@@ -1072,7 +1078,8 @@ export function MatchPitch3D({
         physicsAccum = 0
         recording = []
       }
-      let sim: Omit<ReturnType<typeof recordReplayFrame>, 'time'> = liveSim
+      let sim: Omit<ReturnType<typeof recordReplayFrame>, 'time' | 'userPlayerNames'> = liveSim
+      let replayPlayerNames: PlayerNames | undefined
       let scored: Sim3DGoal | undefined
       let foulTriggered: Sim3DFoul | undefined
       let penaltyTriggered: Sim3DPenalty | undefined
@@ -1086,6 +1093,7 @@ export function MatchPitch3D({
         const playhead = replay[0].time + (now - replayStart) * 0.75
         while (replayIndex + 1 < replay.length && replay[replayIndex + 1].time <= playhead) replayIndex += 1
         sim = replay[replayIndex]
+        replayPlayerNames = replay[replayIndex].userPlayerNames
         if (playhead > replay[replay.length - 1].time + 650) onReplayEnd()
       } else {
         replayStart = null
@@ -1134,7 +1142,7 @@ export function MatchPitch3D({
           }
           if (live.nextGoal?.ready && (scored || liveSim.action !== 'goal')) {
             if (scored || now - (recording.at(-1)?.time ?? -Infinity) >= 30) {
-              recording.push(recordReplayFrame(liveSim, now))
+              recording.push(recordReplayFrame(liveSim, now, live.userPlayerNames))
               while (recording.length > 1 && now - recording[0].time > 1600) recording.shift()
             }
           } else {
@@ -1280,14 +1288,17 @@ export function MatchPitch3D({
       const shownOffside = sim.action === 'offside' ? sim.activeOffside : null
       const shownFoulCard = Boolean(shownFoul?.cardShown)
       const shownWhistle = sim.action === 'halftime' || sim.action === 'fulltime'
+      const replaySwitched = live.isReplay !== lastReplayShown
       let frameHud: LiveHudState | undefined
       if ((syncLiveMoments && (scored || penaltyTriggered)) || now - lastHudSync > 180 || shownGoal !== lastGoalShown || shownFoul !== lastFoulShown ||
-          shownOffside !== lastOffsideShown || shownFoulCard !== lastFoulCardShown || shownWhistle !== lastWhistleShown) {
+          shownOffside !== lastOffsideShown || shownFoulCard !== lastFoulCardShown || shownWhistle !== lastWhistleShown ||
+          replaySwitched) {
         lastGoalShown = shownGoal
         lastFoulShown = shownFoul
         lastOffsideShown = shownOffside
         lastFoulCardShown = shownFoulCard
         lastWhistleShown = shownWhistle
+        lastReplayShown = live.isReplay
         lastHudSync = now
         const addedTime = periodEnding && !live.isReplay ? periodClock(periodEnding, periodEnding.elapsed) : null
         if (addedTime !== lastAddedTime) {
@@ -1298,6 +1309,7 @@ export function MatchPitch3D({
           action: sim.action,
           possession: sim.possession,
           carrierSlotIndex: carrier.slotIndex,
+          replayPlayerNames,
           activeGoal: shownGoal && {
             side: shownGoal.side,
             scorer: shownGoal.event.scorer,
@@ -1367,8 +1379,11 @@ export function MatchPitch3D({
         flushSync(() => publishFrame(promise))
         return
       }
-      publishFrame()
+      // Ask for the next frame first: a synchronous commit can unmount the scene, which cancels it.
       rafId = window.requestAnimationFrame(animate)
+      // The REPLAY badge and the picture switch in this paint; a batched label would miss it.
+      if (frameHud && replaySwitched) flushSync(() => setHud(frameHud))
+      publishFrame()
     }
     rafId = window.requestAnimationFrame(animate)
 

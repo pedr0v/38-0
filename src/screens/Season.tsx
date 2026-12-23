@@ -2607,13 +2607,15 @@ export function Season({
     const nextPenalty = upcomingPenalty
       ? toSim3DPenalty(upcomingPenalty, upcomingPenaltyIndex, presentation !== null)
       : null
+    // Only a club match of a manager is played by his current line-up.
+    const lineupRoster = seasonWorldCupMatch ? undefined : manager?.roster
     const nextFoul = upcomingFoul
       ? toSim3DFoul(
           upcomingFoul,
           upcomingFoulIndex,
           presentation !== null,
           lineup,
-          seasonWorldCupMatch ? undefined : manager?.roster,
+          lineupRoster,
           watchedXI(season, label),
         )
       : null
@@ -2662,7 +2664,9 @@ export function Season({
           seed={(config.seed ?? 1) + season.history.length * 31 + opponent}
           formationId={(seasonWorldCupMatch ? watchedFormation(season, label) : null)?.id ?? formation.id}
           style={manager?.style ?? config.style}
-          userPlayerNames={watchedXI(season, label).map((entry) => entry.name)}
+          userPlayerNames={lineupRoster
+            ? lineup.map((idx) => idx === null ? undefined : lineupRoster[idx]?.name)
+            : watchedXI(season, label).map((entry) => entry.name)}
         />
       )}</MatchPitchMode>
     ) : null

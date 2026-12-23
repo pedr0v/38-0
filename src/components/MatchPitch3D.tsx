@@ -50,7 +50,8 @@ interface Props {
   seed?: number
   formationId?: string
   style?: PlayStyle
-  userPlayerNames?: readonly string[]
+  // By slot of the formation; an empty slot (a player sent off) has no name.
+  userPlayerNames?: readonly (string | undefined)[]
   isReplay?: boolean
   syncLiveMoments?: boolean
   isBroadcastOverlayPending?: () => boolean

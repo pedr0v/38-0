@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'fs'
 import { resolve } from 'path'
 import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
+import capacitorConfig from '../capacitor.config'
 import { definedRow, preserveNewerNativeEntitlementFields, preserveWebMembershipFields } from '../supabase/functions/_shared/nativeEntitlement'
 import { nativeStoreAccountId, requireRestorableNativeStoreAccount } from '../supabase/functions/_shared/nativeStoreAccount'
 import { timingSafeEqual, webhookSecretAuthorized } from '../supabase/functions/_shared/webhookSecret'
@@ -180,6 +181,20 @@ describe('native app configuration', () => {
     expect(iosPackages).toContain('CapgoCapacitorUpdater')
     expect(appCheck).toContain('function assertNativeUpdaterWired()')
     expect(appCheck).toContain('assertNativeUpdaterWired()')
+  })
+
+  it('gives a slow iPhone enough time to download a whole app update', () => {
+    // The iOS plugin cancels a request responseTimeout + 5 s after it starts, moving or not.
+    const pluginDefaultSeconds = 20
+    const seconds: number = capacitorConfig.plugins?.CapacitorUpdater?.responseTimeout ?? pluginDefaultSeconds
+    const requestLimitSeconds = seconds + 5
+    const bundleMegabits = 9 * 8
+    const slowMegabitsPerSecond = 0.3
+    const pluginStuckDownloadSeconds = 600
+
+    expect(requestLimitSeconds).toBeGreaterThanOrEqual(bundleMegabits / slowMegabitsPerSecond)
+    // The update check and the download each get the limit, one after the other.
+    expect(requestLimitSeconds * 2).toBeLessThan(pluginStuckDownloadSeconds)
   })
 
   it('ships branded native icons and solid light/dark splash resources', async () => {

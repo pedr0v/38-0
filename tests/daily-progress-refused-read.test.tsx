@@ -157,6 +157,19 @@ describe.each([
   })
 })
 
+// With nothing of a visitor the claim returns before it reads the account, so the merge itself meets the refusal.
+it('a sign-in with no visitor progress stores and sends nothing when the browser refuses to read the games played of the account', async () => {
+  localStorage.removeItem(STREAK)
+  localStorage.removeItem(PLAYED)
+  const before = stored()
+  const refused = refuse('getItem', [ofAccount(PLAYED)])
+  expect(() => claimAnonymousDailyProgress(USER)).not.toThrow()
+  await expect(syncTrophyRoom(USER)).rejects.toThrow('denied')
+  refused.mockRestore()
+  expect(stored()).toEqual(before)
+  expect(cloud.pushes).toEqual([])
+})
+
 describe.each([
   { refusal: 'the streak', key: ofAccount(STREAK) },
   { refusal: 'the games played', key: ofAccount(PLAYED) },

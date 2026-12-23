@@ -2677,11 +2677,17 @@ body .app:has(.multiplayer-screen) {
   width: 100%;
   min-width: 0;
 }
+/* The year comes last in a nation's name and tells two squads apart, so the name wraps, never cuts. */
 :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .team-name-copy {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+:is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .team-name-label.is-admin {
+  flex-wrap: wrap;
+}
+:is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .admin-badge {
+  margin-left: 0;
 }
 :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:not(.name),
 :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:not(.name) {
@@ -2726,16 +2732,14 @@ body .app:has(.multiplayer-screen) {
     padding-right: 0;
   }
 }
-/* The column is too narrow here for a nation and its year on one line: the number columns give
-   what they can spare and the name wraps, since the year is what tells two squads apart. */
-@media (max-width: 359.98px) {
+/* On a phone the number columns give what they can spare, so most names keep to one line. */
+@media (max-width: 430px) {
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box {
     padding-right: 8px;
     padding-left: 8px;
   }
-  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .team-name-copy {
-    white-space: normal;
-    overflow-wrap: anywhere;
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings .name {
+    padding-right: 1px;
   }
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:not(.name),
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:not(.name) {
@@ -2750,11 +2754,11 @@ body .app:has(.multiplayer-screen) {
   }
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:nth-child(3),
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:nth-child(3) {
-    width: 24px;
+    width: 22px;
   }
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:last-child,
   :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:last-child {
-    width: 30px;
+    width: 24px;
     padding-right: 0;
   }
 }
@@ -5063,13 +5067,13 @@ table.standings {
   .final-actions .share-primary { font-size: 19px; padding: 13px 14px; }
 }
 
-/* Below 360px a long nation and its year do not fit on one line: they wrap instead of losing the year. */
+/* A long nation wraps where it does not fit on one line, instead of losing its year. */
+.standings td.standings-team {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 @media (max-width: 359.98px) {
-  .standings td.standings-team {
-    max-width: none;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
+  .standings td.standings-team { max-width: none; }
 }
 
 /* ───────────── ad slots (newspaper classifieds) ───────────── */

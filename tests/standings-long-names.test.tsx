@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 // A national squad is told apart by its year ("República Tcheca 2012"), the last thing in its name
-// and so the first an ellipsis eats. On a phone narrower than 360px the name wraps in the group
-// table and in the room table. jsdom has no layout, so these read the cascade at each width; the
-// pixels (every nation in pt, en and es) are measured in the PR.
+// and so the first an ellipsis eats: the name wraps in the group table and in the room table.
+// jsdom has no layout, so these read the cascade at each width; the pixels (every nation in pt, en
+// and es) are measured in the PR.
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { StandingsCard } from '../src/components/StandingsTable'
+import { teamNameLabel } from '../src/components/teamNameLabelNode'
 import { cascade } from './css-cascade'
 import { type CssRule, parseRules } from './css-rules'
 
@@ -28,39 +29,39 @@ function nameStyle(width: number, element: Element) {
   return { maxWidth: value('max-width'), whiteSpace: value('white-space'), wrap: value('overflow-wrap') }
 }
 
-const row = (className: string, content: React.ReactNode) => [{ key: 1, cells: [{ content: 1 }, { content, className }, { content: 0 }] }]
+const row = (className: string, content: React.ReactNode) => [{ key: 1, cells: [{ content: 1 }, { content, className }, ...[3, 1, 0, 0, 2].map((n) => ({ content: n }))] }]
 
 const seasonName = (className = 'name standings-team') => render(<StandingsCard title="A" rows={row(className, 'República Tcheca 2012')} />)
   .container.querySelector('td.name')!
 
-const roomName = () => render(
+const roomTable = () => render(
   <aside className="multiplayer-live-side multiplayer-room-side">
     <StandingsCard
       className="multiplayer-table-box multiplayer-standings-box"
       title="A"
-      rows={row('name', <span className="team-name-label"><span className="team-name-copy">República Tcheca 2012</span></span>)}
+      rows={row('name', teamNameLabel('República Tcheca 2012', false, true))}
     />
   </aside>,
-).container.querySelector('.team-name-copy')!
+).container
 
 describe('long nation names in the standings', () => {
-  it.each([320, 344, 359])('wrap in the group table at %ipx', (width) => {
-    expect(nameStyle(width, seasonName())).toEqual({ maxWidth: 'none', whiteSpace: 'normal', wrap: 'anywhere' })
+  it.each([[320, 'none'], [359, 'none'], [360, '96px'], [390, '96px'], [640, '96px'], [641, '130px'], [1440, '130px']])('wrap in the group table at %ipx', (width, maxWidth) => {
+    expect(nameStyle(width, seasonName())).toEqual({ maxWidth, whiteSpace: 'normal', wrap: 'anywhere' })
   })
 
-  it.each([[360, '96px'], [390, '96px'], [640, '96px'], [641, '130px'], [1440, '130px']])('stay on one line in the group table at %ipx', (width, maxWidth) => {
-    expect(nameStyle(width, seasonName())).toEqual({ maxWidth, whiteSpace: 'nowrap', wrap: null })
+  it.each([[320, '96px'], [390, '96px'], [1440, '130px']])('leave the player rankings, which share the table, on one line at %ipx', (width, maxWidth) => {
+    expect(nameStyle(width, seasonName('name'))).toEqual({ maxWidth, whiteSpace: 'nowrap', wrap: null })
   })
 
-  it('leaves the player rankings, which share the table, on one line', () => {
-    expect(nameStyle(320, seasonName('name'))).toEqual({ maxWidth: '96px', whiteSpace: 'nowrap', wrap: null })
+  it.each([320, 359, 360, 390, 430, 768, 1440])('wrap in the room table at %ipx', (width) => {
+    expect(nameStyle(width, roomTable().querySelector('.team-name-copy')!)).toMatchObject({ whiteSpace: 'normal', wrap: 'anywhere' })
   })
 
-  it.each([320, 344, 359])('wrap in the room table at %ipx', (width) => {
-    expect(nameStyle(width, roomName())).toMatchObject({ whiteSpace: 'normal', wrap: 'anywhere' })
+  it.each([320, 390, 1440])('let the ADMIN badge drop below the name in the room table at %ipx', (width) => {
+    expect(cascade(rulesAt(width), roomTable().querySelector('.team-name-label')!, ['flex-wrap'])?.value).toBe('wrap')
   })
 
-  it.each([360, 390, 1440])('stay on one line in the room table at %ipx', (width) => {
-    expect(nameStyle(width, roomName())).toMatchObject({ whiteSpace: 'nowrap', wrap: null })
+  it.each([[320, '17px'], [390, '17px'], [430, '17px'], [431, '24px'], [1440, '24px']])('give the room name what the number columns can spare at %ipx', (width, column) => {
+    expect(cascade(rulesAt(width), roomTable().querySelector('td:nth-child(4)')!, ['width'])?.value).toBe(column)
   })
 })

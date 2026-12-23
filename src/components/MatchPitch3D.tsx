@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { afterBroadcastFrame } from './afterBroadcastFrame'
 import { CLUB_KIT_PATTERNS } from '../clubKit'
 import { goalkeeperMatchKits, type MatchKit } from '../match3d/kits'
+import type { MatchIncident } from '../engine/roster'
 import type { GoalEvent } from '../engine/season'
 import type { PlayStyle } from '../engine/sim'
 import { L } from '../i18n'
@@ -36,9 +37,11 @@ interface Props {
   nextFoul?: Sim3DFoul | null
   nextPenalty?: Sim3DPenalty | null
   periodEnd?: PeriodEndRequest | null
-  // The goals of the match. A new list means the rest of the match was drawn again after a line-up
-  // or formation change, which always drops a penalty that was not taken yet.
+  // The goals and incidents of the match. A new list of goals means the rest of the match was drawn
+  // again after a line-up or formation change. A penalty on the pitch goes on only when it is still
+  // in one of the two lists.
   events?: readonly GoalEvent[]
+  incidents?: readonly MatchIncident[]
   clock: number
   clockLabel?: string
   onAddedTimeChange?: (minute: number, label: string) => void
@@ -69,6 +72,8 @@ interface Props {
   onGoal?: (goal: Sim3DGoal, presented?: Promise<boolean | void>) => void
   onFoul?: (foul: Sim3DFoul) => void
   onPenalty?: (penalty: Sim3DPenalty, presented?: Promise<boolean | void>) => void
+  // The penalty banner appeared: from here on the player knows about the kick.
+  onPenaltyCalled?: (call: MatchIncident) => void
   onReplayAvailable: (minute: number | null) => void
   onReplayEnd: () => void
 }
@@ -662,9 +667,9 @@ function recordReplayFrame(sim: Sim3DState, time: number, userPlayerNames?: Play
 }
 
 export function MatchPitch3D({
-  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, events, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
+  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, events, incidents, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
   halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false, syncLiveMoments = false,
-  onReady, onUnavailable, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
+  onReady, onUnavailable, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onPenaltyCalled, onReplayAvailable, onReplayEnd,
 }: Props) {
   const timingId = useId()
   const momentSequence = useRef(0)
@@ -685,12 +690,12 @@ export function MatchPitch3D({
 
   const cameraModeRef = useRef<CameraMode>(cameraMode)
   const hudOpenRef = useRef<boolean>(hudOpen)
-  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames })
+  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, incidents, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onPenaltyCalled, formationId, style, userPlayerNames })
   useEffect(() => { cameraModeRef.current = cameraMode }, [cameraMode])
   useEffect(() => { hudOpenRef.current = hudOpen }, [hudOpen])
   useLayoutEffect(() => {
-    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames }
-  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames])
+    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, incidents, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onPenaltyCalled, formationId, style, userPlayerNames }
+  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, incidents, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onPenaltyCalled, formationId, style, userPlayerNames])
 
   const kitState = JSON.stringify(kits ?? null)
   const kitsRef = useRef({ kits, key: kitState })
@@ -787,6 +792,7 @@ export function MatchPitch3D({
     let secondHalfPrepared = initial.halftime || initial.secondHalf
     let liveSim = createSim3DState(home, seed, liveRef.current.formationId, liveRef.current.style, secondHalfPrepared ? 'right' : 'left')
     let playedEvents = initial.events
+    let penaltyInPlay: GoalEvent | MatchIncident | null = null
     let periodEnding: PeriodEnding | null = null
     let whistleShownFor = 0
     let ready = false
@@ -1092,11 +1098,13 @@ export function MatchPitch3D({
       let scored: Sim3DGoal | undefined
       let foulTriggered: Sim3DFoul | undefined
       let penaltyTriggered: Sim3DPenalty | undefined
+      let penaltyCalled: MatchIncident | undefined
       let kickedOff = false
       let periodFinished: PeriodEndRequest | undefined
       if (live.events !== playedEvents) {
         playedEvents = live.events
-        cancelPenalty(liveSim)
+        const stillComing = [...live.events ?? [], ...live.incidents ?? []].some((item) => item === penaltyInPlay)
+        if (!stillComing) cancelPenalty(liveSim)
       }
       if (live.isReplay && replay.length > 0) {
         if (replayStart === null) {
@@ -1142,8 +1150,10 @@ export function MatchPitch3D({
               },
             )
             const foul = liveSim.activeFoul
-            if (syncLiveMoments && !penaltyBannerWasShown && foul?.cardShown && foul.penaltyCall) {
-              penaltyTriggered = foul.penaltyCall
+            if (foul?.isPenalty) penaltyInPlay = foul.penaltyCall?.incident ?? live.nextGoal?.event ?? null
+            if (!penaltyBannerWasShown && foul?.cardShown && foul.penaltyCall) {
+              penaltyCalled = foul.penaltyCall.incident
+              if (syncLiveMoments) penaltyTriggered = foul.penaltyCall
             }
             if (periodEnding && !periodEnding.completed && stepPeriodEnding(periodEnding, liveSim, FIXED_DT)) {
               whistleShownFor = 0
@@ -1358,6 +1368,7 @@ export function MatchPitch3D({
       }
       const publishFrame = (presented?: Promise<boolean | void>) => {
         if (frameHud) setHud(frameHud)
+        if (penaltyCalled) live.onPenaltyCalled?.(penaltyCalled)
         if (penaltyTriggered) {
           if (presented) live.onPenalty?.(penaltyTriggered, presented)
           else live.onPenalty?.(penaltyTriggered)

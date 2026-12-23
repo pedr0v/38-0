@@ -108,3 +108,43 @@ export function mergeResimulation(
     ].sort((a, b) => a.minute - b.minute),
   }
 }
+
+// The penalties already called whose kick is still to come: what is left of each (the call itself
+// when its minute has not passed yet, the result and its goal) and the minute the last one is
+// settled. `called` tells the calls on screen ahead of the clock, as the 3D pitch shows them.
+function pendingKicks(
+  events: GoalEvent[], incidents: MatchIncident[], clock: number, called: (call: MatchIncident) => boolean,
+): SegmentResult & { settledAt: number } {
+  const kicks: SegmentResult & { settledAt: number } = { goals: [], incidents: [], settledAt: clock }
+  for (const call of incidents) {
+    if (call.penalty !== 'call' || (call.minute > clock && !called(call))) continue
+    const result = incidents.find((n) => (n.penalty === 'scored' || n.penalty === 'missed') &&
+      n.team === call.team && n.minute > clock && n.minute >= call.minute && n.minute <= call.minute + 1)
+    if (!result) continue
+    if (call.minute > clock) kicks.incidents.push(call)
+    kicks.incidents.push(result)
+    if (result.penalty === 'scored') {
+      kicks.goals.push(...events.filter((e) => e.penalty && e.team === result.team && e.minute === result.minute))
+    }
+    kicks.settledAt = Math.max(kicks.settledAt, result.minute)
+  }
+  return kicks
+}
+
+// Draws the rest of the match again after a change. A penalty already called is still taken, with
+// the result it was drawn with: changing the team never calls it off. The new draw starts once it is
+// settled, so nothing comes between the call and the kick.
+export function resimulateRest(
+  currentEvents: GoalEvent[],
+  currentIncidents: MatchIncident[],
+  clock: number,
+  simulate: (from: number) => SegmentResult,
+  called: (call: MatchIncident) => boolean = () => false,
+): { events: GoalEvent[]; incidents: MatchIncident[] } {
+  const kicks = pendingKicks(currentEvents, currentIncidents, clock, called)
+  const segment = simulate(kicks.settledAt)
+  return mergeResimulation(currentEvents, currentIncidents, clock, {
+    goals: [...kicks.goals, ...segment.goals],
+    incidents: [...kicks.incidents, ...segment.incidents],
+  })
+}

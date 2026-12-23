@@ -405,3 +405,46 @@ it.each([
   expect([...kicked]).toEqual([taker])
   expect(onPenaltyCalled).toHaveBeenCalledOnce()
 })
+
+it.each([
+  { moment: 'stoppage', kind: 'missed' },
+  { moment: 'spot', kind: 'missed' },
+  { moment: 'stoppage', kind: 'scored' },
+  { moment: 'spot', kind: 'scored' },
+] as const)('takes a penalty the scene never saw called when a new list of events keeps it ($moment, $kind)', ({ moment, kind }) => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onPenalty = vi.fn()
+  const result = { minute: 13, icon: '⚪', text: '', team: 'user', penalty: kind, taker: 'Striker' } as const
+  const kick = { minute: 13, team: 'user', scorer: 'Striker', penalty: true } as const
+  const events = kind === 'scored' ? [kick] : []
+  const props = {
+    clock: 12, matchEnd: 90, home: true, speed: 'fast' as const, leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    nextGoal: kind === 'scored' ? { event: kick, index: 0, ready: true } : null,
+    nextPenalty: kind === 'missed' ? { incident: result, index: 0, kind, team: 'user', takerName: 'Striker', ready: true } as const : null,
+    incidents: [result], onReady: noop, onUnavailable: noop, onGoal, onPenalty, onReplayAvailable: noop, onReplayEnd: noop,
+  }
+  const view = render(<MatchPitch3D {...props} events={[...events]} />)
+  const stopped = () => view.container.querySelector('.is-penalty') !== null
+  const shown = () => moment === 'spot'
+    ? view.container.querySelector('.match-pitch-3d-hud')?.textContent?.includes('Penalty!')
+    : stopped()
+  let time = performance.now()
+  let fouls = 0
+  const play = (until: () => unknown) => {
+    for (let i = 0; i < 900 && !until(); i++) {
+      const before = stopped()
+      frame(time += 32)
+      if (!before && stopped()) fouls++
+    }
+    expect(until()).toBeTruthy()
+  }
+  play(shown)
+  view.rerender(<MatchPitch3D {...props} events={[...events, { minute: 20, team: 'opp', scorer: 'Rival' }]} />)
+  play(() => onGoal.mock.calls.length + onPenalty.mock.calls.length > 0)
+  expect(fouls).toBe(1)
+  expect(onGoal.mock.calls.map(([goal]) => goal.event)).toEqual(events)
+  expect(onPenalty.mock.calls.map(([penalty]) => penalty.incident)).toEqual(kind === 'missed' ? [result] : [])
+})

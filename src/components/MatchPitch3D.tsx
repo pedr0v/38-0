@@ -1153,7 +1153,7 @@ export function MatchPitch3D({
               },
             )
             const foul = liveSim.activeFoul
-            if (foul?.isPenalty) penaltyInPlay = foul.penaltyCall?.incident ?? live.nextGoal?.event ?? null
+            if (foul?.isPenalty) penaltyInPlay = foul.penaltyCall?.incident ?? live.nextGoal?.event ?? live.nextPenalty?.incident ?? null
             if (!penaltyBannerWasShown && foul?.cardShown && foul.penaltyCall) {
               penaltyCalled = foul.penaltyCall.incident
               if (syncLiveMoments) penaltyTriggered = foul.penaltyCall

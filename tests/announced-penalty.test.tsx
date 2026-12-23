@@ -101,6 +101,18 @@ describe('resimulateRest', () => {
     expect(after.incidents.map((incident) => incident.team)).toEqual(['user', 'user'])
   })
 
+  it('keeps each goal once when both teams score the penalties called at once', () => {
+    const drawn = together(penalty('user', 'scored', 20), penalty('opp', 'scored', 20))
+    const after = resimulateRest(drawn.goals, drawn.incidents, 20, nothing)
+    expect(after).toEqual({ events: drawn.goals, incidents: drawn.incidents })
+  })
+
+  it('does not count again an earlier penalty goal of the team whose penalty was called', () => {
+    const drawn = together(penalty('opp', 'scored', 8), penalty('opp', 'scored', 20))
+    const after = resimulateRest(drawn.goals, drawn.incidents, 20, nothing)
+    expect(after).toEqual({ events: drawn.goals, incidents: drawn.incidents })
+  })
+
   it('keeps a call and its kick drawn in the last minute of a period', () => {
     const drawn = penalty('opp', 'missed', 90, 'Late taker', 90)
     const redraw = vi.fn(nothing)

@@ -3,7 +3,9 @@
 // replays the engine when the versioned server pool is available, and commits score+trace atomically.
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { cors, json as responseJson, record, requiredEnv, text } from '../_shared/discord.ts'
+import { dailyCompatibleFingerprint } from '../_shared/dailyCompatibleFingerprints.ts'
 import { ruleDailyEngineVersion } from '../_shared/dailyEngineVersionPolicy.ts'
+import { currentDailyDayIndex, isDailyDayTaken } from '../_shared/dailyRankedWindow.ts'
 import {
   agendaEtagStanding,
   engineFingerprintStanding,
@@ -25,7 +27,6 @@ import {
 import {
   ENGINE_FINGERPRINT,
   type AuthoritativeDailyChallenge,
-  challengeDayIndex,
   type ReplayPoolData,
   validateDailyChallengeIdentity,
   verifyDailyChallengeReplay,
@@ -47,8 +48,7 @@ const MAX_BODY_BYTES = 32 * 1024
 const DAILY_ORIGIN_MS = Date.UTC(2026, 5, 16)
 const DAILY_DUEL_CUTOVER_DATE = '2026-07-17'
 const DAY_MS = 24 * 60 * 60 * 1000
-const ROLLOVER_MS = 3 * 60 * 60 * 1000
-const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000
+const CHALLENGE_KEY_SHAPE = /^\d{4}-\d{2}-\d{2}:[a-z]{2,6}(:x)?$/
 const replayPoolCache = new Map<string, Promise<HashedReplayPool<ReplayPoolData> | null>>()
 // The pool hash recorded for a Daily day (record_daily_replay_pool_hash), by
 // `${challengeDate}:${engineVersion}:${group}`. A recorded hash never changes, so an entry does not
@@ -56,8 +56,9 @@ const replayPoolCache = new Map<string, Promise<HashedReplayPool<ReplayPoolData>
 const DAILY_POOL_HASHES_MAX_KEYS = 200
 const dailyPoolHashes = new Map<string, string>()
 
+// `engineFingerprint`: the one the request is answered with (answeredEngineFingerprint).
 // `dailyVersion`: the version of the Daily the answer is about, once the request named a valid one.
-function stampedJson(body: unknown, status = 200, dailyVersion?: number): Response {
+function stampedJson(body: unknown, status: number, engineFingerprint: string, dailyVersion?: number): Response {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return responseJson(body, status)
   return responseJson({
     ...body as Row,
@@ -66,18 +67,18 @@ function stampedJson(body: unknown, status = 200, dailyVersion?: number): Respon
     // reads it).
     engineVersion: responseEngineVersion(dailyVersion),
     engineSchedule: engineScheduleStamp(),
-    engineFingerprint: ENGINE_FINGERPRINT,
+    engineFingerprint,
     clientBuildId: CLIENT_BUILD_ID,
   }, status)
 }
 
-function clientProbeResponse(): Response {
+function clientProbeResponse(engineFingerprint: string): Response {
   return new Response(JSON.stringify({
     ok: true,
     clientBuildId: CLIENT_BUILD_ID,
     engineVersion: liveEngineVersion(),
     engineSchedule: engineScheduleStamp(),
-    engineFingerprint: ENGINE_FINGERPRINT,
+    engineFingerprint,
   }), {
     status: 200,
     headers: {
@@ -300,12 +301,8 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
   const canonicalNumber = Number.isFinite(challengeMs)
     ? Math.floor((challengeMs - DAILY_ORIGIN_MS) / DAY_MS) + 1
     : null
-  // The engine's day index owns rollover semantics (including the one-off early opening of the
-  // first Duel day). Hand-rolling `now - 3h` here rejected early-window submissions as "future".
-  const currentChallengeDate = new Date(challengeDayIndex(Date.now()) * DAY_MS + ROLLOVER_MS).toISOString().slice(0, 10)
-  const todayUtcMs = Date.parse(`${currentChallengeDate}T00:00:00.000Z`)
-  const currentExtraChallengeDate = new Date(Date.now() - EXTRA_ROLLOVER_MS).toISOString().slice(0, 10)
-  const extraTodayUtcMs = Date.parse(`${currentExtraChallengeDate}T00:00:00.000Z`)
+  const slot = isExtraSlot ? 'extra' : 'main'
+  const nowMs = Date.now()
   if (
     !challengeDate || !pool || !challengeKey || !VALID_POOLS.has(pool) || !dailyNumber || !league || !mode
     || (suppliedChallengeKey
@@ -313,10 +310,14 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
       && requestedChallengeKey !== `${mainChallengeKey}:x`)
     || !Number.isFinite(challengeMs) || new Date(challengeMs).toISOString().slice(0, 10) !== challengeDate
     || dailyNumber !== canonicalNumber
-    || (isExtraSlot
-      ? challengeMs !== extraTodayUtcMs
-      : challengeMs > todayUtcMs || challengeMs < todayUtcMs - (2 * DAY_MS))
+    || !isDailyDayTaken(challengeMs / DAY_MS, slot, nowMs)
   ) {
+    console.warn('[daily-challenge-submit] invalid-challenge', JSON.stringify({
+      // Client input: only a value with the shape of a key goes to the log.
+      challengeKey: challengeKey && CHALLENGE_KEY_SHAPE.test(challengeKey) ? challengeKey : null,
+      slot,
+      currentDay: new Date(currentDailyDayIndex(slot, nowMs) * DAY_MS).toISOString().slice(0, 10),
+    }))
     throw new Error('invalid-challenge')
   }
   const validCompetition = (
@@ -348,7 +349,10 @@ function replayRow(input: Row, score: ReturnType<typeof scoreFromBody>) {
 Deno.serve(withSentry('daily-challenge-submit', async (req) => {
   // Every answer of the request goes through here, the one of the catch below too.
   let answeredDailyVersion: number | undefined
-  const json = (body: unknown, status = 200) => stampedJson(body, status, answeredDailyVersion)
+  // A client of a compatible build gets its own fingerprint back, on every answer: one answer with
+  // another fingerprint is enough for its gate to close the ranked Daily (src/dailyClientGate.ts).
+  let answeredEngineFingerprint: string = ENGINE_FINGERPRINT
+  const json = (body: unknown, status = 200) => stampedJson(body, status, answeredEngineFingerprint, answeredDailyVersion)
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   if (req.method !== 'POST') return json({ ok: false, error: 'method-not-allowed' }, 405)
   try {
@@ -363,6 +367,7 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
       return json({ ok: false, error: 'invalid-json' }, 422)
     }
     const input = record(parsedInput)
+    if (dailyCompatibleFingerprint(input.engineFingerprint)) answeredEngineFingerprint = input.engineFingerprint
     const admin = createClient(requiredEnv('SUPABASE_URL'), requiredEnv('SUPABASE_SERVICE_ROLE_KEY'), {
       auth: { persistSession: false },
     })
@@ -375,8 +380,8 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
     // submission picks the version of the Daily's day. Cached per instance; never throws.
     await refreshEngineSchedule(admin as unknown as EngineScheduleRpc)
     await publishedFingerprints
-    // The gate uses this fallback until another Edge response records the server identity.
-    if (text(input.action) === 'client_probe') return clientProbeResponse()
+    // src/dailyClientGate.ts asks this before every ranked Daily.
+    if (text(input.action) === 'client_probe') return clientProbeResponse(answeredEngineFingerprint)
 
     const token = bearer(req)
     if (!token) return json({ ok: false, error: 'unauthorized' }, 401)
@@ -515,6 +520,7 @@ Deno.serve(withSentry('daily-challenge-submit', async (req) => {
       ? await agendaEtagStanding(admin as unknown as PublishedValuesRpc, row.challenge_date, isExtraSlot ? 'extra' : 'main', clientAgendaEtag)
       : null
     const fingerprintSkew = clientEngineFingerprint !== null && clientEngineFingerprint !== ENGINE_FINGERPRINT
+      && !dailyCompatibleFingerprint(clientEngineFingerprint)
     const fingerprintStanding = clientEngineFingerprint !== null && fingerprintSkew
       ? engineFingerprintStanding(clientEngineFingerprint)
       : null

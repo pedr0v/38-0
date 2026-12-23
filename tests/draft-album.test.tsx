@@ -4,8 +4,9 @@
 // button, the paywall rule for a free player, the ad slot, and the OVR tier colors on the sticker
 // and on the line-up.
 import './dom-setup'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { StickerCard } from '../src/components/StickerCard'
 import type { Player, Squad } from '../src/data/types'
@@ -339,5 +340,88 @@ describe('OVR tier colors', () => {
     expect(encyclopedia.container.querySelector('.lineup-panel .slot-rating')).toBeNull()
     expect(encyclopedia.container.querySelector('.sticker-rating.legend, .sticker-rating.star')).toBeNull()
     expect(encyclopedia.container.querySelector('.draft-dock-note')?.textContent).toBe('build your XI')
+  })
+})
+
+// `draftState` has one squad in its only pot, so the engine has nothing to draw there.
+describe('a re-roll with no other squad in the pot', () => {
+  const reasons = {
+    pt: 'Não há outro elenco para sortear neste pote.',
+    en: 'There is no other squad to draw in this pot.',
+    es: 'No hay otro plantel para sortear en este bombo.',
+  } as const
+  const rerollButton = () => document.querySelector<HTMLButtonElement>('button.draft-reroll')!
+  const notice = () => document.querySelector('.draft-reroll-notice')
+
+  function renderTraced(draft: DraftState, shell = false) {
+    const onChange = vi.fn()
+    const onTraceReroll = vi.fn()
+    render(
+      <AuthCtx.Provider value={authValue(false)}>
+        <AppShellProvider value={shell}>
+          <Draft
+            draft={draft}
+            teamName="Test XI"
+            encyclopedia={false}
+            onChange={onChange}
+            onDone={() => {}}
+            onTraceReroll={onTraceReroll}
+          />
+        </AppShellProvider>
+      </AuthCtx.Provider>,
+    )
+    return { onChange, onTraceReroll }
+  }
+
+  // jsdom never sends a click to a disabled button, so the tap goes to the handler itself: the trace
+  // stays clean even if the button were on.
+  function tapHandler(button: HTMLButtonElement) {
+    const propsKey = Object.keys(button).find((key) => key.startsWith('__reactProps$'))!
+    ;(button as unknown as Record<string, { onClick: () => void }>)[propsKey].onClick()
+  }
+
+  it.each([false, true])('writes nothing to the trace and keeps the draft (app shell: %s)', (shell) => {
+    const { onChange, onTraceReroll } = renderTraced(draftState(), shell)
+    tapHandler(rerollButton())
+    expect(onTraceReroll).not.toHaveBeenCalled()
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it.each(['pt', 'en', 'es'] as const)('turns the button off and says why (%s)', (lang) => {
+    setLang(lang)
+    for (const shell of [false, true]) {
+      renderTraced(draftState(), shell)
+      expect(rerollButton().disabled).toBe(true)
+      expect(notice()?.textContent).toBe(reasons[lang])
+      expect(rerollButton().getAttribute('aria-describedby')).toBe(notice()?.id)
+      expect(rerollButton().title).toBe(reasons[lang])
+      cleanup()
+    }
+  })
+
+  it('leaves the re-roll on while the pot has another squad', () => {
+    const { onChange, onTraceReroll } = renderTraced(draftState({ pots: [[], [], [], [squad, { ...squad, id: 'other-club-1999' }]] }))
+    expect(notice()).toBeNull()
+    fireEvent.click(rerollButton())
+    expect(onTraceReroll).toHaveBeenCalledExactlyOnceWith('draft')
+    expect(onChange.mock.calls[0][0]).toMatchObject({ rerolls: 2, current: { id: 'other-club-1999' } })
+  })
+
+  it('does not blame the pot when the re-rolls are spent', () => {
+    renderTraced(draftState({ rerolls: 0 }))
+    expect(rerollButton().disabled).toBe(true)
+    expect(notice()).toBeNull()
+  })
+
+  it('does the same in the roster draft', () => {
+    const start = startRosterDraft(POOLS.english(), mulberry32(3), 3)
+    const draft: RosterDraftState = { ...start, pots: start.pots!.map(() => [start.current]), potPos: [0, 0, 0, 0] }
+    render(
+      <AuthCtx.Provider value={authValue(false)}>
+        <RosterDraft draft={draft} teamName="Test XI" encyclopedia={false} onChange={() => {}} onDone={() => {}} />
+      </AuthCtx.Provider>,
+    )
+    expect(rerollButton().disabled).toBe(true)
+    expect(notice()?.textContent).toBe(reasons.en)
   })
 })

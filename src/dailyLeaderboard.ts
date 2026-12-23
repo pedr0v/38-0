@@ -22,6 +22,7 @@ import {
 } from './dailyHome'
 import { dailyAgendaEtag } from './dailyAgenda'
 import { draftTraceSwapsLeft } from './draftTraceSwaps'
+import { noteServerEngineSchedule } from './engineSchedule'
 import { noteServerEngine } from './engineSkew'
 import { functionErrorMessage } from './functionError'
 import { reconcileDailyAttempts } from './persistence'
@@ -30,6 +31,12 @@ import { activeStorageUser, scopedStorageKey, type StorageScope } from './storag
 export const DAILY_LEADERBOARD_COLLAPSED_LIMIT = 3
 export const DAILY_LEADERBOARD_PAGE_SIZE = 10
 export const DAILY_LEADERBOARD_LIMIT = DAILY_LEADERBOARD_PAGE_SIZE
+/**
+ * How many days before the current one the server still takes a ranked run, in both slots, each on
+ * its own clock. `daily-challenge-submit` keeps the same number and refuses an older day with
+ * `invalid-challenge` (tests/daily-challenge-submit-behavior.test.ts runs it against this one).
+ */
+export const DAILY_RANKED_DAYS_BACK = 2
 const TABLE = 'daily_challenge_scores'
 const DAY_MS = 24 * 3_600_000
 const ROLLOVER_MS = 3 * 3_600_000
@@ -895,7 +902,13 @@ export async function submitDailyChallengeScore(
         engineSchedule?: unknown
       }
     : null
-  noteServerEngine(response?.engineVersion, response?.engineFingerprint, response?.clientBuildId, undefined, response?.engineSchedule)
+  // The server answers a run of a compatible older build with the fingerprint that run declares, not
+  // with its own. For a run recovered from the outbox that is neither this build's nor the server's,
+  // so it says nothing about what the server runs now.
+  const echoesOlderRun = engineFingerprint !== null && engineFingerprint !== ENGINE_FINGERPRINT
+    && response?.engineFingerprint === engineFingerprint
+  if (echoesOlderRun) noteServerEngineSchedule(response?.engineSchedule)
+  else noteServerEngine(response?.engineVersion, response?.engineFingerprint, response?.clientBuildId, undefined, response?.engineSchedule)
   if (error) return { ok: false, error: await functionErrorMessage(error) }
   if (!response?.ok) return { ok: false, error: response?.error ?? 'daily-submit-failed' }
   invalidateDailyHomeSnapshot(input.userId)
@@ -918,14 +931,25 @@ const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, 
 // Exact server rejection codes that deterministically refuse this immutable payload: a proven
 // replay contradiction or a structurally impossible request our own client never produces.
 // Everything else — network failures, 5xx, auth blips ("Invalid JWT"), engine-version skew,
-// clock skew around the daily rollover ('invalid-challenge') — is retained for a deferred retry
-// so a legitimate result is never silently discarded (anticheat is fail-open).
+// clock skew around the daily rollover ('invalid-challenge', unless the day has closed for good:
+// refusedForGood) — is retained for a deferred retry so a legitimate result is never silently
+// discarded (anticheat is fail-open).
 const TERMINAL_DAILY_SUBMIT_ERRORS = new Set([
   'replay-mismatch', 'invalid-trace', 'invalid-score', 'invalid-challenge-competition',
   'invalid-duel-side', 'missing-duel-side',
   'invalid-submission-id', 'invalid-json', 'request-too-large',
   'missing-replay-trace', 'method-not-allowed',
 ])
+
+// `invalid-challenge` is also what a clock ahead of the server gets just before the rollover, and
+// that run is taken minutes later. Only a day that has left the window can never be taken.
+function refusedForGood(input: DailyChallengeScoreSubmission, error: string): boolean {
+  if (TERMINAL_DAILY_SUBMIT_ERRORS.has(error)) return true
+  if (error !== 'invalid-challenge') return false
+  const now = Date.now()
+  const currentDayIndex = input.slot === 'extra' ? extraChallengeDayIndex(now) : challengeDayIndex(now)
+  return challengeDayFromNumber(input.dailyNumber) < currentDayIndex - DAILY_RANKED_DAYS_BACK
+}
 
 async function settlePendingSubmission(
   input: DailyChallengeScoreSubmission,
@@ -936,7 +960,7 @@ async function settlePendingSubmission(
     return
   }
   const lower = (result.error ?? '').trim().toLowerCase()
-  const terminal = TERMINAL_DAILY_SUBMIT_ERRORS.has(lower) ||
+  const terminal = refusedForGood(input, lower) ||
     lower.includes('submission id reused') || lower.includes('submission quota exceeded') ||
     lower.includes('attempt-limit')
   if (terminal) {

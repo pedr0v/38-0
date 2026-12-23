@@ -13,6 +13,7 @@ import {
   DAILY_DUEL_CUTOVER_DAY_INDEX,
   dailyChallengeFor,
   dailyEncyclopediaForChallenge,
+  dailyExtraChallengeFor,
   extraChallengeDayIndex,
   extraChallengeUnlockMs,
 } from '../src/engine/daily'
@@ -21,7 +22,9 @@ import { FORMATIONS } from '../src/engine/formations'
 import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 import { ENGINE_VERSION, PREVIOUS_ENGINE_VERSION } from '../src/engine/engineVersion'
 import { CLIENT_BUILD_ID } from '../src/clientBuild'
-import { resetEngineSkew, serverEngineIdentity } from '../src/engineSkew'
+import { checkDailyClientCurrent } from '../src/dailyClientGate'
+import { engineVersionStartsAtMs, resetEngineScheduleForTests } from '../src/engineSchedule'
+import { noteServerEngine, resetEngineSkew, serverEngineIdentity } from '../src/engineSkew'
 import {
   appendDailyTracePick,
   appendDailyTraceSwap,
@@ -128,6 +131,7 @@ beforeEach(() => {
   localStorage.clear()
   setActiveStorageUser(null)
   resetEngineSkew()
+  resetEngineScheduleForTests()
 })
 
 afterEach(() => {
@@ -834,6 +838,67 @@ describe('daily leaderboard submission', () => {
     expect(pendingDailySubmissions('user-1')).toEqual([])
   })
 
+  // Both slots of 2 December 2026, played on that day by the clock of the device. `opens`: when the
+  // slot turns to its next day.
+  it.each([
+    { slot: 'main', opens: '03:00:00.000Z' },
+    { slot: 'extra', opens: '15:00:00.000Z' },
+  ] as const)('drops a refused $slot run only once its day has left the window of the server', async ({ slot, opens }) => {
+    vi.useFakeTimers()
+    const dayIndex = dailyDuelDayIndexForDate('2026-12-02')
+    const challenge = slot === 'extra' ? dailyExtraChallengeFor(dayIndex)! : dailyChallengeFor('br', dayIndex)
+    const input = submission({
+      ...dailyChallengeIdentity({
+        dayIndex, pool: challenge.group, dailyNumber: challenge.number, league: challenge.league, mode: challenge.mode, slot,
+      }),
+      duelSide: 'A',
+      trace: setDailyTraceDuelSide(createDailyChallengeTrace({ formationId: '4-3-3', style: 'balanced', attempt: 1 }), 'A'),
+    })
+    const invoke = vi.fn(async () => ({ data: { ok: false, error: 'invalid-challenge' }, error: null }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    const opensAt = (date: string) => Date.parse(`${date}T${opens}`)
+
+    // A clock ahead of the server's, just after the turn it shows: the server is still on the day
+    // before and refuses the run, which it takes minutes later.
+    vi.setSystemTime(opensAt('2026-12-02') + 60_000)
+    expect(await submitDailyChallengeScoreWithRetry(input, [])).toEqual({ ok: false, error: 'invalid-challenge' })
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+    expect(nextPendingDailyRecoveryDelay('user-1')).toBe(5 * 60_000)
+
+    // The clock was put right: the run is now of a day to come.
+    vi.setSystemTime(opensAt('2026-12-02') - 60_000)
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+
+    // Another run, which ended after the turn and has been refused since: kept to the last moment of
+    // the window, two days after its own, and dropped by the first refusal after it.
+    localStorage.clear()
+    vi.setSystemTime(opensAt('2026-12-03') + 60_000)
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+
+    vi.setSystemTime(opensAt('2026-12-05') - 1)
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+
+    vi.setSystemTime(opensAt('2026-12-05') - 1 + 5 * 60_000)
+    invoke.mockClear()
+    expect(await recoverPendingDailySubmission('user-1')).toEqual({ ok: false, error: 'invalid-challenge' })
+    expect(invoke).toHaveBeenCalledOnce()
+    expect(pendingDailySubmissions('user-1')).toEqual([])
+    expect(nextPendingDailyRecoveryDelay('user-1')).toBeNull()
+  })
+
+  it('keeps a run of a closed day when the server did not refuse it', async () => {
+    vi.useFakeTimers()
+    const input = submission()
+    const invoke = vi.fn(async () => ({ data: null, error: new Error('network unavailable') }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    vi.setSystemTime(new Date('2026-07-10T12:00:00Z'))
+    await submitDailyChallengeScoreWithRetry(input, [])
+    expect(pendingDailySubmissions('user-1')).toHaveLength(1)
+  })
+
   it('keeps a bounded per-account outbox and removes only the acknowledged completion', async () => {
     const first = submission()
     const second = submission({ submissionId: '00000000-0000-4000-8000-000000000002' })
@@ -955,6 +1020,81 @@ describe('daily leaderboard submission', () => {
 
     expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
     expect(invoke.mock.calls[0][1].body.engineFingerprint).toBe(originalFingerprint)
+  })
+
+  it('stays current after it sends a queued run of an older build that the server answers with that fingerprint', async () => {
+    // The entry of supabase/functions/_shared/dailyCompatibleFingerprints.ts.
+    const olderFingerprint = '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd'
+    // daily-challenge-submit: a compatible older fingerprint comes back as sent, else the server's own.
+    const invoke = vi.fn<Invoke>(async (_name, { body }) => ({
+      data: {
+        ok: true,
+        row: row({ points: 10 }),
+        clientBuildId: CLIENT_BUILD_ID,
+        engineVersion: ENGINE_VERSION,
+        engineFingerprint: body.engineFingerprint === olderFingerprint ? olderFingerprint : ENGINE_FINGERPRINT,
+      },
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+
+    // The queued run is the first answer of the session, then one that comes after the identity is known.
+    for (const known of [null, ENGINE_FINGERPRINT]) {
+      if (known) noteServerEngine(ENGINE_VERSION, known, CLIENT_BUILD_ID)
+      expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, olderFingerprint)).toBe(true)
+      expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
+      expect(invoke.mock.lastCall?.[1].body.engineFingerprint).toBe(olderFingerprint)
+      expect(serverEngineIdentity().fingerprint).toBe(known)
+      expect(await checkDailyClientCurrent()).toEqual({ status: 'current' })
+    }
+  })
+
+  it('records the server fingerprint that the answer to a queued run of an unlisted build brings', async () => {
+    const unlistedFingerprint = 'a'.repeat(64)
+    const serverFingerprint = 'b'.repeat(64)
+    const invoke = vi.fn<Invoke>(async () => ({
+      data: {
+        ok: true,
+        row: row({ points: 10, verified: null }),
+        clientBuildId: CLIENT_BUILD_ID,
+        engineVersion: ENGINE_VERSION,
+        engineFingerprint: serverFingerprint,
+      },
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    noteServerEngine(ENGINE_VERSION, ENGINE_FINGERPRINT, CLIENT_BUILD_ID)
+
+    expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, unlistedFingerprint)).toBe(true)
+    expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
+
+    expect(serverEngineIdentity().fingerprint).toBe(serverFingerprint)
+    expect(invoke).toHaveBeenCalledOnce()
+    expect(invoke.mock.calls[0][1].body.engineFingerprint).toBe(unlistedFingerprint)
+  })
+
+  it('takes the engine schedule of an answer that repeats the fingerprint of an older queued run', async () => {
+    const olderFingerprint = 'a'.repeat(64)
+    const startsAt = '2027-01-15T03:00:00.000Z'
+    const invoke = vi.fn<Invoke>(async () => ({
+      data: {
+        ok: true,
+        row: row({ points: 10 }),
+        clientBuildId: CLIENT_BUILD_ID,
+        engineVersion: ENGINE_VERSION,
+        engineFingerprint: olderFingerprint,
+        engineSchedule: { version: ENGINE_VERSION, startsAt },
+      },
+      error: null,
+    }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    expect(engineVersionStartsAtMs()).not.toBe(Date.parse(startsAt))
+
+    expect(queuePendingDailySubmission(submission(), ENGINE_VERSION, olderFingerprint)).toBe(true)
+    expect((await recoverPendingDailySubmission('user-1')).ok).toBe(true)
+
+    expect(engineVersionStartsAtMs()).toBe(Date.parse(startsAt))
+    expect(serverEngineIdentity().fingerprint).toBeNull()
   })
 
   it('drops malformed local outbox data without invoking the verifier', async () => {

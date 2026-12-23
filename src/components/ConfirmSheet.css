@@ -23,7 +23,3 @@
   /* As tall as its question, at the bottom of the screen. */
   .overlay-sheet .overlay-sheet-panel.confirm-sheet { flex: 0 1 auto; }
 }
-
-/* Night theme: the light text of `.btn.red` reads 2.8:1 on the lighter red of that theme. The
-   button that drops something takes the dark text of the other buttons (4.9:1). */
-:root[data-theme='dark'] .confirm-sheet .btn.red { color: #1a160e; }

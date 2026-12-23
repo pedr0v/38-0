@@ -5,7 +5,7 @@ import { useAuth } from '../authContext'
 import { memberCallPromise, useMemberCallPrice, type MemberUpsell } from '../memberCallPrice'
 import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
 import type { DraftState } from '../engine/draft'
-import { DRAFT_REROLL_UPSELL_SURFACE, draftFromLabel, draftSectors, draftSlotLabel } from '../draftUi'
+import { DRAFT_REROLL_UPSELL_SURFACE, draftFromLabel, draftSectors, draftSlotLabel, noOtherSquadText } from '../draftUi'
 import { ovrTier } from '../ovrTier'
 import { slotSwapHint, type SlotSwap } from '../slotSwap'
 import { L, nationName } from '../i18n'
@@ -112,11 +112,17 @@ export function DraftRerollLabel({ rerolls }: { rerolls: number }) {
   )
 }
 
+/** Why the re-roll button is off while the player still has re-rolls. A phone shows no `title`. */
+export function DraftRerollNotice({ id }: { id: string }) {
+  return <p id={id} className="draft-reroll-notice" aria-live="polite">{noOtherSquadText()}</p>
+}
+
 interface DraftDockProps {
   count: number
   total: number
   note: string // the average, or a hint before the first pick
   clock?: string | null // a room's draft time left
+  notice?: ReactNode // why a button is off
   children: ReactNode // the draft buttons
 }
 
@@ -124,7 +130,7 @@ interface DraftDockProps {
  * The draft buttons with the XI progress. A wide screen shows only the buttons, at the end of the
  * header row. A narrow screen fixes the dock to the bottom edge, with the progress bar on top.
  */
-export function DraftDock({ count, total, note, clock = null, children }: DraftDockProps) {
+export function DraftDock({ count, total, note, clock = null, notice, children }: DraftDockProps) {
   return (
     <div className="draft-dock">
       <div className="draft-dock-progress">
@@ -135,6 +141,7 @@ export function DraftDock({ count, total, note, clock = null, children }: DraftD
         {clock && <span className="draft-dock-clock">⏱ {clock}</span>}
         <span className="draft-dock-note">{note}</span>
       </div>
+      {notice}
       <div className="draft-dock-actions">{children}</div>
     </div>
   )

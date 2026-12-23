@@ -1,6 +1,14 @@
 // Retro broadcast sounds, 100% synthesized via WebAudio — no assets.
 let ctx: AudioContext | null = null
-let muted = typeof localStorage !== 'undefined' && localStorage.getItem('38-0:muted') === '1'
+let muted = readMuted()
+
+function readMuted(): boolean {
+  try {
+    return localStorage.getItem('38-0:muted') === '1'
+  } catch {
+    return false
+  }
+}
 
 function ac(): AudioContext {
   if (!ctx) ctx = new AudioContext()
@@ -18,7 +26,11 @@ export function isSoundOn(): boolean {
 
 export function toggleSound(): boolean {
   muted = !muted
-  localStorage.setItem('38-0:muted', muted ? '1' : '0')
+  try {
+    localStorage.setItem('38-0:muted', muted ? '1' : '0')
+  } catch {
+    // storage refused: the choice lasts until the page closes
+  }
   return !muted
 }
 

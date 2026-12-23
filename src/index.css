@@ -60,9 +60,8 @@
 :root[data-theme='dark'] .sticker .sticker-rating { color: #1a160e; border-color: #1a160e; }
 :root[data-theme='dark'] .sticker .sticker-rating.star,
 :root[data-theme='dark'] .sticker .sticker-rating.legend { color: var(--ink); }
+/* The green and the red buttons keep this text: 4.5:1 and 4.8:1, where the cream ink held 3:1 and 2.8:1. */
 :root[data-theme='dark'] .btn { color: #1a160e; }
-:root[data-theme='dark'] .btn.green,
-:root[data-theme='dark'] .btn.red { color: var(--ink); }
 :root[data-theme='dark'] .btn.ghost { color: var(--ink); }
 :root[data-theme='dark'] .home-member-card .btn { color: #faf3e3; }
 :root[data-theme='dark'] .option.active { color: var(--ink); }

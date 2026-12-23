@@ -1099,7 +1099,7 @@ export function Home({
   useEffect(() => {
     if (typeof history === 'undefined') return
     const key = playKeyFor(league, mode)
-    history.replaceState(null, '', key ? `${location.pathname}?play=${key}` : location.pathname)
+    history.replaceState(history.state, '', key ? `${location.pathname}?play=${key}` : location.pathname)
   }, [league, mode])
 
   // Keep Home lightweight: squad chunks load only when a player shows intent to start.

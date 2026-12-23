@@ -120,7 +120,7 @@ describe('backend security boundary', () => {
   it('serves the Daily compatibility probe publicly and without cache/auth/quota side effects', () => {
     const fn = read('supabase/functions/daily-challenge-submit/index.ts')
     const parsedInput = fn.indexOf('const input = record(parsedInput)')
-    const probe = fn.indexOf("if (text(input.action) === 'client_probe') return clientProbeResponse()")
+    const probe = fn.indexOf("if (text(input.action) === 'client_probe') return clientProbeResponse(answeredEngineFingerprint)")
     const auth = fn.indexOf('const token = bearer(req)')
     const quota = fn.indexOf("admin.rpc('begin_daily_challenge_submission'")
 
@@ -197,7 +197,7 @@ describe('backend security boundary', () => {
     expect(verifier).toContain("duel_side: 'A' | 'B' | null")
     expect(verifier).toContain('duelSide: row.duel_side')
     expect(verifier).toContain("'multi-brasileirao2026'")
-    expect(verifier).toContain('verifyDailyChallengeReplay(\n        replayRow(plan.row),\n        plan.trace,')
+    expect(verifier).toContain('verifyDailyChallengeReplay(\n      replayRow(plan.row),\n      plan.trace,')
   })
 
   it('isolates the extra Daily slot while preserving default main-slot RPC behavior', () => {
@@ -220,10 +220,9 @@ describe('backend security boundary', () => {
     expect(sql).toContain('No daily_challenge_attempts_used replacement is needed')
     expect(sql).toContain('No pool CHECK change is needed')
 
-    expect(submit).toContain('const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000')
+    expect(read('supabase/functions/_shared/dailyRankedWindow.ts')).toContain('const EXTRA_ROLLOVER_MS = 15 * 60 * 60 * 1000')
     expect(submit).toContain('const requestedChallengeKey = text(input.challengeKey)')
     expect(submit).toContain("const isExtraSlot = row.challenge_key.endsWith(':x')")
-    expect(submit).toContain('? challengeMs !== extraTodayUtcMs')
     expect(submit).toContain("...(isExtraSlot ? { p_challenge_key: row.challenge_key } : {})")
 
     // Engine-content skew is fail-open, exactly like engine-version skew: it may only route a
@@ -300,7 +299,7 @@ describe('backend security boundary', () => {
     // Rows pinned to another engine version stay out of the per-pool top-20 budget.
     expect(batchSql).toContain("scores.verify_note not like 'indeterminate:engine-version-%'")
     expect(batchSql).toContain("'indeterminate:engine-version-' || p_engine_version::text")
-    // One batch per engine version of the dates (the day v8 starts has a v7 yesterday).
+    // One batch per engine version of the dates (the first days of v8 still have v7 ones behind them).
     expect(fn).toContain('fetchVerificationCandidates(admin, versionDates, maxRows(), engineVersion)')
     expect(fn).toContain('const engineVersion = challengeDateEngineVersion(date)')
     expect(fn).toContain('applyVerificationVerdicts(admin, verdicts)')
@@ -308,7 +307,7 @@ describe('backend security boundary', () => {
     expect(fn).toContain('verify_note: `indeterminate:${result.reason}`.slice(0, 160)')
   })
 
-  it('keeps each verifier run to two database RPCs', async () => {
+  it('keeps each verifier pass to two database RPCs', async () => {
     const rpc = async (functionName: string) => ({
       data: functionName === 'daily_verify_candidates' ? [] : 0,
       error: null,

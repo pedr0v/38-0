@@ -527,7 +527,7 @@ describe('the focus after an action that failed', () => {
   it('goes back to the button when the action throws, and the error still reaches the caller', async () => {
     const failed = vi.fn()
     let fail: (error: Error) => void = () => {}
-    const action = () => new Promise<void>((_, reject) => { fail = reject })
+    const action = vi.fn(() => new Promise<void>((_, reject) => { fail = reject }))
     function Owner() {
       const { ask } = useConfirmedAction('user-1')
       return <button type="button" onClick={(event) => void ask(event.currentTarget, { title: 'Apagar?' }, action).catch(failed)}>Ask</button>
@@ -536,7 +536,8 @@ describe('the focus after an action that failed', () => {
     render(<Owner />)
     const opener = screen.getByRole('button', { name: 'Ask' })
     fireEvent.click(opener)
-    await settle()
+    // The hook runs the action a task after the browser's yes, and settle() can end before that task.
+    await waitFor(() => expect(action).toHaveBeenCalledOnce())
     loseFocus()
     const error = new Error('network')
     await act(async () => { fail(error) })

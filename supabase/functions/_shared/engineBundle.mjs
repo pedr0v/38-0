@@ -803,6 +803,17 @@ var FORMATIONS = [
 		]
 	}
 ];
+/**
+* The same line-up with the players of each position in the order of `rankOf` (lowest first), ties in
+* slot order. The positions of the slots do not change.
+*/
+function orderWithinPositions(xi, rankOf) {
+	const queue = xi.map((entry, slot) => ({
+		entry,
+		rank: rankOf(entry, slot)
+	})).sort((a, b) => a.rank - b.rank);
+	return xi.map(({ pos }) => queue.splice(queue.findIndex(({ entry }) => entry.pos === pos), 1)[0].entry);
+}
 var SECTOR = {
 	GOL: "def",
 	LD: "def",
@@ -13730,24 +13741,98 @@ function avalanche(seed) {
 	hash ^= hash >>> 15;
 	return hash >>> 0;
 }
-function dailyTraceSeedKey(trace) {
+function traceSeedKey(trace, draftOps) {
 	return JSON.stringify({
 		v: trace.v,
 		f: trace.f,
 		s: trace.s,
 		a: trace.a ?? 1,
 		...trace.u ? { u: trace.u } : {},
-		d: trace.d.filter((operation) => operation[0] !== "s")
+		d: draftOps
 	});
+}
+function opsWithFinalSlots(ops) {
+	const kept = [];
+	const signingAt = /* @__PURE__ */ new Map();
+	for (const operation of ops) {
+		if (operation[0] !== "s") {
+			if (operation[0] === "p") signingAt.set(operation[2], kept.length);
+			kept.push(operation);
+			continue;
+		}
+		const [, from, to] = operation;
+		const moved = signingAt.get(from);
+		const other = signingAt.get(to);
+		signingAt.delete(from);
+		signingAt.delete(to);
+		if (moved !== void 0) signingAt.set(to, moved);
+		if (other !== void 0) signingAt.set(from, other);
+	}
+	for (const [slot, index] of signingAt) {
+		const signing = kept[index];
+		if (signing[0] === "p") kept[index] = [
+			"p",
+			signing[1],
+			slot
+		];
+	}
+	return kept;
+}
+function opsWithCanonicalSlots(ops, formationId) {
+	const slots = FORMATIONS.find((item) => item.id === formationId)?.slots ?? [];
+	const taken = /* @__PURE__ */ new Set();
+	return opsWithFinalSlots(ops).map((operation) => {
+		if (operation[0] !== "p") return operation;
+		const pos = slots[operation[2]]?.pos;
+		const slot = slots.findIndex((candidate, index) => candidate.pos === pos && !taken.has(index));
+		if (slot < 0) return operation;
+		taken.add(slot);
+		return [
+			"p",
+			operation[1],
+			slot
+		];
+	});
+}
+/**
+* What the seed of the matches reads of a trace. Neither a move of a signed player (`['s', from, to]`)
+* nor the choice between two slots of one position changes the team, so neither may buy another
+* campaign: a player counts in the position he ends the draft in.
+*/
+function dailyTraceSeedKey(trace) {
+	return traceSeedKey(trace, opsWithCanonicalSlots(trace.d, trace.f));
+}
+function lineupInSigningOrder(xi, ops) {
+	const signedAt = new Map(opsWithFinalSlots(ops).flatMap((operation, index) => operation[0] === "p" ? [[operation[2], index]] : []));
+	return orderWithinPositions(xi, (_, slot) => signedAt.get(slot) ?? ops.length);
+}
+function endsInSigningOrder(ops, formationId) {
+	return JSON.stringify(opsWithFinalSlots(ops)) === JSON.stringify(opsWithCanonicalSlots(ops, formationId));
+}
+/** The line-up the World Cup matches of a Daily season play with, by the rule of the club's XI. */
+function dailyWorldCupLineup(xi, trace) {
+	return Array.isArray(trace.w) ? lineupInSigningOrder(xi, trace.w) : xi;
+}
+/**
+* The key of the builds up to 841decc0, which read the slot each player was signed into. Only the
+* verifier uses it, with the XI in the order of its slots, as those builds played it. It can go once no
+* such build is in use and no run started on one can still arrive.
+*/
+function dailyTraceEntrySlotSeedKey(trace) {
+	return traceSeedKey(trace, trace.d.filter((operation) => operation[0] !== "s"));
 }
 function newMatchRng() {
 	return mulberry32(randomSeed());
 }
-function dailyTraceMatchSeed(cfg, trace) {
-	return avalanche((cfg.seed ?? 0) ^ hashString(dailyTraceSeedKey(trace)) ^ 14336);
+function dailyMatchSeed(cfg, seedKey) {
+	return avalanche((cfg.seed ?? 0) ^ hashString(seedKey) ^ 14336);
+}
+/** The campaign of a run as a build up to 841decc0 plays it. */
+function entrySlotLiveRng(cfg, trace) {
+	return mulberry32(dailyMatchSeed(cfg, dailyTraceEntrySlotSeedKey(trace)));
 }
 function dailyLiveRng(cfg, trace) {
-	if (cfg.daily && trace && cfg.seed !== void 0) return mulberry32(dailyTraceMatchSeed(cfg, trace));
+	if (cfg.daily && trace && cfg.seed !== void 0) return mulberry32(dailyMatchSeed(cfg, dailyTraceSeedKey(trace)));
 	return newMatchRng();
 }
 function drawRngForConfig(cfg, currentRng) {
@@ -13765,7 +13850,8 @@ function bundesligaHistoryStarsField(pots, need) {
 	}
 	return [...first, ...rest].slice(0, need);
 }
-function buildSeasonFromConfig(cfg, team, xi, drawRng, dailyTrace, pools) {
+function buildSeasonFromConfig(cfg, team, draftedXI, drawRng, dailyTrace, pools) {
+	const xi = cfg.daily && dailyTrace && !cfg.manager ? lineupInSigningOrder(draftedXI, dailyTrace.d) : draftedXI;
 	const catalogRevision = usesPositionCatalog(cfg.catalogRevision, pools.engineVersion ?? cfg.engineVersion) ? cfg.catalogRevision : void 0;
 	const need = teamsForConfig(cfg) - 1;
 	const isCdB = cfg.mode === "copadobrasil";
@@ -13883,8 +13969,8 @@ function normalizeTrace(value) {
 	}
 	return trace;
 }
-function countRerolls(ops) {
-	return ops.filter((operation) => operation[0] === "r").length;
+function needsMemberRerolls(draft, encyclopedia) {
+	return draft.rerollsTotal - draft.rerolls > rerollBudget(encyclopedia, false).total;
 }
 function duelSideFromDraftOps(ops) {
 	const firstPick = ops.find((operation) => operation[0] === "p");
@@ -13894,6 +13980,7 @@ function duelSideFromDraftOps(ops) {
 }
 function applyDailyDraftTraceOps(draft, ops, label) {
 	let state = draft;
+	let noEffectRerolls = 0;
 	if (ops.length > 80) return {
 		ok: false,
 		reason: `${label}:too-many-ops`
@@ -13904,15 +13991,20 @@ function applyDailyDraftTraceOps(draft, ops, label) {
 				ok: false,
 				reason: `${label}:reroll-after-complete`
 			};
-			if (state.dailyDuel && !state.dailyDuel.selected) {
-				state = reroll(state);
-				continue;
-			}
+			if (state.dailyDuel && !state.dailyDuel.selected) return {
+				ok: false,
+				reason: `${label}:reroll-before-duel`
+			};
 			if (state.rerolls <= 0) return {
 				ok: false,
 				reason: `${label}:reroll-budget`
 			};
-			state = reroll(state);
+			const rerolled = reroll(state);
+			if (rerolled === state && ++noEffectRerolls > 4) return {
+				ok: false,
+				reason: `${label}:no-effect-rerolls`
+			};
+			state = rerolled;
 			continue;
 		}
 		if (operation[0] === "s") {
@@ -13965,7 +14057,12 @@ function needsReplayWorldCupDraft(season) {
 	const fixture = season.mode === "season" && season.phase === "league" ? season.seasonSchedule?.[season.round] : void 0;
 	return !!fixture && seasonFixtureCompetition(fixture.label, season.league) === "worldCup" && !season.worldCupDraftDone;
 }
-function applyReplayWorldCupChoice(cfg, season, rng, trace, pools) {
+var MEMBERSHIP_UNCONFIRMED = {
+	ok: false,
+	reason: "membership-unconfirmed",
+	indeterminate: true
+};
+function applyReplayWorldCupChoice(cfg, season, rng, trace, pools, paidEntitled, callUpAsDrafted) {
 	if (trace.w === "decline") {
 		declineSeasonWorldCup(season);
 		return { ok: true };
@@ -13975,9 +14072,11 @@ function applyReplayWorldCupChoice(cfg, season, rng, trace, pools) {
 		reason: "worldcup-trace-missing",
 		indeterminate: true
 	};
-	const applied = applyDraftTraceOps(startWorldCupDraftFromConfig(cfg, rng, pools), trace.w, "worldCup");
+	const applied = applyDailyDraftTraceOps(startWorldCupDraftFromConfig(cfg, rng, pools), trace.w, "worldCup");
 	if (!applied.ok) return applied;
-	const xi = xiFromDraft(applied.draft);
+	if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED;
+	const draftedXI = xiFromDraft(applied.draft);
+	const xi = callUpAsDrafted ? draftedXI : dailyWorldCupLineup(draftedXI, trace);
 	season.worldCupXI = xi;
 	season.worldCupTeam = {
 		...season.teams[season.userIndex],
@@ -14032,7 +14131,20 @@ function sameReplayScore(row, score) {
 	if (row.isPerfect !== score.isPerfect) return "is_perfect";
 	return null;
 }
-function replayDailyChallengeScore(row, trace, pools, authoritative) {
+function olderCampaigns(trace) {
+	const sameClub = dailyTraceEntrySlotSeedKey(trace) === dailyTraceSeedKey(trace) && endsInSigningOrder(trace.d, trace.f);
+	const sameCallUp = !Array.isArray(trace.w) || endsInSigningOrder(trace.w, trace.f);
+	if (sameClub && sameCallUp) return [];
+	const older = {
+		entrySlots: true,
+		callUpAsDrafted: true
+	};
+	return sameClub || sameCallUp ? [older] : [older, {
+		entrySlots: true,
+		callUpAsDrafted: false
+	}];
+}
+function replayDailyChallengeScore(row, trace, pools, paidEntitled, authoritative, { entrySlots, callUpAsDrafted }) {
 	const dayIndex = challengeDayFromNumber(row.daily_number);
 	const isExtraSlot = row.challenge_key === `${row.challenge_date}:${row.pool}:x`;
 	const expected = authoritative ?? (isExtraSlot ? dailyExtraChallengeFor(dayIndex) : dailyChallengeFor(row.pool, dayIndex));
@@ -14085,19 +14197,14 @@ function replayDailyChallengeScore(row, trace, pools, authoritative) {
 	const rerolls = rerollBudget(cfg.encyclopedia, true).total;
 	const applied = applyDailyDraftTraceOps(isDailyDuel ? startDailyDuelDraft(pool, formation, mulberry32(expected.seed), isExtraSlot ? resolveDailyExtraDuel(dayIndex, pool) : resolveDailyDuel(dayIndex, pool), rerolls, expected.stars, potPicksFor(cfg.mode), 0, pools.engineVersion) : startDraft(pool, formation, mulberry32(expected.seed), rerolls, expected.stars, potPicksFor(cfg.mode), 0, pools.engineVersion), trace.d, "draft");
 	if (!applied.ok) return applied;
+	if (!paidEntitled && needsMemberRerolls(applied.draft, cfg.encyclopedia)) return MEMBERSHIP_UNCONFIRMED;
 	const xi = xiFromDraft(applied.draft);
-	const seasonBuild = buildSeasonFromConfig(cfg, buildUserTeam(cfg, xi), xi, drawRngForConfig(cfg), trace, pools);
-	const season = seasonBuild.season;
-	const matchRng = seasonBuild.liveRng;
-	if (!matchRng) return {
-		ok: false,
-		reason: "match-rng",
-		indeterminate: true
-	};
+	const { season } = buildSeasonFromConfig(cfg, buildUserTeam(cfg, xi), xi, drawRngForConfig(cfg), entrySlots ? null : trace, pools);
+	const matchRng = entrySlots ? entrySlotLiveRng(cfg, trace) : dailyLiveRng(cfg, trace);
 	let guard = 0;
 	while (!terminalSeason(season) && guard++ < 240) {
 		if (needsReplayWorldCupDraft(season)) {
-			const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools);
+			const callup = applyReplayWorldCupChoice(cfg, season, matchRng, trace, pools, paidEntitled, callUpAsDrafted);
 			if (!callup.ok) return callup;
 			continue;
 		}
@@ -14164,25 +14271,25 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 		status: "mismatch",
 		reason: "encyclopedia-not-allowed"
 	};
-	const traceEncyclopedia = trace.e === 1;
-	const maxMemberRerolls = rerollBudget(traceEncyclopedia, true).total;
-	const maxFreeRerolls = rerollBudget(traceEncyclopedia, false).total;
-	const draftRerolls = countRerolls(trace.d);
-	const worldCupRerolls = Array.isArray(trace.w) ? countRerolls(trace.w) : 0;
-	if (draftRerolls > maxMemberRerolls || worldCupRerolls > maxMemberRerolls) return {
-		status: "mismatch",
-		reason: "reroll-budget"
-	};
 	if ((trace.a ?? 1) > 2) return {
 		status: "mismatch",
 		reason: "attempt-budget"
 	};
-	if ((draftRerolls > maxFreeRerolls || worldCupRerolls > maxFreeRerolls || (trace.a ?? 1) > 1) && !options.paidEntitled) return {
+	if ((trace.a ?? 1) > 1 && !options.paidEntitled) return {
 		status: "indeterminate",
 		reason: "membership-unconfirmed"
 	};
+	const verification = verifyCampaign(row, trace, options, pools, {
+		entrySlots: false,
+		callUpAsDrafted: false
+	});
+	if (verification.status === "match") return verification;
+	const older = olderCampaigns(trace).map((rules) => verifyCampaign(row, trace, options, pools, rules));
+	return older.find(({ status }) => status === "match") ?? older.find(({ status }) => status === "indeterminate") ?? verification;
+}
+function verifyCampaign(row, trace, options, pools, rules) {
 	try {
-		const replay = replayDailyChallengeScore(row, trace, pools, options.authoritativeChallenge);
+		const replay = replayDailyChallengeScore(row, trace, pools, options.paidEntitled, options.authoritativeChallenge, rules);
 		if (!replay.ok) return replay.indeterminate ? {
 			status: "indeterminate",
 			reason: replay.reason
@@ -14213,7 +14320,7 @@ async function verifyDailyChallengeReplay$1(row, rawTrace, options, pools) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd";
+var ENGINE_FINGERPRINT = "913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -14235,7 +14342,9 @@ var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
 	"fb31fed7b3f1e28152ba67d45f12d532516ac8d3d5897dc0bd32710ab0fcf597",
 	"ac97336dd2d7c26d3725f537a84966e9dd477d35ba908511b81cd2e1d1cf96d5",
 	"339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20",
-	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077"
+	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077",
+	"6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd",
+	"841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9"
 ];
 function multiplayerRolloutFingerprintCompatible(fingerprint) {
 	return typeof fingerprint === "string" && MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS.some((candidate) => candidate === fingerprint);

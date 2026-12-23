@@ -6,8 +6,8 @@ import {
 } from '../engine/draft'
 import { L } from '../i18n'
 import { DialogOverlay } from '../components/DialogOverlay'
-import { DraftAlbumPage, DraftDock, DraftLineup, DraftMemberPerk, DraftRerollLabel, DraftStatus } from '../components/DraftAlbum'
-import { baseRerollCount, draftAverage, draftSlotLabel, useMemberRerollGrant, useShowLineupWhenDone } from '../draftUi'
+import { DraftAlbumPage, DraftDock, DraftLineup, DraftMemberPerk, DraftRerollLabel, DraftRerollNotice, DraftStatus } from '../components/DraftAlbum'
+import { baseRerollCount, draftAverage, draftSlotLabel, noOtherSquadText, useMemberRerollGrant, useShowLineupWhenDone } from '../draftUi'
 import { trackEvent } from '../analytics'
 import { useNativeBackHandler } from '../nativeBack'
 import type { DailyTraceStage } from '../dailyLeaderboard'
@@ -146,12 +146,18 @@ export function Draft({
   // Becoming a member mid-draft grants the member's extra re-roll on the spot.
   useMemberRerollGrant(draft, onChange, encyclopedia, !disableMemberBonus)
 
+  // The engine gives the same draft back when the pot has no other squad. That is no re-roll: the
+  // server counts the ones in the trace, so it must not go there.
+  const rerolled = useMemo(() => reroll(draft), [draft])
+  const canReroll = rerolled !== draft
   const doReroll = () => {
-    if (draft.rerolls <= 0) return
+    if (!canReroll) return
     onTraceReroll?.(traceStage)
-    onChange(reroll(draft))
+    onChange(rerolled)
   }
   const done = isDraftDone(draft)
+  const noOtherSquad = !done && draft.rerolls > 0 && !canReroll
+  const rerollNoticeId = useId()
   // A room confirms the XI on the last pick and leaves this screen: nothing to show there.
   const screenRef = useShowLineupWhenDone(done && !autoDoneOnComplete)
   const picked = draft.picks.filter((p): p is PickedPlayer => p !== null)
@@ -193,13 +199,15 @@ export function Draft({
     <button
       type="button"
       className="btn red draft-reroll"
-      disabled={draft.rerolls <= 0}
+      disabled={!canReroll}
       onClick={doReroll}
-      title={L('Não curtiu o elenco sorteado? Sorteie outro elenco.', 'Don\'t fancy the drawn squad? Re-roll for another.', '¿No te gustó el plantel sorteado? Sortea otro elenco.')}
+      aria-describedby={noOtherSquad ? rerollNoticeId : undefined}
+      title={noOtherSquad ? noOtherSquadText() : L('Não curtiu o elenco sorteado? Sorteie outro elenco.', 'Don\'t fancy the drawn squad? Re-roll for another.', '¿No te gustó el plantel sorteado? Sortea otro elenco.')}
     >
       <DraftRerollLabel rerolls={draft.rerolls} />
     </button>
   )
+  const rerollNotice = noOtherSquad && <DraftRerollNotice id={rerollNoticeId} />
   const memberPerk = <DraftMemberPerk onUpsell={onUpsell} enabled={!disableMemberBonus} />
   const startButton = done && !autoDoneOnComplete && (
     <button type="button" className="btn green draft-start" onClick={() => onDone(draft)}>
@@ -317,16 +325,20 @@ export function Draft({
         />
         {/* In the shell the tray took the place of the dock: the buttons of the draw stay at the top of the page. */}
         {shell ? !done && (
-          <div className="draft-shell-actions">
-            {rerollButton}
-            {memberPerk}
-          </div>
+          <>
+            <div className="draft-shell-actions">
+              {rerollButton}
+              {memberPerk}
+            </div>
+            {rerollNotice}
+          </>
         ) : (
           <DraftDock
             count={picked.length}
             total={slotCount}
             note={avgLabel ?? L('escale seu time', 'build your XI', 'arma tu once')}
             clock={clock}
+            notice={rerollNotice}
           >
             {!done && (
               <>

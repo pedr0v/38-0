@@ -1081,7 +1081,10 @@ export function MatchPitch3D({
       }
       updateSim3DTactics(liveSim, live.formationId, live.style, live.userPlayerNames)
       const previousAction = liveSim.action
-      const halftimeKickoff = (live.halftime || live.secondHalf) && !secondHalfPrepared && !live.isReplay
+      // A penalty called at 45' is still taken in the first half, even when the clock reads 46'.
+      const penaltyUnderWay = !live.halftime && live.nextPenalty?.kind === 'missed' &&
+        Boolean(liveSim.penaltyStagedSide || liveSim.activeFoul?.isPenalty || liveSim.pendingPenaltyMiss)
+      const halftimeKickoff = (live.halftime || live.secondHalf) && !secondHalfPrepared && !live.isReplay && !penaltyUnderWay
       if (halftimeKickoff) {
         secondHalfPrepared = true
         const kickoff = createSim3DState(home, seed, live.formationId, live.style, 'right')

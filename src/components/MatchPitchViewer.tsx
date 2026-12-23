@@ -60,10 +60,14 @@ export function MatchPitchViewer({ matchKey, canReplay, onUnavailable, onStatusC
   }, [])
 
   useEffect(() => {
-    if (!active || !ready || !onStatusChange) return
-    onStatusChange({ matchKey, replaying })
-    return () => onStatusChange(null)
+    if (active && ready) onStatusChange?.({ matchKey, replaying })
   }, [active, ready, matchKey, replaying, onStatusChange])
+
+  // Apart from the status, because a replay changes the status without leaving the scene.
+  useEffect(() => {
+    if (!active || !ready) return
+    return () => onStatusChange?.(null)
+  }, [active, ready, matchKey, onStatusChange])
 
   const handleReady = useCallback(() => setReady(true), [])
   const handleReplayEnd = useCallback(() => setReplaying(false), [])

@@ -540,29 +540,34 @@ export function withoutRecount(career: CareerStats): CareerStats {
 
 // Overwrite the local trophy room (after a cloud merge). Records are capped at the shown top-20;
 // career is written as-is so it never regresses (it's NOT recomputed from the capped records).
-export function writeTrophyRoom(records: RecordEntry[], career: CareerStats, scope?: StorageScope): void {
+// False when the browser refused either write; the records may then be stored without the career.
+export function writeTrophyRoom(records: RecordEntry[], career: CareerStats, scope?: StorageScope): boolean {
   try {
     localStorage.setItem(scopedStorageKey(KEY, scope), JSON.stringify(trimRecords(records)))
     localStorage.setItem(scopedStorageKey(CAREER_KEY, scope), JSON.stringify(normalizeCareer(career)))
   } catch (error) {
     console.warn('[records] failed to persist trophy room', error)
-    return
+    return false
   }
   emitChange()
+  return true
 }
 
 // Anonymous progress is transferred exactly once: after a successful local merge the anonymous
 // bucket is removed, so a later account on the same browser can never inherit the previous user.
+// While a write is refused the bucket stays and the next sign-in claims it again: both merges are
+// idempotent, so a claim that stored only the records does not count a campaign twice.
 // A server recount belongs to the account it was computed for, so the account's copy wins.
 export function claimAnonymousTrophyRoom(userId: string): void {
   const anonymousRecords = readRecords(null)
   const anonymousCareer = readCareer(null)
   if (anonymousRecords.length === 0 && anonymousCareer.campaigns === 0) return
-  writeTrophyRoom(
+  const written = writeTrophyRoom(
     mergeRecords(readRecords(userId), anonymousRecords),
     mergeCareer(readCareer(userId), withoutRecount(anonymousCareer)),
     userId,
   )
+  if (!written) return
   localStorage.removeItem(scopedStorageKey(KEY, null))
   localStorage.removeItem(scopedStorageKey(CAREER_KEY, null))
 }

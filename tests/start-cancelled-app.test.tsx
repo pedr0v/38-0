@@ -218,13 +218,14 @@ async function loadApp({ lateAuth = false } = {}) {
       setActiveStorageUser(userId)
       app.rerender(as({ ...auth, userId }))
     },
+    endPatronTier: () => app.rerender(as({ ...auth, patron: false })),
   }
 }
 /** Opens the app on `path`, with `before` as the page Back goes to. */
 async function openApp(path: string, before: string) {
   window.history.replaceState(null, '', before)
   window.history.pushState(null, '', path)
-  await loadApp()
+  return loadApp()
 }
 async function closeApp() {
   cleanup()
@@ -557,11 +558,12 @@ it.each([
 /** The ranked Daily open at /play, with the Home under it. */
 async function openRankedDaily() {
   configs.home = await rankedDaily()
-  await openApp('/', '/arquivo')
+  const app = await openApp('/', '/arquivo')
   await press('start from the Home')
   await startHeld(1)
   await endMinimumWait(1)
   expect(await openedGame()).toContain('Daily FC')
+  return app
 }
 
 it('offers the ranked Daily that was open when Back went to the Home, as many times as it is left', async () => {
@@ -751,11 +753,12 @@ it.each(STARTS_OVER_THE_DAILY)('starts %s over the pending ranked Daily after a 
 
 /** The season of the ranked Daily in progress, left with Back: only its campaign is saved. */
 async function leaveRankedSeason() {
-  await openRankedDaily()
+  const app = await openRankedDaily()
   await finishDraft('Daily FC')
   await browserBack()
   expect(await homeOffer()).toBe('continue the season of Daily FC')
   expect(await savedDraftTeam()).toBeUndefined()
+  return app
 }
 
 it.each(STARTS_OVER_THE_DAILY)('keeps the season of the ranked Daily when the person says no to %s', async (_what, _team, configure) => {
@@ -832,6 +835,72 @@ it.each([
     if (config.daily === undefined) expect(await savedDraftTeam()).toBe(before)
   }
   expect(asked).not.toHaveBeenCalled()
+}, 20_000)
+
+const pendingDailies = [
+  {
+    what: 'draft',
+    leaveDaily: async () => {
+      const app = await openRankedDaily()
+      await browserBack()
+      return app
+    },
+  },
+  { what: 'season', leaveDaily: leaveRankedSeason },
+]
+/** All that a start could take from the account: both saves and the attempts of the day. */
+async function progressOf(owner: string) {
+  const [{ challengeDayIndex }, { dailyAttemptsToday, loadDraftSnapshot, loadGame }] = await Promise.all([
+    import('../src/engine/daily'),
+    import('../src/persistence'),
+  ])
+  return { draft: loadDraftSnapshot(owner), game: loadGame(owner), attempts: dailyAttemptsToday('br', challengeDayIndex(Date.now()), owner) }
+}
+
+it.each(pendingDailies)('starts nothing on a yes given after the account changed, with the $what of the ranked Daily pending', async ({ leaveDaily }) => {
+  const { switchAccount } = await leaveDaily()
+  const before = await progressOf(USER)
+  const answers: ((yes: boolean) => void)[] = []
+  const { setConfirmHost } = await import('../src/confirm')
+  const removeHost = setConfirmHost(() => new Promise((resolve) => { answers.push(resolve) }))
+  try {
+    // A start that goes on would use the second attempt.
+    configs.home = { ...await rankedDaily(), teamName: 'Second FC', dailyAttempt: 2 }
+    await press('start from the Home')
+    await waitFor(() => expect(answers).toHaveLength(1))
+    await act(async () => { switchAccount('patron-2') })
+    await act(async () => {
+      answers[0](true)
+      await new Promise((done) => setTimeout(done, 0))
+      await vi.dynamicImportSettled()
+    })
+  } finally {
+    removeHost()
+  }
+
+  // Only the start of the Daily itself ever reached the loading screen.
+  expect(minimumWaits).toHaveLength(1)
+  expect(starts.settled).toBe(1)
+  expect(loadingScreen()).toBeNull()
+  expect(location.pathname).toBe('/')
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+  expect(await progressOf(USER)).toEqual(before)
+  expect(await progressOf('patron-2')).toEqual({ draft: null, game: null, attempts: 0 })
+}, 20_000)
+
+it.each(pendingDailies)('opens the member offer and asks nothing when a practice run needs the Patrono tier, with the $what of the ranked Daily pending', async ({ leaveDaily }) => {
+  const { endPatronTier } = await leaveDaily()
+  const before = await progressOf(USER)
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(true)
+  await act(async () => { endPatronTier() })
+  configs.home = practice
+  await press('start from the Home')
+
+  await waitFor(() => expect(location.pathname).toBe('/benefits'))
+  expect(asked).not.toHaveBeenCalled()
+  expect(minimumWaits).toHaveLength(1)
+  expect(starts.settled).toBe(1)
+  expect(await progressOf(USER)).toEqual(before)
 }, 20_000)
 
 const loads = [{ load: 'the account known at once', lateAuth: false }, { load: 'the account known late', lateAuth: true }]

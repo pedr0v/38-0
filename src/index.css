@@ -2726,6 +2726,38 @@ body .app:has(.multiplayer-screen) {
     padding-right: 0;
   }
 }
+/* The column is too narrow here for a nation and its year on one line: the number columns give
+   what they can spare and the name wraps, since the year is what tells two squads apart. */
+@media (max-width: 359.98px) {
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .team-name-copy {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:not(.name),
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:not(.name) {
+    width: 17px;
+    padding-right: 1px;
+    padding-left: 1px;
+  }
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:first-child,
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:first-child {
+    width: 17px;
+    padding-left: 0;
+  }
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:nth-child(3),
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:nth-child(3) {
+    width: 24px;
+  }
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings th:last-child,
+  :is(.multiplayer-room-side, .multiplayer-live-side) .multiplayer-standings-box .standings td:last-child {
+    width: 30px;
+    padding-right: 0;
+  }
+}
 .multiplayer-room-ranking {
   padding: 20px 24px;
 }
@@ -5029,6 +5061,15 @@ table.standings {
   .final-actions { gap: 8px; }
   .final-actions .btn { flex: 1 1 100%; }
   .final-actions .share-primary { font-size: 19px; padding: 13px 14px; }
+}
+
+/* Below 360px a long nation and its year do not fit on one line: they wrap instead of losing the year. */
+@media (max-width: 359.98px) {
+  .standings td.standings-team {
+    max-width: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* ───────────── ad slots (newspaper classifieds) ───────────── */

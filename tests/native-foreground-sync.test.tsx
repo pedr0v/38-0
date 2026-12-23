@@ -328,7 +328,7 @@ describe('a sync that fails', () => {
     expect(Date.now() - startedAt).toBe(300_000)
     const inTheMinuteFrom = (start: number) => calls.filter((at) => at >= start && at < start + 60).length
     expect(Math.max(...calls.map(inTheMinuteFrom))).toBe(3)
-    expect(calls.length).toBeLessThanOrEqual(7)
+    expect(calls.length).toBe(7)
   })
 
   it('on the return from the subscriptions screen is tried again at once by the next return, one time', async () => {

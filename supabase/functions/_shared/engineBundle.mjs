@@ -11480,6 +11480,7 @@ function displayStagePart(part) {
 	if (leg) return `${displayStagePart(leg[1])} — ${/ida|1st/i.test(leg[2]) ? L("ida", "1st leg", "ida") : L("volta", "2nd leg", "vuelta")}`;
 	const lower = compact.toLowerCase();
 	if (lower === "grupos") return L("grupos", "group stage", "grupos");
+	if (lower === "fase de liga") return L("fase de liga", "league phase", "fase de liga");
 	if (lower === "final") return L("FINAL", "FINAL", "FINAL");
 	if (lower === "play-off") return L("play-off", "play-off", "play-off");
 	if (lower === "16 avos") return L("16 avos", "Round of 32", "16avos");
@@ -14320,7 +14321,7 @@ function verifyCampaign(row, trace, options, pools, rules) {
 }
 //#endregion
 //#region src/engine/engineFingerprint.generated.ts
-var ENGINE_FINGERPRINT = "913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9";
+var ENGINE_FINGERPRINT = "095bcaa1626b49973558e94375ba593c78c9fb1c528ccc57c49e64fb8928615b";
 //#endregion
 //#region src/engine/engineCompatibility.ts
 var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
@@ -14344,7 +14345,8 @@ var MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
 	"339b33ab03b624f6437b37e7cb394a7ccb4f3d98a1f7434f8d9a7376da3b7c20",
 	"357ff84a65b0bf6f944f65410134ae7a83d2f3178a26727a710944e0e8811077",
 	"6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e53536145ecce43dfc8abd",
-	"841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9"
+	"841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9",
+	"913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9"
 ];
 function multiplayerRolloutFingerprintCompatible(fingerprint) {
 	return typeof fingerprint === "string" && MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS.some((candidate) => candidate === fingerprint);

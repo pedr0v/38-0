@@ -65,6 +65,9 @@ export const MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS = [
   // the order of its XI read the final line-up (src/engine/dailyReplay.ts), which no room uses: that
   // client plays every room as before.
   '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9',
+  // The build of main at 9841dea. After it only the displayed name of the Champions league phase
+  // changes (src/engine/season.ts), which no room reads: that client plays every room as before.
+  '913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9',
 ] as const
 
 export function multiplayerRolloutFingerprintCompatible(fingerprint: unknown): fingerprint is string {

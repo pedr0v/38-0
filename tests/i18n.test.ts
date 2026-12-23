@@ -1,6 +1,8 @@
 import { describe, it, expect, afterEach } from 'vitest'
 import { LANGS, setLang, getLang, tr, nationName, type Lang } from '../src/i18n'
 import { seasonCompetitionSummaries, seasonEliminationStage, seasonFixtureDisplayLabel, type SeasonState, type UserMatch } from '../src/engine/season'
+import type { League } from '../src/engine/sim'
+import { POOLS, startSeason } from './harness'
 
 const original = getLang()
 afterEach(() => setLang(original))
@@ -83,4 +85,45 @@ describe('season labels display in every supported language', () => {
       expect(seasonCompetitionSummaries(season).find((c) => c.key === 'worldCup')?.status).toMatch(expected[lang].status)
     })
   }
+
+  const leaguePhase: Record<Lang, { fixture: string; exit: string; status: string }> = {
+    pt: { fixture: 'Champions · fase de liga · 3ª rodada', exit: 'fase de liga', status: 'Eliminado · fase de liga' },
+    en: { fixture: 'Champions League · league phase · Matchday 3', exit: 'league phase', status: 'Eliminated · league phase' },
+    es: { fixture: 'Champions · fase de liga · Jornada 3', exit: 'fase de liga', status: 'Eliminado · fase de liga' },
+  }
+
+  it.each(LANGS)('names the league phase of the Champions in %s', (lang) => {
+    setLang(lang)
+    const label = 'Champions · fase de liga · 3ª rodada'
+    expect(seasonFixtureDisplayLabel(label, 'english')).toBe(leaguePhase[lang].fixture)
+    expect(seasonEliminationStage(label)).toBe(leaguePhase[lang].exit)
+
+    const season = {
+      mode: 'season',
+      league: 'english',
+      userIndex: 0,
+      history: [{ opponent: 1, home: true, score: { homeGoals: 0, awayGoals: 1 }, scorers: [], oppScorers: [], events: [], label }],
+      table: [],
+      seasonEliminated: { continental: true },
+    } as unknown as SeasonState
+    expect(seasonCompetitionSummaries(season).find((c) => c.key === 'continental')?.status).toBe(leaguePhase[lang].status)
+  })
+
+  // A stage the display does not know falls through in the stored Portuguese.
+  const SAME_IN_ENGLISH = ['play-off', 'semifinal', 'FINAL']
+
+  it.each<[League, keyof typeof POOLS, number]>([
+    ['brasileirao', 'brasileirao', 0],
+    ['english', 'english', 8],
+  ])('translates every stage of the %s season calendar and keeps the stored labels', (league, pool, leaguePhaseGames) => {
+    setLang('en')
+    const { s } = startSeason('season', league, POOLS[pool](), 1, 0)!
+    const labels = s.seasonSchedule!.map((fixture) => fixture.label)
+    const untranslated = labels.flatMap((label) => {
+      const shown = seasonFixtureDisplayLabel(label, league).split(' · ')
+      return label.split(' · ').filter((part, i) => i > 0 && part === shown[i] && !SAME_IN_ENGLISH.includes(part))
+    })
+    expect(untranslated).toEqual([])
+    expect(labels.filter((label) => label.includes('fase de liga'))).toHaveLength(leaguePhaseGames)
+  })
 })

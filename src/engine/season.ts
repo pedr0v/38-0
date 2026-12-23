@@ -132,6 +132,7 @@ function displayStagePart(part: string): string {
   }
   const lower = compact.toLowerCase()
   if (lower === 'grupos') return L('grupos', 'group stage', 'grupos')
+  if (lower === 'fase de liga') return L('fase de liga', 'league phase', 'fase de liga')
   if (lower === 'final') return L('FINAL', 'FINAL', 'FINAL')
   if (lower === 'play-off') return L('play-off', 'play-off', 'play-off')
   if (lower === '16 avos') return L('16 avos', 'Round of 32', '16avos')

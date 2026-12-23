@@ -194,12 +194,13 @@ async function savedDraftTeam() {
   const { loadDraftSnapshot } = await import('../src/persistence')
   return loadDraftSnapshot(USER)?.config.teamName
 }
-async function attemptsUsed(): Promise<number> {
-  const [{ challengeDayIndex }, { dailyAttemptsToday }] = await Promise.all([
+async function attemptsUsed(owner = USER): Promise<number> {
+  const [{ groupForDaily, todaysChallenge }, { dailyAttemptsToday }] = await Promise.all([
     import('../src/engine/daily'),
     import('../src/persistence'),
   ])
-  return dailyAttemptsToday('br', challengeDayIndex(Date.now()), USER)
+  const today = todaysChallenge('br', Date.now())
+  return dailyAttemptsToday(groupForDaily(today.league, today.mode), today.dayIndex, owner)
 }
 
 /** `lateAuth`: the account is known only after the first screen, as when a signed-in player loads the page. */
@@ -850,11 +851,8 @@ const pendingDailies = [
 ]
 /** All that a start could take from the account: both saves and the attempts of the day. */
 async function progressOf(owner: string) {
-  const [{ challengeDayIndex }, { dailyAttemptsToday, loadDraftSnapshot, loadGame }] = await Promise.all([
-    import('../src/engine/daily'),
-    import('../src/persistence'),
-  ])
-  return { draft: loadDraftSnapshot(owner), game: loadGame(owner), attempts: dailyAttemptsToday('br', challengeDayIndex(Date.now()), owner) }
+  const { loadDraftSnapshot, loadGame } = await import('../src/persistence')
+  return { draft: loadDraftSnapshot(owner), game: loadGame(owner), attempts: await attemptsUsed(owner) }
 }
 
 it.each(pendingDailies)('starts nothing on a yes given after the account changed, with the $what of the ranked Daily pending', async ({ leaveDaily }) => {

@@ -6,6 +6,7 @@
 // takes the place of that Daily.
 // The Home offers the draft that is saved when it opens, also after Back from a Daily already open.
 // Only a ranked Daily goes before a season in progress: a replay waits until that season is over.
+// A page load follows the same order, except for a replay that was on screen.
 import './dom-setup'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -14,6 +15,7 @@ import { setLang } from '../src/i18n'
 import type { GameConfig } from '../src/screens/Home'
 import type { SeasonState } from '../src/engine/season'
 import { POOLS, runSeason } from './harness'
+import { widthMedia } from './shell-boot'
 
 type NativeListener = (payload: { canGoBack?: boolean }) => void
 
@@ -64,8 +66,9 @@ vi.mock('../src/gameFlow', async (importOriginal) => {
 
 /** The configs the stubs of the two screens start. */
 const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown, rematch: null as unknown }))
-// Like the real Home, the draft it is given goes before the saved season.
-vi.mock('../src/screens/Home', async () => {
+// Like the real Home, the draft it is given goes before the saved season. A test that needs the
+// history writes of the real one unmocks it.
+const homeStub = async () => {
   const { saveSummary } = await import('../src/persistence')
   type Props = Parameters<typeof import('../src/screens/Home')['Home']>[0]
   return {
@@ -81,7 +84,7 @@ vi.mock('../src/screens/Home', async () => {
       )
     },
   }
-})
+}
 vi.mock('../src/screens/DailyArchive', () => ({
   DailyArchive: ({ onStart }: { onStart: (config: GameConfig) => void }) => (
     <button type="button" onClick={() => onStart(configs.archive as GameConfig)}>start from the archive</button>
@@ -198,17 +201,45 @@ async function attemptsUsed(): Promise<number> {
   return dailyAttemptsToday('br', challengeDayIndex(Date.now()), USER)
 }
 
-/** Opens the app on `path`, with `before` as the page Back goes to. */
-async function openApp(path: string, before: string) {
-  window.history.replaceState(null, '', before)
-  window.history.pushState(null, '', path)
+/** `lateAuth`: the account is known only after the first screen, as when a signed-in player loads the page. */
+async function loadApp({ lateAuth = false } = {}) {
   const [{ default: App }, { AuthCtx }, { setActiveStorageUser }] = await Promise.all([
     import('../src/App'),
     import('../src/authContext'),
     import('../src/storageScope'),
   ])
   setActiveStorageUser(USER)
-  render(<AuthCtx.Provider value={auth}><App /></AuthCtx.Provider>)
+  const as = (value: AuthValue) => <AuthCtx.Provider value={value}><App /></AuthCtx.Provider>
+  const app = render(as(lateAuth ? { ...auth, ready: false, userId: null, isRegistered: false } : auth))
+  if (lateAuth) app.rerender(as(auth))
+  return {
+    switchAccount: (userId: string) => {
+      setActiveStorageUser(userId)
+      app.rerender(as({ ...auth, userId }))
+    },
+  }
+}
+/** Opens the app on `path`, with `before` as the page Back goes to. */
+async function openApp(path: string, before: string) {
+  window.history.replaceState(null, '', before)
+  window.history.pushState(null, '', path)
+  await loadApp()
+}
+async function closeApp() {
+  cleanup()
+  await vi.dynamicImportSettled()
+  vi.resetModules()
+}
+/** Loads the page again on the history entry on view, which keeps its state. */
+async function reload(options?: Parameters<typeof loadApp>[0]) {
+  await closeApp()
+  return loadApp(options)
+}
+/** Loads the app on an entry it did not write, as the return from a checkout does. */
+async function openAgain(path: string, options?: Parameters<typeof loadApp>[0]) {
+  await closeApp()
+  window.history.pushState(null, '', path)
+  await loadApp(options)
 }
 /** What the Home offers to continue. */
 const homeOffer = async () => {
@@ -261,6 +292,7 @@ const startEvents = () => eventNames().filter((name) => START_EVENTS.includes(na
 let gtag: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
+  vi.doMock('../src/screens/Home', homeStub)
   localStorage.clear()
   setLang('en')
   starts.settled = 0
@@ -578,7 +610,8 @@ async function savedGame() {
   return { config, season, userXI }
 }
 
-it.each([
+/** The two replays, opened over the season in progress of Ordinary FC. */
+const replays = [
   {
     what: 'archive replay', team: 'Replay FC',
     openReplay: async () => {
@@ -596,13 +629,19 @@ it.each([
       await press('start the rematch')
     },
   },
-])('offers the season in progress, not the $what that was open when Back went to the Home', async ({ team, openReplay }) => {
+]
+async function openReplayOverSeason({ team, openReplay }: typeof replays[number]) {
   await savedSeason('league')
   const before = await savedGame()
   await openReplay()
   await startHeld(1)
   await endMinimumWait(1)
   expect(await openedGame()).toContain(team)
+  return before
+}
+
+it.each(replays)('offers the season in progress, not the $what that was open when Back went to the Home', async (replay) => {
+  const before = await openReplayOverSeason(replay)
 
   while (location.pathname !== '/') await browserBack()
   expect(await homeOffer()).toBe('continue the season of Ordinary FC')
@@ -614,7 +653,7 @@ it.each([
 }, 20_000)
 
 // A season that ends leaves its slot, so a finished one is there only when it was not opened again.
-it.each(['champion', 'failed'] as const)('offers the archive replay that was open over a finished season still saved (phase %s)', async (phase) => {
+it.each(['champion', 'eliminated', 'failed'] as const)('offers the archive replay that was open over a finished season still saved (phase %s)', async (phase) => {
   await savedSeason(phase)
   configs.archive = await archiveReplay()
   await openApp('/arquivo', '/')
@@ -650,4 +689,182 @@ it('stops offering the ranked Daily when a Career draft took its place', async (
   expect(await savedDraftTeam()).toBe('Career FC')
   await browserBack()
   expect(await homeOffer()).toBeNull()
+}, 20_000)
+
+const loads = [{ load: 'the account known at once', lateAuth: false }, { load: 'the account known late', lateAuth: true }]
+const replayLoads = replays.flatMap((replay) => loads.map((load) => ({ ...replay, ...load })))
+
+it.each(replayLoads)('opens the season the person continued, not the $what left before it, after a reload ($load)', async ({ lateAuth, ...replay }) => {
+  const before = await openReplayOverSeason(replay)
+  while (location.pathname !== '/') await browserBack()
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+
+  await reload({ lateAuth })
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(location.pathname).toBe('/play')
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+  expect(await savedGame()).toEqual(before)
+  expect(await savedDraftTeam()).toBe(replay.team)
+}, 20_000)
+
+it.each(replayLoads)('stays in the $what that is on screen after each reload ($load)', async ({ lateAuth, ...replay }) => {
+  const before = await openReplayOverSeason(replay)
+  for (let count = 0; count < 2; count++) {
+    await reload({ lateAuth })
+    expect(await openedGame()).toContain(replay.team)
+    expect(location.pathname).toBe('/play')
+  }
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+it.each(replayLoads)('stays on the Home, with the season on offer, after each reload there, not in the $what left before it ($load)', async ({ lateAuth, ...replay }) => {
+  vi.doUnmock('../src/screens/Home')
+  const before = await openReplayOverSeason(replay)
+  while (location.pathname !== '/') await browserBack()
+  const offer = { name: /^Continue: Ordinary FC/ }
+  await screen.findByRole('button', offer, { timeout: 10_000 })
+
+  for (let count = 0; count < 2; count++) {
+    await reload({ lateAuth })
+    await screen.findByRole('button', offer, { timeout: 10_000 })
+    expect(location.pathname).toBe('/')
+    expect(screen.queryByTestId('draft-screen')).toBeNull()
+  }
+  expect(await savedGame()).toEqual(before)
+  expect(await savedDraftTeam()).toBe(replay.team)
+}, 30_000)
+
+const layouts = [
+  { layout: 'the app layout off', width: 800, shell: null },
+  { layout: 'the phone layout', width: 390, shell: 'phone' },
+  { layout: 'the desktop layout', width: 1440, shell: 'rail' },
+]
+const draftsLeft = [
+  { what: 'ordinary draft', team: 'Ordinary FC', open: openOrdinaryDraft },
+  { what: 'ranked Daily', team: 'Daily FC', open: openRankedDaily },
+  {
+    what: 'archive replay with no season', team: 'Replay FC',
+    open: async () => {
+      await replays[0].openReplay()
+      await startHeld(1)
+      await endMinimumWait(1)
+      await screen.findByTestId('draft-screen')
+    },
+  },
+]
+it.each(draftsLeft.flatMap((draft) => layouts.map((layout) => ({ ...draft, ...layout }))))('opens the $what above the Home after each reload there, and Back returns to the Home ($layout)', async ({ team, open, width, shell }) => {
+  await open()
+  const used = await attemptsUsed()
+  vi.doUnmock('../src/screens/Home')
+  const media = vi.spyOn(window, 'matchMedia').mockImplementation(widthMedia(() => width))
+  const entry = () => (window.history.state as { __38zeroNavigation?: unknown } | null)?.__38zeroNavigation
+  const draftOnTop = async () => {
+    await screen.findByTestId('draft-screen', {}, { timeout: 10_000 })
+    expect(await savedDraftTeam()).toBe(team)
+    expect(location.pathname).toBe('/play')
+  }
+  try {
+    await reload()
+    await draftOnTop()
+    const app = document.querySelector('.app')!
+    expect(app.classList.contains('app-shell-on')).toBe(shell !== null)
+    expect(app.classList.contains('app-shell-rail')).toBe(shell === 'rail')
+
+    // The page of the archive is between its replay and the Home.
+    while (location.pathname !== '/') await browserBack()
+    for (let count = 0; count < 2; count++) {
+      await waitFor(() => expect(document.getElementById('home-daily')).toBeTruthy(), { timeout: 10_000 })
+      expect(screen.queryByTestId('draft-screen')).toBeNull()
+      expect(location.pathname).toBe('/')
+      expect(entry()).toEqual({ index: 0, screen: 'home' })
+
+      await reload()
+      await draftOnTop()
+      expect(entry()).toEqual({ index: 1, screen: 'draft' })
+      await browserBack()
+    }
+    await waitFor(() => expect(document.getElementById('home-daily')).toBeTruthy(), { timeout: 10_000 })
+    expect(location.pathname).toBe('/')
+    expect(await attemptsUsed()).toBe(used)
+  } finally {
+    media.mockRestore()
+  }
+}, 30_000)
+
+it.each(loads)('opens what was on screen last when the app is opened again ($load)', async ({ lateAuth }) => {
+  await openReplayOverSeason(replays[0])
+  await openAgain('/', { lateAuth })
+  expect(await openedGame()).toContain('Replay FC')
+  await openAgain('/play', { lateAuth })
+  expect(await openedGame()).toContain('Replay FC')
+  await reload({ lateAuth })
+  expect(await openedGame()).toContain('Replay FC')
+
+  await browserBack()
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  await openAgain('/play', { lateAuth })
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+}, 20_000)
+
+const returns = ['/?paid=1', '/?paid=0', '/?account=1'].flatMap((path) => loads.map((load) => ({ path, ...load })))
+it.each(returns)('stays in the replay that is on screen after the return at $path and each reload ($load)', async ({ path, lateAuth }) => {
+  const before = await openReplayOverSeason(replays[0])
+  await openAgain(path, { lateAuth })
+  expect(await openedGame()).toContain('Replay FC')
+  for (let count = 0; count < 2; count++) {
+    await reload({ lateAuth })
+    expect(await openedGame()).toContain('Replay FC')
+    expect(location.pathname + location.search).toBe('/play')
+  }
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+it.each([
+  { stamps: 'the same time', savedAtMs: 1_000 },
+  { stamps: 'no time', savedAtMs: undefined },
+])('opens the season when the app is opened again and both saves carry $stamps', async ({ savedAtMs }) => {
+  await openReplayOverSeason(replays[0])
+  await closeApp()
+  const stamped = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index)!)
+    .filter((key) => localStorage.getItem(key)!.includes('"savedAtMs"'))
+  expect(stamped).toHaveLength(2)
+  for (const key of stamped) localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key)!), savedAtMs }))
+
+  await openAgain('/play')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+}, 20_000)
+
+it('leaves the older replay of the other account closed when the account changes with a replay on screen', async () => {
+  await openReplayOverSeason(replays[0])
+  const { switchAccount } = await reload()
+  expect(await openedGame()).toContain('Replay FC')
+  const { loadDraftSnapshot, loadGame, saveDraftSnapshot, saveGame } = await import('../src/persistence')
+  saveDraftSnapshot({ ...loadDraftSnapshot(USER)!, savedAtMs: 1_000 }, 'patron-2')
+  saveGame({ ...loadGame(USER)!, savedAtMs: 2_000 }, 'patron-2')
+
+  switchAccount('patron-2')
+  await screen.findByRole('button', { name: 'start from the archive' })
+  expect(screen.queryByTestId('draft-screen')).toBeNull()
+  expect(loadDraftSnapshot('patron-2')?.config.teamName).toBe('Replay FC')
+}, 20_000)
+
+it.each(loads)('resumes the ranked Daily left for the season in progress after a reload, with the same attempt ($load)', async ({ lateAuth }) => {
+  await savedSeason('league')
+  configs.home = await rankedDaily()
+  await openApp('/play', '/')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  await browserBack()
+  await press('start from the Home')
+  await startHeld(1)
+  await traverse('forward')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+
+  await reload({ lateAuth })
+  expect(await openedGame()).toContain('Daily FC')
+  expect(await savedDraftTeam()).toBe('Daily FC')
+  expect(await attemptsUsed()).toBe(1)
 }, 20_000)

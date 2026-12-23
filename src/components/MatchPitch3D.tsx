@@ -4,10 +4,12 @@ import * as THREE from 'three'
 import { afterBroadcastFrame } from './afterBroadcastFrame'
 import { CLUB_KIT_PATTERNS } from '../clubKit'
 import { goalkeeperMatchKits, type MatchKit } from '../match3d/kits'
+import type { GoalEvent } from '../engine/season'
 import type { PlayStyle } from '../engine/sim'
 import { L } from '../i18n'
 import { BALL_RADIUS, FIXED_DT } from '../match3d/physics'
 import {
+  cancelPenalty,
   createSim3DState,
   stepSim3D,
   updateSim3DTactics,
@@ -34,6 +36,9 @@ interface Props {
   nextFoul?: Sim3DFoul | null
   nextPenalty?: Sim3DPenalty | null
   periodEnd?: PeriodEndRequest | null
+  // The goals of the match. A new list means the rest of the match was drawn again after a line-up
+  // or formation change, which always drops a penalty that was not taken yet.
+  events?: readonly GoalEvent[]
   clock: number
   clockLabel?: string
   onAddedTimeChange?: (minute: number, label: string) => void
@@ -657,7 +662,7 @@ function recordReplayFrame(sim: Sim3DState, time: number, userPlayerNames?: Play
 }
 
 export function MatchPitch3D({
-  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
+  nextGoal, nextFoul = null, nextPenalty = null, periodEnd = null, events, clock, clockLabel, matchEnd, home, kits, leftName, rightName, leftGoals, rightGoals,
   halftime = false, secondHalf = false, onScreen = true, paused = false, speed = 'normal', seed = 1, formationId, style, userPlayerNames, isReplay = false, syncLiveMoments = false,
   onReady, onUnavailable, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, onReplayAvailable, onReplayEnd,
 }: Props) {
@@ -680,12 +685,12 @@ export function MatchPitch3D({
 
   const cameraModeRef = useRef<CameraMode>(cameraMode)
   const hudOpenRef = useRef<boolean>(hudOpen)
-  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames })
+  const liveRef = useRef({ clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames })
   useEffect(() => { cameraModeRef.current = cameraMode }, [cameraMode])
   useEffect(() => { hudOpenRef.current = hudOpen }, [hudOpen])
   useLayoutEffect(() => {
-    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames }
-  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames])
+    liveRef.current = { clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames }
+  }, [clock, matchEnd, nextGoal, nextFoul, nextPenalty, periodEnd, events, halftime, secondHalf, onScreen, paused, speed, isReplay, isBroadcastOverlayPending, onSecondHalfKickoff, onPeriodEnd, onAddedTimeChange, onGoal, onFoul, onPenalty, formationId, style, userPlayerNames])
 
   const kitState = JSON.stringify(kits ?? null)
   const kitsRef = useRef({ kits, key: kitState })
@@ -781,6 +786,7 @@ export function MatchPitch3D({
     const initial = liveRef.current
     let secondHalfPrepared = initial.halftime || initial.secondHalf
     let liveSim = createSim3DState(home, seed, liveRef.current.formationId, liveRef.current.style, secondHalfPrepared ? 'right' : 'left')
+    let playedEvents = initial.events
     let periodEnding: PeriodEnding | null = null
     let whistleShownFor = 0
     let ready = false
@@ -1088,6 +1094,10 @@ export function MatchPitch3D({
       let penaltyTriggered: Sim3DPenalty | undefined
       let kickedOff = false
       let periodFinished: PeriodEndRequest | undefined
+      if (live.events !== playedEvents) {
+        playedEvents = live.events
+        cancelPenalty(liveSim)
+      }
       if (live.isReplay && replay.length > 0) {
         if (replayStart === null) {
           replayStart = now

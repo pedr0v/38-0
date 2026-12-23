@@ -1335,6 +1335,26 @@ function triggerPenaltyBoxFoul(
   }
 }
 
+// Leaves a penalty the match no longer has: the defending side restarts from where the ball is.
+export function cancelPenalty(state: Sim3DState): void {
+  const attackSide = state.foulTimer > 0 && state.activeFoul?.isPenalty
+    ? state.activeFoul.penaltyGoalSide
+    : state.action === 'penalty' ? state.penaltyStagedSide : null
+  state.penaltyStagedSide = null
+  // The events drawn in its place may reuse its minute and position, which make up these keys.
+  state.completedPenaltyKey = null
+  state.penaltyFoulTriggeredForKey = null
+  if (!attackSide) return
+  const { x, z } = state.ball
+  const defendSide = attackSide === 'left' ? 'right' : 'left'
+  const foulerIdx = closestOutfieldIndex(state.players, attackSide, x, z)
+  const restartIdx = closestOutfieldIndex(state.players, defendSide, x, z)
+  triggerNormalFoul(state, attackSide, restartIdx, 0.6, foulerIdx)
+  // Nobody was tackled: both stay on their feet.
+  state.players[foulerIdx].tackleTimer = 0
+  state.players[restartIdx].fallenTimer = 0
+}
+
 function triggerFoulStoppage(state: Sim3DState, qf: QueuedFoul): void {
   const victimSide: 'left' | 'right' = qf.side === 'left' ? 'right' : 'left'
   const fouler = state.players[qf.foulerIndex]

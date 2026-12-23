@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { GoalEvent } from '../src/engine/season'
 import { BALL_RADIUS, createBallPhysics, FIXED_DT, launchBallToTarget, launchGroundPass, stepBallPhysics } from '../src/match3d/physics'
 import { buildMatchVisualScript, scoreFromGoalEvents } from '../src/match3d/script'
-import { createSim3DState, stepSim3D, updateSim3DTactics, type Sim3DAction, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty, type Sim3DState } from '../src/match3d/sim3d'
+import { cancelPenalty, createSim3DState, stepSim3D, updateSim3DTactics, type Sim3DAction, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty, type Sim3DState } from '../src/match3d/sim3d'
 import { createPeriodEnding, periodClock, stepPeriodEnding } from '../src/match3d/period'
 import { broadcastCameraTarget, isWebGLAvailable, PENALTY_ARC_ANGLE, PITCH_LENGTH_M, PITCH_WIDTH_M, pitchToWorld } from '../src/match3d/support'
 
@@ -896,6 +896,119 @@ describe('3D match simulation and viewer', () => {
       const { victim } = playPenalty({ taker: 'Nobody', names: lineup, called })
       expect(playPenalty({ taker: lineup[victim], names: lineup, called })).toEqual({ victim, taken: victim })
     }
+  })
+
+  it('has the fouled taker up at 60% of the stoppage, and another fouled player down until its end', () => {
+    for (const called of [true, false]) {
+      const { victim } = playPenalty({ taker: 'Nobody', names: lineup, called })
+      for (const taker of [lineup[victim], lineup[victim === 3 ? 4 : 3]]) {
+        const sim = createSim3DState(true, 44)
+        updateSim3DTactics(sim, '4-3-3', 'balanced', lineup)
+        const call: Sim3DPenalty = {
+          incident: { minute: 32, icon: '⚪', text: '', team: 'user', penalty: 'call', taker }, index: 0, kind: 'call', team: 'user', takerName: taker, ready: true,
+        }
+        const goal: Sim3DGoal = { event: { minute: 33, team: 'user', scorer: taker, penalty: true }, index: 0, ready: true }
+        const step = () => { stepSim3D(sim, 32, 90, called ? null : goal, FIXED_DT, null, undefined, called ? call : null) }
+        for (let frame = 0; frame < 60 * 10 && !sim.activeFoul?.isPenalty; frame += 1) step()
+        expect(sim.activeFoul?.victimIndex).toBe(victim)
+        const duration = sim.foulTimer
+        let down = 0
+        while (sim.activeFoul && sim.players[victim].fallenTimer > 0) {
+          step()
+          down += FIXED_DT
+        }
+        if (taker === lineup[victim]) {
+          expect(Math.abs(down / duration - 0.6)).toBeLessThan(0.05)
+          expect(sim.activeFoul).not.toBeNull()
+        } else {
+          expect(down).toBeGreaterThanOrEqual(duration - FIXED_DT)
+          expect(sim.activeFoul).toBeNull()
+        }
+      }
+    }
+  })
+
+  // The two moments a line-up change can reach a penalty: the stoppage after the foul, and the ball on the spot.
+  const penaltyMoments = ['stoppage', 'spot'] as const
+  function cancelledPenalty(moment: typeof penaltyMoments[number], team: 'user' | 'opp', seed = 44) {
+    const sim = createSim3DState(true, seed)
+    const call: Sim3DPenalty = {
+      incident: { minute: 32, icon: '⚪', text: '', team, penalty: 'call', taker: 'Striker' }, index: 0, kind: 'call', team, takerName: 'Striker', ready: true,
+    }
+    const reached = () => moment === 'spot' ? sim.action === 'penalty' : Boolean(sim.activeFoul?.isPenalty && sim.foulTimer < 1)
+    for (let frame = 0; frame < 60 * 20 && !reached(); frame += 1) stepSim3D(sim, 31, 90, null, FIXED_DT, null, undefined, call)
+    expect(reached()).toBe(true)
+    const spot = { x: sim.ball.x, z: sim.ball.z }
+    cancelPenalty(sim)
+    expect({ x: sim.ball.x, z: sim.ball.z }).toEqual(spot)
+    let largestStep = 0
+    const step = (...[clock, goal = null, penalty = null, onPenalty]: [clock: number, goal?: Sim3DGoal | null, penalty?: Sim3DPenalty | null, onPenalty?: (penalty: Sim3DPenalty) => void]) => {
+      const before = sim.players.map(({ x, z }) => ({ x, z }))
+      const scored = stepSim3D(sim, clock, 90, goal, FIXED_DT, null, undefined, penalty, onPenalty)
+      if (sim.action !== 'kickoff') {
+        sim.players.forEach(({ x, z }, i) => { largestStep = Math.max(largestStep, Math.hypot(x - before[i].x, z - before[i].z)) })
+      }
+      return scored
+    }
+    return { sim, call, step, largestStep: () => largestStep }
+  }
+
+  it.each(penaltyMoments)('plays the next goal after a penalty is cancelled at the %s', (moment) => {
+    for (const team of ['user', 'opp'] as const) {
+      for (const scorer of ['user', 'opp'] as const) {
+        for (const penalty of [false, true]) {
+          const { sim, step, largestStep } = cancelledPenalty(moment, team)
+          const goal: Sim3DGoal = { event: { minute: 33, team: scorer, scorer: 'Next', ...(penalty && { penalty }) }, index: 0, ready: true }
+          let scored: Sim3DGoal | undefined
+          let frames = 0
+          for (; frames < 60 * 20 && !scored; frames += 1) scored = step(32, goal)
+          expect(scored?.event).toBe(goal.event)
+          expect(sim.action).toBe('goal')
+          expect(largestStep()).toBeLessThan(0.45)
+        }
+      }
+    }
+  })
+
+  it.each(penaltyMoments)('restarts open play when nothing follows a penalty cancelled at the %s', (moment) => {
+    for (const team of ['user', 'opp'] as const) {
+      const { sim, step, largestStep } = cancelledPenalty(moment, team)
+      const passers = new Set<number>()
+      for (let frame = 0; frame < 60 * 10; frame += 1) {
+        expect(step(32)).toBeUndefined()
+        expect(sim.action).not.toBe('penalty')
+        expect(sim.activeFoul?.isPenalty).not.toBe(true)
+        if (sim.ballState === 'in-flight') passers.add(sim.passerIndex)
+      }
+      expect(passers.size).toBeGreaterThan(1)
+      expect(largestStep()).toBeLessThan(0.45)
+      const period = createPeriodEnding({ minute: 45, index: 0, addedMinutes: 1 }, sim)
+      for (let frame = 0; frame < 60 * 25 && !period.completed; frame += 1) {
+        step(44)
+        stepPeriodEnding(period, sim, FIXED_DT)
+      }
+      expect(period.completed).toBe(true)
+    }
+  })
+
+  it.each(penaltyMoments)('stages a new penalty drawn at the same minute as the one cancelled at the %s', (moment) => {
+    const { sim, call, step } = cancelledPenalty(moment, 'user')
+    const again: Sim3DPenalty = { ...call, incident: { ...call.incident } }
+    const fired: Sim3DPenalty[] = []
+    for (let frame = 0; frame < 60 * 30 && !fired.length; frame += 1) step(31, null, again, (penalty) => fired.push(penalty))
+    expect(fired).toEqual([again])
+    expect(sim.action).toBe('penalty')
+  })
+
+  it('leaves play alone when there is no penalty to cancel', () => {
+    const sim = createSim3DState(true, 44)
+    const untouched = createSim3DState(true, 44)
+    for (let frame = 0; frame < 60 * 20; frame += 1) {
+      if (frame % 90 === 0) cancelPenalty(sim)
+      stepSim3D(sim, 20, 90, null)
+      stepSim3D(untouched, 20, 90, null)
+    }
+    expect(sim).toEqual(untouched)
   })
 
   it('keeps the usual taker when the line-up does not name one', () => {

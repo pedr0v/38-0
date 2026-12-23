@@ -174,24 +174,39 @@ function fitText(ctx: CanvasRenderingContext2D, text: string, font: (size: numbe
   return size
 }
 
+// Text that does not fit the last line ends in an ellipsis.
 function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number, maxLines: number): string[] {
-  const words = text.split(' ')
+  const fits = (line: string) => ctx.measureText(line).width <= maxW
   const lines: string[] = []
   let cur = ''
-  for (const w of words) {
+  for (const w of text.split(' ')) {
     const t = cur ? `${cur} ${w}` : w
-    if (ctx.measureText(t).width > maxW && cur) {
+    if (cur && lines.length < maxLines - 1 && !fits(t)) {
       lines.push(cur)
       cur = w
-      if (lines.length === maxLines - 1) break
     } else {
       cur = t
     }
   }
-  const rest = cur + (words.length && lines.length === maxLines - 1 ? '' : '')
-  if (rest) lines.push(rest)
-  return lines.slice(0, maxLines)
+  if (cur && !fits(cur)) {
+    while (cur.length > 1 && !fits(`${cur}…`)) cur = cur.slice(0, -1).trimEnd()
+    cur += '…'
+  }
+  if (cur) lines.push(cur)
+  return lines
 }
+
+// The largest size, from start down to min, at which the text fits whole in the lines.
+function fitLines(ctx: CanvasRenderingContext2D, text: string, font: (size: number) => string, maxW: number, maxLines: number, start: number, min: number): { size: number; lines: string[] } {
+  for (let size = start; ; size -= 2) {
+    ctx.font = font(size)
+    const lines = wrapLines(ctx, text, maxW, maxLines)
+    const whole = lines.join(' ') === text && lines.every((line) => ctx.measureText(line).width <= maxW)
+    if (whole || size <= min) return { size, lines }
+  }
+}
+
+const hasAccent = (letter: string): boolean => /[\u0300-\u0303]/.test(letter.normalize('NFD'))
 
 // The text of the footer bar of the card, in capitals: "JOGUE EM 38ZERO.COM.BR". When the run has a
 // short challenge link, the bar prints that link: "JOGUE EM 38ZERO.COM.BR/D/X7K2M9P". Capitals are
@@ -329,7 +344,7 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
   // Hero: rotated stamp, headline, italic subline.
   ctx.textAlign = 'center'
   y += 56
-  ;(() => {
+  const stampW = (() => {
     ctx.font = anton(38)
     const tw = ctx.measureText(card.stamp).width
     const bw = tw + 52, bh = 54
@@ -344,23 +359,36 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     ctx.fillText(card.stamp, 0, 2)
     ctx.restore()
     ctx.textBaseline = 'alphabetic'
+    return bw
   })()
 
   y += 60
   ctx.fillStyle = headlineColor
-  // The cedilla of "TAÇAS" hangs 0.31 of the font size below the baseline. Capped at 132, its headline
-  // and the gap it needs take the height of a headline at 156, so the lineup loses no room.
+  // The cedilla of "TAÇAS" hangs 0.31 of the font size below the baseline, and the accent of "TÍTULOS"
+  // rises 1.1 above it, into the stamp when the letter is under it. Each cap makes the headline and the
+  // gaps it needs take the height of a headline at 156, so the lineup loses no room.
   const cedilla = card.headline.includes('Ç')
-  const hSize = fitText(ctx, card.headline, anton, innerW, cedilla ? 132 : 156, 60)
+  const headlineCap = cedilla ? 132 : 156
+  ctx.font = anton(fitText(ctx, card.headline, anton, innerW, headlineCap, 60))
+  const headlineW = ctx.measureText(card.headline).width
+  const accentUnderStamp = [...card.headline].some((letter, i, letters) => {
+    const x = ctx.measureText(letters.slice(0, i).join('')).width - headlineW / 2
+    const reach = stampW / 2 + 14
+    return hasAccent(letter) && x < reach && x + ctx.measureText(letter).width > -reach
+  })
+  const hSize = fitText(ctx, card.headline, anton, innerW, accentUnderStamp ? 122 : headlineCap, 60)
+  const baseline = y + (accentUnderStamp ? hSize * 1.1 - 19 : hSize * 0.74)
   ctx.font = anton(hSize)
-  ctx.fillText(card.headline, cx, y + hSize * 0.74)
-  y += hSize * 0.74 + (cedilla ? Math.max(18, hSize * 0.31 - 5) : 18)
+  ctx.fillText(card.headline, cx, baseline)
+  y = baseline + (cedilla ? Math.max(18, hSize * 0.31 - 5) : 18)
 
   // Subline (italic, wrapped, team in caps prefix).
   ctx.fillStyle = PALETTE.inkSoft
-  ctx.font = narrow(27, 400, true)
+  const sublineFont = (size: number): string => narrow(size, 400, true)
   const subline = `${card.team} · ${card.blurb}`
-  const subLines = wrapLines(ctx, subline, innerW - 80, 3)
+  // A long team name costs the lineup a row of height only when a slightly smaller line is not enough.
+  const oneLine = fitLines(ctx, subline, sublineFont, innerW - 40, 1, 27, 23)
+  const subLines = oneLine.lines[0] === subline ? oneLine.lines : fitLines(ctx, subline, sublineFont, innerW - 80, 3, 27, 27).lines
   for (const ln of subLines) {
     y += 36
     ctx.fillText(ln, cx, y)
@@ -477,9 +505,8 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     const cols = summaries.length
     const colW = retroW / cols
     const gridY = y + retroHeadH
-    ctx.font = anton(34)
-    const statuses = summaries.map((summary) => wrapLines(ctx, summary.status.replace(/\s+·\s+/g, ' - '), colW - 28, 2))
-    const [nameY, statusY, numbersY] = statuses.some((lines) => lines.length > 1) ? [30, 68, 131] : [36, 78, 126]
+    const statuses = summaries.map((summary) => fitLines(ctx, summary.status.replace(/\s+·\s+/g, ' - '), anton, colW - 28, 2, 34, 24))
+    const [nameY, statusY, numbersY] = statuses.some(({ lines }) => lines.length > 1) ? [30, 68, 131] : [36, 78, 126]
     summaries.forEach((summary, i) => {
       const x = retroX + i * colW
       ctx.fillStyle = summary.trophy ? PALETTE.yellow : PALETTE.paperCard
@@ -499,9 +526,9 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
       ctx.fillText(comp, x + 14, gridY + nameY)
 
       ctx.fillStyle = PALETTE.ink
-      ctx.font = anton(34)
+      ctx.font = anton(statuses[i].size)
       let sy2 = gridY + statusY
-      for (const line of statuses[i]) {
+      for (const line of statuses[i].lines) {
         ctx.fillText(line, x + 14, sy2)
         sy2 += 34
       }
@@ -550,6 +577,9 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
   // the bar held, so the sheet ends as full as the standard one and no empty band takes its place.
   const rowMax = 40 + Math.floor((sBottom - barSheetBottom) / Math.max(1, rowsCount))
   const rowH = Math.min(rowMax, Math.floor(avail / Math.max(1, rowsCount)))
+  // On a full sheet the rows get low, and the texts shrink with them so two rows never touch.
+  const nameFont = narrow(Math.min(25, rowH - 2), 700)
+  const ovrFont = anton(Math.min(30, rowH - 3))
   ctx.textBaseline = 'alphabetic'
   card.xi.forEach((p, i) => {
     const col = i % 2
@@ -560,7 +590,7 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     ctx.fillRect(colX, y + row * rowH + rowH - 2, colW, 1)
     ctx.textAlign = 'left'
     ctx.fillStyle = PALETTE.ink
-    ctx.font = narrow(25, 700)
+    ctx.font = nameFont
     const nameW = ctx.measureText(p.name).width
     ctx.fillText(p.name, colX, ry)
     ctx.fillStyle = PALETTE.inkSoft
@@ -568,7 +598,7 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     const metaX = colX + nameW + 9
     const tier = ovrTier(p.ovr)
     const ovrColor = tier === 'legend' ? PALETTE.red : tier === 'star' ? PALETTE.green : PALETTE.ink
-    ctx.font = anton(30)
+    ctx.font = ovrFont
     const ovrW = ctx.measureText(String(p.ovr)).width
     ctx.font = courier(15)
     let meta = p.meta
@@ -576,7 +606,7 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     while (meta.length > 1 && ctx.measureText(meta).width > metaMax) meta = meta.slice(0, -1)
     ctx.fillText(meta, metaX, ry)
     ctx.textAlign = 'right'
-    ctx.font = anton(30)
+    ctx.font = ovrFont
     ctx.fillStyle = ovrColor
     ctx.fillText(String(p.ovr), colX + colW, ry)
   })

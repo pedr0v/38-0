@@ -16,7 +16,7 @@ import {
   type HeadlineCardPrint,
 } from '../src/share'
 import { LANGS, setLang } from '../src/i18n'
-import { recordHeadlineCardCanvas, type HeadlineCardDraw } from './headline-card-canvas'
+import { headlineCardTextWidth, recordHeadlineCardCanvas, type HeadlineCardDraw } from './headline-card-canvas'
 
 const W = HEADLINE_CARD_WIDTH
 const H = HEADLINE_CARD_HEIGHT
@@ -79,7 +79,7 @@ interface Drawn {
 }
 
 async function draw(card: HeadlineCard, print?: HeadlineCardPrint): Promise<Drawn> {
-  const canvas = recordHeadlineCardCanvas({ draws: true, exportAfterMs: 0 })
+  const canvas = recordHeadlineCardCanvas({ draws: true, exportAfterMs: 0, fontWidths: true })
   try {
     await (print ? buildHeadlineCard(card, print) : buildHeadlineCard(card))
     return { size: canvas.sizes[0]!, draws: canvas.draws[0]!, texts: canvas.cards[0]! }
@@ -104,11 +104,12 @@ afterEach(() => setLang('pt'))
 
 describe('standard print of the headline card', () => {
   // The digest of the title run is of the card as it was drawn before the Patrono print existed
-  // (origin/main at eac342ec); the one of the long season, of the card whose texts stopped touching. A change meant for the Patrono print must never move them. A deliberate change of
-  // the card of every player does: then draw the card again and write the new digests here.
+  // (origin/main at eac342ec); the one of the long season, of the card whose texts stopped touching.
+  // A change meant for the Patrono print must never move them. A deliberate change of the card of
+  // every player does: then draw the card again and write the new digests here.
   it.each([
-    ['a title run with its challenge link', title, 15_284, '9f4f00bf0dbb9cde9ad0b12924e6107c41786f23a7cca86bae37df17cfbb9422'],
-    ['a long season with its retrospective', retrospective, 15_300, '79a8c7db614bffca71ab40737a2e06bf69ee9f7ab86072ce893f0c812eff33e4'],
+    ['a title run with its challenge link', title, 15_284, 'd06d338489b827d8c6e18aa2b4525de4bef892e2fc1242b181336468e188db54'],
+    ['a long season with its retrospective', retrospective, 15_300, 'ec55065c1b498a89af88711e7fe8883150f56b2da3cbee0b66392c8e2ffd25d4'],
   ] as const)('draws %s call for call as before', async (_name, card, count, expected) => {
     setLang('pt')
     const standard = await draw(card)
@@ -205,9 +206,17 @@ describe('texts of the headline card that must not touch', () => {
   const COURIER_ASCENT = 0.8
   const ITALIC_ASCENT = 0.853
 
+  const ACUTE_ASCENT = 1.101
+  const DIGIT_ASCENT = 0.87
+
   const textAt = (drawn: Drawn, text: string) => {
     const call = drawn.draws[textIndex(drawn, text)]!
-    return { y: call[1][2] as number, size: Number(/([\d.]+)px/.exec(call[2])![1]) }
+    return { x: call[1][1] as number, y: call[1][2] as number, size: Number(/([\d.]+)px/.exec(call[2])![1]) }
+  }
+  // Every text drawn between two others.
+  const textsBetween = (drawn: Drawn, from: string, to: string) => {
+    const texts = calls(drawn, 'fillText').map((call) => call[1][0] as string)
+    return texts.slice(texts.indexOf(from) + 1, texts.indexOf(to))
   }
 
   it.each([
@@ -238,5 +247,76 @@ describe('texts of the headline card that must not touch', () => {
   it('gives the lineup the same rows under a headline with a cedilla', async () => {
     const plain = lineup(await draw({ ...retrospective, headline: '3 TÍTULOS!' }), LINEUP_HEADER.pt)
     expect(lineup(await draw({ ...retrospective, headline: '3 TAÇAS!' }), LINEUP_HEADER.pt).step).toBe(plain.step)
+  })
+
+  it.each([
+    ['pt', 'Eliminado na fase de liga'],
+    ['en', 'Eliminated in the league phase'],
+    ['es', 'Eliminado en la fase de liga'],
+    ['en', 'Eliminated · Round of 16'],
+  ] as const)('draws every word of a result inside its column (%s, %s)', async (lang, status) => {
+    setLang(lang)
+    const [league, cup, ...others] = retrospective.seasonSummaries!
+    const drawn = await draw({ ...retrospective, seasonSummaries: [league, { ...cup, status }, ...others] })
+    const lines = textsBetween(drawn, 'COPA DO BRASIL', '6-2-2 · 15×9')
+    expect(lines).toHaveLength(2)
+    expect(lines.join(' ')).toBe(status.replace('·', '-'))
+    for (const line of lines) {
+      const { size } = textAt(drawn, line)
+      expect(size).toBeGreaterThanOrEqual(24)
+      expect(headlineCardTextWidth(line, `${size}px Anton`)).toBeLessThanOrEqual((W - 2 * 66) / 4 - 28)
+    }
+  })
+
+  it('ends a result in an ellipsis only when no size fits it whole', async () => {
+    const [league, cup, ...others] = retrospective.seasonSummaries!
+    const status = 'Eliminado na fase de liga por saldo de gols'
+    const drawn = await draw({ ...retrospective, seasonSummaries: [league, { ...cup, status }, ...others] })
+    const lines = textsBetween(drawn, 'COPA DO BRASIL', '6-2-2 · 15×9')
+    expect(lines).toHaveLength(2)
+    expect(lines[1]).toMatch(/\S…$/)
+    expect(status.startsWith(lines.join(' ').slice(0, -1))).toBe(true)
+  })
+
+  it.each([
+    ['2 TÍTULOS!', 'EDICIÓN EXTRA'],
+    ['3 TÍTULOS!', 'EXTRA!'],
+    ['4 TÍTULOS!', '★ CAMPEÓN ★'],
+    ['¡CAMPEÓN!', '★ CAMPEÓN ★'],
+    ['PERDIÓ LA FINAL', 'FIN DEL CAMINO'],
+  ])('keeps the accent of "%s" off the stamp "%s"', async (headline, stamp) => {
+    setLang('es')
+    const drawn = await draw({ ...retrospective, headline, stamp })
+    const title = textAt(drawn, headline)
+    const [, , stampWidth, stampHeight] = rects(drawn, 'strokeRect').find(([x]) => x! < 0)!
+    const [, stampY] = calls(drawn, 'translate')[0]![1] as number[]
+    const [angle] = calls(drawn, 'rotate')[0]![1] as number[]
+    const stampBottom = stampY! + stampHeight! / 2 + 2.5 + (stampWidth! / 2) * Math.sin(Math.abs(angle!))
+    expect(title.y - title.size * ACUTE_ASCENT).toBeGreaterThan(stampBottom)
+    // The lineup keeps the rows it has under a headline without an accent.
+    const plain = lineup(await draw({ ...retrospective, headline: '2 TROPHIES!', stamp }), LINEUP_HEADER.es)
+    expect(lineup(drawn, LINEUP_HEADER.es).step).toBe(plain.step)
+  })
+
+  it.each([
+    ['pt', 'Retrospectiva completa: 2 de 4 taças no calendário longo.'],
+    ['en', 'Full retrospective: 2 of 4 trophies in the long calendar.'],
+    ['es', 'Retrospectiva completa: 2 de 4 títulos en el calendario largo.'],
+  ] as const)('keeps the subtitle of a team with a long name on one line (%s)', async (lang, blurb) => {
+    setLang(lang)
+    const team = 'ASSOCIAÇÃO ATLÉTICA VILA'
+    const drawn = await draw({ ...retrospective, team, blurb })
+    expect(drawn.texts).toContain(`${team} · ${blurb}`)
+    const short = lineup(await draw({ ...retrospective, blurb }), LINEUP_HEADER[lang])
+    expect(lineup(drawn, LINEUP_HEADER[lang]).step).toBe(short.step)
+  })
+
+  it('keeps the ratings of the lineup apart under a subtitle of more than one line', async () => {
+    const blurb = 'Retrospectiva completa: 2 de 4 taças no calendário longo, com a Copa do Mundo no meio.'
+    const drawn = await draw({ ...retrospective, team: 'ASSOCIAÇÃO ATLÉTICA VILA', blurb })
+    expect(drawn.texts).not.toContain(`ASSOCIAÇÃO ATLÉTICA VILA · ${blurb}`)
+    const { step } = lineup(drawn, LINEUP_HEADER.pt)
+    const { size } = textAt(drawn, '88')
+    expect(step - size * DIGIT_ASCENT).toBeGreaterThanOrEqual(4)
   })
 })

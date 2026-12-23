@@ -181,6 +181,7 @@ export interface Sim3DState {
   queuedPenalty: QueuedPenalty | null
   completedPenaltyKey: string | null
   pendingPenaltyMiss: Sim3DPenalty | null
+  lastSaveTimer: number // how long full time still waits on the save of a penalty
   offsideLineX: number
   rngState: number
   home: boolean
@@ -417,6 +418,7 @@ export function createSim3DState(
     queuedPenalty: null,
     completedPenaltyKey: null,
     pendingPenaltyMiss: null,
+    lastSaveTimer: 0,
     offsideLineX: 16,
     rngState: (seed ^ 0x9e3779b9) >>> 0,
     home,
@@ -1425,6 +1427,7 @@ export function stepSim3D(
   if (state.action !== 'penalty' && state.action !== 'shot') state.penaltyTakerName = ''
   if (state.offsideCooldown > 0) state.offsideCooldown = Math.max(0, state.offsideCooldown - dt)
   if (state.openFoulCooldown > 0) state.openFoulCooldown = Math.max(0, state.openFoulCooldown - dt)
+  if (state.lastSaveTimer > 0) state.lastSaveTimer = Math.max(0, state.lastSaveTimer - dt)
 
   const goalKey = nextGoal && `${nextGoal.event.minute}:${nextGoal.index}`
   if (state.activeGoal && state.activeGoal.key !== state.completedGoalKey &&
@@ -1477,7 +1480,8 @@ export function stepSim3D(
     if (state.foulTimer <= 0) state.foulWaitTimer = 0
   }
 
-  if ((clock <= 0 || clock >= matchEnd) && !state.queuedGoal && !state.queuedFoul && !state.queuedPenalty && !state.shotWillScore && state.celebrationTimer <= 0 && state.foulTimer <= 0 && state.offsideTimer <= 0) {
+  if ((clock <= 0 || clock >= matchEnd) && !state.queuedGoal && !state.queuedFoul && !state.queuedPenalty && !state.pendingPenaltyMiss && state.lastSaveTimer <= 0 &&
+      !state.shotWillScore && state.celebrationTimer <= 0 && state.foulTimer <= 0 && state.offsideTimer <= 0) {
     state.action = clock <= 0 ? 'kickoff' : 'fulltime'
     return
   }
@@ -1804,7 +1808,7 @@ export function stepSim3D(
           state.holdTimer -= activePresserDist < 2.6 && state.action !== 'free-kick' ? dt * 2.1 : dt
         }
 
-        if (state.holdTimer <= 0) {
+        if (state.holdTimer <= 0 && state.lastSaveTimer <= 0) {
           if (qf?.foul.ready && carrier.side !== qf.side && carrier.role === 'gk') {
             const [startIdx] = teamRange(carrier.side)
             const mate = state.players[startIdx + 2]
@@ -1971,6 +1975,7 @@ export function stepSim3D(
             if (state.pendingPenaltyMiss && receiver.role === 'gk') {
               const missed = state.pendingPenaltyMiss
               state.pendingPenaltyMiss = null
+              if (clock >= matchEnd) state.lastSaveTimer = 0.9
               onPenalty?.(missed)
             }
             state.holdTimer = state.queuedGoal?.side === receiver.side

@@ -831,6 +831,45 @@ describe('3D match simulation and viewer', () => {
     }
   })
 
+  it.each([
+    { team: 'user', end: 90 }, { team: 'opp', end: 90 }, { team: 'user', end: 120 }, { team: 'opp', end: 120 },
+  ] as const)('shows the save of a penalty missed in the last minute before full time ($team, $end)', ({ team, end }) => {
+    for (let seed = 40; seed < 50; seed += 1) {
+      const sim = createSim3DState(true, seed)
+      const penalty = (minute: number, kind: 'call' | 'missed'): Sim3DPenalty => ({
+        incident: { minute, icon: '⚪', text: '', team, penalty: kind, taker: 'Striker' }, index: 0, kind, team, takerName: 'Striker', ready: true,
+      })
+      const call = penalty(end - 1, 'call')
+      const missed = penalty(end, 'missed')
+      const reported: Sim3DPenalty[] = []
+      const report = (done: Sim3DPenalty) => reported.push(done)
+      for (let frame = 0; frame < 60 * 20 && reported.length === 0; frame += 1) {
+        stepSim3D(sim, end - 1, end, null, FIXED_DT, null, undefined, call, report)
+      }
+      expect(reported).toEqual([call])
+
+      const actions: string[] = [sim.action]
+      let saveShown = 0
+      for (let frame = 0; frame < 60 * 5 && sim.action !== 'fulltime'; frame += 1) {
+        // The room drops the penalty as soon as the scene reports it.
+        const next = reported.includes(missed) ? null : missed
+        expect(stepSim3D(sim, end, end, null, FIXED_DT, null, undefined, next, report)).toBeUndefined()
+        if (actions.at(-1) !== sim.action) actions.push(sim.action)
+        if (sim.action === 'save') {
+          saveShown += FIXED_DT
+          expect(reported).toEqual([call, missed])
+        }
+      }
+      expect(actions).toEqual(['penalty', 'shot', 'save', 'fulltime'])
+      expect(saveShown).toBeGreaterThan(0.8)
+      const keeper = team === 'user' ? 11 : 0
+      expect(sim.carrierIndex).toBe(keeper)
+      expect(sim.ballState).toBe('carried')
+      expect(sim.players[keeper].diveTimer).toBe(0)
+      expect(reported).toEqual([call, missed])
+    }
+  })
+
   // Plays a penalty from the call to the end of the kick and returns who was fouled and who took it.
   function playPenalty(options: { home?: boolean; team?: 'user' | 'opp'; kind?: 'scored' | 'missed'; taker: string; names?: (string | undefined)[]; called?: boolean }) {
     const { home = true, team = 'user', kind = 'scored', taker, names, called = true } = options

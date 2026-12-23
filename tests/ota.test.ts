@@ -10,7 +10,7 @@ const updaterMocks = vi.hoisted(() => ({
   reset: vi.fn(async () => {}),
   getLatest: vi.fn(),
   download: vi.fn(),
-  addListener: vi.fn<(event: string, listener: (state: { bundle: { id: string; version: string } }) => void) => Promise<{ remove: () => void }>>(async () => ({ remove: vi.fn() })),
+  addListener: vi.fn<(event: string, listener: (state: { percent?: number; bundle: { id: string; version: string } }) => void) => Promise<{ remove: () => void }>>(async () => ({ remove: vi.fn() })),
 }))
 
 vi.mock('../src/native', () => ({
@@ -26,6 +26,8 @@ vi.mock('@capgo/capacitor-updater', () => ({
 }))
 
 import {
+  OTA_CHECK_TIMEOUT_MS,
+  OTA_DOWNLOAD_IDLE_MS,
   applyLatestOtaUpdateNow,
   getPendingOtaUpdate,
   initializeOta,
@@ -168,5 +170,163 @@ describe('OTA application gate', () => {
     await expect(applyLatestOtaUpdateNow()).resolves.toBe(false)
     expect(updaterMocks.download).not.toHaveBeenCalled()
     expect(updaterMocks.set).not.toHaveBeenCalled()
+  })
+})
+
+describe('OTA update that gets no answer', () => {
+  const latest = { version: '1.2.0', url: 'https://updates.example/1.2.0.zip' }
+  type Bundle = { id: string }
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    nativeMocks.isNativeApp.mockReturnValue(true)
+    updaterMocks.getLatest.mockReset()
+    updaterMocks.download.mockReset()
+    updaterMocks.getLatest.mockResolvedValue(latest)
+    setOtaScreen('home')
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  function heldDownload() {
+    let finish!: (bundle: Bundle) => void
+    let fail!: (error: Error) => void
+    updaterMocks.download.mockImplementationOnce(() => new Promise<Bundle>((resolve, reject) => {
+      finish = resolve
+      fail = reject
+    }))
+    return { finish: (bundle: Bundle) => finish(bundle), fail: (error: Error) => fail(error) }
+  }
+
+  function attempt() {
+    const state: { result: boolean | 'waiting' } = { result: 'waiting' }
+    void applyLatestOtaUpdateNow().then((applied) => { state.result = applied })
+    return state
+  }
+
+  async function downloadStarted(times = 1) {
+    await vi.waitFor(() => expect(updaterMocks.download).toHaveBeenCalledTimes(times))
+  }
+
+  function reportProgress(percent: number, version = latest.version) {
+    for (const [event, listener] of updaterMocks.addListener.mock.calls) {
+      if (event === 'download') listener({ percent, bundle: { id: 'downloading', version } })
+    }
+  }
+
+  it('gives up on a check without an answer, ignores the late one and lets the player try again', async () => {
+    let answer!: (value: typeof latest) => void
+    updaterMocks.getLatest.mockImplementationOnce(() => new Promise((resolve) => { answer = resolve }))
+    const first = attempt()
+    await vi.waitFor(() => expect(updaterMocks.getLatest).toHaveBeenCalled())
+    await vi.advanceTimersByTimeAsync(OTA_CHECK_TIMEOUT_MS - 1_000)
+    expect(first.result).toBe('waiting')
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(first.result).toBe(false)
+
+    answer(latest)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+
+    updaterMocks.download.mockResolvedValueOnce({ id: 'second-try' })
+    await expect(applyLatestOtaUpdateNow()).resolves.toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'second-try' })
+  })
+
+  it('gives up on a download without progress and keeps the late bundle pending, without a reload', async () => {
+    const download = heldDownload()
+    const first = attempt()
+    await downloadStarted()
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS)
+    expect(first.result).toBe(false)
+    expect(getPendingOtaUpdate()).toBeNull()
+
+    download.finish({ id: 'late' })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(getPendingOtaUpdate()).toBe('late')
+    expect(updaterMocks.set).not.toHaveBeenCalled()
+
+    await expect(applyLatestOtaUpdateNow()).resolves.toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'late' })
+    expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+  })
+
+  it('waits for a slow download for as long as it moves, and stops when it no longer does', async () => {
+    heldDownload()
+    const slow = attempt()
+    await downloadStarted()
+    for (const percent of [10, 20, 30, 40, 50]) {
+      await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+      expect(slow.result).toBe('waiting')
+      reportProgress(percent)
+    }
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+    reportProgress(60, 'another-version')
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(slow.result).toBe(false)
+  })
+
+  it('applies a slow download that finishes while the player is still waiting', async () => {
+    const download = heldDownload()
+    const slow = attempt()
+    await downloadStarted()
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+    reportProgress(50)
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+    download.finish({ id: 'slow' })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(slow.result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'slow' })
+  })
+
+  it('joins the download that went quiet instead of starting a second one', async () => {
+    const download = heldDownload()
+    const first = attempt()
+    await downloadStarted()
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS)
+    expect(first.result).toBe(false)
+
+    const second = attempt()
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+    expect(second.result).toBe('waiting')
+    reportProgress(70)
+    await vi.advanceTimersByTimeAsync(1_000)
+    expect(second.result).toBe('waiting')
+    download.finish({ id: 'joined' })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(second.result).toBe(true)
+    expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+    expect(updaterMocks.set).toHaveBeenCalledTimes(1)
+  })
+
+  it('downloads again after the quiet download fails', async () => {
+    const download = heldDownload()
+    const first = attempt()
+    await downloadStarted()
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS)
+    expect(first.result).toBe(false)
+    download.fail(new Error('network'))
+    await vi.advanceTimersByTimeAsync(0)
+    expect(getPendingOtaUpdate()).toBeNull()
+
+    updaterMocks.download.mockResolvedValueOnce({ id: 'fresh' })
+    await expect(applyLatestOtaUpdateNow()).resolves.toBe(true)
+    expect(updaterMocks.download).toHaveBeenCalledTimes(2)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'fresh' })
+  })
+
+  it('runs one check, one download and one swap when the button is tapped twice', async () => {
+    const download = heldDownload()
+    const taps = [attempt(), attempt()]
+    await downloadStarted()
+    taps.push(attempt())
+    download.finish({ id: 'once' })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(taps.map((tap) => tap.result)).toEqual([true, true, true])
+    expect(updaterMocks.getLatest).toHaveBeenCalledTimes(1)
+    expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+    expect(updaterMocks.set).toHaveBeenCalledTimes(1)
   })
 })

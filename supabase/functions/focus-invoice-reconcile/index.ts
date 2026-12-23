@@ -1,11 +1,12 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { isServiceRoleRequest, json, timingSafeEqual } from '../_shared/discord.ts'
 import {
-  buildFocusInvoice, createFocusClient, fiscalRecord, FocusInvoiceError, focusResultStatus,
+  buildFocusInvoice, createFocusClient, fiscalRecord, FOCUS_CREDENTIAL_REFUSED, FocusCredentialError,
+  FocusInvoiceError, focusResultStatus,
   loadFocusPaymentProof, reconcileFocusInvoice, validateFiscalTemplate, type FocusEnvironment, type FocusPayment,
 } from '../_shared/focusInvoice.ts'
 import { wooviApiBaseUrl, wooviApiRequest, WooviApiError } from '../_shared/woovi.ts'
-import { withSentry } from '../_shared/sentry.ts'
+import { withFailureCategory, withSentry } from '../_shared/sentry.ts'
 
 interface InvoiceRow extends FocusPayment {
   id: string
@@ -103,6 +104,7 @@ Deno.serve(withSentry('focus-invoice-reconcile', async req => {
     return json({ error: 'focus-claim-failed' }, 500)
   }
   const counts = { enqueued, claimed: claimed?.length ?? 0, authorized: 0, processing: 0, blocked: 0, canceled: 0, retry: 0 }
+  const refusals: number[] = []
   const client = createFocusClient(environment, token)
   await Promise.all((claimed as InvoiceRow[]).map(async row => {
     const update = async (values: Record<string, unknown>) => {
@@ -152,10 +154,19 @@ Deno.serve(withSentry('focus-invoice-reconcile', async req => {
         console.error('[focus-invoice] could not persist failure', row.id)
       }
       // The private queue stores detailed diagnostics. Logs expose only the category.
-      console.warn('[focus-invoice] invoice failed', row.id, reason.split(':')[0])
+      if (error instanceof FocusCredentialError) refusals.push(error.status)
+      else console.warn('[focus-invoice] invoice failed', row.id, reason.split(':')[0])
       if (permanent) counts.blocked++
       else counts.retry++
     }
   }))
+  if (refusals.length) {
+    // One alert for the whole run: every invoice was refused for the same reason, our credential.
+    const statuses = [...new Set(refusals)].sort().join(',')
+    console.error(`[focus-invoice] ${FOCUS_CREDENTIAL_REFUSED}: Focus answered ${statuses} in ${environment}, `
+      + `${refusals.length} invoice(s) kept in the queue`)
+    return withFailureCategory(
+      json({ ok: false, error: FOCUS_CREDENTIAL_REFUSED, environment, ...counts }, 503), FOCUS_CREDENTIAL_REFUSED)
+  }
   return json({ ok: true, environment, ...counts })
 }))

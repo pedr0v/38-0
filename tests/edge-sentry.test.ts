@@ -13,6 +13,7 @@ import {
   scrubEvent,
   scrubLog,
   scrubText,
+  withFailureCategory,
   withSentry,
   type EdgeSentryDeps,
 } from '../supabase/functions/_shared/sentry'
@@ -174,6 +175,23 @@ describe('withSentry with SENTRY_DSN', () => {
     expect(calls.messages).toEqual([{
       message: `asaas-webhook answered ${status}`,
       context: { level: 'error', tags: { status: String(status) }, fingerprint: ['edge-function-5xx', 'asaas-webhook', String(status)] },
+    }])
+  })
+
+  it('reports a 5xx answer with a category once, apart from the others of that status', async () => {
+    const { sdk, calls } = fakeSdk()
+    const response = new Response('{"error":"refused"}', { status: 503 })
+    const wrapped = sentryWith({ SENTRY_DSN: TEST_DSN }, () => Promise.resolve(sdk))
+      .wrap('focus-invoice-reconcile', () => withFailureCategory(response, 'credential-refused'))
+    const answered = await wrapped(request())
+    expect(answered).toBe(response)
+    expect(await answered.text()).toBe('{"error":"refused"}')
+    expect(calls.messages).toEqual([{
+      message: 'focus-invoice-reconcile answered 503: credential-refused',
+      context: {
+        level: 'error', tags: { status: '503', category: 'credential-refused' },
+        fingerprint: ['edge-function-5xx', 'focus-invoice-reconcile', '503', 'credential-refused'],
+      },
     }])
   })
 

@@ -243,6 +243,17 @@ export function createBudget(limit: number, now: () => number = Date.now): Budge
   }
 }
 
+const failureCategories = new WeakMap<Response, string>()
+
+/**
+ * `response`, a 5xx, reported as a problem of its own instead of with every other answer of that
+ * status. `category` is a fixed code: never put a value of the request or of a provider in it.
+ */
+export function withFailureCategory(response: Response, category: string): Response {
+  failureCategories.set(response, category)
+  return response
+}
+
 export interface EdgeSentryDeps {
   env: () => EnvReader | undefined
   loadSdk: () => Promise<Sdk>
@@ -344,10 +355,11 @@ export function createEdgeSentry({ env, loadSdk, now = Date.now }: EdgeSentryDep
               sdk.setHttpStatus(span, response.status)
               if (response.status >= 500) {
                 const status = String(response.status)
-                sdk.captureMessage(`${name} answered ${status}`, {
+                const category = failureCategories.get(response)
+                sdk.captureMessage(`${name} answered ${status}${category ? `: ${category}` : ''}`, {
                   level: 'error',
-                  tags: { status },
-                  fingerprint: ['edge-function-5xx', name, status],
+                  tags: { status, ...(category ? { category } : {}) },
+                  fingerprint: ['edge-function-5xx', name, status, ...(category ? [category] : [])],
                 })
               }
               return response

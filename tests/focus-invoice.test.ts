@@ -1,8 +1,13 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   buildFocusInvoice, createFocusClient, fiscalDate, fiscalTimestamp, focusResultStatus, loadFocusPaymentProof,
   reconcileFocusInvoice, validateFiscalTemplate,
 } from '../supabase/functions/_shared/focusInvoice.ts'
+import * as focusInvoice from '../supabase/functions/_shared/focusInvoice.ts'
+import * as discord from '../supabase/functions/_shared/discord.ts'
+import * as sentry from '../supabase/functions/_shared/sentry.ts'
+import * as woovi from '../supabase/functions/_shared/woovi.ts'
+import { loadEdgeFunction } from './edge-function'
 
 // These values test the API contract. They are not the company's fiscal configuration.
 const template = {
@@ -77,6 +82,38 @@ describe('Focus reconciliation', () => {
     const request = vi.fn().mockResolvedValue({ installment: { globalID: 'other', status: 'COMPLETED' } })
     await expect(loadFocusPaymentProof(payment, 'subscription-1', request)).rejects.toThrow('installment-proof-mismatch')
     expect(request).toHaveBeenCalledTimes(1)
+  })
+  const installment = {
+    globalID: payment.payment_id, correlationID: payment.checkout_id,
+    paymentSubscriptionGlobalID: 'subscription-1', status: 'COMPLETED', value: 1000,
+    createdAt: payment.paid_at, cobr: { status: 'COMPLETED', value: 1000 } as Record<string, unknown> | undefined,
+  }
+  it.each([
+    ['globalID', { globalID: 'other-1' }],
+    ['paymentSubscriptionGlobalID', { paymentSubscriptionGlobalID: 'other-1' }],
+    ['correlationID', { correlationID: 'other-1' }],
+    ['value', { value: 900, cobr: undefined }],
+    ['status', { status: 'ACTIVE', cobr: undefined }],
+    ['cobr.status', { cobr: { status: 'REJECTED', value: 1000 } }],
+    ['cobr.value', { cobr: { status: 'COMPLETED', value: 900 } }],
+    ['value,cobr.value', { value: 900 }],
+    ['status,cobr.status', { status: 'ACTIVE', cobr: { status: 'REJECTED' } }],
+  ])('blocks the installment and names only the field that failed: %s', async (fields, change) => {
+    const request = vi.fn().mockResolvedValue({ installment: { ...installment, ...change } })
+    await expect(loadFocusPaymentProof(payment, 'subscription-1', request)).rejects.toMatchObject({
+      message: `focus-installment-proof-mismatch:${fields}`, permanent: true,
+    })
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+  it.each([
+    ['no cobr', { cobr: undefined }],
+    ['a completed cobr on an open installment', { status: 'ACTIVE' }],
+  ])('still accepts an installment with %s', async (_case, change) => {
+    const request = vi.fn().mockResolvedValueOnce({ installment: { ...installment, ...change } })
+      .mockResolvedValueOnce({ subscription: {
+        globalID: 'subscription-1', correlationID: payment.checkout_id, customer: charge.charge.customer,
+      } })
+    await expect(loadFocusPaymentProof(payment, 'subscription-1', request)).resolves.toHaveProperty('charge')
   })
   it('does not resubmit an existing invoice', async () => {
     const existing = { status: 'autorizado', ref: 'stable' }
@@ -153,5 +190,166 @@ describe('Focus API isolation', () => {
     expect(await client.get('stable')).toBeNull()
     await expect(client.get('stable')).rejects.toThrow('response-invalid')
     await expect(client.get('stable')).rejects.toThrow('focus-http:404')
+  })
+})
+
+describe('the reconcile worker and a refusal by Focus', () => {
+  type Row = Record<string, unknown> & { id: string, attempts: number }
+  const token = 'fixture-focus-token'
+  const refusal = { codigo: 'nao_autorizado', mensagem: 'Fixture refusal text' }
+  const savedPayload = { data_emissao: '2026-10-01T10:00:00-03:00', valor_servico: 10 }
+  const missing = () => Response.json({ codigo: 'nao_encontrado' }, { status: 404 })
+  const queueRow = (n: number, change: Record<string, unknown> = {}): Row => ({
+    ...payment, id: `queue-row-${n}`, payment_id: `payment-${n}`, reference: `reference-${n}`,
+    environment: 'homologation', status: 'pending', payload: null, attempts: 1, ...change,
+  })
+
+  let logs: unknown[][] = []
+  beforeEach(() => {
+    logs = []
+    for (const level of ['warn', 'error'] as const) {
+      vi.spyOn(console, level).mockImplementation((...args) => { logs.push([level, ...args]) })
+    }
+    vi.useFakeTimers({ now, toFake: ['Date'] })
+  })
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  /** Runs the real worker once over `rows`. Focus answers with `focus`; the database is in memory. */
+  async function runWorker(rows: Row[], focus: (method: string, url: string) => Response) {
+    vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => focus(init.method!, url)))
+    const events: Array<{ message: string, context: unknown }> = []
+    const sdk = {
+      init: () => {}, denoServeIntegration: () => ({}), consoleLoggingIntegration: () => ({}),
+      withIsolationScope: (run: (scope: unknown) => unknown) => run({ setTag: () => {} }),
+      startSpan: (_options: unknown, run: (span: unknown) => unknown) => run({}),
+      setHttpStatus: () => {}, flush: () => Promise.resolve(true),
+      captureException: (error: unknown) => { events.push({ message: String(error), context: null }) },
+      captureMessage: (message: string, context: unknown) => { events.push({ message, context }) },
+    }
+    const reporter = sentry.createEdgeSentry({
+      env: () => ({ get: name => name === 'SENTRY_DSN' ? 'https://public@sentry.invalid/1' : undefined }),
+      loadSdk: () => Promise.resolve(sdk as never),
+    })
+    const config = {
+      enabled: true, environment: 'homologation', fiscal_template: template,
+      reviewed_at: '2026-09-01', external_history_reviewed: true, eligible_since: '2026-09-01',
+    }
+    const admin = {
+      rpc: async (name: string) => ({ data: name === 'claim_focus_invoices' ? rows.map(row => ({ ...row })) : 0, error: null }),
+      from: (table: string) => {
+        let change: Record<string, unknown> | null = null
+        const filters: Record<string, unknown> = {}
+        const query = {
+          select: () => query,
+          update: (values: Record<string, unknown>) => { change = values; return query },
+          eq: (column: string, value: unknown) => { filters[column] = value; return query },
+          gt: () => query,
+          single: async () => ({
+            data: table === 'focus_invoice_config' ? config : { subscription_id: null, status: 'approved' }, error: null,
+          }),
+          maybeSingle: async () => {
+            const row = rows.find(({ id }) => id === filters.id)
+            if (row && change) Object.assign(row, change)
+            return { data: row ? { id: row.id } : null, error: null }
+          },
+        }
+        return query
+      },
+    }
+    const handler = loadEdgeFunction('focus-invoice-reconcile', {
+      'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => admin },
+      '../_shared/discord.ts': discord,
+      '../_shared/focusInvoice.ts': focusInvoice,
+      '../_shared/sentry.ts': { ...sentry, withSentry: reporter.wrap },
+      '../_shared/woovi.ts': {
+        ...woovi,
+        wooviApiRequest: async (_base: string, _appId: string, path: string) =>
+          ({ charge: { ...charge.charge, globalID: path.split('/').at(-1) } }),
+      },
+    }, {
+      SUPABASE_URL: 'https://database.invalid', SUPABASE_SERVICE_ROLE_KEY: 'fixture-service-role',
+      FOCUS_NFE_HOMOLOG_TOKEN: token, WOOVI_API_URL: 'https://api.woovi-sandbox.com', WOOVI_APP_ID: 'fixture-app',
+    })
+    const response = await handler(new Request('https://edge.test/functions/v1/focus-invoice-reconcile', {
+      method: 'POST', headers: { Authorization: 'Bearer fixture-service-role' }, body: '{}',
+    }))
+    return { status: response.status, body: await response.json(), events }
+  }
+  const minutesUntilRetry = (row: Row) => (Date.parse(String(row.next_attempt_at)) - now.getTime()) / 60_000
+
+  it.each([401, 403])('keeps the invoice in the queue with a growing wait and its payload after HTTP %i', async status => {
+    const waits: number[] = []
+    for (const attempts of [1, 2, 5, 40]) {
+      const row = queueRow(1, { status: 'processing', payload: savedPayload, attempts })
+      await runWorker([row], () => Response.json(refusal, { status }))
+      expect(row).toMatchObject({ status: 'processing', payload: savedPayload, lease_token: null })
+      expect(row.last_error).toBe(`focus-credential-refused:${status}:${JSON.stringify(refusal)}`)
+      waits.push(minutesUntilRetry(row))
+    }
+    expect(waits).toEqual([2, 4, 32, 360])
+  })
+  it('keeps an invoice that has no payload yet, also when the refusal is not JSON', async () => {
+    const row = queueRow(1)
+    const { body } = await runWorker([row], () => new Response('denied', { status: 401 }))
+    expect(row).toMatchObject({ status: 'pending', payload: null })
+    expect(body).toMatchObject({ error: 'focus-credential-refused', retry: 1, blocked: 0 })
+  })
+  it('sends the payload saved before a refused submission, once the credential works', async () => {
+    const row = queueRow(1)
+    await runWorker([row], method => method === 'GET' ? missing() : Response.json(refusal, { status: 403 }))
+    expect(row.status).toBe('pending')
+    const payload = row.payload
+    expect(payload).toMatchObject({ valor_servico: 10 })
+    vi.setSystemTime(new Date('2026-10-07T19:00:00Z'))
+    const { status, body } = await runWorker([row],
+      method => method === 'GET' ? missing() : Response.json({ status: 'autorizado' }))
+    expect([status, body.authorized]).toEqual([200, 1])
+    expect(row).toMatchObject({ status: 'authorized', payload, last_error: null })
+    const posts = vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'POST')
+    expect(posts.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([payload])
+  })
+  it('does not issue again an invoice that Focus already has', async () => {
+    const row = queueRow(1, { payload: savedPayload, last_error: 'focus-credential-refused:401:{}' })
+    await runWorker([row], () => Response.json({ status: 'autorizado' }))
+    expect(row.status).toBe('authorized')
+    expect(vi.mocked(fetch).mock.calls.map(([, init]) => init?.method)).toEqual(['GET'])
+  })
+  it.each([400, 422])('still blocks the invoice after HTTP %i, without a credential alert', async status => {
+    const row = queueRow(1, { payload: savedPayload })
+    const { status: answered, body, events } = await runWorker([row],
+      method => method === 'GET' ? missing() : Response.json({ codigo: 'requisicao_invalida' }, { status }))
+    expect(row).toMatchObject({ status: 'blocked', payload: savedPayload })
+    expect(answered).toBe(200)
+    expect(body).toMatchObject({ ok: true, blocked: 1, retry: 0 })
+    expect(events).toEqual([])
+    expect(logs).toEqual([['warn', '[focus-invoice] invoice failed', 'queue-row-1', 'focus-http']])
+  })
+  it('raises one alert for the whole run, with nothing of the token, the answer or the payment', async () => {
+    const rows = [queueRow(1), queueRow(2), queueRow(3)]
+    const { status, body, events } = await runWorker(rows,
+      (_method, url) => Response.json(refusal, { status: url.endsWith('reference-2') ? 403 : 401 }))
+    expect(status).toBe(503)
+    expect(body).toEqual({
+      ok: false, error: 'focus-credential-refused', environment: 'homologation',
+      enqueued: 0, claimed: 3, authorized: 0, processing: 0, blocked: 0, canceled: 0, retry: 3,
+    })
+    expect(logs).toEqual([['error',
+      '[focus-invoice] focus-credential-refused: Focus answered 401,403 in homologation, 3 invoice(s) kept in the queue']])
+    expect(events).toEqual([{
+      message: 'focus-invoice-reconcile answered 503: focus-credential-refused',
+      context: {
+        level: 'error', tags: { status: '503', category: 'focus-credential-refused' },
+        fingerprint: ['edge-function-5xx', 'focus-invoice-reconcile', '503', 'focus-credential-refused'],
+      },
+    }])
+    const said = JSON.stringify({ body, logs, events })
+    for (const secret of [token, btoa(`${token}:`), refusal.codigo, refusal.mensagem, 'payment-', 'reference-',
+      'checkout-1', 'queue-row', 'Fixture payer', '12345678901', 'payer@example.test']) {
+      expect(said).not.toContain(secret)
+    }
   })
 })

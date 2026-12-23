@@ -14,6 +14,7 @@ type Speed = 'normal' | 'fast'
 const scene = vi.hoisted(() => ({
   log: [] as string[],
   saveSteps: 0,
+  action: '',
   match: null as unknown,
   track: vi.fn(),
 }))
@@ -77,6 +78,7 @@ vi.mock('../src/match3d/sim3d', async (original) => {
       if (goal) scene.log.push('goal')
       if (state.action !== before && (state.action === 'penalty' || state.action === 'fulltime')) scene.log.push(state.action)
       if (state.action === 'save' && scene.log.at(-1) === 'miss') scene.saveSteps += 1
+      scene.action = state.action
       return goal
     },
   }
@@ -117,6 +119,7 @@ function reset() {
   localStorage.clear()
   scene.log = []
   scene.saveSteps = 0
+  scene.action = ''
   scene.track.mockClear()
 }
 
@@ -224,6 +227,20 @@ describe.each(['normal', 'fast'] as const)('at %s speed', (speed) => {
       { broadcast: 'room', play: playRoom },
     ])('in the $broadcast broadcast', ({ play }) => {
       const missShown = () => fellBack() || scene.log.includes('miss')
+      const saveOver = () => fellBack() || (scene.saveSteps > 0 && scene.action !== 'save')
+
+      it.each([
+        { minute: 31, from: 24 },
+        { minute: 75, from: 68 },
+      ])('missed at $minute′, away from the end of a half, gives the ball back to play without the wait', async ({ minute, from }) => {
+        for (const seed of SEEDS) {
+          await play({ events: [], incidents: [call(minute - 1), missed(minute)] }, from, seed, speed, saveOver)
+          expect({ seed, log: scene.log.slice(-2) }).toEqual({ seed, log: ['penalty', 'miss'] })
+          expect(scene.saveSteps).toBeGreaterThan(0)
+          expect(scene.saveSteps).toBeLessThan(VISIBLE_STEPS)
+          cleanup()
+        }
+      }, 30_000)
 
       it('gives way to a goal the match has before its result', async () => {
         for (const seed of SEEDS) {

@@ -103,12 +103,12 @@ function lineup(drawn: Drawn, header: string) {
 afterEach(() => setLang('pt'))
 
 describe('standard print of the headline card', () => {
-  // The digests are of the card as it was drawn before the Patrono print existed (origin/main at
-  // eac342ec). A change meant for the Patrono print must never move them. A deliberate change of
+  // The digest of the title run is of the card as it was drawn before the Patrono print existed
+  // (origin/main at eac342ec); the one of the long season, of the card whose texts stopped touching. A change meant for the Patrono print must never move them. A deliberate change of
   // the card of every player does: then draw the card again and write the new digests here.
   it.each([
     ['a title run with its challenge link', title, 15_284, '9f4f00bf0dbb9cde9ad0b12924e6107c41786f23a7cca86bae37df17cfbb9422'],
-    ['a long season with its retrospective', retrospective, 15_300, 'cf9576cb4b90d43b07ab97eea9e078086cad871c60f6ed6b23be6c3ace4b0ca1'],
+    ['a long season with its retrospective', retrospective, 15_300, '79a8c7db614bffca71ab40737a2e06bf69ee9f7ab86072ce893f0c812eff33e4'],
   ] as const)('draws %s call for call as before', async (_name, card, count, expected) => {
     setLang('pt')
     const standard = await draw(card)
@@ -195,5 +195,48 @@ describe('Patrono print of the headline card', () => {
     expect(before.step).toBeLessThan(40)
     expect(after.step).toBeGreaterThanOrEqual(before.step)
     expect(after.bottom).toBeLessThanOrEqual(H - MARGIN - 16)
+  })
+})
+
+describe('texts of the headline card that must not touch', () => {
+  // How far the glyphs reach from the baseline, as a share of the font size, measured in Chrome.
+  const DESCENDER = 0.127
+  const CEDILLA = 0.31
+  const COURIER_ASCENT = 0.8
+  const ITALIC_ASCENT = 0.853
+
+  const textAt = (drawn: Drawn, text: string) => {
+    const call = drawn.draws[textIndex(drawn, text)]!
+    return { y: call[1][2] as number, size: Number(/([\d.]+)px/.exec(call[2])![1]) }
+  }
+
+  it.each([
+    ['pt', 'Eliminado · semifinal', ['Eliminado -', 'semifinal']],
+    ['en', 'Eliminated · semi-final', ['Eliminated -', 'semi-final']],
+    ['es', 'Eliminado · semifinal', ['Eliminado -', 'semifinal']],
+  ] as const)('keeps a result of two lines off the numbers of the retrospective (%s)', async (lang, status, lines) => {
+    setLang(lang)
+    const [league, cup, ...others] = retrospective.seasonSummaries!
+    const drawn = await draw({ ...retrospective, seasonSummaries: [league, { ...cup, status }, ...others] })
+    const second = textAt(drawn, lines[1])
+    const numbers = textAt(drawn, '6-2-2 · 15×9')
+    expect(second.y - textAt(drawn, lines[0]).y).toBe(34)
+    expect(numbers.y - numbers.size * COURIER_ASCENT).toBeGreaterThan(second.y + second.size * DESCENDER + 4)
+    // The other columns follow, so names, results and numbers stay on one line across the block.
+    expect(textAt(drawn, '26-8-4 · 77×30').y).toBe(numbers.y)
+  })
+
+  it.each(['3 TAÇAS!', '1 TAÇA!', 'TEMPORADA SEM TAÇA', 'INVICTO... E SEM TAÇA'])('keeps the cedilla of "%s" off the subtitle', async (headline) => {
+    const drawn = await draw({ ...retrospective, headline })
+    const title = textAt(drawn, headline)
+    const next = drawn.draws.slice(textIndex(drawn, headline) + 1).find((call) => call[0] === 'fillText')!
+    const subtitle = textAt(drawn, next[1][0] as string)
+    expect(next[1][0]).toContain('TEST XI')
+    expect(subtitle.y - subtitle.size * ITALIC_ASCENT).toBeGreaterThan(title.y + title.size * CEDILLA + 4)
+  })
+
+  it('gives the lineup the same rows under a headline with a cedilla', async () => {
+    const plain = lineup(await draw({ ...retrospective, headline: '3 TÍTULOS!' }), LINEUP_HEADER.pt)
+    expect(lineup(await draw({ ...retrospective, headline: '3 TAÇAS!' }), LINEUP_HEADER.pt).step).toBe(plain.step)
   })
 })

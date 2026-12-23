@@ -11,12 +11,13 @@ import { MULTIPLAYER_VIEW_STORAGE_KEY } from '../src/components/LazyMatchPitchVi
 import { Season } from '../src/screens/Season'
 import { FORMATIONS } from '../src/engine/formations'
 import { mulberry32 } from '../src/engine/rng'
+import { seasonFixtureCompetition } from '../src/engine/season'
 import { autoPickLineup, lineupToXI, type RosterPlayer } from '../src/engine/roster'
 import { buildSeasonFromConfig, buildUserTeam } from '../src/engine/dailyReplay'
 import type { GameConfig } from '../src/screens/Home'
 import { POOLS } from './harness'
 
-const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false }))
+const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false, bookedPlayer: null as string | null }))
 const club = vi.hoisted(() => ({
   patron: false,
   rpcPatron: true,
@@ -30,7 +31,18 @@ vi.mock('../src/authContext', async (original) => {
 })
 vi.mock('../src/engine/season', async (original) => {
   const season = await original<typeof import('../src/engine/season')>()
-  return { ...season, neutralVenueForMatchLabel: (...args: Parameters<typeof season.neutralVenueForMatchLabel>) => flags.neutral || season.neutralVenueForMatchLabel(...args) }
+  return {
+    ...season,
+    neutralVenueForMatchLabel: (...args: Parameters<typeof season.neutralVenueForMatchLabel>) => flags.neutral || season.neutralVenueForMatchLabel(...args),
+    playSeasonRound: (...args: Parameters<typeof season.playSeasonRound>) => {
+      const match = season.playSeasonRound(...args)
+      if (match && flags.bookedPlayer) {
+        match.events = []
+        match.incidents = [{ minute: 2, icon: '🟨', text: `${flags.bookedPlayer} booked`, team: 'user' }]
+      }
+      return match
+    },
+  }
 })
 vi.mock('../src/clubProfile', () => ({ fetchClubProfile: club.fetchProfile }))
 vi.mock('../src/match3d/flag', async (original) => {
@@ -41,6 +53,7 @@ beforeEach(() => {
   localStorage.clear()
   flags.enabled = true
   flags.neutral = false
+  flags.bookedPlayer = null
   club.viewer.mockClear()
   club.patron = false
   club.rpcPatron = true
@@ -66,7 +79,7 @@ afterEach(async () => {
   resetRemoteFlagsForTests()
 })
 
-function start(options: Partial<GameConfig> = {}, away = false) {
+function start(options: Partial<GameConfig> = {}, away = false, worldCup = false) {
   setLang('en')
   const pool = POOLS.english()
   const roster: RosterPlayer[] = pool.slice(0, 2).flatMap((squad) => squad.players.slice(0, 13).map((player) => ({
@@ -89,12 +102,19 @@ function start(options: Partial<GameConfig> = {}, away = false) {
     const fixture = season.fixtures[0].find(item => item.home === season.userIndex || item.away === season.userIndex)!
     if (fixture.home === season.userIndex) [fixture.home, fixture.away] = [fixture.away, fixture.home]
   }
+  const nationalFormation = FORMATIONS.find((item) => item.id === '3-5-2')!
+  const nationalRoster: RosterPlayer[] = roster.map((player) => ({ ...player, name: `${player.name} (national)` }))
+  const nationalXI = lineupToXI(nationalRoster, autoPickLineup(nationalRoster, nationalFormation), nationalFormation)
+  if (worldCup) {
+    season.round = season.seasonSchedule!.findIndex((fixture) => seasonFixtureCompetition(fixture.label, season.league) === 'worldCup')
+    Object.assign(season, { worldCupDraftDone: true, worldCupXI: nationalXI, worldCupTeam: { ...season.teams[season.userIndex], name: 'Brazil' } })
+  }
   const onChange = vi.fn()
   const view = render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
     manager={config.manager ? { roster, style: 'balanced', initialFormationId: formation.id } : undefined} initialLineup={lineup}
     dailyTrace={dailyTrace} rng={rng} onChange={onChange} onHome={() => {}} onRematch={() => {}} />)
-  fireEvent.click(screen.getByRole('button', { name: 'Play round 1' }))
-  return { ...view, season, rng, onChange, dailyTrace }
+  fireEvent.click(view.container.querySelector<HTMLButtonElement>('.season-actions .play-primary')!)
+  return { ...view, season, rng, onChange, dailyTrace, clubXI: xi, nationalXI }
 }
 
 async function choosePitch() {
@@ -196,6 +216,40 @@ it('plays the same seeded Daily matches when finishing in 3D or staying on radio
   const withPitch = await play(true)
   flags.enabled = false
   expect(await play(false)).toEqual(withPitch)
+})
+
+it.each([{ manager: true }, { manager: false }])('puts the national team on the pitch in a World Cup match with %j', async (config) => {
+  const { clubXI, nationalXI } = start({ ...config, mode: 'season' }, false, true)
+  await choosePitch()
+  const names = nationalXI.map((player) => player.name)
+  expect(names).not.toEqual(clubXI.map((player) => player.name))
+  expect(club.viewer).toHaveBeenLastCalledWith(expect.objectContaining({ leftName: 'Brazil', userPlayerNames: names, formationId: '3-5-2' }))
+})
+
+it.each([{ manager: true }, { manager: false }])('keeps the club on the pitch in a club match of a long season with %j', async (config) => {
+  const { clubXI } = start({ ...config, mode: 'season' })
+  await choosePitch()
+  expect(club.viewer).toHaveBeenLastCalledWith(expect.objectContaining({
+    leftName: 'Test FC', userPlayerNames: clubXI.map((player) => player.name), formationId: '4-3-3',
+  }))
+})
+
+it.each([
+  { manager: true, worldCup: true },
+  { manager: false, worldCup: true },
+  { manager: false, worldCup: false },
+])('gives a foul to the player who is on the pitch with %j', async ({ manager, worldCup }) => {
+  const slot = 6
+  // The seeded XI does not depend on the match, so a first run tells who plays in the slot.
+  const probe = start({ manager, mode: 'season' }, false, worldCup)
+  const playerName = (worldCup ? probe.nationalXI : probe.clubXI)[slot].name
+  act(() => probe.unmount())
+  flags.bookedPlayer = playerName
+  start({ manager, mode: 'season' }, false, worldCup)
+  await choosePitch()
+  expect(club.viewer).toHaveBeenLastCalledWith(expect.objectContaining({
+    nextFoul: expect.objectContaining({ playerName, slotIndex: slot, card: 'yellow' }),
+  }))
 })
 
 it('keeps the viewer absent when its independent flag is off', async () => {

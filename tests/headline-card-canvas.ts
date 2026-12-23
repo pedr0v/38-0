@@ -31,9 +31,22 @@ export interface HeadlineCardCanvas {
 const DRAW_METHODS = ['fillText', 'fillRect', 'strokeRect', 'beginPath', 'arc', 'fill', 'save', 'restore', 'translate', 'rotate', 'scale'] as const
 const DRAW_STYLES = ['fillStyle', 'strokeStyle', 'lineWidth', 'font', 'textAlign', 'textBaseline'] as const
 
+// The mean width of a character of each font of the card, as a share of the font size, measured in Chrome.
+const CHARACTER_WIDTH: [font: string, share: number][] = [['Anton', 0.44], ['Archivo Narrow', 0.39], ['Courier Prime', 0.6]]
+
+export function headlineCardTextWidth(text: string, font: string): number {
+  const size = Number(/([\d.]+)px/.exec(font)?.[1])
+  const share = CHARACTER_WIDTH.find(([name]) => font.includes(name))?.[1]
+  if (!size || !share) throw new Error(`no width for the font ${font}`)
+  // Half an emoji counts as half a character, so a cut that stops there shows.
+  const halves = text.match(/\p{Surrogate}/gu)?.length ?? 0
+  return ([...text].length - halves / 2) * size * share
+}
+
 // exportAfterMs: every card gets its PNG that long after toBlob, like a browser encoding it.
 // draws: also keep every drawing call of each card (see HeadlineCardCanvas.draws).
-export function recordHeadlineCardCanvas(options: { exportAfterMs?: number; draws?: boolean } = {}): HeadlineCardCanvas {
+// fontWidths: a text is as wide as its font size makes it, for a test of what fits or touches.
+export function recordHeadlineCardCanvas(options: { exportAfterMs?: number; draws?: boolean; fontWidths?: boolean } = {}): HeadlineCardCanvas {
   const cards: string[][] = []
   const sizes: { width: number; height: number }[] = []
   const draws: HeadlineCardDraw[][] = []
@@ -59,7 +72,7 @@ export function recordHeadlineCardCanvas(options: { exportAfterMs?: number; draw
     // The card sets its styles as plain properties of this object; each call is kept with them.
     const context: Record<string, unknown> = {
       // A rough width per character is enough for the card's fit and wrap loops.
-      measureText: (text: string) => ({ width: [...text].length * 12 }),
+      measureText: (text: string) => ({ width: options.fontWidths ? headlineCardTextWidth(text, String(context.font)) : [...text].length * 12 }),
     }
     for (const method of DRAW_METHODS) {
       context[method] = (...args: unknown[]) => {

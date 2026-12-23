@@ -17,7 +17,7 @@ import { buildSeasonFromConfig, buildUserTeam } from '../src/engine/dailyReplay'
 import type { GameConfig } from '../src/screens/Home'
 import { POOLS } from './harness'
 
-const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false, bookedPlayer: null as string | null }))
+const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false, bookedPlayer: null as string | null, sentOffIdx: undefined as number | undefined }))
 const club = vi.hoisted(() => ({
   patron: false,
   rpcPatron: true,
@@ -44,6 +44,27 @@ vi.mock('../src/engine/season', async (original) => {
     },
   }
 })
+// A manager's club match is simulated in segments, with the cards drawn from the roster.
+vi.mock('../src/engine/liveMatch', async (original) => {
+  const live = await original<typeof import('../src/engine/liveMatch')>()
+  return {
+    ...live,
+    simulateSegment: (...args: Parameters<typeof live.simulateSegment>) => {
+      const segment = live.simulateSegment(...args)
+      return flags.sentOffIdx === undefined ? segment : { ...segment, goals: [], incidents: [] }
+    },
+  }
+})
+vi.mock('../src/engine/roster', async (original) => {
+  const roster = await original<typeof import('../src/engine/roster')>()
+  return {
+    ...roster,
+    generateMatchIncidents: (...args: Parameters<typeof roster.generateMatchIncidents>) => {
+      const incidents = roster.generateMatchIncidents(...args)
+      return flags.sentOffIdx === undefined ? incidents : [{ minute: 2, icon: '🟥', text: 'Sent off', sentOffIdx: flags.sentOffIdx }]
+    },
+  }
+})
 vi.mock('../src/clubProfile', () => ({ fetchClubProfile: club.fetchProfile }))
 vi.mock('../src/match3d/flag', async (original) => {
   const { match3dEnabled } = await original<typeof import('../src/match3d/flag')>()
@@ -54,6 +75,7 @@ beforeEach(() => {
   flags.enabled = true
   flags.neutral = false
   flags.bookedPlayer = null
+  flags.sentOffIdx = undefined
   club.viewer.mockClear()
   club.patron = false
   club.rpcPatron = true
@@ -114,7 +136,7 @@ function start(options: Partial<GameConfig> = {}, away = false, worldCup = false
     manager={config.manager ? { roster, style: 'balanced', initialFormationId: formation.id } : undefined} initialLineup={lineup}
     dailyTrace={dailyTrace} rng={rng} onChange={onChange} onHome={() => {}} onRematch={() => {}} />)
   fireEvent.click(view.container.querySelector<HTMLButtonElement>('.season-actions .play-primary')!)
-  return { ...view, season, rng, onChange, dailyTrace, clubXI: xi, nationalXI }
+  return { ...view, season, rng, onChange, dailyTrace, lineup, clubXI: xi, nationalXI }
 }
 
 async function choosePitch() {
@@ -238,17 +260,21 @@ it.each([
   { manager: true, worldCup: true },
   { manager: false, worldCup: true },
   { manager: false, worldCup: false },
+  // The incident names the player only by the index in the roster.
+  { manager: true, worldCup: false },
 ])('gives a foul to the player who is on the pitch with %j', async ({ manager, worldCup }) => {
   const slot = 6
   // The seeded XI does not depend on the match, so a first run tells who plays in the slot.
   const probe = start({ manager, mode: 'season' }, false, worldCup)
   const playerName = (worldCup ? probe.nationalXI : probe.clubXI)[slot].name
   act(() => probe.unmount())
-  flags.bookedPlayer = playerName
+  const byRoster = manager && !worldCup
+  if (byRoster) flags.sentOffIdx = probe.lineup[slot]!
+  else flags.bookedPlayer = playerName
   start({ manager, mode: 'season' }, false, worldCup)
   await choosePitch()
   expect(club.viewer).toHaveBeenLastCalledWith(expect.objectContaining({
-    nextFoul: expect.objectContaining({ playerName, slotIndex: slot, card: 'yellow' }),
+    nextFoul: expect.objectContaining({ playerName, slotIndex: slot, card: byRoster ? 'red' : 'yellow' }),
   }))
 })
 

@@ -46,7 +46,14 @@ export function headlineCardTextWidth(text: string, font: string): number {
 // exportAfterMs: every card gets its PNG that long after toBlob, like a browser encoding it.
 // draws: also keep every drawing call of each card (see HeadlineCardCanvas.draws).
 // fontWidths: a text is as wide as its font size makes it, for a test of what fits or touches.
-export function recordHeadlineCardCanvas(options: { exportAfterMs?: number; draws?: boolean; fontWidths?: boolean } = {}): HeadlineCardCanvas {
+// antonWidths: the width of each Anton letter, as a share of the font size, for a test of where a letter
+// falls. A text with any other letter keeps the mean width.
+export function recordHeadlineCardCanvas(options: { exportAfterMs?: number; draws?: boolean; fontWidths?: boolean; antonWidths?: Record<string, number> } = {}): HeadlineCardCanvas {
+  const textWidth = (text: string, font: string): number => {
+    const shares = font.includes('Anton') ? [...text].map((letter) => options.antonWidths?.[letter]) : [undefined]
+    if (shares.some((share) => share === undefined)) return headlineCardTextWidth(text, font)
+    return shares.reduce<number>((sum, share) => sum + share!, 0) * Number(/([\d.]+)px/.exec(font)![1])
+  }
   const cards: string[][] = []
   const sizes: { width: number; height: number }[] = []
   const draws: HeadlineCardDraw[][] = []
@@ -72,7 +79,7 @@ export function recordHeadlineCardCanvas(options: { exportAfterMs?: number; draw
     // The card sets its styles as plain properties of this object; each call is kept with them.
     const context: Record<string, unknown> = {
       // A rough width per character is enough for the card's fit and wrap loops.
-      measureText: (text: string) => ({ width: options.fontWidths ? headlineCardTextWidth(text, String(context.font)) : [...text].length * 12 }),
+      measureText: (text: string) => ({ width: options.fontWidths ? textWidth(text, String(context.font)) : [...text].length * 12 }),
     }
     for (const method of DRAW_METHODS) {
       context[method] = (...args: unknown[]) => {

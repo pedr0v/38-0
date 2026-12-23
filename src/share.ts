@@ -216,6 +216,13 @@ function accentRise(letter: string): number {
   return marks.length ? 1.1 : 0
 }
 
+// The dot of an Anton "i" or "j", as a share of the font size: how far it rises above the baseline, which
+// is more than any capital (0.87) and less than any accent, and where it ends from the left of the letter.
+const DOT_RISE = 0.923
+const DOT_END: Record<string, number> = { i: 0.21, j: 0.23 }
+
+const STAMP_TILT = (3 * Math.PI) / 180
+
 // The text of the footer bar of the card, in capitals: "JOGUE EM 38ZERO.COM.BR". When the run has a
 // short challenge link, the bar prints that link: "JOGUE EM 38ZERO.COM.BR/D/X7K2M9P". Capitals are
 // safe because the app and the edge read /d/ ids without case (parseShareRoute in src/shareLinks.ts).
@@ -358,7 +365,7 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     const bw = tw + 52, bh = 54
     ctx.save()
     ctx.translate(cx, y)
-    ctx.rotate((-3 * Math.PI) / 180)
+    ctx.rotate(-STAMP_TILT)
     ctx.strokeStyle = stampColor
     ctx.lineWidth = 5
     ctx.strokeRect(-bw / 2, -bh / 2, bw, bh)
@@ -377,15 +384,25 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
   // and the gaps it needs take the height of a headline at 156, so the lineup loses no room.
   const cedilla = card.headline.includes('Ç')
   const headlineCap = cedilla ? 132 : 156
-  ctx.font = anton(fitText(ctx, card.headline, anton, innerW, headlineCap, 60))
+  const fitted = fitText(ctx, card.headline, anton, innerW, headlineCap, 60)
+  ctx.font = anton(fitted)
   const headlineW = ctx.measureText(card.headline).width
-  const rise = Math.max(0, ...[...card.headline].map((letter, i, letters) => {
-    const x = ctx.measureText(letters.slice(0, i).join('')).width - headlineW / 2
-    const reach = stampW / 2 + 14
-    return x < reach && x + ctx.measureText(letter).width > -reach ? accentRise(letter) : 0
-  }))
-  const hSize = fitText(ctx, card.headline, anton, innerW, rise ? Math.floor((156 * 0.74 + 19) / rise) : headlineCap, 60)
-  const baseline = y + (rise ? hSize * rise - 19 : hSize * 0.74)
+  const letters = [...card.headline].map((letter, i, all) => {
+    const x = ctx.measureText(all.slice(0, i).join('')).width - headlineW / 2
+    return { letter, x, end: x + ctx.measureText(letter).width }
+  })
+  const reach = stampW / 2 + 14
+  const rise = Math.max(0, ...letters.map(({ letter, x, end }) => (x < reach && end > -reach ? accentRise(letter) : 0)))
+  // The stamp leans up to the right, so the dot of an "i" touches it only when the letter is large and
+  // not far to the right. Closer than 2 px reads as touching. Such a headline shrinks on the same
+  // baseline, so nothing below it moves.
+  const stampEdge = (x: number): number => (27 + 2.5) / Math.cos(STAMP_TILT) - 60 - x * Math.tan(STAMP_TILT)
+  const dotTouches = letters.some(({ letter, x }) =>
+    letter in DOT_END && x + fitted * DOT_END[letter]! > -stampW / 2 && fitted * (0.74 - DOT_RISE) < stampEdge(x) + 2)
+  const hSize = rise
+    ? fitText(ctx, card.headline, anton, innerW, Math.floor((156 * 0.74 + 19) / rise), 60)
+    : dotTouches ? Math.floor((fitted * 0.74 + 19) / DOT_RISE) : fitted
+  const baseline = y + (rise ? hSize * rise - 19 : fitted * 0.74)
   ctx.font = anton(hSize)
   ctx.fillText(card.headline, cx, baseline)
   y = baseline + (cedilla ? Math.max(18, hSize * 0.31 - 5) : 18)

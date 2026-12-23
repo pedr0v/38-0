@@ -278,6 +278,21 @@ describe('texts of the headline card that must not touch', () => {
     expect(status.startsWith(lines.join(' ').slice(0, -1))).toBe(true)
   })
 
+  it('never leaves half an emoji before the ellipsis', async () => {
+    const [league, cup, ...others] = retrospective.seasonSummaries!
+    const drawn = await draw({ ...retrospective, seasonSummaries: [league, { ...cup, status: '🏆'.repeat(30) }, ...others] })
+    const [line] = textsBetween(drawn, 'COPA DO BRASIL', '6-2-2 · 15×9')
+    expect(line).toMatch(/^🏆+…$/u)
+  })
+
+  // Where the lowest corner of the rotated stamp ends.
+  const stampBottom = (drawn: Drawn) => {
+    const [, , width, height] = rects(drawn, 'strokeRect').find(([x]) => x! < 0)!
+    const [, y] = calls(drawn, 'translate')[0]![1] as number[]
+    const [angle] = calls(drawn, 'rotate')[0]![1] as number[]
+    return y! + height! / 2 + 2.5 + (width! / 2) * Math.sin(Math.abs(angle!))
+  }
+
   it.each([
     ['2 TÍTULOS!', 'EDICIÓN EXTRA'],
     ['3 TÍTULOS!', 'EXTRA!'],
@@ -288,14 +303,32 @@ describe('texts of the headline card that must not touch', () => {
     setLang('es')
     const drawn = await draw({ ...retrospective, headline, stamp })
     const title = textAt(drawn, headline)
-    const [, , stampWidth, stampHeight] = rects(drawn, 'strokeRect').find(([x]) => x! < 0)!
-    const [, stampY] = calls(drawn, 'translate')[0]![1] as number[]
-    const [angle] = calls(drawn, 'rotate')[0]![1] as number[]
-    const stampBottom = stampY! + stampHeight! / 2 + 2.5 + (stampWidth! / 2) * Math.sin(Math.abs(angle!))
-    expect(title.y - title.size * ACUTE_ASCENT).toBeGreaterThan(stampBottom)
+    expect(title.y - title.size * ACUTE_ASCENT).toBeGreaterThan(stampBottom(drawn))
     // The lineup keeps the rows it has under a headline without an accent.
     const plain = lineup(await draw({ ...retrospective, headline: '2 TROPHIES!', stamp }), LINEUP_HEADER.es)
     expect(lineup(drawn, LINEUP_HEADER.es).step).toBe(plain.step)
+  })
+
+  it.each([
+    ['diaeresis', 'Ana Ülo won it', 1.053],
+    ['ring', 'Ünal Åse won it', 1.229],
+    ['ring as a character of its own', 'Ünal A\u030Ase won it', 1.229],
+    ['double acute', 'Ana Őze won it', 1.173],
+    ['caron', 'Petr Čech won it', 1.101],
+    ['two marks on one letter', 'Ana Ǘlo won it', 1.248],
+  ])('keeps the accent of a player name off the stamp (%s)', async (_mark, headline, ascent) => {
+    setLang('en')
+    const stamp = 'END OF THE ROAD'
+    const drawn = await draw({ ...retrospective, headline, stamp })
+    const title = textAt(drawn, headline)
+    expect(title.y - title.size * ascent).toBeGreaterThan(stampBottom(drawn))
+    const plain = lineup(await draw({ ...retrospective, headline: 'Jo Elo won it', stamp }), LINEUP_HEADER.en)
+    expect(lineup(drawn, LINEUP_HEADER.en).step).toBe(plain.step)
+  })
+
+  it('does not take a cedilla under the stamp for an accent', async () => {
+    const drawn = await draw({ ...retrospective, headline: '1 TAÇA!' })
+    expect(textAt(drawn, '1 TAÇA!').size).toBe(132)
   })
 
   it.each([

@@ -189,8 +189,10 @@ function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxW: number, ma
     }
   }
   if (cur && !fits(cur)) {
-    while (cur.length > 1 && !fits(`${cur}…`)) cur = cur.slice(0, -1).trimEnd()
-    cur += '…'
+    // By code point, so the cut never leaves half an emoji.
+    const kept = [...cur]
+    while (kept.length > 1 && !fits(`${kept.join('').trimEnd()}…`)) kept.pop()
+    cur = `${kept.join('').trimEnd()}…`
   }
   if (cur) lines.push(cur)
   return lines
@@ -206,7 +208,13 @@ function fitLines(ctx: CanvasRenderingContext2D, text: string, font: (size: numb
   }
 }
 
-const hasAccent = (letter: string): boolean => /[\u0300-\u0303]/.test(letter.normalize('NFD'))
+// How far the accent of an Anton capital rises above the baseline, as a share of the font size: 0 without
+// one. The ring, the double acute and stacked marks rise the most. A cedilla hangs below the letter.
+function accentRise(letter: string): number {
+  const marks = letter.normalize('NFD').match(/(?!\u0327)\p{M}/gu) ?? []
+  if (marks.length > 1 || marks.some((mark) => mark === '\u030A' || mark === '\u030B')) return 1.25
+  return marks.length ? 1.1 : 0
+}
 
 // The text of the footer bar of the card, in capitals: "JOGUE EM 38ZERO.COM.BR". When the run has a
 // short challenge link, the bar prints that link: "JOGUE EM 38ZERO.COM.BR/D/X7K2M9P". Capitals are
@@ -365,19 +373,19 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
   y += 60
   ctx.fillStyle = headlineColor
   // The cedilla of "TAÇAS" hangs 0.31 of the font size below the baseline, and the accent of "TÍTULOS"
-  // rises 1.1 above it, into the stamp when the letter is under it. Each cap makes the headline and the
-  // gaps it needs take the height of a headline at 156, so the lineup loses no room.
+  // rises above it (accentRise), into the stamp when the letter is under it. Each cap makes the headline
+  // and the gaps it needs take the height of a headline at 156, so the lineup loses no room.
   const cedilla = card.headline.includes('Ç')
   const headlineCap = cedilla ? 132 : 156
   ctx.font = anton(fitText(ctx, card.headline, anton, innerW, headlineCap, 60))
   const headlineW = ctx.measureText(card.headline).width
-  const accentUnderStamp = [...card.headline].some((letter, i, letters) => {
+  const rise = Math.max(0, ...[...card.headline].map((letter, i, letters) => {
     const x = ctx.measureText(letters.slice(0, i).join('')).width - headlineW / 2
     const reach = stampW / 2 + 14
-    return hasAccent(letter) && x < reach && x + ctx.measureText(letter).width > -reach
-  })
-  const hSize = fitText(ctx, card.headline, anton, innerW, accentUnderStamp ? 122 : headlineCap, 60)
-  const baseline = y + (accentUnderStamp ? hSize * 1.1 - 19 : hSize * 0.74)
+    return x < reach && x + ctx.measureText(letter).width > -reach ? accentRise(letter) : 0
+  }))
+  const hSize = fitText(ctx, card.headline, anton, innerW, rise ? Math.floor((156 * 0.74 + 19) / rise) : headlineCap, 60)
+  const baseline = y + (rise ? hSize * rise - 19 : hSize * 0.74)
   ctx.font = anton(hSize)
   ctx.fillText(card.headline, cx, baseline)
   y = baseline + (cedilla ? Math.max(18, hSize * 0.31 - 5) : 18)

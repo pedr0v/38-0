@@ -38,7 +38,9 @@ export function headlineCardTextWidth(text: string, font: string): number {
   const size = Number(/([\d.]+)px/.exec(font)?.[1])
   const share = CHARACTER_WIDTH.find(([name]) => font.includes(name))?.[1]
   if (!size || !share) throw new Error(`no width for the font ${font}`)
-  return [...text].length * size * share
+  // Half an emoji counts as half a character, so a cut that stops there shows.
+  const halves = text.match(/\p{Surrogate}/gu)?.length ?? 0
+  return ([...text].length - halves / 2) * size * share
 }
 
 // exportAfterMs: every card gets its PNG that long after toBlob, like a browser encoding it.

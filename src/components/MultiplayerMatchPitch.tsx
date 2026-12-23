@@ -1,12 +1,13 @@
-import { useEffect, type ComponentProps } from 'react'
+import { useEffect, useEffectEvent, type ComponentProps } from 'react'
 import type { MultiplayerLiveFixture, MultiplayerLiveSpeed } from '../multiplayer'
 import type { Sim3DGoal, Sim3DPenalty } from '../match3d/sim3d'
 import { multiplayerMatchKits, type KitProfile } from '../match3d/kits'
+import { presentationStall, type PresentationStall } from '../match3d/presentationStall'
 import type { MatchPitchStatus } from './MatchPitchViewer'
 import { LazyMatchPitchViewer, type PresentationFallbackReason } from './LazyMatchPitchViewer'
 
 interface Props {
-  onUnavailable: ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']
+  onUnavailable: (reason: PresentationFallbackReason | Parameters<ComponentProps<typeof LazyMatchPitchViewer>['onUnavailable']>[0], stall?: PresentationStall) => void
   // The scene held a moment for 30 s without acting it out.
   onPresentationStall: () => void
   // Why the broadcast gave up on the scene for the rest of the match, if it did.
@@ -18,6 +19,8 @@ interface Props {
   // scene reports it through onGoal or onPenalty.
   nextGoal: Sim3DGoal | null
   nextPenalty: Sim3DPenalty | null
+  // The minute of the broadcast when the scene entered.
+  entryMinute: number
   onGoal: (goal: Sim3DGoal, presented?: Promise<boolean | void>) => void
   onPenalty: (penalty: Sim3DPenalty, presented?: Promise<boolean | void>) => void
   clock: number
@@ -34,10 +37,17 @@ interface Props {
 
 export function MultiplayerMatchPitch({
   fixture, clock, clockLabel, duration, score, final, homeProfile, awayProfile, speed, seed, formationId,
-  onUnavailable, onPresentationStall, presentationFallback, onStatusChange, isBroadcastOverlayPending, nextGoal, nextPenalty, onGoal, onPenalty,
+  onUnavailable, onPresentationStall, presentationFallback, onStatusChange, isBroadcastOverlayPending, nextGoal, nextPenalty, entryMinute, onGoal, onPenalty,
 }: Props) {
   const displayClock = Math.min(clock, duration)
   const presenting = nextGoal ?? nextPenalty
+  const giveUp = useEffectEvent(() => {
+    if (nextGoal) onUnavailable('presentation-stall', presentationStall('goal', nextGoal.event.minute, entryMinute))
+    else if (nextPenalty) {
+      onUnavailable('presentation-stall', presentationStall(`penalty-${nextPenalty.kind}`, nextPenalty.incident.minute, entryMinute))
+    }
+    onPresentationStall()
+  })
   // A scene that never reaches the moment would hold the broadcast forever: drop to the radio.
   useEffect(() => {
     if (presentationFallback) {
@@ -45,9 +55,9 @@ export function MultiplayerMatchPitch({
       return
     }
     if (!presenting) return
-    const timer = window.setTimeout(onPresentationStall, 30_000)
+    const timer = window.setTimeout(() => giveUp(), 30_000)
     return () => window.clearTimeout(timer)
-  }, [presenting, presentationFallback, onPresentationStall, onUnavailable])
+  }, [presenting, presentationFallback, onUnavailable])
 
   return (
     <LazyMatchPitchViewer

@@ -522,7 +522,9 @@ describe('crowd, whistles, scoreboard and commentary in sync with the 3D scene',
     act(() => vi.advanceTimersByTime(1))
     expect(screen.getByText('3D unavailable. Continuing on radio.')).toBeTruthy()
     expect(screen.queryByLabelText('Fixture pitch')).toBeNull()
-    expect(analytics.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', { mode: 'multiplayer', reason: 'presentation-stall' })
+    expect(analytics.track).toHaveBeenCalledExactlyOnceWith('match_3d_fallback', {
+      mode: 'multiplayer', reason: 'presentation-stall', pending_moment: 'goal', scene_just_entered: false,
+    })
     expect(sounds.heard).toEqual([])
     expect(screen.getByText('1 × 1')).toBeTruthy()
     expect(view.container.querySelector('.round-label .mono')?.textContent).toBe('30′')

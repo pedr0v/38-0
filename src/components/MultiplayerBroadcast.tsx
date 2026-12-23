@@ -639,6 +639,7 @@ export function MultiplayerBroadcast({
               score={displayScore}
               nextGoal={pending?.goal ?? null}
               nextPenalty={pending?.penalty ?? null}
+              entryMinute={entryMinute}
               onGoal={onGoal}
               onPenalty={onPenalty}
               final={broadcastFinal}

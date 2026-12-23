@@ -398,7 +398,7 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
   // baseline, so nothing below it moves.
   const stampEdge = (x: number): number => (27 + 2.5) / Math.cos(STAMP_TILT) - 60 - x * Math.tan(STAMP_TILT)
   const dotTouches = letters.some(({ letter, x }) =>
-    letter in DOT_END && x + fitted * DOT_END[letter]! > -stampW / 2 && fitted * (0.74 - DOT_RISE) < stampEdge(x) + 2)
+    letter in DOT_END && x + fitted * DOT_END[letter]! > -stampW / 2 - 2.5 && fitted * (0.74 - DOT_RISE) < stampEdge(x) + 2)
   const hSize = rise
     ? fitText(ctx, card.headline, anton, innerW, Math.floor((156 * 0.74 + 19) / rise), 60)
     : dotTouches ? Math.floor((fitted * 0.74 + 19) / DOT_RISE) : fitted

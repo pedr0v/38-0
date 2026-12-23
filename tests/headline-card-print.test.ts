@@ -364,6 +364,8 @@ describe('texts of the headline card that must not touch', () => {
     ['en', 'Brazil won it', 'END OF THE ROAD'],
     ['en', 'Croatia won it', 'END OF THE ROAD'],
     ['en', 'Benjo won it', 'END OF THE ROAD'],
+    ['en', 'Emi7 won it', 'END OF THE ROAD'],
+    ['en', 'Colombia won it', 'END OF THE ROAD'],
   ] as const)('keeps the dots of a headline off the stamp (%s, %s)', async (lang, headline, stamp) => {
     setLang(lang)
     const drawn = await draw({ ...retrospective, headline, stamp }, undefined, LETTER_WIDTHS)

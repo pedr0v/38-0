@@ -348,10 +348,13 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
 
   y += 60
   ctx.fillStyle = headlineColor
-  const hSize = fitText(ctx, card.headline, anton, innerW, 156, 60)
+  // The cedilla of "TAÇAS" hangs 0.31 of the font size below the baseline. Capped at 132, its headline
+  // and the gap it needs take the height of a headline at 156, so the lineup loses no room.
+  const cedilla = card.headline.includes('Ç')
+  const hSize = fitText(ctx, card.headline, anton, innerW, cedilla ? 132 : 156, 60)
   ctx.font = anton(hSize)
   ctx.fillText(card.headline, cx, y + hSize * 0.74)
-  y += hSize * 0.74 + 18
+  y += hSize * 0.74 + (cedilla ? Math.max(18, hSize * 0.31 - 5) : 18)
 
   // Subline (italic, wrapped, team in caps prefix).
   ctx.fillStyle = PALETTE.inkSoft
@@ -474,6 +477,9 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
     const cols = summaries.length
     const colW = retroW / cols
     const gridY = y + retroHeadH
+    ctx.font = anton(34)
+    const statuses = summaries.map((summary) => wrapLines(ctx, summary.status.replace(/\s+·\s+/g, ' - '), colW - 28, 2))
+    const [nameY, statusY, numbersY] = statuses.some((lines) => lines.length > 1) ? [30, 68, 131] : [36, 78, 126]
     summaries.forEach((summary, i) => {
       const x = retroX + i * colW
       ctx.fillStyle = summary.trophy ? PALETTE.yellow : PALETTE.paperCard
@@ -490,21 +496,19 @@ export async function buildHeadlineCard(card: HeadlineCard, print: HeadlineCardP
       let comp = summary.name.toUpperCase()
       while (comp.length > 4 && ctx.measureText(comp).width > colW - 28) comp = comp.slice(0, -1)
       if (comp !== summary.name.toUpperCase()) comp = comp.trim() + '…'
-      ctx.fillText(comp, x + 14, gridY + 36)
+      ctx.fillText(comp, x + 14, gridY + nameY)
 
       ctx.fillStyle = PALETTE.ink
       ctx.font = anton(34)
-      const status = summary.status.replace(/\s+·\s+/g, ' - ')
-      const statusLines = wrapLines(ctx, status, colW - 28, 2)
-      let sy2 = gridY + 78
-      for (const line of statusLines) {
+      let sy2 = gridY + statusY
+      for (const line of statuses[i]) {
         ctx.fillText(line, x + 14, sy2)
         sy2 += 34
       }
 
       ctx.fillStyle = PALETTE.inkSoft
       ctx.font = courier(18)
-      ctx.fillText(`${summary.w}-${summary.d}-${summary.l} · ${summary.gf}×${summary.ga}`, x + 14, gridY + retroGridH - 24)
+      ctx.fillText(`${summary.w}-${summary.d}-${summary.l} · ${summary.gf}×${summary.ga}`, x + 14, gridY + numbersY)
     })
 
     if (noteLines.length) {

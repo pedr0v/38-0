@@ -2613,8 +2613,8 @@ export function Season({
           upcomingFoulIndex,
           presentation !== null,
           lineup,
-          manager?.roster,
-          shownClubXI(season),
+          seasonWorldCupMatch ? undefined : manager?.roster,
+          watchedXI(season, label),
         )
       : null
     const halftimeKickoffPending = Boolean(liveMatch && !liveMatch.halftimeDone && clock >= 45)
@@ -2660,9 +2660,9 @@ export function Season({
           paused={Boolean(live?.paused || liveMatch?.paused || options.halftime)}
           speed={speed === 'normal' ? 'normal' : 'fast'}
           seed={(config.seed ?? 1) + season.history.length * 31 + opponent}
-          formationId={formation.id}
+          formationId={(seasonWorldCupMatch ? watchedFormation(season, label) : null)?.id ?? formation.id}
           style={manager?.style ?? config.style}
-          userPlayerNames={shownClubXI(season).map((entry) => entry.name)}
+          userPlayerNames={watchedXI(season, label).map((entry) => entry.name)}
         />
       )}</MatchPitchMode>
     ) : null

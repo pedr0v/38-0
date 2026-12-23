@@ -572,6 +572,7 @@ try {
   runSqlFile(containerName, resolve(root, 'supabase/tests/profile-slug-insert-collision.sql'), 'Profile slug insert collision test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/league-ranks-cache.sql'), 'League ranks cache test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/multiplayer-incident.sql'), 'Multiplayer incident regression')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/multiplayer-refusals.sql'), 'Multiplayer refusals test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/multiplayer-quick-play.sql'), '"Jogar agora" entries test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/quick-play-prune-anchor.sql'), '"Jogar agora" prune anchor test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/quick-play-catalog-admission.sql'), '"Jogar agora" catalog admission test')

@@ -54,7 +54,7 @@ begin
   begin
     perform public.multiplayer_presence_beat_unbudgeted(v_old, v_player, 'engine-guard-6', false, 0, now());
     perform pg_temp.engine_guard_check(false, 'the presence beat refuses a room of an older version');
-  exception when sqlstate '40001' then
+  exception when sqlstate 'PT409' then
     perform pg_temp.engine_guard_check(sqlerrm = 'room-engine-version-mismatch', 'the presence beat names the version mismatch, got ' || sqlerrm);
   end;
   select id into v_player from public.multiplayer_players where room_id = v_current;

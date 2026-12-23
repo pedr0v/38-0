@@ -1278,6 +1278,23 @@ async function tapStaleDaily() {
 }
 const updateSheet = () => screen.queryByRole('dialog', { name: /requires the latest app version/i })
 
+const nativeShells = [{ shell: 'on', on: true }, { shell: 'off', on: false }]
+async function setNativeShell(on: boolean) {
+  native.enabled = true
+  localStorage.setItem('38-0:flags:override:v1', JSON.stringify({ app_shell: on }))
+  await (await import('../src/remoteFlags')).refreshRemoteFlags()
+}
+
+it.each(nativeShells)('keeps the notice of the download out of the page, which would not let it stick (app shell $shell)', async ({ on }) => {
+  await setNativeShell(on)
+  const { downloads } = await tapStaleDaily()
+  await act(async () => { await (await import('../src/remoteFlags')).remoteFlagsReady(0) })
+  const page = document.querySelector('.app')!
+  expect(page.classList.contains('app-shell-on')).toBe(on)
+  expect(screen.getByRole('complementary', { name: 'App update' }).nextElementSibling).toBe(page)
+  await act(async () => { downloads[0].end(true) })
+}, 20_000)
+
 it('keeps the notice of a new download when the one of a start that was left ends', async () => {
   const { downloads } = await tapStaleDaily()
   await browserBack()

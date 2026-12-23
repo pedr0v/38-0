@@ -11,5 +11,10 @@ export function publishHeight(node: HTMLElement, property: string): () => void {
   }
 }
 
+const heightRef = (property: string) => (node: HTMLElement | null) => (node ? publishHeight(node, property) : undefined)
+
 /** The `ref` of the connection bars: what sticks under them reads `--connection-bar-h`, whatever lines the text takes. */
-export const connectionBarRef = (node: HTMLElement | null) => (node ? publishHeight(node, '--connection-bar-h') : undefined)
+export const connectionBarRef = heightRef('--connection-bar-h')
+
+/** The `ref` of the notice of a download: the page keeps `--update-notice-h` clear for the focused control. */
+export const updateNoticeRef = heightRef('--update-notice-h')

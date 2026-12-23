@@ -2676,6 +2676,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }
   const friendsWaiting = (friendsUnread ?? 0) + (friendsOverview?.incoming.length ?? 0)
   const siteFooter = !shellActive || shellRail
+  const updateNotice = <NativeUpdateNotice onHome={screen === 'home'} downloading={downloadingUpdate} />
 
   return (
     <AppShellProvider value={shellActive} rail={shellRail}>
@@ -2707,7 +2708,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         />
       ))}
       {shell && !shellRail && <AppOfflineBar />}
-      <NativeUpdateNotice onHome={screen === 'home'} downloading={downloadingUpdate} />
+      {(shellActive || downloadingUpdate) && updateNotice}
       {/* Under the rail the page takes the focus of "Pular para o conteúdo". */}
       <div className={shellActive ? `app app-shell-on${shellRail ? ' app-shell-rail' : ''}${shellTabBar ? ' has-app-tabbar' : ''}` : 'app'} tabIndex={shellRail ? -1 : undefined}>
       {/* The app shell replaces the site header. A phone has its header above, and a large title
@@ -2729,6 +2730,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         friendsUnread={friendsUnread}
         notificationsUnread={notificationsUnread}
       />}
+      {/* The site header is part of the page, and the ready update goes under it. The notice of a download
+          stays out of the page, whose `overflow-x: hidden` on a phone would keep it from sticking. */}
+      {!shellActive && !downloadingUpdate && updateNotice}
       {config && (screen === 'draft' || screen === 'season') && (
         <div className="edition-strip">
           <span>

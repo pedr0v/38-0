@@ -1,6 +1,7 @@
 import { useState, useSyncExternalStore } from 'react'
 import { L } from '../i18n'
 import { applyLatestOtaUpdateNow, getPendingOtaUpdate, subscribeOtaUpdate } from '../ota'
+import { updateNoticeRef } from '../publishHeight'
 import './NativeUpdateNotice.css'
 
 /** `downloading`: a tap to play waits for the new version, and the other taps to play do nothing. */
@@ -11,7 +12,7 @@ export function NativeUpdateNotice({ onHome, downloading = false }: { onHome: bo
   const label = L('Atualização do app', 'App update', 'Actualización de la app')
   if (downloading) {
     return (
-      <aside className="native-update-notice is-downloading" aria-label={label} data-focus-cover="">
+      <aside ref={updateNoticeRef} className="native-update-notice is-downloading" aria-label={label} data-focus-cover="">
         <div role="status" aria-live="polite">
           <strong>{L('Atualizando o app…', 'Updating the app…', 'Actualizando la app…')}</strong>
           <p>{L(

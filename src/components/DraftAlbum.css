@@ -219,11 +219,13 @@
   gap: 6px 14px;
 }
 
+/* An accented capital of Anton rises 1.1em above its baseline, so the lines of a wrapped title need
+   more than line-height 1. The negative margin takes that extra back: a one-line title stays put. */
 .draft-screen .album-header h2 {
-  margin: 0;
+  margin: -5px 0;
   font-family: 'Anton', sans-serif;
   font-size: 52px;
-  line-height: 1;
+  line-height: 62px;
   text-transform: uppercase;
   overflow-wrap: anywhere;
 }
@@ -676,7 +678,11 @@
     border-bottom: 0;
   }
 
-  .draft-screen .album-header h2 { font-size: 36px; }
+  .draft-screen .album-header h2 {
+    margin: -4px 0;
+    font-size: 36px;
+    line-height: 44px;
+  }
 
   .draft-screen .album-header .title-stamp {
     padding: 0;

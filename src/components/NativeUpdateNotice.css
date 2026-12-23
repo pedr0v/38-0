@@ -49,3 +49,9 @@ html.app-shell .native-update-notice.is-downloading {
   top: calc(8px + var(--safe-top) + var(--shell-header-h) + var(--connection-bar-h, 0px));
   z-index: 59;
 }
+
+/* The same under the header of the app shell, whose own padding stops at the connection bar and counts
+   two lines of text in it. */
+html.app-shell:has(.native-update-notice.is-downloading) {
+  scroll-padding-top: calc(18px + var(--safe-top) + var(--shell-header-h) + var(--connection-bar-h, 0px) + var(--update-notice-h, 0px));
+}

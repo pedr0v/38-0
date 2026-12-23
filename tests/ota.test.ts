@@ -449,6 +449,51 @@ describe('OTA download the plugin already runs by itself', () => {
     expect(updaterMocks.download).toHaveBeenCalledTimes(1)
   })
 
+  it('keeps following its version when another one reports progress meanwhile', async () => {
+    progress(0)
+    const first = await tap()
+    progress(10, '1.1.0')
+    finished()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'background' })
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+  })
+
+  it('keeps waiting for a joined download when a check finds nothing new', async () => {
+    progress(0)
+    const first = await tap()
+    emit('noNeedUpdate')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe('waiting')
+    finished()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(true)
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+  })
+
+  it('starts its own download when the background one failed before the tap', async () => {
+    progress(0)
+    emit('downloadFailed', { version: latest.version })
+    updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+  })
+
+  it('registers the listeners again after one registration fails', async () => {
+    resetOtaForTests()
+    updaterMocks.addListener.mockClear()
+    updaterMocks.addListener.mockRejectedValueOnce(new Error('bridge'))
+    initializeOta()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(updaterMocks.addListener).toHaveBeenCalledTimes(4)
+
+    updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.addListener).toHaveBeenCalledTimes(8)
+  })
+
   describe('on iOS, where reopening the app repeats download()', () => {
     beforeEach(() => {
       nativeMocks.nativePlatform.mockReturnValue('ios')
@@ -520,6 +565,32 @@ describe('OTA download the plugin already runs by itself', () => {
       updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
       expect((await tap()).result).toBe(true)
       expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+    })
+
+    it('gives up when the plugin sends no event, without a parallel download, and asks again', async () => {
+      const first = await tap()
+      await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+      expect(first.result).toBe('waiting')
+      await vi.advanceTimersByTimeAsync(1_000)
+      expect(first.result).toBe(false)
+      expect(updaterMocks.download).not.toHaveBeenCalled()
+
+      updaterMocks.triggerUpdateCheck.mockResolvedValue({ status: 'unavailable', queued: false })
+      updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+      expect((await tap()).result).toBe(true)
+      expect(updaterMocks.triggerUpdateCheck).toHaveBeenCalledTimes(2)
+      expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+    })
+
+    it('applies the newer version the plugin brings instead of the one checked', async () => {
+      const first = await tap()
+      progress(0, '1.3.0')
+      finished('newer', '1.3.0')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(first.result).toBe(true)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'newer' })
+      expect(updaterMocks.download).not.toHaveBeenCalled()
     })
   })
 })

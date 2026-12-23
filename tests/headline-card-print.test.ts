@@ -78,8 +78,8 @@ interface Drawn {
   texts: string[]
 }
 
-async function draw(card: HeadlineCard, print?: HeadlineCardPrint): Promise<Drawn> {
-  const canvas = recordHeadlineCardCanvas({ draws: true, exportAfterMs: 0, fontWidths: true })
+async function draw(card: HeadlineCard, print?: HeadlineCardPrint, antonWidths?: Record<string, number>): Promise<Drawn> {
+  const canvas = recordHeadlineCardCanvas({ draws: true, exportAfterMs: 0, fontWidths: true, antonWidths })
   try {
     await (print ? buildHeadlineCard(card, print) : buildHeadlineCard(card))
     return { size: canvas.sizes[0]!, draws: canvas.draws[0]!, texts: canvas.cards[0]! }
@@ -324,6 +324,71 @@ describe('texts of the headline card that must not touch', () => {
     expect(title.y - title.size * ascent).toBeGreaterThan(stampBottom(drawn))
     const plain = lineup(await draw({ ...retrospective, headline: 'Jo Elo won it', stamp }), LINEUP_HEADER.en)
     expect(lineup(drawn, LINEUP_HEADER.en).step).toBe(plain.step)
+  })
+
+  // The width of each letter of the headlines and stamps below, as a share of the font size, measured in
+  // Chrome. The dotless "ı" is given the width of the "i": the same headline without its dots.
+  const LETTER_WIDTHS: Record<string, number> = {
+    ' ': 0.234, 0: 0.494, 1: 0.331, 2: 0.494, 3: 0.494, 4: 0.494, 6: 0.494, 7: 0.494, 8: 0.494, 9: 0.494, 'º': 0.397,
+    A: 0.485, B: 0.479, C: 0.474, D: 0.493, E: 0.412, F: 0.399, G: 0.488, H: 0.499, I: 0.227, L: 0.397, N: 0.498, O: 0.486, Ó: 0.486,
+    R: 0.477, S: 0.461, T: 0.396, V: 0.469, X: 0.484, Y: 0.446,
+    a: 0.483, b: 0.497, d: 0.498, e: 0.488, f: 0.28, g: 0.504, h: 0.505, i: 0.243, ı: 0.243, j: 0.263, k: 0.491, l: 0.248, m: 0.758,
+    n: 0.499, o: 0.497, p: 0.501, r: 0.347, s: 0.475, t: 0.305, u: 0.499, v: 0.461, w: 0.696, z: 0.386,
+  }
+  const DOT_ASCENT = 0.923
+
+  // How far each dot of the headline that is under the stamp stays below the lower edge of the stamp.
+  const dotGaps = (drawn: Drawn, headline: string) => {
+    const title = textAt(drawn, headline)
+    const [, , width, height] = rects(drawn, 'strokeRect').find(([x]) => x! < 0)!
+    const [stampX, stampY] = calls(drawn, 'translate')[0]![1] as number[]
+    const tilt = Math.abs(calls(drawn, 'rotate')[0]![1][0] as number)
+    const widthOf = (text: string) => [...text].reduce((sum, letter) => sum + LETTER_WIDTHS[letter]!, 0) * title.size
+    return [...headline].flatMap((letter, i, letters) => {
+      if (letter !== 'i' && letter !== 'j') return []
+      const x = title.x - widthOf(headline) / 2 + widthOf(letters.slice(0, i).join(''))
+      if (x + 0.21 * title.size < stampX! - width! / 2 || x > stampX! + width! / 2) return []
+      const edge = stampY! + (height! / 2 + 2.5) / Math.cos(tilt) - (x - stampX!) * Math.tan(tilt)
+      return [title.y - title.size * DOT_ASCENT - edge]
+    })
+  }
+
+  it.each([
+    ['es', 'Terminaste 2º', 'EDICIÓN EXTRA'],
+    ['en', 'Campaign over', 'END OF THE ROAD'],
+    ['en', 'You finished 2nd', 'EXTRA EDITION'],
+    ['en', 'Bahia won it', 'END OF THE ROAD'],
+    ['en', 'Coritiba won it', 'END OF THE ROAD'],
+    ['en', 'Algeria won it', 'END OF THE ROAD'],
+    ['en', 'Austria won it', 'END OF THE ROAD'],
+    ['en', 'Brazil won it', 'END OF THE ROAD'],
+    ['en', 'Croatia won it', 'END OF THE ROAD'],
+    ['en', 'Benjo won it', 'END OF THE ROAD'],
+    ['en', 'Emi7 won it', 'END OF THE ROAD'],
+    ['en', 'Colombia won it', 'END OF THE ROAD'],
+  ] as const)('keeps the dots of a headline off the stamp (%s, %s)', async (lang, headline, stamp) => {
+    setLang(lang)
+    const drawn = await draw({ ...retrospective, headline, stamp }, undefined, LETTER_WIDTHS)
+    const gaps = dotGaps(drawn, headline)
+    expect(gaps.length).toBeGreaterThan(0)
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(2)
+    // Only the size of the headline changes: every other call is the one of the headline without dots.
+    const dotless = headline.replace(/i/g, 'ı').replace(/j/g, 'ı')
+    const plain = await draw({ ...retrospective, headline: dotless, stamp }, undefined, { ...LETTER_WIDTHS, ı: headline.includes('j') ? LETTER_WIDTHS.j! : LETTER_WIDTHS.i! })
+    const others = (card: Drawn, text: string) => digest(card.draws.filter((_, i) => i !== textIndex(card, text)))
+    expect(others(drawn, headline)).toBe(others(plain, dotless))
+    expect(textAt(drawn, headline).y).toBe(textAt(plain, dotless).y)
+    expect(textAt(drawn, headline).size).toBeLessThan(textAt(plain, dotless).size)
+  })
+
+  it.each([
+    ['es', 'the dot is left of the stamp', 'Terminaste 22º', 'EDICIÓN EXTRA', 154],
+    ['en', 'the letters are small', 'Aston Villa 1981 won it', 'END OF THE ROAD', 106],
+    ['en', 'the stamp is higher over the dots', 'Lille 2019 won it', 'END OF THE ROAD', 148],
+  ] as const)('keeps the size of a headline whose dots are clear of the stamp (%s, %s)', async (lang, _why, headline, stamp, size) => {
+    setLang(lang)
+    const drawn = await draw({ ...retrospective, headline, stamp }, undefined, LETTER_WIDTHS)
+    expect(textAt(drawn, headline).size).toBe(size)
   })
 
   it('does not take a cedilla under the stamp for an accent', async () => {

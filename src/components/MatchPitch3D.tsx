@@ -10,6 +10,7 @@ import { L } from '../i18n'
 import { BALL_RADIUS, FIXED_DT } from '../match3d/physics'
 import {
   cancelPenalty,
+  PENALTY_SAVE_HOLD_S,
   createSim3DState,
   stepSim3D,
   updateSim3DTactics,
@@ -1075,9 +1076,9 @@ export function MatchPitch3D({
       }
       updateSim3DTactics(liveSim, live.formationId, live.style, live.userPlayerNames)
       const previousAction = liveSim.action
-      // A penalty called at 45' is still taken in the first half, even when the clock reads 46'.
-      const penaltyUnderWay = !live.halftime && live.nextPenalty?.kind === 'missed' &&
-        Boolean(liveSim.penaltyStagedSide || liveSim.activeFoul?.isPenalty || liveSim.pendingPenaltyMiss)
+      // A penalty called at 45' is taken, and its save seen, in the first half, even when the clock reads 46'.
+      const penaltyUnderWay = !live.halftime && (liveSim.lastSaveTimer > 0 || (live.nextPenalty?.kind === 'missed' &&
+        Boolean(liveSim.penaltyStagedSide || liveSim.activeFoul?.isPenalty || liveSim.pendingPenaltyMiss)))
       const halftimeKickoff = (live.halftime || live.secondHalf) && !secondHalfPrepared && !live.isReplay && !penaltyUnderWay
       if (halftimeKickoff) {
         secondHalfPrepared = true
@@ -1142,6 +1143,9 @@ export function MatchPitch3D({
                 // Solo acknowledges the call when the kick is staged. In a room the call
                 // must sound when the penalty banner first appears, below.
                 if (!syncLiveMoments || penalty.kind === 'missed') penaltyTriggered = penalty
+                if (penalty.kind === 'missed' && penalty.incident.minute >= 45 && !secondHalfPrepared) {
+                  liveSim.lastSaveTimer = PENALTY_SAVE_HOLD_S
+                }
               },
             )
             const foul = liveSim.activeFoul

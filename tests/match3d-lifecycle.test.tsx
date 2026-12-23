@@ -122,3 +122,74 @@ it('credits the event scorer in the live and replay goal HUD when the carrier is
   expect(liveScorer).toBe('Philipp Lahm')
   expect(onGoal).toHaveBeenCalledTimes(1)
 })
+
+it('names the players of the moment of the goal in its replay, and the current ones once it ends', () => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onReplayEnd = vi.fn()
+  const goal = { event: { minute: 12, team: 'user', scorer: 'Scorer' }, index: 0, ready: true } as const
+  const names = (prefix: string) => Array.from({ length: 11 }, (_, slot) => `${prefix} ${slot}`)
+  const props = {
+    nextGoal: goal, clock: 12, matchEnd: 90, home: true, speed: 'fast' as const,
+    leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0, formationId: '4-3-3',
+    onReady: noop, onUnavailable: noop, onGoal, onReplayAvailable: noop, onReplayEnd,
+  }
+  const view = render(<MatchPitch3D {...props} userPlayerNames={names('Old')} />)
+  const shown = () => view.container.querySelector('.match-pitch-3d-hud strong')?.textContent ?? ''
+  let time = performance.now()
+  for (let i = 0; i < 200 && !onGoal.mock.calls.length; i++) frame(time += 32)
+  expect(onGoal).toHaveBeenCalledOnce()
+
+  const after = { ...props, nextGoal: null, leftGoals: 1, formationId: '4-4-2', userPlayerNames: names('New') }
+  const playUntilCurrentName = () => {
+    const live = new Set<string>()
+    for (let i = 0; i < 600 && !shown().startsWith('New '); i++) {
+      frame(time += 32)
+      live.add(shown())
+    }
+    expect(shown()).toMatch(/^New /)
+    return [...live]
+  }
+  view.rerender(<MatchPitch3D {...after} />)
+  playUntilCurrentName()
+  view.rerender(<MatchPitch3D {...after} isReplay />)
+  const replayed = new Set<string>()
+  for (let i = 0; i < 200 && !onReplayEnd.mock.calls.length; i++) {
+    frame(time += 32)
+    replayed.add(shown())
+  }
+  expect(onReplayEnd).toHaveBeenCalled()
+  expect([...replayed].some(name => name.startsWith('Old '))).toBe(true)
+  expect([...replayed].filter(name => name.startsWith('New '))).toEqual([])
+
+  view.rerender(<MatchPitch3D {...after} />)
+  expect(playUntilCurrentName().filter(name => name.startsWith('Old '))).toEqual([])
+  expect(renderers).toHaveLength(1)
+})
+
+it('keeps a slot that was empty at the goal without a name in its replay', () => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onReplayEnd = vi.fn()
+  const goal = { event: { minute: 12, team: 'user', scorer: 'Scorer' }, index: 0, ready: true } as const
+  const props = {
+    nextGoal: goal, clock: 12, matchEnd: 90, home: true, speed: 'fast' as const,
+    leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    onReady: noop, onUnavailable: noop, onGoal, onReplayAvailable: noop, onReplayEnd,
+  }
+  const view = render(<MatchPitch3D {...props} userPlayerNames={Array.from({ length: 11 }, () => undefined)} />)
+  let time = performance.now()
+  for (let i = 0; i < 200 && !onGoal.mock.calls.length; i++) frame(time += 32)
+  view.rerender(<MatchPitch3D {...props} nextGoal={null} leftGoals={1} isReplay userPlayerNames={Array.from({ length: 11 }, () => 'New')} />)
+  const replayed = new Set<string>()
+  for (let i = 0; i < 200 && !onReplayEnd.mock.calls.length; i++) {
+    frame(time += 32)
+    replayed.add(view.container.querySelector('.match-pitch-3d-hud strong')?.textContent ?? '')
+  }
+  expect([...replayed].some(name => name.startsWith('Test FC #'))).toBe(true)
+  expect(replayed.has('New')).toBe(false)
+})

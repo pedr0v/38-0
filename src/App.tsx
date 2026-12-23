@@ -300,7 +300,12 @@ const isScreen = (value: unknown): value is Screen => SCREENS.includes(value as 
 const FOOTER_AD_SCREEN_ALLOWLIST: readonly Screen[] = [
   'challenge', 'ranking', 'medals', 'squadBank',
 ]
-type DrawLoadingState = { league: League; mode: Mode }
+type DrawLoadingState = {
+  league: League
+  mode: Mode
+  /** The start still waits for an answer: the draw keeps rolling and nothing says it is ready. */
+  waiting?: boolean
+}
 type DrawLoadingProps =
   | (DrawLoadingState & { variant?: 'draw' })
   | { variant: 'boot'; onCycleComplete: () => void }
@@ -373,15 +378,16 @@ export function DrawLoading(props: DrawLoadingProps) {
   const cycleCompleteRef = useRef(false)
   const boot = props.variant === 'boot'
   const onCycleComplete = boot ? props.onCycleComplete : undefined
+  const waiting = !boot && props.waiting === true
   const timerKey = boot ? 'boot' : `${props.league}:${props.mode}`
 
   useEffect(() => {
     const timer = window.setInterval(
-      () => setTick((t) => Math.min(t + 1, NATIVE_BOOT_COMPLETE_TICK)),
+      () => setTick((t) => waiting ? t + 1 : Math.min(t + 1, NATIVE_BOOT_COMPLETE_TICK)),
       DRAW_LOADING_TICK_MS,
     )
     return () => window.clearInterval(timer)
-  }, [timerKey])
+  }, [timerKey, waiting])
 
   useEffect(() => {
     if (!boot) return
@@ -394,7 +400,7 @@ export function DrawLoading(props: DrawLoadingProps) {
     onCycleComplete?.()
   }, [boot, onCycleComplete, tick])
 
-  const ready = tick >= DRAW_LOADING_READY_TICK
+  const ready = !waiting && tick >= DRAW_LOADING_READY_TICK
   const [left, right] = ready ? [38, 0] : drawPairs[tick % drawPairs.length]
   const bars = ready ? 4 : boot
     ? Math.min(4, Math.floor(tick / 2))
@@ -1798,13 +1804,30 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         }
         return
       }
+      // The new game takes the slot of the draft in progress, and later the one of the season. When that
+      // drops a ranked Daily or, for a practice run, a campaign that counts, the player is asked first,
+      // and "no" starts nothing.
+      if (!(await confirmGameStart(cfg, owner))) return
+      if (!ownerStillCurrent()) return
       // The gate protects an attempt and a submission. A replay has neither and asks the server nothing.
-      if (isRankedDaily(cfg)) {
+      const asksServer = isRankedDaily(cfg)
+      // The answer can take seconds: the loading screen shows before it, and its minimum time runs
+      // while the server answers.
+      void nativeImpact(ImpactStyle.Light)
+      setDrawLoading({ league: cfg.league, mode: cfg.mode, waiting: asksServer })
+      const minimumLoading = delay(1250)
+      if (asksServer) {
         const clientGate = await checkDailyClientCurrent()
         if (!ownerStillCurrent()) return
         if (clientGate.status === 'stale') {
+          // The update of the app may download for minutes, and the Home stays usable meanwhile.
+          // alert() stops the painting, so the loading screen gets a moment to leave the page first.
+          setDrawLoading(null)
+          await delay(50)
+          if (!ownerStillCurrent()) return
           if (isNativeApp()) {
             const updateApplied = await applyLatestOtaUpdateNow()
+            if (!ownerStillCurrent()) return
             if (!updateApplied) {
               await showNotice({ surface: 'daily_update', text: L(
                 'Este Desafio do Dia exige a versão mais recente do app. Atualize o aplicativo e tente novamente.',
@@ -1824,15 +1847,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           }
           return
         }
+        setDrawLoading({ league: cfg.league, mode: cfg.mode })
       }
-      // The new game takes the slot of the draft in progress, and later the one of the season. When that
-      // drops a ranked Daily or, for a practice run, a campaign that counts, the player is asked first,
-      // and "no" starts nothing.
-      if (!(await confirmGameStart(cfg, owner))) return
-      if (!ownerStillCurrent()) return
-      void nativeImpact(ImpactStyle.Light)
-      setDrawLoading({ league: cfg.league, mode: cfg.mode })
-      const minimumLoading = delay(1250)
       // A Patrono's streak shield closes a one-day gap before this Daily ticks the streak. The tier is
       // read again now (and the server checks it); a slow request never holds the start for longer
       // than DAILY_START_SHIELD_TIMEOUT_MS, it runs while the loading screen shows. A replay from the
@@ -3024,7 +3040,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
             : <OnboardingInvite onInvite={onboarding.invite} onLater={onboarding.later} behind={accountOpen} />}
         </Suspense>
       )}
-      {drawLoading && <DrawLoading league={drawLoading.league} mode={drawLoading.mode} />}
+      {drawLoading && <DrawLoading {...drawLoading} />}
       {nativeBootVisible && nativeBoot === 'loader' && (
         <DrawLoading variant="boot" onCycleComplete={finishNativeBootCycle} />
       )}

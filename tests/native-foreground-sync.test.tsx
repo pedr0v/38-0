@@ -22,6 +22,8 @@ const fake = vi.hoisted(() => {
     stateListeners: new Set<(state: { isActive: boolean }) => void>(),
     invoke: vi.fn(),
     profileReads: [] as string[],
+    profileFails: false,
+    syncFails: false,
     order: vi.fn(async (): Promise<unknown> => undefined),
     store: {
       get: vi.fn(),
@@ -67,7 +69,7 @@ vi.mock('../src/lib/supabase', () => ({
         eq: (_column: string, id: string) => ({
           maybeSingle: async () => {
             fake.profileReads.push(id)
-            return { data: { paid: false }, error: null }
+            return fake.profileFails ? { data: null, error: { code: 'offline' } } : { data: { paid: false }, error: null }
           },
         }),
       }),
@@ -116,6 +118,12 @@ async function openApp(session: Session) {
   await settle()
   await settle()
 }
+/** The next sync stops at the store until the returned call; `synced` counts it only then. */
+function holdNextSync(): () => void {
+  let finish!: () => void
+  fake.store.update.mockImplementationOnce(() => new Promise<undefined>((resolve) => { finish = () => resolve(undefined) }))
+  return () => finish()
+}
 /** The app is open, its launch sync is over and one return has just used the interval. */
 async function openAppAndComeBack() {
   await openApp(A)
@@ -132,11 +140,13 @@ beforeEach(() => {
   localStorage.setItem('sb-test-auth-token', '{}')
   synced.length = 0
   fake.profileReads.length = 0
+  fake.profileFails = false
+  fake.syncFails = false
   fake.stateListeners.clear()
   fake.store.get.mockReturnValue({ owned: false, getOffer: () => ({ order: fake.order, canPurchase: true }) })
   fake.invoke.mockImplementation(async (name: string, options?: { headers?: { Authorization: string } }) => {
     if (name === 'native-store-sync') synced.push(options?.headers?.Authorization.replace('Bearer ', '') ?? 'stored')
-    return { data: {}, error: null }
+    return name === 'native-store-sync' && fake.syncFails ? { data: null, error: { message: 'offline' } } : { data: {}, error: null }
   })
   restoreRuntime = nativeRuntimeOf({ store: 'apple' })
 })
@@ -174,8 +184,7 @@ describe('returns to the foreground', () => {
   it('during a running sync are answered by one more at the end of the interval', async () => {
     await openApp(A)
     synced.length = 0
-    let finish!: () => void
-    fake.store.update.mockImplementationOnce(() => new Promise<undefined>((resolve) => { finish = () => resolve(undefined) }))
+    const finish = holdNextSync()
     await comeBack()
     await wait(5_000)
     await comeBack()
@@ -209,8 +218,7 @@ describe('a sync that cannot wait', () => {
   it('runs after the one in progress when the player comes back from the subscriptions screen meanwhile', async () => {
     await openAppAndComeBack()
     await wait(INTERVAL_MS)
-    let finish!: () => void
-    fake.store.update.mockImplementationOnce(() => new Promise<undefined>((resolve) => { finish = () => resolve(undefined) }))
+    const finish = holdNextSync()
     await comeBack()
     await manageNativeSubscription()
     await comeBack()
@@ -267,6 +275,152 @@ describe('a sync that cannot wait', () => {
     await signIn(A)
     expect(synced.at(-1)).toBe('token-player-a')
     expect(synced).toHaveLength(3)
+  })
+})
+
+describe('a sync that fails', () => {
+  const failOnce = async (fail: () => void) => {
+    await openAppAndComeBack()
+    await wait(INTERVAL_MS)
+    fail()
+    await comeBack()
+    fake.syncFails = false
+    fake.profileFails = false
+    fake.store.update.mockClear()
+  }
+
+  it.each([
+    ['the server refuses it', () => { fake.syncFails = true }],
+    ['the store throws', () => { fake.store.update.mockRejectedValueOnce(new Error('offline')) }],
+    ['the profile cannot be read after it', () => { fake.profileFails = true }],
+  ])('is tried again by a return 10 s later, and then holds the full interval: %s', async (_case, fail) => {
+    await failOnce(fail)
+    await wait(9_000)
+    await comeBack()
+    expect(fake.store.update).not.toHaveBeenCalled()
+    await wait(1_000)
+    expect(fake.store.update).toHaveBeenCalledOnce()
+    await wait(INTERVAL_MS - 1_000)
+    await comeBack()
+    expect(fake.store.update).toHaveBeenCalledOnce()
+    await wait(1_000)
+    expect(fake.store.update).toHaveBeenCalledTimes(2)
+  })
+
+  it('is not tried again without a return', async () => {
+    await failOnce(() => { fake.syncFails = true })
+    await wait(10 * INTERVAL_MS)
+    expect(fake.store.update).not.toHaveBeenCalled()
+  })
+
+  it('makes at most three calls in any minute when every sync fails and the player keeps coming back', async () => {
+    await openAppAndComeBack()
+    await wait(INTERVAL_MS)
+    fake.syncFails = true
+    const startedAt = Date.now()
+    const calls: number[] = []
+    for (let second = 0; second < 300; second += 2) {
+      const before = synced.length
+      await comeBack()
+      await wait(2_000)
+      for (let i = before; i < synced.length; i++) calls.push(second)
+    }
+    expect(Date.now() - startedAt).toBe(300_000)
+    const inTheMinuteFrom = (start: number) => calls.filter((at) => at >= start && at < start + 60).length
+    expect(Math.max(...calls.map(inTheMinuteFrom))).toBe(3)
+    expect(calls.length).toBeLessThanOrEqual(7)
+  })
+
+  it('on the return from the subscriptions screen is tried again at once by the next return, one time', async () => {
+    await openAppAndComeBack()
+    await manageNativeSubscription()
+    fake.syncFails = true
+    await comeBack()
+    expect(synced).toHaveLength(1)
+    await comeBack()
+    expect(synced).toHaveLength(2)
+    await comeBack()
+    await comeBack()
+    expect(synced).toHaveLength(2)
+  })
+})
+
+describe('a sync that never ends', () => {
+  it('lets a return sync again after 30 s, and its late end changes nothing', async () => {
+    await openAppAndComeBack()
+    await wait(INTERVAL_MS)
+    const finishFirst = holdNextSync()
+    await comeBack()
+    await wait(29_999)
+    const finishSecond = holdNextSync()
+    fake.store.update.mockClear()
+    await comeBack()
+    expect(fake.store.update).not.toHaveBeenCalled()
+    await wait(1)
+    expect(fake.store.update).toHaveBeenCalledOnce()
+
+    // The first one ends while the second still runs: not even a return that cannot wait opens a third
+    // next to it.
+    finishFirst()
+    await settle()
+    await manageNativeSubscription()
+    await comeBack()
+    expect(fake.store.update).toHaveBeenCalledOnce()
+    finishSecond()
+    await settle()
+    expect(fake.store.update).toHaveBeenCalledTimes(2)
+  })
+
+  it('leaves nothing behind after the sign-out', async () => {
+    await openAppAndComeBack()
+    await wait(INTERVAL_MS)
+    holdNextSync()
+    await comeBack()
+    await comeBack()
+    await signIn(null)
+    fake.store.update.mockClear()
+    await wait(2 * INTERVAL_MS)
+    expect(fake.store.update).not.toHaveBeenCalled()
+  })
+})
+
+describe('only one sync at a time and one scheduled', () => {
+  it('a return during a sync does not open another next to it, even one that cannot wait', async () => {
+    await openAppAndComeBack()
+    await wait(INTERVAL_MS)
+    fake.store.update.mockClear()
+    const finish = holdNextSync()
+    await comeBack()
+    await manageNativeSubscription()
+    await comeBack()
+    expect(fake.store.update).toHaveBeenCalledOnce()
+    finish()
+    await settle()
+    expect(fake.store.update).toHaveBeenCalledTimes(2)
+  })
+
+  it('a return during a sync is forgotten when the player leaves before it ends', async () => {
+    await openAppAndComeBack()
+    await wait(INTERVAL_MS)
+    const finish = holdNextSync()
+    await comeBack()
+    await comeBack()
+    await appState(false)
+    finish()
+    await settle()
+    expect(synced).toHaveLength(1)
+    await wait(2 * INTERVAL_MS)
+    expect(synced).toHaveLength(1)
+  })
+
+  it('two "active" in a row inside the interval leave one scheduled sync, which leaving cancels', async () => {
+    await openAppAndComeBack()
+    await wait(10_000)
+    await appState(true)
+    await appState(true)
+    await appState(false)
+    await wait(2 * INTERVAL_MS)
+    expect(synced).toEqual([])
   })
 })
 

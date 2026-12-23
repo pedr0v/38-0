@@ -15,11 +15,15 @@ const MAIN_DB15858_FINGERPRINT = '6d244caeb8d2d35d807c21b825b45a20d2fc84f1a4e535
 // The build of main at 256ba2f, before the seed of the Daily matches read the final slot of a moved player.
 const MAIN_256BA2F_FINGERPRINT = '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9'
 
+// The build of main at 9841dea, before the league phase of the Champions had a translated name.
+const MAIN_9841DEA_FINGERPRINT = '913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9'
+
 describe('multiplayer rollout bridge', () => {
   it.each([
     ['c73472f', MAIN_C73472F_FINGERPRINT],
     ['db15858', MAIN_DB15858_FINGERPRINT],
     ['256ba2f', MAIN_256BA2F_FINGERPRINT],
+    ['9841dea', MAIN_9841DEA_FINGERPRINT],
   ])('keeps the %s fingerprint compatible with this build', (_commit, fingerprint) => {
     expect(fingerprint).not.toBe(ENGINE_FINGERPRINT)
     expect(MULTIPLAYER_ROLLOUT_ENGINE_FINGERPRINTS).toContain(fingerprint)

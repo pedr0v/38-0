@@ -18,6 +18,9 @@ const DAILY_COMPATIBLE_ENGINE_FINGERPRINTS: readonly string[] = [
   // The build of main at 256ba2f. After it the engine changed only the match seed and the XI order of
   // a Daily run.
   '841decc0a2138936265dff25c6c500d4adabe643c06c5b874de7cb8e251ac7a9',
+  // The build of main at 9841dea. After it the engine changed only the displayed name of the Champions
+  // league phase: the draft, the trace and the campaign are this bundle's.
+  '913e1feca8b227e73be730c21ab57ce2af47505e619e1c9e0333ba9846c0aaf9',
 ]
 
 export function dailyCompatibleFingerprint(fingerprint: unknown): fingerprint is string {

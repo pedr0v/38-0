@@ -111,6 +111,8 @@ describe('season labels display in every supported language', () => {
 
   // A stage the display does not know falls through in the stored Portuguese.
   const SAME_IN_ENGLISH = ['play-off', 'semifinal', 'FINAL']
+  // The stage and the leg apart: a translated "1st leg" would hide an unknown stage before it.
+  const pieces = (label: string) => label.split(/ · | — /)
 
   it.each<[League, keyof typeof POOLS, number]>([
     ['brasileirao', 'brasileirao', 0],
@@ -120,8 +122,8 @@ describe('season labels display in every supported language', () => {
     const { s } = startSeason('season', league, POOLS[pool](), 1, 0)!
     const labels = s.seasonSchedule!.map((fixture) => fixture.label)
     const untranslated = labels.flatMap((label) => {
-      const shown = seasonFixtureDisplayLabel(label, league).split(' · ')
-      return label.split(' · ').filter((part, i) => i > 0 && part === shown[i] && !SAME_IN_ENGLISH.includes(part))
+      const shown = pieces(seasonFixtureDisplayLabel(label, league))
+      return pieces(label).filter((piece, i) => i > 0 && piece === shown[i] && !SAME_IN_ENGLISH.includes(piece))
     })
     expect(untranslated).toEqual([])
     expect(labels.filter((label) => label.includes('fase de liga'))).toHaveLength(leaguePhaseGames)

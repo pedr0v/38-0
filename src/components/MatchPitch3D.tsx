@@ -632,6 +632,7 @@ interface LiveHudState {
   activeGoal: { side: 'left' | 'right'; scorer: string; minute: number; isFreeKick?: boolean } | null
   activeFoul: { side: 'left' | 'right'; playerName: string; card: 'yellow' | 'red' | 'none'; minute: number; cardShown: boolean; isPenalty?: boolean } | null
   activeOffside: { side: 'left' | 'right'; slotIndex: number } | null
+  penaltyTakerName: string
   addedTime: string | null
 }
 
@@ -651,6 +652,7 @@ function recordReplayFrame(sim: Sim3DState, time: number, userPlayerNames?: Play
     isFreeKickGoal: sim.isFreeKickGoal,
     shotWillScore: sim.shotWillScore,
     offsideLineX: sim.offsideLineX,
+    penaltyTakerName: sim.penaltyTakerName,
   }
 }
 
@@ -672,6 +674,7 @@ export function MatchPitch3D({
     activeGoal: null,
     activeFoul: null,
     activeOffside: null,
+    penaltyTakerName: '',
     addedTime: null,
   })
 
@@ -698,7 +701,7 @@ export function MatchPitch3D({
     : hud.possession)
   const hudPlayerName = hud.activeGoal?.scorer ?? (hud.activeOffside
     ? teamPlayerLabel(hud.activeOffside.side, hud.activeOffside.slotIndex)
-    : hud.activeFoul?.playerName || teamPlayerLabel(hud.possession, hud.carrierSlotIndex))
+    : hud.activeFoul?.playerName || hud.penaltyTakerName || teamPlayerLabel(hud.possession, hud.carrierSlotIndex))
 
   useEffect(() => {
     const container = mountRef.current
@@ -1064,7 +1067,7 @@ export function MatchPitch3D({
         rafId = window.requestAnimationFrame(animate)
         return
       }
-      updateSim3DTactics(liveSim, live.formationId, live.style)
+      updateSim3DTactics(liveSim, live.formationId, live.style, live.userPlayerNames)
       const previousAction = liveSim.action
       const halftimeKickoff = (live.halftime || live.secondHalf) && !secondHalfPrepared && !live.isReplay
       if (halftimeKickoff) {
@@ -1328,6 +1331,7 @@ export function MatchPitch3D({
             side: shownOffside.side,
             slotIndex: shownOffside.slotIndex,
           },
+          penaltyTakerName: sim.penaltyTakerName,
           addedTime,
         }
       }

@@ -120,7 +120,7 @@ import type { BenefitsOfferFocus } from './screens/Benefits'
 import { acquireSingleFlight } from './startGate'
 import { PATRON_FREE_DRAFT_SURFACE } from './patronOffer'
 import { countsForRecords, practiceConfig, practiceStartAllowed } from './practiceRun'
-import { confirmPracticeStart } from './practiceStart'
+import { confirmGameStart } from './startConfirm'
 import { activeStorageUser, storageOwnerReadyForRender } from './storageScope'
 import {
   isValidUserKey,
@@ -354,6 +354,25 @@ export const NATIVE_BOOT_COMPLETE_TICK = 12
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 const seasonOver = ({ phase }: SeasonState) => phase === 'champion' || phase === 'eliminated' || phase === 'failed'
 
+/** The season in progress that goes before the saved draft: a replay used no attempt, so it waits until that season is over. */
+function seasonBeforeDraft(draft: DraftSnapshot | null, owner: string | null): SaveData | null {
+  const game = isDailyReplay(draft?.config) ? loadGame(owner) : null
+  return game && !seasonOver(game.season) ? game : null
+}
+
+/**
+ * The draft a page load resumes. A replay that waits for a season is resumed only when it was on
+ * screen: `entryScreen` is what the history entry showed before the load. A new entry (the return
+ * from a checkout, the app opened again) has none, and the last of the two saved was on screen.
+ */
+function loadDraftOnScreen(owner: string | null, entryScreen: Screen | null): DraftSnapshot | null {
+  const saved = loadDraftSnapshot(owner)
+  const season = seasonBeforeDraft(saved, owner)
+  if (!saved || !season) return saved
+  const onScreen = entryScreen ? entryScreen === 'draft' : (saved.savedAtMs ?? 0) > (season.savedAtMs ?? 0)
+  return onScreen ? saved : null
+}
+
 export function DrawLoading(props: DrawLoadingProps) {
   const [tick, setTick] = useState(0)
   const cycleCompleteRef = useRef(false)
@@ -551,7 +570,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const nativeCheckout = nativeExperience || !!nativeStoreProvider()
   // A half-finished draft resumes after a reload / refresh / the Stripe redirect (no lost progress).
   // A challenge deep-link takes precedence over a resume.
-  const [bootDraft] = useState(() => (auth.ready && !incomingChallenge.open ? loadDraftSnapshot(auth.userId) : null))
+  const [bootEntryScreen] = useState(() => (typeof history === 'undefined' ? null : appNavigationEntry(history.state)?.screen ?? null))
+  const [bootDraft] = useState(() => (auth.ready && !incomingChallenge.open ? loadDraftOnScreen(auth.userId, bootEntryScreen) : null))
   const [bootGame] = useState(() => (
     auth.ready && !incomingChallenge.open && initialPathIsPlay && !bootDraft ? loadGame(auth.userId) : null
   ))
@@ -1029,6 +1049,12 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       return
     }
     if (existing) {
+      // A draft resumed by a reload on the Home opens above the Home's entry, so Back returns there.
+      if (initialScreen === 'draft' && existing.screen === 'home') {
+        navigationIndexRef.current = existing.index + 1
+        history.pushState(appHistoryState(existing.index + 1, 'draft', null), '', urlForScreen('draft'))
+        return
+      }
       navigationIndexRef.current = existing.index
       if (existing.screen === 'draft' || existing.screen === 'season') playScreenRef.current = existing.screen
       return
@@ -1243,7 +1269,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const currentUrl = new URL(location.href)
     const path = normalizedPath(currentUrl.pathname)
     const challengeRoute = isChallengeUrl(currentUrl)
-    const restoredDraft = challengeRoute ? null : loadDraftSnapshot(nextOwner)
+    const restoredDraft = challengeRoute ? null : loadDraftOnScreen(nextOwner, previousOwner === undefined ? bootEntryScreen : null)
     // Only a cold auth resolution may hydrate /play directly. Switching accounts mid-run keeps the
     // existing isolation behavior: reset to that account's Home (or its resumable draft), rather
     // than silently opening a different account's saved season.
@@ -1284,7 +1310,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (nextScreen === 'draft' && path === '/') navigateToScreen('draft')
     else if (nextScreen === 'home' && path === '/play') navigateBack()
     else {
-      if (nextScreen === 'draft' || nextScreen === 'season') playScreenRef.current = nextScreen
+      if (nextScreen === 'draft' || nextScreen === 'season') {
+        playScreenRef.current = nextScreen
+        // The entry was written before the saves of this account could be read.
+        history.replaceState(appHistoryState(navigationIndexRef.current, nextScreen), '', locationUrl())
+      }
       setScreen(nextScreen)
     }
   })
@@ -1403,7 +1433,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       const url = new URL(location.href)
       url.searchParams.delete('paid')
       url.searchParams.delete('account')
-      history.replaceState(appHistoryState(navigationIndexRef.current, screen), '', url.pathname + url.search)
+      history.replaceState(history.state, '', url.pathname + url.search)
     }
     return () => {
       stopped = true
@@ -1604,16 +1634,12 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
 
   // The Home offers what is in the draft slot when it opens. A season may have cleared the draft
   // offered before, and a Daily left by Back stays there. A ranked one goes before the saved season,
-  // because its attempt is used. A replay uses none, so it waits until that season is over. Any
-  // other draft is offered only when the way out of Career put it here (leaveCampaign).
+  // because its attempt is used; a replay goes after it (seasonBeforeDraft). Any other draft is
+  // offered only when the way out of Career put it here (leaveCampaign).
   useLayoutEffect(() => {
     if (screen !== 'home' || !auth.ready || storageOwner !== auth.userId) return
     const saved = loadDraftSnapshot(storageOwner)
-    const seasonFirst = () => {
-      const game = isDailyReplay(saved?.config) ? loadGame(storageOwner) : null
-      return !!game && !seasonOver(game.season)
-    }
-    setPlayDraftOffer((offer) => saved && !saved.config.careerId && (offer || saved.config.daily !== undefined) && !seasonFirst()
+    setPlayDraftOffer((offer) => saved && !saved.config.careerId && (offer || saved.config.daily !== undefined) && !seasonBeforeDraft(saved, storageOwner)
       ? { owner: storageOwner, config: saved.config }
       : null)
   }, [screen, auth.ready, auth.userId, storageOwner])
@@ -1763,10 +1789,6 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         openBenefitsScreen(PATRON_FREE_DRAFT_SURFACE)
         return
       }
-      // A practice run takes the save and the draft in progress of a campaign: when one of them
-      // counts, the player is asked first, and "no" starts nothing.
-      if (practice && !(await confirmPracticeStart(owner))) return
-      if (!ownerStillCurrent()) return
       const access = cfg.daily !== undefined
         // A rematch is the Patrono's invitation: the friend plays it free, whatever the competition.
         ? dailyChallengeAccess(cfg.league, cfg.mode, paidAtStart || rematchStart, now)
@@ -1782,6 +1804,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         }
         return
       }
+      // The new game takes the slot of the draft in progress, and later the one of the season. When that
+      // drops a ranked Daily or, for a practice run, a campaign that counts, the player is asked first,
+      // and "no" starts nothing.
+      if (!(await confirmGameStart(cfg, owner))) return
+      if (!ownerStillCurrent()) return
       // The gate protects an attempt and a submission. A replay has neither and asks the server nothing.
       const asksServer = isRankedDaily(cfg)
       // The answer can take seconds: the loading screen shows at the tap, and its minimum time runs

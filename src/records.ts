@@ -198,11 +198,25 @@ function careerCountsRoom(career: CareerStats, entry: RoomSeat): boolean {
   return (career.multiplayerRooms ?? []).some((key) => sameMultiplayerCampaign(campaignOfKey(key), entry))
 }
 
-export function loadRecords(scope?: StorageScope): RecordEntry[] {
+/**
+ * The stored records. Throws when the browser refuses the read: whoever writes the records back or
+ * sends them to the cloud must not take that for an empty list.
+ */
+export function readRecords(scope?: StorageScope): RecordEntry[] {
+  const raw = localStorage.getItem(scopedStorageKey(KEY, scope))
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(scopedStorageKey(KEY, scope)) ?? '[]')
+    const parsed: unknown = JSON.parse(raw ?? '[]')
     // Collapse the repeated cards older clients stored for one room.
     return Array.isArray(parsed) ? dedupeRecords(parsed.filter(isRecordEntry)) : []
+  } catch {
+    return []
+  }
+}
+
+/** The records to show: empty when the browser refuses the read. To write or sync them, use readRecords. */
+export function loadRecords(scope?: StorageScope): RecordEntry[] {
+  try {
+    return readRecords(scope)
   } catch {
     return []
   }
@@ -342,8 +356,8 @@ function sanitizeCareer(value: unknown): CareerStats | null {
 }
 
 /**
- * The stored career, seeded from the records when there is none. Throws when the browser refuses the
- * read: whoever writes the career back or sends it to the cloud must not take that for an empty one.
+ * The stored career, seeded from the records when there is none. Throws when the browser refuses
+ * either read: whoever writes the career back or sends it to the cloud must not take that for an empty one.
  */
 export function readCareer(scope?: StorageScope): CareerStats {
   const careerKey = scopedStorageKey(CAREER_KEY, scope)
@@ -357,7 +371,7 @@ export function readCareer(scope?: StorageScope): CareerStats {
       /* fall through to reseed */
     }
   }
-  const seeded = loadRecords(scope).reduce(accumulate, JSON.parse(JSON.stringify(EMPTY)) as CareerStats)
+  const seeded = readRecords(scope).reduce(accumulate, JSON.parse(JSON.stringify(EMPTY)) as CareerStats)
   try {
     localStorage.setItem(careerKey, JSON.stringify(seeded))
   } catch (error) {
@@ -378,12 +392,13 @@ export function loadCareer(scope?: StorageScope): CareerStats {
 export function saveRecord(entry: RecordEntry, scope?: StorageScope): void {
   // Read the career before this entry is pushed: readCareer() seeds from the records as they stand
   // now, so accumulating the new entry once can never double-count it.
-  const records = loadRecords(scope)
+  let records: RecordEntry[]
   let career: CareerStats
   try {
+    records = readRecords(scope)
     career = readCareer(scope)
   } catch (error) {
-    console.warn('[records] campaign not saved: the stored career could not be read', error)
+    console.warn('[records] campaign not saved: the stored trophy room could not be read', error)
     return
   }
   const next = withCampaign(records, career, entry)
@@ -525,29 +540,34 @@ export function withoutRecount(career: CareerStats): CareerStats {
 
 // Overwrite the local trophy room (after a cloud merge). Records are capped at the shown top-20;
 // career is written as-is so it never regresses (it's NOT recomputed from the capped records).
-export function writeTrophyRoom(records: RecordEntry[], career: CareerStats, scope?: StorageScope): void {
+// False when the browser refused either write; the records may then be stored without the career.
+export function writeTrophyRoom(records: RecordEntry[], career: CareerStats, scope?: StorageScope): boolean {
   try {
     localStorage.setItem(scopedStorageKey(KEY, scope), JSON.stringify(trimRecords(records)))
     localStorage.setItem(scopedStorageKey(CAREER_KEY, scope), JSON.stringify(normalizeCareer(career)))
   } catch (error) {
     console.warn('[records] failed to persist trophy room', error)
-    return
+    return false
   }
   emitChange()
+  return true
 }
 
 // Anonymous progress is transferred exactly once: after a successful local merge the anonymous
 // bucket is removed, so a later account on the same browser can never inherit the previous user.
+// While a write is refused the bucket stays and the next sign-in claims it again: both merges are
+// idempotent, so a claim that stored only the records does not count a campaign twice.
 // A server recount belongs to the account it was computed for, so the account's copy wins.
 export function claimAnonymousTrophyRoom(userId: string): void {
-  const anonymousRecords = loadRecords(null)
+  const anonymousRecords = readRecords(null)
   const anonymousCareer = readCareer(null)
   if (anonymousRecords.length === 0 && anonymousCareer.campaigns === 0) return
-  writeTrophyRoom(
-    mergeRecords(loadRecords(userId), anonymousRecords),
+  const written = writeTrophyRoom(
+    mergeRecords(readRecords(userId), anonymousRecords),
     mergeCareer(readCareer(userId), withoutRecount(anonymousCareer)),
     userId,
   )
+  if (!written) return
   localStorage.removeItem(scopedStorageKey(KEY, null))
   localStorage.removeItem(scopedStorageKey(CAREER_KEY, null))
 }

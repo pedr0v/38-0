@@ -370,6 +370,38 @@ it('reports a missing checkpoint without resetting the season or its rewards', a
   alert.mockRestore()
 })
 
+it('starts each Career season with no question and leaves the pending ranked Daily as it was', async () => {
+  const [{ challengeDayIndex, challengeNumber, dailyChallengeFor }, { createDailyChallengeTrace }, { startDraftFlow }, { rankedDailyRunInProgress }] = await Promise.all([
+    import('../src/engine/daily'), import('../src/dailyLeaderboard'), import('../src/gameFlow'), import('../src/persistence'),
+  ])
+  const today = dailyChallengeFor('br', challengeDayIndex(Date.now()))
+  await startDraftFlow({
+    ...ordinaryConfig, teamName: 'Daily FC', league: today.league, mode: today.mode, formationId: today.formationId,
+    style: today.style, stars: today.stars, seed: today.seed, daily: challengeNumber(today.dayIndex), dailyAttempt: 1,
+  }, false, createDailyChallengeTrace({ formationId: today.formationId, style: today.style, attempt: 1, encyclopedia: false }), null)
+  const pending = localStorage.getItem('38-0:draft-progress')
+  expect(rankedDailyRunInProgress(null)).toBe(true)
+  const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+
+  await mount('/carreira', null, 'site')
+  await pickCareerDraftPlayers(22)
+  fireEvent.click(await screen.findByRole('button', { name: 'Finish draft' }))
+  await screen.findByText('Playing league')
+  fireEvent.click(screen.getByRole('button', { name: 'Finish competition' }))
+  const next = await screen.findByRole('button', { name: /Next competition/ })
+  await waitFor(() => expect(next.hasAttribute('disabled')).toBe(false))
+  fireEvent.click(next)
+  await screen.findByText('Playing domesticCup')
+  fireEvent.click(screen.getByRole('button', { name: 'Finish competition' }))
+  await screen.findByText('Career hub: 2')
+  // From the second season on the squad is kept, and the start goes through App's handleStart.
+  fireEvent.click(await screen.findByRole('button', { name: 'Start Career' }))
+  await screen.findByText('Playing league', {}, { timeout: 10_000 })
+
+  expect(asked).not.toHaveBeenCalled()
+  expect(localStorage.getItem('38-0:draft-progress')).toBe(pending)
+}, 60_000)
+
 it.each(['Refresh market', 'Send scout', 'Start Career', 'Resume draft'])(
   'discards pending catalog work for %s after an account switch',
   async (action) => {

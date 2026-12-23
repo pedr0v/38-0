@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { useEffect } from 'react'
+import { Profiler, useEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { SEASON_7_DAY, SEASON_7_EVE, SEASON_8_DAY, closeSeason7, openSeason7, setCreateLockClock } from './season7'
 import type { XIEntry } from '../src/engine/sim'
@@ -9031,6 +9031,29 @@ describe('multiplayer_room_left (PostHog)', () => {
     expectNoIds()
   })
 
+  // onRender runs inside the commit that shows the room, before React runs the effects of that render.
+  it('sends page_closed when the page goes away as soon as the room shows', async () => {
+    serve(draftingSnapshotWithConfirmedRoster())
+    let closed = false
+    const closePageOnceRoomShows = () => {
+      if (closed || !screen.queryByRole('heading', { name: /World Cup · Classic/ })) return
+      closed = true
+      window.dispatchEvent(new Event('pagehide'))
+    }
+    render(
+      <Profiler id="room" onRender={closePageOnceRoomShows}>
+        <AuthCtx.Provider value={authValue({ paid: true })}>
+          <Multiplayer initialCode="ABC123" onBack={() => {}} onSignIn={() => {}} />
+        </AuthCtx.Provider>
+      </Profiler>,
+    )
+    await waitFor(() => expect(closed).toBe(true))
+
+    expect(roomLeft()).toHaveLength(1)
+    expect(roomLeft()[0]).toMatchObject({ beacon: true, properties: { exit: 'page_closed', phase: 'draft', seat_kept: true } })
+    expectNoIds()
+  })
+
   // App gives the screen the account as its key, so each account gets a screen of its own.
   it.each([['a sign-out', null], ['another account', 'user-2']])('sends navigated_away once on %s', async (_name, nextUserId) => {
     serve(liveSnapshot())
@@ -9128,11 +9151,14 @@ describe('multiplayer_room_left (PostHog)', () => {
   }
 
   // In a live room the button waits for the request of the round that is out (`busy`).
+  // The click goes in the same check that sees it enabled: the next round disables it again.
   async function clickAbandon() {
     fireEvent.click(screen.getByRole('button', { name: /Leave room/i }))
     const button = within(screen.getByRole('dialog', { name: 'Leave the room' })).getByRole('button', { name: 'Abandon for good' })
-    await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false))
-    fireEvent.click(button)
+    await waitFor(() => {
+      expect((button as HTMLButtonElement).disabled).toBe(false)
+      fireEvent.click(button)
+    })
   }
 
   // "Abandonar de vez" with the answer of the server held back until `answer` runs.

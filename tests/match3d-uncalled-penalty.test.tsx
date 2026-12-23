@@ -49,6 +49,7 @@ describe.each(['user', 'opp'] as const)('a missed penalty of the %s side the sce
     { scene: 'that just entered', warmUpS: 0, minute: 36 },
     { scene: 'already in open play', warmUpS: 7, minute: 36 },
     { scene: 'that just kicked off the second half', warmUpS: 0, minute: 46 },
+    { scene: 'whose ball stays out of the box too long', warmUpS: 20, minute: 46 },
   ])('is taken before the broadcast gives up on a scene $scene', ({ warmUpS, minute }) => {
     let straightToTheSpot = 0
     for (let seed = 1; seed <= 60; seed += 1) {

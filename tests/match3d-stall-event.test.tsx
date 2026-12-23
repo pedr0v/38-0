@@ -2,7 +2,8 @@
 //
 // When the 3D scene never acts out a moment, the broadcast leaves it after 30 s and
 // `match_3d_fallback` says which kind of moment was pending and whether the scene had just entered.
-// The scene here is a stand-in that reports itself ready and acts out only what a test tells it to.
+// The viewer is the real one. Its scene is a stand-in that reports itself ready, always has a replay
+// to offer and acts out only what a test tells it to.
 import './dom-setup'
 import { useEffect } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
@@ -10,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MatchIncident } from '../src/engine/roster'
 import type { GoalEvent } from '../src/engine/season'
 
-type SceneProps = Parameters<typeof import('../src/components/MatchPitchViewer')['MatchPitchViewer']>[0]
+type SceneProps = Parameters<typeof import('../src/components/MatchPitch3D')['MatchPitch3D']>[0]
 
 const harness = vi.hoisted(() => ({
   track: vi.fn(),
@@ -33,15 +34,19 @@ vi.mock('../src/engine/season', async (original) => {
     },
   }
 })
-vi.mock('../src/components/MatchPitchViewer', () => ({
-  MatchPitchViewer: (props: SceneProps) => {
-    const { matchKey, onStatusChange } = props
+vi.mock('../src/match3d/support', async (original) => ({
+  ...(await original<typeof import('../src/match3d/support')>()),
+  isWebGLAvailable: () => true,
+}))
+vi.mock('../src/components/MatchPitch3D', () => ({
+  MatchPitch3D: (props: SceneProps) => {
+    const { onReady, onReplayAvailable } = props
     harness.scene(props)
     useEffect(() => {
-      onStatusChange?.({ matchKey, replaying: false })
-      return () => onStatusChange?.(null)
-    }, [matchKey, onStatusChange])
-    return <div data-testid="viewer" />
+      onReady()
+      onReplayAvailable(1)
+    }, [onReady, onReplayAvailable])
+    return <div data-testid="scene" />
   },
 }))
 
@@ -73,6 +78,7 @@ beforeEach(() => {
 })
 afterEach(async () => {
   cleanup()
+  vi.restoreAllMocks()
   vi.useRealTimers()
   await vi.dynamicImportSettled()
 })
@@ -83,7 +89,7 @@ const fallbacks = () => harness.track.mock.calls.filter(([event]) => event === '
 async function enterScene() {
   fireEvent.click(screen.getByRole('button', { name: '3D' }))
   await act(async () => { await vi.dynamicImportSettled() })
-  expect(screen.getByTestId('viewer')).toBeTruthy()
+  expect(screen.getByTestId('scene')).toBeTruthy()
 }
 
 describe('in a room', () => {
@@ -114,7 +120,7 @@ describe('in a room', () => {
     expect(fallbacks()).toEqual([
       { mode: 'multiplayer', reason: 'presentation-stall', pending_moment: pending, scene_just_entered: justEntered },
     ])
-    expect(screen.queryByTestId('viewer')).toBeNull()
+    expect(screen.queryByTestId('scene')).toBeNull()
   })
 })
 
@@ -134,10 +140,11 @@ describe('in a solo match', () => {
     const config: GameConfig = { league: 'english', mode: 'season', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: false, stars: false, seed: 77 }
     const rng = mulberry32(77)
     const { season } = buildSeasonFromConfig(config, buildUserTeam(config, xi), xi, rng, undefined, { pool: () => pool })
-    const view = render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
+    render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
       initialLineup={lineup} rng={rng} onChange={() => {}} onHome={() => {}} onRematch={() => {}} />)
-    fireEvent.click(view.container.querySelector<HTMLButtonElement>('.season-actions .play-primary')!)
+    play()
   }
+  const play = () => fireEvent.click(document.querySelector('.season-actions .play-primary')!)
   const playTo = (minute: number) => { for (let played = 0; played < minute; played += 1) tick(TICK_MS) }
 
   it.each([
@@ -152,7 +159,7 @@ describe('in a solo match', () => {
     expect(fallbacks()).toEqual([
       { mode: 'campaign', reason: 'presentation-stall', pending_moment: pending, scene_just_entered: false },
     ])
-    expect(screen.queryByTestId('viewer')).toBeNull()
+    expect(screen.queryByTestId('scene')).toBeNull()
   })
 
   it('names the miss, not the call the scene acted out before it', async () => {
@@ -174,6 +181,69 @@ describe('in a solo match', () => {
     tick(LIMIT_MS + 20 * TICK_MS)
     expect(fallbacks()).toEqual([
       { mode: 'campaign', reason: 'presentation-stall', pending_moment: 'penalty-missed', scene_just_entered: true },
+    ])
+  })
+
+  it('names the booking after a goal of the same minute', async () => {
+    kickOff([goal], [booking])
+    await enterScene()
+    playTo(10)
+    act(() => scene().onGoal!(scene().nextGoal!))
+    for (let waited = 0; waited < 20 && !scene().nextFoul?.ready; waited += 1) tick(TICK_MS)
+    tick(LIMIT_MS + 10 * TICK_MS)
+    expect(fallbacks()).toEqual([
+      { mode: 'campaign', reason: 'presentation-stall', pending_moment: 'foul', scene_just_entered: false },
+    ])
+  })
+
+  const replay = () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Replay 1′' }))
+    expect(scene().isReplay).toBe(true)
+    act(() => scene().onReplayEnd())
+    expect(scene().isReplay).toBe(false)
+  }
+  const backFromRadio = async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Radio' }))
+    expect(screen.queryByTestId('scene')).toBeNull()
+    await enterScene()
+  }
+  const backFromHiddenTab = () => {
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    fireEvent(document, new Event('visibilitychange'))
+    expect(screen.queryByTestId('scene')).toBeNull()
+    hidden.mockReturnValue(false)
+    fireEvent(document, new Event('visibilitychange'))
+    expect(screen.getByTestId('scene')).toBeTruthy()
+  }
+
+  it.each([
+    { before: 'a replay', act: replay, justEntered: false },
+    { before: 'a visit to the radio', act: backFromRadio, justEntered: true },
+    { before: 'a hidden tab', act: backFromHiddenTab, justEntered: true },
+  ])('reports scene_just_entered $justEntered when $before at 28′ comes before the stall', async ({ act: happen, justEntered }) => {
+    kickOff([], [{ ...booking, minute: 30 }])
+    await enterScene()
+    playTo(28)
+    await happen()
+    tick(LIMIT_MS + 5 * TICK_MS)
+    expect(fallbacks()).toEqual([
+      { mode: 'campaign', reason: 'presentation-stall', pending_moment: 'foul', scene_just_entered: justEntered },
+    ])
+  })
+
+  it('counts from the kick-off when the scene of the last match entered late', async () => {
+    kickOff([], [])
+    playTo(28)
+    await enterScene()
+    fireEvent.click(screen.getByRole('button', { name: /Skip to the end/ }))
+    expect(screen.queryByTestId('scene')).toBeNull()
+    harness.incidents = [booking]
+    play()
+    await enterScene()
+    playTo(9)
+    tick(LIMIT_MS + 2 * TICK_MS)
+    expect(fallbacks()).toEqual([
+      { mode: 'campaign', reason: 'presentation-stall', pending_moment: 'foul', scene_just_entered: false },
     ])
   })
 })

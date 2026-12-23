@@ -321,3 +321,32 @@ it.each([
   play(onReplayEnd, labels.replay)
   expect([...labels.replay]).toEqual(kick)
 })
+
+it.each(['stoppage', 'spot'] as const)('acts out the next goal when a new list of events drops the penalty at the %s', (moment) => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const call = {
+    incident: { minute: 12, icon: '⚪', text: '', team: 'user', penalty: 'call', taker: 'Striker' }, index: 0, kind: 'call', team: 'user', takerName: 'Striker', ready: true,
+  } as const
+  const kick = { minute: 13, team: 'user', scorer: 'Striker', penalty: true } as const
+  const props = {
+    clock: 11, matchEnd: 90, home: true, speed: 'fast' as const, leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    nextGoal: null, onReady: noop, onUnavailable: noop, onGoal, onReplayAvailable: noop, onReplayEnd: noop,
+  }
+  const view = render(<MatchPitch3D {...props} events={[kick]} nextPenalty={call} />)
+  const shown = () => moment === 'spot'
+    ? view.container.querySelector('.match-pitch-3d-hud')?.textContent?.includes('Penalty!')
+    : view.container.querySelector('.is-penalty')
+  let time = performance.now()
+  for (let i = 0; i < 600 && !shown(); i++) frame(time += 32)
+  expect(shown()).toBeTruthy()
+
+  const next = { minute: 20, team: 'opp', scorer: 'Rival' } as const
+  view.rerender(<MatchPitch3D {...props} events={[next]} nextGoal={{ event: next, index: 0, ready: true }} />)
+  // The screen gives up on the scene after 30 seconds.
+  for (let i = 0; i < 900 && !onGoal.mock.calls.length; i++) frame(time += 32)
+  expect(onGoal).toHaveBeenCalledOnce()
+  expect(onGoal.mock.calls[0][0].event).toBe(next)
+})

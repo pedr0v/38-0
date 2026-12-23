@@ -2633,6 +2633,7 @@ export function Season({
           nextFoul={nextFoul}
           nextPenalty={nextPenalty}
           periodEnd={periodEnd}
+          events={events}
           onPeriodEnd={(period) => { if (presentation) presentation.showNext(period.index) }}
           onAddedTimeChange={(minute, label) => setPitchClock({ matchKey, minute, label })}
           onGoal={(goal) => { if (presentation && goal.event === upcomingGoal) presentation.showNext(goal.index) }}

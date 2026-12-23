@@ -306,6 +306,25 @@ it('names the players of the current line-up and formation in a manager club mat
   expect(lastPitch().userPlayerNames).toEqual(substituted)
 })
 
+it('gives the pitch a new list of events only when a change draws the rest of the match again', async () => {
+  start({ mode: 'season' })
+  await choosePitch()
+  const drawn = lastPitch().events
+  expect(drawn).toBeTruthy()
+  const breakAnd = (change?: () => void) => {
+    fireEvent.click(screen.getByRole('button', { name: /Take a break/ }))
+    change?.()
+    expect(lastPitch().events).toBe(drawn)
+    fireEvent.click(screen.getByRole('button', { name: /Play on/ }))
+  }
+  breakAnd()
+  expect(lastPitch()).toMatchObject({ paused: false })
+  expect(lastPitch().events).toBe(drawn)
+  breakAnd(() => fireEvent.click(screen.getByRole('button', { name: '4-4-2' })))
+  expect(lastPitch()).toMatchObject({ paused: false })
+  expect(lastPitch().events).not.toBe(drawn)
+})
+
 it('leaves the slot of a player sent off without a name and the others in place', async () => {
   const slot = 6
   const probe = start({ mode: 'season' })

@@ -129,15 +129,24 @@ function validPlayedEntry(value: unknown): value is PlayedEntry {
     (value.perfect === undefined || typeof value.perfect === 'boolean')
 }
 
-export function loadDailyPlayed(scope?: StorageScope): PlayedMap {
+/** The stored games played, to write or sync them. Throws when the browser refuses the read: that is not an empty map. */
+export function readDailyPlayed(scope?: StorageScope): PlayedMap {
+  const stored = localStorage.getItem(scopedStorageKey(PLAYED_KEY, scope))
   try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(scopedStorageKey(PLAYED_KEY, scope)) ?? '{}')
+    const parsed: unknown = JSON.parse(stored ?? '{}')
     if (!isObject(parsed)) return {}
     const out: PlayedMap = {}
     for (const [group, entry] of Object.entries(parsed)) {
       if (VALID_DAILY_PLAYED_KEYS.has(group as DailyPlayedKey) && validPlayedEntry(entry)) out[group as DailyPlayedKey] = entry
     }
     return out
+  } catch { return {} }
+}
+
+/** The games played to show: empty when the browser refuses the read. To write or sync them, use readDailyPlayed. */
+export function loadDailyPlayed(scope?: StorageScope): PlayedMap {
+  try {
+    return readDailyPlayed(scope)
   } catch { return {} }
 }
 
@@ -192,7 +201,7 @@ export function applyExtraDailyAmnesty20260718(
   if (currentExtraDayIndex !== EXTRA_AMNESTY_2026_07_18_DAY_INDEX) return
   try {
     if (localStorage.getItem(EXTRA_AMNESTY_2026_07_18_MARKER) !== null) return
-    const played = { ...loadDailyPlayed(scope) }
+    const played = readDailyPlayed(scope)
     const key = dailyPlayedKey('wc', 'extra')
     const entry = singlePlayedEntry(played, key)
     const shouldReset = entry.day === EXTRA_AMNESTY_2026_07_18_DAY_INDEX && (entry.count > 0 || entry.perfect)
@@ -305,7 +314,10 @@ export function reconcileDailyAttempts(
   slot: DailyAttemptSlot = 'main',
 ): void {
   if (!Number.isFinite(serverCount) || serverCount < 0) return
-  const played = { ...loadDailyPlayed(scope) }
+  let played: PlayedMap
+  try {
+    played = readDailyPlayed(scope)
+  } catch { return }
   const entry = playedEntry(played, group, slot)
   const localCount = entry.day === dayIndex ? entry.count : 0
   if (localCount === serverCount) return
@@ -383,15 +395,26 @@ function withShields(streak: Omit<DailyStreak, 'shields'>, shields: number[]): D
   return shields.length ? { ...streak, shields } : streak
 }
 
-export function loadDailyStreak(scope?: StorageScope): DailyStreak {
+/** The stored streak, to write or sync it. Throws when the browser refuses the read: that is not an empty streak. */
+export function readDailyStreak(scope?: StorageScope): DailyStreak {
+  const stored = localStorage.getItem(scopedStorageKey(STREAK_KEY, scope))
   try {
-    const s: unknown = JSON.parse(localStorage.getItem(scopedStorageKey(STREAK_KEY, scope)) ?? 'null')
+    const s: unknown = JSON.parse(stored ?? 'null')
     if (!isObject(s)) return { current: 0, best: 0, last: -1 }
     return withShields({
       current: Number.isInteger(s.current) && (s.current as number) >= 0 && (s.current as number) <= MAX_DAILY_DAY ? s.current as number : 0,
       best: Number.isInteger(s.best) && (s.best as number) >= 0 && (s.best as number) <= MAX_DAILY_DAY ? s.best as number : 0,
       last: Number.isInteger(s.last) && (s.last as number) >= -1 && (s.last as number) <= MAX_DAILY_DAY ? s.last as number : -1,
     }, normalizeStreakShields(s.shields))
+  } catch {
+    return { current: 0, best: 0, last: -1 }
+  }
+}
+
+/** The streak to show: empty when the browser refuses the read. To write or sync it, use readDailyStreak. */
+export function loadDailyStreak(scope?: StorageScope): DailyStreak {
+  try {
+    return readDailyStreak(scope)
   } catch {
     return { current: 0, best: 0, last: -1 }
   }
@@ -435,6 +458,24 @@ export function writeDailyStreak(s: DailyStreak, scope?: StorageScope): boolean 
   }
 }
 
+// Cloud streaks this page pulled and has not stored yet, by account. Without them a Daily played
+// after a refused sign-in merge restarts the streak at 1, and that newer play wins the next merge.
+const unsavedCloudStreaks = new Map<string, DailyStreak>()
+
+export function holdCloudStreak(userId: string, streak: DailyStreak): void {
+  unsavedCloudStreaks.set(userId, streak)
+}
+
+export function releaseCloudStreak(userId: string): void {
+  unsavedCloudStreaks.delete(userId)
+}
+
+function readOrNull<T>(read: () => T): T | null {
+  try {
+    return read()
+  } catch { return null }
+}
+
 // Lock a pool's Daily Challenge as played today (one shot a day per pool) and advance the (day-based)
 // streak. The streak transition is idempotent per day, so taking a second pool's challenge the same
 // day keeps the streak the same — it's the "show up today" that counts, once.
@@ -444,23 +485,34 @@ export function recordDailyPlay(
   scope?: StorageScope,
   slot: DailyAttemptSlot = 'main',
 ): DailyStreak {
-  const previousPlayed = loadDailyPlayed(scope)
-  const previousStreak = loadDailyStreak(scope)
-  const played = { ...previousPlayed }
-  const e = playedEntry(played, group, slot)
-  played[dailyPlayedKey(group, slot)] = playedValue({
-    day: dayIndex,
-    count: e.day === dayIndex ? e.count + 1 : 1,
-    perfect: e.day === dayIndex && e.perfect,
-  })
-  const next = advanceStreak(previousStreak, dayIndex)
+  // A key the browser refuses to read keeps what it holds: the Daily starts without writing it.
+  const previousPlayed = readOrNull(() => readDailyPlayed(scope))
+  const storedStreak = readOrNull(() => readDailyStreak(scope))
+  const userId = scope === undefined ? activeStorageUser() : scope
+  const cloudStreak = userId ? unsavedCloudStreaks.get(userId) : undefined
+  const previousStreak = storedStreak ?? { current: 0, best: 0, last: -1 }
+  const next = advanceStreak(cloudStreak ? mergeStreak(previousStreak, cloudStreak) : previousStreak, dayIndex)
 
-  if (!writeDailyPlayed(played, scope)) throw new Error('daily-attempt-persistence-failed')
-  if (!writeDailyStreak(next, scope)) {
-    // Keep a resumable attempt and its charge in lockstep. Roll back best-effort if the second
-    // localStorage write fails; the caller discards the just-created draft snapshot either way.
-    writeDailyPlayed(previousPlayed, scope)
-    throw new Error('daily-attempt-persistence-failed')
+  if (previousPlayed) {
+    const e = playedEntry(previousPlayed, group, slot)
+    const played: PlayedMap = {
+      ...previousPlayed,
+      [dailyPlayedKey(group, slot)]: playedValue({
+        day: dayIndex,
+        count: e.day === dayIndex ? e.count + 1 : 1,
+        perfect: e.day === dayIndex && e.perfect,
+      }),
+    }
+    if (!writeDailyPlayed(played, scope)) throw new Error('daily-attempt-persistence-failed')
+  }
+  if (storedStreak) {
+    if (!writeDailyStreak(next, scope)) {
+      // Keep a resumable attempt and its charge in lockstep. Roll back best-effort if the second
+      // localStorage write fails; the caller discards the just-created draft snapshot either way.
+      if (previousPlayed) writeDailyPlayed(previousPlayed, scope)
+      throw new Error('daily-attempt-persistence-failed')
+    }
+    if (userId) releaseCloudStreak(userId)
   }
   // Tell the cloud layer to push (same signal the trophy room uses), so the streak syncs too.
   if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(RECORDS_CHANGED))
@@ -474,7 +526,7 @@ export function recordDailyPerfect(
   slot: DailyAttemptSlot = 'main',
 ): void {
   try {
-    const played = loadDailyPlayed(scope)
+    const played = readDailyPlayed(scope)
     const e = playedEntry(played, group, slot)
     played[dailyPlayedKey(group, slot)] = {
       day: dayIndex,
@@ -1174,12 +1226,14 @@ export function preserveAccountGameProgress(userId: string): void {
 }
 
 export function claimAnonymousDailyProgress(userId: string): void {
-  const anonymousPlayed = loadDailyPlayed(null)
-  const anonymousStreak = loadDailyStreak(null)
+  const anonymousPlayed = readDailyPlayed(null)
+  const anonymousStreak = readDailyStreak(null)
   const hasAnonymous = Object.keys(anonymousPlayed).length > 0 || anonymousStreak.current > 0 || anonymousStreak.best > 0
   if (!hasAnonymous) return
-  const playedWritten = writeDailyPlayed(mergeDailyPlayed(loadDailyPlayed(userId), anonymousPlayed), userId)
-  const streakWritten = writeDailyStreak(mergeStreak(loadDailyStreak(userId), anonymousStreak), userId)
+  const played = mergeDailyPlayed(readDailyPlayed(userId), anonymousPlayed)
+  const streak = mergeStreak(readDailyStreak(userId), anonymousStreak)
+  const playedWritten = writeDailyPlayed(played, userId)
+  const streakWritten = writeDailyStreak(streak, userId)
   if (!playedWritten || !streakWritten) return
   localStorage.removeItem(scopedStorageKey(PLAYED_KEY, null))
   localStorage.removeItem(scopedStorageKey(STREAK_KEY, null))

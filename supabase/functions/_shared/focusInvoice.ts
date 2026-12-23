@@ -8,11 +8,25 @@ export interface FocusPayment {
   paid_at: string
 }
 
+export const FOCUS_CREDENTIAL_REFUSED = 'focus-credential-refused'
+
 export class FocusInvoiceError extends Error {
   readonly permanent: boolean
   constructor(code: string, permanent = false) {
     super(code)
     this.permanent = permanent
+  }
+}
+
+/**
+ * Focus refused our token (401) or its permission (403). That says nothing about the invoice, so it
+ * stays in the queue and is tried again once the credential is fixed.
+ */
+export class FocusCredentialError extends FocusInvoiceError {
+  readonly status: number
+  constructor(status: number, diagnostic: string) {
+    super(`${FOCUS_CREDENTIAL_REFUSED}:${status}:${diagnostic}`)
+    this.status = status
   }
 }
 
@@ -90,14 +104,17 @@ export async function loadFocusPaymentProof(
   const response = await request(`/api/v1/installments/${encodeURIComponent(payment.payment_id)}`)
   const installment = fiscalRecord(response.installment ?? response)
   const cobr = fiscalRecord(installment.cobr)
-  if (installment.globalID !== payment.payment_id
-    || installment.paymentSubscriptionGlobalID !== subscriptionId
-    || installment.correlationID !== payment.checkout_id
-    || installment.value !== Math.round(Number(payment.amount) * 100)
-    || (installment.status !== 'COMPLETED' && cobr.status !== 'COMPLETED')
-    || (cobr.status !== undefined && cobr.status !== 'COMPLETED')
-    || (cobr.value !== undefined && cobr.value !== installment.value)) {
-    throw new FocusInvoiceError('focus-installment-proof-mismatch', true)
+  const mismatches = Object.entries({
+    globalID: installment.globalID !== payment.payment_id,
+    paymentSubscriptionGlobalID: installment.paymentSubscriptionGlobalID !== subscriptionId,
+    correlationID: installment.correlationID !== payment.checkout_id,
+    value: installment.value !== Math.round(Number(payment.amount) * 100),
+    status: installment.status !== 'COMPLETED' && cobr.status !== 'COMPLETED',
+    'cobr.status': cobr.status !== undefined && cobr.status !== 'COMPLETED',
+    'cobr.value': cobr.value !== undefined && cobr.value !== installment.value,
+  }).filter(([, mismatch]) => mismatch).map(([field]) => field)
+  if (mismatches.length) {
+    throw new FocusInvoiceError(`focus-installment-proof-mismatch:${mismatches.join(',')}`, true)
   }
   const subscriptionResponse = await request(`/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}`)
   const subscription = fiscalRecord(subscriptionResponse.subscription)
@@ -172,15 +189,18 @@ export function createFocusClient(
     } catch {
       throw new FocusInvoiceError('focus-request-indeterminate')
     }
-    let body: FiscalRecord
-    try { body = fiscalRecord(await response.json()) }
-    catch { throw new FocusInvoiceError(`focus-response-invalid:${response.status}`) }
+    const body = await response.json().then(fiscalRecord, () => null)
+    // Before the body check: a refusal is a refusal whatever the answer carries.
+    if (response.status === 401 || response.status === 403) {
+      throw new FocusCredentialError(response.status, JSON.stringify(body).slice(0, 2000))
+    }
+    if (!body) throw new FocusInvoiceError(`focus-response-invalid:${response.status}`)
     if (method === 'GET' && response.status === 404 && body.codigo === 'nao_encontrado') return null
     if (!response.ok) {
       // Preserve provider diagnostics in the private queue, never in public responses.
       throw new FocusInvoiceError(
         `focus-http:${response.status}:${JSON.stringify(body).slice(0, 2000)}`,
-        [400, 401, 403, 422].includes(response.status),
+        [400, 422].includes(response.status),
       )
     }
     return body

@@ -10,6 +10,7 @@
   background: #edf3e8;
   border: 1px solid #173d2d;
   border-left-width: 4px;
+  border-radius: var(--radius-md);
 }
 
 .native-update-notice p {
@@ -24,14 +25,15 @@
   white-space: nowrap;
 }
 
-/* The tap to play can come from anywhere on the Home: the notice of the download stays on view. */
+/* The tap to play can come from anywhere on the Home: the notice of the download stays on view,
+   under the connection bar while there is one. */
 .native-update-notice.is-downloading {
   position: sticky;
-  top: calc(8px + var(--safe-top));
+  top: calc(8px + var(--safe-top) + var(--connection-bar-h, 0px));
   z-index: 210;
 }
 
 html.app-shell .native-update-notice.is-downloading {
-  top: calc(8px + var(--safe-top) + var(--shell-header-h));
+  top: calc(8px + var(--safe-top) + var(--shell-header-h) + var(--connection-bar-h, 0px));
   z-index: 59;
 }

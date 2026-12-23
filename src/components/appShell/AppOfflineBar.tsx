@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { refreshScreens } from '../../appRefresh'
 import { L } from '../../i18n'
 import { nativeNotify, NotificationType } from '../../nativeFeedback'
+import { connectionBarRef } from '../../publishHeight'
 import { recheckOnline, useOnline } from '../../useOnline'
 import { BackendUnavailableBar } from '../BackendUnavailableBar'
 import './AppOfflineBar.css'
@@ -55,7 +56,7 @@ export function AppOfflineBar() {
   return (
     // It sticks under the header for as long as the device is offline, so focus clearance counts it
     // as a cover of the page, like the header (src/focusClearance.ts).
-    <div className="app-offline-bar" data-focus-cover="">
+    <div ref={connectionBarRef} className="app-offline-bar" data-focus-cover="">
       <p className="app-offline-text" role="status" aria-live="polite">
         {L(
           'Sem conexão. Mostrando o que já estava salvo.',

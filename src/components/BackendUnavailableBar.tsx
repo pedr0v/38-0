@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { recheckBackend, useBackendAvailable } from '../backendStatus'
 import { L } from '../i18n'
 import { nativeNotify, NotificationType } from '../nativeFeedback'
+import { connectionBarRef } from '../publishHeight'
 import { useOnline } from '../useOnline'
 import './BackendUnavailableBar.css'
 
@@ -68,7 +69,7 @@ export function BackendUnavailableBar({ variant }: { variant: 'shell' | 'banner'
 
   if (variant === 'shell') {
     return (
-      <div className="app-offline-bar is-backend" data-focus-cover="">
+      <div ref={connectionBarRef} className="app-offline-bar is-backend" data-focus-cover="">
         <p className="app-offline-text" role="status" aria-live="polite">{backendUnavailableText()}</p>
         <button
           type="button"
@@ -83,7 +84,7 @@ export function BackendUnavailableBar({ variant }: { variant: 'shell' | 'banner'
   }
 
   return (
-    <div className="backend-unavailable-banner" data-focus-cover="">
+    <div ref={connectionBarRef} className="backend-unavailable-banner" data-focus-cover="">
       <p className="backend-unavailable-text" role="status" aria-live="polite">{backendUnavailableText()}</p>
       <button
         type="button"

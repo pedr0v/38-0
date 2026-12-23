@@ -77,6 +77,8 @@ vi.mock('../src/gameFlow', async (importOriginal) => {
 
 /** The configs the stubs of the two screens start. */
 const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown, rematch: null as unknown }))
+/** What the last start from the Home returned. */
+const homeStart = vi.hoisted(() => ({ result: undefined as unknown }))
 // Like the real Home, the draft it is given goes before the saved season. A test that needs the
 // history writes of the real one unmocks it.
 const homeStub = async () => {
@@ -87,7 +89,7 @@ const homeStub = async () => {
       const season = saveSummary(USER)
       return (
         <div>
-          <button type="button" onClick={() => onStart(configs.home as GameConfig)}>start from the Home</button>
+          <button type="button" onClick={() => { homeStart.result = onStart(configs.home as GameConfig) }}>start from the Home</button>
           {resumeDraft
             ? <button type="button" onClick={onContinue}>continue {resumeDraft.teamName}</button>
             : season && <button type="button" onClick={onContinue}>continue the season of {season.teamName}</button>}
@@ -1260,6 +1262,58 @@ it.each([
 
   await end(settle)
   expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+}, 20_000)
+
+/** Taps the ranked Daily on an old version of the app. Each update it starts stays open in `downloads`. */
+async function tapStaleDaily() {
+  native.enabled = true
+  const downloads: { end: (applied: boolean) => void; fail: (error: Error) => void }[] = []
+  gate.check.mockResolvedValue(STALE)
+  gate.update.mockImplementation(() => new Promise((end, fail) => { downloads.push({ end, fail }) }))
+  configs.home = await rankedDaily()
+  const app = await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await screen.findByRole('complementary', { name: 'App update' })
+  return { ...app, downloads }
+}
+const updateSheet = () => screen.queryByRole('dialog', { name: /requires the latest app version/i })
+
+it('keeps the notice of a new download when the one of a start that was left ends', async () => {
+  const { downloads } = await tapStaleDaily()
+  await browserBack()
+  await traverse('forward')
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+  await press('start from the Home')
+  await waitFor(() => expect(downloads).toHaveLength(2))
+  expect(screen.getByRole('complementary', { name: 'App update' })).toBeTruthy()
+
+  await act(async () => { downloads[0].end(false) })
+  expect(screen.getByRole('complementary', { name: 'App update' })).toBeTruthy()
+  expect(updateSheet()).toBeNull()
+
+  await act(async () => { downloads[1].end(true) })
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+}, 20_000)
+
+it('takes the notice of the download away when the download throws, and the next tap asks again', async () => {
+  const { downloads } = await tapStaleDaily()
+  const failed = expect(homeStart.result).rejects.toThrow('the updater broke')
+  await act(async () => { downloads[0].fail(new Error('the updater broke')) })
+  await failed
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+
+  await press('start from the Home')
+  await waitFor(() => expect(downloads).toHaveLength(2))
+}, 20_000)
+
+it('takes the notice of the download away, with no sheet, when it ends after the account changed', async () => {
+  const { downloads, switchAccount } = await tapStaleDaily()
+  await act(async () => { switchAccount('patron-2') })
+  expect(screen.getByRole('complementary', { name: 'App update' })).toBeTruthy()
+
+  await act(async () => { downloads[0].end(false) })
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+  expect(updateSheet()).toBeNull()
 }, 20_000)
 
 it.each([

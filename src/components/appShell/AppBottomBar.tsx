@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useAppShellRail } from '../../appShell'
+import { publishHeight } from '../../publishHeight'
 import './AppShell.css'
 
 interface Props {
@@ -23,15 +24,7 @@ export function AppBottomBar({ children, className, ariaLabel }: Props) {
   useLayoutEffect(() => {
     const node = bar.current
     if (!node || docked) return
-    const root = document.documentElement
-    const publish = () => root.style.setProperty('--shell-bottombar-h', `${Math.ceil(node.getBoundingClientRect().height)}px`)
-    publish()
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(publish)
-    observer?.observe(node)
-    return () => {
-      observer?.disconnect()
-      root.style.removeProperty('--shell-bottombar-h')
-    }
+    return publishHeight(node, '--shell-bottombar-h')
   }, [docked])
   return (
     <div ref={bar} className={`app-bottombar${docked ? ' is-docked' : ''}${className ? ` ${className}` : ''}`} role="group" aria-label={ariaLabel}>

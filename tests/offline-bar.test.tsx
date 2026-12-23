@@ -345,6 +345,12 @@ describe('on the real App', () => {
     expect(old?.textContent).toContain('Sem internet. O jogo continua')
     expect(old?.getAttribute('role')).toBe('status')
     expect(document.querySelector('.app')?.className).toBe('app')
+    // What sticks under the banner reads its height (0 in jsdom, which has no layout).
+    const published = () => document.documentElement.style.getPropertyValue('--connection-bar-h')
+    expect(published()).toBe('0px')
+    await act(async () => { goOnline() })
+    expect(banner()).toBeNull()
+    expect(published()).toBe('')
   })
 
   it('the site on a phone with mobile_web_shell, offline: the bar; the site without the flag: nothing', async () => {
@@ -400,6 +406,14 @@ describe('the styles of the bar', () => {
     // The sheets stay over it.
     const sheet = Number(/z-index:\s*(\d+)/.exec(css('src/components/OverlaySheet.css'))?.[1])
     expect(sheet).toBeGreaterThan(59)
+  })
+
+  it('leaves its place to the notice of the app update, with the shell on and off', () => {
+    const code = css('src/components/NativeUpdateNotice.css')
+    const off = '.native-update-notice.is-downloading'
+    for (const selector of [`html.app-shell ${off}`, off]) {
+      expect(rule(code, `\n${selector}`), selector).toMatch(/top: calc\(.*var\(--connection-bar-h, 0px\)\)/)
+    }
   })
 
   it('reads at 4.5:1 or more in both themes: the text on the strip, the button text on yellow', () => {

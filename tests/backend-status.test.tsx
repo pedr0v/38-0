@@ -743,6 +743,31 @@ describe('the bar', () => {
     expect(screen.getByRole('status').textContent).toBe('Sem conexão. Mostrando o que já estava salvo.')
   })
 
+  // What sticks under the bar (NativeUpdateNotice.css) reads its height: the text takes two or more lines on a phone.
+  it('tells the page the height of the bar on view, and nothing once it leaves', async () => {
+    let height = 59.5
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({ height }) as DOMRect)
+    const published = () => document.documentElement.style.getPropertyValue('--connection-bar-h')
+    const { AppOfflineBar } = await import('../src/components/appShell/AppOfflineBar')
+    online = false
+    render(<AppOfflineBar />)
+    expect(published()).toBe('60px')
+    height = 78
+    act(() => {
+      online = true
+      window.dispatchEvent(new Event('online'))
+    })
+    expect(published()).toBe('')
+    await downWithBar('shell')
+    expect(published()).toBe('78px')
+    cleanup()
+    expect(published()).toBe('')
+
+    const { BackendUnavailableBar } = await import('../src/components/BackendUnavailableBar')
+    render(<BackendUnavailableBar variant="banner" />)
+    expect(published()).toBe('78px')
+  })
+
   // Above 760px the club editor's tabs don't stick: the shell's header (y 0–48) and the bar under it
   // (y 48–100) stay over the page, and the page keeps that band free with `scroll-padding-top`.
   // Offline, Shift+Tab left a control's focus ring under the bar (up to 45px in Firefox at 1024x768

@@ -10,8 +10,8 @@ import {
   type RecordEntry, type CareerStats,
 } from './records'
 import {
-  loadDailyStreak, writeDailyStreak, mergeStreak, type DailyStreak,
-  loadDailyPlayed, writeDailyPlayed, mergeDailyPlayed, claimAnonymousDailyProgress, type PlayedMap,
+  readDailyStreak, writeDailyStreak, mergeStreak, holdCloudStreak, releaseCloudStreak, type DailyStreak,
+  readDailyPlayed, writeDailyPlayed, mergeDailyPlayed, claimAnonymousDailyProgress, type PlayedMap,
 } from './persistence'
 
 const TABLE = 'trophy_room'
@@ -114,17 +114,21 @@ async function push(userId: string, row: Omit<TrophyRow, 'records' | 'career'> &
 // what is sent, so a new recount alone never causes a push.
 // Not ok when the browser refused a write: this device then lacks part of the cloud copy, and pushing
 // its state would replace the cloud's. The merged row still goes up here, since it holds both sides.
+// Rejects when the browser refused a read: nothing goes up, since "could not read" is not "empty".
 export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
   const pulled = await pull(userId)
   if (!pulled.ok) return { ok: false }
+  const cloud = pulled.row
+  // Until the merge below is stored, the streak on this device may be behind the cloud's.
+  syncedUsers.delete(userId)
+  if (cloud?.daily_streak) holdCloudStreak(userId, cloud.daily_streak)
   claimAnonymousTrophyRoom(userId)
   claimAnonymousDailyProgress(userId)
-  const cloud = pulled.row
   const records = mergeRecords(readRecords(userId), cloud?.records ?? [])
   const cloudCareer: CareerStats = { ...(cloud?.career ?? emptyCareer()), recount: parseRecount(cloud?.career_recount) }
   const career = mergeCareer(readCareer(userId), cloudCareer)
-  const daily_streak = mergeStreak(loadDailyStreak(userId), cloud?.daily_streak ?? EMPTY_STREAK)
-  const daily_played = mergeDailyPlayed(loadDailyPlayed(userId), cloud?.daily_played ?? {})
+  const daily_streak = mergeStreak(readDailyStreak(userId), cloud?.daily_streak ?? EMPTY_STREAK)
+  const daily_played = mergeDailyPlayed(readDailyPlayed(userId), cloud?.daily_played ?? {})
   const roomStored = writeTrophyRoom(records, career, userId)
   const streakStored = writeDailyStreak(daily_streak, userId)
   const playedStored = writeDailyPlayed(daily_played, userId)
@@ -137,10 +141,9 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
   }) : 'missing'
   lastCloudHash.set(userId, pulledHash)
   if (streakStored) {
+    releaseCloudStreak(userId)
     syncedUsers.add(userId)
     if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(TROPHY_ROOM_SYNCED, { detail: { userId } }))
-  } else {
-    syncedUsers.delete(userId)
   }
   if (trophyHash(merged) !== pulledHash) await push(userId, merged)
   return { ok: roomStored && streakStored && playedStored }
@@ -151,8 +154,8 @@ export async function pushTrophyRoom(userId: string): Promise<void> {
   const row = {
     records: readRecords(userId),
     career: withoutRecount(readCareer(userId)),
-    daily_streak: loadDailyStreak(userId),
-    daily_played: loadDailyPlayed(userId),
+    daily_streak: readDailyStreak(userId),
+    daily_played: readDailyPlayed(userId),
   }
   if (lastCloudHash.get(userId) === trophyHash(row)) return
   await push(userId, row)

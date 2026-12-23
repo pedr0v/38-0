@@ -23,3 +23,15 @@
   background: #173d2d;
   white-space: nowrap;
 }
+
+/* The tap to play can come from anywhere on the Home: the notice of the download stays on view. */
+.native-update-notice.is-downloading {
+  position: sticky;
+  top: calc(8px + var(--safe-top));
+  z-index: 210;
+}
+
+html.app-shell .native-update-notice.is-downloading {
+  top: calc(8px + var(--safe-top) + var(--shell-header-h));
+  z-index: 59;
+}

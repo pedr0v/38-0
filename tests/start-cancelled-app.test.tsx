@@ -1096,6 +1096,9 @@ const STALE: DailyClientGateResult = {
   status: 'stale', mismatches: ['client-build'], serverClientBuildId: '2026-12-22.1', serverEngineVersion: 8,
   serverEngineFingerprint: 'a'.repeat(64),
 }
+/** The time App gives the loading screen to leave the page before the update. */
+const NOTICE_PAUSE_MS = 50
+type Settle = { resolve: (applied: boolean) => void }
 /** Taps the ranked Daily while the server does not answer. The return value is its answer. */
 async function tapUnansweredDaily() {
   let answer: (result: DailyClientGateResult) => void = () => {}
@@ -1207,6 +1210,88 @@ it('leaves the Home usable while the app downloads its update, and shows no noti
   expect(alerts).not.toHaveBeenCalled()
   expect(screen.queryByRole('dialog', { name: /requires the latest app version/i })).toBeNull()
   expect(location.pathname).toBe('/play')
+  expect(await attemptsUsed()).toBe(0)
+  expect(startEvents()).toEqual([])
+}, 20_000)
+
+it.each([
+  ['pt', 'Atualização do app', /Atualizando o app.*toque de novo para jogar/],
+  ['en', 'App update', /Updating the app.*tap again to play/],
+  ['es', 'Actualización de la app', /Actualizando la app.*toca de nuevo para jugar/],
+] as const)('tells in %s that the app is updating until the download fails, and keeps the Home usable', async (lang, name, text) => {
+  native.enabled = true
+  setLang(lang)
+  await savedSeason('league')
+  let updated: (applied: boolean) => void = () => {}
+  gate.update.mockImplementationOnce(() => new Promise((resolve) => { updated = resolve }))
+  const updateNotice = () => screen.queryByRole('complementary', { name })
+  const answer = await tapUnansweredDaily()
+  expect(updateNotice()).toBeNull()
+
+  await answer(STALE)
+  await waitFor(() => expect(gate.update).toHaveBeenCalledTimes(1))
+  expect(updateNotice()?.textContent).toMatch(text)
+  expect(loadingScreen()).toBeNull()
+  await press('start from the Home')
+  expect(gate.check).toHaveBeenCalledTimes(1)
+  expect(updateNotice()).toBeTruthy()
+
+  const { setNoticeHost } = await import('../src/confirm')
+  let closeSheet: () => void = () => {}
+  const removeHost = setNoticeHost(() => new Promise((resolve) => { closeSheet = resolve }))
+  await act(async () => { updated(false) })
+  expect(updateNotice()).toBeNull()
+  await act(async () => { closeSheet() })
+  removeHost()
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+}, 20_000)
+
+it.each([
+  ['the download ends', async (settle: Settle) => { await act(async () => { settle.resolve(true) }) }],
+  ['the person leaves the Home', async () => { await browserBack() }],
+])('takes the notice of the download away when %s', async (_when, end) => {
+  native.enabled = true
+  let settle: Settle = { resolve: () => {} }
+  gate.update.mockImplementationOnce(() => new Promise((resolve) => { settle = { resolve } }))
+  const answer = await tapUnansweredDaily()
+  await answer(STALE)
+  expect(await screen.findByRole('complementary', { name: 'App update' })).toBeTruthy()
+
+  await end(settle)
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+}, 20_000)
+
+it.each([
+  ['site', false],
+  ['app', true],
+])('neither updates nor tells about it on the %s when Back comes right after the loading screen leaves', async (_where, isNative) => {
+  native.enabled = isNative
+  const alerts = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  const answer = await tapUnansweredDaily()
+  const passed = globalThis.setTimeout
+  let endPause: (() => void) | null = null
+  vi.stubGlobal('setTimeout', (callback: () => void, ms?: number, ...args: []) => {
+    if (ms !== NOTICE_PAUSE_MS || endPause) return passed(callback, ms, ...args)
+    endPause = callback
+    return 0
+  })
+  await answer(STALE)
+  await waitFor(() => expect(endPause).not.toBeNull())
+  expect(loadingScreen()).toBeNull()
+
+  await browserBack()
+  expect(location.pathname).toBe('/arquivo')
+  await act(async () => {
+    endPause!()
+    await new Promise((done) => setTimeout(done, 0))
+    await vi.dynamicImportSettled()
+  })
+  expect(gate.update).not.toHaveBeenCalled()
+  expect(gate.reload).not.toHaveBeenCalled()
+  expect(alerts).not.toHaveBeenCalled()
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
   expect(await attemptsUsed()).toBe(0)
   expect(startEvents()).toEqual([])
 }, 20_000)

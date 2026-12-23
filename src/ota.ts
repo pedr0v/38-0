@@ -15,7 +15,7 @@
 
 import { isNativeApp } from './native'
 import { nativeStoreBusy } from './nativeBilling'
-import type { BundleInfo, DownloadOptions, LatestVersion } from '@capgo/capacitor-updater'
+import type { BundleInfo, DownloadEvent, DownloadOptions, LatestVersion } from '@capgo/capacitor-updater'
 
 type UpdaterPlugin = {
   notifyAppReady(): Promise<unknown>
@@ -25,6 +25,7 @@ type UpdaterPlugin = {
   current(): Promise<{ bundle?: { id?: string } }>
   download(options: DownloadOptions): Promise<BundleInfo>
   addListener(event: 'updateAvailable', fn: (state: { bundle: { id: string; version: string } }) => void): Promise<unknown>
+  addListener(event: 'download', fn: (state: DownloadEvent) => void): Promise<unknown>
 }
 
 // "Something is happening that an app reload would ruin." Every entry blocks application.
@@ -33,6 +34,12 @@ type OtaHold = 'screen' | 'multiplayer-room' | 'live-broadcast' | 'auth'
 // A bundle that booted but never painted a real screen is the dangerous case: it satisfies every
 // native health check and dies later, on a lazy chunk. Give it a hard ceiling.
 const REAL_SCREEN_WATCHDOG_MS = 20_000
+
+export const OTA_CHECK_TIMEOUT_MS = 15_000
+// Longer than the plugin's own network limits (60 s without data on Android), so a transfer that
+// fails there reports its own error first. It also has to outlast the end of a slow transfer:
+// Android reports progress in steps of 10% and nothing at all between 70% and the end.
+export const OTA_DOWNLOAD_IDLE_MS = 90_000
 
 const holds = new Set<OtaHold>()
 let pendingBundleId: string | null = null
@@ -51,6 +58,15 @@ function setPendingUpdate(id: string | null): void {
   pendingBundleId = id
   for (const listener of updateListeners) listener()
 }
+
+type ActiveDownload = { version: string; bundleId: Promise<string | null>; onProgress: (() => void) | null }
+
+let runningUpdate: Promise<boolean> | null = null
+// Outlives the attempt that started it: the plugin cannot abort a download, so one that went quiet
+// may still finish, and the next attempt waits for it instead of starting a second one.
+let activeDownload: ActiveDownload | null = null
+let progressListenerAdded = false
+
 let realScreenSeen = false
 let watchdogTimer: ReturnType<typeof setTimeout> | null = null
 // CapacitorUpdater is a Capacitor proxy that answers ANY property as a plugin method — including
@@ -145,6 +161,67 @@ export async function otaCurrentBundleId(): Promise<string | null> {
   }, null)
 }
 
+async function checkForUpdate(plugin: UpdaterPlugin): Promise<LatestVersion | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const expired = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), OTA_CHECK_TIMEOUT_MS)
+  })
+  try {
+    return await Promise.race([plugin.getLatest(), expired])
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+function startDownload(plugin: UpdaterPlugin, latest: LatestVersion & { url: string }): ActiveDownload {
+  if (!progressListenerAdded) {
+    progressListenerAdded = true
+    plugin.addListener('download', (state) => {
+      if (activeDownload && state?.bundle?.version === activeDownload.version) activeDownload.onProgress?.()
+    }).catch(() => { progressListenerAdded = false })
+  }
+
+  const finish = (id: string | null): string | null => {
+    if (activeDownload === download) {
+      activeDownload = null
+      if (id) setPendingUpdate(id)
+    }
+    return id
+  }
+  const download: ActiveDownload = {
+    version: latest.version,
+    onProgress: null,
+    bundleId: plugin.download({
+      url: latest.url,
+      version: latest.version,
+      ...(latest.sessionKey ? { sessionKey: latest.sessionKey } : {}),
+      ...(latest.checksum ? { checksum: latest.checksum } : {}),
+      ...(latest.manifest ? { manifest: latest.manifest } : {}),
+    }).then((bundle) => finish(bundle?.id || null), () => finish(null)),
+  }
+  activeDownload = download
+  return download
+}
+
+/** The downloaded bundle id, or null when the download failed or stopped making progress. */
+function waitWhileProgressing(download: ActiveDownload): Promise<string | null> {
+  return new Promise((resolve) => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const settle = (id: string | null) => {
+      clearTimeout(timer)
+      download.onProgress = null
+      resolve(id)
+    }
+    const restartTimer = () => {
+      clearTimeout(timer)
+      timer = setTimeout(() => settle(null), OTA_DOWNLOAD_IDLE_MS)
+    }
+    download.onProgress = restartTimer
+    restartTimer()
+    void download.bundleId.then(settle)
+  })
+}
+
 /**
  * Immediately installs the newest compatible native bundle while the player is still on Home.
  *
@@ -152,10 +229,21 @@ export async function otaCurrentBundleId(): Promise<string | null> {
  * already downloaded by autoUpdate:'onlyDownload' wins; otherwise this performs one explicit
  * update check and download. No-update, native-incompatible, blocked, and transport outcomes all
  * return false so the caller can keep the Daily hard-blocked without destroying current work.
+ *
+ * A check without an answer and a download without progress also return false. That download, if it
+ * finishes later, becomes the pending update and waits for the player like any other.
  */
 export async function applyLatestOtaUpdateNow(): Promise<boolean> {
   if (!isNativeApp() || otaApplyBlockedBy()) return false
+  if (runningUpdate) return runningUpdate
+  const update = applyLatestUpdate().finally(() => {
+    if (runningUpdate === update) runningUpdate = null
+  })
+  runningUpdate = update
+  return update
+}
 
+async function applyLatestUpdate(): Promise<boolean> {
   if (pendingBundleId) {
     const id = pendingBundleId
     const applied = await withUpdater(async (plugin) => {
@@ -168,25 +256,21 @@ export async function applyLatestOtaUpdateNow(): Promise<boolean> {
   }
 
   return withUpdater(async (plugin) => {
-    const latest = await plugin.getLatest()
-    if (
-      latest.breaking === true || latest.kind === 'up_to_date' || latest.kind === 'blocked' ||
-      !!latest.error || !latest.url || !latest.version
-    ) return false
+    let download = activeDownload
+    if (!download) {
+      const latest = await checkForUpdate(plugin)
+      if (
+        !latest || latest.breaking === true || latest.kind === 'up_to_date' || latest.kind === 'blocked' ||
+        !!latest.error || !latest.url || !latest.version
+      ) return false
+      download = startDownload(plugin, { ...latest, url: latest.url })
+    }
 
-    const bundle = await plugin.download({
-      url: latest.url,
-      version: latest.version,
-      ...(latest.sessionKey ? { sessionKey: latest.sessionKey } : {}),
-      ...(latest.checksum ? { checksum: latest.checksum } : {}),
-      ...(latest.manifest ? { manifest: latest.manifest } : {}),
-    })
-    if (!bundle?.id) return false
-    setPendingUpdate(bundle.id)
+    const id = await waitWhileProgressing(download)
     // The player may have entered a match or started a purchase during the download.
-    if (otaApplyBlockedBy()) return false
-    await plugin.set({ id: bundle.id })
-    if (pendingBundleId === bundle.id) setPendingUpdate(null)
+    if (!id || otaApplyBlockedBy()) return false
+    await plugin.set({ id })
+    if (pendingBundleId === id) setPendingUpdate(null)
     return true
   }, false)
 }
@@ -212,6 +296,9 @@ export function initializeOta(): void {
 export function resetOtaForTests(): void {
   holds.clear()
   pendingBundleId = null
+  runningUpdate = null
+  activeDownload = null
+  progressListenerAdded = false
   realScreenSeen = false
   if (watchdogTimer) clearTimeout(watchdogTimer)
   watchdogTimer = null

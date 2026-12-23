@@ -186,9 +186,9 @@ export function Trophies({ onBack, onUpsell }: Props) {
         <div className="marquee-score">
           <span className="big">{bestStreak}</span><span className="dash">–0</span>
         </div>
+        <div className="marquee-goal">{L('o sonho: 38–0', 'the dream: 38–0', 'el sueño: 38–0')}</div>
         <div className="marquee-bar">
           <div className="marquee-fill" style={{ width: `${streakPct}%` }} />
-          <span className="marquee-goal">{L('o sonho: 38–0', 'the dream: 38–0', 'el sueño: 38–0')}</span>
         </div>
         <div className="marquee-note">
           {bestStreak >= DREAM

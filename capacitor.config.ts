@@ -4,7 +4,6 @@ const config: CapacitorConfig = {
   appId: 'br.com.zero38',
   appName: '38-0',
   webDir: 'dist',
-  bundledWebRuntime: false,
   server: {
     androidScheme: 'https',
   },
@@ -29,6 +28,11 @@ const config: CapacitorConfig = {
       // start on a bad connection can legitimately outrun 10s. Too tight here means healthy
       // bundles get auto-reverted on slow networks.
       appReadyTimeout: 15000,
+      // In seconds. On iOS this is not only a wait for an answer: the plugin cancels every download
+      // responseTimeout + 5 s after it starts, even while data is arriving, and starts from zero next
+      // time. The default (20) cannot fetch the ~9 MB bundle below 2.9 Mbit/s; 240 does at 0.3 Mbit/s.
+      // A check plus a download must stay under the 600 s after which the plugin starts another one.
+      responseTimeout: 240,
       keepUrlPathAfterReload: true,
       // NOTE: autoSplashscreen is deliberately NOT set. The plugin only honours it under
       // autoUpdate 'atInstall'/'always'/'onLaunch' (or the deprecated directUpdate), so with

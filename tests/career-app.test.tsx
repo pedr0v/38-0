@@ -17,6 +17,13 @@ vi.mock('../src/catalogPools', async (original) => {
   }
 })
 
+// The seeds App would draw at random, fixed so that every run drafts the same squad.
+const seeds = vi.hoisted(() => ({ career: 0, game: 0 }))
+vi.mock('../src/engine/rng', async (original) => ({
+  ...await original<typeof import('../src/engine/rng')>(),
+  randomSeed: () => seeds.game,
+}))
+
 const flags = vi.hoisted(() => ({ enabled: true as boolean | null, runtimeLoads: 0, realDraft: false, realSeason: false }))
 const createShortLink = vi.hoisted(() => vi.fn(async () => null))
 vi.mock('../src/share', async (original) => ({
@@ -41,6 +48,7 @@ const countedCareerRuntime = vi.hoisted(() => async (original: () => Promise<unk
   const module = await original() as typeof import('../src/career/runtime')
   return {
     ...module,
+    createCareer: (input: Parameters<typeof module.createCareer>[0]) => module.createCareer({ ...input, seed: seeds.career }),
     createCareerActions: (...args: Parameters<typeof module.createCareerActions>) => {
       const actions = module.createCareerActions(...args)
       return {
@@ -149,6 +157,7 @@ vi.mock('../src/screens/Season', async (original) => {
 beforeEach(async () => {
   flags.enabled = true
   catalog.override = undefined
+  Object.assign(seeds, { career: 5, game: 5 })
   flags.runtimeLoads = 0
   flags.realDraft = false
   flags.realSeason = false
@@ -657,7 +666,8 @@ it('persists a starter sale with a vacant slot and preserves the rest of the lin
   const fee = Math.round(player.marketValue * 0.65 / 10_000) * 10_000
   const dialog = await screen.findByRole('dialog', { name: /Squad/ })
   const row = within(dialog).getByRole('rowheader', { name: starter.name }).closest('tr')!
-  const sell = within(row).getByRole('button', { name: 'Sell' })
+  const sell = within(row).getByRole<HTMLButtonElement>('button', { name: 'Sell' })
+  expect(sell.disabled).toBe(false)
   const checkpointKey = '38-0:career-season:v1'
   const staleCheckpoint = localStorage.getItem(checkpointKey)!
   const store = Object.hasOwn(localStorage, 'setItem') ? localStorage : Storage.prototype
@@ -686,6 +696,30 @@ it('persists a starter sale with a vacant slot and preserves the rest of the lin
   expect(starters(loadCareerSeason(null)!)).toEqual(expectedLineup)
   expect(loadCareerSeason(null)?.roster).toHaveLength(21)
   expect(loadCareer(null)).toEqual(updated)
+}, 60_000)
+
+it('does not sell the only goalkeeper of the squad', async () => {
+  flags.realSeason = true
+  seeds.game = 507 // The draft of this seed leaves one goalkeeper, who is also the last starter of the squad.
+  const { loadCareer, loadCareerSeason } = await import('../src/career/persistence')
+  await mount('/carreira')
+  await pickCareerDraftPlayers(22)
+  fireEvent.click(await screen.findByRole('button', { name: 'Finish draft' }))
+  fireEvent.click(await screen.findByRole('button', { name: /Squad & Contracts/ }))
+
+  const career = loadCareer(null)!
+  const saved = loadCareerSeason(null)!
+  const keepers = career.squad.filter((player) => player.pos.includes('GOL'))
+  expect(keepers).toHaveLength(1)
+  expect(career.squad.indexOf(keepers[0])).toBe(Math.max(...saved.lineup!.map((index) => index ?? -1)))
+  const dialog = await screen.findByRole('dialog', { name: /Squad/ })
+  const sellButton = (name: string) => within(within(dialog).getByRole('rowheader', { name }).closest('tr')!)
+    .getByRole<HTMLButtonElement>('button', { name: 'Sell' })
+  for (const player of career.squad) expect(sellButton(player.name).disabled).toBe(player === keepers[0])
+
+  fireEvent.click(sellButton(keepers[0].name))
+  expect(loadCareer(null)).toEqual(career)
+  expect(loadCareerSeason(null)).toEqual(saved)
 }, 60_000)
 
 it('finishes the league in real Season without publishing an ordinary campaign result', async () => {

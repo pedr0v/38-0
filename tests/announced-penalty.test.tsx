@@ -107,6 +107,19 @@ describe('resimulateRest', () => {
     expect(after).toEqual({ events: drawn.goals, incidents: drawn.incidents })
   })
 
+  it.each([['user', 'opp'], ['opp', 'user']] as const)('keeps the order of the results drawn in the same minute (%s called first)', (first, second) => {
+    const [one, other] = [penalty(first, 'scored', 20), penalty(second, 'scored', 20)]
+    const card: MatchIncident = { minute: 21, icon: '🟨', text: 'Booked' }
+    const drawn: SegmentResult = {
+      goals: [...other.goals, ...one.goals],
+      incidents: [one.incidents[0], other.incidents[0], other.incidents[1], card, one.incidents[1]],
+    }
+    const after = resimulateRest(drawn.goals, drawn.incidents, 20, nothing)
+    expect(after.events.map((event) => event.team)).toEqual([second, first])
+    expect(after.incidents).toHaveLength(5)
+    after.incidents.forEach((incident, index) => expect(incident).toBe(drawn.incidents[index]))
+  })
+
   it('does not count again an earlier penalty goal of the team whose penalty was called', () => {
     const drawn = together(penalty('opp', 'scored', 8), penalty('opp', 'scored', 20))
     const after = resimulateRest(drawn.goals, drawn.incidents, 20, nothing)

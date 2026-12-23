@@ -91,19 +91,21 @@ export function simulateSegment(
   return { goals: goals.sort((a, b) => a.minute - b.minute), incidents }
 }
 
-// After an in-game change: keep what already happened and re-roll the future.
+// After an in-game change: keep what already happened and re-roll the future. `kept` is what stays
+// although its minute is still to come; it keeps its place among the moments of the same minute.
 export function mergeResimulation(
   currentEvents: GoalEvent[],
   currentIncidents: MatchIncident[],
   clock: number,
   newSegment: SegmentResult,
+  kept: ReadonlySet<GoalEvent | MatchIncident> = new Set(),
 ): { events: GoalEvent[]; incidents: MatchIncident[] } {
   const isPenalty = (n: MatchIncident) => n.icon === '⚪' || n.icon === '🧤' || (n.icon === '⚽' && !!n.team)
   return {
-    events: [...currentEvents.filter((e) => e.minute <= clock), ...newSegment.goals].sort((a, b) => a.minute - b.minute),
+    events: [...currentEvents.filter((e) => e.minute <= clock || kept.has(e)), ...newSegment.goals].sort((a, b) => a.minute - b.minute),
     // Discipline (cards/injuries) stays; future penalties are re-rolled along with the goals.
     incidents: [
-      ...currentIncidents.filter((n) => n.minute <= clock || !isPenalty(n)),
+      ...currentIncidents.filter((n) => n.minute <= clock || !isPenalty(n) || kept.has(n)),
       ...newSegment.incidents,
     ].sort((a, b) => a.minute - b.minute),
   }
@@ -114,21 +116,21 @@ export function mergeResimulation(
 // settled. `called` tells the calls on screen ahead of the clock, as the 3D pitch shows them.
 function pendingKicks(
   events: GoalEvent[], incidents: MatchIncident[], clock: number, called: (call: MatchIncident) => boolean,
-): SegmentResult & { settledAt: number } {
-  const kicks: SegmentResult & { settledAt: number } = { goals: [], incidents: [], settledAt: clock }
+): { kept: Set<GoalEvent | MatchIncident>; settledAt: number } {
+  const kept = new Set<GoalEvent | MatchIncident>()
+  let settledAt = clock
   for (const call of incidents) {
     if (call.penalty !== 'call' || (call.minute > clock && !called(call))) continue
     const result = incidents.find((n) => (n.penalty === 'scored' || n.penalty === 'missed') &&
       n.team === call.team && n.minute > clock && n.minute >= call.minute && n.minute <= call.minute + 1)
     if (!result) continue
-    if (call.minute > clock) kicks.incidents.push(call)
-    kicks.incidents.push(result)
+    kept.add(call).add(result)
     if (result.penalty === 'scored') {
-      kicks.goals.push(...events.filter((e) => e.penalty && e.team === result.team && e.minute === result.minute))
+      for (const e of events) if (e.penalty && e.team === result.team && e.minute === result.minute) kept.add(e)
     }
-    kicks.settledAt = Math.max(kicks.settledAt, result.minute)
+    settledAt = Math.max(settledAt, result.minute)
   }
-  return kicks
+  return { kept, settledAt }
 }
 
 // Draws the rest of the match again after a change. A penalty already called is still taken, with
@@ -141,10 +143,6 @@ export function resimulateRest(
   simulate: (from: number) => SegmentResult,
   called: (call: MatchIncident) => boolean = () => false,
 ): { events: GoalEvent[]; incidents: MatchIncident[] } {
-  const kicks = pendingKicks(currentEvents, currentIncidents, clock, called)
-  const segment = simulate(kicks.settledAt)
-  return mergeResimulation(currentEvents, currentIncidents, clock, {
-    goals: [...kicks.goals, ...segment.goals],
-    incidents: [...kicks.incidents, ...segment.incidents],
-  })
+  const { kept, settledAt } = pendingKicks(currentEvents, currentIncidents, clock, called)
+  return mergeResimulation(currentEvents, currentIncidents, clock, simulate(settledAt), kept)
 }

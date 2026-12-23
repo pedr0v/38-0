@@ -8,8 +8,8 @@ import type { DraftState } from '../engine/draft'
 import { DRAFT_REROLL_UPSELL_SURFACE, draftFromLabel, draftSectors, draftSlotLabel, noOtherSquadText } from '../draftUi'
 import { ovrTier } from '../ovrTier'
 import { slotSwapHint, type SlotSwap } from '../slotSwap'
-import { L, nationName } from '../i18n'
-import { squadCuriosityText, squadTitleText } from '../squadText'
+import { L } from '../i18n'
+import { squadClubText, squadCuriosityText, squadTitleText } from '../squadText'
 // Side effect: the squad loader registers the resolver that tr() needs for a drawn squad's title and
 // curiosity, which are references into the loader's language chunks (also inside a saved draft). A
 // draft restored after a reload can render this album before anything else has imported the loader:
@@ -173,7 +173,7 @@ export function DraftAlbumPage({ squad, encyclopedia, note, isDisabled, onPick, 
       <div className="album-header">
         <div className="album-title">
           <h2>
-            {nationName(squad.club)}{squad.year !== 2026 ? <> <span className="album-year">{squad.year}</span></> : null}
+            {squadClubText(squad)}{squad.year !== 2026 ? <> <span className="album-year">{squad.year}</span></> : null}
           </h2>
           <span className="title-stamp">★ {squadTitleText(squad)}</span>
         </div>

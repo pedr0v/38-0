@@ -148,7 +148,7 @@ it('falls back to the radio clock when a renderer stops acknowledging a goal', (
     {(progress) => <span>{progress.clock}</span>}
   </MatchBroadcastTicker>)
   for (let tick = 0; tick < 9; tick++) act(() => { vi.advanceTimersByTime(240) })
-  expect(timeout).toHaveBeenCalled()
+  expect(timeout).toHaveBeenCalledExactlyOnceWith(10, 0)
   expect(minute).toHaveBeenCalledWith(10, 0)
   view.unmount()
   vi.useRealTimers()

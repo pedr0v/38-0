@@ -26,5 +26,6 @@ The solo engine owns the score, events and Daily replay. In multiplayer the
 room fixture owns the clock and events. The renderer has no authority over
 either result. The radio feed remains available while the 3D scene animates.
 WebGL failures and presentation timeouts return to radio and emit
-`match_3d_fallback` with the mode and reason. Returning to radio, leaving the
-broadcast or losing WebGL releases the renderer.
+`match_3d_fallback` with the mode and reason. A presentation timeout also says
+which kind of moment was pending and whether the scene had just entered.
+Returning to radio, leaving the broadcast or losing WebGL releases the renderer.

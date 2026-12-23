@@ -2,6 +2,7 @@ import { Suspense, useCallback, useEffect, useId, useRef, useState, type Compone
 import { trackPosthogEvent } from '../analytics'
 import { L } from '../i18n'
 import { rememberMissingWebGL, webglKnownMissing } from '../match3d/missingWebGL'
+import type { PresentationStall } from '../match3d/presentationStall'
 import { viewerLoadCause } from '../match3d/viewerLoadCause'
 import { isNativeApp } from '../native'
 import { retryableLazy, retryFailedImports } from './retryableLazy'
@@ -35,7 +36,7 @@ type FallbackReason = Parameters<ViewerProps['onUnavailable']>[0] | 'viewer-load
 // before a deploy still asks for the old scene file, which the new deploy no longer serves.
 const CHUNK_LOAD_FAILURES: ReadonlySet<FallbackReason> = new Set<FallbackReason>(['viewer-load', 'scene-load'])
 interface ModeProps {
-  children: (onUnavailable: (reason: FallbackReason) => void) => ReactNode
+  children: (onUnavailable: (reason: FallbackReason, stall?: PresentationStall) => void) => ReactNode
   mode: 'career' | 'manager' | 'campaign' | 'practice' | 'daily' | 'multiplayer'
 }
 
@@ -69,28 +70,29 @@ export function MatchPitchMode({ mode, children }: ModeProps) {
     setSavedPitch(show)
     savePitch(show)
   }
-  const [failure, setFailure] = useState<FallbackReason | null>(null)
+  const [failed, setFailed] = useState<{ reason: FallbackReason; stall?: PresentationStall } | null>(null)
+  const failure = failed?.reason ?? null
   const reported = useRef(false)
-  const onUnavailable = useCallback((reason: FallbackReason) => {
+  const onUnavailable = useCallback((reason: FallbackReason, stall?: PresentationStall) => {
     if (reason === 'webgl-unavailable') rememberMissingWebGL()
-    setFailure(previous => previous ?? reason)
+    setFailed(previous => previous ?? { reason, stall })
   }, [])
   // On the web, a tab from before a deploy fails on every match until the page reloads. After a
   // dropped connection the next match may load it, and a reload helps too. In the app the file is
   // local and a reload changes nothing.
   const reloadHelps = failure !== null && CHUNK_LOAD_FAILURES.has(failure) && !isNativeApp()
   useEffect(() => {
-    if (!failure || reported.current) return
+    if (!failed || reported.current) return
     reported.current = true
     if (!reloadHelps) {
-      trackPosthogEvent('match_3d_fallback', { mode, reason: failure })
+      trackPosthogEvent('match_3d_fallback', { mode, reason: failed.reason, ...failed.stall })
       return
     }
     // The match is already on radio; the check only delays the event.
     void viewerLoadCause().then((loadCause) => {
-      trackPosthogEvent('match_3d_fallback', { mode, reason: failure, load_cause: loadCause })
+      trackPosthogEvent('match_3d_fallback', { mode, reason: failed.reason, load_cause: loadCause })
     })
-  }, [failure, mode, reloadHelps])
+  }, [failed, mode, reloadHelps])
 
   // Never reloads by itself: the player is in the middle of a match (see retryableLazy).
   const fallbackText = <p role="status">{reloadHelps

@@ -14,6 +14,7 @@ import { LazyMatchPitchViewer, MatchPitchMode, type PresentationFallbackReason }
 import type { MatchPitchStatus } from '../components/MatchPitchViewer'
 import type { Sim3DFoul, Sim3DPenalty } from '../match3d/sim3d'
 import type { PeriodEndRequest } from '../match3d/period'
+import { presentationStall, type PresentationStall } from '../match3d/presentationStall'
 import { match3dEnabled } from '../match3d/flag'
 import { soloMatchKits } from '../match3d/kits'
 import type { ClubIdentity } from '../clubIdentity'
@@ -559,12 +560,10 @@ export function Season({
     return () => { active = false }
   }, [kitAccount, matchKey])
   const [pitchTimedOut, setPitchTimedOut] = useState<string | null>(null)
-  const fallBackAfterPitch = useCallback((reason: PresentationFallbackReason) => {
+  const fallBackAfterPitch = useCallback((reason: PresentationFallbackReason, stall?: PresentationStall) => {
     setPitchTimedOut(matchKey)
-    trackPosthogEvent('match_3d_fallback', { mode: pitchMode, reason })
+    trackPosthogEvent('match_3d_fallback', { mode: pitchMode, reason, ...stall })
   }, [matchKey, pitchMode])
-  // The broadcast waited 30 s for the scene to act out a moment.
-  const fallBackAfterPitchTimeout = useCallback(() => fallBackAfterPitch('presentation-stall'), [fallBackAfterPitch])
   const [pitchStatus, setPitchStatus] = useState<MatchPitchStatus | null>(null)
   const [pitchClock, setPitchClock] = useState<{ matchKey: string; minute: number; label: string } | null>(null)
   const [segmentPick, setSegmentPick] = useState<{ match: string; key: MatchSegment } | null>(null)
@@ -599,6 +598,14 @@ export function Season({
   const [matchPanelPick, setMatchPanelPick] = useState<{ match: string; key: SeasonCompetitionKey } | null>(null)
   const fanBroadcastProgressRef = useRef<MatchBroadcastProgress>({ clock: 0, kicksShown: 0, complete: false })
   const managerBroadcastProgressRef = useRef<MatchBroadcastProgress>({ clock: 0, kicksShown: 0, complete: false })
+  // The minute of the broadcast when the scene on view entered. A replay keeps its scene.
+  const pitchEntryMinute = useRef<number | null>(null)
+  const watchingFanMatch = live !== null
+  const handlePitchStatus = useCallback((status: MatchPitchStatus | null) => {
+    setPitchStatus(status)
+    const progress = watchingFanMatch ? fanBroadcastProgressRef : managerBroadcastProgressRef
+    pitchEntryMinute.current = status ? pitchEntryMinute.current ?? progress.current.clock : null
+  }, [watchingFanMatch])
   const [subSlotOpen, setSubSlotOpen] = useState<number | null>(null)
   useNativeBackHandler(subSlotOpen !== null, () => setSubSlotOpen(null))
   const [paperOpen, setPaperOpen] = useState(true)
@@ -1224,6 +1231,17 @@ export function Season({
 
   const broadcastEvents = live?.match.events ?? liveMatch?.events
   const broadcastIncidents = live?.match.incidents ?? liveMatch?.incidents
+  // The broadcast waited 30 s for the scene to act out a moment.
+  const fallBackAfterStall = (minute: number, index: number) => {
+    const incidents = broadcastIncidents?.filter((incident) => incident.minute === minute) ?? []
+    const moments = [
+      ...incidents.filter(isPenaltyCallIncident).map(() => 'penalty-call' as const),
+      ...(broadcastEvents?.filter((event) => event.minute === minute) ?? []).map(() => 'goal' as const),
+      ...incidents.filter(isPenaltyMissIncident).map(() => 'penalty-missed' as const),
+      ...incidents.filter(isCardFoulIncident).map(() => 'foul' as const),
+    ]
+    fallBackAfterPitch('presentation-stall', presentationStall(moments[index] ?? 'period-end', minute, pitchEntryMinute.current ?? 0))
+  }
   const presentationCountAtMinute = (minute: number) => {
     if (!pitchOnScreen || pitchStatus?.matchKey !== matchKey) return 0
     const callsCount = broadcastIncidents?.filter((incident) => incident.minute === minute && isPenaltyCallIncident(incident)).length ?? 0
@@ -2629,7 +2647,7 @@ export function Season({
         <LazyMatchPitchViewer
           matchKey={matchKey}
           onUnavailable={onUnavailable}
-          onStatusChange={setPitchStatus}
+          onStatusChange={handlePitchStatus}
           nextGoal={upcomingGoal ? { event: upcomingGoal, index: upcomingGoalIndex, ready: presentation !== null } : null}
           nextFoul={nextFoul}
           nextPenalty={nextPenalty}
@@ -2857,7 +2875,7 @@ export function Season({
         if (minute === 90 || minute === matchEnd) return 900
         return incidentAtMinute(live.match.events, live.match.incidents, minute)?.holdMs ?? 0
       }}
-      onPresentationTimeout={fallBackAfterPitchTimeout}
+      onPresentationTimeout={fallBackAfterStall}
       presentationCountAtMinute={presentationCountAtMinute}
       onPresentation={announcePresentedGoal}
       onMinute={(minute, presented) => {
@@ -3021,7 +3039,7 @@ export function Season({
       speed={speed}
       matchEnd={90}
       holdMsAtMinute={(minute) => incidentAtMinute(liveMatch.events, liveMatch.incidents, minute)?.holdMs ?? 0}
-      onPresentationTimeout={fallBackAfterPitchTimeout}
+      onPresentationTimeout={fallBackAfterStall}
       presentationCountAtMinute={presentationCountAtMinute}
       onPresentation={announcePresentedGoal}
       onMinute={(minute, presented) => {

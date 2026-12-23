@@ -207,7 +207,8 @@ interface MatchBroadcastTickerProps {
   finishWithoutShootout?: boolean
   holdMsAtMinute: (minute: number) => number
   presentationCountAtMinute?: (minute: number) => number
-  onPresentationTimeout?: () => void
+  // The moment of the minute that was still to be shown.
+  onPresentationTimeout?: (minute: number, index: number) => void
   presentationTimeoutMs?: number
   onPresentation?: (minute: number, index: number) => void
   onMinute?: (minute: number, presented: number) => void
@@ -229,7 +230,8 @@ interface InternalMatchBroadcastProgress {
   kicksShown: number
   ended: boolean
   presentation: { minute: number; shown: number; held: boolean; waitedMs: number } | null
-  presentationFailed: boolean
+  // The moment the scene never acted out: from there the match goes on without it.
+  failedPresentation: { minute: number; index: number } | null
   presentedAtClock: number
 }
 
@@ -259,7 +261,7 @@ export function MatchBroadcastTicker({
     kicksShown: initialKicksShown,
     ended: false,
     presentation: null,
-    presentationFailed: false,
+    failedPresentation: null,
     presentedAtClock: 0,
   }))
   const processedClockRef = useRef(initialClock)
@@ -273,7 +275,7 @@ export function MatchBroadcastTicker({
   const restart = useEffectEvent(() => {
     setProgress({
       clock: initialClock, hold: 0, kicksShown: initialKicksShown, ended: false,
-      presentation: null, presentationFailed: false, presentedAtClock: 0,
+      presentation: null, failedPresentation: null, presentedAtClock: 0,
     })
     processedClockRef.current = initialClock
     processedKicksRef.current = initialKicksShown
@@ -299,12 +301,12 @@ export function MatchBroadcastTicker({
           return { ...current, ended: true }
         }
         const clock = current.clock + 1
-        const count = current.presentationFailed ? 0 : presentationCountAtMinute?.(clock) ?? 0
+        const count = current.failedPresentation ? 0 : presentationCountAtMinute?.(clock) ?? 0
         const shown = current.presentation?.shown ?? 0
         if (shown < count) {
           if (!current.presentation) return { ...current, presentation: { minute: clock, shown: 0, held: false, waitedMs: 0 } }
           const waitedMs = current.presentation.waitedMs + tickMs
-          if (waitedMs >= presentationTimeoutMs) return { ...current, presentationFailed: true }
+          if (waitedMs >= presentationTimeoutMs) return { ...current, failedPresentation: { minute: clock, index: shown } }
           return { ...current, presentation: { ...current.presentation, waitedMs } }
         }
         const holdMs = holdMsAtMinute(clock)
@@ -369,9 +371,10 @@ export function MatchBroadcastTicker({
     onFinish?.()
   }, [progress.ended, shootout, finishWithoutShootout, onFinish])
 
+  const reportTimeout = useEffectEvent((minute: number, index: number) => { onPresentationTimeout?.(minute, index) })
   useEffect(() => {
-    if (progress.presentationFailed) onPresentationTimeout?.()
-  }, [progress.presentationFailed, onPresentationTimeout])
+    if (progress.failedPresentation) reportTimeout(progress.failedPresentation.minute, progress.failedPresentation.index)
+  }, [progress.failedPresentation])
 
   const presentation = progress.presentation
   return children(publicProgress, presentation && {

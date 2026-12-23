@@ -5,7 +5,7 @@
 import { getSupabase } from './lib/supabase'
 import { currentDailyHomeDayKey, loadDailyHomeSnapshot } from './dailyHome'
 import {
-  loadRecords, readCareer, mergeRecords, mergeCareer, writeTrophyRoom, emptyCareer,
+  readRecords, readCareer, mergeRecords, mergeCareer, writeTrophyRoom, emptyCareer,
   claimAnonymousTrophyRoom, parseRecount, withoutRecount,
   type RecordEntry, type CareerStats,
 } from './records'
@@ -118,7 +118,7 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
   claimAnonymousTrophyRoom(userId)
   claimAnonymousDailyProgress(userId)
   const cloud = pulled.row
-  const records = mergeRecords(loadRecords(userId), cloud?.records ?? [])
+  const records = mergeRecords(readRecords(userId), cloud?.records ?? [])
   const cloudCareer: CareerStats = { ...(cloud?.career ?? emptyCareer()), recount: parseRecount(cloud?.career_recount) }
   const career = mergeCareer(readCareer(userId), cloudCareer)
   const daily_streak = mergeStreak(loadDailyStreak(userId), cloud?.daily_streak ?? EMPTY_STREAK)
@@ -143,7 +143,7 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
 // Push the current local state up (after a campaign finishes or a daily play/streak ticks while signed in).
 export async function pushTrophyRoom(userId: string): Promise<void> {
   const row = {
-    records: loadRecords(userId),
+    records: readRecords(userId),
     career: withoutRecount(readCareer(userId)),
     daily_streak: loadDailyStreak(userId),
     daily_played: loadDailyPlayed(userId),

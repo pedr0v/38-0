@@ -368,6 +368,8 @@ describe('a match in the app shell: chairman mode', () => {
     expect(table.hidden).toBe(false)
     expect(table.querySelector('.table-box h3')?.textContent).toBe('Classificação')
     expect(table.querySelectorAll('table.standings tbody tr')).toHaveLength(MODE_CONFIG.roundRobin.teams)
+    // The class that lets a long nation name wrap on a narrow phone (standings-long-names.test.tsx).
+    expect(table.querySelectorAll('table.standings td.standings-team')).toHaveLength(MODE_CONFIG.roundRobin.teams)
     const myRow = () => [...table.querySelector('.table-box')!.querySelectorAll('table.standings tr.me td')].map((cell) => cell.textContent)
     // The result is already in the season (chairman mode commits it at the kick-off)…
     const played = view.season().table[view.season().userIndex]

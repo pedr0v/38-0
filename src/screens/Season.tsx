@@ -2230,7 +2230,7 @@ export function Season({
     className: `${row.team === season.userIndex ? 'me' : ''} ${mark(row, index) ? 'g8' : ''}`,
     cells: [
       { content: index + 1 },
-      { content: teamDisplayName(season.teams[row.team]), className: 'name' },
+      { content: teamDisplayName(season.teams[row.team]), className: 'name standings-team' },
       { content: row.pts },
       { content: row.w },
       { content: row.d },

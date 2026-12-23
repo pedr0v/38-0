@@ -32,21 +32,25 @@ import { createDailyChallengeTrace } from '../src/dailyLeaderboard'
 import { getPool, loadPool } from '../src/data/squads'
 import type { Squad } from '../src/data/types'
 import { draftFromLabel } from '../src/draftUi'
+import { challengeDayIndex, challengeNumber, dailyChallengeFor } from '../src/engine/daily'
 import { isDraftDone, type DraftState } from '../src/engine/draft'
 import { ENGINE_VERSION } from '../src/engine/engineVersion'
 import { FORMATIONS } from '../src/engine/formations'
 import { freeDraftCandidates, placeFreeDraftPlayer, startFreeDraft } from '../src/engine/freeDraft'
+import type { SeasonState } from '../src/engine/season'
+import { competitionName } from '../src/engine/sim'
+import { startDraftFlow } from '../src/gameFlow'
 import { setLang } from '../src/i18n'
 import { PATRON_FREE_DRAFT_SURFACE, isPatronCallSurface } from '../src/patronOffer'
-import { clearDraftSnapshot, loadDraftSnapshot, loadGame, saveDraftSnapshot, saveGame, saveSummary, type SaveData } from '../src/persistence'
+import { clearDraftSnapshot, clearSave, loadDraftSnapshot, loadGame, saveDraftSnapshot, saveGame, saveSummary, type SaveData } from '../src/persistence'
 import { practiceCompetitions } from '../src/practiceCompetitions'
 import {
   countsForRecords, freeDraftName, freeDraftPitch, practiceConfig, practiceEventFlag, practiceRunNotice, practiceStartAllowed,
 } from '../src/practiceRun'
-import { confirmPracticeStart, progressReplacedByPractice } from '../src/practiceStart'
+import { confirmGameStart, progressReplacedByPractice } from '../src/startConfirm'
 import { FREE_DRAFT_PAGE, FreeDraft } from '../src/screens/FreeDraft'
 import { Home, type GameConfig } from '../src/screens/Home'
-import { runSeason, POOLS } from './harness'
+import { runSeason, startSeason, POOLS } from './harness'
 
 const noop = () => {}
 
@@ -563,7 +567,7 @@ describe('the picker of the XI', () => {
   })
 })
 
-// A practice run is kept in the save and in the draft slot of any campaign (src/practiceStart.ts).
+// A practice run is kept in the save and in the draft slot of any campaign (src/startConfirm.ts).
 describe('the question before a practice run takes the place of a campaign', () => {
   const counting = (teamName: string): GameConfig => {
     const config: GameConfig = { ...practiceConfig({ ...TICKET, teamName }), seed: 42, engineVersion: ENGINE_VERSION }
@@ -603,9 +607,9 @@ describe('the question before a practice run takes the place of a campaign', () 
     const asked = vi.fn(async () => false)
     const release = setConfirmHost(asked)
     try {
-      expect(confirmPracticeStart('u-patron')).toBe(true)
+      expect(confirmGameStart(practice(), 'u-patron')).toBe(true)
       keepSave(practice())
-      expect(confirmPracticeStart('u-patron')).toBe(true)
+      expect(confirmGameStart(practice(), 'u-patron')).toBe(true)
       expect(asked).not.toHaveBeenCalled()
     } finally {
       release()
@@ -618,7 +622,7 @@ describe('the question before a practice run takes the place of a campaign', () 
     for (const yes of [false, true]) {
       const release = setConfirmHost(async (request) => { asked.push(request); return yes })
       try {
-        const answer = confirmPracticeStart('u-patron')
+        const answer = confirmGameStart(practice(), 'u-patron')
         expect(answer).toBeInstanceOf(Promise)
         expect(await answer).toBe(yes)
       } finally {
@@ -636,5 +640,153 @@ describe('the question before a practice run takes the place of a campaign', () 
     })
     // Asking changes nothing in the slots.
     expect(loadGame('u-patron')?.config.teamName).toBe('Real FC')
+  })
+
+  /** The season of a Daily in the given phase, saved with what lets it go on as that Daily. */
+  function keepDailySave(teamName: string, phase: SeasonState['phase'], changes: Partial<GameConfig> = {}) {
+    const mode = phase === 'playoffs' ? 'facup' : 'roundRobin'
+    const config: GameConfig = {
+      ...counting(teamName), league: 'english', mode, daily: challengeNumber(challengeDayIndex(Date.now())), dailyAttempt: 1, ...changes,
+    }
+    const { s } = startSeason(mode, 'english', mode === 'facup' ? POOLS.englishCup() : POOLS.english(), 5, 0)!
+    if (phase === 'playoffs') expect(s.phase).toBe('playoffs')
+    expect(saveGame({
+      config, season: { ...s, phase }, picks: [], userXI: s.xiByTeam[s.userIndex], userTeam: s.teams[s.userIndex], savedAt: '20/11 10:00', rngState: 1,
+      dailyTrace: createDailyChallengeTrace({ formationId: config.formationId, style: config.style, attempt: 1, encyclopedia: false }),
+    }, 'u-patron')).toBe(true)
+    expect(loadGame('u-patron')).toMatchObject({ config: { teamName, daily: config.daily }, season: { phase } })
+  }
+
+  /** The draft of today's Daily, saved as its start saves it. */
+  async function keepDailyDraft(teamName: string, replay: Pick<GameConfig, 'dailyReplay'> = {}): Promise<GameConfig> {
+    const today = dailyChallengeFor('br', challengeDayIndex(Date.now()))
+    const config: GameConfig = {
+      league: today.league, mode: today.mode, formationId: today.formationId, style: today.style, teamName, encyclopedia: false,
+      manager: false, stars: today.stars, seed: today.seed, daily: challengeNumber(today.dayIndex), dailyAttempt: 1, ...replay,
+    }
+    const trace = createDailyChallengeTrace({ formationId: config.formationId, style: config.style, attempt: 1, encyclopedia: false })
+    await startDraftFlow(config, true, trace, 'u-patron')
+    expect(loadDraftSnapshot('u-patron')?.config).toMatchObject({ teamName, daily: config.daily })
+    return config
+  }
+
+  it('says in the three languages that the attempt of a ranked Daily is already used', async () => {
+    const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const daily = await keepDailyDraft('Desafio FC')
+    const said = (next: GameConfig, lang: 'pt' | 'en' | 'es') => {
+      setLang(lang)
+      expect(confirmGameStart(next, 'u-patron')).toBe(false)
+      return asked.mock.lastCall![0]
+    }
+    try {
+      for (const [lang, used] of [['pt', 'já foi usada'], ['en', 'is already used'], ['es', 'ya se usó']] as const) {
+        const over = said(counting('Outro FC'), lang)
+        expect(over).toContain(`Desafio FC · ${competitionName(daily.league, daily.mode)}`)
+        expect(over).toContain(used)
+        expect(said(practice(), lang)).toContain(used)
+        // A campaign in the save hides nothing of the Daily behind it.
+        keepSave(counting('Real FC'))
+        expect(said(practice(), lang)).toMatch(new RegExp(`Real FC.*${used}`))
+        clearSave('u-patron')
+      }
+    } finally {
+      asked.mockRestore()
+      setLang('pt')
+    }
+  })
+
+  it('says what happens to the season of a ranked Daily, alone or with the draft of another one', async () => {
+    const asked = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const said = (next: GameConfig, lang: 'pt' | 'en' | 'es') => {
+      setLang(lang)
+      expect(confirmGameStart(next, 'u-patron')).toBe(false)
+      return asked.mock.lastCall![0]
+    }
+    const texts = {
+      pt: {
+        season: 'A temporada de Liga FC · Premier League é apagada quando você terminar o novo draft e não dá para retomar.',
+        one: 'A tentativa do Desafio já foi usada e não volta.', both: 'As tentativas dos dois Desafios já foram usadas e não voltam.',
+        practice: 'É um Desafio do Dia em andamento, e a tentativa dele já foi usada.', draft: 'O draft de Desafio FC', also: 'O draft do seu Desafio do Dia também se perde',
+      },
+      en: {
+        season: 'The season of Liga FC · Premier League is erased when you finish the new draft and cannot be resumed.',
+        one: 'The Challenge attempt is already used and does not come back.', both: 'The attempts of both Challenges are already used and do not come back.',
+        practice: 'It is a Daily Challenge in progress, and its attempt is already used.', draft: 'The draft of Desafio FC', also: 'The draft of your Daily Challenge is lost with it',
+      },
+      es: {
+        season: 'La temporada de Liga FC · Premier League se borra cuando termines el nuevo draft y no se puede retomar.',
+        one: 'El intento del Desafío ya se usó y no se recupera.', both: 'Los intentos de los dos Desafíos ya se usaron y no se recuperan.',
+        practice: 'Es un Desafío del Día en curso, y su intento ya se usó.', draft: 'El draft de Desafio FC', also: 'El draft de tu Desafío del Día también se pierde',
+      },
+    }
+    try {
+      keepDailySave('Liga FC', 'league')
+      for (const lang of ['pt', 'en', 'es'] as const) {
+        const text = said(counting('Outro FC'), lang)
+        expect(text).toContain(`${texts[lang].season} ${texts[lang].one}`)
+        expect(text).not.toContain(texts[lang].draft)
+        const before = said(practice(), lang)
+        expect(before).toContain(texts[lang].practice)
+        expect(before).not.toContain(texts[lang].also)
+      }
+      await keepDailyDraft('Desafio FC')
+      for (const lang of ['pt', 'en', 'es'] as const) {
+        const text = said(counting('Outro FC'), lang)
+        expect(text).toContain(texts[lang].draft)
+        expect(text).toContain(`${texts[lang].season} ${texts[lang].both}`)
+        expect(said(practice(), lang)).toMatch(new RegExp(`${texts[lang].practice}.*${texts[lang].also}`))
+      }
+    } finally {
+      asked.mockRestore()
+      setLang('pt')
+    }
+  })
+
+  it('asks before an ordinary game for the season of a ranked Daily only while it is played, and never before a Career game', () => {
+    const asked = vi.fn(async () => false)
+    const release = setConfirmHost(asked)
+    const next = counting('Outro FC')
+    try {
+      for (const phase of ['champion', 'eliminated', 'failed'] as const) {
+        keepDailySave('Fim FC', phase)
+        expect(confirmGameStart(next, 'u-patron')).toBe(true)
+      }
+      keepDailySave('Arquivo FC', 'league', { dailyReplay: 'archive' })
+      expect(confirmGameStart(next, 'u-patron')).toBe(true)
+      for (const phase of ['league', 'playoffs'] as const) {
+        keepDailySave('Liga FC', phase)
+        expect(confirmGameStart({ ...next, careerId: 'career-1' }, 'u-patron')).toBe(true)
+        expect(confirmGameStart(next, 'u-other')).toBe(true)
+        expect(asked).not.toHaveBeenCalled()
+        expect(confirmGameStart(next, 'u-patron')).toBeInstanceOf(Promise)
+        expect(asked).toHaveBeenCalledTimes(1)
+        asked.mockClear()
+      }
+    } finally {
+      release()
+    }
+  })
+
+  it('asks before an ordinary game only for the draft of a ranked Daily, and never before a Career game', async () => {
+    const asked = vi.fn(async () => false)
+    const release = setConfirmHost(asked)
+    const next = counting('Outro FC')
+    try {
+      keepSave(counting('Real FC'))
+      for (const kept of [counting('Sorteio FC'), practice()]) {
+        keepDraft(kept)
+        expect(confirmGameStart(next, 'u-patron')).toBe(true)
+      }
+      await keepDailyDraft('Arquivo FC', { dailyReplay: 'archive' })
+      expect(confirmGameStart(next, 'u-patron')).toBe(true)
+      await keepDailyDraft('Desafio FC')
+      expect(confirmGameStart({ ...next, careerId: 'career-1' }, 'u-patron')).toBe(true)
+      expect(confirmGameStart(next, 'u-other')).toBe(true)
+      expect(asked).not.toHaveBeenCalled()
+      expect(confirmGameStart(next, 'u-patron')).toBeInstanceOf(Promise)
+      expect(asked).toHaveBeenCalledTimes(1)
+    } finally {
+      release()
+    }
   })
 })

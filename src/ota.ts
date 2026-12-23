@@ -13,9 +13,9 @@
 // nativePlatform() honours VITE_NATIVE_SCREENSHOT_PLATFORM and reports 'ios'/'android' in the web
 // screenshot build, which would try to drive the updater in a browser.
 
-import { isNativeApp } from './native'
+import { isNativeApp, nativePlatform } from './native'
 import { nativeStoreBusy } from './nativeBilling'
-import type { BundleInfo, DownloadEvent, DownloadOptions, LatestVersion } from '@capgo/capacitor-updater'
+import type { BundleInfo, DownloadEvent, DownloadOptions, LatestVersion, TriggerUpdateCheckResult } from '@capgo/capacitor-updater'
 
 type UpdaterPlugin = {
   notifyAppReady(): Promise<unknown>
@@ -24,8 +24,11 @@ type UpdaterPlugin = {
   getLatest(): Promise<LatestVersion>
   current(): Promise<{ bundle?: { id?: string } }>
   download(options: DownloadOptions): Promise<BundleInfo>
+  triggerUpdateCheck(): Promise<TriggerUpdateCheckResult>
   addListener(event: 'updateAvailable', fn: (state: { bundle: { id: string; version: string } }) => void): Promise<unknown>
   addListener(event: 'download', fn: (state: DownloadEvent) => void): Promise<unknown>
+  addListener(event: 'downloadFailed', fn: (state: { version: string }) => void): Promise<unknown>
+  addListener(event: 'noNeedUpdate', fn: () => void): Promise<unknown>
 }
 
 // "Something is happening that an app reload would ruin." Every entry blocks application.
@@ -61,11 +64,21 @@ function setPendingUpdate(id: string | null): void {
 
 type ActiveDownload = { version: string; bundleId: Promise<string | null>; onProgress: (() => void) | null }
 
+// A download the plugin runs by itself, known here only through its events.
+type BackgroundDownload = ActiveDownload & {
+  // Asked for through triggerUpdateCheck(): the plugin decides the version, so any version answers it.
+  requested: boolean
+  transferring: boolean
+  ended: boolean
+  end: (id: string | null) => void
+}
+
 let runningUpdate: Promise<boolean> | null = null
 // Outlives the attempt that started it: the plugin cannot abort a download, so one that went quiet
 // may still finish, and the next attempt waits for it instead of starting a second one.
 let activeDownload: ActiveDownload | null = null
-let progressListenerAdded = false
+let backgroundDownload: BackgroundDownload | null = null
+let listening = false
 
 let realScreenSeen = false
 let watchdogTimer: ReturnType<typeof setTimeout> | null = null
@@ -173,14 +186,82 @@ async function checkForUpdate(plugin: UpdaterPlugin): Promise<LatestVersion | nu
   }
 }
 
-function startDownload(plugin: UpdaterPlugin, latest: LatestVersion & { url: string }): ActiveDownload {
-  if (!progressListenerAdded) {
-    progressListenerAdded = true
-    plugin.addListener('download', (state) => {
-      if (activeDownload && state?.bundle?.version === activeDownload.version) activeDownload.onProgress?.()
-    }).catch(() => { progressListenerAdded = false })
+function trackBackgroundDownload(version: string, requested: boolean): BackgroundDownload {
+  let resolve!: (id: string | null) => void
+  const bundleId = new Promise<string | null>((done) => { resolve = done })
+  const download: BackgroundDownload = {
+    version,
+    bundleId,
+    onProgress: null,
+    requested,
+    transferring: false,
+    ended: false,
+    end: (id) => {
+      download.ended = true
+      if (backgroundDownload === download) backgroundDownload = null
+      resolve(id)
+    },
   }
+  backgroundDownload = download
+  return download
+}
 
+function backgroundDownloadOf(version: string | undefined): BackgroundDownload | null {
+  return backgroundDownload && (backgroundDownload.requested || backgroundDownload.version === version)
+    ? backgroundDownload
+    : null
+}
+
+function listenToUpdater(plugin: UpdaterPlugin): void {
+  if (listening) return
+  listening = true
+  Promise.all([
+    plugin.addListener('updateAvailable', (state) => {
+      // Wait for the player to accept the notice, including when already on Home.
+      const id = state?.bundle?.id ?? null
+      setPendingUpdate(id)
+      backgroundDownloadOf(state?.bundle?.version)?.end(id)
+    }),
+    plugin.addListener('download', (state) => {
+      const version = state?.bundle?.version
+      if (!version) return
+      if (activeDownload?.version === version) {
+        activeDownload.onProgress?.()
+        return
+      }
+      let download = backgroundDownloadOf(version)
+      // The 100% event can arrive after 'updateAvailable', when nothing is in progress any more.
+      if (!download && state.percent < 100 && !backgroundDownload?.onProgress) {
+        download = trackBackgroundDownload(version, false)
+      }
+      if (!download) return
+      download.transferring = true
+      download.onProgress?.()
+    }),
+    plugin.addListener('downloadFailed', (state) => {
+      backgroundDownloadOf(state?.version)?.end(null)
+    }),
+    plugin.addListener('noNeedUpdate', () => {
+      if (backgroundDownload?.requested) backgroundDownload.end(null)
+    }),
+  ]).catch(() => { listening = false })
+}
+
+/**
+ * On iOS the plugin guards its own background download against a second one, but not download():
+ * leaving and reopening the app during download() starts the same transfer again. So the player's
+ * request goes through that guarded path, which also joins a download already running.
+ */
+function requestBackgroundDownload(plugin: UpdaterPlugin, version: string): BackgroundDownload {
+  const download = trackBackgroundDownload(version, true)
+  plugin.triggerUpdateCheck().then(
+    ({ status }) => { if (status !== 'queued' && status !== 'already_running') download.end(null) },
+    () => download.end(null),
+  )
+  return download
+}
+
+function startDownload(plugin: UpdaterPlugin, latest: LatestVersion & { url: string }): ActiveDownload {
   const finish = (id: string | null): string | null => {
     if (activeDownload === download) {
       activeDownload = null
@@ -227,7 +308,8 @@ function waitWhileProgressing(download: ActiveDownload): Promise<string | null> 
  *
  * Used by the update notice and after the server identifies this JavaScript bundle as stale. A bundle
  * already downloaded by autoUpdate:'onlyDownload' wins; otherwise this performs one explicit
- * update check and download. No-update, native-incompatible, blocked, and transport outcomes all
+ * update check and joins the plugin's download of that version or starts one. No-update,
+ * native-incompatible, blocked, and transport outcomes all
  * return false so the caller can keep the Daily hard-blocked without destroying current work.
  *
  * A check without an answer and a download without progress also return false. That download, if it
@@ -256,23 +338,37 @@ async function applyLatestUpdate(): Promise<boolean> {
   }
 
   return withUpdater(async (plugin) => {
-    let download = activeDownload
-    if (!download) {
-      const latest = await checkForUpdate(plugin)
-      if (
-        !latest || latest.breaking === true || latest.kind === 'up_to_date' || latest.kind === 'blocked' ||
-        !!latest.error || !latest.url || !latest.version
-      ) return false
-      download = startDownload(plugin, { ...latest, url: latest.url })
-    }
-
-    const id = await waitWhileProgressing(download)
+    listenToUpdater(plugin)
+    const id = activeDownload ? await waitWhileProgressing(activeDownload) : await downloadLatest(plugin)
     // The player may have entered a match or started a purchase during the download.
     if (!id || otaApplyBlockedBy()) return false
     await plugin.set({ id })
     if (pendingBundleId === id) setPendingUpdate(null)
     return true
   }, false)
+}
+
+async function downloadLatest(plugin: UpdaterPlugin): Promise<string | null> {
+  const latest = await checkForUpdate(plugin)
+  // A background download may have finished during the check.
+  if (pendingBundleId) return pendingBundleId
+  if (
+    !latest || latest.breaking === true || latest.kind === 'up_to_date' || latest.kind === 'blocked' ||
+    !!latest.error || !latest.url || !latest.version
+  ) return null
+
+  const background = backgroundDownloadOf(latest.version) ??
+    (nativePlatform() === 'ios' ? requestBackgroundDownload(plugin, latest.version) : null)
+  if (background) {
+    const id = await waitWhileProgressing(background)
+    if (id) return id
+    // Silent for too long: the next attempt asks the plugin again instead of trusting old events.
+    if (backgroundDownload === background) backgroundDownload = null
+    // The plugin ended without a transfer when it cannot run the check, or refuses a version that
+    // failed before. download() still can, and nothing else is downloading now.
+    if (!background.ended || background.transferring) return null
+  }
+  return waitWhileProgressing(startDownload(plugin, { ...latest, url: latest.url }))
 }
 
 export function initializeOta(): void {
@@ -286,10 +382,7 @@ export function initializeOta(): void {
     if (!realScreenSeen) void otaRevertToLastSuccessful()
   }, REAL_SCREEN_WATCHDOG_MS)
 
-  void withUpdater((plugin) => plugin.addListener('updateAvailable', (state) => {
-    // Wait for the player to accept the notice, including when already on Home.
-    setPendingUpdate(state?.bundle?.id ?? null)
-  }), null)
+  void withUpdater(listenToUpdater, undefined)
 }
 
 /** Test seam: module state would otherwise leak between cases. */
@@ -298,7 +391,8 @@ export function resetOtaForTests(): void {
   pendingBundleId = null
   runningUpdate = null
   activeDownload = null
-  progressListenerAdded = false
+  backgroundDownload = null
+  listening = false
   realScreenSeen = false
   if (watchdogTimer) clearTimeout(watchdogTimer)
   watchdogTimer = null

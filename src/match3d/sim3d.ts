@@ -174,6 +174,7 @@ export interface Sim3DState {
   freeKickGoalSeedKey: string | null
   penaltyFoulTriggeredForKey: string | null
   penaltyStagedSide: 'left' | 'right' | null
+  penaltyTakerName: string // the taker of the event, from the staged kick until the shot ends
   queuedFoul: QueuedFoul | null
   completedFoulKey: string | null
   activeFoul: ActiveSim3DFoul | null
@@ -183,6 +184,7 @@ export interface Sim3DState {
   offsideLineX: number
   rngState: number
   home: boolean
+  userPlayerNames?: readonly (string | undefined)[] // by formation slot
   leftFormation: string
   rightFormation: string
   leftStyleBias: number
@@ -408,6 +410,7 @@ export function createSim3DState(
     freeKickGoalSeedKey: null,
     penaltyFoulTriggeredForKey: null,
     penaltyStagedSide: null,
+    penaltyTakerName: '',
     queuedFoul: null,
     completedFoulKey: null,
     activeFoul: null,
@@ -425,7 +428,13 @@ export function createSim3DState(
 }
 
 /** Reposition through normal movement; changing tactics must preserve the current play. */
-export function updateSim3DTactics(state: Sim3DState, formationId = '4-3-3', style: PlayStyle = 'balanced'): void {
+export function updateSim3DTactics(
+  state: Sim3DState,
+  formationId = '4-3-3',
+  style: PlayStyle = 'balanced',
+  userPlayerNames?: Sim3DState['userPlayerNames'],
+): void {
+  state.userPlayerNames = userPlayerNames
   const side = state.home ? 'left' : 'right'
   const bias = style === 'offensive' ? 7 : style === 'defensive' ? -7 : 0
   state.leftFormation = state.home ? formationId : '4-4-2'
@@ -1136,12 +1145,20 @@ function isInsideAnyPenaltyBox(x: number, z: number): boolean {
   return Math.abs(x) > PITCH_LENGTH_M / 2 - 16.5 && Math.abs(z) < 20.16
 }
 
+// Undefined when the line-up does not name the taker as an outfield player.
+function namedPenaltyTakerIndex(state: Sim3DState, side: 'left' | 'right', takerName: string): number | undefined {
+  if (!takerName || side !== (state.home ? 'left' : 'right')) return undefined
+  const slot = state.userPlayerNames?.indexOf(takerName, 1) ?? -1
+  return slot > 0 && slot < 11 ? teamRange(side)[0] + slot : undefined
+}
+
 // A penalty is a dead-ball restart.
-function stagePenalty(state: Sim3DState, side: 'left' | 'right', holdTimer = 0.55, takerIdxOverride?: number): void {
+function stagePenalty(state: Sim3DState, side: 'left' | 'right', holdTimer: number, takerName: string, takerIdxOverride?: number): void {
   const dir = side === 'left' ? 1 : -1
   const [startIdx] = teamRange(side)
   const carrier = state.players[state.carrierIndex]
   const takerIdx = takerIdxOverride
+    ?? namedPenaltyTakerIndex(state, side, takerName)
     ?? (carrier.side === side && carrier.role !== 'gk' && state.penaltyStagedSide === side ? state.carrierIndex : startIdx + 9)
   const taker = state.players[takerIdx]
   const x = dir * (PITCH_LENGTH_M / 2 - 11)
@@ -1167,6 +1184,7 @@ function stagePenalty(state: Sim3DState, side: 'left' | 'right', holdTimer = 0.5
   state.pendingHeader = false
   state.pendingOffside = null
   state.penaltyStagedSide = side
+  state.penaltyTakerName = takerName
 }
 
 function closestOutfieldIndex(players: readonly Sim3DPlayer[], side: 'left' | 'right', x: number, z: number): number {
@@ -1252,7 +1270,7 @@ function triggerPenaltyBoxFoul(
   attackSide: 'left' | 'right',
   defendSide: 'left' | 'right',
   penaltyCall?: Sim3DPenalty,
-  goalKey?: string,
+  penaltyGoal?: QueuedGoal | null,
   duration = 1.5,
   foulerOverrideIdx?: number,
 ): void {
@@ -1266,11 +1284,14 @@ function triggerPenaltyBoxFoul(
   const foulZ = clamp(state.ball.z, -19.8, 19.8)
   const foulerIdx = foulerOverrideIdx ?? closestOutfieldIndex(state.players, defendSide, foulX, foulZ)
   const fouler = state.players[foulerIdx]
-  const penTakerIdx = victimIdx === attStart + 9 ? attStart + 10 : attStart + 9
+  const takerName = penaltyCall?.takerName ?? penaltyGoal?.event.scorer ?? ''
+  const penTakerIdx = namedPenaltyTakerIndex(state, attackSide, takerName)
+    ?? (victimIdx === attStart + 9 ? attStart + 10 : attStart + 9)
 
   victim.vx = 0
   victim.vz = 0
-  victim.fallenTimer = duration + 0.1
+  // A fouled taker gets up during the stoppage to walk to the spot.
+  victim.fallenTimer = victimIdx === penTakerIdx ? duration * 0.6 : duration + 0.1
 
   fouler.vx = 0
   fouler.vz = 0
@@ -1290,19 +1311,19 @@ function triggerPenaltyBoxFoul(
   state.action = 'foul'
   state.foulTimer = duration
   state.penaltyWaitTimer = 0
-  if (goalKey) state.penaltyFoulTriggeredForKey = goalKey
+  if (penaltyGoal) state.penaltyFoulTriggeredForKey = penaltyGoal.key
   if (penaltyCall) {
     state.completedPenaltyKey = `${penaltyCall.incident.minute}:${penaltyCall.index}:${penaltyCall.kind}`
     state.queuedPenalty = null
   }
   state.activeFoul = {
-    key: penaltyCall ? `pen:${penaltyCall.incident.minute}:${penaltyCall.index}` : `pen:${goalKey ?? Math.round(state.simTime * 60)}`,
+    key: penaltyCall ? `pen:${penaltyCall.incident.minute}:${penaltyCall.index}` : `pen:${penaltyGoal?.key ?? Math.round(state.simTime * 60)}`,
     side: defendSide,
     foulerIndex: foulerIdx,
     victimIndex: victimIdx,
     incident: penaltyCall?.incident,
     index: penaltyCall?.index ?? 0,
-    playerName: penaltyCall?.takerName ?? '',
+    playerName: takerName,
     card: 'none',
     penaltyCall,
     penaltyGoalSide: attackSide,
@@ -1381,6 +1402,7 @@ export function stepSim3D(
 ): Sim3DGoal | undefined {
   let scored: Sim3DGoal | undefined
   state.simTime += dt
+  if (state.action !== 'penalty' && state.action !== 'shot') state.penaltyTakerName = ''
   if (state.offsideCooldown > 0) state.offsideCooldown = Math.max(0, state.offsideCooldown - dt)
   if (state.openFoulCooldown > 0) state.openFoulCooldown = Math.max(0, state.openFoulCooldown - dt)
 
@@ -1443,7 +1465,7 @@ export function stepSim3D(
   const goal = state.queuedGoal
   if (goal?.ready && goal.event.penalty && state.celebrationTimer <= 0 && state.foulTimer <= 0) {
     if (state.penaltyStagedSide === goal.side && state.action !== 'penalty' && state.ballState === 'kickoff-setup') {
-      stagePenalty(state, goal.side, 0.45)
+      stagePenalty(state, goal.side, 0.45, goal.event.scorer)
     }
   }
 
@@ -1544,16 +1566,16 @@ export function stepSim3D(
         const takerReady = Math.hypot(taker.x - spotTakerX, taker.z) <= 0.4
         const ballReady = Math.hypot(state.ball.x - spotX, state.ball.z) <= 0.1
         if (takerReady && ballReady) {
-          const penaltyCall = state.activeFoul.penaltyCall
+          const { penaltyCall, playerName: takerName } = state.activeFoul
           state.players[state.activeFoul.victimIndex].fallenTimer = 0
           state.activeFoul = null
-          stagePenalty(state, penaltySide, penaltyCall ? 0.55 : 0.42, takerIdx)
+          stagePenalty(state, penaltySide, penaltyCall ? 0.55 : 0.42, takerName, takerIdx)
           if (penaltyCall) onPenalty?.(penaltyCall)
         } else {
           // Wait smoothly until the taker reaches the spot and the ball settles there.
           state.foulTimer = dt
           const victim = state.players[state.activeFoul.victimIndex]
-          victim.fallenTimer = Math.max(victim.fallenTimer, dt * 2)
+          if (victim !== taker) victim.fallenTimer = Math.max(victim.fallenTimer, dt * 2)
         }
       } else {
         const victimSide: 'left' | 'right' = state.activeFoul.side === 'left' ? 'right' : 'left'
@@ -1607,7 +1629,7 @@ export function stepSim3D(
     }
   } else if (qp?.penalty.ready && qp.penalty.kind === 'missed' && state.penaltyStagedSide === qp.side &&
       state.action !== 'penalty' && state.ballState !== 'in-flight') {
-    stagePenalty(state, qp.side, 0.48)
+    stagePenalty(state, qp.side, 0.48, qp.penalty.takerName)
   } else if (state.ballState === 'carried') {
     const carrier = state.players[state.carrierIndex]
 
@@ -1672,7 +1694,7 @@ export function stepSim3D(
           boxFoulSide,
           defendSide,
           qp?.penalty,
-          qp ? undefined : state.queuedGoal?.key,
+          qp ? null : state.queuedGoal,
           qp ? 1.5 : 0.85,
           foulDefenderIdx,
         )

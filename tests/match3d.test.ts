@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { GoalEvent } from '../src/engine/season'
 import { BALL_RADIUS, createBallPhysics, FIXED_DT, launchBallToTarget, launchGroundPass, stepBallPhysics } from '../src/match3d/physics'
 import { buildMatchVisualScript, scoreFromGoalEvents } from '../src/match3d/script'
-import { createSim3DState, stepSim3D, type Sim3DAction, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty, type Sim3DState } from '../src/match3d/sim3d'
+import { createSim3DState, stepSim3D, updateSim3DTactics, type Sim3DAction, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty, type Sim3DState } from '../src/match3d/sim3d'
 import { createPeriodEnding, periodClock, stepPeriodEnding } from '../src/match3d/period'
 import { broadcastCameraTarget, isWebGLAvailable, PENALTY_ARC_ANGLE, PITCH_LENGTH_M, PITCH_WIDTH_M, pitchToWorld } from '../src/match3d/support'
 
@@ -831,6 +831,83 @@ describe('3D match simulation and viewer', () => {
     }
   })
 
+  // Plays a penalty from the call to the end of the kick and returns who was fouled and who took it.
+  function playPenalty(options: { home?: boolean; team?: 'user' | 'opp'; kind?: 'scored' | 'missed'; taker: string; names?: (string | undefined)[]; called?: boolean }) {
+    const { home = true, team = 'user', kind = 'scored', taker, names, called = true } = options
+    const sim = createSim3DState(home, 44)
+    updateSim3DTactics(sim, '4-3-3', 'balanced', names)
+    const penalty = (minute: number, step: 'call' | 'missed'): Sim3DPenalty => ({
+      incident: { minute, icon: '⚪', text: '', team, penalty: step, taker }, index: 0, kind: step, team, takerName: taker, ready: true,
+    })
+    const goal: Sim3DGoal = { event: { minute: 33, team, scorer: taker, penalty: true }, index: 0, ready: true }
+    let victim = -1
+    let taken = -1
+    let kicker = -1
+    let shotTakerName = ''
+    let largestStep = 0
+    let waited = 0
+    let calls = 0
+    let ended = 0
+    for (let frame = 0; frame < 60 * 20 && !ended; frame += 1) {
+      const before = sim.players.map(({ x, z }) => ({ x, z }))
+      const pending = called && !calls ? penalty(32, 'call') : kind === 'missed' ? penalty(33, 'missed') : null
+      const scored = stepSim3D(sim, 32, 90, pending ? null : goal, FIXED_DT, null, undefined, pending, (done) => {
+        if (done.kind === 'call') calls += 1
+        else ended += 1
+      })
+      if (scored) ended += 1
+      sim.players.forEach(({ x, z }, i) => { largestStep = Math.max(largestStep, Math.hypot(x - before[i].x, z - before[i].z)) })
+      if (sim.activeFoul?.isPenalty) {
+        victim = sim.activeFoul.victimIndex
+        taken = sim.activeFoul.penaltyTakerIndex!
+        expect(sim.activeFoul.playerName).toBe(taker)
+        waited += 1
+      } else if (victim >= 0 && sim.action === 'shot') {
+        kicker = sim.passerIndex
+        shotTakerName = sim.penaltyTakerName
+      }
+    }
+    expect({ ended, calls }).toEqual({ ended: 1, calls: called ? 1 : 0 })
+    expect(kicker).toBe(taken)
+    expect(shotTakerName).toBe(taker)
+    expect(largestStep).toBeLessThan(0.45)
+    expect(waited).toBeLessThan(60 * 8)
+    stepSim3D(sim, 33, 90, null)
+    expect(sim.penaltyTakerName).toBe('')
+    return { victim, taken }
+  }
+  const lineup = Array.from({ length: 11 }, (_, slot) => `Player ${slot}`)
+
+  it.each([true, false])('has the named player of the line-up take the penalty from any outfield slot (home: %s)', (home) => {
+    const start = home ? 0 : 11
+    for (let slot = 1; slot < 11; slot += 1) {
+      for (const kind of ['scored', 'missed'] as const) {
+        expect(playPenalty({ home, kind, taker: lineup[slot], names: lineup }).taken).toBe(start + slot)
+      }
+    }
+  })
+
+  it('has the named player take a penalty goal that had no earlier call', () => {
+    expect(playPenalty({ taker: lineup[3], names: lineup, called: false }).taken).toBe(3)
+  })
+
+  it('has the fouled player get up and take the penalty when he is the taker', () => {
+    for (const called of [true, false]) {
+      const { victim } = playPenalty({ taker: 'Nobody', names: lineup, called })
+      expect(playPenalty({ taker: lineup[victim], names: lineup, called })).toEqual({ victim, taken: victim })
+    }
+  })
+
+  it('keeps the usual taker when the line-up does not name one', () => {
+    const usual = playPenalty({ taker: 'Striker' })
+    const vacant = lineup.map((name, slot) => slot === 5 ? undefined : name)
+    for (const [taker, names] of [['Player 5', vacant], ['Player 0', lineup], ['Player 5', undefined], ['', vacant]] as const) {
+      expect(playPenalty({ taker, names: names && [...names] })).toEqual(usual)
+    }
+    const against = playPenalty({ team: 'opp', taker: 'Rival' })
+    expect(playPenalty({ team: 'opp', taker: 'Player 5', names: lineup })).toEqual(against)
+  })
+
   it('never teleports players across the pitch on yellow/red bookings even across different slots', () => {
     for (const [card, team, slotIndex] of [
       ['yellow', 'user', 1] as const,
@@ -866,7 +943,6 @@ describe('3D match simulation and viewer', () => {
 
 
 it('changes tactics without resetting player positions or the current ball action', async () => {
-  const { createSim3DState, updateSim3DTactics } = await import('../src/match3d/sim3d')
   const sim = createSim3DState(true, 77)
   sim.ball.x = 17
   sim.action = 'dribble'

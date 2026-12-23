@@ -6415,12 +6415,6 @@ table.standings {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;
 }
 .draft-controls .dc-top { justify-content: space-between; }
-.reroll-actions {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
 
 @media (max-width: 640px) {
   .draft-controls {
@@ -6436,22 +6430,6 @@ table.standings {
     gap: 8px;
     width: 100%;
     font-size: 26px;
-  }
-  .reroll-actions {
-    display: grid !important;
-    grid-template-columns: 1fr;
-    width: 100%;
-    gap: 8px;
-  }
-  .reroll-actions .btn {
-    min-height: 48px;
-    white-space: normal;
-    line-height: 1.05;
-  }
-  .reroll-actions .btn.red {
-    border-style: dashed;
-    background: var(--paper-card);
-    color: var(--red);
   }
 }
 

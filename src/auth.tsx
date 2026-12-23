@@ -11,7 +11,8 @@ import type { BillingProvider } from './billing'
 import { getLang } from './i18n'
 import { isNativeApp, NATIVE_APP_BUILD, NATIVE_AUTH_REDIRECT } from './native'
 import { setOtaHold } from './ota'
-import { NATIVE_PURCHASE_SYNCED, nativeBillingConfigured, setNativeStoreUserId, syncNativePurchases } from './nativeBilling'
+import { NATIVE_PURCHASE_SYNCED, nativeBillingConfigured, nativeStoreBusy, setNativeStoreUserId, syncNativePurchases, takeSubscriptionScreenReturn } from './nativeBilling'
+import { nativeForegroundSync } from './nativeForegroundSync'
 import { setActiveStorageUser } from './storageScope'
 import { claimAnonymousGameProgress } from './persistence'
 import { billingStateFromProfile } from './profileBilling'
@@ -362,7 +363,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // When a user appears: load their profile and merge the trophy room once per user id.
   const trophySyncState = useRef(new Map<string, 'syncing' | 'complete'>())
-  const nativeForegroundSyncing = useRef(false)
   useEffect(() => {
     setNativeStoreUserId(userId)
     if (!userId) { trophySyncState.current.clear(); return }
@@ -404,7 +404,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // A purchase made in another tab or on another device (a card paid in a second tab, for example)
   // reaches this tab when it comes back to the foreground: one profile read per return, debounced,
-  // never on a timer (src/tabReturn.ts). The native store build reads it on every foreground below.
+  // never on a timer (src/tabReturn.ts). The native store build reads it with the store sync below.
   useEffect(() => {
     if (!userId || (isNativeApp() && nativeBillingConfigured())) return
     return onTabReturn(() => {
@@ -427,21 +427,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!userId || !isNativeApp() || !nativeBillingConfigured()) return
     let active = true
     let removeStateListener: (() => void) | null = null
-    const syncOnForeground = async () => {
-      if (!active || nativeForegroundSyncing.current) return
-      nativeForegroundSyncing.current = true
+    const foreground = nativeForegroundSync(async () => {
       try {
         await syncNativePurchases(userId)
         if (active) await loadProfile(userId)
       } catch (e) {
         console.warn('[auth] native foreground purchase sync failed:', e)
-      } finally {
-        nativeForegroundSyncing.current = false
       }
-    }
+    }, () => nativeStoreBusy() || takeSubscriptionScreenReturn())
     void CapacitorApp.addListener('appStateChange', (state) => {
-      if (!state.isActive) return
-      void syncOnForeground()
+      foreground.onStateChange(state.isActive)
     }).then((h) => {
       if (!active) {
         void h.remove()
@@ -451,6 +446,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     return () => {
       active = false
+      foreground.stop()
       removeStateListener?.()
     }
   }, [userId])

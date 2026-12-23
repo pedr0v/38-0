@@ -64,4 +64,12 @@ describe('long nation names in the standings', () => {
   it.each([[320, '17px'], [390, '17px'], [430, '17px'], [431, '24px'], [1440, '24px']])('give the room name what the number columns can spare at %ipx', (width, column) => {
     expect(cascade(rulesAt(width), roomTable().querySelector('td:nth-child(4)')!, ['width'])?.value).toBe(column)
   })
+
+  it.each([320, 390, 430])('keep room for three-digit points in the room table at %ipx', (width) => {
+    expect(cascade(rulesAt(width), roomTable().querySelector('td:nth-child(3)')!, ['width'])?.value).toBe('24px')
+  })
+
+  it.each([[320, '24px'], [359, '24px'], [360, '29px'], [430, '29px'], [431, '32px']])('keep room for the goal difference in the room table at %ipx', (width, column) => {
+    expect(cascade(rulesAt(width), roomTable().querySelector('td:last-child')!, ['width'])?.value).toBe(column)
+  })
 })

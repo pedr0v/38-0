@@ -126,6 +126,14 @@ describe('resimulateRest', () => {
     expect(after).toEqual({ events: drawn.goals, incidents: drawn.incidents })
   })
 
+  it('drops a second penalty goal the first change drew when the team changes again before the kick', () => {
+    const called = penalty('opp', 'scored', 20)
+    const first = resimulateRest(called.goals, called.incidents, 20, () => penalty('opp', 'scored', 60))
+    expect(first.events.map((event) => event.minute)).toEqual([21, 61])
+    const second = resimulateRest(first.events, first.incidents, 20, nothing)
+    expect(second).toEqual({ events: called.goals, incidents: called.incidents })
+  })
+
   it('keeps a call and its kick drawn in the last minute of a period', () => {
     const drawn = penalty('opp', 'missed', 90, 'Late taker', 90)
     const redraw = vi.fn(nothing)
@@ -210,6 +218,23 @@ describe('a penalty called on the radio before a change', () => {
     const goals = { user: 1, opp: 0 }
     if (kick === 'scored') goals[team]++
     expect(score()).toEqual([goals.user, goals.opp])
+  })
+
+  it('does not leave the goal of a later penalty behind when the team changes twice before the kick', () => {
+    script.draws = [() => penalty('opp', 'scored', 4), () => penalty('opp', 'scored', 30, 'Second taker')]
+    mountMatch()
+    until(() => shows('Called for'))
+    pause()
+    changes['a new formation']()
+    playOn()
+    pause()
+    changes['the keeper off']()
+    playOn()
+    expect(script.asked).toEqual([[0, 45], [5, 45], [5, 45]])
+    until(() => shows('HALF-TIME'))
+    expect(times('opp taker scored')).toBe(1)
+    expect(shows('Second taker')).toBe(false)
+    expect(score()).toEqual([0, 1])
   })
 
   it('is drawn again when the break comes before the call', () => {

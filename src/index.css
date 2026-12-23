@@ -344,24 +344,11 @@ button {
   text-transform: uppercase;
 }
 
-/* ───────── Daily Challenge: the animated "border of the day" that makes it pop ───────── */
-.daily-card {
-  padding: 3px;
-  margin: 2px 0 14px;
-  background: linear-gradient(120deg, var(--green), var(--yellow), var(--red), var(--yellow), var(--green));
-  background-size: 300% 300%;
-  animation: daily-shine 4.5s ease infinite;
-  box-shadow: 0 4px 16px rgba(var(--ink-rgb), 0.22);
-}
-@keyframes daily-shine {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
+/* ───────── Daily Challenge ───────── */
 @keyframes member-shine {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
 }
-.daily-card-inner { background: var(--paper-card); padding: 11px 13px 12px; }
 .daily-head {
   display: flex; align-items: center; justify-content: space-between;
   gap: 8px; margin-bottom: 6px;
@@ -386,19 +373,11 @@ button {
   font-family: 'Courier Prime', monospace; font-size: 12px;
   color: var(--ink-soft); font-variant-numeric: tabular-nums;
 }
-/* Already played today: kill the shine, mute the frame, show the lock note. */
-.daily-card.is-done { animation: none; background: rgba(var(--ink-rgb), 0.45); box-shadow: none; }
-.daily-card.is-done .daily-comp { color: var(--ink-soft); }
-.daily-card.is-locked { animation: none; background: var(--yellow); box-shadow: 0 4px 14px rgba(var(--ink-rgb), 0.18); }
-.daily-card.is-locked .daily-badge { background: var(--ink); color: var(--yellow); }
-.daily-card.is-locked .daily-comp { color: var(--ink-soft); }
 .daily-done { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-size: 14px; color: var(--green); }
-@media (prefers-reduced-motion: reduce) { .daily-card { animation: none; } }
 
 /* Daily Challenge, shown right under the league switch (so the pool makes sense) and above the
    secondary options — the headline act, full content width. */
 .daily-hero { margin: 0 0 20px; }
-.daily-hero .daily-card { margin: 0; }
 .daily-hero .daily-comp { font-size: 30px; }
 .daily-hero .daily-play { font-size: 16px; padding: 9px 18px; }
 .daily-leaderboard {
@@ -797,24 +776,6 @@ button {
     radial-gradient(circle at 90% 12%, rgba(240, 179, 19, 0.24), transparent 34%),
     rgba(15, 127, 68, 0.07);
   padding: 16px;
-}
-.multiplayer-passport-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.multiplayer-passport-head h2 {
-  margin: 0;
-  font: 30px/1 'Anton', sans-serif;
-  text-transform: uppercase;
-}
-.multiplayer-passport-head > span {
-  border: 2px solid var(--ink);
-  background: var(--yellow);
-  padding: 4px 7px;
-  font: 700 11px/1 'Courier Prime', monospace;
-  text-transform: uppercase;
 }
 .multiplayer-passport-intro {
   max-width: 720px;
@@ -6741,41 +6702,6 @@ table.standings {
   text-transform: uppercase;
 }
 
-/* Daily is the paper lead story, not the former animated promo strip. */
-/* The animated "border of the day" is back (owner, 16/07): the gradient IS the frame and the
-   paper lives on the inner, in both themes. */
-.home-daily-card.daily-card {
-  margin: 0;
-  padding: 3px;
-  border-color: transparent;
-  background: linear-gradient(120deg, var(--green), var(--yellow), var(--red), var(--yellow), var(--green));
-  background-size: 300% 300%;
-  animation: daily-shine 4.5s ease infinite;
-  box-shadow: var(--shadow);
-}
-
-.home-daily-card.daily-card.is-done {
-  box-shadow: var(--shadow-sm);
-}
-
-.home-daily-card .daily-card-inner {
-  height: 100%;
-  padding: 18px;
-  background: var(--paper-card);
-}
-
-.home-daily-card.daily-card.is-locked .daily-card-inner {
-  box-shadow: inset 0 0 0 2px var(--yellow);
-}
-
-:root[data-theme='dark'] .home-daily-card .daily-card-inner {
-  background: #302a1e;
-}
-
-:root[data-theme='dark'] .home-daily-card.daily-card.is-done .daily-card-inner {
-  background: #2a251a;
-}
-
 .home-daily-strip {
   display: flex;
   align-items: center;
@@ -7751,10 +7677,6 @@ table.standings {
     padding: 14px;
   }
 
-  .home-daily-card .daily-card-inner {
-    padding: 14px;
-  }
-
   .home-daily-strip {
     align-items: flex-start;
     flex-direction: column;
@@ -8317,46 +8239,6 @@ table.standings {
     line-height: 1.2;
   }
 }
-.billing-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-.billing-toggle button {
-  min-height: 70px;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  padding: 8px 10px;
-  text-align: left;
-}
-.billing-toggle button.active {
-  background: var(--yellow);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-.billing-toggle span {
-  display: block;
-  font-family: 'Anton', sans-serif;
-  font-size: 18px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.billing-toggle strong {
-  display: block;
-  margin-top: 5px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 14px;
-}
-.billing-toggle em {
-  display: block;
-  margin-top: 4px;
-  color: var(--green-dark);
-  font-size: 12px;
-  font-style: normal;
-  font-weight: 700;
-}
 .account-pix { display: block; width: 100%; text-align: center; margin-top: 10px; }
 .benefits-pix-secondary {
   display: block;
@@ -8459,9 +8341,6 @@ table.standings {
 .plan-card-perks li::before{content:'✓';position:absolute;left:0;color:var(--green-dark)}
 .plan-card-note{margin:0;padding:10px 12px;background:color-mix(in srgb,var(--yellow) 18%,transparent);border-left:3px solid var(--yellow);font-size:12px;line-height:1.5}
 .plan-card-cta{width:100%;margin-top:auto;justify-content:center;padding:14px 12px;font-size:16px}
-.plan-card .billing-toggle{margin:0}
-.plan-card .billing-toggle button{min-width:0;padding:10px 6px}
-.plan-card .billing-toggle strong{font-size:13px}
 
 /* Patrono keeps a night-paper treatment: same layout, different weight, so it reads as support. */
 .plan-card-patron{background:#241d10;border-color:#241d10;color:#f7ecd2}

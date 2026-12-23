@@ -77,6 +77,15 @@ describe.each([390, 1440])('text on yellow at %i px', (width) => {
     expect(hex(render('light', width, markup).text)).toBe(light)
   })
 
+  it.each(['light', 'dark'])('reads the empty inactive slot, apart from the active one, in the %s theme', (theme) => {
+    const slot = (state: string) => `<div class="free-draft"><button class="fd-slot${state}"><span class="fd-slot-name" data-text>vazio</span></button></div>`
+    const inactive = render(theme, width, slot(''))
+    const active = render(theme, width, slot(' is-active'))
+    expect(contrastRatio(inactive.seen, inactive.behind), `${hex(inactive.seen)} on ${hex(inactive.behind)}`).toBeGreaterThanOrEqual(4.5)
+    expect(hex(active.behind)).toBe('#f0b313')
+    expect(hex(inactive.behind)).toBe(theme === 'light' ? '#faf3e3' : '#221e15')
+  })
+
   it('leaves the kicker of the weekend league card, on blue, as it was', () => {
     const card = '<div class="weekend-league"><section class="mpl-arena-notice weekend-league-card"><p class="mpl-kicker" data-text>Liga</p></section></div>'
     for (const theme of ['light', 'dark']) expect(hex(render(theme, width, card).text)).toBe('#d5e5ff')

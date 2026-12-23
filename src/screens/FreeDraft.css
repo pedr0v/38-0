@@ -57,6 +57,7 @@
 }
 
 .free-draft .fd-slot:not(.is-filled) .fd-slot-name { opacity: 0.55; }
+.free-draft .fd-slot.is-active:not(.is-filled) .fd-slot-name { opacity: 0.75; }
 
 .free-draft .fd-picker {
   border: 3px solid var(--ink);

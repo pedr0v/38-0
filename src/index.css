@@ -1918,6 +1918,7 @@ body .app:has(.multiplayer-screen) {
 .chat-player-actions:focus-visible {
   border-color: var(--ink);
   background: var(--yellow);
+  color: #221c13;
 }
 .chat-line > span {
   overflow-wrap: anywhere;
@@ -2567,7 +2568,7 @@ body .app:has(.multiplayer-screen) {
 .ready-timer {
   border: 2px solid var(--ink);
   background: var(--yellow);
-  color: var(--ink);
+  color: #221c13;
   font-family: 'Courier Prime', monospace;
   font-weight: 700;
   font-size: 13px;
@@ -3074,7 +3075,7 @@ body .app:has(.multiplayer-screen) {
   gap: 5px;
   border: 2px solid var(--ink);
   background: var(--yellow);
-  color: var(--ink);
+  color: #221c13;
   font-family: 'Courier Prime', monospace;
   font-size: 11px;
   font-weight: 700;
@@ -3260,6 +3261,9 @@ body .app:has(.multiplayer-screen) {
   margin: 5px 0;
   color: var(--ink);
 }
+.season-retro-card.is-title .retro-comp,
+.season-retro-card.is-title .retro-line { color: #4d4435; }
+.season-retro-card.is-title strong { color: #221c13; }
 .season-retro-note {
   margin: 0;
   padding: 9px 12px;
@@ -4215,6 +4219,7 @@ table.standings {
   list-style: none;
   border: 2px solid var(--ink);
   background: var(--yellow);
+  color: #221c13;
   padding: 7px 10px;
   font-family: 'Anton', sans-serif;
   text-transform: uppercase;
@@ -4519,7 +4524,7 @@ table.standings {
   padding: 3px 8px;
 }
 
-.close-paper:hover { background: var(--yellow); }
+.close-paper:hover { background: var(--yellow); color: #221c13; }
 
 /* ───────── phone: 44px touch targets in the sheets ─────────
    The small controls of the sheets keep their look. Each touch area grows to at least 44×44px
@@ -5660,7 +5665,7 @@ table.standings {
   text-align: center;
   margin-bottom: 20px;
 }
-.trophy-marquee.is-perfect { background: var(--yellow); color: var(--ink); }
+.trophy-marquee.is-perfect { background: var(--yellow); color: #221c13; }
 .marquee-label {
   font-family: 'Courier Prime', monospace;
   text-transform: uppercase;
@@ -5669,7 +5674,7 @@ table.standings {
   color: var(--ink-soft);
 }
 .trophy-marquee.is-perfect .marquee-label,
-.trophy-marquee.is-perfect .marquee-note { color: var(--ink); }
+.trophy-marquee.is-perfect .marquee-note { color: #221c13; }
 .marquee-score {
   font-family: 'Anton', sans-serif;
   line-height: 0.9;
@@ -5677,6 +5682,8 @@ table.standings {
 }
 .marquee-score .big { font-size: clamp(60px, 13vw, 96px); color: var(--green-dark); }
 .marquee-score .dash { font-size: clamp(34px, 7vw, 52px); color: var(--red); }
+.trophy-marquee.is-perfect .big { color: #0e4f27; }
+.trophy-marquee.is-perfect .dash { color: #7a2408; }
 .marquee-bar {
   position: relative;
   height: 26px;
@@ -5842,7 +5849,7 @@ table.standings {
   border: 2px solid var(--ink);
   white-space: nowrap;
 }
-.mini-stamp.stamp-perfect { background: var(--yellow); }
+.mini-stamp.stamp-perfect { background: var(--yellow); color: #221c13; }
 .mini-stamp.stamp-title { background: var(--green); color: var(--paper-card); }
 .mini-stamp.stamp-good { background: var(--paper-card); }
 .mini-stamp.stamp-out { background: var(--paper); color: var(--ink-soft); border-color: var(--ink-soft); }
@@ -6408,12 +6415,6 @@ table.standings {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;
 }
 .draft-controls .dc-top { justify-content: space-between; }
-.reroll-actions {
-  display: inline-flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
-}
 
 @media (max-width: 640px) {
   .draft-controls {
@@ -6429,22 +6430,6 @@ table.standings {
     gap: 8px;
     width: 100%;
     font-size: 26px;
-  }
-  .reroll-actions {
-    display: grid !important;
-    grid-template-columns: 1fr;
-    width: 100%;
-    gap: 8px;
-  }
-  .reroll-actions .btn {
-    min-height: 48px;
-    white-space: normal;
-    line-height: 1.05;
-  }
-  .reroll-actions .btn.red {
-    border-style: dashed;
-    background: var(--paper-card);
-    color: var(--red);
   }
 }
 
@@ -9014,11 +8999,10 @@ table.standings {
 .friends-section-head > span {
   border: 2px solid var(--ink);
   background: var(--yellow);
+  color: #221c13;
   padding: 3px 7px;
   font: 700 12px 'Courier Prime', monospace;
 }
-/* The counter stays yellow in the dark theme, where the ink turns pale. */
-:root[data-theme='dark'] .friends-section-head > span { color: #221c13; }
 .friends-list {
   display: grid;
   gap: 8px;
@@ -11746,6 +11730,7 @@ table.standings {
   font: 900 13px/1 'Courier Prime', monospace;
   letter-spacing: 0.04em;
 }
+:root[data-theme='dark'] .multiplayer-profile-passport-complete { color: var(--yellow); }
 .multiplayer-profile-medals { padding: clamp(18px, 3vw, 28px); }
 .multiplayer-profile-medals .multiplayer-medal-grid { margin-top: 18px; }
 .multiplayer-profile-screen:not(.club-profile-page) .multiplayer-medal { background: var(--profile-surface); color: var(--profile-ink); }
@@ -12452,6 +12437,7 @@ table.standings {
 .ad-support:has(.lifetime-notice){height:auto;min-height:150px}
 @media(max-width:480px){.lifetime-dialog-intro{padding:18px}.lifetime-dialog .lifetime-band{padding:16px 18px 10px;gap:11px}.lifetime-band-plan{padding:11px}.lifetime-band-plan strong{font-size:12px}.lifetime-band-plan b{font-size:32px}.lifetime-dialog-header{padding:8px 16px}}
 :root[data-theme='dark'] .lifetime-band-plan b{color:var(--ink)}
+:root[data-theme='dark'] .lifetime-band-plan:last-child small{color:var(--ink)}
 .ad-support .lifetime-notice{color:var(--ink)}
 
 /* One-time launch edition: the Home's newsprint, pitch green and yellow member strip. */

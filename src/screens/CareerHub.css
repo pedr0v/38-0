@@ -111,7 +111,7 @@
   border: 2px solid var(--ink);
   border-radius: 50%;
   background: var(--yellow);
-  color: var(--ink);
+  color: #221c13;
   font-weight: 900;
 }
 

@@ -484,12 +484,9 @@
   }
 }
 
-/* The room draft callout above this screen shows the same clock on yellow. The dark theme turned
-   its text cream, so it keeps a dark ink here too. */
-:root[data-theme='dark'] .multiplayer-draft .draft-timer {
-  border-color: #1a160e;
-  color: #1a160e;
-}
+/* The room draft callout above this screen shows the same clock on yellow, so its border stays
+   dark in the dark theme too. */
+:root[data-theme='dark'] .multiplayer-draft .draft-timer { border-color: #1a160e; }
 
 /* ───────── narrow screens: one column and the bottom dock ───────── */
 

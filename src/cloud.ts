@@ -39,11 +39,11 @@ type SyncResult =
 const lastCloudHash = new Map<string, string>()
 const syncedUsers = new Set<string>()
 
-/** Fired on window once the sign-in merge of an account's trophy room has landed in localStorage. */
+/** Fired on window once the sign-in merge of an account's Daily streak has landed in localStorage. */
 export const TROPHY_ROOM_SYNCED = '38-0:trophy-room-synced'
 
 /**
- * True once this page merged the account's cloud trophy room into localStorage. Until then the
+ * True once this page stored the account's Daily streak merged with the cloud's. Until then the
  * local Daily streak may be behind another device's (src/streakShield.ts waits for it, so it never
  * spends the week's shield on a day the other device played).
  */
@@ -112,6 +112,8 @@ async function push(userId: string, row: Omit<TrophyRow, 'records' | 'career'> &
 // The server's recount comes from its own column (a `recount` inside the career JSON is ignored),
 // stays on this device and never goes up: the cloud gets the raw counters only, and the hash covers
 // what is sent, so a new recount alone never causes a push.
+// Not ok when the browser refused a write: this device then lacks part of the cloud copy, and pushing
+// its state would replace the cloud's. The merged row still goes up here, since it holds both sides.
 export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
   const pulled = await pull(userId)
   if (!pulled.ok) return { ok: false }
@@ -123,9 +125,9 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
   const career = mergeCareer(readCareer(userId), cloudCareer)
   const daily_streak = mergeStreak(loadDailyStreak(userId), cloud?.daily_streak ?? EMPTY_STREAK)
   const daily_played = mergeDailyPlayed(loadDailyPlayed(userId), cloud?.daily_played ?? {})
-  writeTrophyRoom(records, career, userId)
-  writeDailyStreak(daily_streak, userId)
-  writeDailyPlayed(daily_played, userId)
+  const roomStored = writeTrophyRoom(records, career, userId)
+  const streakStored = writeDailyStreak(daily_streak, userId)
+  const playedStored = writeDailyPlayed(daily_played, userId)
   const merged = { records, career: withoutRecount(career), daily_streak, daily_played }
   const pulledHash = cloud ? trophyHash({
     records: cloud.records ?? [],
@@ -134,10 +136,14 @@ export async function syncTrophyRoom(userId: string): Promise<SyncResult> {
     daily_played: cloud.daily_played ?? {},
   }) : 'missing'
   lastCloudHash.set(userId, pulledHash)
-  syncedUsers.add(userId)
-  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(TROPHY_ROOM_SYNCED, { detail: { userId } }))
+  if (streakStored) {
+    syncedUsers.add(userId)
+    if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent(TROPHY_ROOM_SYNCED, { detail: { userId } }))
+  } else {
+    syncedUsers.delete(userId)
+  }
   if (trophyHash(merged) !== pulledHash) await push(userId, merged)
-  return { ok: true }
+  return { ok: roomStored && streakStored && playedStored }
 }
 
 // Push the current local state up (after a campaign finishes or a daily play/streak ticks while signed in).

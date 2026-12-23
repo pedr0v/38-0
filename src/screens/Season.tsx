@@ -69,6 +69,7 @@ import { ratingsFromXI, type TeamInfo } from '../engine/team'
 import { matchVenueCity, bucketFromLabel, bucketFromGameNumber } from '../engine/venues'
 import { regularPhaseShape } from '../engine/leagues'
 import { fixtureDisplayLabel } from '../fixtureLabel'
+import { noticeDisplayText, teamDisplayName } from '../storedNames'
 import { saveRecord } from '../records'
 import { countsForRecords, practiceEventFlag, practiceRunNotice } from '../practiceRun'
 import {
@@ -254,7 +255,7 @@ function scoreFor(m: UserMatch): [number, number] {
 }
 
 function formatMatch(m: UserMatch, teams: SeasonState['teams'], userName: string): string {
-  const opp = teams[m.opponent].name
+  const opp = teamDisplayName(teams[m.opponent])
   const [gf, ga] = scoreFor(m) // already the full 120' score (extra-time goals folded in)
   const base = m.home ? `${userName} ${gf} × ${ga} ${opp}` : `${opp} ${ga} × ${gf} ${userName}`
   const tags: string[] = []
@@ -1674,7 +1675,7 @@ export function Season({
   // knockout finish has one — a league title is decided on points, not a single match — so this is
   // empty for the round-robin leagues. The last match in history is the final (champion) or the
   // elimination tie (eliminated).
-  const lastOppName = lastMatch ? season.teams[lastMatch.opponent].name : ''
+  const lastOppName = lastMatch ? teamDisplayName(season.teams[lastMatch.opponent]) : ''
   const lostFinal = season.phase === 'eliminated' && !!lastMatch && bucketFromLabel(lastMatch.label) === 'final'
   const narrowDailyLoss = lostFinal || !!lastMatch?.pens
   // In the v2 arm "Jogar de novo" (DailyRetryAction) takes the place of the offer card.
@@ -2066,7 +2067,7 @@ export function Season({
       <BracketTie key={key} className={mine ? 'my-tie' : undefined}>
         <div className="line">
           <span className={t.winner === t.a ? 'winner' : ''}>
-            {season.teams[t.a].name} <span className="seed-tag">{L('★ cabeça', '★ seed', '★ cabeza de serie')}</span>
+            {teamDisplayName(season.teams[t.a])} <span className="seed-tag">{L('★ cabeça', '★ seed', '★ cabeza de serie')}</span>
           </span>
           <span>
             {!twoLeg
@@ -2080,26 +2081,26 @@ export function Season({
                 </>
               )}
           </span>
-          <span className={t.winner === t.b ? 'winner' : ''}>{season.teams[t.b].name}</span>
+          <span className={t.winner === t.b ? 'winner' : ''}>{teamDisplayName(season.teams[t.b])}</span>
         </div>
         {t.decidedByCampaign && (
           <div className="rule-2002">
             {isCup
-              ? L(`Agregado empatado: ${season.teams[t.a].name} avançou por ser o melhor cabeça-de-chave — não é bug, é a regra do mata-mata!`,
-                   `Aggregate level: ${season.teams[t.a].name} went through as the higher seed — it's not a bug, it's the knockout rule!`,
-                   `Marcador global empatado: ${season.teams[t.a].name} avanzó por ser la mejor cabeza de serie — no es un bug, ¡es la regla de la eliminatoria!`)
-              : L(`Agregado empatado: ${season.teams[t.a].name} avançou pela vantagem da melhor campanha — não é bug, é a regra raiz de 2002!`,
-                   `Aggregate level: ${season.teams[t.a].name} went through on the better-campaign advantage — it's not a bug, it's the classic 2002 rule!`,
-                   `Marcador global empatado: ${season.teams[t.a].name} avanzó por la ventaja de la mejor campaña — no es un bug, ¡es la regla clásica de 2002!`)}
+              ? L(`Agregado empatado: ${teamDisplayName(season.teams[t.a])} avançou por ser o melhor cabeça-de-chave — não é bug, é a regra do mata-mata!`,
+                   `Aggregate level: ${teamDisplayName(season.teams[t.a])} went through as the higher seed — it's not a bug, it's the knockout rule!`,
+                   `Marcador global empatado: ${teamDisplayName(season.teams[t.a])} avanzó por ser la mejor cabeza de serie — no es un bug, ¡es la regla de la eliminatoria!`)
+              : L(`Agregado empatado: ${teamDisplayName(season.teams[t.a])} avançou pela vantagem da melhor campanha — não é bug, é a regra raiz de 2002!`,
+                   `Aggregate level: ${teamDisplayName(season.teams[t.a])} went through on the better-campaign advantage — it's not a bug, it's the classic 2002 rule!`,
+                   `Marcador global empatado: ${teamDisplayName(season.teams[t.a])} avanzó por la ventaja de la mejor campaña — no es un bug, ¡es la regla clásica de 2002!`)}
           </div>
         )}
         {t.decidedByPens && (
           <div className="rule-2002">
             {(() => {
               const sc = t.pens ? ` (${Math.max(t.pens.a, t.pens.b)}–${Math.min(t.pens.a, t.pens.b)})` : ''
-              return L(`Empatou até na prorrogação: ${season.teams[t.winner!].name} venceu nos pênaltis${sc}.`,
-                `Level even after extra time: ${season.teams[t.winner!].name} won on penalties${sc}.`,
-                `Empate incluso en la prórroga: ${season.teams[t.winner!].name} ganó en los penales${sc}.`)
+              return L(`Empatou até na prorrogação: ${teamDisplayName(season.teams[t.winner!])} venceu nos pênaltis${sc}.`,
+                `Level even after extra time: ${teamDisplayName(season.teams[t.winner!])} won on penalties${sc}.`,
+                `Empate incluso en la prórroga: ${teamDisplayName(season.teams[t.winner!])} ganó en los penales${sc}.`)
             })()}
           </div>
         )}
@@ -2229,7 +2230,7 @@ export function Season({
     className: `${row.team === season.userIndex ? 'me' : ''} ${mark(row, index) ? 'g8' : ''}`,
     cells: [
       { content: index + 1 },
-      { content: season.teams[row.team].name, className: 'name' },
+      { content: teamDisplayName(season.teams[row.team]), className: 'name' },
       { content: row.pts },
       { content: row.w },
       { content: row.d },
@@ -2492,7 +2493,7 @@ export function Season({
         key: `i-${n.minute}-${index}`,
         minute: n.minute,
         className: 'incident',
-        content: `${n.icon} ${n.text}`,
+        content: `${n.icon} ${noticeDisplayText(n.text)}`,
       })),
     ].sort((a, b) => a.minute - b.minute)
     const gu = visibleGoals.filter((e) => e.team === 'user').length
@@ -2500,7 +2501,7 @@ export function Season({
     const matchEnd = et ? 120 : 90 // a knockout drawn at 90' plays 30 minutes of extra time
     const [leftSide, rightSide] = fixtureScorelineSides(
       userDisplayName,
-      season.teams[opponent].name,
+      teamDisplayName(season.teams[opponent]),
       home,
       gu,
       go,
@@ -2519,7 +2520,7 @@ export function Season({
           const last = kicksShown > 0 ? shootout[kicksShown - 1] : null
           return <BroadcastShootout
             ours={{ name: userDisplayName, kicks: usK, score: usG }}
-            theirs={{ name: season.teams[opponent].name, kicks: themK, score: themG }}
+            theirs={{ name: teamDisplayName(season.teams[opponent]), kicks: themK, score: themG }}
             call={!done && last ? {
               className: last.side === 'us' ? 'ours' : 'theirs',
               content: <>{last.taker} — {last.scored ? L('GOL! ⚽', 'SCORES! ⚽', '¡GOL! ⚽') : L('PERDEU! 🧤', 'MISSES! 🧤', '¡FALLA! 🧤')}</>,
@@ -3295,7 +3296,7 @@ export function Season({
         })()}
       </div>
       <div style={{ fontFamily: 'Anton, sans-serif', fontSize: 22, textTransform: 'uppercase' }}>
-        vs {season.teams[nextFixture.opp].name}
+        vs {teamDisplayName(season.teams[nextFixture.opp])}
       </div>
       {odds && !encyclopedia && (() => {
         const pct = oddsPercents(odds)
@@ -3625,7 +3626,7 @@ export function Season({
               const neutralVenue = neutralByLabel(lastMatch.label)
               const [leftSide, rightSide] = fixtureScorelineSides(
                 userDisplayName,
-                season.teams[lastMatch.opponent].name,
+                teamDisplayName(season.teams[lastMatch.opponent]),
                 lastMatch.home,
                 gf,
                 ga,
@@ -3677,7 +3678,7 @@ export function Season({
                       {lastMatch.incidents.map((n, i) => (
                         <div key={i}>
                           {n.minute > 0 ? `${n.minute}′ ` : ''}
-                          {n.icon} {n.text}
+                          {n.icon} {noticeDisplayText(n.text)}
                         </div>
                       ))}
                     </div>

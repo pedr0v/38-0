@@ -93,6 +93,15 @@ export function nativeStoreBusy(): boolean {
   return true
 }
 
+let subscriptionScreenOpened = false
+
+/** True once after `manageNativeSubscription` opened the store: the plan may have changed there. */
+export function takeSubscriptionScreenReturn(): boolean {
+  const opened = subscriptionScreenOpened
+  subscriptionScreenOpened = false
+  return opened
+}
+
 export function setNativeStoreUserId(userId: string | null) {
   nativeStoreUserId = userId
 }
@@ -364,6 +373,9 @@ export async function manageNativeSubscription(isCurrent?: () => boolean): Promi
   const platform = await purchasePlatform()
   const { store } = await getPurchaseModule()
   if (isCurrent && !isCurrent()) return { ok: false, error: SESSION_UNAVAILABLE }
+  // Set before the call: the plugin answers when the screen opens, not when the player comes back.
+  subscriptionScreenOpened = true
   const error = await store.manageSubscriptions(platform ?? undefined)
+  if (error) subscriptionScreenOpened = false
   return error ? { ok: false, error: error.message ?? error.code?.toString() ?? 'manage-failed' } : { ok: true }
 }

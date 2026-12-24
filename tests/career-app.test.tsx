@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import type { AuthValue } from '../src/authContext'
 import type { GameConfig } from '../src/screens/Home'
 
@@ -154,6 +154,24 @@ vi.mock('../src/screens/Season', async (original) => {
   }
 })
 
+// Vite transforms a lazy module the first time something imports it. On a loaded machine the squads
+// and the runtime took longer than a wait gives a screen to appear, so they are transformed here.
+beforeAll(async () => {
+  const { loadPool } = await import('../src/data/squads')
+  const { ENGINE_VERSION } = await import('../src/engine/engineVersion')
+  await Promise.all([loadPool('brasileirao', false, ENGINE_VERSION), loadPool('brasileirao', true, ENGINE_VERSION)])
+  // The catalogPools mock outlives a reset, so it must not hold the squads loaded above.
+  vi.resetModules()
+  await Promise.all([
+    import('../src/App'),
+    import('../src/gameFlow'),
+    vi.importActual('../src/career/runtime'),
+    vi.importActual('../src/screens/CareerDraft'),
+    vi.importActual('../src/components/career/CareerSeasonDesk'),
+    vi.importActual('../src/screens/Season'),
+  ])
+  vi.resetModules()
+}, 120_000)
 beforeEach(async () => {
   flags.enabled = true
   catalog.override = undefined

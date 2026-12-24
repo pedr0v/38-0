@@ -1167,3 +1167,55 @@ describe.each(['user', 'opp'] as const)('a penalty called for the %s side while 
     }
   }, 30_000)
 })
+
+// Another player stands where these takers have to go, and neither gives way.
+describe.each([
+  { blocker: 'the goalkeeper of the other side', team: 'opp', seed: 394, home: true, formation: '4-2-4', style: 'offensive', slotIndex: 5 },
+  { blocker: 'the goalkeeper of the other side', team: 'opp', seed: 1395, home: false, formation: '4-3-3', style: 'balanced', slotIndex: 6 },
+  { blocker: 'a forward of the other side', team: 'user', seed: 988, home: true, formation: '3-5-2', style: 'offensive', slotIndex: null },
+  { blocker: 'a forward of the other side', team: 'opp', seed: 1227, home: false, formation: '4-2-3-1', style: 'balanced', slotIndex: 8 },
+] as const)('a booking whose free kick is blocked by $blocker (seed $seed)', ({ team, seed, home, formation, style, slotIndex }) => {
+  it('restarts play from the spot of the foul without a jump, and the penalty that follows is taken', () => {
+    const booking: Sim3DFoul = {
+      incident: { minute: 30, icon: '🟨', text: '', team },
+      index: 0, team, playerName: 'Booked', slotIndex, card: 'yellow', ready: true,
+    }
+    const penalty = (kind: 'call' | 'missed'): Sim3DPenalty => ({
+      incident: { minute: 32, icon: '', text: '', team: 'user', penalty: kind, taker: 'Striker' },
+      index: 0, kind, team: 'user', takerName: 'Striker', ready: true,
+    })
+    const call = penalty('call')
+    const missed = penalty('missed')
+    const sim = createSim3DState(home, seed, formation, style)
+    for (let t = 0; t < 2 + (seed * 1.37) % 25; t += FIXED_DT) stepSim3D(sim, 20, 90, null)
+
+    const spot = { x: NaN, z: NaN }
+    let stopped = 0
+    let largestStep = 0
+    let largestRoll = 0
+    for (let t = 0; t < 30 && (sim.activeFoul || !stopped); t += FIXED_DT) {
+      const before = sim.players.map(({ x, z }) => ({ x, z }))
+      const { x: ballX, z: ballZ } = sim.ball
+      stepSim3D(sim, 29, 90, null, FIXED_DT, booking)
+      if (sim.activeFoul) {
+        Object.assign(spot, { x: sim.activeFoul.x, z: sim.activeFoul.z })
+        stopped += FIXED_DT
+      }
+      sim.players.forEach(({ x, z }, i) => { largestStep = Math.max(largestStep, Math.hypot(x - before[i].x, z - before[i].z)) })
+      largestRoll = Math.max(largestRoll, Math.hypot(sim.ball.x - ballX, sim.ball.z - ballZ))
+    }
+    expect(sim.action).toBe('free-kick')
+    expect(stopped).toBeLessThan(8)
+    expect(sim.ball).toMatchObject(spot)
+    const taker = sim.players[sim.carrierIndex]
+    expect(Math.hypot(taker.x - spot.x, taker.z - spot.z)).toBeLessThan(1.5)
+    expect(largestStep).toBeLessThan(0.45)
+    expect(largestRoll).toBeLessThan(1.5)
+
+    const fired: Sim3DPenalty[] = []
+    for (let t = 0; t < 45 && fired.length < 2; t += FIXED_DT) {
+      stepSim3D(sim, 31, 90, null, FIXED_DT, null, undefined, fired.length ? missed : call, (done) => fired.push(done))
+    }
+    expect(fired).toEqual([call, missed])
+  })
+})

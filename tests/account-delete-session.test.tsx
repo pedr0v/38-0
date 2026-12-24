@@ -637,3 +637,140 @@ describe("an account change while the browser's own question is open", () => {
     expect(sent()[0][1].headers).toEqual({ Authorization: 'Bearer token-user-a' })
   })
 })
+
+// Offline with an expired access token, the logout takes almost half a minute to give up.
+describe('the account sheet while it signs out', () => {
+  const DELETE = { pt: 'Apagar conta', en: 'Delete account', es: 'Borrar cuenta' }
+
+  function Sheet({ open }: { open: boolean }) {
+    const auth = useAuth()
+    return <>
+      <span data-testid="user">{auth.userId ?? 'none'}</span>
+      <button onClick={() => { auth.signOut().catch(() => {}) }}>leave elsewhere</button>
+      {open && <AccountModal open onClose={() => {}} />}
+    </>
+  }
+  const page = (open = true) => <AuthProvider><Sheet open={open} /></AuthProvider>
+  const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name })
+  const heldLogout = () => {
+    let settle: (error?: Error) => void = () => {}
+    signOut.mockImplementationOnce(() => new Promise((resolve) => {
+      settle = (error) => resolve({ error: error ?? null })
+    }))
+    return (error?: Error) => act(async () => { settle(error) })
+  }
+
+  beforeEach(() => setLang('pt'))
+
+  it.each([
+    ['pt', 'Sair', 'Saindo…'],
+    ['en', 'Sign out', 'Signing out…'],
+    ['es', 'Salir', 'Saliendo…'],
+  ] as const)('says so and holds its buttons (%s)', async (lang, idle, leaving) => {
+    setLang(lang)
+    const settle = heldLogout()
+    render(page())
+    fireEvent.click(await screen.findByRole('button', { name: idle }))
+    expect((await screen.findByRole<HTMLButtonElement>('button', { name: leaving })).disabled).toBe(true)
+    expect(button(DELETE[lang]).disabled).toBe(true)
+    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    await settle(new Error('Failed to fetch'))
+    expect(screen.getByTestId('user').textContent).toBe('none')
+    expect(screen.queryByRole('button', { name: leaving })).toBeNull()
+  })
+
+  it('still says so when it is closed and opened again, and is free for the next account', async () => {
+    const settle = heldLogout()
+    const { rerender } = render(page())
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair' }))
+    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    rerender(page(false))
+    expect(screen.queryByRole('button', { name: 'Saindo…' })).toBeNull()
+    rerender(page())
+    expect(button('Saindo…').disabled).toBe(true)
+    expect(button('Apagar conta').disabled).toBe(true)
+    await settle()
+    otherTab(session('user-a'))
+    expect(button('Sair').disabled).toBe(false)
+    expect(button('Apagar conta').disabled).toBe(false)
+  })
+
+  it('is free as soon as another account comes in, and stays so when the old sign-out ends', async () => {
+    const settle = heldLogout()
+    render(page())
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair' }))
+    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    otherTab(session('user-b'))
+    expect(button('Sair').disabled).toBe(false)
+    expect(button('Apagar conta').disabled).toBe(false)
+    await settle(new Error('Failed to fetch'))
+    expect(screen.getByTestId('user').textContent).toBe('user-b')
+    expect(button('Sair').disabled).toBe(false)
+  })
+
+  it('is free again when the sign-out could not run', async () => {
+    render(page())
+    await screen.findByRole('button', { name: 'Sair' })
+    let fail: (reason: Error) => void = () => {}
+    mocks.forgetPushDevice.mockImplementationOnce(() => new Promise((_, reject) => { fail = reject }))
+    fireEvent.click(screen.getByText('leave elsewhere'))
+    await waitFor(() => expect(mocks.forgetPushDevice).toHaveBeenCalledOnce())
+    expect(button('Saindo…').disabled).toBe(true)
+    await act(async () => { fail(new Error('push cleanup failed')) })
+    expect(button('Sair').disabled).toBe(false)
+    expect(button('Apagar conta').disabled).toBe(false)
+  })
+
+  describe('after a sign-in by code', () => {
+    const emailField = () => screen.findByPlaceholderText<HTMLInputElement>('seu@email.com')
+    const codeField = () => screen.findByPlaceholderText<HTMLInputElement>('código')
+
+    const askForCode = async (email: string) => {
+      fireEvent.change(await emailField(), { target: { value: email } })
+      fireEvent.click(button('Enviar código'))
+      return codeField()
+    }
+
+    const signInByCode = async () => {
+      stored = null
+      const client = await mocks.getSupabase()
+      client.auth.signInWithOtp = vi.fn(async () => ({ error: null }))
+      client.auth.verifyOtp = vi.fn(async () => {
+        stored = session('user-a')
+        return { data: { session: stored }, error: null }
+      })
+      render(page())
+      fireEvent.change(await askForCode('user-a@test.invalid'), { target: { value: '123456' } })
+      fireEvent.click(button('Confirmar'))
+      await screen.findByRole('button', { name: 'Sair' })
+    }
+
+    it('goes back to the e-mail step, with no code left', async () => {
+      await signInByCode()
+      fireEvent.click(button('Sair'))
+      await emailField()
+      expect(screen.queryByPlaceholderText('código')).toBeNull()
+      expect((await askForCode('user-b@test.invalid')).value).toBe('')
+    })
+
+    it('goes back to the e-mail step when another tab signs out', async () => {
+      await signInByCode()
+      otherTab(null)
+      await emailField()
+      expect(screen.queryByPlaceholderText('código')).toBeNull()
+    })
+
+    // The client tells the app that the session is over before its signOut() settles.
+    it('keeps the step of a new sign-in when the old sign-out ends after it', async () => {
+      await signInByCode()
+      const settle = heldLogout()
+      fireEvent.click(button('Sair'))
+      await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+      otherTab(null)
+      fireEvent.change(await askForCode('user-b@test.invalid'), { target: { value: '654' } })
+      await settle()
+      expect((await codeField()).value).toBe('654')
+      expect(screen.getByText('user-b@test.invalid')).toBeTruthy()
+    })
+  })
+})

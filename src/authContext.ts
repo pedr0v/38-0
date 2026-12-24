@@ -53,6 +53,7 @@ export interface AuthValue {
   signInWithGoogle: () => Promise<{ ok: boolean; error?: string }>
   signInWithApple: () => Promise<{ ok: boolean; error?: string }>
   signOut: () => Promise<void>
+  signingOut?: boolean // signOut is running for the account on screen
   // Deletes `account` only while it is the session of this client, with that session's own token.
   deleteAccount: (account: string | null, stillOpen?: () => boolean) => Promise<DeletionResult>
   refreshProfile: () => Promise<boolean> // resolves to the current paid state (for post-checkout polling)

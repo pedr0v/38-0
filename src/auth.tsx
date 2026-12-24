@@ -149,6 +149,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [generation, setGeneration] = useState(0)
   const isSessionCurrent = useCallback(() =>
     identityRef.current === userId && profileGenerationRef.current === generation, [userId, generation])
+  // The generation that is signing out. Another session has another one, so it never shows as leaving.
+  const [leavingGeneration, setLeavingGeneration] = useState<number | null>(null)
   // profiles.analytics_opt_out of the signed-in account (0172); undefined until a profile read.
   const analyticsOptOutRef = useRef<boolean | undefined>(undefined)
   const analyticsOptOutSyncRef = useRef<Promise<void>>(Promise.resolve())
@@ -588,7 +590,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Only this device: the account stays open on the player's other ones.
   const signOut = async () => {
-    if (userId) await leaveAccount(userId)
+    if (!userId) return
+    setLeavingGeneration(generation)
+    try {
+      await leaveAccount(userId)
+    } finally {
+      setLeavingGeneration((leaving) => leaving === generation ? null : leaving)
+    }
   }
 
   // `account` is the one the player was asked about. Another tab can sign in as someone else, or
@@ -740,6 +748,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     signInWithGoogle,
     signInWithApple,
     signOut,
+    signingOut: !!userId && leavingGeneration === generation,
     deleteAccount,
     refreshProfile,
     updateDisplayName,

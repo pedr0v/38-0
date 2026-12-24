@@ -428,6 +428,20 @@ function checkPixMemberToPatron(dbPort) {
   if (test.status !== 0) failCommand('Pix member to Patrono database test', test)
 }
 
+// The first Pix Automático installment on member days already paid by Pix (0275): a Patrono mandate, and
+// a member one while Stripe holds the clock open. The real claim, grant SQL and payment code, fake Woovi.
+function checkPixAutomaticFirstPayment(dbPort) {
+  console.log('Checking the first Pix Automático installment after member days already paid against the database...')
+  const test = runCommand('deno', [
+    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/pixAutomaticFirstPaymentDb.ts',
+  ], {
+    stdio: 'inherit',
+    timeout: 600_000,
+    env: { ...commandEnvironment, MP_SETTLEMENT_DB_URL: `postgres://postgres:postgres@127.0.0.1:${dbPort}/postgres` },
+  })
+  if (test.status !== 0) failCommand('Pix Automático first installment database test', test)
+}
+
 // A contraction must keep the code a rollback brings back working (migrationContractions.mjs). It
 // needs no database, so it runs before Docker and also where Docker is missing.
 const git = (gitArgs) => runCommand('git', gitArgs, { timeout: 10_000 })
@@ -567,6 +581,7 @@ try {
   checkStripeWebhookSavedPeriod(dbPort)
   checkOnePixCharge(dbPort)
   checkPixMemberToPatron(dbPort)
+  checkPixAutomaticFirstPayment(dbPort)
   console.log(`Running ${basename(smokePath)}...`)
   runSqlFile(containerName, smokePath, 'Smoke test')
   runSqlFile(containerName, weekendSmokePath, 'Weekend League smoke test')
@@ -622,6 +637,7 @@ try {
   runSqlFile(containerName, resolve(root, 'supabase/tests/black-2026-frame.sql'), 'Black 26 frame test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/patron-season-frames.sql'), 'Patrono season frames test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/woovi-renewal.sql'), 'Woovi renewal test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/woovi-first-installment.sql'), 'Woovi first installment test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/billing-payments.sql'), 'Billing payments test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/plan-change-job.sql'), 'Plan change job test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/annual-switch-offer.sql'), 'Annual offer to monthly members test')

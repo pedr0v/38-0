@@ -7,6 +7,8 @@ const BOUNCE_RESTITUTION = 0.56
 const GRASS_DECEL = 6.2 // m/s^2 rolling deceleration on mowed wet turf
 const AIR_DRAG = 0.12 // 1/s aerodynamic drag
 const MAGNUS_FACTOR = 0.26
+const GOAL_HALF_WIDTH = 3.66
+const GOAL_HEIGHT = 2.62
 
 export interface BallPhysicsState {
   x: number
@@ -113,6 +115,8 @@ export function returnDeadBall(ball: BallPhysicsState, x: number, z: number, tim
   const carrySpeed = (1 - s) * (1 - 3 * s)
   const dx = x - ball.x
   const dz = z - ball.z
+  const fromX = ball.x
+  const fromZ = ball.z
   ball.x += dx * pull + ball.vx * carry
   ball.z += dz * pull + ball.vz * carry
   ball.vx = dx * pullSpeed + ball.vx * carrySpeed
@@ -123,7 +127,19 @@ export function returnDeadBall(ball: BallPhysicsState, x: number, z: number, tim
     ball.y = BALL_RADIUS
     ball.vy = 0
   }
+  stopAtSideNet(ball, fromX, fromZ)
   containBall(ball, true)
+}
+
+/** Keeps a ball that would cross a side net in this step on the side it came from. */
+function stopAtSideNet(ball: BallPhysicsState, fromX: number, fromZ: number): void {
+  const wasInside = Math.abs(fromZ) <= GOAL_HALF_WIDTH
+  if (wasInside === Math.abs(ball.z) <= GOAL_HALF_WIDTH || ball.y > GOAL_HEIGHT) return
+  const netZ = Math.sign(wasInside ? ball.z : fromZ) * GOAL_HALF_WIDTH
+  const crossingX = fromX + ((ball.x - fromX) * (netZ - fromZ)) / (ball.z - fromZ)
+  if (Math.abs(crossingX) <= PITCH_LENGTH_M / 2) return
+  ball.z = wasInside ? netZ : fromZ
+  ball.vz = 0
 }
 
 /**
@@ -188,7 +204,7 @@ export function stepBallPhysics(ball: BallPhysicsState, dt = FIXED_DT, allowGoal
 function containBall(ball: BallPhysicsState, allowGoal: boolean): void {
   const halfL = PITCH_LENGTH_M / 2
   const halfW = PITCH_WIDTH_M / 2
-  const inGoalMouth = Math.abs(ball.z) <= 3.66 && ball.y <= 2.62
+  const inGoalMouth = Math.abs(ball.z) <= GOAL_HALF_WIDTH && ball.y <= GOAL_HEIGHT
   const netBackX = halfL + 2.15
 
   if (allowGoal && inGoalMouth && Math.abs(ball.x) > halfL) {

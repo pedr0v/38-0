@@ -1428,6 +1428,35 @@ async function cardRailOwned(db: BillingDbClient, userId: string, subscriptionId
   return !!data?.length
 }
 
+/** Whether `plan` ends the rail whatever tier it bills: a Patrono plan, or a new card subscription over the earlier one. */
+function endsEitherTier(rail: ReplacedRail, plan: BrCheckoutPlan): boolean {
+  return brRailSwitchEnds(plan, 'patron') || (rail === 'asaas' && plan.method === 'card')
+}
+
+/**
+ * What the row of an ended rail (one per rail, `subscription:<id>:replaced`) says to a payment of
+ * `plan`. A member plan ends less than the others: it leaves a Patrono rail charging. So the plan
+ * that wrote the row counts, not only its state:
+ *
+ * - `closed`: decided, nothing to ask again.
+ * - `reopened`: a member plan decided or is retrying it, and this plan ends more. It decides again,
+ *   and the row becomes its own: a Patrono card kept under a member mandate ends once the account
+ *   pays a Patrono mandate.
+ * - `held`: the removal is pending for a plan that ends more. A replay of the member payment would
+ *   decide to keep the rail and drop it, so it leaves the row alone.
+ *
+ * One way only, so the replays of two living plans never take the row from each other in turns.
+ */
+function takeoverOnRecord(rail: ReplacedRail, plan: BrCheckoutPlan, recorded: unknown): 'closed' | 'reopened' | 'held' | null {
+  const state = text(record(recorded).provider_status)
+  const pending = state === RAIL_STEP_FAILED || state === RAIL_STEP_GAVE_UP
+  if (!pending && state !== RAIL_STEP_CLOSED) return null
+  const writer = brPlanFromKey(record(record(recorded).context).plan)
+  if (writer && endsEitherTier(rail, plan) && !endsEitherTier(rail, writer)) return 'reopened'
+  if (!pending) return 'closed'
+  return writer && endsEitherTier(rail, writer) && !endsEitherTier(rail, plan) ? 'held' : null
+}
+
 /** How long the grant of a first installment may wait for Asaas to say what the card bills. */
 const CARD_END_READ_MS = 5_000
 
@@ -1439,7 +1468,8 @@ const CARD_END_READ_MS = 5_000
  * When Asaas does not answer in time, the plan billing recorded for the subscription decides: the
  * removal is retried until it is done. What still cannot be told is false, and the account keeps the
  * later of the two dates. Once a decision is on record the installment was already granted, so Asaas
- * is not asked again. Never throws, never blocks the grant.
+ * is not asked again, unless a member plan decided and this is a Patrono one (`takeoverOnRecord`).
+ * Never throws, never blocks the grant.
  */
 export async function cardEndsWithMandate(
   db: BillingDbClient,
@@ -1448,12 +1478,12 @@ export async function cardEndsWithMandate(
 ): Promise<boolean> {
   try {
     const { data: recorded } = await db.from('billing_attempts')
-      .select('status,provider_status')
+      .select('status,provider_status,context')
       .eq('provider', 'asaas')
       .eq('attempt_key', cardReplacementKey(input.previous))
       .maybeSingle()
     if (recorded?.status === 'canceled') return true
-    if (recorded?.provider_status === RAIL_STEP_CLOSED) return false
+    if (takeoverOnRecord('asaas', input.plan, recorded) === 'closed') return false
     if (!await cardRailOwned(db, input.userId, input.previous)) return false
     const bounded = { ...deps, deadline: Math.min(deps.deadline ?? Infinity, Date.now() + CARD_END_READ_MS) }
     let tier: MembershipTier | null
@@ -1488,19 +1518,21 @@ export const RAIL_TAKEOVER_STEP = { asaas: CARD_REPLACED_EVENT, woovi: MANDATE_R
  * what the step is about and how many retries failed in `context`. The rule of
  * `recordRailReplacementFailure`: an event that fails again leaves a row that is already pending
  * as it is (`recorded` is the row as the step read it), because the retry owns its wait and its
- * count. A failed retry counts on the row, and at `RAIL_RETRY_LIMIT` the row stops being retried.
- * Never throws.
+ * count. Not when that row is of a member plan and this one ends more (`takeoverOnRecord`): the
+ * retry goes by the plan on the row, and would keep the rail. A failed retry counts on the row, and
+ * at `RAIL_RETRY_LIMIT` the row stops being retried. Never throws.
  */
 async function recordTakeoverFailure(
   db: BillingDbClient,
   rail: ReplacedRail,
-  step: { attemptKey: string; userId: string; evidence: { removed: string; replacedBy: string; plan: string }; reason: string },
+  step: { attemptKey: string; userId: string; plan: BrCheckoutPlan; evidence: { removed: string; replacedBy: string; plan: string }; reason: string },
   recorded: unknown,
   retried?: { retries: number },
 ): Promise<void> {
   try {
     const state = text(record(recorded).provider_status)
-    if (!retried && (state === RAIL_STEP_FAILED || state === RAIL_STEP_GAVE_UP)) return
+    const pending = state === RAIL_STEP_FAILED || state === RAIL_STEP_GAVE_UP
+    if (!retried && pending && takeoverOnRecord(rail, step.plan, recorded) !== 'reopened') return
     const failed = failedRailStep(retried, {
       rail, step: RAIL_TAKEOVER_STEP[rail], plan: step.evidence.plan, subscription: step.evidence.removed, reason: step.reason,
     })
@@ -1560,7 +1592,8 @@ export function cardReplacementKey(subscriptionId: string): string {
  * A mandate's installments are read again every few hours for as long as it lives, so here every
  * decision leaves its row, also the ones that remove nothing (`ignored` + `RAIL_STEP_CLOSED`: the
  * subscription had stopped, or bills Patrono under a member mandate), and a decision on record is
- * not asked of Asaas again.
+ * not asked of Asaas again. The one exception is a decision of a member mandate, which a Patrono
+ * mandate takes again (`takeoverOnRecord`).
  */
 export async function replaceCardSubscription(
   db: BillingDbClient,
@@ -1576,14 +1609,16 @@ export async function replaceCardSubscription(
   let recorded: Record<string, unknown> | null | undefined
   try {
     const { data, error: recordedError } = await db.from('billing_attempts')
-      .select('status,provider_status')
+      .select('status,provider_status,context')
       .eq('provider', 'asaas')
       .eq('attempt_key', attemptKey)
       .maybeSingle()
     if (recordedError && recordedError.code !== 'PGRST116') throw new Error(`card-replacement-read-failed:${recordedError.code ?? 'unknown'}`)
     recorded = data
     if (recorded?.status === 'canceled') return 'already'
-    if (switching && recorded?.provider_status === RAIL_STEP_CLOSED) return 'closed'
+    const onRecord = takeoverOnRecord('asaas', input.plan, recorded)
+    if (switching && onRecord === 'closed') return 'closed'
+    if (onRecord === 'held') return 'skipped'
     // The subscription to remove comes from the server's own records. Even so, nothing is removed
     // at the provider unless billing itself tied that subscription to this account.
     if (!await cardRailOwned(db, input.userId, input.previous)) throw new RailStepClosed(NOT_OF_ACCOUNT)
@@ -1650,7 +1685,7 @@ export async function replaceCardSubscription(
     }
     if (!closed) {
       await recordTakeoverFailure(db, 'asaas', {
-        attemptKey, userId: input.userId, evidence, reason: detail ? `${reason} | ${detail}` : reason,
+        attemptKey, userId: input.userId, plan: input.plan, evidence, reason: detail ? `${reason} | ${detail}` : reason,
       }, recorded, retried)
       return 'failed'
     }
@@ -1697,7 +1732,8 @@ export function mandateReplacementKey(subscriptionId: string): string {
  * other cancel), `error` + `RAIL_STEP_FAILED` with the reason while Woovi refused (a later event of
  * the same first payment and the scheduled `retryMandateReplacements` run it again), `ignored` +
  * `RAIL_STEP_CLOSED` when the mandate bills Patrono under a member subscription, or nothing tells
- * what it bills. A row that is done or closed ends the step without a provider call. Never throws.
+ * what it bills. A row that is done or closed ends the step without a provider call, unless a member
+ * subscription closed it and this one is Patrono (`takeoverOnRecord`). Never throws.
  *
  * A pending row counts its failed retries and gives up like the one of a card subscription
  * (`replaceCardSubscription`, `retried`). Before it asks for the cancel again, the retry reads the
@@ -1732,14 +1768,16 @@ export async function replacePixMandate(
   }
   try {
     const { data, error: recordedError } = await db.from('billing_attempts')
-      .select('provider_status')
+      .select('provider_status,context')
       .eq('provider', 'woovi')
       .eq('attempt_key', attemptKey)
       .maybeSingle()
     if (recordedError && recordedError.code !== 'PGRST116') throw new Error(`mandate-replacement-read-failed:${recordedError.code ?? 'unknown'}`)
     recorded = data
     if (recorded?.provider_status === RAIL_STEP_DONE) return 'already'
-    if (recorded?.provider_status === RAIL_STEP_CLOSED) return 'closed'
+    const onRecord = takeoverOnRecord('woovi', input.plan, recorded)
+    if (onRecord === 'closed') return 'closed'
+    if (onRecord === 'held') return 'skipped'
     // Before anything is changed: only a rail the new subscription covers ends.
     const railTier = await recordedRailTier(db, 'woovi', input.userId, input.previous)
     if (!brRailSwitchEnds(input.plan, railTier)) {
@@ -1757,7 +1795,7 @@ export async function replacePixMandate(
     const reason = error instanceof WooviApiError ? error.diagnostic : error instanceof Error ? error.message : 'mandate-replacement-failed'
     if (!closed) {
       console.error('[membership-rails] previous Pix mandate NOT cancelled', JSON.stringify({ ...evidence, reason }))
-      await recordTakeoverFailure(db, 'woovi', { attemptKey, userId: input.userId, evidence, reason }, recorded, retried)
+      await recordTakeoverFailure(db, 'woovi', { attemptKey, userId: input.userId, plan: input.plan, evidence, reason }, recorded, retried)
       return 'failed'
     }
     await save({ provider_status: RAIL_STEP_CLOSED, error: reason.slice(0, 300) })

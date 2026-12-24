@@ -1133,3 +1133,37 @@ it('changes tactics without resetting player positions or the current ball actio
   expect(sim.action).toBe('dribble')
   expect(sim.rngState).toBe(rng)
 })
+
+// The broadcast gives a moment 30 s before it leaves 3D, and a slow phone runs the scene behind the clock.
+describe.each(['user', 'opp'] as const)('a penalty called for the %s side while the other one may have the ball', (team) => {
+  it('is on the spot well before the broadcast gives up on the scene, and is taken once', () => {
+    const incident = (kind: 'call' | 'missed'): Sim3DPenalty => ({
+      incident: { minute: 30, icon: '', text: '', team, penalty: kind, taker: 'Striker' },
+      index: 0, kind, team, takerName: 'Striker', ready: true,
+    })
+    const call = incident('call')
+    const missed = incident('missed')
+    for (let seed = 2; seed <= 180; seed += 2) {
+      const sim = createSim3DState(true, seed, '3-5-2', 'balanced')
+      for (let t = 0; t < 2 + (seed * 1.37) % 25; t += FIXED_DT) stepSim3D(sim, 20, 90, null)
+      const fired: Sim3DPenalty[] = []
+      let waited = 0
+      let kicks = 0
+      let largestStep = 0
+      let largestRoll = 0
+      for (let t = 0; t < 45 && fired.length < 2; t += FIXED_DT) {
+        const before = sim.players.map(({ x, z }) => ({ x, z }))
+        const { ball: { x: ballX, z: ballZ }, action } = sim
+        stepSim3D(sim, 29, 90, null, FIXED_DT, null, undefined, fired.length ? missed : call, (done) => fired.push(done))
+        if (!fired.length) waited += FIXED_DT
+        if (action === 'penalty' && sim.action === 'shot') kicks += 1
+        sim.players.forEach(({ x, z }, i) => { largestStep = Math.max(largestStep, Math.hypot(x - before[i].x, z - before[i].z)) })
+        largestRoll = Math.max(largestRoll, Math.hypot(sim.ball.x - ballX, sim.ball.z - ballZ))
+      }
+      expect({ seed, fired, kicks }).toEqual({ seed, fired: [call, missed], kicks: 1 })
+      expect({ seed, inTime: waited < 24 }).toEqual({ seed, inTime: true })
+      expect(largestStep).toBeLessThan(0.45)
+      expect(largestRoll).toBeLessThan(1.5)
+    }
+  }, 30_000)
+})

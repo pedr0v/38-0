@@ -167,8 +167,7 @@ button {
   outline-offset: 4px;
 }
 
-/* The old hero giant-score shadow language lives on in the masthead logo (owner, 16/07):
-   gold under the 38, soft ink under the 0. */
+/* The old hero giant-score shadow lives on under the 0 of the logo (owner, 16/07). */
 .logo .zero { color: var(--red); text-shadow: 3px 3px 0 rgba(var(--ink-rgb), 0.18); }
 .masthead .logo { align-self: flex-end; margin-bottom: -2px; }
 

@@ -217,7 +217,7 @@ describe('membership badge', () => {
     const view = render(
       <>
         <p>{badge}</p>
-        <div className="public-room">{badge}</div>
+        <div className="ranking-name-cell">{badge}</div>
         <div className="club-profile-membership">{badge}</div>
         <div className="pass-rank-row">{badge}</div>
         <div className="weekend-league-top"><span className="team-name-label is-member">{badge}</span></div>

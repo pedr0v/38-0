@@ -87,6 +87,20 @@ describe.each(['user', 'opp'] as const)('a missed penalty of the %s side the sce
   })
 })
 
+it.each([2, 24, 38, 42, 54, 56])('a missed penalty whose attack takes 15 s to reach the box goes straight to the spot (seed %s)', (seed) => {
+  const sim = createSim3DState(true, seed)
+  for (let t = 0; t < 20; t += FIXED_DT) stepSim3D(sim, 35, 90, null)
+  const missed = penalty('missed', 36, 'opp')
+  let waited = 0
+  for (; waited < PRESENTATION_LIMIT_S && sim.action !== 'penalty'; waited += FIXED_DT) {
+    stepSim3D(sim, 36, 90, null, FIXED_DT, null, undefined, missed)
+    expect(sim.activeFoul?.isPenalty).not.toBe(true)
+  }
+  expect(waited).toBeGreaterThan(14.9)
+  // A pass on its way at that moment is let through first.
+  expect(waited).toBeLessThan(17)
+})
+
 describe('a penalty called at 45′ and missed at 46′ in a room', () => {
   function playFrames() {
     vi.stubGlobal('Path2D', class {})

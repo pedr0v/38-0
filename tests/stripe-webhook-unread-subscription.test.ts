@@ -2,7 +2,7 @@
 // stripe-webhook entrypoint runs with the real shared modules: the first delivery gives the access
 // and the tier that was paid, and the event Stripe resends brings the exact dates without granting
 // twice or passing over anything newer. Only Stripe, the database and the analytics senders are
-// fakes; the grant fake follows the Stripe branch of grant_billing_entitlement (0224).
+// fakes; the grant fake follows the Stripe branch of grant_billing_entitlement (0272).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
@@ -74,7 +74,7 @@ const world = {
   patronWrites: 0,
 }
 
-type Moment = 'before the grant' | 'after the grant' | 'after write 1' | 'after write 2'
+type Moment = 'before the grant' | 'before the takeback' | 'after the grant' | 'after write 1' | 'after write 2'
 
 function reach(moment: Moment | `after write ${number}`) {
   if (world.landing?.at !== moment) return
@@ -109,7 +109,7 @@ class FakeStripe {
 
 const time = (value: unknown) => Date.parse(String(value))
 
-/** The Stripe branch of grant_billing_entitlement (0224): claim the key, keep the event order. */
+/** The Stripe branch of grant_billing_entitlement (0272): claim the key, keep the event order. */
 function grant(params: Row): boolean {
   const { profile } = world
   const patch = params.p_profile_patch as Row
@@ -120,6 +120,7 @@ function grant(params: Row): boolean {
   const last = profile.stripe_event_created_at as number | null
   if (last !== null && created < last) return false
   if (last === created && (paid ? profile.paid === true : profile.paid !== true)) return false
+  if (!paid && patch._stripe_unless_renewing === true && profile.renews_at) return false
   const timed = !paid && !!profile.paid_until && time(profile.paid_until) > Date.now()
   const patronUntil = patch._membership_patron_until
   if (paid && params.p_tier === 'patron' && patronUntil && !(time(profile.patron_until) > time(patronUntil))) {
@@ -137,21 +138,27 @@ function grant(params: Row): boolean {
 
 const PIX_ACCESS = 33 * DAY * 1000
 const PIX_VISIBLE = 30 * DAY * 1000
+/** Every one-off Pix sends its renewal date, and the grant saves it. */
+const pixRenewsAt = () => new Date(Date.now() + PIX_VISIBLE).toISOString()
 /** The Pix branch of the same function: it adds to the clocks the row has at that moment. */
 const pix = {
   month() {
     const { profile } = world
     const extended = (value: unknown) => new Date(Math.max(Date.now(), value ? time(value) : 0) + PIX_ACCESS).toISOString()
     const openEnded = profile.paid === true && !profile.paid_until
-    Object.assign(profile, { paid: true, paid_until: openEnded ? null : extended(profile.paid_until), patron_until: extended(profile.patron_until) })
+    Object.assign(profile, {
+      paid: true,
+      paid_until: openEnded ? null : extended(profile.paid_until),
+      patron_until: extended(profile.patron_until),
+      renews_at: pixRenewsAt(),
+    })
   },
   /** The upgrade of a Pix member: Patrono for the rest of the days already paid. */
   upgrade() {
     const { profile } = world
     const patron = profile.patron_until ?? profile.paid_until
     profile.patron_until = time(patron) > time(profile.paid_until) ? patron : profile.paid_until
-    // Every one-off Pix sends its renewal date, and the grant saves it.
-    profile.renews_at = new Date(Date.now() + PIX_VISIBLE).toISOString()
+    profile.renews_at = pixRenewsAt()
   },
 }
 
@@ -174,6 +181,7 @@ const db = {
   rpc: async (name: string, params: Row) => {
     if (name === 'grant_billing_entitlement') {
       reach('before the grant')
+      if (String(params.p_grant_key).endsWith(':ended')) reach('before the takeback')
       const data = grant(params)
       reach('after the grant')
       return { data, error: null }
@@ -694,6 +702,29 @@ describe('a subscription that is over gives no access', () => {
       expect(world.profile).toMatchObject({ paid: true, paid_until: paidUntil, renews_at: renewsAt })
       expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidUntil))
     })
+
+    // The webhook has read the profile and is about to take the access back: only the grant, which
+    // holds the row, can see this payment.
+    it.each(payments.flatMap((payment) => purchases.map(([cycle, overrides]) => ({ ...payment, cycle, overrides }))))(
+      'keeps $name paid while the access of a $cycle purchase is being taken back', async ({ overrides, pay, profile }) => {
+        vi.setSystemTime((opened + 605) * 1000)
+        Object.assign(world.profile, profile)
+        const deliverIt = () => deliver('checkout.session.completed', opened + 600, session({ created: opened, ...overrides }))
+        world.unread = stripeError('Stripe is down', 500)
+        expect(await deliverIt()).toEqual(RESEND)
+        world.unread = null
+        world.subscriptions.set('sub_new', subscription({ status: 'canceled' }))
+        vi.setSystemTime((opened + 1800) * 1000)
+        let paid: Row = {}
+        world.landing = { at: 'before the takeback', pay: () => { pay(); paid = { ...world.profile } } }
+        expect(await deliverIt()).toEqual(OK)
+        expect(paid).toMatchObject({ paid: true, renews_at: pixRenewsAt() })
+        expect(world.profile).toMatchObject({ paid: true, renews_at: paid.renews_at, patron_until: paid.patron_until })
+        expect(asPatron()).toBe(true)
+        // Nothing is left for a later resend to take.
+        expect(await deliverIt()).toEqual(OK)
+        expect(world.profile).toMatchObject({ paid: true, renews_at: paid.renews_at, patron_until: paid.patron_until })
+      })
   })
 
   it('keeps the time a Brazilian payment still gives when it takes the card access back', async () => {

@@ -113,11 +113,13 @@ export interface BlackFridayAccount {
   provider: string | null
   paidUntil?: string | null
   patronUntil?: string | null
+  /** When Stripe charges next. A Stripe member has no `paidUntil`: this is what tells a year from a month. */
+  renewsAt?: string | null
 }
 
 /** The account facts of the signed-in session (`useAuth`), as every Black Friday surface reads them. */
 export function blackFridayAccount(auth: Pick<AuthValue, 'isRegistered' | 'paid' | 'patron' | 'lifetimeMember'
-  | 'lifetimePatron' | 'subscriptionActive' | 'subscriptionCanceled' | 'provider' | 'paidUntil' | 'patronUntil'>): BlackFridayAccount {
+  | 'lifetimePatron' | 'subscriptionActive' | 'subscriptionCanceled' | 'provider' | 'paidUntil' | 'patronUntil' | 'renewsAt'>): BlackFridayAccount {
   return {
     isRegistered: auth.isRegistered,
     paid: auth.paid,
@@ -129,6 +131,7 @@ export function blackFridayAccount(auth: Pick<AuthValue, 'isRegistered' | 'paid'
     provider: auth.provider,
     paidUntil: auth.paidUntil ?? null,
     patronUntil: auth.patronUntil ?? null,
+    renewsAt: auth.renewsAt ?? null,
   }
 }
 
@@ -217,6 +220,9 @@ export function blackFridayUsdOfferEligible(offer: BlackFridayOfferKey, account:
   // charge on top of days already paid. The lifetime timestamp is not such a clock.
   const paidUntil = account.paidUntil ? Date.parse(account.paidUntil) : NaN
   if (Number.isFinite(paidUntil) && paidUntil > now && !isLifetimeUntil(account.paidUntil)) return false
+  // A Stripe member whose next charge is more than 45 days away already paid the year.
+  const renewsAt = account.renewsAt ? Date.parse(account.renewsAt) : NaN
+  if (account.paid && !account.paidUntil && renewsAt > now + 45 * DAY_MS) return false
   if (offer === 'patron-annual') {
     if (account.lifetimePatron) return false
     const patronUntil = account.patronUntil ? Date.parse(account.patronUntil) : NaN
@@ -231,7 +237,8 @@ export function blackFridayUsdOfferEligible(offer: BlackFridayOfferKey, account:
 
 /**
  * Whether to show an offer to this account. The server's answer wins (it also knows what the account
- * already bought); the mirrors above cover visitors and an older server.
+ * already bought); the mirrors above cover visitors, an older server and an account that changed since
+ * the answer (`usePromoStatus`).
  */
 export function blackFridayOfferVisible(offer: BlackFridayOffer, account: BlackFridayAccount, now: number): boolean {
   if (offer.eligible !== null) return offer.eligible

@@ -18,6 +18,7 @@ interface PromoAccount {
   patron: boolean
   paidUntil?: string | null
   patronUntil?: string | null
+  renewsAt?: string | null
   provider: string | null
   subscriptionActive: boolean
   subscriptionCanceled?: boolean
@@ -138,7 +139,7 @@ const readEmpty = () => EMPTY_SNAPSHOT
  */
 export function promoAccountKey(account: PromoAccount): string {
   return [account.userId ?? 'guest', account.paid, account.patron, account.paidUntil ?? '', account.patronUntil ?? '',
-    account.provider ?? '', account.subscriptionActive, account.subscriptionCanceled === true].join('|')
+    account.renewsAt ?? '', account.provider ?? '', account.subscriptionActive, account.subscriptionCanceled === true].join('|')
 }
 
 /** The user of an account key (`promoAccountKey` puts it first). */
@@ -147,8 +148,9 @@ const userOf = (accountKey: string | undefined) => accountKey?.split('|', 1)[0]
 /**
  * The promo rows of the shared read. A reader that is not `enabled` neither reads nor keeps the
  * read going. `accountKey` (`promoAccountKey`) is what the answer is for: a change (sign-in,
- * sign-out, a purchase) reads again at once, and until that answer arrives the rows of another user
- * come without their per-account columns.
+ * sign-out, a purchase) reads again at once. Until that answer arrives the per-account columns of the
+ * rows keep only what still holds: nothing for another user, and for the same user the refusals (an
+ * offer sells once per account). An approval may be of the offer just bought, so it no longer counts.
  */
 export function usePromoStatus(enabled: boolean, accountKey: string): { rows: readonly MembershipPromoStatus[]; loaded: boolean } {
   // Before the store subscription reads (layout effects run first), so that read already counts
@@ -160,10 +162,12 @@ export function usePromoStatus(enabled: boolean, accountKey: string): { rows: re
   useEffect(() => {
     if (enabled && readAccount !== accountKey) refreshPromoSnapshot()
   }, [enabled, accountKey])
-  const own = userOf(state.account) === userOf(accountKey)
-  const rows = useMemo(
-    () => own ? state.rows : state.rows.map((row) => ({ ...row, eligible: null, eligibleUsd: null })),
-    [own, state.rows],
-  )
+  const current = state.account === accountKey
+  const sameUser = userOf(state.account) === userOf(accountKey)
+  const rows = useMemo(() => {
+    if (current) return state.rows
+    const kept = (answer: boolean | null | undefined) => sameUser && answer === false ? false : null
+    return state.rows.map((row) => ({ ...row, eligible: kept(row.eligible), eligibleUsd: kept(row.eligibleUsd) }))
+  }, [current, sameUser, state.rows])
   return { rows, loaded: state.loaded }
 }

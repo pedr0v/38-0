@@ -3,7 +3,7 @@ import { useAuth } from '../authContext'
 import { L } from '../i18n'
 import { isNativeExperience } from '../native'
 import { PIX_INSTABILITY_NOTICE } from '../billing'
-import { blackFridayAccount, blackFridayAccountKey, blackFridayCountdown, blackFridayMoney, useBlackFridayOffers, type BlackFridayOffer } from '../blackFriday'
+import { blackFridayAccount, blackFridayAccountKey, blackFridayCountdown, blackFridayMoney, blackFridayOfferVisible, useBlackFridayOffers, type BlackFridayOffer } from '../blackFriday'
 import { showAnnouncementForHost } from './announceLogic'
 import { pixNoticeText } from './pixNoticeText'
 import './BlackFridayBand.css'
@@ -44,14 +44,15 @@ function blackFridayBarText(offers: readonly BlackFridayOffer[], now: number): s
 
 export function AnnounceBar({ onBlackFriday }: { onBlackFriday?: () => void }) {
   const auth = useAuth()
+  const account = blackFridayAccount(auth)
   // Keyed by the account, so the per-account answer is read again on sign-in, sign-out or a purchase
   // even when the bar is the only reader on screen.
-  const { offers: openOffers, now } = useBlackFridayOffers(blackFridayAccountKey({ ...blackFridayAccount(auth), userId: auth.userId }))
+  const { offers: openOffers, now } = useBlackFridayOffers(blackFridayAccountKey({ ...account, userId: auth.userId }))
   // A signed-in account that can no longer take an offer (bought it, or the server refuses it) is
   // not invited to it. Visitors get no per-account answer and see every open offer. While the window
   // is open the bar still announces the Black Friday to everyone (Pedro, 13/11): an account with
   // nothing left to buy sees every open offer, as an announcement.
-  const mine = openOffers.filter((offer) => offer.eligible !== false)
+  const mine = openOffers.filter((offer) => blackFridayOfferVisible(offer, account, now))
   const offers = mine.length > 0 ? mine : openOffers
   // The Brazilian notices keep to the Brazilian host. The USD offers are for visitors outside Brazil,
   // who mostly arrive on the other hosts of the site.

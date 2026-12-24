@@ -150,7 +150,9 @@ const userOf = (accountKey: string | undefined) => accountKey?.split('|', 1)[0]
  * read going. `accountKey` (`promoAccountKey`) is what the answer is for: a change (sign-in,
  * sign-out, a purchase) reads again at once. Until that answer arrives the per-account columns of the
  * rows keep only what still holds: nothing for another user, and for the same user the refusals (an
- * offer sells once per account). An approval may be of the offer just bought, so it no longer counts.
+ * offer sells once per account). The approval of a Black Friday offer may be of the one just bought,
+ * so it no longer counts. The free trial keeps its approval: taking it makes the account a member,
+ * and a member is never offered it (`useMemberTrial`).
  */
 export function usePromoStatus(enabled: boolean, accountKey: string): { rows: readonly MembershipPromoStatus[]; loaded: boolean } {
   // Before the store subscription reads (layout effects run first), so that read already counts
@@ -166,8 +168,11 @@ export function usePromoStatus(enabled: boolean, accountKey: string): { rows: re
   const sameUser = userOf(state.account) === userOf(accountKey)
   const rows = useMemo(() => {
     if (current) return state.rows
-    const kept = (answer: boolean | null | undefined) => sameUser && answer === false ? false : null
-    return state.rows.map((row) => ({ ...row, eligible: kept(row.eligible), eligibleUsd: kept(row.eligibleUsd) }))
+    return state.rows.map((row) => {
+      const kept = (answer: boolean | null | undefined) =>
+        sameUser && (answer === false || !row.key.startsWith('black-2026-')) ? answer : null
+      return { ...row, eligible: kept(row.eligible), eligibleUsd: kept(row.eligibleUsd) }
+    })
   }, [current, sameUser, state.rows])
   return { rows, loaded: state.loaded }
 }

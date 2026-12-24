@@ -136,6 +136,7 @@ function grant(params: Row): boolean {
 }
 
 const PIX_ACCESS = 33 * DAY * 1000
+const PIX_VISIBLE = 30 * DAY * 1000
 /** The Pix branch of the same function: it adds to the clocks the row has at that moment. */
 const pix = {
   month() {
@@ -149,6 +150,8 @@ const pix = {
     const { profile } = world
     const patron = profile.patron_until ?? profile.paid_until
     profile.patron_until = time(patron) > time(profile.paid_until) ? patron : profile.paid_until
+    // Every one-off Pix sends its renewal date, and the grant saves it.
+    profile.renews_at = new Date(Date.now() + PIX_VISIBLE).toISOString()
   },
 }
 
@@ -640,19 +643,18 @@ describe('a subscription that is over gives no access', () => {
     expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidUntil))
   })
 
-  describe('Patrono paid by Pix while the first delivery is being handled', () => {
+  describe('Patrono paid by Pix before the resend finds the subscription over', () => {
     // From March 1 one month and its grace is 34 days, so the provisional date covers the 33 Pix days.
     const opened = seconds('2027-03-01T12:00:00Z')
     const patronAnnual = { user_id: USER, plan: 'black-2026-patron-annual-usd' }
     const purchases: [string, Row][] = [['monthly', {}], ['yearly', { metadata: patronAnnual }]]
-    const granted: Moment[] = ['before the grant', 'after the grant']
-    const payments: { name: string; pay: () => void; profile: Row; moments: Moment[] }[] = [
-      { name: 'a Pix month', pay: pix.month, profile: {}, moments: [...granted, 'after write 1', 'after write 2'] },
-      // It adds no day of its own, so it has to land before the provisional date does.
-      { name: 'a Pix upgrade', pay: pix.upgrade, profile: { paid: true, paid_until: iso(opened + 20 * DAY) }, moments: granted },
+    const moments: Moment[] = ['before the grant', 'after the grant', 'after write 1', 'after write 2']
+    const payments: { name: string; pay: () => void; profile: Row }[] = [
+      { name: 'a Pix month', pay: pix.month, profile: {} },
+      { name: 'a Pix upgrade', pay: pix.upgrade, profile: { paid: true, paid_until: iso(opened + 20 * DAY) } },
     ]
 
-    it.each(payments.flatMap(({ moments, ...payment }) => moments.flatMap((at) => purchases.map(
+    it.each(payments.flatMap((payment) => moments.flatMap((at) => purchases.map(
       ([cycle, overrides]) => ({ ...payment, at, cycle, overrides }),
     ))))('keeps $name paid $at of a $cycle purchase whose subscription ended', async ({ at, overrides, pay, profile }) => {
       vi.setSystemTime((opened + 605) * 1000)
@@ -669,6 +671,28 @@ describe('a subscription that is over gives no access', () => {
       expect(await deliverIt()).toEqual(OK)
       expect(time(paidPatron)).toBeGreaterThan(Date.now())
       expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidPatron))
+    })
+
+    // The upgrade adds no day, so the clock keeps the exact provisional value the takeback looks for:
+    // only the renewal date tells that a payment stands behind it.
+    it.each(purchases)('keeps a Pix upgrade paid between a %s purchase and the resend that finds its subscription over', async (_cycle, overrides) => {
+      const paidUntil = iso(opened + 20 * DAY)
+      vi.setSystemTime((opened + 605) * 1000)
+      Object.assign(world.profile, { paid: true, paid_until: paidUntil })
+      const deliverIt = () => deliver('checkout.session.completed', opened + 600, session({ created: opened, ...overrides }))
+      world.unread = stripeError('Stripe is down', 500)
+      expect(await deliverIt()).toEqual(RESEND)
+      const provisional = world.profile.patron_until
+      expect(time(provisional)).toBeGreaterThan(time(paidUntil))
+      vi.setSystemTime((opened + 1800) * 1000)
+      pix.upgrade()
+      const { renews_at: renewsAt } = world.profile
+      expect(world.profile.patron_until).toBe(provisional)
+      world.unread = null
+      world.subscriptions.set('sub_new', subscription({ status: 'canceled' }))
+      expect(await deliverIt()).toEqual(OK)
+      expect(world.profile).toMatchObject({ paid: true, paid_until: paidUntil, renews_at: renewsAt })
+      expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidUntil))
     })
   })
 

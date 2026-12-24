@@ -82,6 +82,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { createElement, type ReactElement } from 'react'
 import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
+import { jogarEditionDate } from '../src/components/home/jogarEdition'
 import { JogarMasthead } from '../src/components/home/JogarMasthead'
 import { challengeDayIndex, challengeNumber, dailyChallengeFor, groupForDaily, todaysChallenge } from '../src/engine/daily'
 import { setLang } from '../src/i18n'
@@ -729,6 +730,27 @@ describe('the masthead of the Jogar tab', () => {
     setLang('en')
     render(createElement(JogarMasthead))
     expect(document.querySelector('.jogar-edition > span')?.textContent).toBe('Friday · Nov 20, 2026')
+  })
+
+  // Courier Prime is monospaced, 0.6em a letter, so the width of the line follows from its letters.
+  it.each(['pt', 'en', 'es'] as const)('fits the date and the number of any day on a 320px screen (%s)', (lang) => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-11-20T15:00:00Z'))
+    setLang(lang)
+    render(createElement(JogarMasthead))
+    const line = document.querySelector('.jogar-edition') as HTMLElement
+    const edition = line.lastElementChild!.textContent!.replace(/\d+/, '1234')
+    const days = Array.from({ length: 366 }, (_, day) => jogarEditionDate(Date.UTC(2028, 0, 1 + day, 15)))
+    const letters = Math.max(...days.map((day) => day.length)) + edition.length
+    const css = readFileSync(resolve(__dirname, '../src/components/home/JogarMasthead.css'), 'utf8')
+    const spare = (width: number) => {
+      const winners = createCssResolver([css], { width }).winners(line)
+      const size = (property: string) => parseFloat(winners.get(property)!.value)
+      expect(winners.get('letter-spacing')!.value).toMatch(/em$/)
+      return width - 2 * 16 - size('gap') - letters * size('font-size') * (0.6 + size('letter-spacing'))
+    }
+    for (let width = 320; width <= 390; width++) expect(spare(width), `${width}px`).toBeGreaterThanOrEqual(0)
+    expect(createCssResolver([css], { width: 390 }).winners(line).get('letter-spacing')?.value).toBe('0.1em')
   })
 })
 

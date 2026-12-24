@@ -246,7 +246,8 @@ const paths = (markup: string) => [...markup.matchAll(/ d="([^"]+)"/g)].map((mat
 const mounted = (markup: string) => new DOMParser().parseFromString(markup, 'text/html').body.firstElementChild!
 
 describe('the critical CSS of index.html', () => {
-  const sources = [...parseRules(shellCss), ...parseRules(mastheadCss)].filter((rule) => rule.media === null)
+  const appRules = [...parseRules(shellCss), ...parseRules(mastheadCss)]
+  const sources = appRules.filter((rule) => rule.media === null)
   const flat = (selector: string) => selector.replace(/\s+/g, ' ').trim()
   const block = /\/\* phone-first-paint:start \*\/([\s\S]*?)\/\* phone-first-paint:end \*\//.exec(criticalCss)?.[1] ?? ''
   // What a rule of the app says that a static box does not need: it never moves, is never pressed
@@ -257,8 +258,7 @@ describe('the critical CSS of index.html', () => {
     const rules = parseRules(block)
     expect(rules.length).toBeGreaterThan(15)
     for (const rule of rules) {
-      expect(rule.media, rule.selector).toBeNull()
-      const same = sources.filter((source) => flat(source.selector) === flat(rule.selector))
+      const same = appRules.filter((source) => source.media === rule.media && flat(source.selector) === flat(rule.selector))
       expect(same.length, `${flat(rule.selector)} is a rule of the app`).toBeGreaterThan(0)
       const app = same.flatMap((source) => declarations(source.body))
       const critical = declarations(rule.body)
@@ -266,6 +266,9 @@ describe('the critical CSS of index.html', () => {
       const left = app.filter((declaration) => !critical.some((mine) => mine.property === declaration.property))
       expect(left.filter((declaration) => !notForAStaticBox.has(declaration.property)), `${flat(rule.selector)} leaves out`).toEqual([])
     }
+    // A line of the masthead that changes on a narrow phone changes in the first paint too.
+    const narrow = (list: typeof rules) => list.filter((rule) => rule.media !== null && rule.selector.includes('.jogar-')).map((rule) => `${rule.media} ${flat(rule.selector)}`)
+    expect(narrow(rules)).toEqual(narrow(parseRules(mastheadCss)))
   })
 
   // The cascade of the critical CSS alone, which is all the first paint has, over the static page.

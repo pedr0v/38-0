@@ -1,6 +1,7 @@
 /* The public page shares the editor's identity card and theme palette. */
 .multiplayer-profile-screen.club-profile-page { --profile-ink:var(--ink); --profile-surface:var(--paper-card); --profile-accent:var(--green); max-width:1240px; margin:auto; padding:20px 24px 72px; color:var(--ink); }
 .multiplayer-profile-screen.club-profile-page::before { display:none; }
+.multiplayer-profile-screen > .link-btn, .multiplayer-profile-topbar > .link-btn { color:var(--green-dark); }
 .club-profile-page .multiplayer-profile-topbar { border-bottom:3px solid var(--ink); padding-bottom:14px; margin-bottom:28px; }
 .club-profile-page .multiplayer-profile-topbar .btn { box-shadow:none; }
 .club-profile-page .club-profile-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; padding:32px; margin:0 0 30px; }

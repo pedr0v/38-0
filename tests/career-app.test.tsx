@@ -1190,7 +1190,7 @@ it('drops a matchday update that waits for the catalog when the player leaves th
 }, 60_000)
 
 it.each((['draft', 'season'] as const).flatMap((stage) =>
-  (['before', 'after'] as const).map((account) => ({ stage, account }))))('keeps a resumed Career $stage when the saved Play season finishes loading, with the account known $account Back', async ({ stage, account }) => {
+  (['at page load', 'before Back', 'after Back'] as const).map((account) => ({ stage, account }))))('keeps a resumed Career $stage when the saved Play season finishes loading, with the account known $account', async ({ stage, account }) => {
   const first = await mount('/carreira', 'account-a', 'rail')
   const marker = await startCareerGame(stage)
   const { POOLS, startSeason } = await import('./harness')
@@ -1214,14 +1214,14 @@ it.each((['draft', 'season'] as const).flatMap((stage) =>
   try {
     history.replaceState(null, '', '/')
     history.pushState(null, '', '/play')
-    const view = await mount('/play', 'account-a', 'rail', 'en', false)
-    if (account === 'before') await view.resolveAccount()
+    const view = await mount('/play', 'account-a', 'rail', 'en', account === 'at page load')
+    if (account === 'before Back') await view.resolveAccount()
     await act(async () => {
       const gone = new Promise((done) => window.addEventListener('popstate', done, { once: true }))
       history.back()
       await gone
     })
-    if (account === 'after') await view.resolveAccount()
+    if (account === 'after Back') await view.resolveAccount()
     fireEvent.click(await screen.findByRole('link', { name: 'Career' }))
     fireEvent.click(await screen.findByRole('button', { name: stage === 'draft' ? 'Resume draft' : 'Resume Career' }))
     await screen.findByText(marker)

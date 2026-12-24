@@ -2,7 +2,12 @@
 // Every case here is a way that decision costs real money or real progress if it goes wrong.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const nativeMocks = vi.hoisted(() => ({ isNativeApp: vi.fn(() => false) }))
+type UpdaterEvent = { percent?: number; version?: string; bundle?: { id: string; version: string } }
+
+const nativeMocks = vi.hoisted(() => ({
+  isNativeApp: vi.fn(() => false),
+  nativePlatform: vi.fn(() => 'android'),
+}))
 const billingMocks = vi.hoisted(() => ({ nativeStoreBusy: vi.fn(() => false) }))
 const updaterMocks = vi.hoisted(() => ({
   notifyAppReady: vi.fn(async () => {}),
@@ -10,11 +15,13 @@ const updaterMocks = vi.hoisted(() => ({
   reset: vi.fn(async () => {}),
   getLatest: vi.fn(),
   download: vi.fn(),
-  addListener: vi.fn<(event: string, listener: (state: { percent?: number; bundle: { id: string; version: string } }) => void) => Promise<{ remove: () => void }>>(async () => ({ remove: vi.fn() })),
+  triggerUpdateCheck: vi.fn(),
+  addListener: vi.fn<(event: string, listener: (state: UpdaterEvent) => void) => Promise<{ remove: () => void }>>(async () => ({ remove: vi.fn() })),
 }))
 
 vi.mock('../src/native', () => ({
   isNativeApp: nativeMocks.isNativeApp,
+  nativePlatform: nativeMocks.nativePlatform,
 }))
 
 vi.mock('../src/nativeBilling', () => ({
@@ -42,6 +49,7 @@ beforeEach(() => {
   resetOtaForTests()
   vi.clearAllMocks()
   nativeMocks.isNativeApp.mockReturnValue(false)
+  nativeMocks.nativePlatform.mockReturnValue('android')
   billingMocks.nativeStoreBusy.mockReturnValue(false)
 })
 
@@ -328,5 +336,261 @@ describe('OTA update that gets no answer', () => {
     expect(updaterMocks.getLatest).toHaveBeenCalledTimes(1)
     expect(updaterMocks.download).toHaveBeenCalledTimes(1)
     expect(updaterMocks.set).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('OTA download the plugin already runs by itself', () => {
+  const latest = { version: '1.2.0', url: 'https://updates.example/1.2.0.zip' }
+
+  beforeEach(async () => {
+    vi.useFakeTimers()
+    nativeMocks.isNativeApp.mockReturnValue(true)
+    updaterMocks.getLatest.mockReset()
+    updaterMocks.download.mockReset()
+    updaterMocks.triggerUpdateCheck.mockReset()
+    updaterMocks.getLatest.mockResolvedValue(latest)
+    setOtaScreen('home')
+    initializeOta()
+    markRealScreen()
+    await vi.waitFor(() => expect(updaterMocks.addListener).toHaveBeenCalled())
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  function emit(event: string, state: UpdaterEvent = {}) {
+    for (const [name, listener] of updaterMocks.addListener.mock.calls) {
+      if (name === event) listener(state)
+    }
+  }
+
+  const progress = (percent: number, version = latest.version) =>
+    emit('download', { percent, bundle: { id: 'background', version } })
+  const finished = (id = 'background', version = latest.version) =>
+    emit('updateAvailable', { bundle: { id, version } })
+
+  async function tap() {
+    const state: { result: boolean | 'waiting' } = { result: 'waiting' }
+    void applyLatestOtaUpdateNow().then((applied) => { state.result = applied })
+    await vi.advanceTimersByTimeAsync(0)
+    return state
+  }
+
+  it.each(['android', 'ios'])('joins it on %s and applies the bundle it brings', async (platform) => {
+    nativeMocks.nativePlatform.mockReturnValue(platform)
+    progress(0)
+    const first = await tap()
+    expect(first.result).toBe('waiting')
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+    progress(70)
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+    expect(first.result).toBe('waiting')
+    finished()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'background' })
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+    expect(getPendingOtaUpdate()).toBeNull()
+  })
+
+  it('downloads again after it fails', async () => {
+    progress(0)
+    const first = await tap()
+    emit('downloadFailed', { version: latest.version })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(false)
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+
+    updaterMocks.download.mockResolvedValueOnce({ id: 'fresh' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'fresh' })
+  })
+
+  it('gives up when it goes silent, and does not wait for it a second time', async () => {
+    progress(0)
+    const first = await tap()
+    await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS)
+    expect(first.result).toBe(false)
+
+    updaterMocks.download.mockResolvedValueOnce({ id: 'fresh' })
+    expect((await tap()).result).toBe(true)
+  })
+
+  it('does not wait for the download of another version', async () => {
+    progress(30, '1.1.0')
+    updaterMocks.download.mockResolvedValueOnce({ id: 'newest' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'newest' })
+  })
+
+  it('applies the bundle that finished during the check instead of downloading it again', async () => {
+    let answer!: (value: typeof latest) => void
+    updaterMocks.getLatest.mockImplementationOnce(() => new Promise((resolve) => { answer = resolve }))
+    progress(0)
+    const first = await tap()
+    finished()
+    answer(latest)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'background' })
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+  })
+
+  it('does not take the last progress event of a finished download for a new one', async () => {
+    finished()
+    progress(100)
+    updaterMocks.set.mockResolvedValueOnce(undefined)
+    expect((await tap()).result).toBe(true)
+    updaterMocks.download.mockResolvedValueOnce({ id: 'next' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps following its version when another one reports progress meanwhile', async () => {
+    progress(0)
+    const first = await tap()
+    progress(10, '1.1.0')
+    finished()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(true)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'background' })
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+  })
+
+  it('keeps waiting for a joined download when a check finds nothing new', async () => {
+    progress(0)
+    const first = await tap()
+    emit('noNeedUpdate')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe('waiting')
+    finished()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(first.result).toBe(true)
+    expect(updaterMocks.download).not.toHaveBeenCalled()
+  })
+
+  it('starts its own download when the background one failed before the tap', async () => {
+    progress(0)
+    emit('downloadFailed', { version: latest.version })
+    updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+    expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+  })
+
+  it('registers the listeners again after one registration fails', async () => {
+    resetOtaForTests()
+    updaterMocks.addListener.mockClear()
+    updaterMocks.addListener.mockRejectedValueOnce(new Error('bridge'))
+    initializeOta()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(updaterMocks.addListener).toHaveBeenCalledTimes(4)
+
+    updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+    expect((await tap()).result).toBe(true)
+    expect(updaterMocks.addListener).toHaveBeenCalledTimes(8)
+  })
+
+  describe('on iOS, where reopening the app repeats download()', () => {
+    beforeEach(() => {
+      nativeMocks.nativePlatform.mockReturnValue('ios')
+      updaterMocks.triggerUpdateCheck.mockResolvedValue({ status: 'queued', queued: true })
+    })
+
+    it.each(['queued', 'already_running'])('asks the plugin for its guarded download (%s)', async (status) => {
+      updaterMocks.triggerUpdateCheck.mockResolvedValue({ status, queued: status === 'queued' })
+      const first = await tap()
+      expect(updaterMocks.triggerUpdateCheck).toHaveBeenCalledTimes(1)
+      finished('guarded')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(first.result).toBe(true)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'guarded' })
+      expect(updaterMocks.download).not.toHaveBeenCalled()
+    })
+
+    it('stops waiting after the same silence, keeps the late bundle and asks the plugin again', async () => {
+      const first = await tap()
+      progress(0)
+      await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+      expect(first.result).toBe('waiting')
+      await vi.advanceTimersByTimeAsync(1_000)
+      expect(first.result).toBe(false)
+
+      updaterMocks.triggerUpdateCheck.mockResolvedValue({ status: 'already_running', queued: false })
+      const second = await tap()
+      expect(second.result).toBe('waiting')
+      finished('late')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(second.result).toBe(true)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'late' })
+      expect(updaterMocks.download).not.toHaveBeenCalled()
+    })
+
+    it('reports a failed transfer and lets the player try again', async () => {
+      const first = await tap()
+      progress(0)
+      emit('downloadFailed', { version: latest.version })
+      emit('noNeedUpdate')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(first.result).toBe(false)
+
+      const second = await tap()
+      expect(updaterMocks.triggerUpdateCheck).toHaveBeenCalledTimes(2)
+      finished('second-try')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(second.result).toBe(true)
+      expect(updaterMocks.download).not.toHaveBeenCalled()
+    })
+
+    it.each([
+      ['refuses the version', () => { emit('downloadFailed', { version: latest.version }) }],
+      ['finds nothing to do', () => { emit('noNeedUpdate') }],
+    ])('downloads it directly when the plugin %s without a transfer', async (_, end) => {
+      const first = await tap()
+      updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+      end()
+      await vi.advanceTimersByTimeAsync(0)
+      expect(first.result).toBe(true)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+    })
+
+    it.each([
+      ['is missing from an older app', () => Promise.reject(new Error('UNIMPLEMENTED'))],
+      ['is unavailable', () => Promise.resolve({ status: 'unavailable', queued: false })],
+    ])('downloads it directly when the guarded download %s', async (_, answer) => {
+      updaterMocks.triggerUpdateCheck.mockImplementation(answer)
+      updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+      expect((await tap()).result).toBe(true)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+    })
+
+    it('gives up when the plugin sends no event, without a parallel download, and asks again', async () => {
+      const first = await tap()
+      await vi.advanceTimersByTimeAsync(OTA_DOWNLOAD_IDLE_MS - 1_000)
+      expect(first.result).toBe('waiting')
+      await vi.advanceTimersByTimeAsync(1_000)
+      expect(first.result).toBe(false)
+      expect(updaterMocks.download).not.toHaveBeenCalled()
+
+      updaterMocks.triggerUpdateCheck.mockResolvedValue({ status: 'unavailable', queued: false })
+      updaterMocks.download.mockResolvedValueOnce({ id: 'direct' })
+      expect((await tap()).result).toBe(true)
+      expect(updaterMocks.triggerUpdateCheck).toHaveBeenCalledTimes(2)
+      expect(updaterMocks.download).toHaveBeenCalledTimes(1)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'direct' })
+    })
+
+    it('applies the newer version the plugin brings instead of the one checked', async () => {
+      const first = await tap()
+      progress(0, '1.3.0')
+      finished('newer', '1.3.0')
+      await vi.advanceTimersByTimeAsync(0)
+      expect(first.result).toBe(true)
+      expect(updaterMocks.set).toHaveBeenCalledWith({ id: 'newer' })
+      expect(updaterMocks.download).not.toHaveBeenCalled()
+    })
   })
 })

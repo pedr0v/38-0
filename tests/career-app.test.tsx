@@ -200,7 +200,7 @@ afterEach(async () => {
   vi.doMock('../src/career/runtime', countedCareerRuntime)
 })
 
-async function mount(path = '/', userId: string | null = null, layout: 'phone' | 'rail' | 'site' = 'phone', lang: 'pt' | 'en' | 'es' = 'en') {
+async function mount(path = '/', userId: string | null = null, layout: 'phone' | 'rail' | 'site' = 'phone', lang: 'pt' | 'en' | 'es' = 'en', ready = true) {
   vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
     matches: (layout === 'phone' && query === '(max-width: 640px)') ||
       (layout === 'rail' && query === '(min-width: 1024px)') || query === '(prefers-reduced-motion: reduce)',
@@ -220,7 +220,7 @@ async function mount(path = '/', userId: string | null = null, layout: 'phone' |
   const [{ default: App }, { AuthCtx }, { setLang }] = await Promise.all([import('../src/App'), import('../src/authContext'), import('../src/i18n')])
   setLang(lang)
   const auth = {
-    ready: true, paidResolved: true, session: null, userId, email: null,
+    ready, paidResolved: true, session: null, userId: ready ? userId : null, email: null,
     isRegistered: false, paid: false, cloudEnabled: false, wakeAuth: () => {},
   } as AuthValue
   const { setActiveStorageUser } = await import('../src/storageScope')
@@ -234,6 +234,11 @@ async function mount(path = '/', userId: string | null = null, layout: 'phone' |
       setActiveStorageUser(nextUser)
       current = { ...auth, userId: nextUser }
       view.rerender(<AuthCtx.Provider value={current}><App /></AuthCtx.Provider>)
+    },
+    /** Ends the account check that `ready = false` left open. */
+    async resolveAccount() {
+      current = { ...auth, ready: true, userId }
+      await act(async () => { view.rerender(<AuthCtx.Provider value={current}><App /></AuthCtx.Provider>) })
     },
     // A new auth object with the same values: App renders again and builds new callbacks.
     async rerenderSameUser() {
@@ -1182,4 +1187,53 @@ it('drops a matchday update that waits for the catalog when the player leaves th
   await act(async () => { pending.resolve(loaded) })
   await vi.dynamicImportSettled()
   expect(loadCareer(null)).toEqual(before)
+}, 60_000)
+
+it.each((['draft', 'season'] as const).flatMap((stage) =>
+  (['before', 'after'] as const).map((account) => ({ stage, account }))))('keeps a resumed Career $stage when the saved Play season finishes loading, with the account known $account Back', async ({ stage, account }) => {
+  const first = await mount('/carreira', 'account-a', 'rail')
+  const marker = await startCareerGame(stage)
+  const { POOLS, startSeason } = await import('./harness')
+  const { loadGame, saveGame } = await import('../src/persistence')
+  const { s: season } = startSeason('roundRobin', 'brasileirao', POOLS.brasileirao(), 11, 0)!
+  expect(saveGame({
+    config: ordinaryConfig, season, picks: [], userXI: season.xiByTeam[season.userIndex],
+    userTeam: season.teams[season.userIndex], savedAt: 'now',
+  }, 'account-a')).toBe(true)
+  const before = loadGame('account-a')
+  first.unmount()
+  await vi.dynamicImportSettled()
+  vi.resetModules()
+
+  // Only the first importer, the Play season, waits here: vi.doMock gives a later one the module at once.
+  const code = Promise.withResolvers<void>()
+  vi.doMock('../src/gameFlow', async (original: () => Promise<object>) => {
+    await code.promise
+    return original()
+  })
+  try {
+    history.replaceState(null, '', '/')
+    history.pushState(null, '', '/play')
+    const view = await mount('/play', 'account-a', 'rail', 'en', false)
+    if (account === 'before') await view.resolveAccount()
+    await act(async () => {
+      const gone = new Promise((done) => window.addEventListener('popstate', done, { once: true }))
+      history.back()
+      await gone
+    })
+    if (account === 'after') await view.resolveAccount()
+    fireEvent.click(await screen.findByRole('link', { name: 'Career' }))
+    fireEvent.click(await screen.findByRole('button', { name: stage === 'draft' ? 'Resume draft' : 'Resume Career' }))
+    await screen.findByText(marker)
+
+    await act(async () => { code.resolve() })
+    await vi.dynamicImportSettled()
+    await act(async () => {})
+    expect(screen.getByText(marker)).toBeTruthy()
+    expect(location.pathname).toBe('/carreira/jogo')
+    expect((await import('../src/persistence')).loadGame('account-a')).toEqual(before)
+  } finally {
+    code.resolve()
+    vi.doUnmock('../src/gameFlow')
+  }
 }, 60_000)

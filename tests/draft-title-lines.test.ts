@@ -15,15 +15,28 @@ const ASCENT = 1.176 // the line box of Anton, which centers the em box on the l
 const DESCENT = 0.329
 
 const rules = parseRules(readFileSync(resolve(__dirname, '../src/components/DraftAlbum.css'), 'utf8'))
-const read = (selector: string, media: string | null) => declared(rules.find((rule) => rule.selector === selector && rule.media === media)!)
 const PHONE = '@media (max-width: 640px)'
-const wide = read('.draft-screen .album-header h2', null)
-const phone = { ...wide, ...read('.draft-screen .album-header h2', PHONE) }
-const wideGap = parseFloat(read('.draft-screen .album-title', null).gap)
-const phoneGap = parseFloat(read('.draft-screen .album-title', PHONE)['row-gap'])
+const TITLE = '.draft-screen .album-header h2'
+const STAMP = '.draft-screen .album-title'
+
+// Read inside each case: a rule that is gone fails the cases that need it, by name, not the file.
+function read(selector: string, media: string | null) {
+  const rule = rules.find((one) => one.selector === selector && one.media === media)
+  if (!rule) throw new Error(`DraftAlbum.css: no rule ${selector} ${media ? `in ${media}` : 'outside @media'}`)
+  return declared(rule)
+}
+const titles = {
+  wide: () => read(TITLE, null),
+  phone: () => ({ ...read(TITLE, null), ...read(TITLE, PHONE) }),
+}
+const gaps = {
+  wide: () => parseFloat(read(STAMP, null).gap),
+  phone: () => parseFloat(read(STAMP, PHONE)['row-gap']),
+}
 
 describe('the title of the draft album', () => {
-  it.each([['wide', wide], ['phone', phone]])('keeps the ink of two lines apart (%s)', (_, style) => {
+  it.each(['wide', 'phone'] as const)('keeps the ink of two lines apart (%s)', (layout) => {
+    const style = titles[layout]()
     const size = parseFloat(style['font-size'])
     const line = parseFloat(style['line-height'])
     expect(style['line-height']).toMatch(/px$/)
@@ -31,15 +44,17 @@ describe('the title of the draft album', () => {
     expect(line).toBeGreaterThan((CEDILLA + DIGIT) * size)
   })
 
-  it.each([['wide', wide], ['phone', phone]])('takes no more room than its font on one line (%s)', (_, style) => {
+  it.each(['wide', 'phone'] as const)('takes no more room than its font on one line (%s)', (layout) => {
+    const style = titles[layout]()
     const [block, inline] = style.margin.split(' ').map(parseFloat)
     expect(inline).toBe(0)
     expect(parseFloat(style['line-height']) + 2 * block).toBe(parseFloat(style['font-size']))
   })
 
-  it.each([['wide', wide, wideGap], ['phone', phone, phoneGap]] as const)('keeps a cedilla clear of the stamp under it (%s)', (_, style, gap) => {
+  it.each(['wide', 'phone'] as const)('keeps a cedilla clear of the stamp under it (%s)', (layout) => {
+    const style = titles[layout]()
     const size = parseFloat(style['font-size'])
-    const baselineToStamp = parseFloat(style['line-height']) / 2 - ((ASCENT - DESCENT) / 2) * size + parseFloat(style.margin) + gap
+    const baselineToStamp = parseFloat(style['line-height']) / 2 - ((ASCENT - DESCENT) / 2) * size + parseFloat(style.margin) + gaps[layout]()
     expect(baselineToStamp).toBeGreaterThan(CEDILLA * size + 3)
   })
 })

@@ -504,6 +504,6 @@ export function blackFridayRenewalNote(offer: BlackFridayOffer): { card: string;
   }
 }
 
-/** Countdown text until the window closes, e.g. `3d 04:12:33`. */
 export { promoAccountKey as blackFridayAccountKey } from './promoStatus'
+/** Countdown text until the window closes, e.g. `3d 04:12:33`. */
 export { promoCountdownLabel as blackFridayCountdown } from './lifetimeCampaign'

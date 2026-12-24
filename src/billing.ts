@@ -328,11 +328,16 @@ export function checkoutIntentForPlan(plan: CheckoutPlan): CheckoutIntent {
   }
 }
 
-/** Open lifetime promos, read straight from the server. A closed promo reports `active: false`. */
-export async function fetchMembershipPromoStatus(): Promise<MembershipPromoStatus[]> {
+/**
+ * Open lifetime promos, read straight from the server. A closed promo reports `active: false`.
+ * Throws when `signal` cancels the read: supabase-js answers that as an error, which reads as no promo.
+ */
+export async function fetchMembershipPromoStatus(signal?: AbortSignal): Promise<MembershipPromoStatus[]> {
   const supabase = await getSupabase()
   if (!supabase) return []
-  const answer: RpcAnswer = await supabase.rpc('membership_promo_status')
+  const call = supabase.rpc('membership_promo_status')
+  const answer: RpcAnswer = await (signal ? call.abortSignal(signal) : call)
+  if (signal?.aborted) throw new Error('promo status read cancelled')
   const { data, error } = answer
   if (error || !Array.isArray(data)) return []
   return data.flatMap((row): MembershipPromoStatus[] => {

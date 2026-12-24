@@ -10,6 +10,7 @@ import { setLang } from '../src/i18n'
 
 const DAY = 86_400_000
 const MINUTE = 60_000
+const READ_LIMIT = 20_000
 
 const state = vi.hoisted(() => ({
   native: false,
@@ -18,20 +19,40 @@ const state = vi.hoisted(() => ({
   woovi: true,
   auth: {} as Record<string, unknown>,
   reads: 0,
+  open: 0,
+  mostOpen: 0,
   // What the server answers to the session of each read.
   answer: (() => []) as () => unknown[] | Promise<unknown[]>,
+  // What loading the client waits for.
+  client: null as Promise<never> | null,
 }))
+
+// supabase-js answers a call with a builder: awaited as it is, or after abortSignal(). A cancelled
+// call does not reject, it answers with an error.
+function rpc(name: string) {
+  const read = async (signal?: AbortSignal) => {
+    if (name !== 'membership_promo_status') return { data: null, error: null }
+    state.reads += 1
+    state.open += 1
+    state.mostOpen = Math.max(state.mostOpen, state.open)
+    const cancelled = new Promise<null>((resolve) => { signal?.addEventListener('abort', () => resolve(null)) })
+    const data = await Promise.race([state.answer(), cancelled])
+    state.open -= 1
+    return data ? { data, error: null } : { data: null, error: { message: 'AbortError: signal is aborted without reason' } }
+  }
+  return {
+    then: (...handlers: Parameters<ReturnType<typeof read>['then']>) => read().then(...handlers),
+    abortSignal: (signal: AbortSignal) => read(signal),
+  }
+}
 
 vi.mock('../src/authContext', () => ({ useAuth: () => state.auth }))
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
-  getSupabase: async () => ({
-    rpc: async (name: string) => {
-      if (name !== 'membership_promo_status') return { data: null, error: null }
-      state.reads += 1
-      return { data: await state.answer(), error: null }
-    },
-  }),
+  getSupabase: async () => {
+    await state.client
+    return { rpc }
+  },
 }))
 vi.mock('../src/native', async (importOriginal) => ({
   ...await importOriginal<typeof import('../src/native')>(),
@@ -91,7 +112,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   setLang('pt')
   localStorage.clear()
-  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, reads: 0, auth: account('user-a'), answer: () => rows(true) })
+  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, reads: 0, open: 0, mostOpen: 0, client: null, auth: account('user-a'), answer: () => rows(true) })
 })
 afterEach(() => {
   cleanup()
@@ -200,6 +221,100 @@ it('never shows one account the answer of another, not even from a read in fligh
   await act(async () => { pending[1](rows(false)) })
   await advance(0)
   expect(bar()).not.toContain('Membro anual')
+})
+
+const never = () => new Promise<unknown[]>(() => {})
+
+it('cuts a read that never answers, and the next one updates the three readers', async () => {
+  state.answer = never
+  render(page())
+  await advance(MINUTE - 1)
+  expect(state.reads).toBe(1)
+  expect(screen.queryByRole('button', { name: /BLACK FRIDAY 38-0/ })).toBeNull()
+
+  state.answer = () => rows(true)
+  await advance(1)
+  expect(state.reads).toBe(2)
+  expect(state.mostOpen).toBe(1)
+  expect(bar()).toContain('Membro anual R$59')
+  expect(document.querySelector('.lifetime-notice')?.textContent).toContain('Membro R$ 90')
+  expect(document.querySelector('.benefits-page .lifetime-band')).toBeTruthy()
+})
+
+it('cuts a read whose client never loads', async () => {
+  state.client = never() as Promise<never>
+  render(page())
+  await advance(READ_LIMIT)
+  expect(state.reads).toBe(0)
+  state.client = null
+  await advance(MINUTE - READ_LIMIT)
+  expect(state.reads).toBe(1)
+  expect(bar()).toContain('Membro anual R$59')
+})
+
+it('keeps the offers of the same account when a read is cut, one read a minute all along', async () => {
+  // The server refuses the member year to this account: the answer a cut read must not lose.
+  state.answer = () => rows(false)
+  render(page())
+  await advance(0)
+  state.answer = never
+  await advance(MINUTE - 1)
+  for (let sent = 2; sent <= 4; sent += 1) {
+    expect(state.reads).toBe(sent - 1)
+    await advance(1)
+    expect(state.reads).toBe(sent)
+    await advance(READ_LIMIT)
+    expect(state.open).toBe(0)
+    expect(bar()).toContain('Patrono anual R$179')
+    expect(bar()).not.toContain('Membro anual')
+    expect(document.querySelector('.lifetime-notice')?.textContent).toContain('Membro R$ 90')
+    expect(document.querySelector('.benefits-page .lifetime-band')).toBeTruthy()
+    await advance(MINUTE - READ_LIMIT - 1)
+  }
+  expect(state.mostOpen).toBe(1)
+})
+
+it('reads for the account that signed in as soon as the read of the previous one is cut', async () => {
+  state.answer = () => rows(false)
+  const view = render(page())
+  await advance(0)
+  state.answer = never
+  await advance(MINUTE)
+  expect(state.reads).toBe(2)
+  state.auth = account('user-b')
+  view.rerender(page())
+  await advance(READ_LIMIT - 1)
+  // The refusal was for A: B's own account decides until the server answers for B.
+  expect(state.reads).toBe(2)
+  expect(bar()).toContain('Membro anual R$59')
+
+  let answerB: (data: unknown[]) => void = () => {}
+  state.answer = () => new Promise((resolve) => { answerB = resolve })
+  await advance(1)
+  expect(state.reads).toBe(3)
+  expect(state.mostOpen).toBe(1)
+  expect(bar()).toContain('Membro anual R$59')
+  await act(async () => { answerB(rows(false)) })
+  await advance(0)
+  expect(bar()).not.toContain('Membro anual')
+})
+
+it('sends nothing after a cut while the tab is hidden', async () => {
+  state.answer = never
+  const view = render(page())
+  await advance(0)
+  state.auth = account('user-b')
+  view.rerender(page())
+  setVisibility('hidden')
+  await advance(5 * MINUTE)
+  expect(state.reads).toBe(1)
+  expect(state.open).toBe(0)
+
+  state.answer = () => rows(true)
+  setVisibility('visible')
+  await advance(1_000)
+  expect(state.reads).toBe(2)
+  expect(bar()).toContain('Membro anual R$59')
 })
 
 it.each([

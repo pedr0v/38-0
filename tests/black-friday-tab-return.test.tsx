@@ -116,10 +116,12 @@ beforeEach(() => {
         }),
       }),
     }),
-    rpc: async (name: string) => {
-      if (name !== 'membership_promo_status') return { data: null, error: null }
-      db.statusReads += 1
-      return { data: blackFridayRows(), error: null }
+    // supabase-js answers a call with a builder: awaited as it is, or after abortSignal().
+    rpc: (name: string) => {
+      const promoStatus = name === 'membership_promo_status'
+      if (promoStatus) db.statusReads += 1
+      const answer = Promise.resolve({ data: promoStatus ? blackFridayRows() : null, error: null })
+      return Object.assign(answer, { abortSignal: () => answer })
     },
   }
 })

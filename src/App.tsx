@@ -967,6 +967,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const [lang, setLangState] = useState<Lang>(getLang())
   const [rng, setRng] = useState<Rng | null>(null)
   const [drawLoading, setDrawLoading] = useState<DrawLoadingState | null>(null)
+  const [downloadingUpdate, setDownloadingUpdate] = useState(false)
   const [nativeBootCycleComplete, setNativeBootCycleComplete] = useState(!NATIVE_APP_BUILD)
   const finishNativeBootCycle = useCallback(() => setNativeBootCycleComplete(true), [])
   const startingRef = useRef(false)
@@ -1742,6 +1743,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       cancelStartRef.current = null
       releaseStart()
       setDrawLoading(null)
+      setDownloadingUpdate(false)
       if (activeStorageUser() === owner) keepStartedDaily?.()
     }
     cancelStartRef.current = cancelStart
@@ -1838,8 +1840,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           await delay(50)
           if (!ownerStillCurrent()) return
           if (isNativeApp()) {
+            setDownloadingUpdate(true)
             const updateApplied = await applyLatestOtaUpdateNow()
             if (!ownerStillCurrent()) return
+            setDownloadingUpdate(false)
             if (!updateApplied) {
               await showNotice({ surface: 'daily_update', text: L(
                 'Este Desafio do Dia exige a versão mais recente do app. Atualize o aplicativo e tente novamente.',
@@ -1987,6 +1991,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         cancelStartRef.current = null
         releaseStart()
         setDrawLoading(null)
+        setDownloadingUpdate(false)
       }
     }
   }
@@ -2683,6 +2688,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }
   const friendsWaiting = (friendsUnread ?? 0) + (friendsOverview?.incoming.length ?? 0)
   const siteFooter = !shellActive || shellRail
+  const updateNotice = <NativeUpdateNotice onHome={screen === 'home'} downloading={downloadingUpdate} />
 
   return (
     <AppShellProvider value={shellActive} rail={shellRail}>
@@ -2693,7 +2699,6 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
       {(!shell || shellRail) && <NativeOfflineBanner />}
       {/* Online with the backend down: "servidor indisponível" (the phone shell shows it in its bar). */}
       {(!shell || shellRail) && <BackendUnavailableBar variant="banner" />}
-      <NativeUpdateNotice onHome={screen === 'home'} />
       {shell && (shellRail ? (
         <AppRail
           tab={shell.tab}
@@ -2715,6 +2720,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         />
       ))}
       {shell && !shellRail && <AppOfflineBar />}
+      {(shellActive || downloadingUpdate) && updateNotice}
       {/* Under the rail the page takes the focus of "Pular para o conteúdo". */}
       <div className={shellActive ? `app app-shell-on${shellRail ? ' app-shell-rail' : ''}${shellTabBar ? ' has-app-tabbar' : ''}` : 'app'} tabIndex={shellRail ? -1 : undefined}>
       {/* The app shell replaces the site header. A phone has its header above, and a large title
@@ -2736,6 +2742,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
         friendsUnread={friendsUnread}
         notificationsUnread={notificationsUnread}
       />}
+      {/* The site header is part of the page, and the ready update goes under it. The notice of a download
+          stays out of the page, whose `overflow-x: hidden` on a phone would keep it from sticking. */}
+      {!shellActive && !downloadingUpdate && updateNotice}
       {config && (screen === 'draft' || screen === 'season') && (
         <div className="edition-strip">
           <span>

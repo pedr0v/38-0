@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { L } from '../i18n'
 import { isNativeExperience } from '../native'
 import { onlineNow } from '../network'
+import { connectionBarRef } from '../publishHeight'
 
 export function NativeOfflineBanner() {
   const nativeExperience = isNativeExperience()
@@ -22,7 +23,7 @@ export function NativeOfflineBanner() {
   if (!nativeExperience || online) return null
 
   return (
-    <div className="native-offline-banner" role="status" aria-live="polite">
+    <div ref={connectionBarRef} className="native-offline-banner" role="status" aria-live="polite">
       {L(
         'Sem internet. O jogo continua; login, sync e compras voltam quando a conexão retornar.',
         'Offline. You can keep playing; login, sync and purchases return when the connection is back.',

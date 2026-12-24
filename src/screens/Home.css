@@ -804,7 +804,8 @@ body .app.has-app-tabbar:has(.home-1a) { padding-bottom: calc(var(--shell-bottom
 
 .h1a-rail {
   position: sticky;
-  top: 20px;
+  /* Under the notice of an app download while there is one (NativeUpdateNotice.css). */
+  top: var(--under-update-notice, 20px);
   flex: 0 0 300px;
 }
 

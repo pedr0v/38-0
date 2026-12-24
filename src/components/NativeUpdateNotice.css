@@ -10,6 +10,7 @@
   background: #edf3e8;
   border: 1px solid #173d2d;
   border-left-width: 4px;
+  border-radius: var(--radius-md);
 }
 
 .native-update-notice p {
@@ -22,4 +23,35 @@
   color: #fff;
   background: #173d2d;
   white-space: nowrap;
+}
+
+/* With the app shell off it sits in the page, which has side paddings of its own. */
+.app > .native-update-notice {
+  margin: 12px 0;
+}
+
+/* The tap to play can come from anywhere on the Home: the notice of the download stays on view,
+   under the connection bar while there is one. */
+.native-update-notice.is-downloading {
+  position: sticky;
+  top: calc(8px + var(--safe-top) + var(--connection-bar-h, 0px));
+  z-index: 210;
+}
+
+/* Shift+Tab left a control under the notice. The scrollport starts under it, with room for a focus
+   ring (5px) and 5px more, as at the header of the app shell. */
+html:not(.app-shell):has(.native-update-notice.is-downloading) {
+  --under-update-notice: calc(18px + var(--safe-top) + var(--connection-bar-h, 0px) + var(--update-notice-h, 0px));
+  scroll-padding-top: var(--under-update-notice);
+}
+
+html.app-shell .native-update-notice.is-downloading {
+  top: calc(8px + var(--safe-top) + var(--shell-header-h) + var(--connection-bar-h, 0px));
+  z-index: 59;
+}
+
+/* The same under the header of the app shell, whose own padding stops at the connection bar and counts
+   two lines of text in it. */
+html.app-shell:has(.native-update-notice.is-downloading) {
+  scroll-padding-top: calc(18px + var(--safe-top) + var(--shell-header-h) + var(--connection-bar-h, 0px) + var(--update-notice-h, 0px));
 }

@@ -29,6 +29,14 @@ vi.mock('../src/nativeFeedback', async (importOriginal) => ({
   nativeNotify: harness.notify,
 }))
 
+const update = vi.hoisted(() => ({ pending: null as string | null, listeners: new Set<() => void>(), apply: vi.fn(async () => true) }))
+vi.mock('../src/ota', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/ota')>()),
+  subscribeOtaUpdate: (listener: () => void) => { update.listeners.add(listener); return () => update.listeners.delete(listener) },
+  getPendingOtaUpdate: () => update.pending,
+  applyLatestOtaUpdateNow: update.apply,
+}))
+
 vi.mock('@capacitor/app', () => ({
   App: { addListener: vi.fn(async () => ({ remove: async () => {} })), getLaunchUrl: vi.fn(async () => null), exitApp: vi.fn(async () => {}) },
 }))
@@ -75,6 +83,8 @@ beforeEach(() => {
   phone = false
   harness.native = false
   harness.notify.mockClear()
+  update.pending = null
+  update.apply.mockClear()
   Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => online })
   Object.defineProperty(window, 'scrollTo', { configurable: true, writable: true, value: vi.fn() })
   vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
@@ -345,6 +355,26 @@ describe('on the real App', () => {
     expect(old?.textContent).toContain('Sem internet. O jogo continua')
     expect(old?.getAttribute('role')).toBe('status')
     expect(document.querySelector('.app')?.className).toBe('app')
+    // What sticks under the banner reads its height (0 in jsdom, which has no layout).
+    const published = () => document.documentElement.style.getPropertyValue('--connection-bar-h')
+    expect(published()).toBe('0px')
+    await act(async () => { goOnline() })
+    expect(banner()).toBeNull()
+    expect(published()).toBe('')
+  })
+
+  it.each([
+    ['on', '.app-header', true],
+    ['off', '.site-header', false],
+  ])('the store app with the shell %s: a ready update comes right after the header, and its button works', async (_state, header, shell) => {
+    harness.native = true
+    await renderApp('/', { app_shell: shell })
+    await homeIsUp()
+    act(() => { update.pending = 'ready'; for (const listener of update.listeners) listener() })
+    const button = await screen.findByRole('button', { name: 'Atualizar agora' })
+    expect(button.closest('.native-update-notice')?.previousElementSibling?.matches(header)).toBe(true)
+    await act(async () => { fireEvent.click(button) })
+    expect(update.apply).toHaveBeenCalledTimes(1)
   })
 
   it('the site on a phone with mobile_web_shell, offline: the bar; the site without the flag: nothing', async () => {
@@ -400,6 +430,14 @@ describe('the styles of the bar', () => {
     // The sheets stay over it.
     const sheet = Number(/z-index:\s*(\d+)/.exec(css('src/components/OverlaySheet.css'))?.[1])
     expect(sheet).toBeGreaterThan(59)
+  })
+
+  it('leaves its place to the notice of the app update, with the shell on and off', () => {
+    const code = css('src/components/NativeUpdateNotice.css')
+    const off = '.native-update-notice.is-downloading'
+    for (const selector of [`html.app-shell ${off}`, off]) {
+      expect(rule(code, `\n${selector}`), selector).toMatch(/top: calc\(.*var\(--connection-bar-h, 0px\)\)/)
+    }
   })
 
   it('reads at 4.5:1 or more in both themes: the text on the strip, the button text on yellow', () => {

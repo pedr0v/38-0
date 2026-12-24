@@ -77,6 +77,8 @@ vi.mock('../src/gameFlow', async (importOriginal) => {
 
 /** The configs the stubs of the two screens start. */
 const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown, rematch: null as unknown }))
+/** What the last start from the Home returned. */
+const homeStart = vi.hoisted(() => ({ result: undefined as unknown }))
 // Like the real Home, the draft it is given goes before the saved season. A test that needs the
 // history writes of the real one unmocks it.
 const homeStub = async () => {
@@ -87,7 +89,7 @@ const homeStub = async () => {
       const season = saveSummary(USER)
       return (
         <div>
-          <button type="button" onClick={() => onStart(configs.home as GameConfig)}>start from the Home</button>
+          <button type="button" onClick={() => { homeStart.result = onStart(configs.home as GameConfig) }}>start from the Home</button>
           {resumeDraft
             ? <button type="button" onClick={onContinue}>continue {resumeDraft.teamName}</button>
             : season && <button type="button" onClick={onContinue}>continue the season of {season.teamName}</button>}
@@ -1164,6 +1166,9 @@ const STALE: DailyClientGateResult = {
   status: 'stale', mismatches: ['client-build'], serverClientBuildId: '2026-12-22.1', serverEngineVersion: 8,
   serverEngineFingerprint: 'a'.repeat(64),
 }
+/** The time App gives the loading screen to leave the page before the update. */
+const NOTICE_PAUSE_MS = 50
+type Settle = { resolve: (applied: boolean) => void }
 /** Taps the ranked Daily while the server does not answer. The return value is its answer. */
 async function tapUnansweredDaily() {
   let answer: (result: DailyClientGateResult) => void = () => {}
@@ -1275,6 +1280,157 @@ it('leaves the Home usable while the app downloads its update, and shows no noti
   expect(alerts).not.toHaveBeenCalled()
   expect(screen.queryByRole('dialog', { name: /requires the latest app version/i })).toBeNull()
   expect(location.pathname).toBe('/play')
+  expect(await attemptsUsed()).toBe(0)
+  expect(startEvents()).toEqual([])
+}, 20_000)
+
+it.each([
+  ['pt', 'Atualização do app', /Atualizando o app.*toque de novo para jogar/],
+  ['en', 'App update', /Updating the app.*tap again to play/],
+  ['es', 'Actualización de la app', /Actualizando la app.*toca de nuevo para jugar/],
+] as const)('tells in %s that the app is updating until the download fails, and keeps the Home usable', async (lang, name, text) => {
+  native.enabled = true
+  setLang(lang)
+  await savedSeason('league')
+  let updated: (applied: boolean) => void = () => {}
+  gate.update.mockImplementationOnce(() => new Promise((resolve) => { updated = resolve }))
+  const updateNotice = () => screen.queryByRole('complementary', { name })
+  const answer = await tapUnansweredDaily()
+  expect(updateNotice()).toBeNull()
+
+  await answer(STALE)
+  await waitFor(() => expect(gate.update).toHaveBeenCalledTimes(1))
+  expect(updateNotice()?.textContent).toMatch(text)
+  expect(loadingScreen()).toBeNull()
+  await press('start from the Home')
+  expect(gate.check).toHaveBeenCalledTimes(1)
+  expect(updateNotice()).toBeTruthy()
+
+  const { setNoticeHost } = await import('../src/confirm')
+  let closeSheet: () => void = () => {}
+  const removeHost = setNoticeHost(() => new Promise((resolve) => { closeSheet = resolve }))
+  await act(async () => { updated(false) })
+  expect(updateNotice()).toBeNull()
+  await act(async () => { closeSheet() })
+  removeHost()
+  await press('continue the season of Ordinary FC')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+}, 20_000)
+
+it.each([
+  ['the download ends', async (settle: Settle) => { await act(async () => { settle.resolve(true) }) }],
+  ['the person leaves the Home', async () => { await browserBack() }],
+])('takes the notice of the download away when %s', async (_when, end) => {
+  native.enabled = true
+  let settle: Settle = { resolve: () => {} }
+  gate.update.mockImplementationOnce(() => new Promise((resolve) => { settle = { resolve } }))
+  const answer = await tapUnansweredDaily()
+  await answer(STALE)
+  expect(await screen.findByRole('complementary', { name: 'App update' })).toBeTruthy()
+
+  await end(settle)
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+}, 20_000)
+
+/** Taps the ranked Daily on an old version of the app. Each update it starts stays open in `downloads`. */
+async function tapStaleDaily() {
+  native.enabled = true
+  const downloads: { end: (applied: boolean) => void; fail: (error: Error) => void }[] = []
+  gate.check.mockResolvedValue(STALE)
+  gate.update.mockImplementation(() => new Promise((end, fail) => { downloads.push({ end, fail }) }))
+  configs.home = await rankedDaily()
+  const app = await openApp('/', '/arquivo')
+  await press('start from the Home')
+  await screen.findByRole('complementary', { name: 'App update' })
+  return { ...app, downloads }
+}
+const updateSheet = () => screen.queryByRole('dialog', { name: /requires the latest app version/i })
+
+const nativeShells = [{ shell: 'on', on: true }, { shell: 'off', on: false }]
+async function setNativeShell(on: boolean) {
+  native.enabled = true
+  localStorage.setItem('38-0:flags:override:v1', JSON.stringify({ app_shell: on }))
+  await (await import('../src/remoteFlags')).refreshRemoteFlags()
+}
+
+it.each(nativeShells)('keeps the notice of the download out of the page, which would not let it stick (app shell $shell)', async ({ on }) => {
+  await setNativeShell(on)
+  const { downloads } = await tapStaleDaily()
+  await act(async () => { await (await import('../src/remoteFlags')).remoteFlagsReady(0) })
+  const page = document.querySelector('.app')!
+  expect(page.classList.contains('app-shell-on')).toBe(on)
+  expect(screen.getByRole('complementary', { name: 'App update' }).nextElementSibling).toBe(page)
+  await act(async () => { downloads[0].end(true) })
+}, 20_000)
+
+it('keeps the notice of a new download when the one of a start that was left ends', async () => {
+  const { downloads } = await tapStaleDaily()
+  await browserBack()
+  await traverse('forward')
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+  await press('start from the Home')
+  await waitFor(() => expect(downloads).toHaveLength(2))
+  expect(screen.getByRole('complementary', { name: 'App update' })).toBeTruthy()
+
+  await act(async () => { downloads[0].end(false) })
+  expect(screen.getByRole('complementary', { name: 'App update' })).toBeTruthy()
+  expect(updateSheet()).toBeNull()
+
+  await act(async () => { downloads[1].end(true) })
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+}, 20_000)
+
+it('takes the notice of the download away when the download throws, and the next tap asks again', async () => {
+  const { downloads } = await tapStaleDaily()
+  const failed = expect(homeStart.result).rejects.toThrow('the updater broke')
+  await act(async () => { downloads[0].fail(new Error('the updater broke')) })
+  await failed
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+
+  await press('start from the Home')
+  await waitFor(() => expect(downloads).toHaveLength(2))
+}, 20_000)
+
+it('takes the notice of the download away, with no sheet, when it ends after the account changed', async () => {
+  const { downloads, switchAccount } = await tapStaleDaily()
+  await act(async () => { switchAccount('patron-2') })
+  expect(screen.getByRole('complementary', { name: 'App update' })).toBeTruthy()
+
+  await act(async () => { downloads[0].end(false) })
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
+  expect(updateSheet()).toBeNull()
+}, 20_000)
+
+it.each([
+  ['site', false],
+  ['app', true],
+])('neither updates nor tells about it on the %s when Back comes right after the loading screen leaves', async (_where, isNative) => {
+  native.enabled = isNative
+  const alerts = vi.spyOn(window, 'alert').mockImplementation(() => {})
+  const answer = await tapUnansweredDaily()
+  const passed = globalThis.setTimeout
+  let endPause: (() => void) | null = null
+  vi.stubGlobal('setTimeout', (callback: () => void, ms?: number, ...args: []) => {
+    if (ms !== NOTICE_PAUSE_MS || endPause) return passed(callback, ms, ...args)
+    endPause = callback
+    return 0
+  })
+  await answer(STALE)
+  await waitFor(() => expect(endPause).not.toBeNull())
+  expect(loadingScreen()).toBeNull()
+
+  await browserBack()
+  expect(location.pathname).toBe('/arquivo')
+  await act(async () => {
+    endPause!()
+    await new Promise((done) => setTimeout(done, 0))
+    await vi.dynamicImportSettled()
+  })
+  expect(gate.update).not.toHaveBeenCalled()
+  expect(gate.reload).not.toHaveBeenCalled()
+  expect(alerts).not.toHaveBeenCalled()
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(screen.queryByRole('complementary', { name: 'App update' })).toBeNull()
   expect(await attemptsUsed()).toBe(0)
   expect(startEvents()).toEqual([])
 }, 20_000)

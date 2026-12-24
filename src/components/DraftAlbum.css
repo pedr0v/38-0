@@ -212,11 +212,13 @@
   overflow: visible;
 }
 
+/* The row gap shows only when the stamp drops under the title: it holds the cedilla of a Ç, which
+   Anton draws 0.31em below the baseline, clear of the stamp and its tilted border. */
 .draft-screen .album-title {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 14px;
+  gap: 18px 14px;
 }
 
 /* An accented capital of Anton rises 1.1em above its baseline, so the lines of a wrapped title need
@@ -677,6 +679,8 @@
     padding: 14px 0 4px;
     border-bottom: 0;
   }
+
+  .draft-screen .album-title { row-gap: 12px; }
 
   .draft-screen .album-header h2 {
     margin: -4px 0;

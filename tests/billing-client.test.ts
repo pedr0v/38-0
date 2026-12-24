@@ -578,8 +578,15 @@ describe('a malformed function answer', () => {
     ['no rows', null],
     ['an object instead of rows', { key: 'black-2026-member-annual' }],
     ['a string instead of rows', 'black-2026-member-annual'],
-  ])('reads no promo from a promo status with %s', async (_case, data) => {
+    ['only rows it cannot read', [null, 7, { key: 5 }]],
+  ])('throws on a promo status with %s', async (_case, data) => {
     supabaseMocks.rpc.mockResolvedValue({ data, error: null })
+    const { fetchMembershipPromoStatus } = await import('../src/billing')
+    await expect(fetchMembershipPromoStatus()).rejects.toThrow('invalid-response')
+  })
+
+  it('reads no promo from an empty promo status', async () => {
+    supabaseMocks.rpc.mockResolvedValue({ data: [], error: null })
     const { fetchMembershipPromoStatus } = await import('../src/billing')
     await expect(fetchMembershipPromoStatus()).resolves.toEqual([])
   })
@@ -603,13 +610,13 @@ describe('a malformed function answer', () => {
     })
     supabaseMocks.rpc.mockReturnValue({ abortSignal })
     const { fetchMembershipPromoStatus } = await import('../src/billing')
-    await expect(fetchMembershipPromoStatus(controller.signal)).rejects.toThrow('promo status read cancelled')
+    await expect(fetchMembershipPromoStatus(controller.signal)).rejects.toThrow('AbortError')
     expect(abortSignal).toHaveBeenCalledWith(controller.signal)
   })
 
-  it('reads no promo when the promo status fails', async () => {
+  it('throws when the promo status fails', async () => {
     supabaseMocks.rpc.mockResolvedValue({ data: [{ key: 'black-2026-member-annual' }], error: { message: 'boom' } })
     const { fetchMembershipPromoStatus } = await import('../src/billing')
-    await expect(fetchMembershipPromoStatus()).resolves.toEqual([])
+    await expect(fetchMembershipPromoStatus()).rejects.toThrow('boom')
   })
 })

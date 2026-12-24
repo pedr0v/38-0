@@ -23,6 +23,8 @@ const state = vi.hoisted(() => ({
   mostOpen: 0,
   // What the server answers to the session of each read.
   answer: (() => []) as () => unknown[] | Promise<unknown[]>,
+  // The whole answer of the call instead, for a read the server fails or answers out of shape.
+  failure: null as { data: unknown; error: { message: string } | null } | null,
   // What loading the client waits for.
   client: null as Promise<never> | null,
 }))
@@ -38,6 +40,7 @@ function rpc(name: string) {
     const cancelled = new Promise<null>((resolve) => { signal?.addEventListener('abort', () => resolve(null)) })
     const data = await Promise.race([state.answer(), cancelled])
     state.open -= 1
+    if (state.failure) return state.failure
     return data ? { data, error: null } : { data: null, error: { message: 'AbortError: signal is aborted without reason' } }
   }
   return {
@@ -77,6 +80,7 @@ vi.mock('../src/publicMemberCount', () => ({ cachedPublicMemberCount: () => null
 const { AnnounceBar } = await import('../src/components/AnnounceBar')
 const { LifetimePromoNotice } = await import('../src/components/LifetimePromoNotice')
 const { Benefits } = await import('../src/screens/Benefits')
+const { usePromoStatus } = await import('../src/promoStatus')
 
 function rows(memberYear: boolean | null) {
   const window = { remaining: 7, starts_at: new Date(Date.now() - DAY).toISOString(), ends_at: new Date(Date.now() + 2 * DAY).toISOString(), active: true }
@@ -112,7 +116,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   setLang('pt')
   localStorage.clear()
-  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, reads: 0, open: 0, mostOpen: 0, client: null, auth: account('user-a'), answer: () => rows(true) })
+  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, reads: 0, open: 0, mostOpen: 0, client: null, failure: null, auth: account('user-a'), answer: () => rows(true) })
 })
 afterEach(() => {
   cleanup()
@@ -272,6 +276,51 @@ it('keeps the offers of the same account when a read is cut, one read a minute a
     await advance(MINUTE - READ_LIMIT - 1)
   }
   expect(state.mostOpen).toBe(1)
+})
+
+const serverError = { data: null, error: { message: 'canceling statement due to statement timeout' } }
+
+it.each([
+  ['the server fails', serverError],
+  ['the answer is not a list', { data: { message: 'bad gateway' }, error: null }],
+  ['the answer has no row it can read', { data: [null, { tier: 'member' }], error: null }],
+])('keeps the offers when %s, and drops them when the server lists none', async (_case, failure) => {
+  // The server refuses the member year to this account: the answer a failed read must not lose.
+  state.answer = () => rows(false)
+  render(page())
+  await advance(0)
+  state.failure = failure
+  await advance(2 * MINUTE)
+  expect(state.reads).toBe(3)
+  expect(bar()).toContain('Patrono anual R$179')
+  expect(bar()).not.toContain('Membro anual')
+  expect(document.querySelector('.lifetime-notice')?.textContent).toContain('Membro R$ 90')
+  expect(document.querySelector('.benefits-page .lifetime-band')).toBeTruthy()
+
+  state.failure = null
+  state.answer = () => []
+  await advance(MINUTE)
+  expect(state.reads).toBe(4)
+  expect(screen.queryByRole('button', { name: /BLACK FRIDAY 38-0/ })).toBeNull()
+  expect(document.querySelector('.lifetime-notice')).toBeNull()
+  expect(document.querySelector('.benefits-page .lifetime-band')).toBeNull()
+})
+
+it.each([
+  ['is cut', () => { state.answer = never }],
+  ['fails', () => { state.failure = serverError }],
+])('is not loaded while the first read %s, until one answers', async (_case, breakRead) => {
+  const Loaded = () => <output>{String(usePromoStatus(true, 'user-a').loaded)}</output>
+  const loaded = () => screen.getByRole('status').textContent
+  breakRead()
+  render(<Loaded />)
+  await advance(MINUTE - 1)
+  expect(state.reads).toBe(1)
+  expect(loaded()).toBe('false')
+
+  Object.assign(state, { failure: null, answer: () => [] })
+  await advance(1)
+  expect(loaded()).toBe('true')
 })
 
 it('reads for the account that signed in as soon as the read of the previous one is cut', async () => {

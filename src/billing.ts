@@ -4,7 +4,7 @@ import { recordEmailFunnelEvent } from './emailAttribution'
 import { getOrCreateWooviAttempt } from './wooviAttempt'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_INVALID, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE, type TrialRefusalCode } from './offerErrors'
 import { failureCause } from './backendStatus'
-import { hasJsonBody } from './rpcAnswer'
+import { hasJsonBody, INVALID_RPC_RESPONSE } from './rpcAnswer'
 import { cloudEnabled, getSupabase, type InvokeAnswer, type RpcAnswer } from './lib/supabase'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { manageNativeSubscription, NATIVE_ALREADY_SUBSCRIBED, NATIVE_ORDER_TIMEOUT, nativeBillingConfigured, startNativeCheckout } from './nativeBilling'
@@ -330,17 +330,18 @@ export function checkoutIntentForPlan(plan: CheckoutPlan): CheckoutIntent {
 
 /**
  * Open lifetime promos, read straight from the server. A closed promo reports `active: false`.
- * Throws when `signal` cancels the read: supabase-js answers that as an error, which reads as no promo.
+ * Throws on an error (a read `signal` cancelled included) and on an answer it cannot read: only an
+ * empty list from the server means there is no promo.
  */
 export async function fetchMembershipPromoStatus(signal?: AbortSignal): Promise<MembershipPromoStatus[]> {
   const supabase = await getSupabase()
   if (!supabase) return []
   const call = supabase.rpc('membership_promo_status')
   const answer: RpcAnswer = await (signal ? call.abortSignal(signal) : call)
-  if (signal?.aborted) throw new Error('promo status read cancelled')
   const { data, error } = answer
-  if (error || !Array.isArray(data)) return []
-  return data.flatMap((row): MembershipPromoStatus[] => {
+  if (error) throw new Error(error.message)
+  if (!Array.isArray(data)) throw new Error(INVALID_RPC_RESPONSE)
+  const promos = data.flatMap((row): MembershipPromoStatus[] => {
     if (typeof row !== 'object' || row === null) return []
     const entry = row as Record<string, unknown>
     const key = typeof entry.key === 'string' ? entry.key : null
@@ -360,6 +361,8 @@ export async function fetchMembershipPromoStatus(signal?: AbortSignal): Promise<
       eligibleUsd: typeof entry.eligible_usd === 'boolean' ? entry.eligible_usd : null,
     }]
   })
+  if (data.length > 0 && promos.length === 0) throw new Error(INVALID_RPC_RESPONSE)
+  return promos
 }
 
 // PIX (one-off, ~30 days) is offered only by the Brazilian checkout providers.

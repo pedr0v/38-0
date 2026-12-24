@@ -3,7 +3,8 @@
 // customer the account pays on, and the first payment of that plan ends the Stripe subscription
 // (`_shared/stripeMemberRail.ts`): marked as replaced, cancelled at once, and the member clock,
 // which Stripe kept open, gets its end with the days Stripe was paid for kept after the Patrono
-// (`settle_replaced_stripe_clock`, 0214; its SQL runs in supabase/tests/stripe-clock-settlement.sql).
+// (`settle_replaced_stripe_clock`, 0274; its SQL runs in supabase/tests/stripe-clock-settlement.sql
+// and stripe-replaced-pix-period.sql).
 //
 // The real entrypoints and payment code run here: asaas-checkout, woovi-checkout, asaas-webhook,
 // stripe-webhook, woovi-reconcile, applyAsaasPayment and processWooviPayment. Only the database
@@ -407,6 +408,22 @@ describe('the first payment of a Patrono card subscription ends the Stripe subsc
     expect(step(db, 'sub_patron')).not.toHaveProperty('subscription_id')
     expect(step(db, 'sub_patron')).not.toHaveProperty('plan')
     expect(logged('log').find((line) => line.includes('done'))).toContain('"ended":["sub_stripe"]')
+  })
+
+  it('keeps the Pix month paid before it as well', async () => {
+    quiet()
+    const { db, provider, pay, plan } = patronByCard()
+    provider.memberSubscription()
+    await db.rpc('grant_billing_entitlement', {
+      p_provider: 'woovi', p_grant_key: 'pix_month', p_event_id: 'pix_month', p_event_type: 'OPENPIX:CHARGE_COMPLETED', p_user_id: userId,
+      p_access_seconds: 33 * DAY_MS / 1000, p_renews_at: at(T0 + 30 * DAY_MS), p_profile_patch: { woovi_charge_id: 'pix_month' },
+      p_tier: 'member', p_lifetime: false,
+    })
+    expect(db.profile().paid_until).toBeNull()
+
+    await expect(pay()).resolves.toBe(true)
+    const patronUntil = T0 + brAccessPeriodMs(plan)
+    expect(db.profile()).toMatchObject({ patron_until: at(patronUntil), paid_until: at(patronUntil + 53 * DAY_MS), stripe_canceled: true })
   })
 
   it('runs once: a later event of the same payment and every renewal ask Stripe nothing', async () => {

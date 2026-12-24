@@ -22,6 +22,7 @@ import * as memberTrial from '../supabase/functions/_shared/memberTrial'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
 import * as promoCharges from '../supabase/functions/_shared/promoCharges'
 import * as referralBilling from '../supabase/functions/_shared/referralBilling'
+import * as stripeCheckoutTerms from '../supabase/functions/_shared/stripeCheckoutTerms'
 import * as stripeOffers from '../supabase/functions/_shared/stripeOffers'
 import * as stripeRenewal from '../supabase/functions/_shared/stripeRenewal'
 import { loadEdgeFunction } from './edge-function'
@@ -254,6 +255,7 @@ function database() {
       eq: (column: string, value: unknown) => { filters.push((row) => row[column] === value); return query },
       in: (column: string, values: unknown[]) => { filters.push((row) => values.includes(row[column])); return query },
       is: (column: string, value: null) => { filters.push((row) => (row[column] ?? null) === value); return query },
+      lt: (column: string, value: string) => { filters.push((row) => !!row[column] && String(row[column]) < value); return query },
       order: () => query,
       limit: () => query,
       maybeSingle: async () => ({ data: matched()[0] ?? null, error: null }),
@@ -299,6 +301,7 @@ const stripeWebhook = loadEdgeFunction('stripe-webhook', {
   '../_shared/membership.ts': membership,
   '../_shared/referralBilling.ts': referralBilling,
   '../_shared/stripeRenewal.ts': stripeRenewal,
+  '../_shared/stripeCheckoutTerms.ts': stripeCheckoutTerms,
   '../_shared/stripeOffers.ts': stripeOffers,
 }, ENV)
 
@@ -787,6 +790,8 @@ describe('create-checkout still sells the monthly plans as before', () => {
     expect(answer.status).toBe(200)
     const [[session]] = called('checkout.sessions.create') as [[Row]]
     expect(session).toMatchObject({ allow_promotion_codes: true, line_items: [{ price: 'price_patron_usd', quantity: 1 }] })
+    // stripe-webhook reads the tier here when it cannot read the subscription.
+    expect(session.metadata).toEqual({ user_id: USER, tier: 'patron' })
     expect(session).not.toHaveProperty('discounts')
     expect(session).not.toHaveProperty('expires_at')
     expect(world.rpc.map(([name]) => name)).toEqual(['membership_checkout_ineligibility'])

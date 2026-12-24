@@ -1416,6 +1416,63 @@ async function markCardRailStopped(db: BillingDbClient, userId: string, subscrip
 
 const NOT_OF_ACCOUNT = 'asaas-subscription-not-of-account'
 
+/** Whether billing itself tied a card subscription to this account. */
+async function cardRailOwned(db: BillingDbClient, userId: string, subscriptionId: string): Promise<boolean> {
+  const { data, error } = await db.from('billing_attempts')
+    .select('attempt_key')
+    .eq('provider', 'asaas')
+    .eq('user_id', userId)
+    .eq('subscription_id', subscriptionId)
+    .limit(1)
+  if (error) throw new Error(`card-replacement-owner-read-failed:${error.code ?? 'unknown'}`)
+  return !!data?.length
+}
+
+/** How long the grant of a first installment may wait for Asaas to say what the card bills. */
+const CARD_END_READ_MS = 5_000
+
+/**
+ * Asked before the grant of a mandate's first installment: does this payment end the card
+ * subscription its checkout named (`replaceCardSubscription`, which runs after the grant and decides
+ * by the same rule)? The grant then adds the month after the days already paid on the card (0278).
+ *
+ * When Asaas does not answer in time, the plan billing recorded for the subscription decides: the
+ * removal is retried until it is done. What still cannot be told is false, and the account keeps the
+ * later of the two dates. Once a decision is on record the installment was already granted, so Asaas
+ * is not asked again. Never throws, never blocks the grant.
+ */
+export async function cardEndsWithMandate(
+  db: BillingDbClient,
+  input: { userId: string; plan: BrCheckoutPlan; previous: string },
+  deps: RailDeps,
+): Promise<boolean> {
+  try {
+    const { data: recorded } = await db.from('billing_attempts')
+      .select('status,provider_status')
+      .eq('provider', 'asaas')
+      .eq('attempt_key', cardReplacementKey(input.previous))
+      .maybeSingle()
+    if (recorded?.status === 'canceled') return true
+    if (recorded?.provider_status === RAIL_STEP_CLOSED) return false
+    if (!await cardRailOwned(db, input.userId, input.previous)) return false
+    const bounded = { ...deps, deadline: Math.min(deps.deadline ?? Infinity, Date.now() + CARD_END_READ_MS) }
+    let tier: MembershipTier | null
+    try {
+      if (!deps.asaasApiKey) throw new Error('asaas-not-configured')
+      const current = await asaasSubscription(input.previous, deps.asaasApiKey, deps.fetchImpl ?? fetch, providerTimeout(bounded))
+      if (asaasSubscriptionStopped(current)) return true
+      tier = await asaasRailTier(db, input.userId, input.previous, current)
+    } catch (error) {
+      console.warn('[membership-rails] card subscription not read before the grant', errorName(error))
+      tier = await recordedRailTier(db, 'asaas', input.userId, input.previous)
+    }
+    return brRailSwitchEnds(input.plan, tier)
+  } catch (error) {
+    console.warn('[membership-rails] the end of the card subscription is not known before the grant', errorName(error))
+    return false
+  }
+}
+
 /** A Pix Automático mandate cancelled because a card subscription of the same account took its place. */
 export const MANDATE_REPLACED_EVENT = 'MANDATE_REPLACED'
 
@@ -1529,14 +1586,7 @@ export async function replaceCardSubscription(
     if (switching && recorded?.provider_status === RAIL_STEP_CLOSED) return 'closed'
     // The subscription to remove comes from the server's own records. Even so, nothing is removed
     // at the provider unless billing itself tied that subscription to this account.
-    const { data: owned, error: ownedError } = await db.from('billing_attempts')
-      .select('attempt_key')
-      .eq('provider', 'asaas')
-      .eq('user_id', input.userId)
-      .eq('subscription_id', input.previous)
-      .limit(1)
-    if (ownedError) throw new Error(`card-replacement-owner-read-failed:${ownedError.code ?? 'unknown'}`)
-    if (!owned?.length) throw new RailStepClosed(NOT_OF_ACCOUNT)
+    if (!await cardRailOwned(db, input.userId, input.previous)) throw new RailStepClosed(NOT_OF_ACCOUNT)
     if (!deps.asaasApiKey) throw new Error('asaas-not-configured')
     const fetchImpl = deps.fetchImpl ?? fetch
     const before = await asaasSubscription(input.previous, deps.asaasApiKey, fetchImpl, providerTimeout(deps))

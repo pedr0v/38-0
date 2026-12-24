@@ -275,11 +275,31 @@ export function wooviDeferredFirstCharge(clockEnd: unknown, now = new Date()): s
 }
 
 /**
+ * Whether the store subscription of an account may still charge. Mirrors the SQL
+ * `membership_store_subscription_renews` (0184), which the grant asks by the same account:
+ * `native_store_platform` alone says nothing, because it stays set after the subscription ended.
+ * tests/deno/pixAutomaticFirstPaymentDb.ts compares the two.
+ */
+export function wooviStoreRenews(profile: WooviRecord | null | undefined, now = new Date()): boolean {
+  const row = record(profile)
+  const ahead = (value: unknown) => Date.parse(wooviText(value) ?? '') > now.getTime()
+  const member = row.paid === true && (!wooviText(row.paid_until) || ahead(row.paid_until))
+  if (!member || !ahead(row.native_subscription_expires_at)) return false
+  if (row.native_store_platform === 'apple') return row.native_subscription_status !== 'revoked'
+  return row.native_store_platform === 'google' && row.native_subscription_renews !== false
+}
+
+/** What `wooviRecurringStartFor` reads of the profile. */
+export const WOOVI_START_COLUMNS = 'paid,paid_until,patron_until,asaas_subscription_id,asaas_canceled,abacatepay_subscription_id,abacatepay_canceled,native_store_platform,native_subscription_status,native_subscription_renews,native_subscription_expires_at'
+
+/**
  * How a new PIX Automático of `plan` starts for this account.
  *
  * The clock is the one of the plan's tier (`patron_until` for Patrono, `paid_until` for Membro). It
  * counts only while it runs, is not the lifetime clock, and no other rail renews it: a card
  * subscription or a store subscription keeps paying for that time, so nothing is appended to it.
+ * When this mandate ends that card subscription, its first installment tells the grant so, and the
+ * days already paid on the card stay (`cardEndsWithMandate`, 0278).
  * `requested` is the page asking for the start after the paid period; a page loaded before this
  * rule never asks, and gets the charge on approval it knows how to show (with the month appended).
  */
@@ -295,7 +315,7 @@ export function wooviRecurringStartFor(
   const running = Number.isFinite(end) && end > now.getTime() && end - now.getTime() <= LIFETIME_HORIZON_MS
   const otherRail = (!!wooviText(row.asaas_subscription_id) && row.asaas_canceled !== true)
     || (!!wooviText(row.abacatepay_subscription_id) && row.abacatepay_canceled !== true)
-    || !!wooviText(row.native_store_platform)
+    || wooviStoreRenews(row, now)
   if (!running || otherRail) return { mode: 'now', append: false }
   const firstChargeAt = options.requested && options.deferralEnabled ? wooviDeferredFirstCharge(clockEnd, now) : null
   return firstChargeAt ? { mode: 'deferred', firstChargeAt } : { mode: 'now', append: true }

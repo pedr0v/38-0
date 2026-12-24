@@ -146,7 +146,9 @@ Deno.test({
           // The real grant pointed the profile at the Patrono mandate; then Woovi cancelled the member one.
           assertEquals([account.woovi_subscription_id, account.woovi_canceled], ['woovi_pmp_patron', false])
           assert(daysAfter(account.patron_until, new Date().toISOString()) > 30, `the installment bought its Patrono month (${account.patron_until})`)
-          assert(at(account.paid_until) >= at(memberBefore.paid_until), 'no member day is lost')
+          // The Patrono month is a member month too, and it goes after the member days already paid.
+          const memberGained = daysAfter(account.paid_until, memberBefore.paid_until)
+          assert(memberGained >= 28 && memberGained <= 31, `the installment adds its member month (+${memberGained} days)`)
           assertEquals(writes(), beforePatron + 1, 'one write: the cancel at Woovi')
           assert(providers.calls.includes('PUT /api/v1/subscriptions/woovi_pmp_member/cancel'))
           assertEquals(charging('woovi_pmp_member', 'woovi_pmp_patron'), ['woovi_pmp_patron'], 'one mandate charges')
@@ -240,7 +242,8 @@ Deno.test({
           assertEquals([account.woovi_subscription_id, account.woovi_canceled], ['woovi_pmp_deferred_patron', false])
           const patronGained = daysAfter(account.patron_until, beforeCharge.patron_until)
           assert(patronGained >= 28 && patronGained <= 31, `the month goes after the running Patrono clock (+${patronGained} days)`)
-          assert(at(account.paid_until) >= at(beforeCharge.paid_until), 'no member day is lost')
+          const deferredGained = daysAfter(account.paid_until, beforeCharge.paid_until)
+          assert(deferredGained >= 28 && deferredGained <= 31, `the month goes after the running member clock too (+${deferredGained} days)`)
           assertEquals(charging('woovi_pmp_deferred_member', 'woovi_pmp_deferred_patron'), ['woovi_pmp_deferred_patron'], 'one mandate charges')
           assertEquals((await attempt(tx, 'woovi', mandateReplacementKey('woovi_pmp_deferred_member')))?.provider_status, 'RAIL_STEP_DONE')
 

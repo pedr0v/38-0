@@ -10,6 +10,7 @@ import {
 } from './membership.ts'
 import {
   railDepsFromEnv,
+  cardEndsWithMandate,
   replaceCardSubscription,
   replacedRailsOf,
   replaceMembershipRails,
@@ -313,6 +314,11 @@ export async function processWooviPayment(
   // a Patrono plan): the grant points the profile at the new mandate while it still points at that
   // one (0224). The installment is the first whether or not it adds its month after the paid period.
   const replacedMandate = switched.woovi && plan.tier === 'patron' ? switched.woovi : undefined
+  // The card subscription this first installment ends below (`replaceCardSubscription`): the grant
+  // then adds its month after the days already paid on the card (0278).
+  const endedCard = !renewal && switched.asaas
+    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas }, options.railDeps ?? railDepsFromEnv())
+    ? switched.asaas : undefined
 
   // A gift never touches the payer's own clocks or provider identifiers.
   const beneficiaryUserId = plan.gift ? wooviText(attempt?.beneficiary_user_id) : undefined
@@ -364,6 +370,7 @@ export async function processWooviPayment(
       woovi_canceled: proof.kind === 'recurring' ? 'false' : undefined,
       _membership_renewal: renewal ? 'true' : undefined,
       _woovi_replaces: replacedMandate,
+      _asaas_replaces: endedCard,
       _membership_promo_key: plan.lifetime ? plan.key : undefined,
       // A pro-rata upgrade buys the rest of the running cycle, so the patron clock matches the
       // member clock instead of adding another month on top.

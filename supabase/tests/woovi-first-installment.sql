@@ -1,7 +1,9 @@
 \set ON_ERROR_STOP on
 -- The first installment of a Pix Automático mandate on an account with member days still to run
 -- (0275): its month goes after them, whether the clock shows them or Stripe holds it open and they
--- are saved (0273). Every other grant keeps its result.
+-- are saved (0273). The same holds for the days paid on an Asaas card this payment ends, for a store
+-- subscription that already ended and for a running Patrono clock (0278). While a card, a store or
+-- AbacatePay still renews the account, the clock keeps the later of the two dates.
 -- Runs as postgres inside one rolled-back transaction; now() is one instant for the whole file.
 begin;
 
@@ -33,7 +35,7 @@ as $$
   select ((now() at time zone 'UTC') + interval '1 month' + interval '3 days') at time zone 'UTC';
 $$;
 
--- The Patrono clock of a first installment, which 0275 leaves alone: the 33 days of the plan.
+-- The Patrono clock a first installment starts: the 33 days of the plan.
 create function pg_temp.first_patron()
 returns timestamptz
 language sql
@@ -49,7 +51,7 @@ as $$
   select ((p_clock at time zone 'UTC') - interval '3 days' + interval '1 month' + interval '3 days') at time zone 'UTC';
 $$;
 
-create function pg_temp.installment(p_user uuid, p_number integer, p_tier text)
+create function pg_temp.installment(p_user uuid, p_number integer, p_tier text, p_ended_card text default null)
 returns boolean
 language sql
 as $$
@@ -61,7 +63,8 @@ as $$
       'woovi_subscription_id', 'sub_' || p_user,
       'woovi_canceled', 'false',
       '_membership_paid_until', pg_temp.month_from_now(),
-      '_membership_renewal', case when p_number > 1 then 'true' end
+      '_membership_renewal', case when p_number > 1 then 'true' end,
+      '_asaas_replaces', p_ended_card
     )),
     p_tier, false
   );
@@ -105,11 +108,11 @@ end;
 $$;
 
 insert into auth.users (id, email)
-select pg_temp.id(n), 'first-installment-' || n || '@example.invalid' from generate_series(1, 14) as n;
-insert into public.profiles (id, paid) select pg_temp.id(n), false from generate_series(1, 14) as n
+select pg_temp.id(n), 'first-installment-' || n || '@example.invalid' from generate_series(1, 30) as n;
+insert into public.profiles (id, paid) select pg_temp.id(n), false from generate_series(1, 30) as n
 on conflict (id) do nothing;
 
--- 1. What does not change (these hold before 0275 too).
+-- 1. What does not change (these hold before 0275 and 0278 too).
 do $$
 declare
   c record;
@@ -125,29 +128,32 @@ begin
   perform pg_temp.installment(u, 1, 'patron');
   perform pg_temp.assert_clocks(u, pg_temp.month_from_now(), pg_temp.first_patron(), 'a clock that ended adds nothing');
 
-  -- A member mandate on a timed clock: woovi-checkout saw it, and says when the month goes after it.
-  u := pg_temp.id(8);
-  update public.profiles set paid = true, paid_until = now() + interval '20 days' where id = u;
-  perform pg_temp.installment(u, 1, 'member');
-  perform pg_temp.assert_clocks(u, pg_temp.month_from_now(), null, 'a member mandate keeps the start its checkout chose');
-
   -- Lifetime.
   u := pg_temp.id(9);
   update public.profiles set paid = true, paid_until = v_lifetime where id = u;
   perform pg_temp.installment(u, 1, 'patron');
   perform pg_temp.assert_clocks(u, v_lifetime, pg_temp.first_patron(), 'a lifetime member clock never moves');
 
-  -- A store or a card still renews the account.
-  for c in select * from (values (10, 'store'), (11, 'card')) as t(n, rail) loop
+  -- Another subscription still renews the account, on a member and on a Patrono mandate. The card is
+  -- one this payment does not end: none was named, or the one named is another.
+  for c in select * from (values
+    (10, 'store', 'patron', null), (15, 'store', 'member', null),
+    (11, 'card', 'patron', null), (16, 'card', 'member', null), (17, 'card', 'member', 'sub_card_other'),
+    (18, 'abacatepay', 'patron', null), (19, 'abacatepay', 'member', null)
+  ) as t(n, rail, tier, ended_card) loop
     u := pg_temp.id(c.n);
     update public.profiles set paid = true, paid_until = now() + interval '25 days',
       native_store_platform = case when c.rail = 'store' then 'apple' end,
+      native_subscription_status = case when c.rail = 'store' then 'active' end,
+      native_subscription_expires_at = case when c.rail = 'store' then now() + interval '25 days' end,
       asaas_subscription_id = case when c.rail = 'card' then 'sub_card_275' end,
-      asaas_canceled = false
+      asaas_canceled = false,
+      abacatepay_subscription_id = case when c.rail = 'abacatepay' then 'bill_275' end,
+      abacatepay_canceled = false
     where id = u;
-    perform pg_temp.installment(u, 1, 'patron');
-    perform pg_temp.assert_clocks(u, pg_temp.month_from_now(), pg_temp.first_patron(),
-      format('a Patrono mandate over a %s that renews', c.rail));
+    perform pg_temp.installment(u, 1, c.tier, c.ended_card);
+    perform pg_temp.assert_clocks(u, pg_temp.month_from_now(), case when c.tier = 'patron' then pg_temp.first_patron() end,
+      format('a %s mandate over a %s that renews (card ended: %s)', c.tier, c.rail, c.ended_card));
   end loop;
 
   -- A gift and a one-off Pix keep adding their 33 days.
@@ -227,7 +233,58 @@ begin
   end loop;
 end $$;
 
--- 4. Only the server calls the grant.
+-- 4. Days whose rail no longer renews (0278): the card this payment ends, a store subscription that
+-- ended, and a member clock dated after the checkout.
+do $$
+declare
+  c record;
+  u uuid;
+  v_days timestamptz := now() + interval '20 days';
+  v_patron timestamptz;
+begin
+  -- Paid between the checkout and the first installment, so the checkout chose no start for it.
+  u := pg_temp.id(8);
+  update public.profiles set paid = true, paid_until = v_days where id = u;
+  perform pg_temp.installment(u, 1, 'member');
+  perform pg_temp.assert_clocks(u, pg_temp.month_after(v_days), null, 'a member month goes after days the checkout did not see');
+
+  for c in select * from (values
+    (20, 'card', 'member'), (21, 'card', 'patron'),
+    (22, 'apple-expired', 'member'), (23, 'apple-expired', 'patron'),
+    (24, 'apple-revoked', 'member'), (25, 'google-off', 'patron')
+  ) as t(n, rail, tier) loop
+    u := pg_temp.id(c.n);
+    update public.profiles set paid = true, paid_until = v_days,
+      asaas_subscription_id = case when c.rail = 'card' then 'sub_card_278' end,
+      asaas_canceled = false,
+      native_store_platform = case when c.rail like 'apple%' then 'apple' when c.rail = 'google-off' then 'google' end,
+      native_subscription_status = case c.rail when 'apple-expired' then 'expired' when 'apple-revoked' then 'revoked'
+        when 'google-off' then 'active' end,
+      native_subscription_renews = case when c.rail = 'google-off' then false end,
+      native_subscription_expires_at = case c.rail when 'apple-expired' then now() - interval '1 day'
+        when 'apple-revoked' then v_days when 'google-off' then v_days end
+    where id = u;
+    v_patron := case when c.tier = 'patron' then pg_temp.first_patron() end;
+    perform pg_temp.installment(u, 1, c.tier, case when c.rail = 'card' then 'sub_card_278' end);
+    perform pg_temp.assert_clocks(u, pg_temp.month_after(v_days), v_patron,
+      format('a %s mandate after %s keeps the days already paid', c.tier, c.rail));
+    perform pg_temp.assert_true(
+      pg_temp.installment(u, 1, c.tier, case when c.rail = 'card' then 'sub_card_278' end) is false, 'a replay is refused');
+    perform pg_temp.assert_clocks(u, pg_temp.month_after(v_days), v_patron, 'a replay adds no day');
+    perform pg_temp.assert_true((select asaas_subscription_id is not distinct from case when c.rail = 'card' then 'sub_card_278' end
+      and asaas_canceled is false from public.profiles where id = u), 'the grant itself ends no card');
+  end loop;
+
+  -- A Patrono card changed to a Patrono mandate: both clocks run, and both get the same month.
+  u := pg_temp.id(26);
+  update public.profiles set paid = true, paid_until = v_days, patron_until = v_days,
+    asaas_subscription_id = 'sub_card_278_patron', asaas_canceled = false where id = u;
+  perform pg_temp.installment(u, 1, 'patron', 'sub_card_278_patron');
+  perform pg_temp.assert_clocks(u, pg_temp.month_after(v_days), pg_temp.month_after(v_days),
+    'a Patrono month goes after the Patrono days paid on the card');
+end $$;
+
+-- 5. Only the server calls the grant.
 do $$
 declare
   f text := 'public.grant_billing_entitlement(text,text,text,text,uuid,integer,timestamptz,jsonb,text,boolean)';

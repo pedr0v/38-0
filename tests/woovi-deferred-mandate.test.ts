@@ -322,6 +322,7 @@ describe('when the first charge of a PIX Automático happens', () => {
   const memberPlan = wooviPlan('pix-recurring')!
   const patronPlan = wooviPlan('patron-pix-recurring')!
   const on = { requested: true, deferralEnabled: true, now: new Date(NOW) }
+  const store = { paid: true, paid_until: PAID_UNTIL, native_subscription_status: 'active', native_subscription_expires_at: PAID_UNTIL }
 
   it('starts after the paid period when the page asks and the period ends 4 days or more ahead', () => {
     expect(wooviRecurringStartFor({ paid_until: PAID_UNTIL }, memberPlan, on)).toEqual({ mode: 'deferred', firstChargeAt: FIRST_CHARGE })
@@ -349,9 +350,20 @@ describe('when the first charge of a PIX Automático happens', () => {
     ['the lifetime clock', { paid_until: '2999-12-31T00:00:00.000Z' }],
     ['a card subscription that renews the clock', { paid_until: PAID_UNTIL, asaas_subscription_id: 'sub_card' }],
     ['an AbacatePay subscription that renews the clock', { paid_until: PAID_UNTIL, abacatepay_subscription_id: 'bill_1' }],
-    ['a store subscription', { paid_until: PAID_UNTIL, native_store_platform: 'ios' }],
+    ['an App Store subscription that runs', { ...store, native_store_platform: 'apple' }],
+    ['an App Store subscription that runs, whose renewal is unknown', { ...store, native_store_platform: 'apple', native_subscription_renews: false }],
+    ['a Google Play subscription that runs', { ...store, native_store_platform: 'google', native_subscription_renews: true }],
   ])('leaves the clock alone with %s', (_label, profile) => {
     expect(wooviRecurringStartFor(profile, memberPlan, on)).toEqual({ mode: 'now', append: false })
+  })
+
+  it.each([
+    ['expired', { ...store, native_store_platform: 'apple', native_subscription_status: 'expired', native_subscription_expires_at: iso(NOW - DAY) }],
+    ['with no end on record', { ...store, native_store_platform: 'apple', native_subscription_expires_at: null }],
+    ['revoked', { ...store, native_store_platform: 'apple', native_subscription_status: 'revoked' }],
+    ['canceled on Google Play, with days left', { ...store, native_store_platform: 'google', native_subscription_renews: false }],
+  ])('a store subscription that ended no longer renews the clock: %s', (_label, profile) => {
+    expect(wooviRecurringStartFor(profile, memberPlan, on)).toEqual({ mode: 'deferred', firstChargeAt: FIRST_CHARGE })
   })
 
   it('a card subscription the account canceled no longer renews the clock: the month is appended', () => {

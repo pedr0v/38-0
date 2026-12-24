@@ -37,7 +37,7 @@ const USERS = {
   late: '00000000-0000-4000-8000-000000018209',
   deferred: '00000000-0000-4000-8000-000000018210',
   appended: '00000000-0000-4000-8000-000000018211',
-  restarted: '00000000-0000-4000-8000-000000018212',
+  unseen: '00000000-0000-4000-8000-000000018212',
 }
 
 /** One calendar month later, in UTC, clamped to the end of a shorter month (as Woovi bills). */
@@ -378,7 +378,7 @@ Deno.test({
 })
 
 // 0222. A member who paid the one-off Pix (30 days sold, 33 of access) turns on Pix Automático.
-// Before: the first installment, paid on approval, restarted the clock from the payment and the
+// Before 0222 the first installment, paid on approval, restarted the clock from the payment and the
 // days already paid were charged twice. Now the checkout stores how the mandate starts on its
 // attempt (`context.recurringStart`) and the payment adds its month after the paid period, whether
 // the mandate is charged on approval (`now` + `append`) or only when that period ends (`deferred`,
@@ -415,17 +415,13 @@ Deno.test({
           const paidEnd = now + 33 * DAY_MS
           const firstChargeAt = paidEnd - GRACE_MS
 
-          // A. Charged on approval, the way it was: no stored start. The first installment takes a
-          // month and the grace from its payment, and the 33 paid days disappear inside it.
-          await oneOff(USERS.restarted, paidEnd)
-          const restarted = await subscribe(tx, USERS.restarted, 'pix-recurring')
-          assertEquals((await processWooviPayment(db, installment(1, 'inst_restarted_1', restarted.correlation,
-            restarted.subscription, now, now))).state, 'paid')
-          const restartedEnd = ms((await profile(tx, USERS.restarted)).paid_until)
-          // The grant keeps the larger clock: when the month from the payment is shorter than 30 days
-          // (paid from 30/01 to 28/02) it ends before the 33 paid days, and the clock does not move.
-          assertEquals(restartedEnd, Math.max(paidEnd, addMonth(now) + GRACE_MS))
-          assert((restartedEnd - paidEnd) / DAY_MS < 3, 'without a stored start the paid days are charged twice')
+          // A. No stored start: the checkout opened before the one-off Pix was paid. The grant itself
+          // puts the month after the 33 paid days (0278).
+          await oneOff(USERS.unseen, paidEnd)
+          const unseen = await subscribe(tx, USERS.unseen, 'pix-recurring')
+          assertEquals((await processWooviPayment(db, installment(1, 'inst_unseen_1', unseen.correlation,
+            unseen.subscription, now, now))).state, 'paid')
+          assertEquals(ms((await profile(tx, USERS.unseen)).paid_until), addMonth(paidEnd - GRACE_MS) + GRACE_MS)
 
           // B. Charged on approval with the month appended (the page that did not ask to wait, the
           // D-3 reminder, or a refusal of the deferred mandate): exactly one month after the paid period.

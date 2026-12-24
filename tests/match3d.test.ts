@@ -1000,8 +1000,13 @@ describe('3D match simulation and viewer', () => {
           const goal: Sim3DGoal = { event: { minute: 33, team: scorer, scorer: 'Next', ...(penalty && { penalty }) }, index: 0, ready: true }
           let scored: Sim3DGoal | undefined
           let frames = 0
-          for (; frames < 60 * 20 && !scored; frames += 1) scored = step(32, goal)
+          let announced = false
+          for (; frames < 60 * 20 && !scored; frames += 1) {
+            scored = step(32, goal)
+            if (sim.activeFoul?.isPenalty && sim.activeFoul.cardShown) announced = true
+          }
           expect(scored?.event).toBe(goal.event)
+          expect(announced).toBe(penalty)
           expect(sim.action).toBe('goal')
           expect(largestStep()).toBeLessThan(0.45)
         }

@@ -1092,6 +1092,7 @@ export function MatchPitch3D({
         kickoff.rngState = liveSim.rngState
         kickoff.completedGoalKey = liveSim.completedGoalKey
         kickoff.completedFoulKey = liveSim.completedFoulKey
+        kickoff.owedPenaltyMinute = liveSim.owedPenaltyMinute
         liveSim = kickoff
         periodEnding = null
         physicsAccum = 0

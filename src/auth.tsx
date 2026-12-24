@@ -94,6 +94,12 @@ function dropStoredSession(account: string): void {
   }
 }
 
+/** The logout found no session to end: already signed out, or the account was deleted. */
+function isSessionOver(failure: unknown): boolean {
+  const { name, status } = failure as { name?: string; status?: number }
+  return name === 'AuthSessionMissingError' || status === 401 || status === 403 || status === 404
+}
+
 function shouldBootAuthNow(): boolean {
   if (!cloudEnabled) return false
   if (hasStoredAuthSession() || isNativeApp()) return true
@@ -653,6 +659,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // wait on the network) and right before the sign-out. A session of another account stays, with
   // its push device, and this tab shows it. Otherwise the sign-out is local: the client's default is
   // global, which ends the account on every device of the player.
+  // The logout can take half a minute, and the client's own signOut() ends it by removing whatever
+  // session is stored by then. So the server is asked apart, with the token of `account`, and after
+  // the wait only the session of `account` is removed.
   const leaveAccount = async (account: string) => {
     // The account can also end by itself on the way (a refresh refused, a sign-out in another tab):
     // what it left on this device is still cleaned.
@@ -661,25 +670,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!isLeaving()) return
     await forgetPushDevice(account)
     if (!isLeaving()) return
-    const stored = supabase
-      ? await supabase.auth.getSession().then(({ data }) => data.session, () => null)
-      : null
+    const readStored = async (): Promise<{ stored: Session | null; failure: unknown }> => {
+      if (!supabase) return { stored: null, failure: null }
+      return supabase.auth.getSession().then(
+        ({ data, error }) => ({ stored: data.session, failure: error }),
+        (failure: unknown) => ({ stored: null, failure }),
+      )
+    }
+    const before = await readStored()
+    if (!isLeaving()) return
+    let failure = before.failure
+    if (supabase && before.stored?.user.id === account) {
+      failure = await supabase.auth.admin.signOut(before.stored.access_token, 'local').then(({ error }) => error, (e: unknown) => e)
+      if (!isLeaving()) return
+    }
+    if (failure && !isSessionOver(failure)) {
+      const { name, status } = failure as { name?: string; status?: number }
+      console.warn('[auth] local sign-out failed:', name, status)
+    }
+    dropStoredSession(account)
+    const { stored } = await readStored()
     if (!isLeaving()) return
     const survivor = stored && stored.user.id !== account ? stored : null
-    if (supabase && !survivor) {
-      const failure = await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
-      if (!isLeaving()) return
-      if (failure) {
-        // The client keeps the session when the logout call fails, and a reload would open the
-        // account again.
-        const { name, status } = failure as { name?: string; status?: number }
-        console.warn('[auth] local sign-out failed:', name, status)
-        dropStoredSession(account)
-      }
-    }
     if (!survivor) {
       clearPendingReferral()
       setNativeStoreUserId(null)
+      // With nothing stored the client asks the server nothing: it only tells its realtime
+      // connection and the other tabs.
+      if (supabase) await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
     }
     if (isSessionCurrent()) adoptSession(survivor)
     return !survivor

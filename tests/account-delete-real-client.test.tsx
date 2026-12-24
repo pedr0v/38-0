@@ -32,8 +32,10 @@ const storedUser = () => (JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null'
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
 let refresh: () => Response
-let logout: () => Response
+let logout: () => Response | Promise<Response>
 let calls: string[]
+/** The access token each logout was asked with. */
+let loggedOut: string[]
 let client: SupabaseClient
 /** The access tokens whose session the server still holds. */
 let open: Set<string>
@@ -50,6 +52,7 @@ beforeEach(() => {
   refresh = () => json({}, 500)
   logout = () => new Response(null, { status: 204 })
   calls = []
+  loggedOut = []
   open = new Set()
   client = device()
   mocks.getSupabase.mockResolvedValue(client)
@@ -66,9 +69,15 @@ function device(storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>) {
         calls.push(pathname)
         if (pathname === '/auth/v1/token') return refresh()
         if (pathname === '/auth/v1/logout') {
-          const answer = logout()
+          loggedOut.push(token)
+          const answer = await logout()
           if (answer.ok) endSessions(token, searchParams.get('scope'))
           return answer
+        }
+        if (pathname === '/auth/v1/verify') {
+          const next = session('user-b')
+          open.add(next.access_token)
+          return json(next)
         }
         if (pathname === '/auth/v1/user') {
           return open.has(token) ? json(session('user-a').user) : json({ code: 'session_not_found', message: 'refused' }, 403)
@@ -229,6 +238,93 @@ describe('auth.signOut with the real client', () => {
     await signOut()
     expect(storedUser()).toBe('user-b')
     await reload('user-b')
+  })
+})
+
+// The logout can take half a minute on a bad network. The player signs in as someone else meanwhile.
+describe('another account that comes in while the logout is pending', () => {
+  const A = 'access-user-a-here'
+  const B = 'access-user-b-here'
+  const answers: [string, () => Response][] = [
+    ['works', () => new Response(null, { status: 204 })],
+    ['finds the session already over', () => json({ code: 'session_not_found', message: 'refused' }, 403)],
+    ['fails on the server', () => json({ message: 'down' }, 500)],
+    ['fails on the network', () => { throw new TypeError('Failed to fetch') }],
+  ]
+
+  const code = { email: 'user-b@test.invalid', token: '123456', type: 'email' } as const
+  const signIn = (tab: SupabaseClient) => act(async () => { await tab.auth.verifyOtp(code) })
+  const arrivals: [string, () => Promise<void>][] = [
+    ['by a code in another tab', () => signIn(device())],
+    ['in another tab this one has not heard of', async () => {
+      open.add(B)
+      store(session('user-b'))
+    }],
+    ['by a code in this tab, signed out by another one', async () => {
+      localStorage.removeItem(STORAGE_KEY)
+      act(() => { storageNotice(STORAGE_KEY, null) })
+      expect(screen.getByTestId('user').textContent).toBe('none')
+      await signIn(client)
+    }],
+  ]
+
+  /** Holds the logout of user-a, started by `leave`, until `arrive` is over; then `answer` comes. */
+  async function arriveDuring(leave: () => void, arrive: () => Promise<void>, answer: () => Response) {
+    let release: () => void = () => {}
+    const held = new Promise<void>((resolve) => { release = resolve })
+    logout = () => held.then(answer)
+    leave()
+    await waitFor(() => expect(loggedOut).toEqual([A]))
+    await arrive()
+    expect(storedUser()).toBe('user-b')
+    release()
+  }
+
+  const staysIn = async () => {
+    await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-b'))
+    // Late notices of the client, to this tab and to the others.
+    await act(() => new Promise((resolve) => { setTimeout(resolve, 50) }))
+    expect(screen.getByTestId('user').textContent).toBe('user-b')
+    expect(storedUser()).toBe('user-b')
+    expect(loggedOut).toEqual([A])
+    expect(open.has(B)).toBe(true)
+  }
+
+  describe.each(arrivals)('%s', (_, arrive) => {
+    it.each(answers)('stays signed in, also after a reload, when the logout %s', async (_name, answer) => {
+      open.add(A)
+      store(session('user-a'))
+      await openApp('user-a')
+      await arriveDuring(() => fireEvent.click(screen.getByRole('button', { name: 'sign out' })), arrive, answer)
+      await waitFor(() => expect(screen.getByTestId('done').textContent).toBe('true'))
+      await staysIn()
+      await reload('user-b')
+    })
+
+    it.each(answers)('stays signed in when it follows a deletion whose logout %s', async (_name, answer) => {
+      open.add(A)
+      store(session('user-a'))
+      render(<AuthProvider><DeleteProbe /></AuthProvider>)
+      await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-a'))
+      await arriveDuring(() => fireEvent.click(screen.getByRole('button', { name: 'delete' })), arrive, answer)
+      await waitFor(() => expect(screen.getByTestId('result').textContent).toBe('ok'))
+      await staysIn()
+    })
+  })
+
+  it('is not signed out in place of an account whose token could not be renewed', async () => {
+    store(session('user-a'))
+    await openApp('user-a')
+    store(session('user-a', -60))
+    refresh = () => {
+      open.add(B)
+      store(session('user-b'))
+      return json(session('user-a'))
+    }
+    await signOut()
+    expect(loggedOut).toEqual([])
+    expect(storedUser()).toBe('user-b')
+    expect(screen.getByTestId('user').textContent).toBe('user-b')
   })
 })
 

@@ -78,6 +78,9 @@ function DeleteProbe({ account }: { account: string | null }) {
 let stored: Session | null
 let authChanged: ((event: string, next: Session | null) => void) | null
 let invoke: ReturnType<typeof vi.fn>
+/** The logout request of one account, made with its own token. */
+let logout: ReturnType<typeof vi.fn>
+/** The client's own sign-out, which ends whatever session is stored. */
 let signOut: ReturnType<typeof vi.fn>
 let getSession: ReturnType<typeof vi.fn>
 
@@ -91,6 +94,7 @@ beforeEach(() => {
   stored = session('user-a')
   authChanged = null
   invoke = vi.fn(async () => ({ data: { ok: true }, error: null }))
+  logout = vi.fn(async () => ({ data: null, error: null }))
   signOut = vi.fn(async () => { stored = null; return { error: null } })
   // What the client holds now: the storage another tab writes to.
   getSession = vi.fn(async () => ({ data: { session: stored }, error: null }))
@@ -102,6 +106,7 @@ beforeEach(() => {
         return { data: { subscription: { unsubscribe: vi.fn() } } }
       }),
       signOut,
+      admin: { signOut: logout },
     },
     functions: { invoke },
     from: vi.fn(() => ({
@@ -121,6 +126,11 @@ async function renderSignedIn(page: ReactElement, shown: () => void) {
   const { rerender } = render(tree)
   await waitFor(shown)
   rerender(tree)
+}
+
+const expectNoSignOut = () => {
+  expect(logout).not.toHaveBeenCalled()
+  expect(signOut).not.toHaveBeenCalled()
 }
 
 const mount = (account: string | null) => renderSignedIn(<DeleteProbe account={account} />, () => {
@@ -146,6 +156,7 @@ describe('auth.deleteAccount', () => {
     expect(await remove()).toBe('ok')
     expect(invoke).toHaveBeenCalledExactlyOnceWith('delete-account', { body: {}, headers: { Authorization: 'Bearer token-user-a' } })
     // Its tokens died with it: a global sign-out has nothing left to end elsewhere.
+    expect(logout).toHaveBeenCalledExactlyOnceWith('token-user-a', 'local')
     expect(signOut).toHaveBeenCalledExactlyOnceWith({ scope: 'local' })
     expect(mocks.forgetPushDevice).toHaveBeenCalledExactlyOnceWith('user-a')
     expect(localStorage.getItem('38-0:pending-influencer-code:v1')).toBeNull()
@@ -156,7 +167,7 @@ describe('auth.deleteAccount', () => {
     await mount('user-a')
     invoke.mockResolvedValueOnce({ data: null, error: { message: 'Edge Function returned a non-2xx status code', context: {} } })
     expect(await remove()).toBe('Edge Function returned a non-2xx status code')
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(screen.getByTestId('user').textContent).toBe('user-a')
   })
 
@@ -167,7 +178,7 @@ describe('auth.deleteAccount', () => {
       error: { message: 'Failed to send a request to the Edge Function', context: new TypeError('Failed to fetch: backend unavailable') },
     })
     expect(await remove()).toBe('Failed to fetch: backend unavailable')
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(screen.getByTestId('user').textContent).toBe('user-a')
   })
 
@@ -183,7 +194,7 @@ describe('auth.deleteAccount', () => {
     await waitFor(() => expect(screen.getByTestId('result').textContent).toBe('ok'))
     expect(invoke.mock.calls[0][1]).toEqual({ body: {}, headers: { Authorization: 'Bearer token-user-a' } })
     // No logout at all, so none with the token of user-b, and its session stays stored.
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(stored?.user.id).toBe('user-b')
     // The deleted account's push device is forgotten here; user-b keeps its own.
     expect(mocks.forgetPushDevice).toHaveBeenCalledExactlyOnceWith('user-a')
@@ -196,12 +207,12 @@ describe('auth.deleteAccount', () => {
     // That wait is up to 2.5 s of network, between the delete and the sign-out.
     mocks.forgetPushDevice.mockImplementationOnce(async () => { stored = session('user-b') })
     expect(await remove()).toBe('ok')
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(stored?.user.id).toBe('user-b')
     await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-b'))
   })
 
-  describe('when the client could not sign out', () => {
+  describe('when the logout fails', () => {
     const STORAGE_KEY = 'sb-test-auth-token'
     const serverError = () => Object.assign(new Error('secret detail'), { name: 'AuthApiError', status: 500 })
 
@@ -211,7 +222,7 @@ describe('auth.deleteAccount', () => {
     ])('%s: the deleted account does not come back on a reload, and the log has no detail', async (_, fail) => {
       await mount('user-a')
       localStorage.setItem(STORAGE_KEY, JSON.stringify(session('user-a')))
-      signOut.mockImplementation(fail)
+      logout.mockImplementation(fail)
       expect(await remove()).toBe('ok')
       expect(localStorage.getItem(STORAGE_KEY)).toBeNull()
       expect(screen.getByTestId('user').textContent).toBe('none')
@@ -220,15 +231,28 @@ describe('auth.deleteAccount', () => {
       for (const detail of ['secret detail', 'user-a', 'token-']) expect(JSON.stringify(logged)).not.toContain(detail)
     })
 
+    it.each([
+      ['AuthApiError', 401], ['AuthApiError', 403], ['AuthApiError', 404], ['AuthSessionMissingError', 400],
+    ])('logs nothing when there was no session left to end (%s, %i)', async (name, status) => {
+      await mount('user-a')
+      logout.mockImplementation(async () => ({ data: null, error: Object.assign(new Error(), { name, status }) }))
+      expect(await remove()).toBe('ok')
+      expect(vi.mocked(console.warn).mock.calls.flat()).not.toContain('[auth] local sign-out failed:')
+      expect(screen.getByTestId('user').textContent).toBe('none')
+    })
+
     it('leaves alone the session of another account stored during the logout call', async () => {
       await mount('user-a')
       localStorage.setItem(STORAGE_KEY, JSON.stringify(session('user-a')))
-      signOut.mockImplementation(async () => {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(session('user-b')))
+      logout.mockImplementation(async () => {
+        stored = session('user-b')
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stored))
         return { error: serverError() }
       })
       expect(await remove()).toBe('ok')
       expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).user.id).toBe('user-b')
+      expect(signOut).not.toHaveBeenCalled()
+      expect(screen.getByTestId('user').textContent).toBe('user-b')
     })
   })
 
@@ -236,6 +260,7 @@ describe('auth.deleteAccount', () => {
     await mount('user-a')
     invoke.mockImplementation(async () => { stored = null; return { data: { ok: true }, error: null } })
     expect(await remove()).toBe('ok')
+    expect(logout).not.toHaveBeenCalled()
     expect(signOut).toHaveBeenCalledExactlyOnceWith({ scope: 'local' })
     expect(mocks.forgetPushDevice).toHaveBeenCalledExactlyOnceWith('user-a')
     expect(screen.getByTestId('user').textContent).toBe('none')
@@ -247,7 +272,7 @@ describe('auth.deleteAccount', () => {
     getSession.mockResolvedValue({ data: { session: null }, error: new Error('Failed to fetch') })
     expect(await remove()).toBe('session-unavailable')
     expect(invoke).not.toHaveBeenCalled()
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(screen.getByTestId('user').textContent).toBe('user-a')
   })
 
@@ -271,7 +296,7 @@ describe('auth.deleteAccount', () => {
     })
     expect(await remove()).toBe('account-changed')
     expect(invoke).not.toHaveBeenCalled()
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
   })
 
   it('names no other account when the stored session is gone before this tab heard of it', async () => {
@@ -279,7 +304,7 @@ describe('auth.deleteAccount', () => {
     stored = null
     expect(await remove()).toBe('session-ended')
     expect(invoke).not.toHaveBeenCalled()
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
   })
 
   it('deletes nothing when another tab signed in as another account', async () => {
@@ -288,7 +313,7 @@ describe('auth.deleteAccount', () => {
     await waitFor(() => expect(screen.getByTestId('user').textContent).toBe('user-b'))
     expect(await remove()).toBe('account-changed')
     expect(invoke).not.toHaveBeenCalled()
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
   })
 
   it('deletes nothing when the stored session changed before this tab heard of it', async () => {
@@ -323,7 +348,7 @@ describe('auth.deleteAccount', () => {
     await act(async () => { finish({ data: { ok: true }, error: null }) })
     await waitFor(() => expect(screen.getByTestId('result').textContent).toBe('ok'))
     expect(invoke.mock.calls[0][1]).toEqual({ body: {}, headers: { Authorization: 'Bearer token-user-a' } })
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(screen.getByTestId('user').textContent).toBe('user-b')
   })
 })
@@ -360,13 +385,17 @@ describe('auth.signOut', () => {
       await Promise.resolve()
       steps.push(`push ${userId} with ${stored?.access_token}`)
     })
+    logout.mockImplementationOnce(async (token: string, scope?: string) => {
+      steps.push(`logout ${token} ${scope ?? 'global'}`)
+      return { data: null, error: null }
+    })
     signOut.mockImplementationOnce(async (options?: { scope?: string }) => {
       steps.push(`sign out ${options?.scope ?? 'global'}`)
       stored = null
       return { error: null }
     })
     await leave()
-    expect(steps).toEqual(['push user-a with token-user-a', 'sign out local'])
+    expect(steps).toEqual(['push user-a with token-user-a', 'logout token-user-a local', 'sign out local'])
     expect(localStorage.getItem(REFERRAL)).toBeNull()
     expect(mocks.setNativeStoreUserId).toHaveBeenCalledWith(null)
     expect(screen.getByTestId('user').textContent).toBe('none')
@@ -391,7 +420,7 @@ describe('auth.signOut', () => {
       authChanged?.('SIGNED_IN', stored)
     })
     await leave()
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(mocks.setNativeStoreUserId).not.toHaveBeenCalledWith(null)
     expect(screen.getByTestId('user').textContent).toBe('user-b')
   })
@@ -406,7 +435,7 @@ it('refuses a deletion when another session interrupts the session read without 
   })
   expect(await remove()).toBe('account-changed')
   expect(invoke).not.toHaveBeenCalled()
-  expect(signOut).not.toHaveBeenCalled()
+  expectNoSignOut()
 })
 
 it.each(['request', 'push cleanup', 'sign-out'])('preserves a new A session during %s', async (step) => {
@@ -420,11 +449,12 @@ it.each(['request', 'push cleanup', 'sign-out'])('preserves a new A session duri
   }
   if (step === 'request') invoke.mockImplementationOnce(async () => { switchBack(); return { error: null } })
   if (step === 'push cleanup') mocks.forgetPushDevice.mockImplementationOnce(async () => switchBack())
-  if (step === 'sign-out') signOut.mockImplementationOnce(async () => { switchBack(); return { error: new Error() } })
+  if (step === 'sign-out') logout.mockImplementationOnce(async () => { switchBack(); return { data: null, error: new Error() } })
   expect(await remove()).toBe('ok')
   expect(invoke).toHaveBeenCalledOnce()
   if (step === 'request') expect(mocks.forgetPushDevice).not.toHaveBeenCalled()
-  if (step !== 'sign-out') expect(signOut).not.toHaveBeenCalled()
+  if (step !== 'sign-out') expect(logout).not.toHaveBeenCalled()
+  expect(signOut).not.toHaveBeenCalled()
   expect(screen.getByTestId('user').textContent).toBe('user-a')
   expect(localStorage.getItem('sb-test-auth-token')).not.toBeNull()
   expect(localStorage.getItem('38-0:pending-influencer-code:v1')).toBe('NEW')
@@ -604,7 +634,7 @@ describe("an account change while the browser's own question is open", () => {
   it('deletes nothing and says so when another account signed in', async () => {
     await confirmWhile(session('user-b'), 'Apagar conta', drawer)
     expect(invoke).not.toHaveBeenCalled()
-    expect(signOut).not.toHaveBeenCalled()
+    expectNoSignOut()
     expect(screen.getByTestId('user').textContent).toBe('user-b')
     expect(screen.getByText(LOST)).toBeTruthy()
   })
@@ -660,8 +690,8 @@ describe('the account sheet while it signs out', () => {
   const button = (name: string) => screen.getByRole<HTMLButtonElement>('button', { name })
   const heldLogout = () => {
     let settle: (error?: Error) => void = () => {}
-    signOut.mockImplementationOnce(() => new Promise((resolve) => {
-      settle = (error) => resolve({ error: error ?? null })
+    logout.mockImplementationOnce(() => new Promise((resolve) => {
+      settle = (error) => resolve({ data: null, error: error ?? null })
     }))
     return (error?: Error) => act(async () => { settle(error) })
   }
@@ -679,7 +709,7 @@ describe('the account sheet while it signs out', () => {
     fireEvent.click(await screen.findByRole('button', { name: idle }))
     expect((await screen.findByRole<HTMLButtonElement>('button', { name: leaving })).disabled).toBe(true)
     expect(button(DELETE[lang]).disabled).toBe(true)
-    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    await waitFor(() => expect(logout).toHaveBeenCalledOnce())
     await settle(new Error('Failed to fetch'))
     expect(screen.getByTestId('user').textContent).toBe('none')
     expect(screen.queryByRole('button', { name: leaving })).toBeNull()
@@ -700,7 +730,7 @@ describe('the account sheet while it signs out', () => {
     expect(payment().disabled).toBe(false)
     const before = texts()
     fireEvent.click(button(idle))
-    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    await waitFor(() => expect(logout).toHaveBeenCalledOnce())
     expect(payment().disabled).toBe(true)
     expect(texts()).toEqual(before.map((text) => text === idle ? leaving : text))
     await settle()
@@ -710,7 +740,7 @@ describe('the account sheet while it signs out', () => {
     const settle = heldLogout()
     const { rerender } = render(page())
     fireEvent.click(await screen.findByRole('button', { name: 'Sair' }))
-    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    await waitFor(() => expect(logout).toHaveBeenCalledOnce())
     rerender(page(false))
     expect(screen.queryByRole('button', { name: 'Saindo…' })).toBeNull()
     rerender(page())
@@ -726,7 +756,7 @@ describe('the account sheet while it signs out', () => {
     const settle = heldLogout()
     render(page())
     fireEvent.click(await screen.findByRole('button', { name: 'Sair' }))
-    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    await waitFor(() => expect(logout).toHaveBeenCalledOnce())
     otherTab(session('user-b'))
     expect(button('Sair').disabled).toBe(false)
     expect(button('Apagar conta').disabled).toBe(false)
@@ -739,12 +769,12 @@ describe('the account sheet while it signs out', () => {
     const settleFirst = heldLogout()
     render(page())
     fireEvent.click(await screen.findByRole('button', { name: 'Sair' }))
-    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    await waitFor(() => expect(logout).toHaveBeenCalledOnce())
     otherTab(null)
     otherTab(session('user-a'))
     const settleSecond = heldLogout()
     fireEvent.click(button('Sair'))
-    await waitFor(() => expect(signOut).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(logout).toHaveBeenCalledTimes(2))
     await settleFirst()
     expect(button('Saindo…').disabled).toBe(true)
     await settleSecond()
@@ -808,7 +838,7 @@ describe('the account sheet while it signs out', () => {
       await signInByCode()
       const settle = heldLogout()
       fireEvent.click(button('Sair'))
-      await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+      await waitFor(() => expect(logout).toHaveBeenCalledOnce())
       otherTab(null)
       fireEvent.change(await askForCode('user-b@test.invalid'), { target: { value: '654' } })
       await settle()

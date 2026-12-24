@@ -1,7 +1,9 @@
 import { useEffect } from 'react'
 import { appTabLabel } from '../../appShell'
-import { challengeDayIndex, challengeNumber } from '../../engine/daily'
+import { challengeDayIndex, challengeNumber, msUntilNextChallenge } from '../../engine/daily'
 import { L } from '../../i18n'
+import { serverNow } from '../../serverClock'
+import { onTabReturn } from '../../tabReturn'
 import { useServerClock } from '../../useServerClock'
 import { AppLogo } from '../appShell/AppHeader'
 import { jogarEditionDate } from './jogarEdition'
@@ -15,10 +17,22 @@ import './JogarMasthead.css'
  */
 export function JogarMasthead() {
   const { serverTime, refresh } = useServerClock()
+  // Once a minute, and at the rollover itself: the card of the Challenge turns there, to the second.
+  // Each reading plans the next one again, so a corrected clock moves the rollover with it. A timer
+  // may ring a moment early, hence the wait that starts inside it.
   useEffect(() => {
-    const timer = window.setInterval(refresh, 60_000)
-    return () => window.clearInterval(timer)
-  }, [refresh])
+    let timer = 0
+    const wait = () => {
+      timer = window.setTimeout(() => {
+        refresh()
+        wait()
+      }, Math.min(60_000, msUntilNextChallenge(serverNow())))
+    }
+    wait()
+    return () => window.clearTimeout(timer)
+  }, [serverTime, refresh])
+  // The timers of an app in the background stop or run late.
+  useEffect(() => onTabReturn(refresh, 0), [refresh])
   const edition = challengeNumber(challengeDayIndex(serverTime))
   return (
     <div className="jogar-masthead">

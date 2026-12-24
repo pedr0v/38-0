@@ -1,5 +1,6 @@
 import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js'
 import { backendFetch } from '../backendStatus'
+import { retryRefusedSession, type SessionSource } from '../refusedSession'
 
 // Both values are public/anon by design — Row Level Security (see supabase/migrations) is what
 // actually guards the data. When they're absent (local dev, or before the project is wired) the
@@ -31,18 +32,22 @@ let clientPromise: Promise<SupabaseClient | null> | null = null
 
 export async function getSupabase(): Promise<SupabaseClient | null> {
   if (!url || !anon) return null
-  clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) =>
-    createClient(url, anon, {
+  clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) => {
+    let auth: SessionSource | null = null
+    const client = createClient(url, anon, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
         flowType: 'pkce',
       },
-      // Tells "the backend does not answer" apart from "the device is offline" (src/backendStatus.ts).
-      global: { fetch: backendFetch(url, anon) },
-    }),
-  ).catch((error) => {
+      // backendFetch tells "the backend does not answer" apart from "the device is offline"
+      // (src/backendStatus.ts); retryRefusedSession refreshes a session the server refused as expired.
+      global: { fetch: retryRefusedSession(backendFetch(url, anon), url, () => auth) },
+    })
+    auth = client.auth
+    return client
+  }).catch((error) => {
     clientPromise = null
     throw error
   })

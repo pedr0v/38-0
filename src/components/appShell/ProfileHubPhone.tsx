@@ -81,7 +81,6 @@ export function ProfileHubPhone({
   const { serverTime } = useServerClock()
   const [haptics, setHaptics] = useState(hapticsEnabled)
   const [helpPage, setHelpPage] = useState<HelpPage | null>(null)
-  const [signingOut, setLeaving] = useState<'signout' | null>(null)
   // An object, so that the same sentence said again (a second tap while offline) is a new one.
   const [deleteError, setDeleteError] = useState<{ text: string } | null>(null)
   const deleteErrorRef = useRef<HTMLParagraphElement>(null)
@@ -92,7 +91,7 @@ export function ProfileHubPhone({
     if (deleteError) deleteErrorRef.current?.scrollIntoView?.({ block: 'nearest' })
   }, [deleteError])
   const { ask: confirmedAction, pending } = useConfirmedAction(auth.userId)
-  const leaving = pending ? 'delete' : signingOut
+  const leaving = pending ? 'delete' : auth.signingOut ? 'signout' : null
   // Beside the side rail of a desktop: the same blocks, in two columns.
   const desk = useAppShellRail()
 
@@ -175,13 +174,8 @@ export function ProfileHubPhone({
       surface: 'profile_hub_signout',
     })
     if (!yes) return
-    setLeaving('signout')
     trackEvent('account_signed_out', { surface: 'profile_hub' })
-    try {
-      await auth.signOut()
-    } finally {
-      setLeaving(null)
-    }
+    await auth.signOut()
   }
 
   // Offline is told before the question, and again after the yes: the connection can drop while

@@ -286,13 +286,13 @@
   gap: 12px;
 }
 
-.benefits-owned h3 {
+.benefits-owned > h3 {
   margin: 0;
   font: 400 26px/1.05 'Anton', sans-serif;
   text-transform: uppercase;
 }
 
-.benefits-owned p {
+.benefits-owned > p {
   margin: 0;
   font-size: 15px;
   line-height: 1.45;

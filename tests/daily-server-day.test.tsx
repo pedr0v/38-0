@@ -8,14 +8,18 @@ import './dom-setup'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { Profiler, type ReactElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import App from '../src/App'
 import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { resetBackendStatusForTests } from '../src/backendStatus'
+import { ProfileHubPhone } from '../src/components/appShell/ProfileHubPhone'
+import type { ProfileHubProps } from '../src/components/appShell/ProfileHub'
 import { jogarEditionDate } from '../src/components/home/jogarEdition'
 import { JogarMasthead } from '../src/components/home/JogarMasthead'
 import { SiteMenu, type SiteMenuProps } from '../src/components/SiteMenu'
 import { dailyArchiveDays, dailyArchiveHolds } from '../src/dailyArchive'
-import { currentDailyHomeDayKey } from '../src/dailyHome'
+import { resetDailyAgendaForTests } from '../src/dailyAgenda'
+import { currentDailyHomeDayKey, invalidateDailyHomeSnapshot } from '../src/dailyHome'
 import { dailyChallengeDateIso } from '../src/dailyLeaderboard'
 import { commitDailyDraftStart, recordDailyPerfectForConfig } from '../src/dailyLifecycle'
 import { dailyRematchWaitsForRanked } from '../src/dailyRematch'
@@ -29,8 +33,9 @@ import {
 } from '../src/engine/daily'
 import { setLang } from '../src/i18n'
 import { getSupabase } from '../src/lib/supabase'
-import { dailyPerfectToday, loadDailyStreak, recordDailyPlay } from '../src/persistence'
+import { dailyPerfectToday, loadDailyStreak, recordDailyPlay, writeDailyStreak } from '../src/persistence'
 import { DailyArchive } from '../src/screens/DailyArchive'
+import { DailyRematch } from '../src/screens/DailyRematch'
 import { Home, type GameConfig } from '../src/screens/Home'
 import { Trophies } from '../src/screens/Trophies'
 import { resetServerClock } from '../src/serverClock'
@@ -51,9 +56,15 @@ const part = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('ba
 
 /** Whether PostgREST lets the page read its Date header. */
 let dateExposed = true
+/** What the database functions answer, by name. Any other one answers null. */
+let answers: Record<string, unknown> = {}
+/** The calls of the database functions, in order. */
+let calls: { name: string; args: Record<string, unknown> }[] = []
 
 beforeEach(() => {
   localStorage.clear()
+  answers = {}
+  calls = []
   setLang('pt')
   resetServerClock()
   resetBackendStatusForTests()
@@ -61,7 +72,7 @@ beforeEach(() => {
   clockError = 0
   vi.spyOn(console, 'warn').mockImplementation(noop)
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] })
-  vi.stubGlobal('fetch', async (input: string | URL) => {
+  vi.stubGlobal('fetch', async (input: string | URL, init?: RequestInit) => {
     const { pathname } = new URL(input)
     const headers = new Headers({ 'Content-Type': 'application/json' })
     if (pathname === '/auth/v1/token') {
@@ -73,7 +84,9 @@ beforeEach(() => {
       }), { headers })
     }
     if (dateExposed && pathname.startsWith('/rest/v1/')) headers.set('Date', new Date(serverTime()).toUTCString())
-    return new Response('null', { headers })
+    const name = pathname.split('/rest/v1/rpc/')[1]
+    if (name) calls.push({ name, args: JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown> })
+    return new Response(JSON.stringify(answers[name] ?? null), { headers })
   })
 })
 
@@ -92,6 +105,9 @@ function deviceAt(serverMs: number, error: number) {
   vi.setSystemTime(serverMs + error)
 }
 
+/** Waits as long as the queries of the suite do (vitest.setup.ts). */
+const until = (check: () => void) => vi.waitFor(check, { timeout: 5_000 })
+
 async function backendAnswers() {
   await act(async () => { await (await getSupabase())!.rpc('daily_agenda_for', { p_challenge_date: '2026-12-23' }) })
 }
@@ -102,7 +118,8 @@ function visitor(): AuthValue {
     displayName: null, favoriteClub: null, favoriteClubPrompted: true, cloudEnabled: false, wakeAuth: noop,
   } as AuthValue
 }
-const mount = (page: ReactElement) => render(<AuthCtx.Provider value={visitor()}>{page}</AuthCtx.Provider>)
+const account = (over: Partial<AuthValue> = {}): AuthValue => ({ ...visitor(), userId: 'user-a', isRegistered: true, ...over })
+const mount = (page: ReactElement, auth = visitor()) => render(<AuthCtx.Provider value={auth}>{page}</AuthCtx.Provider>)
 const mountHome = (onStart: (config: GameConfig) => void = noop) =>
   mount(<Home onStart={onStart} onContinue={noop} onTrophies={noop} />).container
 const text = (container: HTMLElement, selector: string) => container.querySelector(selector)?.textContent ?? ''
@@ -320,4 +337,78 @@ it('a Daily started before the time was known ends on the day it started', async
   recordDailyPerfectForConfig(config)
   expect(loadDailyStreak().last).toBe(startedDay)
   expect(dailyPerfectToday(groupForDaily(config.league, config.mode), startedDay)).toBe(true)
+})
+
+describe('the streak on a wrong clock', () => {
+  const profile = {
+    lang: 'pt', theme: 'light', onLang: noop, onToggleTheme: noop, onAccount: noop, onUpsell: noop, onSubscription: noop,
+    onPlayer: noop, onFriends: noop, onTrophies: noop, onNotifications: noop,
+  } as ProfileHubProps
+  const [slow, fast] = MAIN_CASES
+  const play = 'jogue hoje pra manter a sequência!'
+  const waiting = 'o desafio de hoje te espera 👀'
+
+  // `ago`: how many days before the open Daily the last play was. In each case the day of the
+  // device gives another streak or another line than the day of the server.
+  it.each([
+    { ...slow, ago: 2, what: 'is over after a missed day', days: 0, line: waiting },
+    { ...slow, ago: 1, what: 'waits for the Daily that has just opened', days: 4, line: play },
+    { ...fast, ago: 1, what: 'still stands on the last minutes of the day', days: 4, line: play },
+    { ...fast, ago: 0, what: 'has the Daily of today played', days: 4, line: null },
+  ])('$what, clock $name', async ({ serverMs, error, ago, days, line }) => {
+    deviceAt(serverMs, error)
+    writeDailyStreak({ current: 4, best: 6, last: challengeDayIndex(serverMs) - ago }, null)
+    const hub = mount(<ProfileHubPhone {...profile} />).container
+    const trophies = mount(<Trophies onBack={noop} />).container
+    await backendAnswers()
+
+    const stats = [...hub.querySelectorAll('.perfil-stats > div')].map((stat) => stat.textContent)
+    expect(stats).toContain(`${days}dias seguidos`)
+    expect(text(trophies, '.daily-streak-card .ds-n')).toBe(String(days))
+    expect(trophies.querySelector('.ds-warn')?.textContent ?? null).toBe(line)
+  })
+})
+
+it.each(MAIN_CASES)('a rematch is offered on the Daily that is open, clock $name', async ({ serverMs, error }) => {
+  // An answer that does not say which Dailies take a rematch: the screen offers today's by itself.
+  answers.daily_rematches_mine = { ok: true, rematches: [] }
+  deviceAt(serverMs, error)
+  const { container } = mount(<DailyRematch onBack={noop} onStart={noop} />, account({ paid: true, patron: true }))
+  await backendAnswers()
+  await until(() => expect(text(container, '.daily-rematch-today')).toContain(`Desafio de hoje: #${mainNumber(serverMs)} · `))
+})
+
+describe('the published Daily the app loads when it opens', () => {
+  const dayKey = (moment: number) => dailyChallengeDateIso(challengeDayIndex(moment))
+  const PLAYERS = [
+    { who: 'a visitor', auth: visitor, rpc: 'daily_agenda_for', args: (day: string) => ({ p_challenge_date: day }) },
+    { who: 'an account', auth: account, rpc: 'daily_home_snapshot', args: (day: string) => ({ p_user: 'user-a', p_day_key: day }) },
+  ]
+  const CASES = PLAYERS.flatMap((player) => MAIN_CASES.map((clock) => ({ ...player, ...clock })))
+  const asked = (rpc: string) => calls.filter((call) => call.name === rpc).map((call) => call.args)
+
+  beforeEach(() => {
+    resetDailyAgendaForTests()
+    invalidateDailyHomeSnapshot('user-a')
+    // Away from the Home, which loads the same snapshot for itself.
+    window.history.replaceState(null, '', '/trophies')
+  })
+  afterEach(() => { window.history.replaceState(null, '', '/') })
+
+  it.each(CASES)('$who asks again when the first answer tells another day, clock $name', async ({ auth, rpc, args, serverMs, error }) => {
+    deviceAt(serverMs, error)
+    mount(<App />, auth())
+    const days = [args(dayKey(serverMs + error)), args(dayKey(serverMs))]
+    await until(() => expect(asked(rpc)).toEqual(days))
+    // The day is right from here on: later answers load nothing.
+    await act(async () => { await (await getSupabase())!.rpc('another_call') })
+    expect(asked(rpc)).toEqual(days)
+  })
+
+  it.each(CASES)('$who asks for the open day from the start when the time is already known, clock $name', async ({ auth, rpc, args, serverMs, error }) => {
+    deviceAt(serverMs, error)
+    await act(async () => { await (await getSupabase())!.rpc('another_call') })
+    mount(<App />, auth())
+    await until(() => expect(asked(rpc)).toEqual([args(dayKey(serverMs))]))
+  })
 })

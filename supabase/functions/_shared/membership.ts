@@ -76,7 +76,10 @@ export interface BillingEvent {
   providerPatch?: Row
   audit: AttemptRow
   referralEligible?: boolean
-  /** GA4 `purchase` of the payment. Sent only when the grant applied, after the opt-out check. */
+  /**
+   * GA4 `purchase` of the payment. Sent only when a paid event applied, after the opt-out check.
+   * PostHog reads the purchase details from it whether or not the event is paid.
+   */
   ga4?: PurchaseArgs
   /** PostHog hints. Analytics only: never read by the grant itself. */
   analytics?: BillingEventAnalytics
@@ -717,7 +720,7 @@ export async function applyBillingEvent(db: BillingDbClient, event: BillingEvent
       event.eventType)
   }
   // Background, after the player's opt-out check (fail-closed); the reply never waits for it.
-  if (result === 'applied' && event.ga4) void sendGa4Purchase(db, event.ga4)
+  if (event.paid && result === 'applied' && event.ga4) void sendGa4Purchase(db, event.ga4)
   // Fire and forget: the reply never waits for the post-removal read or the PostHog send.
   runInBackground(reportBillingEvent(db, event, result, before))
   return result

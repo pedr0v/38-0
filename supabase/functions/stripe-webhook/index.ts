@@ -25,12 +25,14 @@ import { applyBillingEvent, recordBillingAttempt, type AttemptRow, type BillingE
 import { recordReferralRefund, reverseReferralPayment, stripeCheckoutInvoiceId } from '../_shared/referralBilling.ts'
 import { stripeRenewalCanceled } from '../_shared/stripeRenewal.ts'
 import {
+  clearProvisionalPatronUntil,
   fillStripeCheckoutDates,
   grantedWithoutSubscription,
   provisionalPatronUntil,
   STRIPE_CHECKOUT_READ,
   stripePatronUntil,
   stripeSessionTier,
+  writeProvisionalPatronUntil,
 } from '../_shared/stripeCheckoutTerms.ts'
 import {
   PROMO_REPEAT,
@@ -370,8 +372,8 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
             && await stripePromoRepeat(db, { userId, plan: usdOfferPlan, checkoutId: s.id })
           const tier = sub ? tierOf(sub) : await stripeSessionTier(db, s)
           const renewsAt = sub ? periodEndISO(sub) : null
-          const patronUntil = sub ? patronUntilOf(sub)
-            : tier === 'patron' ? provisionalPatronUntil(s, event.created) : undefined
+          const provisional = provisionalPatronUntil(s, event.created)
+          const patronUntil = patronUntilOf(sub)
           const grant: BillingEvent = {
             provider: 'stripe',
             grantKey: event.id,
@@ -417,13 +419,21 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
             },
           }
           const result = await applyBillingEvent(db, grant)
-          // A resent event: SQL applied it the first time, maybe before the subscription could be read.
-          if (result === 'duplicate' && !stripeSubscriptionReplaced(sub)) {
+          if (!sub) {
+            // On a resend too, in case this write failed the first time.
+            if (tier === 'patron') await writeProvisionalPatronUntil(db, { userId, eventCreated: event.created, provisional })
+          } else if (result === 'duplicate' && !stripeSubscriptionReplaced(sub)) {
+            // A resent event: SQL applied it the first time, maybe before the subscription could be read.
             if (paid) {
               await fillStripeCheckoutDates(db, { userId, eventCreated: event.created, renewsAt, patronUntil })
-            } else if (await grantedWithoutSubscription(db, userId, event.created)) {
-              // The subscription was already over: its own key takes back what the first delivery gave.
-              await applyBillingEvent(db, { ...grant, grantKey: `${event.id}:ended`, expiresAt: null, ga4: undefined })
+            } else {
+              if (await grantedWithoutSubscription(db, userId, event.created)) {
+                // The subscription was already over: its own key takes back what the first delivery gave.
+                await applyBillingEvent(db, { ...grant, grantKey: `${event.id}:ended`, expiresAt: null, ga4: undefined })
+              }
+              // After the grant, which reports the tier the account had. Outside the condition, so a
+              // resend still clears the date when this write failed.
+              await clearProvisionalPatronUntil(db, { userId, eventCreated: event.created, provisional })
             }
           }
           // A new checkout's subscription renews unless Stripe already says otherwise.

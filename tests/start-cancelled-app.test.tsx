@@ -229,6 +229,14 @@ async function loadApp({ lateAuth = false } = {}) {
       setActiveStorageUser(userId)
       app.rerender(as({ ...auth, userId }))
     },
+    signOut: () => {
+      setActiveStorageUser(null)
+      app.rerender(as({ ...auth, userId: null, email: null, isRegistered: false, paid: false, patron: false }))
+    },
+    signIn: () => {
+      setActiveStorageUser(USER)
+      app.rerender(as(auth))
+    },
     endPatronTier: () => app.rerender(as({ ...auth, patron: false })),
   }
 }
@@ -1090,6 +1098,66 @@ it.each(loads)('resumes the ranked Daily left for the season in progress after a
   expect(await openedGame()).toContain('Daily FC')
   expect(await savedDraftTeam()).toBe('Daily FC')
   expect(await attemptsUsed()).toBe(1)
+}, 20_000)
+
+// The account can also leave from another tab, which reaches this one the same way: as a change of the auth.
+const openGames = [
+  {
+    what: 'draft',
+    open: async (homeAddress: string) => {
+      const app = await openApp('/', '/arquivo')
+      await screen.findByRole('button', { name: 'start from the Home' })
+      window.history.replaceState(window.history.state, '', homeAddress)
+      await press('start from the Home')
+      await startHeld(1)
+      await endMinimumWait(1)
+      expect(await openedGame()).toContain('Ordinary FC')
+      return app
+    },
+    // The app opens the draft of an account that signs in on the Home.
+    resumed: async () => expect(await openedGame()).toContain('Ordinary FC'),
+  },
+  {
+    what: 'season',
+    open: async (homeAddress: string) => {
+      await savedSeason('league')
+      const app = await openApp('/', '/arquivo')
+      await screen.findByRole('button', { name: 'start from the Home' })
+      window.history.replaceState(window.history.state, '', homeAddress)
+      await press('continue the season of Ordinary FC')
+      await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+      return app
+    },
+    resumed: async () => {
+      await press('continue the season of Ordinary FC')
+      await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+    },
+  },
+]
+const ways = [
+  // The real Home writes the chosen mode in its address, so a sign-out adds a Home over /play.
+  { step: 'back', homeAddress: '/?play=world-cup' },
+  { step: 'forward', homeAddress: '/' },
+] as const
+const signOuts = openGames.flatMap((game) => ways.flatMap((way) =>
+  [{ shell: 'phone', width: 390 }, { shell: 'desktop', width: 1440 }].map((shell) => ({ ...game, ...way, ...shell }))))
+
+it.each(signOuts)('shows the Home, never an empty page, when $step goes to the $what of an account that signed out ($shell)', async ({ open, resumed, step, homeAddress, width }) => {
+  vi.stubGlobal('matchMedia', widthMedia(() => width))
+  const { signOut, signIn } = await open(homeAddress)
+  expect(location.pathname).toBe('/play')
+  const before = await progressOf(USER)
+
+  await act(async () => { signOut() })
+  await homeOffer()
+  await traverse(step)
+  await homeOffer()
+  expect(location.pathname).toBe('/')
+  expect(await progressOf(USER)).toEqual(before)
+
+  await act(async () => { signIn() })
+  await resumed()
+  expect(location.pathname).toBe('/play')
 }, 20_000)
 
 const STALE: DailyClientGateResult = {

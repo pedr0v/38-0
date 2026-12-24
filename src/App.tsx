@@ -1516,13 +1516,15 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   // loading screen was left, with its attempt already used. That Daily is the draft of Play then.
   const playReturn = useCallback((href: string, target: Screen): DraftSnapshot | null | undefined => {
     if (normalizedPath(new URL(href, location.origin).pathname) !== '/play') return
-    const stored = target === 'draft' && auth.ready && storageOwner === auth.userId ? loadDraftSnapshot(storageOwner) : null
+    const ownerSettled = auth.ready && storageOwner === auth.userId
+    const stored = target === 'draft' && ownerSettled ? loadDraftSnapshot(storageOwner) : null
     const saved = stored && !stored.config.careerId ? stored : null
     if (config?.careerId) return saved
-    if (!saved) return
-    const nothingInMemory = !draft && !rosterDraft
+    const nothingInMemory = target === 'season' ? !season : !draft && !rosterDraft
+    // The entry outlives its game: a sign-out drops the game and leaves /play in the history.
+    if (!saved) return ownerSettled && nothingInMemory ? null : undefined
     return nothingInMemory || (isRankedDaily(saved.config) && !sameDailyRun(saved.config, config)) ? saved : undefined
-  }, [config, draft, rosterDraft, storageOwner, auth.ready, auth.userId])
+  }, [config, draft, rosterDraft, season, storageOwner, auth.ready, auth.userId])
 
   const restorePlayDraft = useCallback((saved: DraftSnapshot) => {
     setConfig(saved.config)

@@ -782,12 +782,17 @@ describe('3D match simulation and viewer', () => {
   it('keeps a ball beside the goal out of the net on its way to the offside spot', () => {
     const ball = { ...createBallPhysics(54.4, -4.4), y: 0.75, vx: 9, vz: -10 }
     let besideNet = 0
+    let towardSpot = false
     for (let timeLeft = 1.65; timeLeft > 0; timeLeft -= FIXED_DT) {
+      const beforeZ = ball.z
       returnDeadBall(ball, 45, 18.5, timeLeft)
       if (ball.x <= 52.5) continue
       besideNet += 1
       expect(ball.z).toBeLessThan(-3.66)
+      towardSpot ||= ball.z > beforeZ
+      if (towardSpot) expect(ball.z).toBeGreaterThanOrEqual(beforeZ)
     }
+    expect(towardSpot).toBe(true)
     expect(besideNet).toBeGreaterThan(10)
     expect(ball.x).toBeCloseTo(45, 4)
     expect(ball.z).toBeCloseTo(18.5, 4)

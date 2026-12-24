@@ -138,7 +138,7 @@ function stopAtSideNet(ball: BallPhysicsState, fromX: number, fromZ: number): vo
   const netZ = Math.sign(wasInside ? ball.z : fromZ) * GOAL_HALF_WIDTH
   const crossingX = fromX + ((ball.x - fromX) * (netZ - fromZ)) / (ball.z - fromZ)
   if (Math.abs(crossingX) <= PITCH_LENGTH_M / 2) return
-  ball.z = wasInside ? netZ : netZ + Math.sign(netZ) * BALL_RADIUS
+  ball.z = wasInside ? netZ : fromZ
   ball.vz = 0
 }
 

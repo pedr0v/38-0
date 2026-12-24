@@ -1,6 +1,6 @@
 // The part of PostgREST the billing code uses, over one postgres.js transaction. Shared by the
 // database suites that run the real billing code against the db:verify database
-// (tests/deno/blackFridayBillingDb.ts, tests/deno/wooviRenewalDb.ts).
+// (tests/deno/blackFridayBillingDb.ts, tests/deno/wooviRenewalDb.ts, tests/deno/stripeWebhookSavedPeriodDb.ts).
 import type { BillingDbClient, BillingDbResult } from '../../supabase/functions/_shared/billing.ts'
 
 export type Row = Record<string, unknown>
@@ -144,7 +144,7 @@ export function postgrestOver(tx: Tx): BillingDbClient {
           }
         },
         update(patch: Row) {
-          const filters: [string, 'eq' | 'in' | 'is', unknown][] = []
+          const filters: [string, 'eq' | 'in' | 'is' | 'lt', unknown][] = []
           // `returning`: the columns of the changed rows to answer with (PostgREST `return=representation`).
           const run = async (returning: string | null) => {
             const columns = Object.keys(patch).map(ident)
@@ -153,6 +153,8 @@ export function postgrestOver(tx: Tx): BillingDbClient {
             const where = filters.map(([column, op, value]) => {
               if (op === 'is') return `${columnOf(column)} is null`
               params.push(op === 'in' ? JSON.stringify((value as unknown[]).map(String)) : String(value))
+              // The billing code compares only timestamps this way.
+              if (op === 'lt') return `t.${ident(column)} < $${params.length}::timestamptz`
               return op === 'in'
                 ? `t.${ident(column)}::text in (select jsonb_array_elements_text($${params.length}::text::jsonb))`
                 : `${columnOf(column)}::text = $${params.length}`
@@ -173,6 +175,7 @@ export function postgrestOver(tx: Tx): BillingDbClient {
           const mutation = {
             eq(column: string, value: unknown) { filters.push([column, 'eq', value]); return mutation },
             in(column: string, values: readonly unknown[]) { filters.push([column, 'in', values]); return mutation },
+            lt(column: string, value: unknown) { filters.push([column, 'lt', value]); return mutation },
             is(column: string, value: null) {
               if (value !== null) throw new Error('only `is null` is supported')
               filters.push([column, 'is', null])

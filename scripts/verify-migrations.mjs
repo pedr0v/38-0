@@ -370,7 +370,7 @@ function checkDoubleCharges(dbPort) {
   if (test.status !== 0) failCommand('Double charge database test', test)
 }
 
-// A Patrono paid on a Brazilian rail ends the Stripe subscription of the member (0214): the real grants, the
+// A Patrono paid on a Brazilian rail ends the Stripe subscription of the member (0214, 0274): the real grants, the
 // real clock settlement and the real payment code, with fake providers.
 function checkStripeMemberRail(dbPort) {
   console.log('Checking the Stripe subscription a Patrono paid in Brazil ends against the database...')
@@ -382,6 +382,22 @@ function checkStripeMemberRail(dbPort) {
     env: { ...commandEnvironment, MP_SETTLEMENT_DB_URL: `postgres://postgres:postgres@127.0.0.1:${dbPort}/postgres` },
   })
   if (test.status !== 0) failCommand('Stripe member rail database test', test)
+}
+
+// The real stripe-webhook over the real grant (0274): a Pix month paid while Stripe held the clock, and
+// an active event in the second of the event that closed it. The import map puts fakes in place of the
+// two SDKs, which is why the types are not checked here (functions:check does it).
+function checkStripeWebhookSavedPeriod(dbPort) {
+  console.log('Checking stripe-webhook on a Pix period saved under an open Stripe clock against the database...')
+  const test = runCommand('deno', [
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-import',
+    '--import-map', 'tests/deno/stripe-webhook-import-map.json', 'tests/deno/stripeWebhookSavedPeriodDb.ts',
+  ], {
+    stdio: 'inherit',
+    timeout: 600_000,
+    env: { ...commandEnvironment, MP_SETTLEMENT_DB_URL: `postgres://postgres:postgres@127.0.0.1:${dbPort}/postgres` },
+  })
+  if (test.status !== 0) failCommand('stripe-webhook saved period database test', test)
 }
 
 // One open one-off Pix per account and plan: the real claim, the real trigger of the abandoned-checkout
@@ -548,6 +564,7 @@ try {
   checkWooviRenewals(dbPort)
   checkDoubleCharges(dbPort)
   checkStripeMemberRail(dbPort)
+  checkStripeWebhookSavedPeriod(dbPort)
   checkOnePixCharge(dbPort)
   checkPixMemberToPatron(dbPort)
   console.log(`Running ${basename(smokePath)}...`)
@@ -601,6 +618,7 @@ try {
   runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-clock-settlement.sql'), 'Stripe clock settlement test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-takeback.sql'), 'Stripe takeback test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-saved-pix-period.sql'), 'Stripe saved Pix period test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-replaced-pix-period.sql'), 'Stripe replaced Pix period test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/black-2026-frame.sql'), 'Black 26 frame test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/patron-season-frames.sql'), 'Patrono season frames test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/woovi-renewal.sql'), 'Woovi renewal test')

@@ -27,8 +27,9 @@ const CONFLICT_KEYS: Record<string, string[]> = {
  *
  * The member clock follows `grant_billing_entitlement` on one more point: a member with an open
  * clock (`paid` with no `paid_until`, which is a Stripe member) keeps it open through a timed
- * payment, and only the Patrono clock moves. `settle_replaced_stripe_clock` (0214) is the one call
- * that closes it. `failing.rpc` makes one RPC answer an error.
+ * payment, and only the Patrono clock moves. The payment saves where the open clock would end
+ * (0273), unless it is a gift. `settle_replaced_stripe_clock` (0274) is the one call that closes the
+ * clock, and it counts from that end or the Patrono's. `failing.rpc` makes one RPC answer an error.
  */
 export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: string; email?: string } = {}) {
   const userId = seed.userId ?? MEMORY_DB_USER
@@ -40,6 +41,8 @@ export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: strin
     asaas_checkout_sessions: [],
   }
   const grants = new Set<string>()
+  /** Where the open member clock would end without Stripe. */
+  let savedUntil: string | null = null
   /** Makes the next read or write of a table fail, like PostgREST answering an error. */
   const failing: { table?: string; op?: 'select' | 'upsert' | 'update'; rpc?: string } = {}
   const rowsOf = (table: string) => (tables[table] ??= [])
@@ -121,6 +124,7 @@ export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: strin
       timeline.push(`grant ${args.p_payment_id}`)
       const patchOf = (args.p_profile_patch ?? {}) as Row
       const account = profile()
+      if (openClock(account)) savedUntil = extend(savedUntil, Number(args.p_access_seconds))
       Object.assign(account, {
         paid: true,
         paid_until: openClock(account) ? null : extend(account.paid_until, Number(args.p_access_seconds)),
@@ -148,6 +152,7 @@ export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: strin
           ? new Date(Math.max(period, Date.parse(String(clock ?? '')) || 0)).toISOString()
           : extend(clock, Number(args.p_access_seconds))
         if (!openClock(account)) account.paid_until = grown(account.paid_until)
+        else if (args.p_provider !== 'woovi' || patchOf.woovi_charge_id) savedUntil = grown(savedUntil)
         account.paid = true
         if (args.p_tier === 'patron') account.patron_until = grown(account.patron_until)
       }
@@ -179,7 +184,8 @@ export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: strin
       if (!openClock(account)) return { data: account.paid_until ?? null, error: null }
       const now = Date.now()
       const credit = Math.max(0, (Date.parse(String(args.p_paid_through ?? '')) || 0) - now)
-      account.paid_until = new Date(Math.max(now, Date.parse(String(account.patron_until ?? '')) || 0) + credit).toISOString()
+      const paidFor = [account.patron_until, savedUntil].map((clock) => Date.parse(String(clock ?? '')) || 0)
+      account.paid_until = new Date(Math.max(now, ...paidFor) + credit).toISOString()
       timeline.push(`clock ${account.paid_until}`)
       return { data: account.paid_until, error: null }
     }

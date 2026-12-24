@@ -9,13 +9,14 @@
 // The accounts are members the way Stripe makes them: the real grant of a Stripe event leaves
 // `paid` with no `paid_until`. Then the real payment code runs:
 // 1. Patrono by card (Asaas): the real grant moves the Patrono clock and leaves the member clock
-//    open; the step ends the Stripe subscription and the real `settle_replaced_stripe_clock` (0214)
+//    open; the step ends the Stripe subscription and the real `settle_replaced_stripe_clock` (0274)
 //    gives the member clock its end, the days Stripe was paid for after the Patrono. The row of the
 //    step is one the real table accepts. A replay asks Stripe nothing and moves no clock.
 // 2. Patrono by Pix Automático (Woovi): the same on the first installment of the mandate the real
 //    claim sold.
 // 3. A cancel Stripe refuses: the pending row in the real table, and the retry that finishes it.
 // 4. A member plan: nothing ends, and the clock stays open.
+// 5. A Pix month paid before the Patrono by card: its days are on the settled clock too.
 //
 // Only HTTP is replaced: PostgREST by a small adapter over the same database connection, and the
 // Asaas, Woovi and Stripe APIs by in-memory fakes. Everything runs inside one transaction that is
@@ -41,6 +42,7 @@ const USERS = {
   pix: '00000000-0000-4000-8000-000000021412',
   refused: '00000000-0000-4000-8000-000000021413',
   memberPlan: '00000000-0000-4000-8000-000000021414',
+  pixMonth: '00000000-0000-4000-8000-000000021415',
 }
 const customerOf = (userId: string) => `cus_e2e_${userId.slice(-4)}`
 
@@ -181,8 +183,11 @@ Deno.test({
           assertEquals(stripe.subscriptions.get('sub_e2e_pix')?.metadata.replaced_by, 'mandate_e2e_patron')
           account = await profile(tx, USERS.pix)
           assertEquals([account.paid, account.stripe_canceled, account.woovi_subscription_id], [true, true, 'mandate_e2e_patron'])
-          const keptPix = ms(account.paid_until) - ms(account.patron_until)
-          assert(Math.abs(keptPix - 20 * DAY_MS) < MINUTE, `the days Stripe was paid for run after the Patrono (${keptPix / DAY_MS} days)`)
+          // The installment buys a calendar month of member access, up to a day longer than the Patrono's.
+          const [saved] = await tx.unsafe('select max(access_until) as until from public.billing_webhook_events where user_id = $1', [USERS.pix])
+          assert(ms(saved.until) >= ms(account.patron_until), 'the payment saved an end that covers the Patrono')
+          const keptPix = ms(account.paid_until) - ms(saved.until)
+          assert(Math.abs(keptPix - 20 * DAY_MS) < MINUTE, `the days Stripe was paid for run after the period paid (${keptPix / DAY_MS} days)`)
           const pixStep = await attempt(tx, 'stripe', stripeRailKey(customerOf(USERS.pix), 'mandate_e2e_patron'))
           assertEquals([pixStep?.status, pixStep?.provider_status], ['ignored', 'RAIL_STEP_DONE'])
           // A replay of the installment, and the next one, ask Stripe nothing.
@@ -239,6 +244,19 @@ Deno.test({
           account = await profile(tx, USERS.memberPlan)
           // The premise of leaving member plans out: the payment added nothing to the open clock.
           assertEquals([account.paid, account.paid_until, account.stripe_canceled], [true, null, false])
+
+          // ─── 5. A Pix month, then the Patrono by card ───
+          subscribe(USERS.pixMonth, 'sub_e2e_pix_month')
+          await tx.unsafe(`select public.grant_billing_entitlement('woovi', 'pix_e2e_month', 'pix_e2e_month', 'OPENPIX:CHARGE_COMPLETED', $1::uuid,
+            33 * 86400, now() + interval '30 days', '{"woovi_charge_id":"pix_e2e_month"}'::jsonb, 'member', false)`, [USERS.pixMonth])
+          await cardCheckout(USERS.pixMonth, 'chk_e2e_pix_month', 'patron-card')
+          assertEquals(await applyAsaasPayment(db, cardPaid('pay_e2e_pix_month_1', 30, 'sub_e2e_patron_m', 'chk_e2e_pix_month'), {
+            userId: USERS.pixMonth, initialPaymentId: 'pay_e2e_pix_month_1', eventType: 'PAYMENT_CONFIRMED', railDeps: deps,
+          }), true)
+          assertEquals(stripe.subscriptions.get('sub_e2e_pix_month')?.status, 'canceled')
+          account = await profile(tx, USERS.pixMonth)
+          const keptMonth = ms(account.paid_until) - ms(account.patron_until)
+          assert(Math.abs(keptMonth - 53 * DAY_MS) < MINUTE, `the Pix month and the Stripe days run after the Patrono (${keptMonth / DAY_MS} days)`)
         } finally {
           Object.assign(console, quiet)
         }

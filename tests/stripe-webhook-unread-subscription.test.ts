@@ -2,7 +2,7 @@
 // stripe-webhook entrypoint runs with the real shared modules: the first delivery gives the access
 // and the tier that was paid, and the event Stripe resends brings the exact dates without granting
 // twice or passing over anything newer. Only Stripe, the database and the analytics senders are
-// fakes; the grant fake follows the Stripe branch of grant_billing_entitlement (0273).
+// fakes; the grant fake follows the Stripe branch of grant_billing_entitlement (0274).
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
@@ -61,6 +61,8 @@ const world = {
   grants: [] as Row[],
   /** What the newest Pix paid on an open clock saved on its ledger row (0273). */
   saved: null as { until: string; renewsAt: string } | null,
+  /** The second of the event that closed the clock at the saved end, until it opens again (0274). */
+  closedAt: null as number | null,
   referrals: [] as unknown[],
   /** The account's row of referral_first_purchases, and how many commissions were written to it. */
   purchase: null as Row | null,
@@ -114,7 +116,7 @@ const time = (value: unknown) => Date.parse(String(value))
 /** An open clock, or one Stripe closed at the end a Pix saved. */
 const standsOnSaved = ({ paid, paid_until: until }: Row) => paid === true && (!until || until === world.saved?.until)
 
-/** The Stripe branch of grant_billing_entitlement (0273): claim the key, keep the event order. */
+/** The Stripe branch of grant_billing_entitlement (0274): claim the key, keep the event order. */
 function grant(params: Row): boolean {
   const { profile } = world
   const patch = params.p_profile_patch as Row
@@ -124,7 +126,8 @@ function grant(params: Row): boolean {
   world.grantKeys.add(String(params.p_grant_key))
   const last = profile.stripe_event_created_at as number | null
   if (last !== null && created < last) return false
-  if (last === created && (paid ? profile.paid === true : profile.paid !== true)) return false
+  const reopens = standsOnSaved(profile) && world.closedAt === created
+  if (last === created && (paid ? profile.paid === true && !reopens : profile.paid !== true)) return false
   const saved = !paid && standsOnSaved(profile) && time(world.saved?.until) > Date.now() ? world.saved : null
   if (!paid && !saved && patch._stripe_unless_renewing === true && profile.renews_at) return false
   const timed = !paid && !!profile.paid_until && time(profile.paid_until) > Date.now()
@@ -140,6 +143,8 @@ function grant(params: Row): boolean {
     stripe_customer_id: patch.stripe_customer_id ?? profile.stripe_customer_id,
     stripe_event_created_at: created,
   })
+  if (saved) world.closedAt = created
+  else if (paid) world.closedAt = null
   world.grants.push(params)
   return true
 }
@@ -308,6 +313,7 @@ beforeEach(() => {
   world.grantKeys = new Set()
   world.grants = []
   world.saved = null
+  world.closedAt = null
   world.referrals = []
   world.purchase = null
   world.commissions = 0
@@ -787,6 +793,23 @@ describe('a subscription that is over gives no access', () => {
       world.subscriptions.set('sub_new', subscription())
       await deliver('customer.subscription.updated', paidAt + 120, subscription())
       expect(world.profile).toMatchObject({ paid: true, paid_until: null, renews_at: iso(MONTH_END) })
+    })
+
+    it('goes back to the open clock when the active event has the second of the event that closed it', async () => {
+      await grantedUnread(over)
+      payPix()
+      expect(await completed()).toEqual(OK)
+      expect(world.profile).toMatchObject({ paid: true, paid_until: ends })
+      world.subscriptions.set('sub_new', subscription())
+      const charged = () => deliver('customer.subscription.updated', PAID_AT, subscription())
+      expect(await charged()).toEqual(OK)
+      expect(world.profile).toMatchObject({ paid: true, paid_until: null, renews_at: iso(MONTH_END) })
+
+      // Neither its repeat nor an older event says anything more.
+      const before = { ...world.profile }
+      expect(await charged()).toEqual(OK)
+      expect(await deliver('customer.subscription.updated', PAID_AT - 60, subscription())).toEqual(OK)
+      expect(world.profile).toEqual(before)
     })
 
     it('changes nothing while the subscription runs', async () => {

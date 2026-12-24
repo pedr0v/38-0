@@ -16,11 +16,12 @@
 //     portal, and whose every later event writes on a profile another rail now carries (the next
 //     charge date, and `paid = false` at its end). A cancelled subscription sends one last event
 //     and cannot come back.
-//   * What the account paid for is kept in days instead (`settle_replaced_stripe_clock`, 0214). A
+//   * What the account paid for is kept in days instead (`settle_replaced_stripe_clock`, 0274). A
 //     Stripe member has an open member clock (`paid` with no `paid_until`), which the Patrono
 //     payment leaves open. Once the subscription that kept it open is over, the clock gets its
-//     end: the Patrono clock, plus the days Stripe had been paid for and did not deliver. They run
-//     after the Patrono, like the member days of a card or one-off Pix member.
+//     end: the time paid on the Brazilian rails (the Patrono, and any Pix month paid while the clock
+//     was open), plus the days Stripe had been paid for and did not deliver. They run after the
+//     Patrono, like the member days of a card or one-off Pix member.
 //
 // Each subscription is first marked `replaced_by` (the mark of `_shared/stripeOffers.ts`), so
 // stripe-webhook records the events of the cancel and applies none of them to the membership.

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GoalEvent } from '../src/engine/season'
-import { BALL_RADIUS, createBallPhysics, FIXED_DT, launchBallToTarget, launchGroundPass, stepBallPhysics } from '../src/match3d/physics'
+import { BALL_RADIUS, createBallPhysics, FIXED_DT, launchBallToTarget, launchGroundPass, returnDeadBall, stepBallPhysics } from '../src/match3d/physics'
 import { buildMatchVisualScript, scoreFromGoalEvents } from '../src/match3d/script'
 import { cancelPenalty, createSim3DState, stepSim3D, updateSim3DTactics, type Sim3DAction, type Sim3DFoul, type Sim3DGoal, type Sim3DPenalty, type Sim3DState } from '../src/match3d/sim3d'
 import { createPeriodEnding, periodClock, stepPeriodEnding } from '../src/match3d/period'
@@ -750,7 +750,12 @@ describe('3D match simulation and viewer', () => {
     expect(airborne).toBeGreaterThan(0)
   })
 
-  it('brings a ball out of the net through the goal mouth when an offside goal is disallowed', () => {
+  it.each([
+    { spot: { x: 30, z: 24 }, ball: { x: 52, y: 1, z: 3, vx: 30, vy: 0, vz: 2, spin: 0 } },
+    // The pull to these spots is fast enough to pass the side net in a single step.
+    { spot: { x: 49, z: 26 }, ball: { x: 52, y: 0.5, z: -1.5, vx: 32, vy: -3, vz: 9, spin: 0 } },
+    { spot: { x: 49, z: -26 }, ball: { x: 52, y: 0.5, z: 1.5, vx: 32, vy: -3, vz: -9, spin: 0 } },
+  ])('brings a ball out of the net through the goal mouth when an offside goal is disallowed (spot $spot.x, $spot.z)', ({ spot, ball }) => {
     const sim = createSim3DState(true, 15)
     const goal: Sim3DGoal = { event: { minute: 26, team: 'user', scorer: 'Striker' }, index: 0, ready: true }
     sim.ballState = 'in-flight'
@@ -758,8 +763,8 @@ describe('3D match simulation and viewer', () => {
     sim.shotWillScore = true
     sim.flightTimer = 0.5
     sim.activeGoal = { ...goal, key: '26:0', side: 'left' }
-    sim.pendingOffside = { side: 'left', playerIndex: 9, x: 30, z: 24, lineX: 30, triggerIn: 9 }
-    Object.assign(sim.ball, { x: 52, y: 1, z: 3, vx: 30, vy: 0, vz: 2, spin: 0 })
+    sim.pendingOffside = { side: 'left', playerIndex: 9, ...spot, lineX: spot.x, triggerIn: 9 }
+    Object.assign(sim.ball, ball)
     let behindLine = 0
     for (let frame = 0; frame < 60 * 3 && sim.action !== 'free-kick'; frame += 1) {
       expect(stepSim3D(sim, 26, 90, goal)).toBeUndefined()
@@ -768,10 +773,45 @@ describe('3D match simulation and viewer', () => {
       expect(sim.ball.x).toBeLessThanOrEqual(52.5 + 2.15)
       expect(Math.abs(sim.ball.z)).toBeLessThanOrEqual(3.66)
     }
-    expect(behindLine).toBeGreaterThan(0)
+    expect(behindLine).toBeGreaterThan(10)
     expect(sim.action).toBe('free-kick')
-    expect(sim.ball.x).toBeCloseTo(30, 4)
-    expect(sim.ball.z).toBeCloseTo(24, 4)
+    expect(sim.ball.x).toBeCloseTo(spot.x, 4)
+    expect(sim.ball.z).toBeCloseTo(spot.z, 4)
+  })
+
+  it('keeps a ball beside the goal out of the net on its way to the offside spot', () => {
+    const ball = { ...createBallPhysics(54.4, -4.4), y: 0.75, vx: 9, vz: -10 }
+    let besideNet = 0
+    for (let timeLeft = 1.65; timeLeft > 0; timeLeft -= FIXED_DT) {
+      returnDeadBall(ball, 45, 18.5, timeLeft)
+      if (ball.x <= 52.5) continue
+      besideNet += 1
+      expect(ball.z).toBeLessThan(-3.66)
+    }
+    expect(besideNet).toBeGreaterThan(10)
+    expect(ball.x).toBeCloseTo(45, 4)
+    expect(ball.z).toBeCloseTo(18.5, 4)
+  })
+
+  it('waits for the ball to reach the grass before the offside free kick', () => {
+    const sim = createSim3DState(true, 15)
+    sim.ballState = 'in-flight'
+    setAction(sim, 'through-ball')
+    sim.flightTimer = 2
+    sim.pendingOffside = { side: 'left', playerIndex: 9, x: 24, z: 1, lineX: 24, triggerIn: 0 }
+    Object.assign(sim.ball, { x: 10, y: 1, z: 1, vx: 8, vy: 12, vz: 0, spin: 0 })
+    stepSim3D(sim, 20, 90, null)
+    expect(sim.action).toBe('offside')
+    let stoppedFor = 0
+    let height = sim.ball.y
+    while (sim.action === 'offside' && stoppedFor < 5) {
+      height = sim.ball.y
+      stepSim3D(sim, 20, 90, null)
+      stoppedFor += FIXED_DT
+    }
+    expect(sim.action).toBe('free-kick')
+    expect(stoppedFor).toBeGreaterThan(2)
+    expect(height).toBeLessThan(BALL_RADIUS + 0.3)
   })
 
   it('scores a direct curling free-kick goal over the wall when a goal is ready in shooting range', () => {

@@ -13,9 +13,14 @@ type Speed = 'normal' | 'fast'
 
 const scene = vi.hoisted(() => ({
   log: [] as string[],
+  takers: [] as string[],
   saveSteps: 0,
+  changes: 0,
   action: '',
   match: null as unknown,
+  // Manager mode: the injury drawn at kickoff and what the engine draws for each segment, in order.
+  injuryMinute: 0,
+  draws: [] as unknown[],
   track: vi.fn(),
 }))
 
@@ -57,6 +62,19 @@ vi.mock('../src/engine/season', async (original) => {
     },
   }
 })
+vi.mock('../src/engine/roster', async (original) => {
+  const roster = await original<typeof import('../src/engine/roster')>()
+  return {
+    ...roster,
+    generateMatchIncidents: (...args: Parameters<typeof roster.generateMatchIncidents>) => args[3]?.narrateSubs === false
+      ? [{ minute: scene.injuryMinute, icon: '🚑', text: 'Off injured', injuredIdx: args[1][9] }]
+      : roster.generateMatchIncidents(...args),
+  }
+})
+vi.mock('../src/engine/liveMatch', async (original) => ({
+  ...(await original<typeof import('../src/engine/liveMatch')>()),
+  simulateSegment: () => scene.draws.shift() ?? { goals: [], incidents: [] },
+}))
 vi.mock('../src/match3d/sim3d', async (original) => {
   const sim = await original<typeof import('../src/match3d/sim3d')>()
   return {
@@ -77,6 +95,7 @@ vi.mock('../src/match3d/sim3d', async (original) => {
       })
       if (goal) scene.log.push('goal')
       if (state.action !== before && (state.action === 'penalty' || state.action === 'fulltime')) scene.log.push(state.action)
+      if (state.action !== before && state.action === 'penalty') scene.takers.push(state.penaltyTakerName)
       if (state.action === 'save' && scene.log.at(-1) === 'miss') scene.saveSteps += 1
       scene.action = state.action
       return goal
@@ -102,8 +121,8 @@ const VISIBLE_STEPS = 30
 
 interface Match { events: GoalEvent[], incidents: MatchIncident[], et?: boolean }
 
-function penalty(kind: 'call' | 'missed', minute: number, team: Team): MatchIncident {
-  return { minute, icon: kind === 'call' ? '⚪' : '🧤', text: kind, team, penalty: kind, taker: 'Striker' }
+function penalty(kind: 'call' | 'scored' | 'missed', minute: number, team: Team): MatchIncident {
+  return { minute, icon: { call: '⚪', scored: '⚽', missed: '🧤' }[kind], text: kind, team, penalty: kind, taker: 'Striker' }
 }
 function goal(minute: number, team: Team, fromPenalty = false): GoalEvent {
   return { minute, team, scorer: 'Scorer', penalty: fromPenalty }
@@ -118,7 +137,9 @@ const finished = () => fellBack() || scene.log.includes('fulltime')
 function reset() {
   localStorage.clear()
   scene.log = []
+  scene.takers = []
   scene.saveSteps = 0
+  scene.changes = 0
   scene.action = ''
   scene.track.mockClear()
 }
@@ -126,6 +147,27 @@ function reset() {
 async function playSolo(match: Match, from: number, seed: number, speed: Speed, until = finished) {
   reset()
   scene.match = { et: false, shootout: undefined, ...match }
+  await playSeason(false, from, seed, speed, until)
+}
+
+// The manager's match: a player goes off injured, and the change he forces draws the rest again.
+async function playManager(match: Match, injuryMinute: number, from: number, seed: number, speed: Speed, until = finished) {
+  reset()
+  scene.injuryMinute = injuryMinute
+  scene.draws = [{ goals: match.events, incidents: match.incidents }]
+  await playSeason(true, from, seed, speed, () => {
+    const forced = screen.queryByRole('button', { name: /Pick a substitute/ })
+    if (forced) {
+      scene.changes += 1
+      fireEvent.click(forced)
+      fireEvent.click([...document.querySelectorAll('.choice-list .slot-btn')].find((row) => !row.querySelector('.already-on'))!)
+      fireEvent.click(screen.getByRole('button', { name: /Play on/ }))
+    }
+    return until()
+  })
+}
+
+async function playSeason(managed: boolean, from: number, seed: number, speed: Speed, until: () => boolean) {
   vi.useFakeTimers({ toFake: [...FAKED] })
   const pool = POOLS.english()
   const roster: RosterPlayer[] = pool.slice(0, 2).flatMap((squad) => squad.players.slice(0, 13).map((player) => ({
@@ -136,10 +178,11 @@ async function playSolo(match: Match, from: number, seed: number, speed: Speed, 
   const formation = FORMATIONS.find(({ id }) => id === '4-3-3')!
   const lineup = autoPickLineup(roster, formation)
   const xi = lineupToXI(roster, lineup, formation)
-  const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: false, stars: false, seed }
+  const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: managed, stars: false, seed }
   const rng = mulberry32(seed)
   const { season } = buildSeasonFromConfig(config, buildUserTeam(config, xi), xi, rng, undefined, { pool: () => pool })
   const { container } = render(<Season season={season} config={config} picks={[]} teamName="Test FC" encyclopedia={false}
+    manager={managed ? { roster, style: 'balanced', initialFormationId: formation.id } : undefined}
     initialLineup={lineup} rng={rng} onChange={() => {}} onHome={() => {}} onRematch={() => {}} />)
   fireEvent.click(container.querySelector<HTMLButtonElement>('.season-actions .play-primary')!)
   const minute = () => Number(/(\d+)′/.exec(container.textContent)?.[1] ?? 0)
@@ -261,14 +304,40 @@ describe.each(['normal', 'fast'] as const)('at %s speed', (speed) => {
       }, 30_000)
     })
 
-    it('is taken again after a card stops play in a solo match, and scored from the spot', async () => {
-      for (const seed of SEEDS) {
-        await playSolo({ events: [goal(31, team, true)], incidents: [call(30), card(30, team)] }, 24, seed, speed,
-          () => fellBack() || scene.log.includes('goal'))
-        expect({ seed, log: scene.log }).toEqual({ seed, log: ['penalty', 'card', 'penalty', 'goal'] })
-        cleanup()
+    describe.each(['scored', 'missed'] as const)('called in the minute play is stopped, and %s', (kick) => {
+      const drawn = {
+        events: kick === 'scored' ? [{ ...goal(31, team, true), scorer: 'Striker' }] : [],
+        incidents: [call(30), penalty(kick, 31, team)],
       }
-    }, 30_000)
+      const result = kick === 'scored' ? 'goal' : 'miss'
+      const resultShown = () => fellBack() || scene.log.includes(result)
+
+      it.each([
+        { side: 'its own', booked: team, order: 'after' },
+        { side: 'its own', booked: team, order: 'before' },
+        { side: 'the other', booked: rival(team), order: 'after' },
+        { side: 'the other', booked: rival(team), order: 'before' },
+      ])('is taken right after a card of $side side, listed $order the call', async ({ booked, order }) => {
+        const incidents = order === 'after' ? [...drawn.incidents, card(30, booked)] : [card(30, booked), ...drawn.incidents]
+        for (const seed of SEEDS) {
+          await playSolo({ events: drawn.events, incidents }, 24, seed, speed, resultShown)
+          expect({ seed, log: scene.log, takers: scene.takers })
+            .toEqual({ seed, log: ['penalty', 'card', 'penalty', result], takers: ['Striker', 'Striker'] })
+          cleanup()
+        }
+      }, 30_000)
+
+      it.each([
+        { stoppage: 'an injury', cards: [], shown: ['penalty'] },
+        { stoppage: 'an injury and a card', cards: [card(30, 'user')], shown: ['penalty', 'card', 'penalty'] },
+      ])('is taken once after $stoppage and the change it forces', async ({ cards, shown }) => {
+        for (const seed of SEEDS) {
+          await playManager({ events: drawn.events, incidents: [...cards, ...drawn.incidents] }, 30, 24, seed, speed, resultShown)
+          expect({ seed, changes: scene.changes, log: scene.log }).toEqual({ seed, changes: 1, log: [...shown, result] })
+          cleanup()
+        }
+      }, 30_000)
+    })
 
     it('missed at 46′ of a solo match is still acted after a goal of the other side', async () => {
       for (const seed of SEEDS) {

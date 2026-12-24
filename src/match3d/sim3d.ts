@@ -1433,7 +1433,7 @@ export function stepSim3D(
 ): Sim3DGoal | undefined {
   let scored: Sim3DGoal | undefined
   state.simTime += dt
-  if (state.action !== 'penalty' && state.action !== 'shot') state.penaltyTakerName = ''
+  if (state.action !== 'penalty' && state.action !== 'shot' && !state.penaltyStagedSide) state.penaltyTakerName = ''
   if (state.offsideCooldown > 0) state.offsideCooldown = Math.max(0, state.offsideCooldown - dt)
   if (state.openFoulCooldown > 0) state.openFoulCooldown = Math.max(0, state.openFoulCooldown - dt)
   if (state.lastSaveTimer > 0) state.lastSaveTimer = Math.max(0, state.lastSaveTimer - dt)
@@ -1618,6 +1618,11 @@ export function stepSim3D(
           const victim = state.players[state.activeFoul.victimIndex]
           if (victim !== taker) victim.fallenTimer = Math.max(victim.fallenTimer, dt * 2)
         }
+      } else if (state.penaltyStagedSide) {
+        // The card stopped play with a penalty on the spot: play restarts with the kick.
+        state.players[state.activeFoul.victimIndex].fallenTimer = 0
+        state.activeFoul = null
+        stagePenalty(state, state.penaltyStagedSide, 0.45, state.penaltyTakerName)
       } else {
         const victimSide: 'left' | 'right' = state.activeFoul.side === 'left' ? 'right' : 'left'
         const dir = victimSide === 'left' ? 1 : -1

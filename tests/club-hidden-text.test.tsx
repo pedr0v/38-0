@@ -112,6 +112,10 @@ describe.each(['light', 'dark'] as const)('club editor, %s theme', (theme) => {
       const art = initials.closest('.is-patron-frame') ? WHITE : undefined
       expect(contrast(css, initials, art), initials.parentElement!.className).toBeGreaterThanOrEqual(4.5)
     }
+    // Every sample but "no frame" has an icon at its left: the initials start after it.
+    const withIcon = [...container.querySelectorAll('.club-frame-options>button>:has(>.player-actions-frame-medal)')]
+    expect(withIcon).toHaveLength(1 + medals.length + MULTIPLAYER_PATRON_FRAMES.length)
+    for (const sample of withIcon) expect(css.winners(sample).get('padding-inline')?.value, sample.className).toBe('29px 0')
   })
 })
 

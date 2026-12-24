@@ -350,3 +350,101 @@ it.each(['stoppage', 'spot'] as const)('acts out the next goal when a new list o
   expect(onGoal).toHaveBeenCalledOnce()
   expect(onGoal.mock.calls[0][0].event).toBe(next)
 })
+
+it.each([
+  { moment: 'stoppage', team: 'user', kind: 'scored' },
+  { moment: 'stoppage', team: 'opp', kind: 'missed' },
+  { moment: 'spot', team: 'user', kind: 'missed' },
+  { moment: 'spot', team: 'opp', kind: 'scored' },
+] as const)('takes a called penalty that a new list of events keeps, with the taker or the keeper off ($moment, $team, $kind)', ({ moment, team, kind }) => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onPenalty = vi.fn()
+  const onPenaltyCalled = vi.fn()
+  const names = Array.from({ length: 11 }, (_, slot) => `Player ${slot}`)
+  const taker = team === 'user' ? names[9] : 'Rival striker'
+  const incident = (minute: number, step: 'call' | 'scored' | 'missed') => ({ minute, icon: '⚪', text: '', team, penalty: step, taker }) as const
+  const call = incident(12, 'call')
+  const result = incident(13, kind)
+  const kick = { minute: 13, team, scorer: taker, penalty: true } as const
+  const events = kind === 'scored' ? [kick] : []
+  const show = (item: typeof call | typeof result, step: 'call' | 'missed') => ({ incident: item, index: 0, kind: step, team, takerName: taker, ready: true }) as const
+  const props = {
+    clock: 11, matchEnd: 90, home: true, speed: 'fast' as const, leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    nextGoal: null, formationId: '4-3-3', userPlayerNames: names, incidents: [call, result],
+    onReady: noop, onUnavailable: noop, onGoal, onPenalty, onPenaltyCalled, onReplayAvailable: noop, onReplayEnd: noop,
+  }
+  const view = render(<MatchPitch3D {...props} events={[...events]} nextPenalty={show(call, 'call')} />)
+  const hud = () => view.container.querySelector('.match-pitch-3d-hud')?.textContent ?? ''
+  const shown = () => moment === 'spot' ? hud().includes('Penalty!') : view.container.querySelector('.is-penalty')
+  let time = performance.now()
+  for (let i = 0; i < 600 && !shown(); i++) frame(time += 32)
+  expect(shown()).toBeTruthy()
+  expect(onPenaltyCalled).toHaveBeenCalledExactlyOnceWith(call)
+  const staged = onPenalty.mock.calls.length
+
+  const after = {
+    ...props, formationId: '4-4-2', events: [...events, { minute: 20, team: 'opp', scorer: 'Rival' } as const], incidents: [call, result],
+    userPlayerNames: names.map((name, slot) => slot === 0 || slot === 9 ? `Substitute ${slot}` : name),
+  }
+  if (moment === 'stoppage') {
+    view.rerender(<MatchPitch3D {...after} nextPenalty={show(call, 'call')} />)
+    for (let i = 0; i < 900 && onPenalty.mock.calls.length === staged; i++) frame(time += 32)
+  }
+  expect(onPenalty).toHaveBeenCalledOnce()
+  view.rerender(<MatchPitch3D {...after} clock={12} nextGoal={kind === 'scored' ? { event: kick, index: 0, ready: true } : null} nextPenalty={kind === 'missed' ? show(result, 'missed') : null} />)
+  const kicked = new Set<string>()
+  for (let i = 0; i < 900 && !onGoal.mock.calls.length && onPenalty.mock.calls.length < 2; i++) {
+    frame(time += 32)
+    if (/Penalty!|Shot on goal/.test(hud())) kicked.add(view.container.querySelector('.match-pitch-3d-hud strong')!.textContent!)
+  }
+  if (kind === 'scored') expect(onGoal.mock.calls.map(([goal]) => goal.event)).toEqual([kick])
+  else expect(onPenalty.mock.calls.map(([penalty]) => penalty.incident)).toEqual([call, result])
+  expect([...kicked]).toEqual([taker])
+  expect(onPenaltyCalled).toHaveBeenCalledOnce()
+})
+
+it.each([
+  { moment: 'stoppage', kind: 'missed' },
+  { moment: 'spot', kind: 'missed' },
+  { moment: 'stoppage', kind: 'scored' },
+  { moment: 'spot', kind: 'scored' },
+] as const)('takes a penalty the scene never saw called when a new list of events keeps it ($moment, $kind)', ({ moment, kind }) => {
+  setLang('en')
+  const frame = mockAnimationFrames()
+  const noop = () => {}
+  const onGoal = vi.fn()
+  const onPenalty = vi.fn()
+  const result = { minute: 13, icon: '⚪', text: '', team: 'user', penalty: kind, taker: 'Striker' } as const
+  const kick = { minute: 13, team: 'user', scorer: 'Striker', penalty: true } as const
+  const events = kind === 'scored' ? [kick] : []
+  const props = {
+    clock: 12, matchEnd: 90, home: true, speed: 'fast' as const, leftName: 'Test FC', rightName: 'Opponent FC', leftGoals: 0, rightGoals: 0,
+    nextGoal: kind === 'scored' ? { event: kick, index: 0, ready: true } : null,
+    nextPenalty: kind === 'missed' ? { incident: result, index: 0, kind, team: 'user', takerName: 'Striker', ready: true } as const : null,
+    incidents: [result], onReady: noop, onUnavailable: noop, onGoal, onPenalty, onReplayAvailable: noop, onReplayEnd: noop,
+  }
+  const view = render(<MatchPitch3D {...props} events={[...events]} />)
+  const stopped = () => view.container.querySelector('.is-penalty') !== null
+  const shown = () => moment === 'spot'
+    ? view.container.querySelector('.match-pitch-3d-hud')?.textContent?.includes('Penalty!')
+    : stopped()
+  let time = performance.now()
+  let fouls = 0
+  const play = (until: () => unknown) => {
+    for (let i = 0; i < 900 && !until(); i++) {
+      const before = stopped()
+      frame(time += 32)
+      if (!before && stopped()) fouls++
+    }
+    expect(until()).toBeTruthy()
+  }
+  play(shown)
+  view.rerender(<MatchPitch3D {...props} events={[...events, { minute: 20, team: 'opp', scorer: 'Rival' }]} />)
+  play(() => onGoal.mock.calls.length + onPenalty.mock.calls.length > 0)
+  expect(fouls).toBe(1)
+  expect(onGoal.mock.calls.map(([goal]) => goal.event)).toEqual(events)
+  expect(onPenalty.mock.calls.map(([penalty]) => penalty.incident)).toEqual(kind === 'missed' ? [result] : [])
+})

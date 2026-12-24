@@ -46,7 +46,7 @@ import { haptic } from '../haptics'
 import { ImpactStyle, nativeImpact } from '../nativeFeedback'
 import { lineupSwapTargets } from '../pitchSwap'
 import { useSlotSwap } from '../slotSwap'
-import { mergeResimulation, simulateSegment, maxSubstitutions } from '../engine/liveMatch'
+import { mergeResimulation, resimulateRest, simulateSegment, maxSubstitutions } from '../engine/liveMatch'
 import type { Rng } from '../engine/rng'
 import {
   commitUserLeagueMatch, commitUserPlayoffMatch, playLeagueRound, playLeagueRoundPartial,
@@ -606,6 +606,8 @@ export function Season({
     const progress = watchingFanMatch ? fanBroadcastProgressRef : managerBroadcastProgressRef
     pitchEntryMinute.current = status ? pitchEntryMinute.current ?? progress.current.clock : null
   }, [watchingFanMatch])
+  // The 3D pitch shows a penalty call before the clock reaches its minute.
+  const pitchPenaltyCallsRef = useRef(new WeakSet<MatchIncident>())
   const [subSlotOpen, setSubSlotOpen] = useState<number | null>(null)
   useNativeBackHandler(subSlotOpen !== null, () => setSubSlotOpen(null))
   const [paperOpen, setPaperOpen] = useState(true)
@@ -1094,6 +1096,12 @@ export function Season({
     : prev)
   const resumeFanBroadcast = () => setLive((prev) => (prev ? { ...prev, paused: false } : prev))
 
+  const redrawRest = (match: LiveMatchState, limit: number) => resimulateRest(
+    match.events, match.incidents, match.clock,
+    (from) => simulateMatchSegment(match, lineup, from, limit),
+    (call) => pitchPenaltyCallsRef.current.has(call),
+  )
+
   const resume = () => {
     if (!liveMatch || liveMatch.mustSub !== null) return
     if (!liveMatch.halftimeDone && liveMatch.clock >= 45) {
@@ -1106,9 +1114,7 @@ export function Season({
       })
     } else if (liveMatch.dirty) {
       const limit = liveMatch.halftimeDone ? 90 : 45
-      const segment = simulateMatchSegment(liveMatch, lineup, liveMatch.clock, limit)
-      const re = mergeResimulation(liveMatch.events, liveMatch.incidents, liveMatch.clock, segment)
-      setLiveMatch({ ...liveMatch, ...re, paused: false, dirty: false })
+      setLiveMatch({ ...liveMatch, ...redrawRest(liveMatch, limit), paused: false, dirty: false })
     } else {
       setLiveMatch({ ...liveMatch, paused: false })
     }
@@ -1131,9 +1137,7 @@ export function Season({
       const re = mergeResimulation(lm.events, lm.incidents, 45, segment)
       lm = { ...lm, ...re, halftimeDone: true }
     } else if (lm.dirty) {
-      const segment = simulateMatchSegment(lm, lineup, lm.clock, 90)
-      const re = mergeResimulation(lm.events, lm.incidents, lm.clock, segment)
-      lm = { ...lm, ...re, dirty: false }
+      lm = { ...lm, ...redrawRest(lm, 90), dirty: false }
     }
     playFullTimeWhistle()
     finishManagerMatch({ ...lm, clock: 90, hold: 0, paused: false })
@@ -2653,6 +2657,8 @@ export function Season({
           nextPenalty={nextPenalty}
           periodEnd={periodEnd}
           events={events}
+          incidents={incidents}
+          onPenaltyCalled={(call) => { pitchPenaltyCallsRef.current.add(call) }}
           onPeriodEnd={(period) => { if (presentation) presentation.showNext(period.index) }}
           onAddedTimeChange={(minute, label) => setPitchClock({ matchKey, minute, label })}
           onGoal={(goal) => { if (presentation && goal.event === upcomingGoal) presentation.showNext(goal.index) }}

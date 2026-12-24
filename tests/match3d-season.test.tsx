@@ -14,10 +14,11 @@ import { mulberry32 } from '../src/engine/rng'
 import { seasonFixtureCompetition } from '../src/engine/season'
 import { autoPickLineup, lineupToXI, type RosterPlayer } from '../src/engine/roster'
 import { buildSeasonFromConfig, buildUserTeam } from '../src/engine/dailyReplay'
+import type { SegmentResult } from '../src/engine/liveMatch'
 import type { GameConfig } from '../src/screens/Home'
 import { POOLS } from './harness'
 
-const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false, bookedPlayer: null as string | null, sentOffIdx: undefined as number | undefined }))
+const flags = vi.hoisted(() => ({ enabled: true as boolean | undefined, neutral: false, bookedPlayer: null as string | null, sentOffIdx: undefined as number | undefined, kickOffDraw: null as SegmentResult | null }))
 const club = vi.hoisted(() => ({
   patron: false,
   rpcPatron: true,
@@ -51,6 +52,7 @@ vi.mock('../src/engine/liveMatch', async (original) => {
     ...live,
     simulateSegment: (...args: Parameters<typeof live.simulateSegment>) => {
       const segment = live.simulateSegment(...args)
+      if (flags.kickOffDraw) return args[5] === 0 ? flags.kickOffDraw : { goals: [], incidents: [] }
       return flags.sentOffIdx === undefined ? segment : { ...segment, goals: [], incidents: [] }
     },
   }
@@ -61,6 +63,7 @@ vi.mock('../src/engine/roster', async (original) => {
     ...roster,
     generateMatchIncidents: (...args: Parameters<typeof roster.generateMatchIncidents>) => {
       const incidents = roster.generateMatchIncidents(...args)
+      if (flags.kickOffDraw) return []
       return flags.sentOffIdx === undefined ? incidents : [{ minute: 2, icon: '🟥', text: 'Sent off', sentOffIdx: flags.sentOffIdx }]
     },
   }
@@ -76,6 +79,7 @@ beforeEach(() => {
   flags.neutral = false
   flags.bookedPlayer = null
   flags.sentOffIdx = undefined
+  flags.kickOffDraw = null
   club.viewer.mockClear()
   club.patron = false
   club.rpcPatron = true
@@ -324,6 +328,48 @@ it('gives the pitch a new list of events only when a change draws the rest of th
   expect(lastPitch()).toMatchObject({ paused: false })
   expect(lastPitch().events).not.toBe(drawn)
 })
+
+it.each([
+  { team: 'opp', kick: 'scored', shown: true },
+  { team: 'user', kick: 'missed', shown: true },
+  { team: 'opp', kick: 'scored', shown: false },
+] as const)('keeps a penalty through a change only once its banner was shown ($team, $kick, shown: $shown)', async ({ team, kick, shown }) => {
+  const call = { minute: 3, icon: '⚪', text: 'Penalty called', team, penalty: 'call', taker: 'Taker' } as const
+  const result = { minute: 4, icon: kick === 'scored' ? '⚽' : '🧤', text: 'Penalty taken', team, penalty: kick, taker: 'Taker' } as const
+  const goal = { minute: 4, team, scorer: 'Taker', penalty: true } as const
+  flags.kickOffDraw = { goals: kick === 'scored' ? [goal] : [], incidents: [call, result] }
+  const view = start({ mode: 'season' })
+  await choosePitch()
+  await waitFor(() => expect(lastPitch().nextPenalty?.ready).toBe(true), { timeout: 5000 })
+  expect(lastPitch()).toMatchObject({ clock: 2, nextPenalty: { incident: call } })
+  if (shown) act(() => lastPitch().onPenaltyCalled?.(call))
+  fireEvent.click(screen.getByRole('button', { name: /Take a break/ }))
+  fireEvent.click(screen.getByRole('button', { name: '4-4-2' }))
+  fireEvent.click(screen.getByRole('button', { name: /Play on/ }))
+  if (!shown) {
+    expect(lastPitch()).toMatchObject({ events: [], incidents: [], nextPenalty: null, nextGoal: null })
+    return
+  }
+  expect(lastPitch().incidents).toHaveLength(2)
+  expect(lastPitch().nextPenalty?.incident).toBe(call)
+  await waitFor(() => expect(lastPitch().nextPenalty?.ready).toBe(true), { timeout: 5000 })
+  act(() => lastPitch().onPenalty?.(lastPitch().nextPenalty!))
+  if (kick === 'scored') {
+    await waitFor(() => expect(lastPitch().nextGoal?.ready).toBe(true), { timeout: 5000 })
+    expect(lastPitch().nextGoal?.event).toBe(goal)
+    act(() => lastPitch().onGoal?.(lastPitch().nextGoal!))
+  } else {
+    await waitFor(() => expect(lastPitch().nextPenalty).toMatchObject({ kind: 'missed', ready: true }), { timeout: 5000 })
+    expect(lastPitch().nextPenalty?.incident).toBe(result)
+    act(() => lastPitch().onPenalty?.(lastPitch().nextPenalty!))
+  }
+  await waitFor(() => expect(lastPitch().clock).toBeGreaterThan(4), { timeout: 8000 })
+  const text = view.container.textContent!
+  expect(text.split('Penalty called')).toHaveLength(2)
+  expect(text.split('Penalty taken')).toHaveLength(2)
+  const goals = view.container.querySelector('.scoreline .score')!.textContent!.split(' × ').map(Number)
+  expect(goals[0] + goals[1]).toBe(kick === 'scored' ? 1 : 0)
+}, 20_000)
 
 it('leaves the slot of a player sent off without a name and the others in place', async () => {
   const slot = 6

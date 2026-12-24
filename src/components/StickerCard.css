@@ -231,7 +231,7 @@
     display: block;
     color: var(--ink-soft);
     font-family: 'Courier Prime', monospace;
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.2;
   }
 
@@ -274,7 +274,7 @@
   .sticker-shell .sticker .sticker-pos {
     padding: 0;
     border: 0;
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .sticker-shell .sticker .sticker-name { font-size: 13px; }

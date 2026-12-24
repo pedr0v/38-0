@@ -1,10 +1,13 @@
 // @vitest-environment jsdom
 import { StrictMode } from 'react'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { beforeEach, afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { PatronNewsNotice } from '../src/components/PatronNewsNotice'
 import { isLastPromoDay } from '../src/components/patronPromoDay'
 import { setLang } from '../src/i18n'
+import { createCssResolver } from './css-computed'
 const state = vi.hoisted(() => ({ native: false, now: Date.parse('2026-10-05T15:00:00Z'),
   auth: { userId: '', ready: true, paidResolved: true, lifetimeMember: false, lifetimePatron: false }, rpc: vi.fn() }))
 vi.mock('../src/authContext', () => ({ useAuth: () => state.auth }))
@@ -63,4 +66,10 @@ it('uses the last purchasable calendar day in Brasília, including midnight dead
   expect(isLastPromoDay('2026-10-06T03:00:00Z',Date.parse('2026-10-05T03:00:00Z'))).toBe(true)
   expect(isLastPromoDay('2026-10-06T03:00:00Z',Date.parse('2026-10-05T02:59:59Z'))).toBe(false)
   expect(isLastPromoDay('2026-10-06T03:00:00Z',Date.parse('2026-10-06T03:00:00Z'))).toBe(false)
+})
+it('keeps the size of the shared member badge in the preview',()=>{
+  render(<PatronNewsNotice eligible manual onProfile={vi.fn()} onBuy={vi.fn()}/>)
+  const badge=document.querySelector('.patron-news-preview .member-badge')!
+  const css=createCssResolver(['src/index.css','src/components/PatronNewsNotice.css'].map(file=>readFileSync(join(process.cwd(),file),'utf8')),{width:390})
+  expect(css.winners(badge).get('font-size')?.value).toBe('10px')
 })

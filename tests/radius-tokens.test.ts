@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { declarations, declared, parseRules, selectorsOf, unwrapSupports, type CssRule } from './css-rules'
+import { declarations, declared, flatRules, parseRules, selectorsOf, type CssRule } from './css-rules'
 
 const read = (path: string) => readFileSync(resolve(__dirname, '..', path), 'utf8')
 const rulesOf = (path: string) => parseRules(read(path)).filter((rule) => !rule.keyframes)
@@ -38,61 +38,6 @@ function silentSquareCorners(source: string): number[] {
     silent.push(line)
   }
   return silent
-}
-
-/**
- * The plain rules of a CSS text: the blocks of `@supports`, `@layer` and `@container` opened (their
- * rules read as if the block were not there; `@media` keeps its query) and nested rules taken out of
- * their parent, `&` read as the parent and a selector with no `&` as a descendant of it.
- */
-function flatRules(css: string): CssRule[] {
-  let text = unwrapSupports(css.replace(/\/\*[\s\S]*?\*\//g, ''))
-  // `@layer a, b;` only orders the layers.
-  text = text.replace(/@layer[^{};]*;/g, '')
-  for (let at = text.search(/@(layer|container)\b/); at !== -1; at = text.search(/@(layer|container)\b/)) {
-    const open = text.indexOf('{', at)
-    let depth = 1
-    let close = open + 1
-    for (; close < text.length && depth > 0; close++) {
-      if (text[close] === '{') depth++
-      else if (text[close] === '}') depth--
-    }
-    text = text.slice(0, at) + text.slice(open + 1, close - 1) + text.slice(close)
-  }
-  const flat: CssRule[] = []
-  const take = (rules: CssRule[], parent: string | null, parentMedia: string | null) => {
-    for (const rule of rules) {
-      if (rule.keyframes) continue
-      const selector = parent === null ? rule.selector : selectorsOf(rule.selector)
-        .map((nested) => nested.includes('&') ? nested.replaceAll('&', `:is(${parent})`) : `:is(${parent}) ${nested}`)
-        .join(', ')
-      const media = [parentMedia, rule.media].filter(Boolean).join(' ') || null
-      // The rule's own declarations, and its nested rules apart.
-      let own = ''
-      let nested = ''
-      let depth = 0
-      let start = 0
-      for (let i = 0; i < rule.body.length; i++) {
-        const char = rule.body[i]
-        if (char === '{') {
-          if (depth === 0) {
-            const head = Math.max(rule.body.lastIndexOf(';', i), rule.body.lastIndexOf('}', i)) + 1
-            own += rule.body.slice(start, Math.max(head, start))
-            start = Math.max(head, start)
-          }
-          depth++
-        } else if (char === '}' && --depth === 0) {
-          nested += rule.body.slice(start, i + 1)
-          start = i + 1
-        }
-      }
-      own += rule.body.slice(start)
-      flat.push({ ...rule, selector, media, body: own })
-      if (nested) take(parseRules(nested), selector, media)
-    }
-  }
-  take(parseRules(text), null, null)
-  return flat
 }
 
 /** How many corner declarations a CSS text writes, wherever they sit. Text inside comments is ignored. */

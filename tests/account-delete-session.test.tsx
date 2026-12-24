@@ -52,6 +52,7 @@ vi.mock('../src/accountPlayerSnapshot', () => ({
 import { AuthProvider } from '../src/auth'
 import { AuthCtx, useAuth } from '../src/authContext'
 import { AccountModal } from '../src/components/AccountModal'
+import { ProfileHubPhone } from '../src/components/appShell/ProfileHubPhone'
 import { Subscription } from '../src/screens/Subscription'
 import { setLang } from '../src/i18n'
 import { manageSubscription } from '../src/billing'
@@ -792,6 +793,80 @@ describe('the account sheet while it signs out', () => {
     await act(async () => { fail(new Error('push cleanup failed')) })
     expect(button('Sair').disabled).toBe(false)
     expect(button('Apagar conta').disabled).toBe(false)
+  })
+
+  describe('and the Perfil tab behind it', () => {
+    const nothing = () => {}
+    const tab = (sheetOpen = true) => <AuthProvider>
+      <Sheet open={sheetOpen} />
+      <ProfileHubPhone lang="pt" theme="light" onLang={nothing} onToggleTheme={nothing} onAccount={nothing} onUpsell={nothing}
+        onSubscription={nothing} onPlayer={nothing} onFriends={nothing} onTrophies={nothing} onNotifications={nothing} />
+    </AuthProvider>
+    /** The two buttons at the end of the tab; a disabled one is in brackets. */
+    const wayOut = () => [...document.querySelectorAll<HTMLButtonElement>('.perfil-leave button')]
+      .map((each) => each.disabled ? `[${each.textContent}]` : each.textContent)
+    const FREE = ['Sair da conta', 'Apagar conta']
+    const LEAVING = ['[Saindo…]', '[Apagar conta]']
+
+    it.each([
+      ['pt', 'Sair', FREE, LEAVING],
+      ['en', 'Sign out', ['Sign out', 'Delete account'], ['[Signing out…]', '[Delete account]']],
+      ['es', 'Salir', ['Salir de la cuenta', 'Borrar cuenta'], ['[Saliendo…]', '[Borrar cuenta]']],
+    ])('shows a sign-out that started on the sheet, also with the sheet closed (%s)', async (lang, signOutLabel, free, leaving) => {
+      setLang(lang as 'pt' | 'en' | 'es')
+      const settle = heldLogout()
+      const { rerender } = render(tab())
+      await waitFor(() => expect(wayOut()).toEqual(free))
+      const sheet = document.querySelector<HTMLButtonElement>('.account-foot-signout')!
+      expect(sheet.textContent).toBe(signOutLabel)
+      fireEvent.click(sheet)
+      await waitFor(() => expect(logout).toHaveBeenCalledOnce())
+      expect(wayOut()).toEqual(leaving)
+      rerender(tab(false))
+      expect(wayOut()).toEqual(leaving)
+      await settle(new Error('Failed to fetch'))
+      expect(screen.getByTestId('user').textContent).toBe('none')
+      otherTab(session('user-a'))
+      expect(wayOut()).toEqual(free)
+    })
+
+    it('shows a sign-out of its own, and is free as soon as another account comes in', async () => {
+      vi.spyOn(window, 'confirm').mockReturnValue(true)
+      const settle = heldLogout()
+      render(tab(false))
+      fireEvent.click(await screen.findByRole('button', { name: 'Sair da conta' }))
+      await waitFor(() => expect(logout).toHaveBeenCalledOnce())
+      expect(wayOut()).toEqual(LEAVING)
+      otherTab(session('user-b'))
+      expect(wayOut()).toEqual(FREE)
+      await settle(new Error('Failed to fetch'))
+      expect(screen.getByTestId('user').textContent).toBe('user-b')
+      expect(wayOut()).toEqual(FREE)
+    })
+
+    it('is free again when the sign-out could not run', async () => {
+      render(tab(false))
+      await waitFor(() => expect(wayOut()).toEqual(FREE))
+      let fail: (reason: Error) => void = () => {}
+      mocks.forgetPushDevice.mockImplementationOnce(() => new Promise((_, reject) => { fail = reject }))
+      fireEvent.click(screen.getByText('leave elsewhere'))
+      await waitFor(() => expect(mocks.forgetPushDevice).toHaveBeenCalledOnce())
+      expect(wayOut()).toEqual(LEAVING)
+      await act(async () => { fail(new Error('push cleanup failed')) })
+      expect(wayOut()).toEqual(FREE)
+    })
+
+    it('still says "Apagando…" for a deletion', async () => {
+      vi.spyOn(window, 'confirm').mockReturnValue(true)
+      let refuse: () => void = () => {}
+      invoke.mockImplementationOnce(() => new Promise((resolve) => { refuse = () => resolve({ error: { message: 'refused' } }) }))
+      render(tab(false))
+      fireEvent.click(await screen.findByRole('button', { name: 'Apagar conta' }))
+      await waitFor(() => expect(invoke).toHaveBeenCalledOnce())
+      expect(wayOut()).toEqual(['[Sair da conta]', '[Apagando…]'])
+      await act(async () => { refuse() })
+      expect(wayOut()).toEqual(FREE)
+    })
   })
 
   describe('after a sign-in by code', () => {

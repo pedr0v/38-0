@@ -10,7 +10,11 @@ import { useState, type ReactElement, type ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { Session } from '@supabase/supabase-js'
 
-const mocks = vi.hoisted(() => ({ getSupabase: vi.fn(), forgetPushDevice: vi.fn(async (userId: string | null) => { void userId }) }))
+const mocks = vi.hoisted(() => ({
+  getSupabase: vi.fn(),
+  forgetPushDevice: vi.fn(async (userId: string | null) => { void userId }),
+  setNativeStoreUserId: vi.fn(),
+}))
 
 vi.mock('../src/lib/supabase', () => ({ cloudEnabled: true, getSupabase: mocks.getSupabase }))
 vi.mock('../src/cloud', () => ({ syncTrophyRoom: vi.fn(async () => ({ ok: true })), pushTrophyRoom: vi.fn(async () => {}) }))
@@ -31,7 +35,7 @@ vi.mock('../src/nativeBilling', async (importOriginal) => ({
   NATIVE_PURCHASE_SYNCED: 'native-purchase-synced',
   nativeBillingConfigured: () => false,
   nativePatronBillingConfigured: () => false,
-  setNativeStoreUserId: vi.fn(),
+  setNativeStoreUserId: mocks.setNativeStoreUserId,
   syncNativePurchases: vi.fn(async () => {}),
 }))
 
@@ -314,6 +318,75 @@ describe('auth.deleteAccount', () => {
     await waitFor(() => expect(screen.getByTestId('result').textContent).toBe('ok'))
     expect(invoke.mock.calls[0][1]).toEqual({ body: {}, headers: { Authorization: 'Bearer token-user-a' } })
     expect(signOut).not.toHaveBeenCalled()
+    expect(screen.getByTestId('user').textContent).toBe('user-b')
+  })
+})
+
+describe('auth.signOut', () => {
+  const REFERRAL = '38-0:pending-influencer-code:v1'
+
+  function SignOutProbe() {
+    const auth = useAuth()
+    const [done, setDone] = useState(false)
+    return (
+      <>
+        <span data-testid="user">{auth.userId ?? 'none'}</span>
+        <button onClick={() => void auth.signOut().then(() => setDone(true))}>sign out</button>
+        <span data-testid="done">{String(done)}</span>
+      </>
+    )
+  }
+
+  const open = async () => {
+    await renderSignedIn(<SignOutProbe />, () => { expect(screen.getByTestId('user').textContent).toBe('user-a') })
+    localStorage.setItem(REFERRAL, 'CRAQUE10')
+    mocks.setNativeStoreUserId.mockClear()
+  }
+  const leave = async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'sign out' }))
+    await waitFor(() => expect(screen.getByTestId('done').textContent).toBe('true'))
+  }
+
+  it('takes the device off the pushes while the session is valid, then signs out of this device only', async () => {
+    await open()
+    const steps: string[] = []
+    mocks.forgetPushDevice.mockImplementationOnce(async (userId) => {
+      await Promise.resolve()
+      steps.push(`push ${userId} with ${stored?.access_token}`)
+    })
+    signOut.mockImplementationOnce(async (options?: { scope?: string }) => {
+      steps.push(`sign out ${options?.scope ?? 'global'}`)
+      stored = null
+      return { error: null }
+    })
+    await leave()
+    expect(steps).toEqual(['push user-a with token-user-a', 'sign out local'])
+    expect(localStorage.getItem(REFERRAL)).toBeNull()
+    expect(mocks.setNativeStoreUserId).toHaveBeenCalledWith(null)
+    expect(screen.getByTestId('user').textContent).toBe('none')
+  })
+
+  it('still cleans the device when the session ends by itself during the push cleanup', async () => {
+    await open()
+    mocks.forgetPushDevice.mockImplementationOnce(async () => {
+      stored = null
+      authChanged?.('SIGNED_OUT', null)
+    })
+    await leave()
+    expect(localStorage.getItem(REFERRAL)).toBeNull()
+    expect(mocks.setNativeStoreUserId).toHaveBeenCalledWith(null)
+    expect(screen.getByTestId('user').textContent).toBe('none')
+  })
+
+  it('leaves alone another account that took over during the push cleanup', async () => {
+    await open()
+    mocks.forgetPushDevice.mockImplementationOnce(async () => {
+      stored = session('user-b')
+      authChanged?.('SIGNED_IN', stored)
+    })
+    await leave()
+    expect(signOut).not.toHaveBeenCalled()
+    expect(mocks.setNativeStoreUserId).not.toHaveBeenCalledWith(null)
     expect(screen.getByTestId('user').textContent).toBe('user-b')
   })
 })

@@ -50,6 +50,7 @@ const FETCH_TIMEOUT_MS = 1500
 
 let state: DailyAgendaState = { status: 'idle' }
 let inFlight: Promise<DailyAgendaState> | null = null
+let inFlightDate: string | null = null
 let loadedForDate: string | null = null
 
 export function dailyAgendaState(): DailyAgendaState {
@@ -179,8 +180,10 @@ async function fetchDailyAgenda(challengeDate: string): Promise<DailyAgendaState
  */
 export async function loadDailyAgenda(challengeDate: string): Promise<DailyAgendaState> {
   if (loadedForDate === challengeDate && state.status !== 'idle') return state
-  if (inFlight) return inFlight
+  // The day asked for can change while a request runs: its own answer may be what corrected the clock.
+  if (inFlight) return inFlightDate === challengeDate ? inFlight : inFlight.then(() => loadDailyAgenda(challengeDate))
 
+  inFlightDate = challengeDate
   inFlight = fetchDailyAgenda(challengeDate).then((next) => {
     state = next
     loadedForDate = challengeDate
@@ -204,5 +207,6 @@ export function fetchPublishedDailyAgenda(challengeDate: string): Promise<DailyA
 export function resetDailyAgendaForTests(): void {
   state = { status: 'idle' }
   inFlight = null
+  inFlightDate = null
   loadedForDate = null
 }

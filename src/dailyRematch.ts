@@ -8,6 +8,7 @@ import { friendDisplayName } from './friends'
 import { L } from './i18n'
 import { getSupabase } from './lib/supabase'
 import type { GameConfig } from './screens/Home'
+import { serverMoment } from './serverClock'
 import type { StorageScope } from './storageScope'
 
 // The Daily rematch with a friend, a Patrono perk (migration 0231): a Patrono who has a ranked
@@ -280,7 +281,7 @@ export function dailyRematchWaitsForRanked(
   scope: StorageScope | undefined,
   now: number,
 ): boolean {
-  if (challenge.dayIndex !== challengeDayIndex(now)) return false
+  if (challenge.dayIndex !== challengeDayIndex(serverMoment(now))) return false
   if (!dailyChallengeAccess(challenge.league, challenge.mode, paid, now).canEnter) return false
   return dailyAttemptState(challenge, 'main', paid, scope).left > 0
 }

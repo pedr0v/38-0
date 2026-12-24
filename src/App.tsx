@@ -79,6 +79,7 @@ import {
 import { loadDailyAgenda } from './dailyAgenda'
 import { loadDailyHomeSnapshot } from './dailyHome'
 import { checkDailyClientCurrent } from './dailyClientGate'
+import { serverNow, subscribeServerClock } from './serverClock'
 import { reloadForCurrentClientBuild } from './clientBuildReload'
 import { challengeDayFromNumber, challengeDayIndex, groupForDaily } from './engine/daily'
 import { DAILY_REPLAY_ATTEMPT, dailyReplayLabel, dailyRematchRun, isDailyReplay, isRankedDaily, sameDailyRun } from './dailyReplayRun'
@@ -1325,13 +1326,22 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (auth.ready) registeredOwnerRef.current = auth.isRegistered ? auth.userId : null
   }, [auth.ready, auth.isRegistered, auth.userId])
 
-  // Fetch the published Daily data once per boot.
+  // Fetch the published Daily data once per boot, and again when the clock of the server says that
+  // the device asked for another day.
   //
   // App and Home share the same cached request. Anonymous users retain the public agenda fallback.
   useEffect(() => {
-    const dayKey = dailyChallengeDateIso(challengeDayIndex(Date.now()))
-    if (auth.ready && auth.userId) void loadDailyHomeSnapshot(auth.userId, dayKey)
-    else if (auth.ready) void loadDailyAgenda(dayKey)
+    if (!auth.ready) return
+    let asked = ''
+    const load = () => {
+      const dayKey = dailyChallengeDateIso(challengeDayIndex(serverNow()))
+      if (dayKey === asked) return
+      asked = dayKey
+      if (auth.userId) void loadDailyHomeSnapshot(auth.userId, dayKey)
+      else void loadDailyAgenda(dayKey)
+    }
+    load()
+    return subscribeServerClock(load)
   }, [auth.ready, auth.userId])
 
   // App keeps one friends subscription for the full signed-in session.

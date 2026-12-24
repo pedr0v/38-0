@@ -10,6 +10,7 @@ import { PatronPerkCall } from '../components/PatronPerkCall'
 import { PATRON_STREAK_SHIELD_SURFACE } from '../patronOffer'
 import { fetchStreakShields, streakShieldView, type StreakShieldStatus } from '../streakShield'
 import { L, fmtNum, outcomeLabel } from '../i18n'
+import { useServerClock } from '../useServerClock'
 import { BackButton } from '../components/BackButton'
 import { AD_SIZES, AD_SLOTS } from '../ads'
 import { PaperInsert } from '../components/PaperInsert'
@@ -102,7 +103,7 @@ function StreakShieldLine({ streak, today, onUpsell }: { streak: DailyStreak; to
 }
 
 export function Trophies({ onBack, onUpsell }: Props) {
-  const [now] = useState(() => Date.now())
+  const { serverTime } = useServerClock()
   // A Daily play or a streak shield (src/streakShield.ts) can land while the room is open.
   const [, setSaved] = useState(0)
   useEffect(() => {
@@ -128,7 +129,7 @@ export function Trophies({ onBack, onUpsell }: Props) {
 
   // Daily Challenge streak — the Wordle-style "show up every day" hook.
   const dailyStreak = loadDailyStreak()
-  const today = challengeDayIndex(now)
+  const today = challengeDayIndex(serverTime)
   const liveStreak = liveDailyStreak(dailyStreak, today)
   const playedToday = dailyStreak.last === today
   const streakCard = dailyStreak.best > 0 && (

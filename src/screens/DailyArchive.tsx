@@ -18,6 +18,7 @@ import { challengeDateLabel, type DailyChallenge } from '../engine/daily'
 import { competitionName } from '../engine/sim'
 import { L } from '../i18n'
 import { PATRON_DAILY_ARCHIVE_SURFACE } from '../patronOffer'
+import { useServerClock } from '../useServerClock'
 import type { GameConfig } from './Home'
 import './DailyArchive.css'
 
@@ -100,8 +101,8 @@ function ArchiveRow({
  */
 export function DailyArchive({ onBack, onStart, onUpsell, onSignIn }: Props) {
   const auth = useAuth()
-  const [now] = useState(() => Date.now())
-  const days = useMemo(() => dailyArchiveDays(now), [now])
+  const { now, serverTime } = useServerClock()
+  const days = useMemo(() => dailyArchiveDays(now, serverTime), [now, serverTime])
   const [shown, setShown] = useState(DAILY_ARCHIVE_PAGE_SIZE)
   const visible = useMemo(() => days.slice(0, shown), [days, shown])
   const [results] = useState(() => loadDailyArchiveResults(auth.userId))

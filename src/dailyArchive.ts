@@ -21,6 +21,7 @@ import { dailyEngineVersion, engineVersionStartsAtMs } from './engineSchedule'
 import { dailyChallengeAccess } from './entitlements'
 import { loadMenuPrefs } from './persistence'
 import type { GameConfig } from './screens/Home'
+import { serverMoment } from './serverClock'
 import { scopedStorageKey, type StorageScope } from './storageScope'
 
 // The archive of past Daily Challenges, a Patrono perk: any past Daily of the main slot, played
@@ -55,8 +56,8 @@ export function dailyArchiveFirstDay(): number {
  * this build can enter (a store binary may not declare it). Every replay asks this, whatever its
  * kind (src/dailyReplayRun.ts).
  */
-export function dailyReplayChallenge(day: number, now: number): DailyChallenge | null {
-  if (day < dailyArchiveFirstDay() || day > challengeDayIndex(now)) return null
+export function dailyReplayChallenge(day: number, now: number, serverTime = serverMoment(now)): DailyChallenge | null {
+  if (day < dailyArchiveFirstDay() || day > challengeDayIndex(serverTime)) return null
   if (!isSupportedEngineVersion(dailyEngineVersion(day))) return null
   // From the Duel on the pool comes from the day, and the group asked for is ignored.
   const challenge = dailyChallengeFor('br', day)
@@ -70,11 +71,11 @@ export function dailyReplayChallenge(day: number, now: number): DailyChallenge |
  * Home, ranked. Nor is a day the server still takes: a ranked run of it can still be open on
  * another device, and a replay would show its pots, its Duel and its opponents before that run ends.
  */
-export function dailyArchiveDays(now: number): DailyChallenge[] {
+export function dailyArchiveDays(now: number, serverTime = serverMoment(now)): DailyChallenge[] {
   const first = dailyArchiveFirstDay()
   const days: DailyChallenge[] = []
-  for (let day = challengeDayIndex(now) - DAILY_RANKED_DAYS_BACK - 1; day >= first; day--) {
-    const challenge = dailyReplayChallenge(day, now)
+  for (let day = challengeDayIndex(serverTime) - DAILY_RANKED_DAYS_BACK - 1; day >= first; day--) {
+    const challenge = dailyReplayChallenge(day, now, serverTime)
     if (challenge) days.push(challenge)
   }
   return days

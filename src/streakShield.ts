@@ -15,6 +15,7 @@ import { challengeDayFromNumber, challengeDayIndex, challengeNumber } from './en
 import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { advanceStreak, coverStreakDay, loadDailyStreak, normalizeStreakShields, writeDailyStreak, type DailyStreak } from './persistence'
 import { RECORDS_CHANGED } from './records'
+import { serverMoment } from './serverClock'
 
 /**
  * The Monday-to-Sunday week (São Paulo) of a Daily day index (`challengeDayIndex`). Day index 0 is
@@ -147,7 +148,7 @@ export function applyStreakShield(
   if (!userId || !account.ready || !account.paidResolved || !account.patron) return Promise.resolve('skipped')
   if (!trophyRoomSynced(userId)) return Promise.resolve('skipped')
   const before = loadDailyStreak(userId)
-  const missedDay = shieldableMissedDay(before, challengeDayIndex(now))
+  const missedDay = shieldableMissedDay(before, challengeDayIndex(serverMoment(now)))
   if (missedDay === null) return Promise.resolve('skipped')
   const key = `${userId}:${missedDay}`
   if (refused.has(key)) return Promise.resolve('refused')
@@ -174,7 +175,7 @@ export async function applyStreakShieldBeforeDaily(
   timeoutMs = DAILY_START_SHIELD_TIMEOUT_MS,
   now = Date.now(),
 ): Promise<StreakShieldOutcome | 'timeout'> {
-  if (challengeDayFromNumber(dailyNumber) !== challengeDayIndex(now)) return 'skipped'
+  if (challengeDayFromNumber(dailyNumber) !== challengeDayIndex(serverMoment(now))) return 'skipped'
   let timer: ReturnType<typeof setTimeout> | undefined
   const timeout = new Promise<'timeout'>((resolve) => { timer = setTimeout(() => resolve('timeout'), timeoutMs) })
   try {

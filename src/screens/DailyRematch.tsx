@@ -32,6 +32,7 @@ import { L } from '../i18n'
 import { isNativeApp } from '../native'
 import { PATRON_DAILY_REMATCH_SURFACE } from '../patronOffer'
 import { nativeShareText, prefersShareSheet, shareOrigin, webShareText } from '../share'
+import { useServerClock } from '../useServerClock'
 import type { GameConfig } from './Home'
 import './DailyArchive.css'
 import './DailyRematch.css'
@@ -92,9 +93,9 @@ interface OfferedDay {
  */
 export function DailyRematch({ onBack, onStart, onUpsell, onSignIn, onFriends, onHome }: Props) {
   const auth = useAuth()
-  const [now] = useState(() => Date.now())
+  const { now, serverTime } = useServerClock()
   // From the Duel on there is one Daily a day, and the group asked for is ignored.
-  const today = useMemo(() => dailyChallengeFor('br', challengeDayIndex(now)), [now])
+  const today = useMemo(() => dailyChallengeFor('br', challengeDayIndex(serverTime)), [serverTime])
   const [rematches, setRematches] = useState<Rematch[] | null>(null)
   const [listError, setListError] = useState<DailyRematchError | null>(null)
   const [friends, setFriends] = useState<FriendSummary[] | null>(null)

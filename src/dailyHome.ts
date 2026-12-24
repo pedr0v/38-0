@@ -16,6 +16,7 @@ import {
 } from './overallRanking'
 import { getSupabase, type RpcAnswer } from './lib/supabase'
 import { scalarText } from './scalarText'
+import { serverNow } from './serverClock'
 
 const DAY_MS = 24 * 3_600_000
 const ROLLOVER_MS = 3 * 3_600_000
@@ -204,7 +205,7 @@ function parseSnapshot(value: unknown, userId: string | null, dayKey: string): D
   }
 }
 
-export function currentDailyHomeDayKey(now = Date.now()): string {
+export function currentDailyHomeDayKey(now = serverNow()): string {
   const dayIndex = Math.floor((now - ROLLOVER_MS) / DAY_MS)
   return new Date(dayIndex * DAY_MS + ROLLOVER_MS).toISOString().slice(0, 10)
 }

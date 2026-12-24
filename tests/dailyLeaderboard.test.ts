@@ -18,6 +18,7 @@ import {
   extraChallengeUnlockMs,
 } from '../src/engine/daily'
 import { dailyDuelDayIndexForDate } from '../src/data/dailyDuels'
+import { noteCoarseServerTime, resetServerClock } from '../src/serverClock'
 import { FORMATIONS } from '../src/engine/formations'
 import { ENGINE_FINGERPRINT } from '../src/engine/engineFingerprint.generated'
 import { ENGINE_VERSION, PREVIOUS_ENGINE_VERSION } from '../src/engine/engineVersion'
@@ -887,6 +888,28 @@ describe('daily leaderboard submission', () => {
     expect(invoke).toHaveBeenCalledOnce()
     expect(pendingDailySubmissions('user-1')).toEqual([])
     expect(nextPendingDailyRecoveryDelay('user-1')).toBeNull()
+  })
+
+  it.each([-35, 35])('settles a refused run by the day of the server with a clock %i min wrong', async (minutes) => {
+    vi.useFakeTimers()
+    const error = minutes * 60_000
+    const input = submission()
+    const invoke = vi.fn(async () => ({ data: { ok: false, error: 'invalid-challenge' }, error: null }))
+    mockedGetSupabase.mockResolvedValue(authenticatedClient(invoke) as never)
+    const closes = challengeDayFromNumber(input.dailyNumber) * 86_400_000 + 3 * 3_600_000 + 3 * 86_400_000
+    const refusedAt = async (serverMs: number) => {
+      localStorage.clear()
+      vi.setSystemTime(serverMs + error)
+      noteCoarseServerTime(serverMs, serverMs + error, serverMs + error)
+      await submitDailyChallengeScoreWithRetry(input, [])
+      return pendingDailySubmissions('user-1').length
+    }
+    try {
+      expect(await refusedAt(closes - 10 * 60_000)).toBe(1)
+      expect(await refusedAt(closes + 10 * 60_000)).toBe(0)
+    } finally {
+      resetServerClock()
+    }
   })
 
   it('keeps a run of a closed day when the server did not refuse it', async () => {

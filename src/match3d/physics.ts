@@ -102,6 +102,31 @@ export function launchBallToTarget(
 }
 
 /**
+ * Brings a dead ball to (x, z) in `timeLeft` seconds, starting from the pace it has and arriving
+ * at rest, while it falls to the grass.
+ */
+export function returnDeadBall(ball: BallPhysicsState, x: number, z: number, timeLeft: number, dt = FIXED_DT): void {
+  const s = timeLeft > dt ? dt / timeLeft : 1
+  const pull = s * s * (3 - 2 * s)
+  const carry = Math.max(timeLeft, 0) * s * (1 - s) * (1 - s)
+  const pullSpeed = timeLeft > dt ? (6 * s * (1 - s)) / timeLeft : 0
+  const carrySpeed = (1 - s) * (1 - 3 * s)
+  const dx = x - ball.x
+  const dz = z - ball.z
+  ball.x += dx * pull + ball.vx * carry
+  ball.z += dz * pull + ball.vz * carry
+  ball.vx = dx * pullSpeed + ball.vx * carrySpeed
+  ball.vz = dz * pullSpeed + ball.vz * carrySpeed
+  ball.vy -= GRAVITY * dt
+  ball.y += ball.vy * dt
+  if (ball.y <= BALL_RADIUS) {
+    ball.y = BALL_RADIUS
+    ball.vy = 0
+  }
+  containBall(ball, true)
+}
+
+/**
  * Advances 3D ball physics by one fixed timestep `dt` (1/60s).
  * When `allowGoal` is false (any non-goal play), the ball is physically prevented
  * from entering the goal mouth so the 3D view never shows a phantom goal.
@@ -156,7 +181,11 @@ export function stepBallPhysics(ball: BallPhysicsState, dt = FIXED_DT, allowGoal
     }
   }
 
-  // Goal net & crossbar/post containment
+  containBall(ball, allowGoal)
+}
+
+/** Goal net, crossbar and post containment, and the perimeter of the pitch. */
+function containBall(ball: BallPhysicsState, allowGoal: boolean): void {
   const halfL = PITCH_LENGTH_M / 2
   const halfW = PITCH_WIDTH_M / 2
   const inGoalMouth = Math.abs(ball.z) <= 3.66 && ball.y <= 2.62

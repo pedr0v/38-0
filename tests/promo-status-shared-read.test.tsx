@@ -17,6 +17,8 @@ const state = vi.hoisted(() => ({
   brazil: true,
   card: true,
   woovi: true,
+  // The website outside Brazil: the offers sell in US dollars, by card on Stripe.
+  usd: false,
   auth: {} as Record<string, unknown>,
   reads: 0,
   open: 0,
@@ -68,7 +70,7 @@ vi.mock('../src/billing', async (importOriginal) => ({
   isBrazilBillingHost: () => state.brazil,
   wooviPixAvailable: () => state.woovi,
   asaasCardOffersAvailable: () => state.card,
-  stripeCardOffersAvailable: () => false,
+  stripeCardOffersAvailable: () => state.usd,
   billingConfigured: () => true,
 }))
 vi.mock('../src/components/announceLogic', async (importOriginal) => ({
@@ -116,7 +118,7 @@ beforeEach(() => {
   vi.useFakeTimers()
   setLang('pt')
   localStorage.clear()
-  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, reads: 0, open: 0, mostOpen: 0, client: null, failure: null, auth: account('user-a'), answer: () => rows(true) })
+  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, usd: false, reads: 0, open: 0, mostOpen: 0, client: null, failure: null, auth: account('user-a'), answer: () => rows(true) })
 })
 afterEach(() => {
   cleanup()
@@ -304,6 +306,91 @@ it.each([
   expect(screen.queryByRole('button', { name: /BLACK FRIDAY 38-0/ })).toBeNull()
   expect(document.querySelector('.lifetime-notice')).toBeNull()
   expect(document.querySelector('.benefits-page .lifetime-band')).toBeNull()
+})
+
+const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString()
+const plans = () => document.querySelector('.benefits-page')?.textContent
+
+/** The rows as the website outside Brazil gets them, with the USD answer for the account. */
+const usdRows = (memberYear: boolean) => rows(null).map((row) => row.tier === 'member'
+  ? { ...row, amount_usd: 29, renewal_usd: 45, eligible_usd: memberYear }
+  : { ...row, amount_usd: 89, renewal_usd: 180, eligible_usd: true })
+
+const pixMonth = () => account('user-a', { paid: true, paidUntil: inDays(20), renewsAt: inDays(20), provider: 'woovi', subscriptionActive: true })
+const stripeMonth = () => account('user-a', { paid: true, renewsAt: inDays(20), provider: 'stripe' })
+const pixYear = () => account('user-a', { paid: true, paidUntil: inDays(365), renewsAt: inDays(365), provider: 'woovi' })
+// Stripe leaves the member clock open: only the next charge tells the year from the month.
+const stripeYear = () => account('user-a', { paid: true, renewsAt: inDays(365), provider: 'stripe' })
+
+it.each([
+  ['a free account, in reais', false, () => account('user-a'), pixYear],
+  ['a monthly member, in reais', false, pixMonth, pixYear],
+  ['a free account, in dollars', true, () => account('user-a'), stripeYear],
+  ['a monthly member, in dollars', true, stripeMonth, stripeYear],
+])('drops the member year just bought while the reads after the purchase fail: %s', async (_case, usd, before, after) => {
+  Object.assign(state, { usd, brazil: !usd, card: !usd, woovi: !usd, auth: before(), answer: () => usd ? usdRows(true) : rows(true) })
+  const price = usd ? 'US$29' : 'R$59'
+  // A Stripe year leaves nothing to buy, and then the bar announces the campaign as it does to everyone.
+  const dropped = () => {
+    expect(plans()).not.toContain(price)
+    if (!usd) expect(bar()).not.toContain(price)
+  }
+  const view = render(page())
+  await advance(0)
+  expect(plans()).toContain(price)
+  expect(bar()).toContain(price)
+
+  state.failure = serverError
+  state.auth = after()
+  view.rerender(page())
+  dropped()
+  await advance(0)
+  expect(state.reads).toBe(2)
+  await advance(3 * MINUTE)
+  expect(state.reads).toBe(5)
+  dropped()
+})
+
+it('drops the member year just bought when a read sent before the purchase answers after it', async () => {
+  let answerBefore: (data: unknown[]) => void = () => {}
+  state.answer = () => new Promise((resolve) => { answerBefore = resolve })
+  const view = render(page())
+  await advance(0)
+  state.auth = pixYear()
+  view.rerender(page())
+  state.answer = never
+  await act(async () => { answerBefore(rows(true)) })
+  await advance(0)
+  expect(state.reads).toBe(2)
+  // The read of the purchase never answers either: it is cut, and still nothing comes back.
+  await advance(READ_LIMIT)
+  expect(state.open).toBe(0)
+  expect(bar()).toContain('Patrono anual R$179')
+  expect(bar()).not.toContain('Membro anual')
+  expect(plans()).not.toContain('R$59')
+})
+
+it('keeps a refused offer off the page when the account changes and the reads fail', async () => {
+  // Bought once before: the account's own facts would offer it again to a member with days left.
+  state.answer = () => rows(false)
+  state.auth = pixMonth()
+  const view = render(page())
+  await advance(0)
+  expect(bar()).not.toContain('Membro anual')
+
+  state.failure = serverError
+  state.auth = { ...pixMonth(), subscriptionActive: false, subscriptionCanceled: true }
+  view.rerender(page())
+  await advance(3 * MINUTE)
+  expect(state.reads).toBe(5)
+  expect(bar()).toContain('Patrono anual R$179')
+  expect(bar()).not.toContain('Membro anual')
+  expect(plans()).not.toContain('R$59')
+
+  Object.assign(state, { failure: null, answer: () => rows(true) })
+  await advance(MINUTE)
+  expect(bar()).toContain('Membro anual R$59')
+  expect(plans()).toContain('R$59')
 })
 
 it.each([

@@ -676,6 +676,14 @@ describe('Black Friday in US dollars, on the website outside Brazil', () => {
       expect(eligible({ ...STRIPE_MONTHLY, subscriptionCanceled: true })).toEqual(['member-annual', 'patron-annual'])
     })
 
+    it('offers nothing to a Stripe member whose next charge is a year away, as the server refuses', () => {
+      expect(eligible({ ...STRIPE_MONTHLY, renewsAt: inDays(30) })).toEqual(['member-annual', 'patron-annual', 'patron-upgrade'])
+      expect(eligible({ ...STRIPE_MONTHLY, renewsAt: inDays(46) })).toEqual([])
+      expect(eligible({ ...FREE, renewsAt: inDays(300) })).toEqual(['member-annual', 'patron-annual'])
+      const lifetime = '2999-12-31T00:00:00Z'
+      expect(eligible({ ...FREE, paid: true, lifetimeMember: true, paidUntil: lifetime, renewsAt: lifetime })).toEqual(['patron-annual'])
+    })
+
     it('offers a Stripe Patron only the Patron year, and not while a year is still ahead', () => {
       const patron = { ...STRIPE_MONTHLY, patron: true }
       expect(eligible({ ...patron, patronUntil: inDays(20) })).toEqual(['patron-annual'])

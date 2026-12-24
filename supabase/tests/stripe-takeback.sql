@@ -79,8 +79,8 @@ where id in ('00000000-0000-4000-8000-000000027201', '00000000-0000-4000-8000-00
   '00000000-0000-4000-8000-000000027205');
 
 -- 1. A Pix payment after the webhook read the profile: the upgrade of a timed member (it adds no
---    day, so the clock keeps the provisional value), for a monthly and a yearly purchase, and a
---    month given to an account that had nothing else (a month it pays itself: stripe-saved-pix-period.sql).
+--    day, so the clock keeps the provisional value), for a monthly and a yearly purchase. A month paid
+--    on the open clock, a gift included, is in stripe-saved-pix-period.sql.
 do $$
 declare
   c record;
@@ -88,8 +88,7 @@ declare
 begin
   for c in
     select * from (values
-      ('00000000-0000-4000-8000-000000027201'::uuid, 'an upgrade', '{"_membership_patron_until_sync":"true"}'::jsonb),
-      ('00000000-0000-4000-8000-000000027202'::uuid, 'a gift', '{}'::jsonb)
+      ('00000000-0000-4000-8000-000000027201'::uuid, 'an upgrade', '{"_membership_patron_until_sync":"true"}'::jsonb)
     ) as payment(user_id, name, patch)
     cross join (values ('monthly', interval '34 days'), ('yearly', interval '368 days')) as purchase(cycle, provisional)
   loop
@@ -109,6 +108,28 @@ begin
     exception when sqlstate 'P0999' then null;
     end;
   end loop;
+end $$;
+
+-- A Patrono month given to an account that had nothing else: the takeback applies and closes the open
+-- clock where the Patrono clock ends (0276), so the access is neither cut nor left without an end.
+do $$
+declare
+  u uuid := '00000000-0000-4000-8000-000000027202';
+  v_before public.profiles;
+  p public.profiles;
+begin
+  perform pg_temp.unread_checkout(u, now() + interval '34 days');
+  perform pg_temp.assert_true(pg_temp.pix(u), 'a gift by Pix is granted');
+  v_before := pg_temp.profile(u);
+  perform pg_temp.assert_true(pg_temp.take_back(u), 'the takeback applies after a gift');
+  p := pg_temp.profile(u);
+  perform pg_temp.assert_true(p.paid is true and p.paid_until = v_before.patron_until and p.renews_at = v_before.renews_at,
+    'and the access ends with the Patrono clock');
+  perform pg_temp.assert_true(p.patron_until = v_before.patron_until and public.membership_tier(p) = 'patron',
+    'which stays as the gift left it');
+  v_before := p;
+  perform pg_temp.assert_true(pg_temp.take_back(u) is false and pg_temp.profile(u) is not distinct from v_before,
+    'a repeated takeback after a gift changes nothing');
 end $$;
 
 -- 2. No payment in between: the access ends as before, and a repeat changes nothing.

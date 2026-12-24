@@ -31,8 +31,10 @@ const store = (value: unknown) => localStorage.setItem(STORAGE_KEY, JSON.stringi
 const storedUser = () => (JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as { user: { id: string } } | null)?.user.id ?? null
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
-let refresh: () => Response
+let refresh: () => Response | Promise<Response>
 let logout: () => Response | Promise<Response>
+/** The session a code signs in with. */
+let verified: () => ReturnType<typeof session>
 let calls: string[]
 /** The access token each logout was asked with. */
 let loggedOut: string[]
@@ -51,6 +53,7 @@ beforeEach(() => {
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   refresh = () => json({}, 500)
   logout = () => new Response(null, { status: 204 })
+  verified = () => session('user-b')
   calls = []
   loggedOut = []
   open = new Set()
@@ -75,7 +78,7 @@ function device(storage?: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>) {
           return answer
         }
         if (pathname === '/auth/v1/verify') {
-          const next = session('user-b')
+          const next = verified()
           open.add(next.access_token)
           return json(next)
         }
@@ -178,6 +181,36 @@ const reload = async (shown: string) => {
   await openApp(shown)
 }
 
+/**
+ * Clicks `leave` while the client renews the session of user-a. The renewal is answered first, and
+ * the logout `turns` microtasks later, so over a few turns the renewed session is saved before,
+ * during and after the removal of the stored one.
+ */
+async function leaveDuringRenewal(leave: HTMLElement, turns: number, answer: () => Response | Promise<Response>) {
+  let renew: () => void = () => {}
+  let answerLogout: () => void = () => {}
+  const renewed = new Promise<void>((resolve) => { renew = resolve })
+  const held = new Promise<void>((resolve) => { answerLogout = resolve })
+  refresh = () => renewed.then(() => json(session('user-a', HOUR, 'renewed')))
+  logout = () => held.then(answer)
+  const supabase = await mocks.getSupabase() as SupabaseClient
+  loggedOut = []
+  fireEvent.click(leave)
+  await waitFor(() => expect(loggedOut).toEqual(['access-user-a-here']))
+  calls = []
+  const renewal = supabase.auth.refreshSession()
+  await waitFor(() => expect(calls).toEqual(['/auth/v1/token']))
+  await act(async () => {
+    renew()
+    for (let turn = 0; turn < turns; turn++) await Promise.resolve()
+    answerLogout()
+    await renewal
+  })
+}
+
+/** Enough microtasks for the renewed session to be saved before the logout is answered. */
+const TURNS = Array.from({ length: 9 }, (_, turns) => turns)
+
 describe('auth.signOut with the real client', () => {
   const failures: [string, () => Response][] = [
     ['the server fails', () => json({ message: 'down' }, 500)],
@@ -216,6 +249,78 @@ describe('auth.signOut with the real client', () => {
     expect(screen.getByTestId('user').textContent).toBe('none')
     expect(storedUser()).toBeNull()
     await reload('none')
+  })
+
+  it.each(failures)('a renewal saved while the logout fails because %s does not bring the account back', async (_, fail) => {
+    let savedAgain = 0
+    for (const turns of TURNS) {
+      mocks.getSupabase.mockResolvedValue(device())
+      store(session('user-a'))
+      await openApp('user-a')
+      await leaveDuringRenewal(screen.getByRole('button', { name: 'sign out' }), turns, fail)
+      await waitFor(() => expect(screen.getByTestId('done').textContent).toBe('true'))
+      if (loggedOut.includes('access-user-a-renewed')) savedAgain++
+      expect({ turns, stored: storedUser() }).toEqual({ turns, stored: null })
+      expect(screen.getByTestId('user').textContent).toBe('none')
+      await reload('none')
+      cleanup()
+    }
+    // Some of the turns hit the moment this is about: saved again after the removal.
+    expect(savedAgain).toBeGreaterThan(0)
+  })
+
+  it('keeps another account stored during the second logout a renewal causes', async () => {
+    let savedAgain = 0
+    for (const turns of TURNS) {
+      mocks.getSupabase.mockResolvedValue(device())
+      store(session('user-a'))
+      await openApp('user-a')
+      let arrived = false
+      await leaveDuringRenewal(screen.getByRole('button', { name: 'sign out' }), turns, () => {
+        arrived = loggedOut.length === 2
+        if (arrived) store(session('user-b'))
+        return json({ message: 'down' }, 500)
+      })
+      await waitFor(() => expect(screen.getByTestId('done').textContent).toBe('true'))
+      if (arrived) savedAgain++
+      expect({ turns, stored: storedUser() }).toEqual({ turns, stored: arrived ? 'user-b' : null })
+      cleanup()
+      localStorage.clear()
+    }
+    expect(savedAgain).toBeGreaterThan(0)
+  })
+
+  it('keeps the same account when another tab signs out and in again during the second logout a renewal causes', async () => {
+    let cameBack = 0
+    verified = () => session('user-a', HOUR, 'back')
+    for (const turns of TURNS) {
+      const other = device()
+      mocks.getSupabase.mockResolvedValue(device())
+      store(session('user-a'))
+      await openApp('user-a')
+      const shows = (user: string) => waitFor(() => expect(screen.getByTestId('user').textContent).toBe(user))
+      let back = false
+      await leaveDuringRenewal(screen.getByRole('button', { name: 'sign out' }), turns, async () => {
+        // The third logout is the one of the other tab.
+        if (loggedOut.length === 3) return new Response(null, { status: 204 })
+        if (loggedOut.length === 2) {
+          await other.auth.signOut({ scope: 'local' })
+          await shows('none')
+          await other.auth.verifyOtp({ email: 'user-a@test.invalid', token: '123456', type: 'email' })
+          await shows('user-a')
+          back = true
+        }
+        return json({ message: 'down' }, 500)
+      })
+      await waitFor(() => expect(screen.getByTestId('done').textContent).toBe('true'))
+      if (back) cameBack++
+      expect({ turns, stored: storedUser() }).toEqual({ turns, stored: back ? 'user-a' : null })
+      expect(screen.getByTestId('user').textContent).toBe(back ? 'user-a' : 'none')
+      if (back) await reload('user-a')
+      cleanup()
+      localStorage.clear()
+    }
+    expect(cameBack).toBeGreaterThan(0)
   })
 
   it('keeps the session another tab opened for another account, and shows it', async () => {
@@ -369,6 +474,22 @@ describe('another tab of the same browser', () => {
     await waitFor(() => expect(shownIn(other)).toBe('none'))
     expect(shownIn(leaving)).toBe('none')
     expect(calls.filter((path) => path === '/auth/v1/logout')).toHaveLength(1)
+  })
+
+  it.each(failures)('signs out with the tab that signed out when %s and a renewal is saved meanwhile', async (_, fail) => {
+    let savedAgain = 0
+    for (const turns of TURNS) {
+      store(session('user-a'))
+      const other = await openTab(<SignOutProbe />, 'user-a')
+      const leaving = await openTab(<SignOutProbe />, 'user-a')
+      await leaveDuringRenewal(leaving.getByRole('button', { name: 'sign out' }), turns, fail)
+      await waitFor(() => expect(leaving.getByTestId('done').textContent).toBe('true'))
+      await waitFor(() => expect({ turns, other: shownIn(other) }).toEqual({ turns, other: 'none' }))
+      expect(shownIn(leaving)).toBe('none')
+      if (loggedOut.includes('access-user-a-renewed')) savedAgain++
+      cleanup()
+    }
+    expect(savedAgain).toBeGreaterThan(0)
   })
 
   it.each(failures)('signs out with the tab that deleted the account when %s on the logout', async (_, fail) => {

@@ -696,8 +696,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearPendingReferral()
       setNativeStoreUserId(null)
       // With nothing stored the client asks the server nothing: it only tells its realtime
-      // connection and the other tabs.
-      if (supabase) await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
+      // connection and the other tabs. A renewal of `account` on its way during the removal above
+      // stores it again: then the client asks for one more logout, and keeps the session if it fails.
+      const kept = supabase && await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
+      if (kept && isLeaving()) dropStoredSession(account)
     }
     if (isSessionCurrent()) adoptSession(survivor)
     return !survivor

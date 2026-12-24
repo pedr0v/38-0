@@ -148,10 +148,10 @@ function reset() {
   scene.track.mockClear()
 }
 
-async function playSolo(match: Match, from: number, seed: number, speed: Speed, until = finished) {
+async function playSolo(match: Match, from: number, seed: number, speed: Speed, until = finished, formationId = '4-3-3') {
   reset()
   scene.match = { et: false, shootout: undefined, ...match }
-  await playSeason(false, from, seed, speed, until)
+  await playSeason(false, from, seed, speed, until, formationId)
 }
 
 // The manager's match: a player goes off injured, and the change he forces draws the rest again.
@@ -171,7 +171,7 @@ async function playManager(match: Match, injuryMinute: number, from: number, see
   })
 }
 
-async function playSeason(managed: boolean, from: number, seed: number, speed: Speed, until: () => boolean) {
+async function playSeason(managed: boolean, from: number, seed: number, speed: Speed, until: () => boolean, formationId = '4-3-3') {
   vi.useFakeTimers({ toFake: [...FAKED] })
   const pool = POOLS.english()
   const roster: RosterPlayer[] = pool.slice(0, 2).flatMap((squad) => squad.players.slice(0, 13).map((player) => ({
@@ -179,7 +179,7 @@ async function playSeason(managed: boolean, from: number, seed: number, speed: S
     club: squad.club, year: squad.year, squadId: squad.id,
     yellowCards: 0, suspendedGames: 0, injuredGames: 0, fatigue: 0,
   })))
-  const formation = FORMATIONS.find(({ id }) => id === '4-3-3')!
+  const formation = FORMATIONS.find(({ id }) => id === formationId)!
   const lineup = autoPickLineup(roster, formation)
   const xi = lineupToXI(roster, lineup, formation)
   const config: GameConfig = { league: 'english', mode: 'roundRobin', formationId: formation.id, style: 'balanced', teamName: 'Test FC', encyclopedia: false, manager: managed, stars: false, seed }
@@ -353,3 +353,14 @@ describe.each(['normal', 'fast'] as const)('at %s speed', (speed) => {
     }, 30_000)
   })
 })
+
+it.each([
+  { seed: 147, from: 14, minute: 32 },
+  { seed: 202, from: 12, minute: 35 },
+])('the second penalty of a match is taken in 3D when its attack starts without the ball (seed $seed)', async ({ seed, from, minute }) => {
+  const incidents = [26, minute].flatMap((at) => [penalty('call', at, 'opp'), penalty('missed', at + 1, 'opp')])
+  const bothTaken = () => fellBack() || scene.log.filter((moment) => moment === 'miss').length === 2
+  await playSolo({ events: [], incidents }, from, seed, 'normal', bothTaken, '3-5-2')
+  expect(fellBack()).toBe(false)
+  expect(scene.log).toEqual(['penalty', 'miss', 'penalty', 'miss'])
+}, 30_000)

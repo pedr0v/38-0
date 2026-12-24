@@ -1261,6 +1261,10 @@ function isBallInOpponentBox(state: Sim3DState, attackSide: 'left' | 'right'): b
 // this scene never saw called ends here and goes straight to the spot.
 const UNCALLED_PENALTY_MAX_WAIT_S = 15
 
+// The other side can carry the ball away from the box for longer than those 30 s. From here on it is
+// closed down as it is for a goal, which leaves the attack time to win the ball and cross the pitch.
+const PENALTY_WIN_BACK_AFTER_S = 8
+
 // How long the save of a penalty stays on view when the half ends with it.
 export const PENALTY_SAVE_HOLD_S = 0.9
 
@@ -1270,6 +1274,13 @@ function pendingPenaltyFoulSide({ queuedPenalty, queuedGoal, penaltyStagedSide }
     return queuedPenalty.penalty.kind === 'call' || penaltyStagedSide !== queuedPenalty.side ? queuedPenalty.side : null
   }
   return queuedGoal?.event.penalty && penaltyStagedSide !== queuedGoal.side ? queuedGoal.side : null
+}
+
+// The side that has waited too long for the ball it needs to be fouled in the box.
+function penaltyWinBackSide({ queuedPenalty, penaltyWaitTimer, possession }: Sim3DState): 'left' | 'right' | null {
+  return queuedPenalty && queuedPenalty.side !== possession && penaltyWaitTimer >= PENALTY_WIN_BACK_AFTER_S
+    ? queuedPenalty.side
+    : null
 }
 
 function triggerPenaltyBoxFoul(
@@ -2162,7 +2173,7 @@ export function stepSim3D(
         } else {
           targetX = clamp(p.x + dir * 10, -45, 45)
           targetZ = clamp(p.z + evadeZ, -29, 29)
-          speedCap = state.queuedGoal?.ready || state.queuedFoul?.foul.ready ? 3 : 6.4
+          speedCap = state.queuedGoal?.ready || state.queuedFoul?.foul.ready || penaltyWinBackSide(state) ? 3 : 6.4
         }
       }
     } else if (i === state.targetPlayerIndex && state.ballState === 'in-flight') {
@@ -2177,7 +2188,7 @@ export function stepSim3D(
       speedCap = 8.0
     } else if (i === state.presserIndex) {
       // Active presser closes right onto the ball to attempt a real physical tackle
-      const anticipatingGoal = state.queuedGoal?.side === p.side
+      const anticipatingGoal = state.queuedGoal?.side === p.side || penaltyWinBackSide(state) === p.side
       const penCallAttackSide = pendingPenaltyFoulSide(state)
       const ballInPenBox = penCallAttackSide ? isBallInOpponentBox(state, penCallAttackSide) : false
       const closingForPenFoul = Boolean(penCallAttackSide && penCallAttackSide !== p.side && ballInPenBox)

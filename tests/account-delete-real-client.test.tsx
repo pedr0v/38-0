@@ -457,8 +457,11 @@ describe('another tab of the same browser', () => {
   /** One more tab, with its own client on the shared storage. Only the last one opened can act: getSupabase answers with its client. */
   const openTab = async (probe: ReactElement, shown: string) => {
     mocks.getSupabase.mockResolvedValue(device())
+    const listen = vi.spyOn(window, 'addEventListener').mockClear()
     const tab = within(render(<AuthProvider>{probe}</AuthProvider>, { container: document.body.appendChild(document.createElement('div')) }).container)
     await waitFor(() => expect(tab.getByTestId('user').textContent).toBe(shown))
+    // The account is on screen before the effects run, and a notice sent in between is lost.
+    await waitFor(() => expect(listen.mock.calls.map(([type]) => type)).toContain('storage'))
     return tab
   }
   const shownIn = (tab: Awaited<ReturnType<typeof openTab>>) => tab.getByTestId('user').textContent

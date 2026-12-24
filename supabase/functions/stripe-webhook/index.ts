@@ -428,8 +428,15 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
               await fillStripeCheckoutDates(db, { userId, eventCreated: event.created, renewsAt, patronUntil })
             } else {
               if (await grantedWithoutSubscription(db, userId, event.created)) {
-                // The subscription was already over: its own key takes back what the first delivery gave.
-                await applyBillingEvent(db, { ...grant, grantKey: `${event.id}:ended`, expiresAt: null, ga4: undefined })
+                // The subscription was already over: its own key takes back what the first delivery gave,
+                // unless another payment set a renewal date after the read above (0272).
+                await applyBillingEvent(db, {
+                  ...grant,
+                  grantKey: `${event.id}:ended`,
+                  expiresAt: null,
+                  providerPatch: { ...grant.providerPatch, _stripe_unless_renewing: true },
+                  ga4: undefined,
+                })
               }
               // After the grant, which reports the tier the account had. Outside the condition, so a
               // resend still clears the date when this write failed.

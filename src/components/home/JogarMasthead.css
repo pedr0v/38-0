@@ -48,6 +48,12 @@
 
 .jogar-edition > span { white-space: nowrap; }
 
+/* The longest line in English needs a 352px screen at the tracking above; in Portuguese every day
+   fits. The language decides, not the day, so the line looks the same all week. */
+@media (max-width: 351px) {
+  .jogar-edition:is(:lang(en), :lang(es)) { letter-spacing: 0.02em; }
+}
+
 /* The masthead stands at the sides of the page of a tab (AppKit.css: `.app.app-shell-on:has(.app-page)`)
    before that page lands, so it does not step sideways when the chunk of the Home arrives. */
 .app.app-shell-on:has(> .jogar-masthead),

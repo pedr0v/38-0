@@ -1041,6 +1041,10 @@
       }
 
       .jogar-edition > span { white-space: nowrap; }
+
+      @media (max-width: 351px) {
+        .jogar-edition:is(:lang(en), :lang(es)) { letter-spacing: 0.02em; }
+      }
       /* phone-first-paint:end */
     </style>
     <link rel="icon" href="/favicon.ico" sizes="any" />

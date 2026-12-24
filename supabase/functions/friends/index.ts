@@ -48,7 +48,9 @@ type FriendsDatabase = {
       user_presence: { Row: Row; Insert: Row; Update: Row; Relationships: [] }
     }
     Views: Record<string, never>
-    Functions: Record<string, never>
+    Functions: {
+      friend_dm_summaries: { Args: { p_user_id: string }; Returns: Row[] }
+    }
     Enums: Record<string, never>
     CompositeTypes: Record<string, never>
   }
@@ -223,42 +225,25 @@ async function profilesById(
   return profiles
 }
 
-async function friendDmSummary(
-  admin: AdminClient,
-  actorId: string,
-  friendId: string,
-  lastReadMessageId: unknown,
-) {
-  const [userAId, userBId] = orderPair(actorId, friendId)
-  const lastRead = cleanDmMessageId(lastReadMessageId) ?? 0
-  const [lastResult, unreadResult] = await Promise.all([
-    admin
-      .from('direct_messages')
-      .select('id,created_at')
-      .eq('user_a_id', userAId)
-      .eq('user_b_id', userBId)
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: false })
-      .limit(1)
-      .maybeSingle(),
-    admin
-      .from('direct_messages')
-      .select('id', { count: 'exact', head: true })
-      .eq('user_a_id', userAId)
-      .eq('user_b_id', userBId)
-      .eq('sender_id', friendId)
-      .gt('id', lastRead),
-  ])
-  if (lastResult.error) throw new Error(lastResult.error.message)
-  if (unreadResult.error) throw new Error(unreadResult.error.message)
+interface DmSummary {
+  unread: number
+  lastMessageId: string | null
+  lastMessageAt: string | null
+}
 
-  const lastMessage = record(lastResult.data)
-  const lastMessageId = cleanDmMessageId(lastMessage.id)
-  return {
-    unread: unreadResult.count ?? 0,
-    lastMessageId: lastMessageId === null ? null : String(lastMessageId),
-    lastMessageAt: text(lastMessage.created_at),
-  }
+async function dmSummariesByFriend(admin: AdminClient, actorId: string): Promise<Map<string, DmSummary>> {
+  const { data, error } = await admin.rpc('friend_dm_summaries', { p_user_id: actorId })
+  if (error) throw new Error(error.message)
+  return new Map(rows(data).flatMap((row) => {
+    const friendId = text(row.friend_id)
+    if (!friendId) return []
+    const lastMessageId = cleanDmMessageId(row.last_message_id)
+    return [[friendId, {
+      unread: Number(row.unread),
+      lastMessageId: lastMessageId === null ? null : String(lastMessageId),
+      lastMessageAt: text(row.last_message_at),
+    }] as [string, DmSummary]]
+  }))
 }
 
 async function overview(admin: AdminClient, actor: Actor) {
@@ -295,35 +280,26 @@ async function overview(admin: AdminClient, actor: Actor) {
     const id = otherFriendId(friendship, actor.id)
     return id && profiles.has(id) ? [id] : []
   })
-  let readsByFriend = new Map<string, unknown>()
+  let summaries = new Map<string, DmSummary>()
   let presenceByFriend = new Map<string, Row>()
   if (acceptedIds.length > 0) {
-    const [readsResult, presenceResult] = await Promise.all([
-      admin
-        .from('dm_reads')
-        .select('other_user_id,last_read_message_id')
-        .eq('user_id', actor.id)
-        .in('other_user_id', acceptedIds),
+    const [dmSummaries, presenceResult] = await Promise.all([
+      dmSummariesByFriend(admin, actor.id),
       admin
         .from('user_presence')
         .select('user_id,state,last_seen_at')
         .in('user_id', acceptedIds),
     ])
-    if (readsResult.error) throw new Error(readsResult.error.message)
     if (presenceResult.error) throw new Error(presenceResult.error.message)
-    readsByFriend = new Map(rows(readsResult.data).flatMap((read) => {
-      const friendId = text(read.other_user_id)
-      return friendId ? [[friendId, read.last_read_message_id] as [string, unknown]] : []
-    }))
+    summaries = dmSummaries
     presenceByFriend = new Map(rows(presenceResult.data).flatMap((presence) => {
       const friendId = text(presence.user_id)
       return friendId ? [[friendId, presence] as [string, Row]] : []
     }))
   }
 
-  const friends = await Promise.all(acceptedIds.map(async (friendId) => {
+  const friends = acceptedIds.map((friendId) => {
     const profile = profiles.get(friendId)!
-    const summary = await friendDmSummary(admin, actor.id, friendId, readsByFriend.get(friendId))
     const presence = presenceSnapshot(presenceByFriend.get(friendId), now)
     return {
       userKey: profile.userKey,
@@ -331,9 +307,9 @@ async function overview(admin: AdminClient, actor: Actor) {
       isMember: profile.isMember,
       presence: presence.presence,
       lastSeenAt: presence.lastSeenAt,
-      ...summary,
+      ...(summaries.get(friendId) ?? { unread: 0, lastMessageId: null, lastMessageAt: null }),
     }
-  }))
+  })
 
   const pending = (requestedByActor: boolean) => friendships.flatMap((friendship) => {
     if (friendship.status !== 'pending' || (friendship.requested_by === actor.id) !== requestedByActor) return []

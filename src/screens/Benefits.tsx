@@ -6,7 +6,6 @@ import { useAuth } from '../authContext'
 import {
   asaasCardOffersAvailable,
   billingConfigured,
-  fetchMembershipPromoStatus,
   isBrazilBillingHost,
   patronCardAvailable,
   patronPriceLabel,
@@ -39,6 +38,7 @@ import {
   blackFridaySubscriber,
   type BlackFridayOfferKey,
 } from '../blackFriday'
+import { promoAccountKey, usePromoStatus } from '../promoStatus'
 import { isPatronCallSurface, patronOfferGate, renewsOnWebsite } from '../patronOffer'
 import { MemberPlanPicker } from '../components/MemberPlanPicker'
 import { memberComparison, memberHighlights, membershipCostCopy, patronPerks } from '../membershipPerks'
@@ -53,7 +53,6 @@ import {
   patronPlanFor,
   pricePeriodLabel,
   type MembershipPayMethod,
-  type MembershipPromoStatus,
 } from '../membershipTiers'
 import type { MemberCallPromise } from '../memberCallPrice'
 import { useMemberPlanChoice } from '../memberPlanChoice'
@@ -186,8 +185,6 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
   const hasRecurringPix = !native && pixRecurringAvailable()
   const hasPix = !native && pixAvailable()
   const hasLegacyPix = hasPix && !hasWooviPix
-  const [promos, setPromos] = useState<readonly MembershipPromoStatus[]>([])
-  const [promosLoaded, setPromosLoaded] = useState(false)
   const [memberCount, setMemberCount] = useState<number | null>(() => cachedPublicMemberCount())
   const [patronMethodPick, setPatronMethodPick] = useState<MembershipPayMethod | null>(null)
   const [patronCycle, setPatronCycle] = useState<BillingCycle>('monthly')
@@ -219,6 +216,7 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
   const campaignCountdown = campaignPlans ? blackFridayCountdown(memberYearOffer?.endsAt ?? null, blackFriday.now) : null
   // Gifts and the lifetime promo settle over the Brazilian PIX rails only.
   const tiersOn = hasWooviPix && !!onCheckoutPlan
+  const { rows: promos, loaded: promosLoaded } = usePromoStatus(tiersOn, promoAccountKey(auth))
   // Where the Patrono tier sells and what holds it back for this account (a website renewal inside
   // the apps, a store renewal on the website): `patronOfferGate`, the same rule that decides the
   // calls leading to the Patrono section. The section also needs a host that opens the checkout.
@@ -299,21 +297,6 @@ export function Benefits({ onBack, onSubscribe, onCheckoutPlan, onSubscriptionPa
   const patronCardSeen = useSeenOnce<HTMLElement>(() => {
     trackEvent('patron_card_viewed', { surface: 'benefits', offer_version: OFFER_VERSION, member: auth.paid, patron: auth.patron })
   })
-
-  useEffect(() => {
-    if (!tiersOn) return
-    let cancelled = false
-    const refresh = () => {
-      void fetchMembershipPromoStatus().then((rows) => {
-        if (cancelled) return
-        setPromos(rows)
-        setPromosLoaded(true)
-      }).catch(error => console.warn('[lifetime-promo] status failed', error))
-    }
-    refresh()
-    const timer = setInterval(refresh, 60_000)
-    return () => { cancelled = true; clearInterval(timer) }
-  }, [tiersOn])
 
   useEffect(() => {
     let cancelled = false

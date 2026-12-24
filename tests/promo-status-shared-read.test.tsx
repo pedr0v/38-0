@@ -1,0 +1,218 @@
+// @vitest-environment jsdom
+//
+// The promo status is one read for the whole page (src/promoStatus.ts): the top bar, the lifetime
+// notice and the plans page each used to poll it on their own, also with the tab hidden. Real
+// readers and real client parsing; only the session, the rails and Supabase are in memory.
+import './dom-setup'
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { setLang } from '../src/i18n'
+
+const DAY = 86_400_000
+const MINUTE = 60_000
+
+const state = vi.hoisted(() => ({
+  native: false,
+  brazil: true,
+  card: true,
+  woovi: true,
+  auth: {} as Record<string, unknown>,
+  reads: 0,
+  // What the server answers to the session of each read.
+  answer: (() => []) as () => unknown[] | Promise<unknown[]>,
+}))
+
+vi.mock('../src/authContext', () => ({ useAuth: () => state.auth }))
+vi.mock('../src/lib/supabase', () => ({
+  cloudEnabled: true,
+  getSupabase: async () => ({
+    rpc: async (name: string) => {
+      if (name !== 'membership_promo_status') return { data: null, error: null }
+      state.reads += 1
+      return { data: await state.answer(), error: null }
+    },
+  }),
+}))
+vi.mock('../src/native', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/native')>(),
+  isNativeApp: () => state.native,
+  isNativeExperience: () => state.native,
+  nativeStoreProvider: () => null,
+}))
+vi.mock('../src/billing', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/billing')>(),
+  isBrazilBillingHost: () => state.brazil,
+  wooviPixAvailable: () => state.woovi,
+  asaasCardOffersAvailable: () => state.card,
+  stripeCardOffersAvailable: () => false,
+  billingConfigured: () => true,
+}))
+vi.mock('../src/components/announceLogic', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/components/announceLogic')>(),
+  showAnnouncementForHost: () => true,
+}))
+vi.mock('../src/publicMemberCount', () => ({ cachedPublicMemberCount: () => null, loadPublicMemberCount: async () => null }))
+
+const { AnnounceBar } = await import('../src/components/AnnounceBar')
+const { LifetimePromoNotice } = await import('../src/components/LifetimePromoNotice')
+const { Benefits } = await import('../src/screens/Benefits')
+
+function rows(memberYear: boolean | null) {
+  const window = { remaining: 7, starts_at: new Date(Date.now() - DAY).toISOString(), ends_at: new Date(Date.now() + 2 * DAY).toISOString(), active: true }
+  return [
+    { key: 'lifetime-member', tier: 'member', amount_brl: 90, ...window },
+    { key: 'black-2026-member-annual', tier: 'member', amount_brl: 59, eligible: memberYear, ...window },
+    { key: 'black-2026-patron-annual', tier: 'patron', amount_brl: 179, eligible: true, ...window },
+  ]
+}
+
+const account = (userId: string | null, facts: Record<string, unknown> = {}) => ({
+  ready: true, paidResolved: true, userId, isRegistered: !!userId, paid: false, paidUntil: null,
+  patron: false, lifetimeMember: false, lifetimePatron: false, provider: null, subscriptionActive: false, ...facts,
+})
+
+const page = () => (
+  <>
+    <AnnounceBar onBlackFriday={() => {}} />
+    <LifetimePromoNotice />
+    <Benefits onBack={() => {}} onSubscribe={() => {}} onCheckoutPlan={() => {}} />
+  </>
+)
+const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms) })
+const bar = () => screen.getByRole('button', { name: /BLACK FRIDAY 38-0/ }).textContent
+
+function setVisibility(value: 'visible' | 'hidden') {
+  Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => value })
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => value === 'hidden' })
+  document.dispatchEvent(new Event('visibilitychange'))
+}
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  setLang('pt')
+  localStorage.clear()
+  Object.assign(state, { native: false, brazil: true, card: true, woovi: true, reads: 0, auth: account('user-a'), answer: () => rows(true) })
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+  delete (document as { visibilityState?: unknown }).visibilityState
+  delete (document as { hidden?: unknown }).hidden
+})
+
+it('reads once a minute for the top bar, the lifetime notice and the plans page together', async () => {
+  render(page())
+  await advance(0)
+  expect(state.reads).toBe(1)
+  expect(bar()).toContain('Membro anual R$59')
+  expect(document.querySelector('.lifetime-notice')?.textContent).toContain('Membro R$ 90')
+  expect(document.querySelector('.benefits-page .lifetime-band')).toBeTruthy()
+  await advance(MINUTE - 1)
+  expect(state.reads).toBe(1)
+  await advance(1)
+  expect(state.reads).toBe(2)
+  await advance(3 * MINUTE)
+  expect(state.reads).toBe(5)
+})
+
+it('reads nothing while the tab is hidden, and once when it comes back', async () => {
+  render(page())
+  await advance(50_000)
+  expect(state.reads).toBe(1)
+  setVisibility('hidden')
+  await advance(30 * MINUTE + 9_500)
+  expect(state.reads).toBe(1)
+
+  setVisibility('visible')
+  window.dispatchEvent(new Event('focus'))
+  // The minute starts over at that read: the old one, due half a second after the return, adds none.
+  await advance(1_000 + MINUTE - 1)
+  expect(state.reads).toBe(2)
+  await advance(1)
+  expect(state.reads).toBe(3)
+})
+
+it('waits for the tab to show when the page opens, or the account changes, in the background', async () => {
+  setVisibility('hidden')
+  const view = render(page())
+  await advance(5 * MINUTE)
+  expect(state.reads).toBe(0)
+  state.auth = account('user-b')
+  view.rerender(page())
+  await advance(5 * MINUTE)
+  expect(state.reads).toBe(0)
+
+  setVisibility('visible')
+  await advance(1_000)
+  expect(state.reads).toBe(1)
+  expect(bar()).toContain('Membro anual R$59')
+})
+
+it.each([
+  ['sign-in', account(null), account('user-a')],
+  ['sign-out', account('user-a'), account(null)],
+  ['a purchase', account('user-a'), account('user-a', { paid: true, paidUntil: new Date(Date.now() + 370 * DAY).toISOString(), provider: 'woovi' })],
+])('reads again at once on %s, one read for the three readers', async (_change, before, after) => {
+  state.auth = before
+  const view = render(page())
+  await advance(5_000)
+  expect(state.reads).toBe(1)
+  state.auth = after
+  view.rerender(page())
+  await advance(0)
+  expect(state.reads).toBe(2)
+})
+
+it('reads again at once for the lifetime notice alone', async () => {
+  const view = render(<LifetimePromoNotice />)
+  await advance(5_000)
+  expect(state.reads).toBe(1)
+  state.auth = account('user-b')
+  view.rerender(<LifetimePromoNotice />)
+  await advance(0)
+  expect(state.reads).toBe(2)
+})
+
+it('never shows one account the answer of another, not even from a read in flight', async () => {
+  // The server refuses the member year to A. Until it answers for B, B's own account decides.
+  state.answer = () => rows(false)
+  const view = render(page())
+  await advance(0)
+  expect(bar()).not.toContain('Membro anual')
+  expect(bar()).toContain('Patrono anual R$179')
+
+  const pending: ((data: unknown[]) => void)[] = []
+  state.answer = () => new Promise((resolve) => { pending.push(resolve) })
+  await advance(MINUTE)
+  expect(pending).toHaveLength(1)
+  state.auth = account('user-b')
+  view.rerender(page())
+  await advance(0)
+  expect(bar()).toContain('Membro anual R$59')
+
+  // The read sent for A answers after B signed in: B reads again and never sees A's refusal.
+  await act(async () => { pending[0](rows(false)) })
+  await advance(0)
+  expect(bar()).toContain('Membro anual R$59')
+  expect(pending).toHaveLength(2)
+
+  // The answer for B itself counts.
+  await act(async () => { pending[1](rows(false)) })
+  await advance(0)
+  expect(bar()).not.toContain('Membro anual')
+})
+
+it.each([
+  ['in the native app', { native: true }, page()],
+  ['by the lifetime notice without the Pix rail', { woovi: false }, <LifetimePromoNotice />],
+  ['by the plans page without a tier checkout', { brazil: false, card: false }, <Benefits onBack={() => {}} onSubscribe={() => {}} />],
+  ['where no rail sells', { brazil: false, woovi: false, card: false }, page()],
+])('reads nothing %s', async (_where, rails, screens) => {
+  Object.assign(state, rails)
+  render(screens)
+  await advance(2 * MINUTE)
+  setVisibility('hidden')
+  setVisibility('visible')
+  await advance(2 * MINUTE)
+  expect(state.reads).toBe(0)
+})

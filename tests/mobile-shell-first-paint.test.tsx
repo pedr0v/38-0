@@ -271,6 +271,19 @@ describe('the critical CSS of index.html', () => {
     expect(narrow(rules)).toEqual(narrow(parseRules(mastheadCss)))
   })
 
+  it.each(LANGS)('tightens the edition line below 352px in English and Spanish only, as the app does (%s)', (lang) => {
+    const page = new DOMParser().parseFromString(indexHtml, 'text/html')
+    page.documentElement.className = 'app-shell'
+    page.documentElement.lang = lang
+    const line = page.querySelector('.jogar-edition')!
+    const tight = lang === 'pt' ? '0.1em' : '0.02em'
+    for (const [file, css] of [['JogarMasthead.css', mastheadCss], ['index.html', criticalCss]]) {
+      const tracking = (at: number) => createCssResolver([css], { width: at }).winners(line).get('letter-spacing')?.value
+      expect({ 320: tracking(320), 351: tracking(351), 352: tracking(352), 390: tracking(390) }, file)
+        .toEqual({ 320: tight, 351: tight, 352: '0.1em', 390: '0.1em' })
+    }
+  })
+
   // The cascade of the critical CSS alone, which is all the first paint has, over the static page.
   function firstPaint(classes: string, at: number) {
     const page = new DOMParser().parseFromString(indexHtml, 'text/html')

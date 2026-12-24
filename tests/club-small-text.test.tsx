@@ -33,11 +33,14 @@ const SEALS = [
   '.club-profile-membership .member-badge',
 ]
 
-/** Every font size in px of a stylesheet, the smallest bound of a clamp() included. */
+/** Every font size of a stylesheet, the smallest bound of a clamp() included. A size it cannot read in px fails. */
 const fontSizes = (css: string) => parseRules(css).filter((rule) => !rule.keyframes).flatMap((rule) =>
-  declarations(rule.body).filter(({ property }) => property === 'font' || property === 'font-size').flatMap(({ value }) => {
-    const size = /(?:^|[\s(])(\d*\.?\d+)px/.exec(value)
-    return size ? selectorsOf(rule.selector).map((selector) => ({ selector, px: Number(size[1]) })) : []
+  declarations(rule.body).filter(({ property }) => /^font(-size)?$/i.test(property)).flatMap(({ property, value }) => {
+    if (/^inherit$/i.test(value.trim())) return []
+    const size = /^font$/i.test(property) ? /^(?:(?:normal|bold|italic|[1-9]00)\s+)*(clamp\([^()]*\)|[^\s/]+)/i.exec(value.trim())?.[1] : value.trim()
+    const px = /^(\d*\.?\d+)px$/i.exec(size ?? '') ?? /^clamp\(\s*(\d*\.?\d+)px\s*,/i.exec(size ?? '')
+    if (!px) throw new Error(`${rule.selector}: write the font size in px, or as clamp() with a px minimum (${value})`)
+    return selectorsOf(rule.selector).map((selector) => ({ selector, px: Number(px[1]) }))
   }))
 
 afterEach(() => {

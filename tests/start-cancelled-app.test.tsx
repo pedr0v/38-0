@@ -58,7 +58,7 @@ vi.mock('../src/streakShield', async (importOriginal) => ({
 
 // The real starts, counted: `settled` grows when one has done all it does before the wait ends.
 const starts = vi.hoisted(() => ({ settled: 0 }))
-vi.mock('../src/gameFlow', async (importOriginal) => {
+const gameFlowStub = async (importOriginal: <T>() => Promise<T>) => {
   const original = await importOriginal<typeof import('../src/gameFlow')>()
   return {
     ...original,
@@ -73,7 +73,7 @@ vi.mock('../src/gameFlow', async (importOriginal) => {
       return started
     },
   }
-})
+}
 
 /** The configs the stubs of the two screens start. */
 const configs = vi.hoisted(() => ({ home: null as unknown, archive: null as unknown, rematch: null as unknown }))
@@ -215,8 +215,11 @@ async function attemptsUsed(owner = USER): Promise<number> {
   return dailyAttemptsToday(groupForDaily(today.league, today.mode), today.dayIndex, owner)
 }
 
-/** `lateAuth`: the account is known only after the first screen, as when a signed-in player loads the page. */
-async function loadApp({ lateAuth = false } = {}) {
+/**
+ * `lateAuth`: the account is known only after the first screen, as when a signed-in player loads the page.
+ * `'held'` leaves it unknown until `signIn`.
+ */
+async function loadApp({ lateAuth = false }: { lateAuth?: boolean | 'held' } = {}) {
   const [{ default: App }, { AuthCtx }, { setActiveStorageUser }] = await Promise.all([
     import('../src/App'),
     import('../src/authContext'),
@@ -225,7 +228,7 @@ async function loadApp({ lateAuth = false } = {}) {
   setActiveStorageUser(USER)
   const as = (value: AuthValue) => <AuthCtx.Provider value={value}><App /></AuthCtx.Provider>
   const app = render(as(lateAuth ? { ...auth, ready: false, userId: null, isRegistered: false } : auth))
-  if (lateAuth) app.rerender(as(auth))
+  if (lateAuth === true) app.rerender(as(auth))
   return {
     switchAccount: (userId: string) => {
       setActiveStorageUser(userId)
@@ -316,6 +319,7 @@ let gtag: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
   vi.doMock('../src/screens/Home', homeStub)
+  vi.doMock('../src/gameFlow', gameFlowStub)
   localStorage.clear()
   setLang('en')
   starts.settled = 0
@@ -1160,6 +1164,210 @@ it.each(signOuts)('shows the Home, never an empty page, when $step goes to the $
   await act(async () => { signIn() })
   await resumed()
   expect(location.pathname).toBe('/play')
+}, 20_000)
+
+const navigationEntry = () => (window.history.state as { __38zeroNavigation?: unknown } | null)?.__38zeroNavigation
+/** The code a saved season waits for does not arrive until the return value is called. */
+function holdSeasonCode() {
+  let loaded = () => {}
+  const held = new Promise<void>((resolve) => { loaded = resolve })
+  vi.doMock('../src/gameFlow', async (importOriginal: <T>() => Promise<T>) => {
+    await held
+    return gameFlowStub(importOriginal)
+  })
+  return () => loaded()
+}
+const shells = [{ shell: 'phone', width: 390 }, { shell: 'desktop', width: 1440 }]
+const accountTimes = [
+  { when: 'before Back', accountAfter: 0 },
+  { when: 'between Back and Forward', accountAfter: 1 },
+  { when: 'after Forward', accountAfter: 2 },
+]
+it.each(accountTimes.flatMap((time) => shells.map((shell) => ({ ...time, ...shell }))))('opens the saved season after Back and Forward on a reloaded page while it loads, with the account known $when ($shell)', async ({ accountAfter, width }) => {
+  vi.stubGlobal('matchMedia', widthMedia(() => width))
+  await savedSeason('league')
+  await openApp('/play', '/')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  const before = await savedGame()
+
+  await closeApp()
+  const loaded = holdSeasonCode()
+  const { signIn } = await loadApp({ lateAuth: 'held' })
+  const steps = [() => traverse('back'), () => traverse('forward')]
+  steps.splice(accountAfter, 0, () => act(async () => { signIn() }))
+  for (const step of steps) await step()
+  expect(location.pathname).toBe('/play')
+  expect(screen.queryByRole('button', { name: 'rematches of Ordinary FC' })).toBeNull()
+
+  await act(async () => { loaded() })
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  expect(location.pathname).toBe('/play')
+  expect(navigationEntry()).toMatchObject({ index: 1, screen: 'season' })
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+// Without the app shell, a reload leaves the entry on view as it was.
+const shellWidths = [{ shell: 'none', width: undefined }, ...shells]
+/** Leaves a history of `before`, the Home, the season of Ordinary FC, the Home and a newer draft of Second FC, which is on view. */
+async function draftAfterSeason(before: string) {
+  await savedSeason('league')
+  await openApp('/play', before)
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  await openPage('/')
+  configs.home = { ...ordinary, teamName: 'Second FC', seed: 77 }
+  vi.spyOn(window, 'confirm').mockReturnValue(true)
+  await press('start from the Home')
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Second FC')
+}
+const goFarther = async (step: 'back' | 'forward', count: number) => {
+  for (let gone = 0; gone < count; gone++) await traverse(step)
+}
+async function landSeason(loaded: () => void) {
+  await act(async () => { loaded() })
+  await vi.dynamicImportSettled()
+  await act(async () => {})
+}
+/** Reloads that draft over a challenge link and goes Back to the link, where the account becomes known. */
+async function accountKnownOnChallengeLink() {
+  const { encodeChallenge, makeChallenge } = await import('../src/engine/challenge')
+  await draftAfterSeason(`/?challenge=${encodeChallenge(makeChallenge({
+    league: 'brasileirao', mode: 'roundRobin', seed: 99, team: 'Friend FC', w: 21, d: 7, l: 10, gd: 30, pos: 1, pts: 70,
+  }))}`)
+  await closeApp()
+  const loaded = holdSeasonCode()
+  const { signIn } = await loadApp({ lateAuth: 'held' })
+  await goFarther('back', 4)
+  expect(location.search).toContain('challenge=')
+  await act(async () => { signIn() })
+  return loaded
+}
+it.each(shellWidths)('opens the draft, not the older saved season, when the account becomes known on a challenge link under it ($shell)', async ({ width }) => {
+  if (width) vi.stubGlobal('matchMedia', widthMedia(() => width))
+  const loaded = await accountKnownOnChallengeLink()
+  const before = await savedGame()
+  await goFarther('forward', 4)
+  expect(await openedGame()).toContain('Second FC')
+
+  await landSeason(loaded)
+  expect(await openedGame()).toContain('Second FC')
+  expect(location.pathname).toBe('/play')
+  expect(await savedDraftTeam()).toBe('Second FC')
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+it.each(shellWidths)('keeps the newer saved draft when Forward from a challenge link goes to the older season ($shell)', async ({ width }) => {
+  if (width) vi.stubGlobal('matchMedia', widthMedia(() => width))
+  const loaded = await accountKnownOnChallengeLink()
+  await landSeason(loaded)
+  await goFarther('forward', 2)
+  await homeOffer()
+  expect(location.pathname).toBe('/')
+  expect(await savedDraftTeam()).toBe('Second FC')
+}, 20_000)
+
+/** Loads the page on the season of Ordinary FC, then goes Forward to the archive replay above it while the season loads. */
+async function replayWhileSeasonLoads() {
+  await savedSeason('league')
+  configs.archive = await archiveReplay()
+  await openApp('/play', '/')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  await openPage('/arquivo')
+  await press('start from the archive')
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Replay FC')
+  // Until the account is known, Back leaves the entry of the season as it is.
+  await reload({ lateAuth: 'held' })
+  await goFarther('back', 2)
+  expect(navigationEntry()).toMatchObject({ screen: 'season' })
+  await closeApp()
+  const loaded = holdSeasonCode()
+  await loadApp({ lateAuth: true })
+  await goFarther('forward', 2)
+  expect(await openedGame()).toContain('Replay FC')
+  return loaded
+}
+it.each(shellWidths)('keeps a replay opened with Forward when the saved season finishes loading ($shell)', async ({ width }) => {
+  if (width) vi.stubGlobal('matchMedia', widthMedia(() => width))
+  const loaded = await replayWhileSeasonLoads()
+  const before = await savedGame()
+  await landSeason(loaded)
+  expect(await openedGame()).toContain('Replay FC')
+  expect(location.pathname).toBe('/play')
+  expect(await savedDraftTeam()).toBe('Replay FC')
+  expect(await savedGame()).toEqual(before)
+}, 20_000)
+
+it.each(shellWidths)('shows the Home, not an empty page, when Back goes to a season that a replay replaced while it loaded ($shell)', async ({ width }) => {
+  if (width) vi.stubGlobal('matchMedia', widthMedia(() => width))
+  const loaded = await replayWhileSeasonLoads()
+  await goFarther('back', 2)
+  expect(await homeOffer()).toBe('continue the season of Ordinary FC')
+  expect(location.pathname).toBe('/')
+  await landSeason(loaded)
+  expect(await homeOffer()).toBe('continue the season of Ordinary FC')
+}, 20_000)
+
+it('shows the Home when Forward goes to a season that was still loading when its account signed out', async () => {
+  await savedSeason('league')
+  await openApp('/play', '/')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+
+  await closeApp()
+  const loaded = holdSeasonCode()
+  const { signIn, signOut } = await loadApp({ lateAuth: 'held' })
+  await act(async () => { signIn() })
+  await traverse('back')
+  await act(async () => { signOut() })
+  await traverse('forward')
+  await homeOffer()
+  expect(location.pathname).toBe('/')
+
+  await act(async () => { loaded() })
+  await vi.dynamicImportSettled()
+  await homeOffer()
+  expect(screen.queryByRole('button', { name: 'rematches of Ordinary FC' })).toBeNull()
+}, 20_000)
+
+it('shows the Home, not an empty page, when Back goes to a loaded season that a replay took out of memory', async () => {
+  await savedSeason('league')
+  await openApp('/play', '/')
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+  await reload({ lateAuth: true })
+  await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+
+  configs.archive = await archiveReplay()
+  await openPage('/arquivo')
+  await press('start from the archive')
+  await startHeld(1)
+  await endMinimumWait(1)
+  expect(await openedGame()).toContain('Replay FC')
+  await browserBack()
+  await screen.findByRole('button', { name: 'start from the archive' })
+  await browserBack()
+  expect(await homeOffer()).toBe('continue the season of Ordinary FC')
+  expect(location.pathname).toBe('/')
+}, 20_000)
+
+it.each(shells)('keeps the page of a saved draft after Back and Forward before the account is known ($shell)', async ({ width }) => {
+  vi.stubGlobal('matchMedia', widthMedia(() => width))
+  await openGames[0].open('/')
+  const before = (await progressOf(USER)).draft!
+
+  const { signIn } = await reload({ lateAuth: 'held' })
+  await browserBack()
+  await traverse('forward')
+  expect(location.pathname).toBe('/play')
+  expect(navigationEntry()).toMatchObject({ index: 1 })
+  expect(screen.queryByRole('button', { name: 'start from the Home' })).toBeNull()
+
+  await act(async () => { signIn() })
+  expect(await openedGame()).toContain('Ordinary FC')
+  expect(location.pathname).toBe('/play')
+  expect(navigationEntry()).toMatchObject({ index: 1, screen: 'draft' })
+  expect((await progressOf(USER)).draft).toEqual({ ...before, savedAtMs: expect.any(Number) })
 }, 20_000)
 
 const STALE: DailyClientGateResult = {

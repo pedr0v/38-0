@@ -6,10 +6,12 @@
 // a call of the real Supabase client, over a fetch double that answers as PostgREST and Auth do.
 import './dom-setup'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import type { ReactElement } from 'react'
+import { Profiler, type ReactElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AppShellProvider } from '../src/appShell'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { resetBackendStatusForTests } from '../src/backendStatus'
+import { jogarEditionDate } from '../src/components/home/jogarEdition'
 import { JogarMasthead } from '../src/components/home/JogarMasthead'
 import { SiteMenu, type SiteMenuProps } from '../src/components/SiteMenu'
 import { dailyArchiveDays, dailyArchiveHolds } from '../src/dailyArchive'
@@ -107,6 +109,7 @@ const text = (container: HTMLElement, selector: string) => container.querySelect
 const mainNumber = (serverMs: number) => challengeNumber(challengeDayIndex(serverMs))
 
 const DAY = Date.UTC(2026, 11, 23)
+const DAY_MS = 24 * 60 * MINUTE
 const at = (hour: number, minute: number) => DAY + (hour * 60 + minute) * MINUTE
 
 // Both answers drop the fraction of the second, so the countdown may read one second less.
@@ -215,6 +218,91 @@ describe('every other place that picks the day asks the same time', () => {
     expect(dailyArchiveDays(device)[0].dayIndex).toBe(today - 3)
     expect(dailyArchiveHolds(challengeNumber(today - 2), device)).toBe(false)
     expect(dailyRematchWaitsForRanked(dailyChallengeFor('br', today + 1), true, undefined, device)).toBe(false)
+  })
+})
+
+describe('the edition line of the Jogar tab, with the app open at the rollover', () => {
+  const SECOND = 1000
+  const ROLLOVER = at(3, 0)
+  // 40 s before it: a wait of one minute counted from here ends 20 s late.
+  const OPENED = ROLLOVER - 40 * SECOND
+  const CLOCKS = [
+    { name: 'right', error: 0 },
+    { name: '35 min slow', error: SLOW },
+    { name: '35 min fast', error: FAST },
+  ]
+  const DAY_BEFORE = mainNumber(OPENED)
+  const line = (page: HTMLElement) => [...page.querySelectorAll('.jogar-edition > span')].map((span) => span.textContent)
+  const lineAt = (serverMs: number) => [jogarEditionDate(serverMs), `edição nº ${mainNumber(serverMs)}`]
+  const advance = (ms: number) => act(() => { vi.advanceTimersByTime(ms) })
+  const mountTab = () => mount(
+    <AppShellProvider value rail={false}>
+      <JogarMasthead />
+      <Home onStart={noop} onContinue={noop} onTrophies={noop} />
+    </AppShellProvider>,
+  ).container
+
+  // The date is of the time zone of the player: in Brazil it changes at the rollover.
+  const machineZone = process.env.TZ
+  beforeEach(() => { process.env.TZ = 'America/Sao_Paulo' })
+  afterEach(() => {
+    if (machineZone === undefined) delete process.env.TZ
+    else process.env.TZ = machineZone
+  })
+
+  it.each(CLOCKS)('turns with the card of the Challenge, clock $name', async ({ error }) => {
+    deviceAt(OPENED, error)
+    const tab = mountTab()
+    await backendAnswers()
+    expect(line(tab)).toEqual(['terça · 22 dez 2026', `edição nº ${DAY_BEFORE}`])
+    advance(ROLLOVER - 2 * SECOND - serverTime())
+    expect(line(tab)).toEqual(lineAt(OPENED))
+    expect(text(tab, '#home-daily')).toContain(`#${DAY_BEFORE}`)
+    advance(4 * SECOND)
+    expect(text(tab, '#home-daily')).toContain(`#${DAY_BEFORE + 1}`)
+    expect(line(tab)).toEqual(['quarta · 23 dez 2026', `edição nº ${DAY_BEFORE + 1}`])
+  })
+
+  it('turns again at the next rollover', () => {
+    deviceAt(OPENED, 0)
+    const { container } = mount(<JogarMasthead />)
+    advance(DAY_MS + 41 * SECOND)
+    expect(line(container)).toEqual(lineAt(ROLLOVER + DAY_MS))
+  })
+
+  it('follows a clock corrected between two readings', async () => {
+    // The device is 35 min slow and nobody told the app yet: its rollover is 35 min away.
+    deviceAt(OPENED, SLOW)
+    const { container } = mount(<JogarMasthead />)
+    advance(10 * SECOND)
+    await backendAnswers()
+    advance(31 * SECOND)
+    expect(line(container)).toEqual(lineAt(ROLLOVER))
+  })
+
+  it('shows the new edition when the app comes back from the background', () => {
+    deviceAt(OPENED, 0)
+    const { container } = mount(<JogarMasthead />)
+    // The clock moves on and the timers do not: the system froze the page.
+    vi.setSystemTime(ROLLOVER + 30 * MINUTE)
+    expect(line(container)).toEqual(lineAt(OPENED))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+      vi.advanceTimersByTime(1)
+    })
+    expect(line(container)).toEqual(lineAt(ROLLOVER))
+  })
+
+  it('draws once a minute and leaves no timer behind', () => {
+    deviceAt(at(12, 0), 0)
+    const drawn = vi.fn()
+    const { unmount } = mount(<Profiler id="masthead" onRender={drawn}><JogarMasthead /></Profiler>)
+    drawn.mockClear()
+    for (let minute = 0; minute < 10; minute++) advance(MINUTE)
+    expect(drawn).toHaveBeenCalledTimes(10)
+    document.dispatchEvent(new Event('visibilitychange'))
+    unmount()
+    expect(vi.getTimerCount()).toBe(0)
   })
 })
 

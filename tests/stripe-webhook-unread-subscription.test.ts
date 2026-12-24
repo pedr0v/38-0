@@ -69,6 +69,18 @@ const world = {
   profileUnreadable: false,
   /** The column whose write fails. */
   failingWrite: null as string | null,
+  /** Another payment that lands while a Stripe event is being handled, at this moment. */
+  landing: null as { at: Moment; pay: () => void } | null,
+  patronWrites: 0,
+}
+
+type Moment = 'before the grant' | 'after the grant' | 'after write 1' | 'after write 2'
+
+function reach(moment: Moment | `after write ${number}`) {
+  if (world.landing?.at !== moment) return
+  const { pay } = world.landing
+  world.landing = null
+  pay()
 }
 
 function stripeError(message: string, statusCode: number): Error {
@@ -123,6 +135,23 @@ function grant(params: Row): boolean {
   return true
 }
 
+const PIX_ACCESS = 33 * DAY * 1000
+/** The Pix branch of the same function: it adds to the clocks the row has at that moment. */
+const pix = {
+  month() {
+    const { profile } = world
+    const extended = (value: unknown) => new Date(Math.max(Date.now(), value ? time(value) : 0) + PIX_ACCESS).toISOString()
+    const openEnded = profile.paid === true && !profile.paid_until
+    Object.assign(profile, { paid: true, paid_until: openEnded ? null : extended(profile.paid_until), patron_until: extended(profile.patron_until) })
+  },
+  /** The upgrade of a Pix member: Patrono for the rest of the days already paid. */
+  upgrade() {
+    const { profile } = world
+    const patron = profile.patron_until ?? profile.paid_until
+    profile.patron_until = time(patron) > time(profile.paid_until) ? patron : profile.paid_until
+  },
+}
+
 /** referral_record_payment (0136): one first purchase per account, the earliest by date and key. */
 function recordReferral(params: Row): string {
   world.referrals.push(params.p_payment_key)
@@ -140,7 +169,12 @@ function recordReferral(params: Row): string {
 
 const db = {
   rpc: async (name: string, params: Row) => {
-    if (name === 'grant_billing_entitlement') return { data: grant(params), error: null }
+    if (name === 'grant_billing_entitlement') {
+      reach('before the grant')
+      const data = grant(params)
+      reach('after the grant')
+      return { data, error: null }
+    }
     if (name === 'referral_record_payment') return { data: recordReferral(params), error: null }
     return { data: null, error: null }
   },
@@ -151,8 +185,10 @@ const db = {
       .filter((row) => filters.every((test) => test(row)))
     const settle = () => {
       if (update && world.failingWrite && world.failingWrite in update) return { data: null, error: { code: '57014' } }
-      if (update) for (const row of matched()) Object.assign(row, update)
-      return { data: matched(), error: null }
+      const rows = matched()
+      if (update) for (const row of rows) Object.assign(row, update)
+      if (update && 'patron_until' in update) reach(`after write ${++world.patronWrites}`)
+      return { data: rows, error: null }
     }
     const query = {
       select: () => query,
@@ -256,6 +292,8 @@ beforeEach(() => {
   world.attemptsUnreadable = false
   world.profileUnreadable = false
   world.failingWrite = null
+  world.landing = null
+  world.patronWrites = 0
   senders.ga4.mockClear()
   senders.posthog.mockClear()
   errors = vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -311,6 +349,52 @@ describe('the first delivery gives what was paid even when the subscription cann
     expect(await completed({ metadata: {} })).toEqual(RESEND)
     expect(world.profile).toMatchObject({ paid: true, patron_until: null })
     expect(errors).toHaveBeenCalledWith('[stripe-webhook] tier of the checkout unknown; granting member', 'cs_new', '57014')
+  })
+
+  it('answers an error when the date cannot be saved, and an unread resend saves it', async () => {
+    world.unread = stripeError('Stripe is down', 500)
+    world.failingWrite = 'patron_until'
+    expect(await completed()).toMatchObject({ status: 500 })
+    expect(world.profile).toMatchObject({ paid: true, patron_until: null })
+    world.failingWrite = null
+    expect(await completed()).toEqual(RESEND)
+    expect(world.profile.patron_until).toBe(iso(seconds('2027-02-28T12:00:00Z') + GRACE))
+    expect(world.grants).toHaveLength(1)
+  })
+
+  it('completes the exact dates when the date could not be saved and the resend reads the subscription', async () => {
+    world.unread = stripeError('Stripe is down', 500)
+    world.failingWrite = 'patron_until'
+    expect(await completed()).toMatchObject({ status: 500 })
+    world.failingWrite = null
+    world.unread = null
+    world.subscriptions.set('sub_new', subscription())
+    expect(await completed()).toEqual(OK)
+    expect(world.profile).toMatchObject({ paid: true, renews_at: iso(MONTH_END), patron_until: iso(MONTH_END + GRACE) })
+  })
+
+  it('replaces a Patrono date that is already over, and still takes its own back', async () => {
+    world.profile.patron_until = iso(PAID_AT - 10 * DAY)
+    await grantedUnread(subscription({ status: 'canceled' }))
+    expect(asPatron()).toBe(true)
+    expect(await completed()).toEqual(OK)
+    expect(world.profile).toMatchObject({ paid: false, patron_until: null })
+  })
+
+  // The report runs in the background and may read the account before the date is saved.
+  it.each([
+    ['saved', null, RESEND],
+    ['not saved', 'patron_until', { status: 500 }],
+  ])('reports a Patrono activation to PostHog, date %s', async (_name, failingWrite, answer) => {
+    const { membershipLifecycleEvent } = await vi.importActual<typeof import('../supabase/functions/_shared/membershipAnalytics')>('../supabase/functions/_shared/membershipAnalytics')
+    world.unread = stripeError('Stripe is down', 500)
+    world.failingWrite = failingWrite
+    expect(await completed()).toMatchObject(answer)
+    world.failingWrite = null
+    expect(await completed()).toEqual(RESEND)
+    await vi.waitFor(() => expect(senders.posthog).toHaveBeenCalledTimes(2))
+    const events = senders.posthog.mock.calls.map(([, change]) => membershipLifecycleEvent(change)).filter((event) => event !== null)
+    expect(events).toEqual([expect.objectContaining({ event: 'membership_activated', properties: expect.objectContaining({ tier: 'patron', amount: 15 }) })])
   })
 
   it('bounds the read, so a hung Stripe never holds the access back', async () => {
@@ -432,6 +516,22 @@ describe('a resend repeats nothing and passes over nothing newer', () => {
     expect(world.profile.renews_at).toBe(iso(MONTH_END + 31 * DAY))
   })
 
+  it('gives no Patrono date on an unread resend after a newer event', async () => {
+    world.failingWrite = 'patron_until'
+    world.unread = stripeError('Stripe is down', 500)
+    expect(await completed()).toMatchObject({ status: 500 })
+    world.failingWrite = null
+    world.unread = null
+    const member = subscription({ metadata: { user_id: USER, tier: 'member' } })
+    world.subscriptions.set('sub_new', member)
+    await deliver('customer.subscription.updated', PAID_AT + 60, member)
+    const before = { ...world.profile }
+    world.unread = stripeError('Stripe is down', 500)
+    expect(await completed()).toEqual(RESEND)
+    expect(world.profile).toEqual(before)
+    expect(world.profile).toMatchObject({ paid: true, patron_until: null })
+  })
+
   it('leaves a plan bought in between', async () => {
     await grantedUnread(subscription({ metadata: { user_id: USER, tier: 'member' } }), { metadata: { user_id: USER, tier: 'member' } })
     world.subscriptions.set('sub_year', subscription({ id: 'sub_year', ...YEARLY }))
@@ -531,11 +631,45 @@ describe('a subscription that is over gives no access', () => {
     expect(await completed()).toEqual(RESEND)
     world.profileUnreadable = false
     expect(await completed()).toEqual(RESEND)
+    // The card gives its own month too, not only the days already paid.
+    expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual((seconds('2027-02-28T12:00:00Z') + GRACE) * 1000)
     world.unread = null
     world.subscriptions.set('sub_new', subscription({ status: 'canceled' }))
     expect(await completed()).toEqual(OK)
     expect(world.profile).toMatchObject({ paid: true, paid_until: paidUntil })
     expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidUntil))
+  })
+
+  describe('Patrono paid by Pix while the first delivery is being handled', () => {
+    // From March 1 one month and its grace is 34 days, so the provisional date covers the 33 Pix days.
+    const opened = seconds('2027-03-01T12:00:00Z')
+    const patronAnnual = { user_id: USER, plan: 'black-2026-patron-annual-usd' }
+    const purchases: [string, Row][] = [['monthly', {}], ['yearly', { metadata: patronAnnual }]]
+    const granted: Moment[] = ['before the grant', 'after the grant']
+    const payments: { name: string; pay: () => void; profile: Row; moments: Moment[] }[] = [
+      { name: 'a Pix month', pay: pix.month, profile: {}, moments: [...granted, 'after write 1', 'after write 2'] },
+      // It adds no day of its own, so it has to land before the provisional date does.
+      { name: 'a Pix upgrade', pay: pix.upgrade, profile: { paid: true, paid_until: iso(opened + 20 * DAY) }, moments: granted },
+    ]
+
+    it.each(payments.flatMap(({ moments, ...payment }) => moments.flatMap((at) => purchases.map(
+      ([cycle, overrides]) => ({ ...payment, at, cycle, overrides }),
+    ))))('keeps $name paid $at of a $cycle purchase whose subscription ended', async ({ at, overrides, pay, profile }) => {
+      vi.setSystemTime((opened + 605) * 1000)
+      Object.assign(world.profile, profile)
+      const deliverIt = () => deliver('checkout.session.completed', opened + 600, session({ created: opened, ...overrides }))
+      let paidPatron: unknown
+      world.landing = { at, pay: () => { pay(); paidPatron = world.profile.patron_until } }
+      world.unread = stripeError('Stripe is down', 500)
+      expect(await deliverIt()).toEqual(RESEND)
+      expect(await deliverIt()).toEqual(RESEND)
+      expect(asPatron()).toBe(true)
+      world.unread = null
+      world.subscriptions.set('sub_new', subscription({ status: 'canceled' }))
+      expect(await deliverIt()).toEqual(OK)
+      expect(time(paidPatron)).toBeGreaterThan(Date.now())
+      expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidPatron))
+    })
   })
 
   it('keeps the time a Brazilian payment still gives when it takes the card access back', async () => {

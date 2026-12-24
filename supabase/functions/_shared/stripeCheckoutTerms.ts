@@ -1,10 +1,10 @@
 // What a paid Stripe checkout is worth while its subscription cannot be read, and how the resent
 // event completes it. The session proves the payment but holds neither the tier nor the dates of the
-// subscription, and a resent event has the same grant key, so SQL never applies its dates: they are
-// written here, only while that event is still the newest Stripe event of the profile.
-import type { BillingDbClient } from './billing.ts'
+// subscription, and a resent event has the same grant key, so SQL never applies its dates. Those and
+// the provisional one are written here, only while that event is the profile's newest Stripe event.
+import type { BillingDbClient, BillingDbMutation } from './billing.ts'
 import type { MembershipTier } from './brPlans.ts'
-import { errorMessage, errorName } from './errorLabel.ts'
+import { errorName } from './errorLabel.ts'
 import { stripeOfferPlanFromRequest } from './stripeOffers.ts'
 
 /** Patrono by card lasts this much longer than its period, so a renewal has time to arrive. */
@@ -59,23 +59,39 @@ export function provisionalPatronUntil(session: StripeSessionTerms, eventCreated
   return stripePatronUntil(end.getTime())
 }
 
-/**
- * The provisional clock as it is granted. SQL keeps only the later clock, so Patrono time the account
- * already had cannot be put back once this one covers it. Such an account gets one millisecond more,
- * which is no longer the value clearProvisionalPatronUntil clears. An unread profile counts as one.
- */
-export async function grantableProvisionalPatronUntil(db: BillingDbClient, userId: string, provisional: string): Promise<string> {
-  const end = Date.parse(provisional)
-  let hadPatron = true
-  try {
-    const { data, error } = await db.from('profiles').select('patron_until').eq('id', userId).maybeSingle()
-    if (error) throw new Error(error.code ?? 'unknown')
-    const current = Date.parse(String(data?.patron_until ?? ''))
-    hadPatron = current > Date.now() && current !== end
-  } catch (error) {
-    console.warn('[stripe-webhook] Patrono clock not read before a provisional grant', errorMessage(error))
+interface CheckoutEvent {
+  userId: string
+  eventCreated: number
+}
+
+/** An update of the profile that lands only while it is still paid by this event. */
+function updatePaidBy(db: BillingDbClient, event: CheckoutEvent, values: Record<string, unknown>): BillingDbMutation {
+  return db.from('profiles').update(values)
+    .eq('id', event.userId).eq('stripe_event_created_at', event.eventCreated).eq('paid', true)
+}
+
+/** Runs the updates in order. A failed one throws, and the event Stripe resends tries again. */
+async function save(writes: BillingDbMutation[], failure: string): Promise<void> {
+  for (const write of writes) {
+    const { error } = await write
+    if (error) throw new Error(`${failure}: ${error.code ?? 'unknown'}`)
   }
-  return hadPatron ? new Date(end + 1).toISOString() : provisional
+}
+
+/**
+ * Gives the provisional clock after the grant, which leaves patron_until alone. Each update decides on
+ * the row it writes, never on an earlier read, so Patrono time another payment adds at any moment is
+ * seen. An account that has such time gets one millisecond more: clearProvisionalPatronUntil does not
+ * clear that value, because the time it covers cannot be put back. A longer clock is left as it is.
+ */
+export function writeProvisionalPatronUntil(db: BillingDbClient, input: CheckoutEvent & { provisional: string }): Promise<void> {
+  const { provisional } = input
+  const overPaidTime = new Date(Date.parse(provisional) + 1).toISOString()
+  return save([
+    updatePaidBy(db, input, { patron_until: provisional }).is('patron_until', null),
+    updatePaidBy(db, input, { patron_until: provisional }).lt('patron_until', new Date().toISOString()),
+    updatePaidBy(db, input, { patron_until: overPaidTime }).lt('patron_until', provisional),
+  ], 'provisional-patron-not-saved')
 }
 
 /**
@@ -83,11 +99,7 @@ export async function grantableProvisionalPatronUntil(db: BillingDbClient, userI
  * only that exact value, while the profile still stands at this event without a renewal date. Patrono
  * time from anywhere else stays. A failed write throws, and the event Stripe resends tries again.
  */
-export async function clearProvisionalPatronUntil(db: BillingDbClient, input: {
-  userId: string
-  eventCreated: number
-  provisional: string
-}): Promise<void> {
+export async function clearProvisionalPatronUntil(db: BillingDbClient, input: CheckoutEvent & { provisional: string }): Promise<void> {
   const { error } = await db.from('profiles').update({ patron_until: null })
     .eq('id', input.userId).eq('stripe_event_created_at', input.eventCreated)
     .is('renews_at', null).eq('patron_until', input.provisional)
@@ -99,28 +111,20 @@ export async function clearProvisionalPatronUntil(db: BillingDbClient, input: {
  * only while the profile still stands at this event, so a cancellation, a plan change or any newer
  * event wins. A failed write throws, and Stripe resends the event.
  */
-export async function fillStripeCheckoutDates(db: BillingDbClient, input: {
-  userId: string
-  eventCreated: number
+export function fillStripeCheckoutDates(db: BillingDbClient, input: CheckoutEvent & {
   renewsAt: string | null
   patronUntil: string | undefined
 }): Promise<void> {
   const { renewsAt, patronUntil } = input
-  const update = (values: Record<string, unknown>) => db.from('profiles').update(values)
-    .eq('id', input.userId).eq('stripe_event_created_at', input.eventCreated).eq('paid', true)
-  const writes = [
-    ...(renewsAt ? [update({ renews_at: renewsAt }).is('renews_at', null)] : []),
+  return save([
+    ...(renewsAt ? [updatePaidBy(db, input, { renews_at: renewsAt }).is('renews_at', null)] : []),
     ...(patronUntil
       ? [
-          update({ patron_until: patronUntil }).is('patron_until', null),
-          update({ patron_until: patronUntil }).lt('patron_until', patronUntil),
+          updatePaidBy(db, input, { patron_until: patronUntil }).is('patron_until', null),
+          updatePaidBy(db, input, { patron_until: patronUntil }).lt('patron_until', patronUntil),
         ]
       : []),
-  ]
-  for (const write of writes) {
-    const { error } = await write
-    if (error) throw new Error(`checkout-dates-not-saved: ${error.code ?? 'unknown'}`)
-  }
+  ], 'checkout-dates-not-saved')
 }
 
 /** True while the profile still holds the access this event gave without reading the subscription. */

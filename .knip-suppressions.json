@@ -889,7 +889,6 @@
     "supabase/functions/_shared/billing.ts": {
       "types": {
         "BillingDbError": {},
-        "BillingDbMutation": {},
         "BillingDbSelect": {},
         "BillingDbTable": {}
       }

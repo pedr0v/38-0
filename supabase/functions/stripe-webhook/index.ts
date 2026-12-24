@@ -27,12 +27,12 @@ import { stripeRenewalCanceled } from '../_shared/stripeRenewal.ts'
 import {
   clearProvisionalPatronUntil,
   fillStripeCheckoutDates,
-  grantableProvisionalPatronUntil,
   grantedWithoutSubscription,
   provisionalPatronUntil,
   STRIPE_CHECKOUT_READ,
   stripePatronUntil,
   stripeSessionTier,
+  writeProvisionalPatronUntil,
 } from '../_shared/stripeCheckoutTerms.ts'
 import {
   PROMO_REPEAT,
@@ -373,8 +373,7 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
           const tier = sub ? tierOf(sub) : await stripeSessionTier(db, s)
           const renewsAt = sub ? periodEndISO(sub) : null
           const provisional = provisionalPatronUntil(s, event.created)
-          const patronUntil = sub ? patronUntilOf(sub)
-            : tier === 'patron' ? await grantableProvisionalPatronUntil(db, userId, provisional) : undefined
+          const patronUntil = patronUntilOf(sub)
           const grant: BillingEvent = {
             provider: 'stripe',
             grantKey: event.id,
@@ -420,8 +419,11 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
             },
           }
           const result = await applyBillingEvent(db, grant)
-          // A resent event: SQL applied it the first time, maybe before the subscription could be read.
-          if (result === 'duplicate' && !stripeSubscriptionReplaced(sub)) {
+          if (!sub) {
+            // On a resend too, in case this write failed the first time.
+            if (tier === 'patron') await writeProvisionalPatronUntil(db, { userId, eventCreated: event.created, provisional })
+          } else if (result === 'duplicate' && !stripeSubscriptionReplaced(sub)) {
+            // A resent event: SQL applied it the first time, maybe before the subscription could be read.
             if (paid) {
               await fillStripeCheckoutDates(db, { userId, eventCreated: event.created, renewsAt, patronUntil })
             } else {

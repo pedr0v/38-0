@@ -11,7 +11,7 @@ import { MemberTrialCheckoutNotice, MemberTrialNotice } from './components/Membe
 import { settleCheckoutTrial, useMemberTrialReminder, type CheckoutTrialNotice } from './memberTrialStatus'
 import { useLibertadoresMemberNotice } from './libertadoresMemberNotice'
 import { useScreenScroll } from './screenScroll'
-import { lazy, Suspense, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode, type SetStateAction } from 'react'
 import { App as CapacitorApp } from '@capacitor/app'
 import type { DraftState, RosterDraftState, PickedPlayer } from './engine/draft'
 import type { Squad } from './data/types'
@@ -578,7 +578,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   ))
   const [initialScreen] = useState<Screen>(() => {
     if (typeof location === 'undefined') return bootDraft ? 'draft' : bootGame ? 'season' : 'home'
-    const playScreen: Screen = bootDraft ? 'draft' : bootGame ? 'season' : !auth.ready && initialPathIsPlay ? 'season' : 'home'
+    // Until the account is known, the page keeps the game its history entry names.
+    const pendingPlay: Screen = bootEntryScreen === 'draft' ? 'draft' : 'season'
+    const playScreen: Screen = bootDraft ? 'draft' : bootGame ? 'season' : !auth.ready && initialPathIsPlay ? pendingPlay : 'home'
     return screenFromUrl(new URL(location.href), playScreen, bootDraft ? 'draft' : 'home', careerEnabled)
   })
   const [screen, setScreen] = useState<Screen>(initialScreen)
@@ -678,7 +680,14 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }, [atFlagSafePoint, screen])
   const [challenge, setChallenge] = useState<ChallengePayload | null>(incomingChallenge.payload)
   const [shortChallengeLoading, setShortChallengeLoading] = useState(incomingShortChallengeId !== null)
-  const [config, setConfig] = useState<GameConfig | null>(bootDraft?.config ?? bootGame?.config ?? null)
+  const [config, setConfigState] = useState<GameConfig | null>(bootDraft?.config ?? bootGame?.config ?? null)
+  // The config as of the last call, before the next render: a season that loads in the background
+  // reads it to see whether another game was opened meanwhile.
+  const configRef = useRef(config)
+  const setConfig = useCallback((next: SetStateAction<GameConfig | null>) => {
+    configRef.current = typeof next === 'function' ? next(configRef.current) : next
+    setConfigState(configRef.current)
+  }, [])
   const [careerApi, setCareerApi] = useState<typeof import('./career/runtime') | null>(null)
   const [career, setCareer] = useState<CareerState | null>(null)
   const [careerDraft, setCareerDraft] = useState<CareerDraftState | null>(null)
@@ -976,6 +985,8 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const handledShareRouteRef = useRef(false)
   const shortChallengeRequestRef = useRef(0)
   const [storageOwner, setStorageOwner] = useState<string | null | undefined>(auth.ready ? auth.userId : undefined)
+  /** The config of the saved season that is loading in the background. */
+  const [loadingSeason, setLoadingSeason] = useState<GameConfig | null>(null)
   // The signed-in account of the last owner change, read by the next one: a room code in the address
   // is that account's room, never the next owner's.
   const registeredOwnerRef = useRef<string | null>(auth.ready && auth.isRegistered ? auth.userId : null)
@@ -1039,7 +1050,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     setDraft(null)
     setRosterDraft(null)
     return true
-  }, [])
+  }, [setConfig])
+  // Back, Forward and other pages do not stop it. A game opened while it loads stays.
+  const restoreInBackground = (save: SaveData, owner: string | null) =>
+    restoreSavedGame(save, owner, () => configRef.current === save.config)
 
   // Every non-Home cold URL gets an in-app Home entry beneath it. That makes the first Back land
   // inside the app on both web and Android, while a second Back/exit from Home leaves the app.
@@ -1111,7 +1125,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }, [screen])
 
   const restoreBootGame = useEffectEvent(() => {
-    if (bootGame) void restoreSavedGame(bootGame, auth.userId)
+    if (bootGame) void restoreInBackground(bootGame, auth.userId)
   })
   useEffect(() => { restoreBootGame() }, [])
 
@@ -1244,6 +1258,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const adoptingCareer = careerEnabled && careerApi && previousOwner === null && nextOwner
       ? careerApi.adoptAnonymousCareer(nextOwner) : false
     setStorageOwner(nextOwner)
+    setLoadingSeason(null)
     setCareerError(null)
     setPlayDraftOffer(null)
     setCareerDraftPool(null)
@@ -1271,11 +1286,13 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const currentUrl = new URL(location.href)
     const path = normalizedPath(currentUrl.pathname)
     const challengeRoute = isChallengeUrl(currentUrl)
-    const restoredDraft = challengeRoute ? null : loadDraftOnScreen(nextOwner, previousOwner === undefined ? bootEntryScreen : null)
+    const savedDraft = loadDraftOnScreen(nextOwner, previousOwner === undefined ? bootEntryScreen : null)
+    const restoredDraft = challengeRoute ? null : savedDraft
     // Only a cold auth resolution may hydrate /play directly. Switching accounts mid-run keeps the
     // existing isolation behavior: reset to that account's Home (or its resumable draft), rather
-    // than silently opening a different account's saved season.
-    const restoredGame = previousOwner === undefined && path === '/play' && !restoredDraft ? loadGame(nextOwner) : null
+    // than silently opening a different account's saved season. A page loaded on /play counts after
+    // Back too: Forward returns to that entry. Not over a saved draft, which the season would erase.
+    const restoredGame = previousOwner === undefined && (path === '/play' || initialPathIsPlay) && !savedDraft ? loadGame(nextOwner) : null
     const nextScreen = screenFromUrl(
       currentUrl,
       restoredDraft ? 'draft' : restoredGame ? 'season' : 'home',
@@ -1308,7 +1325,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     setProfileUserKey(nextScreen === 'profile' ? profileUserKeyFromUrl(currentUrl.href) : null)
     setShortProfileSlug(nextScreen === 'profile' ? shortProfileSlugFromUrl(currentUrl.href) : null)
     setLeagueKey(nextScreen === 'league' ? leagueKeyFromUrl(currentUrl.href) : null)
-    if (restoredGame && nextScreen === 'season') void restoreSavedGame(restoredGame, nextOwner)
+    if (restoredGame) {
+      setLoadingSeason(restoredGame.config)
+      void restoreInBackground(restoredGame, nextOwner).finally(() => setLoadingSeason(null))
+    }
     if (nextScreen === 'draft' && path === '/') navigateToScreen('draft')
     else if (nextScreen === 'home' && path === '/play') navigateBack()
     else {
@@ -1523,9 +1543,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (config?.careerId) return saved
     const nothingInMemory = target === 'season' ? !season : !draft && !rosterDraft
     // The entry outlives its game: a sign-out drops the game and leaves /play in the history.
-    if (!saved) return ownerSettled && nothingInMemory ? null : undefined
+    // A season that is still loading is not gone: the page waits for it.
+    const waitsForSeason = target === 'season' && !!loadingSeason && loadingSeason === config
+    if (!saved) return ownerSettled && nothingInMemory && !waitsForSeason ? null : undefined
     return nothingInMemory || (isRankedDaily(saved.config) && !sameDailyRun(saved.config, config)) ? saved : undefined
-  }, [config, draft, rosterDraft, season, storageOwner, auth.ready, auth.userId])
+  }, [config, draft, rosterDraft, season, loadingSeason, storageOwner, auth.ready, auth.userId])
 
   const restorePlayDraft = useCallback((saved: DraftSnapshot) => {
     setConfig(saved.config)
@@ -1535,7 +1557,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     setSeason(null)
     setSavedLineup(undefined)
     setRng(null)
-  }, [])
+  }, [setConfig])
 
   // Browser history and retained shell entries use the same restoration paths.
   const showLocation = useCallback((nextScreen: Screen, href: string, playDraft?: DraftSnapshot | null) => {

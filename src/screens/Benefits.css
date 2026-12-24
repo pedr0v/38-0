@@ -453,7 +453,7 @@
   margin: 0;
 }
 
-.benefits-honest p:not(.benefits-kicker) {
+.benefits-honest > p:not(.benefits-kicker) {
   margin: 0;
   font-size: 16px;
   line-height: 1.6;

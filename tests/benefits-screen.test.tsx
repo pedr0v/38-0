@@ -1407,35 +1407,46 @@ describe('Black Friday on the plan card', () => {
     ])
   })
 
-  it.each(['light', 'dark'])('keeps the look of the campaign inside the member card in %s mode, and the text of the card as it was', async (theme) => {
+  it.each(['light', 'dark'])('keeps the look of the campaign inside the member card and the Patrono section in %s mode, and their own text as it was', async (theme) => {
     billingMocks.annual = true
     billingMocks.asaasCard = true
     billingMocks.promos = blackFridayRows()
     document.documentElement.dataset.theme = theme
+    const references: Element[] = []
     try {
       const paidUntil = new Date(Date.now() + 20 * 86_400_000).toISOString()
       const { container } = renderPage({ paid: true, subscriptionActive: true, provider: 'asaas', paidUntil })
       await offerCard('.benefits-owned [data-offer="member-annual"]')
-      const band = container.querySelector('.benefits-owned .black-friday-band')!
-      // The same band with no section around it: only its own styles reach it.
-      const reference = document.body.appendChild(band.cloneNode(true) as Element)
+      await offerCard('.benefits-honest [data-offer="patron-annual"]')
+      const bands = ['.benefits-owned', '.benefits-honest'].map((section) => {
+        const band = container.querySelector(`${section} .black-friday-band`)!
+        // The same band with no section around it: only its own styles reach it.
+        const reference = document.body.appendChild(band.cloneNode(true) as Element)
+        references.push(reference)
+        return { section, band, reference }
+      })
       const styles = ['src/index.css', 'src/components/BlackFridayBand.css', 'src/screens/Benefits.css']
         .map((path) => readFileSync(resolve(process.cwd(), path), 'utf8'))
 
       for (const width of [390, 1440]) {
         const css = createCssResolver(styles, { width })
         const declared = (node: Element) => Object.fromEntries([...css.winners(node)].map(([property, winner]) => [property, winner.value]))
-        for (const text of ['.black-friday-kicker', '.black-friday-clock', 'h3', '.black-friday-price', 's', 'b', '.black-friday-price span', '.black-friday-notes', '.black-friday-subscriber', '.black-friday-deadline']) {
-          const node = band.querySelector(text)!
-          let behind = node
-          while (css.background(behind).color.a === 0) behind = behind.parentElement!
-          expect(contrastRatio(css.textColor(node), css.background(behind).color), text).toBeGreaterThanOrEqual(4.5)
-          expect(declared(node), text).toEqual(declared(reference.querySelector(text)!))
+        for (const { section, band, reference } of bands) {
+          for (const text of ['.black-friday-kicker', '.black-friday-clock', 'h3', '.black-friday-price', 's', 'b', '.black-friday-price span', '.black-friday-notes', '.black-friday-subscriber', '.black-friday-deadline']) {
+            const node = band.querySelector(text)!
+            const where = `${section} ${text}`
+            let behind = node
+            while (css.background(behind).color.a === 0) behind = behind.parentElement!
+            expect(contrastRatio(css.textColor(node), css.background(behind).color), where).toBeGreaterThanOrEqual(4.5)
+            expect(declared(node), where).toEqual(declared(reference.querySelector(text)!))
+          }
         }
+        expect(declared(container.querySelector('.benefits-owned > h3')!)).toMatchObject({ margin: '0', font: "400 26px/1.05 'Anton', sans-serif", 'text-transform': 'uppercase' })
         expect(declared(container.querySelector('.benefits-owned > p')!)).toMatchObject({ margin: '0', 'font-size': '15px', 'line-height': '1.45', color: 'var(--ink-soft)' })
+        expect(declared(container.querySelector('.benefits-honest > p:not(.benefits-kicker)')!)).toMatchObject({ margin: '0', 'font-size': '16px', 'line-height': '1.6', color: 'var(--ink-soft)' })
       }
     } finally {
-      document.querySelector('body > .black-friday-band')?.remove()
+      for (const reference of references) reference.remove()
       delete document.documentElement.dataset.theme
     }
   })

@@ -298,7 +298,8 @@ describe('the edition line of the Jogar tab, with the app open at the rollover',
     const drawn = vi.fn()
     const { unmount } = mount(<Profiler id="masthead" onRender={drawn}><JogarMasthead /></Profiler>)
     drawn.mockClear()
-    for (let minute = 0; minute < 10; minute++) advance(MINUTE)
+    // Second by second: one act() over a whole minute would batch the draws of a faster timer into one.
+    for (let second = 0; second < 600; second++) advance(SECOND)
     expect(drawn).toHaveBeenCalledTimes(10)
     document.dispatchEvent(new Event('visibilitychange'))
     unmount()

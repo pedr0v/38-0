@@ -282,6 +282,15 @@ begin
   perform pg_temp.installment(u, 1, 'patron', 'sub_card_278_patron');
   perform pg_temp.assert_clocks(u, pg_temp.month_after(v_days), pg_temp.month_after(v_days),
     'a Patrono month goes after the Patrono days paid on the card');
+
+  -- A lifetime member whose Patrono clock still runs: only that clock moves.
+  u := pg_temp.id(27);
+  update public.profiles set paid = true, paid_until = public.membership_lifetime_until(), patron_until = v_days where id = u;
+  perform pg_temp.installment(u, 1, 'patron');
+  perform pg_temp.assert_clocks(u, public.membership_lifetime_until(), pg_temp.month_after(v_days),
+    'a lifetime member gets one month after the running Patrono clock');
+  perform pg_temp.assert_true(pg_temp.installment(u, 1, 'patron') is false, 'a replay is refused');
+  perform pg_temp.assert_clocks(u, public.membership_lifetime_until(), pg_temp.month_after(v_days), 'a replay adds no day');
 end $$;
 
 -- 5. Only the server calls the grant.

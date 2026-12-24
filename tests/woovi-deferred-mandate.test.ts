@@ -351,8 +351,10 @@ describe('when the first charge of a PIX Automático happens', () => {
     ['a card subscription that renews the clock', { paid_until: PAID_UNTIL, asaas_subscription_id: 'sub_card' }],
     ['an AbacatePay subscription that renews the clock', { paid_until: PAID_UNTIL, abacatepay_subscription_id: 'bill_1' }],
     ['an App Store subscription that runs', { ...store, native_store_platform: 'apple' }],
-    ['an App Store subscription that runs, whose renewal is unknown', { ...store, native_store_platform: 'apple', native_subscription_renews: false }],
+    ['an App Store subscription that runs, with renewal turned off', { ...store, native_store_platform: 'apple', native_subscription_renews: false }],
+    ['an App Store subscription that runs, whose renewal is unknown', { ...store, native_store_platform: 'apple', native_subscription_renews: null }],
     ['a Google Play subscription that runs', { ...store, native_store_platform: 'google', native_subscription_renews: true }],
+    ['a Google Play subscription that runs, whose renewal is unknown', { ...store, native_store_platform: 'google', native_subscription_renews: null }],
   ])('leaves the clock alone with %s', (_label, profile) => {
     expect(wooviRecurringStartFor(profile, memberPlan, on)).toEqual({ mode: 'now', append: false })
   })

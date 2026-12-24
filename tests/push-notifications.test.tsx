@@ -1100,8 +1100,11 @@ describe('where the app may ask', () => {
     expect(read('src/multiplayerLeagues.ts')).toContain("offerPushOptIn('league_join')")
     // Sign-out removes the token while the session is still valid.
     const auth = read('src/auth.tsx')
-    expect(auth.indexOf('await forgetPushDevice(identityRef.current)')).toBeGreaterThan(-1)
-    expect(auth.indexOf('await forgetPushDevice(identityRef.current)')).toBeLessThan(auth.indexOf('await supabase.auth.signOut()'))
+    expect(auth.indexOf('await forgetPushDevice(account)')).toBeGreaterThan(-1)
+    expect(auth.indexOf('await forgetPushDevice(account)')).toBeLessThan(auth.indexOf('await supabase.auth.signOut('))
+    // One sign-out in the app, so no other path can skip the removal.
+    expect(files.flatMap(({ code }) => code.match(/\bauth\.signOut\((?!\))/g) ?? [])).toHaveLength(1)
+    expect(files.flatMap(({ code }) => code.match(/\bsupabase\.auth\.signOut\(/g) ?? [])).toHaveLength(1)
     // The plugin is loaded only after the native checks.
     expect(read('src/pushNotifications.ts')).not.toMatch(/^import .*@capacitor\/push-notifications/m)
   })

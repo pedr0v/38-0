@@ -571,14 +571,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signInWithGoogle = async () => signInWithOAuth('google')
   const signInWithApple = async () => signInWithOAuth('apple')
 
+  // Only this device: the account stays open on the player's other ones.
   const signOut = async () => {
-    const supabase = await getSupabase()
-    // While the session is still valid: this device stops receiving the account's pushes.
-    await forgetPushDevice(identityRef.current)
-    if (supabase) await supabase.auth.signOut()
-    clearPendingReferral()
-    adoptSession(null)
-    setNativeStoreUserId(null)
+    if (userId) await leaveAccount(userId)
   }
 
   // `account` is the one the player was asked about. Another tab can sign in as someone else, or
@@ -622,35 +617,38 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })
     const { error } = deletion
     if (error) return { ok: false, error: failureCause(error) }
-    const signedOut = await leaveDeletedAccount(account)
+    const signedOut = await leaveAccount(account)
     return { ok: true, signedOut: signedOut ? isNextSignOut : undefined }
   }
 
   // The client can broadcast our own sign-out before its promise settles.
   const isNextSignOut = () => identityRef.current === null && profileGenerationRef.current === generation + 1
 
-  // After the delete: this device forgets the deleted account, and only it. Another tab can sign in
-  // as someone else before this tab hears of it, so the stored session is read again, after the
-  // push device (its removal can wait on the network) and right before the sign-out. A session of
-  // another account stays, with its push device, and this tab shows it. Otherwise the sign-out is
-  // local: the deleted account's tokens died with it, and a global one would go out with whatever
-  // token the client holds.
-  const leaveDeletedAccount = async (account: string) => {
+  // After a sign-out or a delete: this device forgets `account`, and only it. The push device goes
+  // first, while the session is still valid. Another tab can sign in as someone else before this
+  // tab hears of it, so the stored session is read again, after the push device (its removal can
+  // wait on the network) and right before the sign-out. A session of another account stays, with
+  // its push device, and this tab shows it. Otherwise the sign-out is local: the client's default is
+  // global, which ends the account on every device of the player.
+  const leaveAccount = async (account: string) => {
+    // The account can also end by itself on the way (a refresh refused, a sign-out in another tab):
+    // what it left on this device is still cleaned.
+    const isLeaving = () => isSessionCurrent() || isNextSignOut()
     const supabase = await getSupabase()
-    if (!isSessionCurrent()) return
+    if (!isLeaving()) return
     await forgetPushDevice(account)
-    if (!isSessionCurrent()) return
+    if (!isLeaving()) return
     const stored = supabase
       ? await supabase.auth.getSession().then(({ data }) => data.session, () => null)
       : null
-    if (!isSessionCurrent()) return
+    if (!isLeaving()) return
     const survivor = stored && stored.user.id !== account ? stored : null
     if (supabase && !survivor) {
       const failure = await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
-      if (!isSessionCurrent() && !isNextSignOut()) return
+      if (!isLeaving()) return
       if (failure) {
         // The client keeps the session when the logout call fails, and a reload would open the
-        // deleted account again.
+        // account again.
         const { name, status } = failure as { name?: string; status?: number }
         console.warn('[auth] local sign-out failed:', name, status)
         dropStoredSession(account)

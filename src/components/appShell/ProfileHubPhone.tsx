@@ -23,6 +23,7 @@ import { trackSheetOpen } from '../../shellEvents'
 import { fanGameNote, guideLinks, siteLinks } from '../../siteLinks'
 import { trophyTotals } from '../../trophyTotals'
 import { useConfirmedAction } from '../../useConfirmedAction'
+import { useServerClock } from '../../useServerClock'
 import { ClubCrest } from '../ClubIdentity'
 import { MembershipBadge } from '../MembershipBadge'
 import { OverlaySheet } from '../OverlaySheet'
@@ -77,7 +78,7 @@ export function ProfileHubPhone({
   const memberPrice = useMemberCallPrice()
   const offerOnScreen = useMemberCallSlot('page', showOffer)
   const hub = useProfileHubData(signedIn ? auth.userId : null)
-  const [now] = useState(() => Date.now())
+  const { serverTime } = useServerClock()
   const [haptics, setHaptics] = useState(hapticsEnabled)
   const [helpPage, setHelpPage] = useState<HelpPage | null>(null)
   const [signingOut, setLeaving] = useState<'signout' | null>(null)
@@ -106,7 +107,7 @@ export function ProfileHubPhone({
     .join(' · ')
 
   const totals = trophyTotals(effectiveCareer(loadCareer()), loadRecords())
-  const streak = liveDailyStreak(loadDailyStreak(), challengeDayIndex(now))
+  const streak = liveDailyStreak(loadDailyStreak(), challengeDayIndex(serverTime))
   const rooms = totals.kindTotals.multiplayer.campaigns
 
   const links = siteLinks(nativeExperience)

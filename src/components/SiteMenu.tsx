@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useAuth } from '../authContext'
 import { dailyAttemptState } from '../dailyAttempts'
 import { todaysChallenge } from '../engine/daily'
@@ -7,6 +6,7 @@ import { memberPerksShortLine } from '../membershipPerks'
 import { isNativeExperience } from '../native'
 import { siteLinks } from '../siteLinks'
 import { soloCompetitions } from '../soloCompetitions'
+import { useServerClock } from '../useServerClock'
 import { OverlaySheet } from './OverlaySheet'
 import { PushSettings } from './PushSettings'
 import './SiteMenu.css'
@@ -55,8 +55,8 @@ const LANG_LABELS: Record<Lang, string> = { pt: 'PT', en: 'EN', es: 'ES' }
 
 // The Daily line reads local attempts only, so the menu stays network-silent.
 function useDailyLine(paid: boolean, scope: string | null): string {
-  const [now] = useState(() => Date.now())
-  const challenge = todaysChallenge('wc', now)
+  const { serverTime } = useServerClock()
+  const challenge = todaysChallenge('wc', serverTime)
   const { left } = dailyAttemptState(challenge, 'main', paid, scope)
   return left > 0
     ? L(`#${challenge.number} · ${left} hoje`, `#${challenge.number} · ${left} left`, `#${challenge.number} · ${left} hoy`)

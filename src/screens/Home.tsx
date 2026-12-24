@@ -83,6 +83,8 @@ import { dailyRetryCallCopy, soloCompetitionUpsellSurface } from '../membershipC
 import { isNativeApp, isNativeExperience } from '../native'
 import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
 import { useCompetitionLaunch } from '../useCompetitionLaunch'
+import { serverMoment, serverNow } from '../serverClock'
+import { useServerClock } from '../useServerClock'
 import { adsAllowedOnHost } from '../ads'
 import { RankingExplainer } from '../components/RankingExplainer'
 import { holdFocusOnBackdropPress, useDialogFocusTrap } from '../components/useDialogFocusTrap'
@@ -254,21 +256,20 @@ function summarizeDuelScoreboard(
 }
 
 function LiveDailyCountdown({ targetMs, onElapsed }: { targetMs: number; onElapsed: () => void }) {
-  const [now, setNow] = useState(() => Date.now())
+  const { serverTime, refresh } = useServerClock()
   const elapsedTarget = useRef<number | null>(null)
   useEffect(() => {
     const tick = () => {
-      const next = Date.now()
-      setNow(next)
-      if (next >= targetMs && elapsedTarget.current !== targetMs) {
+      refresh()
+      if (serverNow() >= targetMs && elapsedTarget.current !== targetMs) {
         elapsedTarget.current = targetMs
         onElapsed()
       }
     }
     const timer = window.setInterval(tick, 1000)
     return () => window.clearInterval(timer)
-  }, [targetMs, onElapsed])
-  const seconds = Math.max(0, Math.floor((targetMs - now) / 1000))
+  }, [targetMs, onElapsed, refresh])
+  const seconds = Math.max(0, Math.floor((targetMs - serverTime) / 1000))
   const pad = (n: number) => String(n).padStart(2, '0')
   return <>{pad(Math.floor(seconds / 3600))}:{pad(Math.floor((seconds % 3600) / 60))}:{pad(seconds % 60)}</>
 }
@@ -611,19 +612,19 @@ export function Home({
 
   // Competition phases only need a coarse refresh. The per-second Daily countdown is isolated in a
   // tiny child component so it does not re-render the full Home tree or re-read local persistence.
-  const [now, setNow] = useState(() => Date.now())
+  const { now, serverTime, refresh: refreshClock } = useServerClock()
   useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 60_000)
+    const t = setInterval(refreshClock, 60_000)
     return () => clearInterval(t)
-  }, [])
+  }, [refreshClock])
   // A competition that opens brings its cards in at once, and each card asks competitionAccess with
   // `now`: move it at that moment too, or the new cards stay closed until the next minute.
   const seenCompetitionLaunch = useRef(competitionLaunch)
   useEffect(() => {
     if (seenCompetitionLaunch.current === competitionLaunch) return
     seenCompetitionLaunch.current = competitionLaunch
-    setNow(Date.now())
-  }, [competitionLaunch])
+    refreshClock()
+  }, [competitionLaunch, refreshClock])
   // The menu opens the Daily card or the solo grid: scroll there once per request, then report back.
   const scheduleFocusSection = useEffectEvent((): number | null => {
     if (!focusSection) return null
@@ -643,13 +644,13 @@ export function Home({
     return () => window.cancelAnimationFrame(frame)
   }, [focusNonce])
   const dailyGroup = groupForDaily(league, mode)
-  const mainChallenge = launchVisibleDailyChallenge(todaysChallenge(dailyGroup, now))
-  const extraDayIndex = extraChallengeDayIndex(now)
+  const mainChallenge = launchVisibleDailyChallenge(todaysChallenge(dailyGroup, serverTime))
+  const extraDayIndex = extraChallengeDayIndex(serverTime)
   useEffect(() => {
     applyExtraDailyAmnesty20260718(extraDayIndex, auth.userId)
   }, [auth.userId, extraDayIndex])
   const activeExtraChallenge = dailyExtraChallengeFor(extraDayIndex)
-  const upcomingExtraChallenge = nextExtraChallengeFor(now)
+  const upcomingExtraChallenge = nextExtraChallengeFor(serverTime)
   const extraChallenge = activeExtraChallenge ?? upcomingExtraChallenge
   const showExtraTab = mainChallenge.dayIndex >= DAILY_DUEL_EXTRA_FIRST_DAY_INDEX && extraChallenge !== null
   const [selectedDailySlot, setSelectedDailySlot] = useState<DailyChallengeSlot>('main')
@@ -712,10 +713,10 @@ export function Home({
   const dailyAccess = dailyChallengeAccess(challenge.league, challenge.mode, paid, now)
   const dailyLocked = extraTimeLocked || !dailyAccess.canEnter
   const nextDailyAt = dailySlot === 'extra'
-    ? now + (extraTimeLocked
-        ? msUntilExtraUnlock(challenge.dayIndex, now)
-        : msUntilNextExtraChallenge(now))
-    : now + msUntilNextChallenge(now)
+    ? serverTime + (extraTimeLocked
+        ? msUntilExtraUnlock(challenge.dayIndex, serverTime)
+        : msUntilNextExtraChallenge(serverTime))
+    : serverTime + msUntilNextChallenge(serverTime)
   const scheduledDuel = challenge.duel?.scheduled
   const challengeDayIndex = challenge.dayIndex
   const scheduledTodayDuelNames = useMemo(
@@ -935,11 +936,12 @@ export function Home({
   // Replayable and verifier-friendly: traced clients derive match RNG from the seed + draft choices.
   const playDaily = (slot: DailyChallengeSlot = dailySlot): boolean => {
     const clickNow = Date.now()
+    const clickServerTime = serverMoment(clickNow)
     const liveChallenge = slot === 'extra'
-      ? dailyExtraChallengeFor(extraChallengeDayIndex(clickNow))
-      : todaysChallenge(groupForDaily(league, mode), clickNow)
+      ? dailyExtraChallengeFor(extraChallengeDayIndex(clickServerTime))
+      : todaysChallenge(groupForDaily(league, mode), clickServerTime)
     if (!liveChallenge) {
-      setNow(clickNow)
+      refreshClock()
       return false
     }
     const ch = launchVisibleDailyChallenge(liveChallenge)
@@ -1552,7 +1554,7 @@ export function Home({
           daily={{
             kicker: `${dailySlotName(dailySlot)} #${challenge.number}`,
             timerLabel: extraTimeLocked ? L('libera em', 'unlocks in', 'se abre en') : L('novo em', 'new in', 'nuevo en'),
-            countdown: <LiveDailyCountdown targetMs={nextDailyAt} onElapsed={() => setNow(Date.now())} />,
+            countdown: <LiveDailyCountdown targetMs={nextDailyAt} onElapsed={refreshClock} />,
             duel: todayDuelNames ? { a: todayDuelNames.A, b: todayDuelNames.B } : null,
             competition: competitionName(challenge.league, challenge.mode),
             namesPending: todayDuelNamesPending,
@@ -1560,7 +1562,7 @@ export function Home({
             played: todayDuelPlayers,
             leader: jogarLeader ? { name: jogarLeader.display_name, points: jogarLeader.points } : null,
             top: jogarBoard === 'ready' ? topLeaderboardRows.map((row) => ({ name: row.display_name, points: row.points })) : [],
-            streak: jogarStreak(loadDailyStreak(auth.userId), mainChallenge.dayIndex, now),
+            streak: jogarStreak(loadDailyStreak(auth.userId), mainChallenge.dayIndex, serverTime),
             state: extraTimeLocked ? 'time' : dailyLocked ? (dailyAccess.shouldUpsell ? 'member' : 'soon') : dailyDone ? 'done' : 'play',
             extra: dailySlot === 'extra',
             perfect: dailyPerfect,
@@ -1616,7 +1618,7 @@ export function Home({
           onFreeDraft={() => setFreeDraftOpen(true)}
           edition={shellRail ? (
             <>
-              <span>{editionDate(now)} · {L(`edição nº ${mainChallenge.number}`, `edition no. ${mainChallenge.number}`, `edición n.º ${mainChallenge.number}`)}</span>
+              <span>{editionDate(serverTime)} · {L(`edição nº ${mainChallenge.number}`, `edition no. ${mainChallenge.number}`, `edición n.º ${mainChallenge.number}`)}</span>
               <span>{collectionLine()}</span>
             </>
           ) : undefined}
@@ -1646,7 +1648,7 @@ export function Home({
       ) : (
       <main className="h1a-page">
         <p className="h1a-edition">
-          <span>{editionDate(now)}</span>
+          <span>{editionDate(serverTime)}</span>
           <span>{L(`Edição nº ${mainChallenge.number}`, `Edition no. ${mainChallenge.number}`, `Edición n.º ${mainChallenge.number}`)}</span>
           <span>{collectionLine()}</span>
         </p>
@@ -1703,7 +1705,7 @@ export function Home({
                   {extraTimeLocked
                     ? L('libera em', 'unlocks in', 'se abre en')
                     : L('novo em', 'new in', 'nuevo en')}{' '}
-                  <b><LiveDailyCountdown targetMs={nextDailyAt} onElapsed={() => setNow(Date.now())} /></b>
+                  <b><LiveDailyCountdown targetMs={nextDailyAt} onElapsed={refreshClock} /></b>
                 </span>
               </div>
 

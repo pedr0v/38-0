@@ -112,6 +112,19 @@ describe('daily agenda client', () => {
     expect(dailyAgendaConfirmed('main')).toBe(false)
   })
 
+  it('asks for the right day when the answer for the wrong one is what corrected the clock', async () => {
+    supabaseMocks.rpc.mockImplementation(async (_name: string, { p_challenge_date }: { p_challenge_date: string }) => ({
+      data: [{ ...agendaRow('main'), challenge_date: p_challenge_date, day_index: Number(p_challenge_date.slice(-2)) }],
+      error: null,
+    }))
+    const wrongDay = loadDailyAgenda('2026-08-05')
+    const sameDay = loadDailyAgenda('2026-08-05')
+    const rightDay = loadDailyAgenda('2026-08-06')
+    await Promise.all([wrongDay, sameDay, rightDay])
+    expect(supabaseMocks.rpc.mock.calls.map(([, args]) => args.p_challenge_date)).toEqual(['2026-08-05', '2026-08-06'])
+    expect(dailyAgendaEtag('main', 6)).toBe(ETAG)
+  })
+
   it('ignores malformed rows rather than trusting a bad etag', async () => {
     supabaseMocks.rpc.mockResolvedValue({ data: [{ ...agendaRow('main'), etag: 'not-a-sha' }], error: null })
     const state = await loadDailyAgenda('2026-08-06')

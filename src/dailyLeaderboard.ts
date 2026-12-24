@@ -26,6 +26,7 @@ import { noteServerEngineSchedule } from './engineSchedule'
 import { noteServerEngine } from './engineSkew'
 import { functionErrorMessage } from './functionError'
 import { reconcileDailyAttempts } from './persistence'
+import { serverMoment, serverNow } from './serverClock'
 import { activeStorageUser, scopedStorageKey, type StorageScope } from './storageScope'
 
 export const DAILY_LEADERBOARD_COLLAPSED_LIMIT = 3
@@ -232,7 +233,8 @@ function invalidateDailyDuelResultCache(dayIndex: number, slot: DailyChallengeSl
 }
 
 function dailyDuelResultCacheTtl(dayIndex: number, slot: DailyChallengeSlot, now: number): number {
-  const activeDayIndex = slot === 'extra' ? extraChallengeDayIndex(now) : challengeDayIndex(now)
+  const serverTime = serverMoment(now)
+  const activeDayIndex = slot === 'extra' ? extraChallengeDayIndex(serverTime) : challengeDayIndex(serverTime)
   return dayIndex < activeDayIndex
     ? DAILY_DUEL_RESULT_PAST_TTL_MS
     : DAILY_DUEL_RESULT_TODAY_TTL_MS
@@ -274,7 +276,7 @@ function readDailyDuelResultCache(dayIndex: number, slot: DailyChallengeSlot, no
 }
 
 function pruneDailyDuelResultStorage(currentKey: string, now: number): void {
-  const oldestKeptDay = challengeDayIndex(now) - 1
+  const oldestKeptDay = challengeDayIndex(serverMoment(now)) - 1
   for (let index = localStorage.length - 1; index >= 0; index--) {
     const key = localStorage.key(index)
     if (!key?.startsWith(DAILY_DUEL_RESULT_CACHE_PREFIX) || key === currentKey) continue
@@ -946,7 +948,7 @@ const TERMINAL_DAILY_SUBMIT_ERRORS = new Set([
 function refusedForGood(input: DailyChallengeScoreSubmission, error: string): boolean {
   if (TERMINAL_DAILY_SUBMIT_ERRORS.has(error)) return true
   if (error !== 'invalid-challenge') return false
-  const now = Date.now()
+  const now = serverNow()
   const currentDayIndex = input.slot === 'extra' ? extraChallengeDayIndex(now) : challengeDayIndex(now)
   return challengeDayFromNumber(input.dailyNumber) < currentDayIndex - DAILY_RANKED_DAYS_BACK
 }

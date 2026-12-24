@@ -1,6 +1,7 @@
 import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js'
 import { backendFetch } from '../backendStatus'
 import { retryRefusedSession, type SessionSource } from '../refusedSession'
+import { noteResponseTime } from '../responseClock'
 
 // Both values are public/anon by design — Row Level Security (see supabase/migrations) is what
 // actually guards the data. When they're absent (local dev, or before the project is wired) the
@@ -42,8 +43,9 @@ export async function getSupabase(): Promise<SupabaseClient | null> {
         flowType: 'pkce',
       },
       // backendFetch tells "the backend does not answer" apart from "the device is offline"
-      // (src/backendStatus.ts); retryRefusedSession refreshes a session the server refused as expired.
-      global: { fetch: retryRefusedSession(backendFetch(url, anon), url, () => auth) },
+      // (src/backendStatus.ts); noteResponseTime reads the time of the server from its answers;
+      // retryRefusedSession refreshes a session the server refused as expired.
+      global: { fetch: retryRefusedSession(noteResponseTime(backendFetch(url, anon), url), url, () => auth) },
     })
     auth = client.auth
     return client

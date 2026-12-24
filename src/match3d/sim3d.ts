@@ -7,6 +7,7 @@ import {
   FIXED_DT,
   launchBallToTarget,
   launchGroundPass,
+  returnDeadBall,
   stepBallPhysics,
   type BallPhysicsState,
 } from './physics'
@@ -580,6 +581,9 @@ function maybeFlagOffside(
   }
 }
 
+/** The ball lies still on the spot for this long before the restart. */
+const OFFSIDE_BALL_REST_S = 0.1
+
 function callOffsideWhistle(state: Sim3DState, po: PendingOffside): void {
   const restartX = clamp(po.lineX, -PITCH_LENGTH_M / 2 + 2, PITCH_LENGTH_M / 2 - 2)
   state.pendingOffside = null
@@ -588,7 +592,7 @@ function callOffsideWhistle(state: Sim3DState, po: PendingOffside): void {
   state.isFreeKickGoal = false
   state.action = 'offside'
   state.ballState = 'dead-ball'
-  state.ball = createBallPhysics(restartX, po.z)
+  state.ball.spin = 0
   state.offsideLineX = po.lineX
   state.offsideTimer = 1.75
   state.offsideCooldown = 9
@@ -1570,11 +1574,10 @@ export function stepSim3D(
       resetPlayersToKickoff(state, kickOffSide)
     }
   } else if (state.offsideTimer > 0) {
+    if (state.activeOffside) {
+      returnDeadBall(state.ball, state.activeOffside.x, state.activeOffside.z, state.offsideTimer - OFFSIDE_BALL_REST_S, dt)
+    }
     state.offsideTimer -= dt
-    state.ball.vx = 0
-    state.ball.vy = 0
-    state.ball.vz = 0
-    state.ball.y = BALL_RADIUS
     state.action = 'offside'
     if (state.activeOffside) {
       const defSide: 'left' | 'right' = state.activeOffside.side === 'left' ? 'right' : 'left'
@@ -1582,7 +1585,7 @@ export function stepSim3D(
       const takerIdx = closestOutfieldIndex(state.players, defSide, state.activeOffside.x, state.activeOffside.z)
       const taker = state.players[takerIdx]
       const closeEnough = Math.hypot(taker.x - state.activeOffside.x, taker.z - state.activeOffside.z) <= 1.25
-      if (state.offsideTimer <= 0 && closeEnough) {
+      if (state.offsideTimer <= 0 && closeEnough && state.ball.y <= BALL_RADIUS) {
         taker.vx = 0
         taker.vz = 0
         taker.facing = dir * (Math.PI / 2)
@@ -1597,7 +1600,7 @@ export function stepSim3D(
         state.holdTimer = 0.35
         state.activeOffside = null
       } else if (state.offsideTimer <= 0) {
-        // Keep waiting smoothly until the taker reaches the offside spot.
+        // Keep waiting smoothly until the taker reaches the offside spot and the ball is on the grass.
         state.offsideTimer = dt
       }
     }

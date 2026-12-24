@@ -648,7 +648,6 @@ describe('3D match simulation and viewer', () => {
         expect(sim.ballState).toBe('dead-ball')
         expect(sim.activeOffside.playerIndex).toBe(9)
         expect(sim.offsideLineX).toBeLessThan(23)
-        expect(sim.ball.x).toBeCloseTo(restartLineX, 4)
         expect(sim.activeOffside.x).toBeCloseTo(restartLineX, 4)
       } else if (sawOffside && sim.action === 'free-kick') {
         sawRestart = true
@@ -705,7 +704,6 @@ describe('3D match simulation and viewer', () => {
       if (!sawDisallowedOffside) expect(scored).toBeUndefined()
       if (sim.action === 'offside' && sim.activeOffside) {
         sawDisallowedOffside = true
-        expect(sim.ball.x).toBeCloseTo(24, 4)
         expect(sim.activeGoal).toBeNull()
       } else if (sawDisallowedOffside && sim.action === 'free-kick') {
         sawLineRestart = true
@@ -716,6 +714,64 @@ describe('3D match simulation and viewer', () => {
     }
     expect(sawDisallowedOffside).toBe(true)
     expect(sawLineRestart).toBe(true)
+  })
+
+  it('brings the ball to the offside spot without a jump and restarts on time', () => {
+    let airborne = 0
+    // These seeds call an offside with the ball more than 30 m from the spot.
+    for (const [seed, home, style] of [[15, false, 'balanced'], [55, false, 'offensive'], [130, true, 'offensive'], [465, false, 'balanced']] as const) {
+      const sim = createSim3DState(home, seed, '4-3-3', style)
+      let calls = 0
+      let stoppedFor = 0
+      for (let frame = 0; frame < 60 * 80; frame += 1) {
+        const before = { ...sim.ball }
+        const wasOffside = sim.action === 'offside'
+        const spot = sim.activeOffside
+        stepSim3D(sim, 20, 90, null)
+        if (sim.action !== 'offside' && !wasOffside) continue
+        expect(Math.hypot(sim.ball.x - before.x, sim.ball.y - before.y, sim.ball.z - before.z), `seed ${seed}, frame ${frame}`).toBeLessThan(1)
+        if (!wasOffside) {
+          calls += 1
+          stoppedFor = 0
+          if (before.y > 1) airborne += 1
+        } else if (sim.action === 'offside') {
+          stoppedFor += FIXED_DT
+        } else {
+          expect(sim.action).toBe('free-kick')
+          expect(stoppedFor).toBeLessThan(1.8)
+          expect(before.x).toBeCloseTo(spot!.x, 4)
+          expect(before.z).toBeCloseTo(spot!.z, 4)
+          expect(before.y).toBe(BALL_RADIUS)
+        }
+      }
+      expect(calls).toBeGreaterThan(0)
+      expect(sim.action).not.toBe('offside')
+    }
+    expect(airborne).toBeGreaterThan(0)
+  })
+
+  it('brings a ball out of the net through the goal mouth when an offside goal is disallowed', () => {
+    const sim = createSim3DState(true, 15)
+    const goal: Sim3DGoal = { event: { minute: 26, team: 'user', scorer: 'Striker' }, index: 0, ready: true }
+    sim.ballState = 'in-flight'
+    setAction(sim, 'shot')
+    sim.shotWillScore = true
+    sim.flightTimer = 0.5
+    sim.activeGoal = { ...goal, key: '26:0', side: 'left' }
+    sim.pendingOffside = { side: 'left', playerIndex: 9, x: 30, z: 24, lineX: 30, triggerIn: 9 }
+    Object.assign(sim.ball, { x: 52, y: 1, z: 3, vx: 30, vy: 0, vz: 2, spin: 0 })
+    let behindLine = 0
+    for (let frame = 0; frame < 60 * 3 && sim.action !== 'free-kick'; frame += 1) {
+      expect(stepSim3D(sim, 26, 90, goal)).toBeUndefined()
+      if (sim.ball.x <= 52.5) continue
+      behindLine += 1
+      expect(sim.ball.x).toBeLessThanOrEqual(52.5 + 2.15)
+      expect(Math.abs(sim.ball.z)).toBeLessThanOrEqual(3.66)
+    }
+    expect(behindLine).toBeGreaterThan(0)
+    expect(sim.action).toBe('free-kick')
+    expect(sim.ball.x).toBeCloseTo(30, 4)
+    expect(sim.ball.z).toBeCloseTo(24, 4)
   })
 
   it('scores a direct curling free-kick goal over the wall when a goal is ready in shooting range', () => {

@@ -699,7 +699,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // connection and the other tabs. A renewal of `account` on its way during the removal above
       // stores it again: then the client asks for one more logout, and keeps the session if it fails.
       const kept = supabase && await supabase.auth.signOut({ scope: 'local' }).then(({ error }) => error, (e: unknown) => e)
-      if (kept) dropStoredSession(account)
+      if (kept && isLeaving()) dropStoredSession(account)
     }
     if (isSessionCurrent()) adoptSession(survivor)
     return !survivor

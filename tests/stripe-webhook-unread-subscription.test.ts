@@ -60,7 +60,13 @@ const world = {
   grantKeys: new Set<string>(),
   grants: [] as Row[],
   referrals: [] as unknown[],
+  /** The account's row of referral_first_purchases, and how many commissions were written to it. */
+  purchase: null as Row | null,
+  commissions: 0,
+  /** What invoices.retrieve throws, while set. */
+  invoiceUnread: null as Error | null,
   attemptsUnreadable: false,
+  profileUnreadable: false,
   /** The column whose write fails. */
   failingWrite: null as string | null,
 }
@@ -81,7 +87,12 @@ class FakeStripe {
     },
     list: async () => ({ data: [] }),
   }
-  invoices = { retrieve: async () => ({ payment_intent: 'pi_new' }) }
+  invoices = {
+    retrieve: async () => {
+      if (world.invoiceUnread) throw world.invoiceUnread
+      return { payment_intent: 'pi_new' }
+    },
+  }
 }
 
 const time = (value: unknown) => Date.parse(String(value))
@@ -112,10 +123,25 @@ function grant(params: Row): boolean {
   return true
 }
 
+/** referral_record_payment (0136): one first purchase per account, the earliest by date and key. */
+function recordReferral(params: Row): string {
+  world.referrals.push(params.p_payment_key)
+  const { purchase } = world
+  if (purchase?.payment_key === params.p_payment_key) return 'duplicate'
+  const order = (at: unknown, key: unknown) => `${new Date(time(at)).toISOString()} ${String(key)}`
+  if (purchase && order(purchase.purchased_at, purchase.payment_key) <= order(params.p_purchased_at, params.p_payment_key)) return 'later-purchase'
+  if (!purchase) world.commissions += 1
+  world.purchase = {
+    payment_key: params.p_payment_key, checkout_id: params.p_checkout_id, invoice_id: params.p_invoice_id,
+    amount: params.p_amount, purchased_at: params.p_purchased_at,
+  }
+  return 'commission-recorded'
+}
+
 const db = {
   rpc: async (name: string, params: Row) => {
     if (name === 'grant_billing_entitlement') return { data: grant(params), error: null }
-    if (name === 'referral_record_payment') world.referrals.push(params.p_payment_key)
+    if (name === 'referral_record_payment') return { data: recordReferral(params), error: null }
     return { data: null, error: null }
   },
   from: (table: string) => {
@@ -138,6 +164,7 @@ const db = {
       order: () => query,
       limit: () => query,
       maybeSingle: async () => table === 'billing_attempts' && world.attemptsUnreadable
+        || table === 'profiles' && world.profileUnreadable
         ? { data: null, error: { code: '57014' } }
         : { data: matched()[0] ?? null, error: null },
       update: (values: Row) => { update = values; return query },
@@ -223,7 +250,11 @@ beforeEach(() => {
   world.grantKeys = new Set()
   world.grants = []
   world.referrals = []
+  world.purchase = null
+  world.commissions = 0
+  world.invoiceUnread = null
   world.attemptsUnreadable = false
+  world.profileUnreadable = false
   world.failingWrite = null
   senders.ga4.mockClear()
   senders.posthog.mockClear()
@@ -354,6 +385,31 @@ describe('a resend repeats nothing and passes over nothing newer', () => {
     expect(senders.posthog.mock.calls.map(([, change]) => (change as Row).applied)).toEqual([true, false, false])
   })
 
+  it('reports the purchase of a checkout read at once only once', async () => {
+    world.subscriptions.set('sub_new', subscription())
+    expect(await completed()).toEqual(OK)
+    expect(await completed()).toEqual(OK)
+    expect(senders.ga4).toHaveBeenCalledTimes(1)
+    expect(senders.ga4.mock.calls[0][1]).toMatchObject({ value: 15, currency: 'USD', transactionId: 'sub_new' })
+  })
+
+  // Without the invoice there is no payment id, and the referral is keyed by the session instead.
+  it.each([
+    ['first', ['cs_new', 'pi_new']],
+    ['second', ['pi_new', 'cs_new']],
+  ])('keeps one referral and one commission when only the %s delivery cannot read the invoice', async (which, keys) => {
+    const down = stripeError('Stripe is down', 500)
+    world.invoiceUnread = which === 'first' ? down : null
+    await grantedUnread()
+    world.invoiceUnread = which === 'second' ? down : null
+    expect(await completed()).toEqual(OK)
+    expect(world.referrals).toEqual(keys)
+    expect(world.commissions).toBe(1)
+    // The session and the invoice are on the row whatever its key, so a refund still finds it.
+    expect(world.purchase).toMatchObject({ amount: 15, checkout_id: 'cs_new', invoice_id: 'in_new' })
+    expect(senders.ga4).toHaveBeenCalledTimes(1)
+  })
+
   it('leaves a cancellation that arrived in between', async () => {
     await grantedUnread()
     await deliver('customer.subscription.deleted', PAID_AT + 60, subscription({ status: 'canceled' }))
@@ -408,24 +464,88 @@ describe('a subscription that is over gives no access', () => {
     world.subscriptions.set('sub_new', subscription({ status }))
     expect(await completed()).toEqual(OK)
     expect(world.profile).toMatchObject({ paid: false, patron_until: null })
+    expect(await completed()).toEqual(OK)
+    expect(senders.ga4).not.toHaveBeenCalled()
+    // PostHog still gets what was sold.
+    await vi.waitFor(() => expect(senders.posthog).toHaveBeenCalledTimes(2))
+    expect(senders.posthog.mock.calls[0][1]).toMatchObject({ paid: false, applied: true, details: { cycle: 'monthly', method: 'card', amount: 15 } })
   })
 
   it.each(['canceled', 'incomplete_expired', 'unpaid'])('takes back the first delivery when the resend reads %s', async (status) => {
     await grantedUnread(subscription({ status }))
     expect(await completed()).toEqual(OK)
-    expect(world.profile).toMatchObject({ paid: false, renews_at: null })
-    expect(asPatron()).toBe(false)
+    expect(world.profile).toMatchObject({ paid: false, renews_at: null, patron_until: null })
     await completed()
     expect(world.grants).toHaveLength(2)
     expect(senders.ga4).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports the end of a Patrono, though its date is cleared', async () => {
+    await grantedUnread(subscription({ status: 'canceled' }))
+    await completed()
+    await vi.waitFor(() => expect(senders.posthog).toHaveBeenCalledTimes(3))
+    const ended = senders.posthog.mock.calls.map(([, change]) => change as Row).filter((change) => !change.paid && change.applied)
+    expect(ended).toEqual([expect.objectContaining({ before: expect.objectContaining({ active: true, tier: 'patron' }) })])
+  })
+
+  it('clears the date after any number of unread deliveries', async () => {
+    await grantedUnread(subscription({ status: 'canceled' }))
+    world.unread = stripeError('Stripe is down', 500)
+    expect(await completed()).toEqual(RESEND)
+    world.unread = null
+    expect(await completed()).toEqual(OK)
+    expect(world.profile).toMatchObject({ paid: false, patron_until: null })
+  })
+
+  it('answers an error when the date cannot be cleared, and the next resend clears it', async () => {
+    await grantedUnread(subscription({ status: 'canceled' }))
+    world.failingWrite = 'patron_until'
+    expect(await completed()).toMatchObject({ status: 500 })
+    expect(world.profile.paid).toBe(false)
+    world.failingWrite = null
+    expect(await completed()).toEqual(OK)
+    expect(world.profile).toMatchObject({ paid: false, patron_until: null })
+    expect(world.grants).toHaveLength(2)
+  })
+
+  it.each([
+    ['longer than the provisional one', iso(YEAR_END)],
+    ['bought after the first delivery', iso(MONTH_END + 40 * DAY)],
+  ])('keeps a Patrono date %s', async (name, patronUntil) => {
+    const before = name.startsWith('longer')
+    if (before) world.profile.patron_until = patronUntil
+    await grantedUnread(subscription({ status: 'canceled' }))
+    if (!before) world.profile.patron_until = patronUntil
+    expect(await completed()).toEqual(OK)
+    expect(world.profile).toMatchObject({ paid: false, patron_until: patronUntil })
+  })
+
+  it.each([
+    ['read', false],
+    ['unread', true],
+  ])('keeps the Patrono days paid in Brazil that the provisional date covered: profile %s', async (_name, profileUnreadable) => {
+    const paidUntil = iso(PAID_AT + 20 * DAY)
+    world.profile = { ...world.profile, paid: true, paid_until: paidUntil, patron_until: paidUntil }
+    world.profileUnreadable = profileUnreadable
+    world.unread = stripeError('Stripe is down', 500)
+    expect(await completed()).toEqual(RESEND)
+    world.profileUnreadable = false
+    expect(await completed()).toEqual(RESEND)
+    world.unread = null
+    world.subscriptions.set('sub_new', subscription({ status: 'canceled' }))
+    expect(await completed()).toEqual(OK)
+    expect(world.profile).toMatchObject({ paid: true, paid_until: paidUntil })
+    expect(time(world.profile.patron_until)).toBeGreaterThanOrEqual(time(paidUntil))
   })
 
   it('keeps the time a Brazilian payment still gives when it takes the card access back', async () => {
     const paidUntil = iso(YEAR_END)
     world.profile = { ...world.profile, paid: true, paid_until: paidUntil }
     await grantedUnread(subscription({ status: 'canceled' }))
+    expect(asPatron()).toBe(true)
     await completed()
     expect(world.profile).toMatchObject({ paid: true, paid_until: paidUntil })
+    expect(membership.membershipOf(world.profile).tier).toBe('member')
   })
 
   it('takes nothing back from an event that was applied with its subscription', async () => {

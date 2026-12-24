@@ -4,7 +4,7 @@
 // written here, only while that event is still the newest Stripe event of the profile.
 import type { BillingDbClient } from './billing.ts'
 import type { MembershipTier } from './brPlans.ts'
-import { errorName } from './errorLabel.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
 import { stripeOfferPlanFromRequest } from './stripeOffers.ts'
 
 /** Patrono by card lasts this much longer than its period, so a renewal has time to arrive. */
@@ -44,8 +44,10 @@ export async function stripeSessionTier(db: BillingDbClient, session: StripeSess
 
 /**
  * The Patrono clock of a session whose subscription was not read: one period from the session. The
- * session opens before its subscription starts, so this never passes the real end, and the real end
- * replaces it later.
+ * session opens before its subscription starts, so this ends before the real clock, except around
+ * the end of a month: opened on January 30 and paid on January 31, both months end on February 28,
+ * and this one can end later in that day. The excess is under a day and is never taken back; a
+ * later real end replaces this one.
  */
 export function provisionalPatronUntil(session: StripeSessionTerms, eventCreated: number): string {
   const start = new Date((session.created ?? eventCreated) * 1000)
@@ -55,6 +57,41 @@ export function provisionalPatronUntil(session: StripeSessionTerms, eventCreated
   // January 31 plus a month overflows into March; Stripe bills on the last day of February.
   if (end.getUTCDate() !== start.getUTCDate()) end.setUTCDate(0)
   return stripePatronUntil(end.getTime())
+}
+
+/**
+ * The provisional clock as it is granted. SQL keeps only the later clock, so Patrono time the account
+ * already had cannot be put back once this one covers it. Such an account gets one millisecond more,
+ * which is no longer the value clearProvisionalPatronUntil clears. An unread profile counts as one.
+ */
+export async function grantableProvisionalPatronUntil(db: BillingDbClient, userId: string, provisional: string): Promise<string> {
+  const end = Date.parse(provisional)
+  let hadPatron = true
+  try {
+    const { data, error } = await db.from('profiles').select('patron_until').eq('id', userId).maybeSingle()
+    if (error) throw new Error(error.code ?? 'unknown')
+    const current = Date.parse(String(data?.patron_until ?? ''))
+    hadPatron = current > Date.now() && current !== end
+  } catch (error) {
+    console.warn('[stripe-webhook] Patrono clock not read before a provisional grant', errorMessage(error))
+  }
+  return hadPatron ? new Date(end + 1).toISOString() : provisional
+}
+
+/**
+ * Takes back the provisional clock of an event whose subscription turned out to be over. It clears
+ * only that exact value, while the profile still stands at this event without a renewal date. Patrono
+ * time from anywhere else stays. A failed write throws, and the event Stripe resends tries again.
+ */
+export async function clearProvisionalPatronUntil(db: BillingDbClient, input: {
+  userId: string
+  eventCreated: number
+  provisional: string
+}): Promise<void> {
+  const { error } = await db.from('profiles').update({ patron_until: null })
+    .eq('id', input.userId).eq('stripe_event_created_at', input.eventCreated)
+    .is('renews_at', null).eq('patron_until', input.provisional)
+  if (error) throw new Error(`provisional-patron-not-cleared: ${error.code ?? 'unknown'}`)
 }
 
 /**

@@ -8,7 +8,7 @@
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 
 import { AD_SLOTS } from '../src/ads'
 import { AuthCtx, type AuthValue } from '../src/authContext'
@@ -489,6 +489,59 @@ describe('who is offered the trial', () => {
     const auth = freeAccount(account)
     storeArm(`${DEVICE_KEY}:${auth.userId}`, 'trial')
     expect(await offeredTo(auth)).toBe('false')
+  })
+
+  /** The account changes with every read after the first one failing: `offers` lists what each render offers. */
+  async function changeAccount(before: AuthValue, after: AuthValue) {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const offers: (string | undefined)[] = []
+    const Recorded = () => {
+      const { offered: now } = useMemberTrial()
+      useEffect(() => { offers.push(String(now)) })
+      return <TrialProbe />
+    }
+    const page = (auth: AuthValue) => <AuthCtx.Provider value={auth}><Recorded /></AuthCtx.Provider>
+    const view = render(page(before))
+    await settle()
+    expect(offered()).toBe('true')
+    billingMocks.promoStatus.mockRejectedValue(new Error('statement timeout'))
+    offers.length = 0
+    view.rerender(page(after))
+    await settle()
+    expect(billingMocks.promoStatus).toHaveBeenCalledTimes(2)
+    return { view, page, offers }
+  }
+
+  it('keeps offering it to an account that changed without buying while the reads fail', async () => {
+    billingMocks.promos = [trialRow({ eligible: true })]
+    const auth = freeAccount()
+    storeArm(`${DEVICE_KEY}:${auth.userId}`, 'trial')
+    // A checkout opened and not paid writes only the customer of the rail.
+    const { offers } = await changeAccount(auth, { ...auth, provider: 'abacatepay' })
+    expect(new Set(offers)).toEqual(new Set(['true']))
+  })
+
+  it('stops offering it on the render where the account becomes a member, also while the reads fail', async () => {
+    billingMocks.promos = [trialRow({ eligible: true })]
+    const auth = freeAccount()
+    storeArm(`${DEVICE_KEY}:${auth.userId}`, 'trial')
+    const { offers } = await changeAccount(auth, { ...auth, paid: true, paidUntil: '2026-11-27T15:00:00.000Z', provider: 'asaas', subscriptionActive: true })
+    expect(new Set(offers)).toEqual(new Set(['false']))
+  })
+
+  it('never takes the approval of one account to another, and offers it once the server answers', async () => {
+    billingMocks.promos = [trialRow({ eligible: true })]
+    const first = freeAccount()
+    const second = freeAccount()
+    for (const { userId } of [first, second]) storeArm(`${DEVICE_KEY}:${userId}`, 'trial')
+    const { view, page, offers } = await changeAccount(first, second)
+    expect(new Set(offers)).toEqual(new Set(['false']))
+
+    // Only the approval was missing: the server's answer for the second account brings the offer.
+    billingMocks.promoStatus.mockImplementation(async () => billingMocks.promos)
+    view.rerender(page({ ...second, provider: 'abacatepay' }))
+    await settle()
+    expect(offered()).toBe('true')
   })
 
   it('offers nothing to a signed-in account in the control arm, even if the device drew the trial', async () => {

@@ -403,8 +403,6 @@ describe('native app configuration', () => {
     expect(css).toContain('--safe-left: env(safe-area-inset-left, 0px)')
     // Chrome that physically hugs a screen edge adds the inset to its own padding, so its content
     // clears the notch/home indicator.
-    expect(css).toContain('padding: 10px calc(20px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(20px + var(--safe-left))')
-    expect(css).toContain('padding: 9px calc(14px + var(--safe-right)) calc(9px + var(--safe-bottom)) calc(14px + var(--safe-left))')
     expect(css).toContain('.native-app .announce-bar { top: var(--safe-top); }')
     expect(css).toContain('bottom: calc(18px + var(--safe-bottom))')
 

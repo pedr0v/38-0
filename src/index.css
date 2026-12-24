@@ -63,7 +63,6 @@
 /* The green and the red buttons keep this text: 4.5:1 and 4.8:1, where the cream ink held 3:1 and 2.8:1. */
 :root[data-theme='dark'] .btn { color: #1a160e; }
 :root[data-theme='dark'] .btn.ghost { color: var(--ink); }
-:root[data-theme='dark'] .home-member-card .btn { color: #faf3e3; }
 :root[data-theme='dark'] .option.active { color: var(--ink); }
 :root[data-theme='dark'] .chip.active { background: #000; }
 :root[data-theme='dark'] .scoreline .score { background: #000; }
@@ -170,19 +169,8 @@ button {
 
 /* The old hero giant-score shadow language lives on in the masthead logo (owner, 16/07):
    gold under the 38, soft ink under the 0. */
-.logo .thirty-eight { color: var(--green-dark); text-shadow: 3px 3px 0 rgba(240, 179, 19, 0.55); }
 .logo .zero { color: var(--red); text-shadow: 3px 3px 0 rgba(var(--ink-rgb), 0.18); }
 .masthead .logo { align-self: flex-end; margin-bottom: -2px; }
-
-.mobile-lang-label { display: none; }
-
-.masthead-toggles {
-  margin-left: auto;
-  order: 3;
-  display: inline-flex;
-  gap: 8px;
-  flex-shrink: 0;
-}
 
 .edition-strip {
   display: flex;
@@ -237,28 +225,6 @@ button {
 .hero {
   text-align: center;
   margin: 16px 0 18px;
-}
-
-.hero .giant-score {
-  font-family: 'Anton', sans-serif;
-  font-size: clamp(58px, 10vw, 116px);
-  line-height: 0.9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.08em;
-}
-
-.giant-score .n38 { color: var(--green-dark); text-shadow: 4px 4px 0 rgba(240, 179, 19, 0.55); }
-.giant-score .dash { color: var(--ink); font-size: 0.55em; }
-.giant-score .n0 { color: var(--red); text-shadow: 4px 4px 0 rgba(var(--ink-rgb), 0.18); }
-
-.hero .sub-headline {
-  font-size: clamp(15px, 2.4vw, 20px);
-  margin-top: 4px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 700;
 }
 
 .hero .lede {
@@ -330,28 +296,11 @@ button {
 
 .option .title { font-weight: 700; text-transform: uppercase; display: block; }
 .option .desc { font-size: 13px; opacity: 0.85; }
-.option-lock-badge {
-  position: absolute;
-  top: -10px;
-  right: 10px;
-  background: var(--yellow);
-  color: #1a1a1a;
-  border: 2px solid var(--ink);
-  font-family: 'Anton', sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  padding: 2px 7px;
-  text-transform: uppercase;
-}
 
 /* ───────── Daily Challenge ───────── */
 @keyframes member-shine {
   0%, 100% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
-}
-.daily-head {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 8px; margin-bottom: 6px;
 }
 .daily-badge {
   font-family: 'Anton', sans-serif; letter-spacing: 0.06em; font-size: 13px;
@@ -363,10 +312,6 @@ button {
   font-size: 24px; line-height: 1.05; color: var(--ink);
 }
 .daily-meta { font-size: 13px; color: var(--ink-soft); margin: 2px 0 10px; }
-.daily-foot {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 10px; flex-wrap: wrap;
-}
 .daily-play { white-space: nowrap; }
 .daily-explain { margin-top: 8px; font-size: 12px; font-style: italic; color: var(--ink-soft); }
 .daily-timer {
@@ -374,12 +319,6 @@ button {
   color: var(--ink-soft); font-variant-numeric: tabular-nums;
 }
 .daily-done { font-family: 'Anton', sans-serif; letter-spacing: 0.03em; font-size: 14px; color: var(--green); }
-
-/* Daily Challenge, shown right under the league switch (so the pool makes sense) and above the
-   secondary options — the headline act, full content width. */
-.daily-hero { margin: 0 0 20px; }
-.daily-hero .daily-comp { font-size: 30px; }
-.daily-hero .daily-play { font-size: 16px; padding: 9px 18px; }
 .daily-leaderboard {
   margin-top: 12px;
   padding-top: 10px;
@@ -474,14 +413,6 @@ button {
   flex-wrap: wrap;
   gap: 8px 12px;
   margin-top: 9px;
-}
-.daily-ranking-footer-left {
-  display: flex;
-  align-items: center;
-  flex: 1 1 210px;
-  flex-wrap: wrap;
-  gap: 7px;
-  min-width: 0;
 }
 .daily-overall-link {
   display: inline-block;
@@ -652,23 +583,6 @@ button {
   outline: 1px solid rgba(var(--ink-rgb), 0.55);
   outline-offset: 3px;
 }
-.ranking-daily-hero {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-}
-.ranking-daily-hero h2 {
-  margin: 0;
-  font: 34px/1 'Anton', sans-serif;
-  text-transform: uppercase;
-}
-.ranking-daily-hero small {
-  margin-left: auto;
-  color: var(--ink-soft);
-  font: 700 11px/1 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
 .ranking-cta-row {
   display: flex;
   align-items: center;
@@ -770,106 +684,6 @@ button {
   margin-top: 12px;
   text-align: left;
 }
-/* Compound selector: the panel also carries `.paper-panel`, declared later in this file. */
-.paper-panel.multiplayer-passport {
-  background:
-    radial-gradient(circle at 90% 12%, rgba(240, 179, 19, 0.24), transparent 34%),
-    rgba(15, 127, 68, 0.07);
-  padding: 16px;
-}
-.multiplayer-passport-intro {
-  max-width: 720px;
-  margin: 10px 0 13px;
-  line-height: 1.4;
-}
-.multiplayer-passport-explainer {
-  width: 100%;
-  max-width: none;
-  border-top: 1px solid rgba(var(--ink-rgb), 0.22);
-  border-bottom: 1px solid rgba(var(--ink-rgb), 0.22);
-  margin: -2px 0 13px;
-  padding: 8px 0;
-}
-.multiplayer-passport-explainer summary {
-  width: fit-content;
-  cursor: pointer;
-  font: 700 11px/1.2 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-passport-explainer p {
-  max-width: none;
-  margin: 8px 0 2px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.4;
-}
-.multiplayer-passport-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.multiplayer-passport-stamp {
-  position: relative;
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-  border: 2px dashed rgba(var(--ink-rgb), 0.32);
-  background: rgba(var(--ink-rgb), 0.035);
-  padding: 11px 10px 10px 38px;
-  color: var(--ink-soft);
-}
-.multiplayer-passport-stamp.is-complete {
-  border-style: solid;
-  border-color: var(--green-dark);
-  background: rgba(15, 127, 68, 0.10);
-  color: var(--ink);
-}
-.multiplayer-passport-stamp.is-mastered {
-  border-color: #b57900;
-  background: rgba(240, 179, 19, 0.16);
-}
-.multiplayer-passport-mark {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  display: grid;
-  width: 21px;
-  height: 21px;
-  place-items: center;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  font-weight: 900;
-}
-.multiplayer-passport-stamp strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.multiplayer-passport-stamp small,
-.multiplayer-passport-stamp > span:last-child {
-  font: 700 10px/1.25 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-passport-modes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin: 4px 0 2px;
-}
-.multiplayer-passport-modes span {
-  border: 1px solid currentColor;
-  opacity: 0.48;
-  padding: 3px 5px;
-  font: 700 9px/1 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-passport-modes span.is-stamped {
-  border-color: var(--green-dark);
-  background: var(--green-dark);
-  color: var(--paper-card);
-  opacity: 1;
-}
-.multiplayer-passport-signin { margin-bottom: 4px; }
 /* Compound selector: the panel also carries `.paper-panel`, declared later in this file. */
 .paper-panel.multiplayer-daily-ranking-summary {
   display: flex;
@@ -991,25 +805,6 @@ body .app:has(.multiplayer-screen) {
 .multiplayer-beta-note strong {
   font-family: 'Anton', sans-serif;
   letter-spacing: 0.06em;
-}
-.multiplayer-discord-card {
-  border-color: #5865f2;
-  background:
-    linear-gradient(90deg, rgba(88, 101, 242, 0.14), rgba(15, 127, 68, 0.10)),
-    var(--paper-card);
-}
-.multiplayer-discord-card h2 {
-  margin-bottom: 8px;
-}
-.multiplayer-discord-card p {
-  max-width: 70ch;
-  font-weight: 700;
-}
-.multiplayer-discord-card a {
-  color: #2536c9;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  overflow-wrap: anywhere;
 }
 .member-badge {
   display: inline-block;
@@ -1231,32 +1026,6 @@ body .app:has(.multiplayer-screen) {
 .room-owner {
   margin-top: 6px;
 }
-.multiplayer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-.multiplayer-grid > * { min-width: 0; }
-.multiplayer-grid .span2 { grid-column: 1 / -1; }
-.field-label {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 12px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.field-label input {
-  border: 3px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font: 700 20px 'Courier Prime', monospace;
-  padding: 10px 12px;
-  min-height: 48px;
-  min-width: 0;
-  width: 100%;
-}
 .paper-select {
   border: 3px solid var(--ink);
   background: var(--paper);
@@ -1265,15 +1034,13 @@ body .app:has(.multiplayer-screen) {
   min-height: 38px;
   padding: 6px 8px;
 }
-.segmented,
-.room-size-row {
+.segmented {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 0 0 12px;
 }
-.segmented button,
-.public-room {
+.segmented button {
   border: 3px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
@@ -1284,32 +1051,6 @@ body .app:has(.multiplayer-screen) {
 .segmented button.active {
   background: var(--ink);
   color: var(--yellow);
-}
-.multiplayer-locked-create {
-  border: 2px dashed rgba(var(--ink-rgb), 0.32);
-  background: rgba(240, 179, 19, 0.12);
-  padding: 8px 10px;
-  margin: -4px 0 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  line-height: 1.3;
-}
-.multiplayer-locked-create .link-btn {
-  font-size: 13px;
-}
-.room-size-row .chip {
-  min-width: 56px;
-  min-height: 46px;
-}
-.multiplayer-create-option-block,
-.multiplayer-formation-block {
-  margin: 2px 0 12px;
-}
-.multiplayer-create-option-block .segmented {
-  margin-bottom: 0;
 }
 .panel-title-row,
 .room-actions {
@@ -1335,122 +1076,6 @@ body .app:has(.multiplayer-screen) {
   text-transform: uppercase;
 }
 .panel-title-row h2 { margin-bottom: 0; }
-.public-rooms-panel .panel-title-row {
-  margin-bottom: 14px;
-  align-items: flex-start;
-}
-.public-refresh-note {
-  margin: -8px 0 12px;
-  font-size: 14px;
-}
-.public-room-list {
-  display: grid;
-  gap: 8px;
-}
-.public-room-subsection {
-  border-top: 3px solid var(--ink);
-  margin-top: 16px;
-  padding-top: 14px;
-}
-.public-room-subsection h3 {
-  margin: 0 0 10px;
-  font-family: 'Anton', sans-serif;
-  font-size: 22px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.public-room {
-  width: 100%;
-  text-align: left;
-  display: grid;
-  gap: 3px;
-  border: 3px solid var(--ink);
-  background: var(--paper-card);
-  padding: 12px 14px;
-}
-.public-room-readonly {
-  cursor: default;
-  background: rgba(var(--ink-rgb), 0.05);
-}
-.public-room-info {
-  display: grid;
-  gap: 3px;
-}
-.multiplayer-lobby-saved .room-actions {
-  flex-wrap: nowrap;
-}
-.public-room-watch {
-  cursor: pointer;
-}
-.public-room-watch-action {
-  width: max-content;
-  border: 2px solid var(--green-dark);
-  background: rgba(25, 113, 58, 0.12);
-  color: var(--green-dark) !important;
-  font-weight: 700;
-  padding: 3px 6px;
-}
-.public-room span { color: var(--ink-soft); font-size: 12px; }
-.public-room .member-badge {
-  color: var(--ink);
-  font-size: 9px;
-}
-.public-room .admin-badge {
-  color: var(--paper-card);
-  font-size: 9px;
-}
-.public-room .member-room-badge {
-  color: #fff3d6;
-  font-size: 10px;
-}
-.public-room small {
-  color: var(--ink-soft);
-  font-family: 'Courier Prime', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-}
-.public-room .public-room-timer {
-  color: var(--green-dark);
-  font-weight: 700;
-}
-.public-room.member-host-public {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--paper-card), var(--paper-card)) padding-box,
-    linear-gradient(120deg, #0d8ba3, #f0b313, #c93127, #19c970, #0d8ba3) border-box;
-  background-size: 100% 100%, 320% 320%;
-  animation: member-shine 4.8s ease infinite;
-  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), 0.20), 0 0 18px rgba(13, 139, 163, 0.28);
-}
-.public-room.member-host-public:hover {
-  box-shadow: 0 0 0 1px rgba(var(--ink-rgb), 0.24), 0 0 22px rgba(240, 179, 19, 0.28), var(--shadow-sm);
-}
-.public-room-host .member-room-badge {
-  margin-left: 6px;
-}
-/* Short member names: the copy's min-width (min(6ch, 100%)) is ignored while the
-   inline-flex label computes its shrink-to-fit width (cyclic %), then enforced at
-   layout time, so the gold badge overflowed the label box and the member-room-badge
-   rendered on top of it. Drop the floor here and let badges wrap on narrow cards. */
-.public-room-host .team-name-label {
-  flex-wrap: wrap;
-}
-.public-room-host .team-name-copy {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-.spectate-offer {
-  border: 2px dashed rgba(var(--ink-rgb), 0.35);
-  background: rgba(25, 113, 58, 0.10);
-  display: grid;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 10px;
-}
-.spectate-offer span {
-  font: 700 13px/1.3 'Courier Prime', monospace;
-  color: var(--ink);
-}
 .room-kicker {
   display: flex;
   align-items: center;
@@ -2329,8 +1954,7 @@ body .app:has(.multiplayer-screen) {
   text-transform: uppercase;
 }
 .player-actions-hint,
-.player-actions-status,
-.player-actions-confirm p {
+.player-actions-status {
   color: var(--ink-soft);
   font: 700 12px/1.35 'Courier Prime', monospace;
 }
@@ -2377,10 +2001,6 @@ body .app:has(.multiplayer-screen) {
 .player-actions-buttons.is-stacked {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.player-actions-confirm {
-  display: grid;
-  gap: 9px;
 }
 .player-actions-feedback {
   margin: 14px 0 0;
@@ -2816,22 +2436,6 @@ body .app:has(.multiplayer-screen) {
 .multiplayer-next-head-to-head {
   margin: 0;
 }
-.multiplayer-live-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  margin-bottom: 18px;
-}
-.multiplayer-live-layout.has-side {
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
-  align-items: start;
-}
-.multiplayer-live-layout > .live-panel {
-  justify-content: flex-start;
-  gap: 10px;
-  margin-bottom: 0;
-}
 .multiplayer-live-side {
   display: flex;
   flex-direction: column;
@@ -2926,24 +2530,6 @@ body .app:has(.multiplayer-screen) {
 .multiplayer-broadcast .commentary .event {
   min-height: 1.58em;
   padding: 1px 0;
-}
-.shootout-mini {
-  border-top: 2px dashed rgba(var(--ink-rgb), 0.28);
-  margin-top: 8px;
-  padding-top: 8px;
-}
-.shootout-mini-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-.shootout-mini-head span {
-  font-family: 'Anton', sans-serif;
-  font-size: 18px;
 }
 .live-ticker {
   width: 100%;
@@ -3117,64 +2703,6 @@ body .app:has(.multiplayer-screen) {
 .multiplayer-elimination-note span {
   font-weight: 700;
 }
-.multiplayer-headline-card {
-  border: 3px solid var(--ink);
-  background: var(--paper);
-  padding: 12px;
-  display: grid;
-  gap: 8px;
-}
-.multiplayer-headline-card > strong {
-  font-family: 'Anton', sans-serif;
-  font-size: 28px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.live-fixtures {
-  width: 100%;
-  display: grid;
-  gap: 8px;
-}
-.live-fixtures.compact {
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-}
-.live-fixture {
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  min-height: 52px;
-  padding: 8px 10px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-}
-.live-fixture.is-me { border-color: var(--green); background: rgba(25, 113, 58, 0.08); }
-.live-fixture.live-featured {
-  min-height: 92px;
-  border-width: 4px;
-  padding: 14px;
-  box-shadow: var(--shadow-sm);
-}
-.live-fixture.live-featured strong { font-size: 38px; }
-.live-fixture span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.live-fixture span:last-of-type { text-align: right; }
-.live-fixture strong {
-  font-family: 'Anton', sans-serif;
-  font-size: 24px;
-  line-height: 1;
-}
-.live-fixture .winner { color: var(--green-dark); font-weight: 800; }
-.live-fixture small {
-  font-family: 'Courier Prime', monospace;
-  font-size: 11px;
-  color: var(--ink-soft);
-  text-transform: uppercase;
-}
 
 /* Daily Challenge result panel on the final paper — the day's scoreline + local attempts. */
 .daily-result {
@@ -3315,17 +2843,6 @@ body .app:has(.multiplayer-screen) {
   flex-wrap: wrap; flex-basis: 100%; margin: 3px 0;
 }
 .share-socials-label { font-size: 13px; color: var(--ink-soft); }
-.challenge-share-promo {
-  flex-basis: 100%;
-  margin: -2px 0 2px;
-  color: var(--green-dark);
-  font-weight: 700;
-  text-align: center;
-}
-.challenge-share-promo a {
-  color: var(--green-dark);
-  text-decoration: underline;
-}
 .social-btn {
   display: inline-flex; align-items: center; justify-content: center;
   color: #fff; border-color: var(--ink); font-weight: 700; min-width: 108px;
@@ -3420,31 +2937,6 @@ body .app:has(.multiplayer-screen) {
 }
 
 .name-input:focus { outline: 3px solid var(--focus-ring); }
-
-.toggle-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  font-size: 15px;
-}
-
-.cta-row {
-  text-align: center;
-  margin: 30px 0 10px;
-}
-
-.cta-row .btn { font-size: 24px; padding: 16px 44px; }
-
-.records-box {
-  margin-top: 14px;
-  border-top: 2px solid var(--ink);
-  padding-top: 12px;
-  text-align: center;
-  font-family: 'Courier Prime', monospace;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
 
 /* ───────────── draft ───────────── */
 
@@ -3554,14 +3046,6 @@ body .app:has(.multiplayer-screen) {
 
 .sticker:disabled { opacity: 0.38; cursor: not-allowed; }
 
-.sticker .sticker-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 4px 6px;
-  border-bottom: 1px solid rgba(var(--ink-rgb), 0.5);
-}
-
 .sticker .sticker-pos {
   font-family: 'Courier Prime', monospace;
   font-weight: 700;
@@ -3667,12 +3151,6 @@ body .app:has(.multiplayer-screen) {
   gap: 12px;
   margin-bottom: 14px;
   flex-wrap: wrap;
-}
-
-.draft-controls .slot-info {
-  font-family: 'Anton', sans-serif;
-  font-size: 22px;
-  text-transform: uppercase;
 }
 
 .lineup-panel {
@@ -3856,9 +3334,6 @@ body .app:has(.multiplayer-screen) {
   .season-layout {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "main" "side" "history";
-  }
-  .multiplayer-live-layout.has-side {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -4978,69 +4453,13 @@ table.standings {
     padding-bottom: 10px;
   }
   .masthead .logo { font-size: clamp(32px, 9vw, 40px); order: 1; align-self: center; margin-bottom: 0; }
-  .masthead-toggles {
-    order: 3;
-    min-width: 0;
-    max-width: 100%;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    gap: 4px;
-    overflow: visible;
-  }
-  .masthead-toggles .chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 66px;
-    height: 42px;
-    padding: 0 7px;
-    overflow: visible;
-    white-space: nowrap;
-    font-size: 12px;
-  }
-  .masthead-toggles .lang-dropdown .chip {
-    min-width: 42px;
-    width: 42px;
-    padding: 0;
-  }
-  .desktop-lang-label { display: none; }
-  .mobile-lang-label { display: inline; }
-  .masthead-toggles .desktop-trophies {
-    display: none;
-  }
-  /* The ranking is the only board reachable from every screen, so the chip stays on phones.
-     It shrinks to the icon to keep the masthead on one row. */
-  .masthead-toggles .desktop-ranking,
-  .masthead-toggles .theme-chip,
-  .masthead-toggles .account-chip {
-    min-width: 42px;
-    width: 42px;
-    padding: 0;
-  }
-  .ranking-chip-label,
-  .mobile-chip-label {
-    display: none;
-  }
-  .masthead-toggles .desktop-squad-bank {
-    display: none;
-  }
-  .masthead-toggles .member-chip {
-    min-width: 42px;
-    width: 42px;
-    padding: 0;
-  }
-  .member-chip-label {
-    display: none;
-  }
   .edition-strip { font-size: 10px; margin-bottom: 16px; }
 
   .hero { margin: 16px 0 14px; }
-  .hero .giant-score { font-size: clamp(76px, 21vw, 110px); }
 
   /* Touch-size buttons without the desktop sprawl. */
   .btn { font-size: 16px; padding: 11px 18px; letter-spacing: 0.03em; }
   .btn.mini { font-size: 12.5px; padding: 8px 12px; }
-  .cta-row .btn { width: 100%; font-size: 20px; padding: 15px 20px; }
   .season-actions { gap: 8px; }
   .season-actions .btn { flex: 1 1 auto; }
 
@@ -5227,159 +4646,6 @@ table.standings {
 .announce-link::after { content: ''; position: absolute; inset: 0; }
 .announce-prev,
 .announce-next { position: relative; z-index: 1; }
-.giveaway-overlay {
-  z-index: 300;
-}
-.giveaway-box {
-  width: min(760px, calc(100vw - 28px));
-  max-width: 760px;
-  max-height: min(calc(100svh - max(32px, calc(var(--safe-top) + var(--safe-bottom) + 32px))), 760px);
-  overflow: auto;
-  text-align: left;
-}
-.giveaway-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 3px double var(--ink);
-  color: var(--ink-soft);
-  font-family: 'Courier Prime', monospace;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-.giveaway-box h4 {
-  color: var(--red);
-  font-size: clamp(28px, 5.4vw, 44px);
-  line-height: 1;
-  margin: 6px auto 16px;
-  max-width: 15ch;
-  text-align: center;
-}
-.giveaway-kicker,
-.giveaway-note,
-.giveaway-tip {
-  margin: 0 auto 10px;
-  text-align: center;
-}
-.giveaway-kicker {
-  color: var(--green);
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-.giveaway-steps {
-  display: grid;
-  gap: 8px;
-  margin: 0 auto 12px;
-  padding: 0;
-  max-width: 640px;
-  list-style: none;
-  counter-reset: giveaway-step;
-}
-.giveaway-steps li {
-  counter-increment: giveaway-step;
-  display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
-  padding: 10px 12px;
-  border: 2px solid rgba(var(--ink-rgb), 0.22);
-  background: rgba(240, 179, 19, 0.10);
-}
-.giveaway-steps li::before {
-  content: counter(giveaway-step);
-  display: grid;
-  grid-column: 1;
-  grid-row: 1;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 2px solid var(--ink);
-  background: var(--yellow);
-  color: var(--ink);
-  font-family: 'Anton', sans-serif;
-  font-size: 20px;
-  line-height: 1;
-}
-.giveaway-step-copy {
-  grid-column: 2;
-  min-width: 0;
-}
-.giveaway-steps strong,
-.giveaway-steps span {
-  display: block;
-  min-width: 0;
-}
-.giveaway-steps strong {
-  color: var(--ink);
-  font-size: 17px;
-  font-weight: 700;
-}
-.giveaway-steps span {
-  margin-top: 2px;
-  color: var(--ink-soft);
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.25;
-}
-.giveaway-note,
-.giveaway-tip {
-  color: var(--ink-soft);
-  font-style: italic;
-}
-.giveaway-note {
-  max-width: 54ch;
-}
-.giveaway-rules {
-  display: grid;
-  gap: 10px;
-  margin: 16px 0;
-}
-.giveaway-rules section {
-  border: 2px solid rgba(var(--ink-rgb), 0.35);
-  background: rgba(240, 179, 19, 0.12);
-  padding: 12px 14px;
-}
-.giveaway-rules h5 {
-  margin: 0 0 6px;
-  font-family: 'Anton', sans-serif;
-  font-size: 22px;
-  text-transform: uppercase;
-}
-.giveaway-rules p {
-  margin: 6px 0 0;
-  color: var(--ink-soft);
-  font-weight: 700;
-}
-.giveaway-rules .giveaway-warning {
-  color: var(--red);
-}
-.giveaway-actions {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 10px;
-  margin-top: 14px;
-}
-.giveaway-actions .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  min-height: 50px;
-  padding: 10px 12px;
-  font-size: clamp(15px, 1.25vw, 19px);
-  line-height: 1.1;
-  white-space: normal;
-  text-align: center;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
 /* On a phone the bar scrolls with the page, so it needs no layer above the dialogs: with the
    desktop z-index it covered the top 50px of a full-screen overlay opened at the top of the page
    (the "ver a tabela" close of the end-of-campaign edition). */
@@ -5389,23 +4655,6 @@ table.standings {
   .announce-message > span,
   .announce-message > a,
   .announce-message > button { -webkit-line-clamp: 2; }
-  .giveaway-box { padding: 16px; }
-  .giveaway-box h4 { max-width: 12ch; }
-  .giveaway-steps li { grid-template-columns: 30px minmax(0, 1fr); padding: 9px 10px; }
-  .giveaway-steps li::before { width: 28px; height: 28px; font-size: 18px; }
-  .giveaway-actions { grid-template-columns: 1fr; }
-  .giveaway-actions .btn { min-height: 48px; }
-}
-
-.league-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 14px 0 0;
-}
-
-.play-mode-picker {
-  margin: 4px 0 14px;
 }
 
 .mode-kicker {
@@ -5418,123 +4667,6 @@ table.standings {
   letter-spacing: 0.22em;
   color: var(--ink-soft);
   text-transform: uppercase;
-}
-
-.home-multiplayer-cta {
-  width: 100%;
-  min-height: 92px;
-  margin-bottom: 14px;
-}
-
-.singleplayer-shell {
-  border: 3px solid var(--ink);
-  background: var(--paper-card);
-  box-shadow: var(--shadow-sm);
-  padding: 16px;
-}
-
-.singleplayer-toggle {
-  width: 100%;
-  border: 0;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.35);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
-  padding: 0 0 14px;
-  text-align: left;
-}
-
-.singleplayer-toggle strong {
-  display: block;
-  font-family: 'Anton', sans-serif;
-  font-size: 27px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.singleplayer-toggle small {
-  display: block;
-  margin-top: 3px;
-  color: var(--ink-soft);
-  font: 700 15px 'Archivo Narrow', sans-serif;
-}
-
-.singleplayer-icon {
-  font-size: 28px;
-  line-height: 1;
-}
-
-.singleplayer-caret {
-  font-family: 'Anton', sans-serif;
-  font-size: 22px;
-  color: var(--ink-soft);
-}
-
-.league-btn {
-  position: relative;
-  border: 3px solid var(--ink);
-  background: var(--paper-card);
-  box-shadow: var(--shadow-sm);
-  padding: 11px 14px;
-  text-align: left;
-  color: var(--ink);
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 12px;
-  align-items: center;
-}
-
-/* "Coming soon": shown but not pickable — dimmed, badged, no shadow lift. */
-.league-btn.soon {
-  opacity: 0.55;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-.league-btn .league-soon {
-  position: absolute;
-  top: -10px;
-  right: 10px;
-  background: var(--ink);
-  color: var(--paper-card);
-  font-family: 'Anton', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  padding: 2px 7px;
-  border-radius: var(--radius-sm);
-}
-/* Members-only early-access badge: brand gold instead of ink. */
-.league-btn .league-soon.members { background: var(--yellow); color: #1a1a1a; }
-
-.league-btn .league-flag { grid-row: 1 / 3; font-size: 28px; line-height: 1; }
-.league-btn .league-name { font-family: 'Anton', sans-serif; text-transform: uppercase; font-size: 19px; letter-spacing: 0.03em; }
-.league-btn .league-desc { font-size: 13px; color: var(--ink-soft); }
-.league-btn.wide { grid-column: 1 / -1; }
-.league-btn.league-multiplayer {
-  border-color: var(--green);
-  background: linear-gradient(90deg, rgba(15, 116, 64, 0.14), var(--paper-card) 48%, rgba(239, 180, 0, 0.16));
-}
-.league-btn.league-multiplayer .league-soon {
-  background: var(--green);
-  color: var(--paper-card);
-}
-
-.league-btn.active {
-  background: var(--green);
-  color: var(--paper-card);
-  box-shadow: var(--shadow);
-}
-.league-btn.active .league-desc { color: rgba(255, 255, 255, 0.82); }
-
-@media (max-width: 640px) {
-  .league-switch { grid-template-columns: 1fr; gap: 10px; }
-  .league-btn { padding: 12px 13px; }
-  .league-btn .league-flag { font-size: 28px; }
-  .league-btn .league-name { font-size: 17px; }
 }
 
 .footer-links {
@@ -5627,14 +4759,6 @@ table.standings {
 .pot-badge.pot-3 { background: var(--yellow); }
 
 /* ───────────── Trophy Room ───────────── */
-.trophy-teaser {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  text-align: left;
-}
 
 .trophy-room { margin-top: 8px; }
 
@@ -5937,20 +5061,15 @@ table.standings {
 .ad-season-pause { max-width: 300px; min-height: 250px; }
 /* One column: the rectangle is its own block below the table, with room on both sides of it. */
 .ad-season-pause-below { margin: 32px auto; }
-.ad-multiplayer-end { min-height: 120px; margin: 18px auto; }
 .ad-multiplayer-rail { margin: 0 auto 24px; }
 @media (max-width: 640px) {
-  .ad-final,
-  .ad-multiplayer-end { min-height: 100px; }
+  .ad-final { min-height: 100px; }
   .ad-multiplayer-lobby { max-width: 320px; min-height: 100px; }
 }
 
 /* ───────────── Home: mobile new-game sheet ───────────── */
-.mobile-new-game,
-.mobile-home-nav,
 .new-game-sheet-grip,
-.new-game-sheet-head,
-.mobile-picked-league {
+.new-game-sheet-head {
   display: none;
 }
 
@@ -5971,33 +5090,6 @@ table.standings {
   background: var(--paper-card);
   box-shadow: 0 -10px 24px -12px rgba(0, 0, 0, 0.95);
 }
-.action-bar-inner {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 10px calc(20px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(20px + var(--safe-left));
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.ab-ficha { flex: 1; min-width: 0; }
-.ab-ficha-label {
-  display: block;
-  font-family: 'Courier Prime', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--ink-soft);
-}
-.ab-ficha-line {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  line-height: 1.3;
-  color: var(--ink);
-  overflow: hidden;
-}
 
 .native-offline-banner {
   position: sticky;
@@ -6015,7 +5107,6 @@ table.standings {
   text-align: center;
   box-shadow: 0 1px 0 rgba(var(--ink-rgb), 0.28), 0 8px 16px -14px rgba(var(--ink-rgb), 0.8);
 }
-.ab-buttons { display: flex; gap: 10px; flex-shrink: 0; }
 .action-bar .btn { font-size: 18px; padding: 12px 26px; }
 
 @media (max-width: 640px) {
@@ -6035,54 +5126,6 @@ table.standings {
   }
   .home-screen .hero {
     display: none;
-  }
-  .home-screen .league-switch {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 16px 0 16px;
-  }
-  .home-screen .league-btn {
-    min-width: 0;
-    min-height: 88px;
-    padding: 12px 11px 10px;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    align-content: start;
-    align-items: center;
-    column-gap: 8px;
-    row-gap: 5px;
-    overflow: visible;
-  }
-  .home-screen .league-btn .league-soon {
-    top: -8px;
-    right: 8px;
-    max-width: calc(100% - 16px);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 9.5px;
-    line-height: 1;
-    padding: 3px 7px;
-    border-radius: var(--radius-sm);
-  }
-  .home-screen .league-btn .league-flag {
-    grid-row: 1;
-    grid-column: 1;
-    font-size: 20px;
-  }
-  .home-screen .league-btn .league-name {
-    grid-row: 1;
-    grid-column: 2;
-    font-size: 17px;
-    line-height: 1.02;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  .home-screen .league-btn .league-desc {
-    grid-column: 1 / -1;
-    font-size: 13px;
-    line-height: 1.2;
-    min-width: 0;
-    overflow-wrap: anywhere;
   }
   .new-game-sheet {
     position: fixed;
@@ -6122,33 +5165,6 @@ table.standings {
     border-bottom: 4px solid var(--ink);
   }
   .new-game-sheet-head h2 {
-    font-family: 'Anton', sans-serif;
-    font-size: 30px;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  .mobile-picked-league {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding: 18px 18px;
-    border: 3px solid var(--ink);
-    background: var(--paper-card);
-    box-shadow: var(--shadow-sm);
-  }
-  .mobile-picked-league small {
-    display: block;
-    font-family: 'Courier Prime', monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-  .mobile-picked-league strong {
-    display: block;
-    margin-top: 4px;
     font-family: 'Anton', sans-serif;
     font-size: 30px;
     line-height: 1;
@@ -6204,25 +5220,10 @@ table.standings {
     border-width: 3px;
     font-size: 22px;
   }
-  .action-bar-inner { flex-wrap: wrap; padding: 10px calc(12px + var(--safe-right)) calc(10px + var(--safe-bottom)) calc(12px + var(--safe-left)); gap: 7px; }
-  .ab-ficha { order: 2; flex-basis: 100%; }
-  .ab-buttons { order: 1; width: 100%; }
   .action-bar .btn { flex: 1; font-size: 16px; padding: 11px 12px; }
-  .home-screen:not(.mobile-config-open) .ab-ficha {
-    display: none;
-  }
-  .home-screen .desktop-start {
-    display: none;
-  }
-  .home-screen .mobile-new-game {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
   .multiplayer-screen {
     padding: 14px 12px 104px;
   }
-  .multiplayer-grid,
   .multiplayer-room-grid,
   .multiplayer-screen > .paper-panel,
   .multiplayer-screen > .ad-multiplayer-lobby,
@@ -6245,17 +5246,8 @@ table.standings {
   .room-actions .btn {
     flex: 1 1 180px;
   }
-  .multiplayer-lobby-saved .room-actions {
-    flex-wrap: wrap;
-  }
   .room-start-hint {
     text-align: left;
-  }
-  .multiplayer-grid {
-    grid-template-columns: 1fr;
-  }
-  .multiplayer-lobby-grid {
-    max-width: 100%;
   }
   .multiplayer-live-side {
     min-height: 0;
@@ -6266,7 +5258,6 @@ table.standings {
   }
   .paper-panel { padding: 14px; border-width: 3px; }
   .paper-panel h2 { font-size: 24px; }
-  .field-label input { font-size: 18px; }
   .player-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .multiplayer-chat {
     right: calc(12px + var(--safe-right));
@@ -6284,13 +5275,6 @@ table.standings {
   .chat-messages {
     max-height: 34vh;
   }
-  .live-fixture {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-  .live-fixture small {
-    grid-column: 1 / -1;
-    text-align: center;
-  }
   .live-ticker-row {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   }
@@ -6302,37 +5286,11 @@ table.standings {
     max-width: calc(100% - 24px);
     grid-template-columns: 1fr;
   }
-  .home-screen .mobile-home-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin: -4px 0 18px;
-  }
-  .home-screen .mobile-home-nav .btn {
-    flex: 1 1 0;
-    min-width: 0;
-    min-height: 48px;
-    background: var(--paper-card);
-    font-size: 13px;
-    padding: 10px 6px;
-  }
-  .home-screen.mobile-config-open .desktop-start {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .home-screen.mobile-config-open .mobile-new-game,
   .home-screen.mobile-config-open .home-continue {
     display: none;
   }
   .home-screen .home-continue {
     background: var(--paper-card);
-  }
-  .home-screen .records-box,
-  .home-screen .seo-links,
-  .home-screen .trophy-teaser {
-    display: none;
   }
 }
 
@@ -6376,49 +5334,12 @@ table.standings {
 @media (hover: hover) {
   .sticker:not(.flipped) .sticker-cta { display: none; }
 }
-
-
-/* ───────── ESCALAÇÃO · mini-barra fixa do XI (só mobile) ───────── */
-
-.xi-minibar { display: none; }
 @media (max-width: 900px) {
-  .xi-minibar {
-    display: flex;
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 50;
-    align-items: center;
-    gap: 12px;
-    background: var(--paper);
-    border-top: 4px solid var(--ink);
-    padding: 9px calc(14px + var(--safe-right)) calc(9px + var(--safe-bottom)) calc(14px + var(--safe-left));
-    box-shadow: 0 -8px 22px -10px rgba(var(--ink-rgb), 0.6);
-  }
-  .xi-minibar .mb-count { font-family: 'Anton', sans-serif; font-size: 22px; text-transform: uppercase; }
-  .xi-minibar .mb-bar {
-    flex: 1; height: 12px;
-    border: 2px solid var(--ink);
-    background: var(--paper-card);
-    overflow: hidden;
-  }
-  .xi-minibar .mb-fill {
-    height: 100%;
-    background: repeating-linear-gradient(90deg, var(--green) 0 8px, var(--green-dark) 8px 16px);
-    transition: width 0.25s;
-  }
-  .xi-minibar .mb-avg { font-family: 'Courier Prime', monospace; font-size: 13px; color: var(--ink-soft); white-space: nowrap; }
 
   /* espaço pra barra não cobrir o álbum; e tira o sticky do painel no mobile */
   .draft-layout { padding-bottom: max(84px, calc(var(--safe-bottom) + 72px)); }
   .lineup-panel { position: static; }
 }
-
-/* (opcional) draft-controls em 2 níveis — só se você aplicou o passo opcional no TSX */
-.draft-controls .dc-top,
-.draft-controls .dc-bottom {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; width: 100%;
-}
-.draft-controls .dc-top { justify-content: space-between; }
 
 @media (max-width: 640px) {
   .draft-controls {
@@ -6426,14 +5347,6 @@ table.standings {
     gap: 10px;
     padding-bottom: 10px;
     border-bottom: 4px solid var(--ink);
-  }
-  .draft-controls .slot-info {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-    font-size: 26px;
   }
 }
 
@@ -6632,88 +5545,14 @@ table.standings {
 }
 .support-foot { font-size: 13px; font-style: italic; color: var(--ink-soft); margin-top: 16px; }
 
-/* ───────────── language dropdown ───────────── */
-.lang-dropdown { position: relative; display: inline-block; }
-.lang-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  z-index: 60;
-  background: var(--paper-card);
-  border: 2px solid var(--ink);
-  box-shadow: var(--shadow);
-  min-width: 150px;
-  display: flex;
-  flex-direction: column;
-}
-.lang-opt {
-  background: transparent;
-  border: none;
-  text-align: left;
-  font-family: 'Archivo Narrow', sans-serif;
-  font-size: 15px;
-  color: var(--ink);
-  padding: 9px 12px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.lang-opt + .lang-opt { border-top: 1px solid rgba(var(--ink-rgb), 0.25); }
-.lang-opt:hover { background: rgba(var(--ink-rgb), 0.06); }
-.lang-opt.active { background: var(--green); color: var(--paper-card); font-weight: 700; }
-
-/* Internal SEO links to the static landing pages — a visible hub at the foot of the home screen. */
-.seo-links { max-width: 1100px; margin: 26px auto 0; padding: 0 4px; }
-.seo-links-title {
-  font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: 0.04em;
-  font-size: 15px; color: var(--ink-soft); border-bottom: 2px solid var(--ink);
-  padding-bottom: 4px; margin-bottom: 10px;
-}
-.seo-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
-.seo-links li a {
-  display: inline-block; border: 2px solid var(--ink); background: var(--paper-card);
-  color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 12px;
-}
-.seo-links li a:hover { background: var(--ink); color: var(--paper-card); }
-
 /* ───────────── Home dashboard: Daily + campaign + regional newspaper desk ───────────── */
 .home-dashboard-screen {
   position: relative;
 }
 
-.home-dashboard {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-  gap: 18px;
-  align-items: start;
-  padding-top: 4px;
-}
-
-/* Two independent stacks (owner, 16/07): the side column's member card hugs the campaign card
-   instead of waiting for the daily hero's row track. Mobile flattens via display: contents. */
-.home-dashboard-col {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 18px;
-}
-
 .ad-home-side {
   align-self: center;
   margin: 4px auto 0;
-}
-
-.home-dashboard > .competitions-grid,
-.home-dashboard > section,
-.home-dashboard > footer {
-  grid-column: 1 / -1;
-}
-
-/* Keep the single manual band above the Daily Challenge on desktop and mobile. */
-.home-dashboard > .home-ad-band {
-  grid-column: 1 / -1;
-  order: 0;
-  width: 100%;
-  min-width: 0;
 }
 
 /* Let AdSense size this responsive unit from the actual dashboard width, including
@@ -6723,26 +5562,6 @@ table.standings {
 @media (max-width: 640px) {
   .ad-home-band { min-height: 146px; }
   .ad-home-band > .adsbygoogle { min-height: 100px; }
-}
-
-.home-dashboard > footer {
-  order: 7;
-}
-
-.home-panel {
-  min-width: 0;
-  border: 3px solid var(--ink);
-  background: var(--paper-card);
-  box-shadow: var(--shadow);
-  padding: 18px;
-}
-
-.home-panel h1,
-.home-panel h2,
-.home-section-head h2,
-.home-region h3 {
-  font-family: 'Anton', sans-serif;
-  text-transform: uppercase;
 }
 
 .home-daily-strip {
@@ -6766,12 +5585,6 @@ table.standings {
   display: inline-flex;
   align-items: center;
   white-space: nowrap;
-}
-
-.home-daily-shared {
-  color: var(--ink-soft);
-  font-size: 12px;
-  font-style: italic;
 }
 
 .home-daily-strip .daily-timer {
@@ -6945,75 +5758,6 @@ table.standings {
 .daily-ranking-expander .daily-overall-link { margin-left: auto; }
 .daily-ranking-expander .daily-ranking-collapse { margin-left: 0; }
 
-/* Campaign ticket: intentionally fixed dark newsprint in both editions. */
-.home-campaign-card {
-  display: flex;
-  flex-direction: column;
-  background: #221c13;
-  border-color: #221c13;
-  color: #faf3e3;
-}
-
-:root[data-theme='dark'] .home-campaign-card {
-  border-color: var(--ink);
-}
-
-.home-campaign-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 11px;
-  border-bottom: 1px dashed rgba(250, 243, 227, 0.38);
-}
-
-.home-campaign-head h2 {
-  margin: 0;
-  font-size: clamp(28px, 3vw, 38px);
-  line-height: 0.95;
-}
-
-.home-panel-link {
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: 700 11px 'Courier Prime', monospace;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-transform: lowercase;
-}
-
-/* On the dark campaign card the bare underline read weak and wrapped — chip it, matching the
-   ficha chips beside it (owner, 16/07). */
-.home-campaign-card .home-panel-link {
-  flex: none;
-  border: 1px solid rgba(250, 243, 227, 0.55);
-  background: rgba(250, 243, 227, 0.08);
-  padding: 5px 8px;
-  cursor: pointer;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.home-campaign-card .home-panel-link:hover,
-.home-campaign-card .home-panel-link:focus-visible {
-  background: #faf3e3;
-  color: #221c13;
-}
-
-.home-campaign-team {
-  margin: 17px 0 12px;
-  font-family: 'Anton', sans-serif;
-  font-size: 23px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.home-campaign-team span {
-  color: rgba(250, 243, 227, 0.85);
-  font-size: 0.72em;
-}
-
 .home-campaign-chips {
   display: flex;
   gap: 7px;
@@ -7035,45 +5779,6 @@ table.standings {
   color: #221c13;
 }
 
-.home-campaign-hint {
-  margin: 10px 0 16px;
-  color: rgba(250, 243, 227, 0.8);
-  font-size: 12px;
-  font-style: italic;
-  line-height: 1.25;
-}
-
-.home-resume {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: center;
-  margin: 0 0 12px;
-  padding: 9px;
-  border: 1px dashed rgba(250, 243, 227, 0.48);
-}
-
-.home-resume span {
-  min-width: 0;
-  color: rgba(250, 243, 227, 0.75);
-  font: 11px/1.3 'Courier Prime', monospace;
-}
-
-.home-resume strong {
-  display: block;
-  color: #faf3e3;
-  font-size: 10px;
-}
-
-.home-resume .home-continue {
-  border-color: #faf3e3;
-  background: #faf3e3;
-  color: #221c13;
-  padding: 8px 10px;
-  font-size: 12px;
-  box-shadow: none;
-}
-
 .home-campaign-start {
   width: 100%;
   margin-top: 4px;
@@ -7091,36 +5796,6 @@ table.standings {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-
-/* Product banners keep the established blue/yellow accent vocabulary. */
-.home-multiplayer-card,
-.home-member-card {
-  display: flex;
-  min-height: 210px;
-  flex-direction: column;
-}
-
-.home-multiplayer-card {
-  /* No align-self here: in the column stack the cross axis is horizontal and
-     'start' shrinks the banner to content width (the old promos-row stretch fix). */
-  min-height: 0;
-  background: #1f4e9c;
-  border-color: #173b78;
-  color: #faf3e3;
-}
-
-
-/* Members-only competitions wear the rainbow too (owner, 16/07). */
-.home-competition-card.is-member-competition:not(.is-disabled) {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--paper-card), var(--paper-card)) padding-box,
-    linear-gradient(120deg, #0d8ba3, #f0b313, #c93127, #19c970, #0d8ba3) border-box;
-  background-size: 100% 100%, 320% 320%;
-  animation: member-shine 4.8s ease infinite;
-}
-
-@media (prefers-reduced-motion: reduce) { .home-competition-card.is-member-competition { animation: none; } }
 
 /* Head-to-head duel scoreboard on the daily card (owner, 17/07). */
 .daily-duel-board {
@@ -7206,277 +5881,6 @@ table.standings {
   font: 700 12px 'Courier Prime', monospace;
 }
 
-/* Active members: celebratory status card with the same rainbow frame. */
-.home-member-card.is-active {
-  border: 3px solid transparent;
-  background:
-    linear-gradient(#f0b313, #f0b313) padding-box,
-    linear-gradient(120deg, #0d8ba3, #f0b313, #c93127, #19c970, #0d8ba3) border-box;
-  background-size: 100% 100%, 320% 320%;
-  animation: member-shine 4.8s ease infinite;
-}
-
-.home-member-card {
-  background: #f0b313;
-  border-color: #221c13;
-  color: #221c13;
-}
-
-.home-panel-kicker {
-  margin: 0 0 9px;
-  font: 700 11px 'Courier Prime', monospace;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.home-panel-kicker span {
-  display: inline-block;
-  margin-left: 5px;
-  border: 1px solid currentColor;
-  padding: 2px 5px;
-  font-size: 9px;
-}
-
-.home-multiplayer-card h2,
-.home-member-card h2 {
-  margin: 0 0 8px;
-  font-size: clamp(28px, 3.6vw, 45px);
-  line-height: 0.95;
-}
-
-.home-multiplayer-card > p:not(.home-panel-kicker),
-.home-member-card > p:not(.home-panel-kicker) {
-  max-width: 70ch;
-  margin-bottom: 15px;
-  font-size: 15px;
-  line-height: 1.3;
-}
-
-.home-promo-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px 14px;
-  margin-top: auto;
-  flex-wrap: wrap;
-}
-
-.home-multiplayer-card .home-promo-actions {
-  margin-top: 0;
-}
-
-.home-multiplayer-card .btn {
-  border-color: #faf3e3;
-  background: #faf3e3;
-  color: #221c13;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
-}
-
-.home-member-card .btn {
-  align-self: flex-start;
-  margin-top: auto;
-  border-color: #221c13;
-  background: #221c13;
-  color: #faf3e3;
-}
-
-.home-friends-card {
-  display: flex;
-  min-height: 0;
-  flex-direction: column;
-  background: #173b78;
-  border-color: #102a57;
-  color: #faf3e3;
-}
-.home-friends-card h2 {
-  margin: 0 0 8px;
-  font-size: clamp(28px, 3.6vw, 45px);
-  line-height: 0.95;
-}
-.home-friends-card > p:not(.home-panel-kicker) {
-  max-width: 70ch;
-  margin-bottom: 15px;
-  font-size: 15px;
-  line-height: 1.3;
-}
-.home-friends-card .btn {
-  align-self: flex-start;
-  margin-top: auto;
-  border-color: #faf3e3;
-  background: #faf3e3;
-  color: #221c13;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.24);
-}
-.home-friends-unread {
-  min-width: 22px;
-  border: 2px solid #faf3e3 !important;
-  border-radius: var(--radius-pill);
-  background: #bd3327;
-  color: #faf3e3;
-  padding: 3px 6px !important;
-  text-align: center;
-}
-
-/* Four editorial columns, each a compact list rather than the old six-card menu. */
-.home-competitions {
-  scroll-margin-top: 16px;
-}
-
-.home-section-head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 12px;
-  padding: 0 2px 9px;
-  border-bottom: 4px solid var(--ink);
-}
-
-.home-section-head h2 {
-  margin: 0;
-  font-size: clamp(34px, 5vw, 54px);
-  line-height: 0.9;
-}
-
-.home-section-head p {
-  max-width: 610px;
-  color: var(--ink-soft);
-  font: 11px/1.35 'Courier Prime', monospace;
-  text-align: right;
-  text-transform: lowercase;
-}
-
-.home-regions-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
-}
-
-.home-region {
-  min-width: 0;
-}
-
-.home-region h3 {
-  min-height: 31px;
-  margin: 0 0 8px;
-  padding-bottom: 6px;
-  border-bottom: 2px solid var(--ink);
-  font-size: 17px;
-  line-height: 1.05;
-}
-
-.home-region-list {
-  display: grid;
-  gap: 8px;
-}
-
-.home-competition-card {
-  width: 100%;
-  min-height: 86px;
-  border: 2px solid var(--ink);
-  background: var(--paper-card);
-  color: var(--ink);
-  box-shadow: var(--shadow-sm);
-  padding: 10px;
-  text-align: left;
-}
-
-.home-competition-card:hover:not(:disabled),
-.home-competition-card:focus-visible:not(:disabled) {
-  border-color: var(--green);
-  transform: translateY(-1px);
-}
-
-.home-competition-card.is-selected {
-  border-color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green), var(--shadow-sm);
-}
-
-.home-competition-card.is-disabled {
-  border-style: dashed;
-  background: transparent;
-  box-shadow: none;
-  cursor: not-allowed;
-  opacity: 0.58;
-}
-
-.home-competition-card-head,
-.home-competition-card-body {
-  display: flex;
-  min-width: 0;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.home-competition-card-head strong {
-  min-width: 0;
-  font-family: 'Anton', sans-serif;
-  font-size: 17px;
-  line-height: 1.03;
-  text-transform: uppercase;
-}
-
-.home-competition-card-body {
-  margin-top: 5px;
-  color: var(--ink-soft);
-  font-size: 12px;
-  line-height: 1.18;
-}
-
-.home-competition-config {
-  flex: 0 0 auto;
-  color: var(--green-dark);
-  font: 700 13px 'Courier Prime', monospace;
-}
-
-.home-competition-card:disabled .home-competition-config {
-  visibility: hidden;
-}
-
-.home-competition-badge {
-  flex: 0 0 auto;
-  border: 1px solid #221c13;
-  padding: 2px 4px;
-  color: #221c13;
-  font: 700 8px 'Courier Prime', monospace;
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-.home-competition-badge.is-member { background: #f0b313; }
-.home-competition-badge.is-new { background: #221c13; color: #faf3e3; }
-
-.home-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px 16px;
-  flex-wrap: wrap;
-  margin-top: 5px;
-  padding: 15px 0 2px;
-  border-top: 2px solid var(--ink);
-  font: 12px 'Courier Prime', monospace;
-}
-
-.home-footer a {
-  color: var(--ink-soft);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.home-footer a:hover { color: var(--green-dark); }
-
-/* Preserve the seven old internal SEO hrefs without preserving their old visual block. */
-.home-seo-crawl-links {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* One config surface: centered newspaper sheet on desktop, bottom sheet on mobile. */
 .home-dashboard-screen::before {
   content: '';
@@ -7554,20 +5958,6 @@ table.standings {
    the clearance with matching specificity. */
 .home-config-sheet .home-config-step {
   padding-top: 42px;
-}
-
-.home-config-step-number {
-  position: absolute;
-  top: 10px;
-  left: 12px;
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border: 2px solid var(--ink);
-  background: var(--yellow);
-  color: #221c13;
-  font-family: 'Anton', sans-serif;
 }
 
 .home-config-step > h3 {
@@ -7670,33 +6060,9 @@ table.standings {
   }
 }
 
-.home-mobile-action-bar {
-  display: none;
-}
-
 @media (max-width: 900px) {
-  .home-dashboard {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Flatten the columns so mobile keeps the editorial order: ad → daily → campaign → multiplayer →
-     friends → member. Multiplayer and friends share order 4, so DOM order keeps friends immediately
-     after multiplayer and before member. The band stays separate from the member card and its CTA. */
-  .home-dashboard-col { display: contents; }
   .home-daily-card { order: 1; }
-  .home-dashboard > .home-ad-band { order: 0; }
-  .home-campaign-card { order: 3; }
-  .home-multiplayer-card { order: 4; }
-  .home-friends-card { order: 4; }
-  .home-member-card { order: 5; }
   .ad-home-side { order: 5; }
-  .home-dashboard > section { order: 6; }
-  .home-dashboard > footer { order: 7; }
-
-  .home-regions-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .home-config-grid.config-grid {
     grid-template-columns: 1fr;
@@ -7706,18 +6072,6 @@ table.standings {
 @media (max-width: 640px) {
   .home-dashboard-screen {
     padding-bottom: 86px;
-  }
-
-  .home-dashboard {
-    gap: 14px;
-  }
-
-  .home-dashboard-col {
-    gap: 14px;
-  }
-
-  .home-panel {
-    padding: 14px;
   }
 
   .home-daily-strip {
@@ -7777,46 +6131,6 @@ table.standings {
     padding: 9px;
   }
 
-  .home-resume {
-    grid-template-columns: 1fr;
-  }
-
-  .home-resume .home-continue {
-    width: 100%;
-  }
-
-  .home-multiplayer-card,
-  .home-member-card {
-    min-height: 0;
-  }
-
-  .home-section-head {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .home-section-head p {
-    text-align: left;
-  }
-
-  .home-regions-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-
-  .home-region h3 {
-    min-height: 0;
-  }
-
-  .home-competition-card {
-    min-height: 75px;
-  }
-
-  .home-footer {
-    justify-content: flex-start;
-  }
-
   .home-config-sheet.new-game-sheet {
     inset: auto 0 max(112px, calc(var(--safe-bottom) + 104px));
     width: 100%;
@@ -7846,38 +6160,9 @@ table.standings {
   .home-config-actions {
     display: none;
   }
-
-  .home-mobile-action-bar.action-bar {
-    display: block;
-    z-index: 74;
-  }
-
-  .home-mobile-action-bar .action-bar-inner {
-    gap: 9px;
-  }
-
-  .home-mobile-action-bar .ab-ficha-line {
-    -webkit-line-clamp: 1;
-  }
-
-  .home-mobile-action-bar .btn {
-    padding: 10px 11px;
-    font-size: 13px;
-  }
-}
-
-@media (max-width: 720px) {
-  .home-friends-card { min-height: 0; }
 }
 
 /* ───────────── account modal ───────────── */
-.account-box { max-width: 410px; position: relative; }
-.account-box-legal-open { height: min(620px, calc(100svh - 40px)); }
-.account-head {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 12px; margin-bottom: 2px;
-}
-.account-head h4 { margin: 0; }
 .account-x {
   background: none; border: none; cursor: pointer; line-height: 1;
   font-size: 28px; color: var(--ink-soft); padding: 0 2px;
@@ -7909,7 +6194,6 @@ table.standings {
   text-align: center; font-family: 'Courier Prime', monospace !important;
   font-size: 24px !important; font-weight: 700; letter-spacing: 0.4em; padding-left: 0.4em !important;
 }
-.account-cta { width: 100%; display: flex; justify-content: center; }
 .account-socials { display: grid; gap: 10px; }
 .account-social {
   width: 100%; display: flex; justify-content: center;
@@ -7942,160 +6226,11 @@ table.standings {
 .account-or::before, .account-or::after {
   content: ''; flex: 1; height: 2px; background: rgba(var(--ink-rgb), 0.14);
 }
-.account-who {
-  font-family: 'Courier Prime', monospace; font-size: 14px; word-break: break-all;
-  background: var(--paper); border: 1px dashed rgba(var(--ink-rgb), 0.32);
-  padding: 9px 11px; margin: 8px 0 16px;
-}
-.account-nick-box {
-  border: 2px solid rgba(var(--ink-rgb), 0.35);
-  background: rgba(240, 179, 19, 0.08);
-  padding: 10px;
-  margin: 0 0 14px;
-}
-.account-nick-box .account-field { margin-bottom: 7px; }
-.multiplayer-nick-box {
-  margin-bottom: 16px;
-}
-.multiplayer-member-card {
-  border: 2px solid rgba(var(--ink-rgb), 0.35);
-  background: rgba(240, 179, 19, 0.08);
-  box-shadow: none;
-}
-.multiplayer-member-card.is-active-member {
-  box-shadow: none;
-}
-.multiplayer-member-card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  border-bottom: 2px solid rgba(var(--ink-rgb), 0.35);
-  margin-bottom: 10px;
-  padding-bottom: 8px;
-}
-.multiplayer-member-card-head span,
-.multiplayer-member-card-head strong {
-  font-family: 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-member-card-head span {
-  color: var(--ink-soft);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-.multiplayer-member-card-head strong {
-  color: var(--green-dark);
-  font-size: 13px;
-}
 .account-nick-note {
   margin: 0 0 8px;
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.35;
-}
-.account-nick-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.account-discord-box {
-  border: 2px solid rgba(var(--ink-rgb), 0.35);
-  background: rgba(88, 101, 242, 0.08);
-  padding: 10px;
-  margin: 14px 0 4px;
-}
-.account-discord-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 7px;
-}
-.account-discord-head span,
-.account-discord-head strong {
-  font-family: 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.account-discord-head span {
-  color: var(--ink-soft);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-.account-discord-head strong {
-  color: #5865f2;
-  font-size: 13px;
-}
-.account-discord-copy,
-.account-discord-status {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.35;
-}
-.account-discord-status {
-  color: var(--green-dark);
-  font-weight: 700;
-}
-.account-discord-button {
-  margin-top: 10px;
-}
-.account-discord-link {
-  display: inline-block;
-  margin-top: 8px;
-}
-.account-member-ad {
-  border: 3px solid var(--ink);
-  background: rgba(240, 179, 19, 0.10);
-  box-shadow: inset 0 0 0 1px rgba(var(--ink-rgb), 0.18);
-  padding: 14px;
-  margin-top: 20px;
-}
-.account-member-ad-kicker { margin: 0 0 4px; }
-.account-member-ad-price {
-  margin: 0;
-  border-bottom: 2px solid rgba(var(--ink-rgb), 0.24);
-  padding-bottom: 11px;
-}
-.account-member-ad-price span {
-  display: block;
-  font-family: 'Courier Prime', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 11px;
-  color: var(--ink-soft);
-}
-.account-member-ad-price strong {
-  display: block;
-  margin-top: 4px;
-  font-family: 'Anton', sans-serif;
-  color: var(--green-dark);
-  font-size: 22px;
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-.account-member-ad-price em {
-  display: block;
-  margin-top: 6px;
-  color: var(--ink-soft);
-  font-size: 13px;
-  font-style: normal;
-  line-height: 1.35;
-}
-.account-member-ad-pix {
-  display: block;
-  margin-top: 7px;
-  color: var(--ink-soft);
-  font-family: 'Courier Prime', monospace;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-transform: uppercase;
 }
 
 .pix-notice-bar {
@@ -8105,73 +6240,7 @@ table.standings {
   background: color-mix(in srgb, var(--yellow) 18%, transparent);
   font: 700 12px/1.3 'Courier Prime', monospace;
 }
-.account-member-ad-hero {
-  margin-top: 13px;
-}
-.account-member-ad-hero strong {
-  display: block;
-  font-family: 'Anton', sans-serif;
-  font-size: 24px;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.account-member-ad-hero span {
-  display: block;
-  margin-top: 5px;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  line-height: 1.35;
-}
-.account-member-ad-perks {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 10px;
-  margin: 12px 0 0;
-  padding: 0;
-}
-.account-member-ad-perks li {
-  font-family: 'Courier Prime', monospace;
-  color: var(--ink-soft);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-.account-member-ad-hint {
-  margin: 9px 0 0;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-  font-style: italic;
-  line-height: 1.35;
-}
-.account-member-ad-link {
-  display: inline-block;
-  margin-top: 10px;
-}
-.account-upsell > p { color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; margin-bottom: 14px; }
-.account-payment-methods {
-  display: grid;
-  gap: 8px;
-  margin: 0 0 12px;
-}
-.account-payment-methods button {
-  display: flex;
-  width: 100%;
-  min-height: 62px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 12px;
-  border: 2px solid rgba(var(--ink-rgb), 0.45);
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Inter', sans-serif;
-  text-align: left;
-  cursor: pointer;
-}
-.account-payment-methods button:hover { border-color: var(--ink); }
-/* The one keyboard ring of the account drawer, shared with the payment buttons: the text links of
+/* The one keyboard ring of the account drawer: the text links of
    its plan (manage, restore, benefits, my subscription), the buttons of its profile and every other
    control of the drawer: the sign-in (Apple, Google, the anti-robot retry, the influencer code, the
    e-mail and the code, the Terms and Privacy links, back to the e-mail), the foot (sign out, delete
@@ -8182,7 +6251,6 @@ table.standings {
    (AccountModal.css: yellow on the green player card, the dark text on the yellow cards); the foot's
    links draw it inside their box, which the panel's bottom edge would cut. A click or a tap shows no
    ring. */
-.account-payment-methods button:focus-visible,
 .account-drawer .link-btn.account-plan-link:focus-visible,
 .account-drawer .account-profile .btn:focus-visible,
 .account-drawer .account-profile .link-btn:focus-visible,
@@ -8222,75 +6290,6 @@ table.standings {
 .account-drawer .account-offer .subscription-disclosure .link-btn:focus-visible {
   outline-color: var(--account-dark-text);
 }
-.account-payment-methods button.active {
-  border-color: var(--ink);
-  background: var(--yellow);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-.account-payment-methods button:disabled {
-  cursor: wait;
-  opacity: 0.6;
-}
-.account-payment-methods button > span {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-}
-.account-payment-methods strong {
-  font-family: 'Anton', sans-serif;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-}
-.account-payment-methods small {
-  color: var(--ink-soft);
-  font-size: 11px;
-  line-height: 1.3;
-}
-.account-payment-methods b {
-  flex-shrink: 0;
-  font-family: 'Courier Prime', monospace;
-  font-size: 13px;
-  line-height: 1.3;
-  text-align: right;
-}
-.account-payment-detail {
-  margin: -2px 0 12px !important;
-  padding-left: 10px;
-  border-left: 3px solid var(--green-dark);
-  font-size: 12px !important;
-}
-:root[data-theme='dark'] .account-payment-methods button.active {
-  color: #17150f;
-}
-:root[data-theme='dark'] .account-payment-methods button.active small {
-  color: rgba(23, 21, 15, 0.72);
-}
-@media (max-width: 360px) {
-  .account-payment-methods button {
-    min-height: 70px;
-    gap: 8px;
-    padding-inline: 9px;
-  }
-  .account-payment-methods strong { font-size: 16px; }
-  .account-payment-methods small { font-size: 10px; }
-  .account-payment-methods b { font-size: 11px; }
-  .account-upsell .account-cta {
-    padding-inline: 8px;
-    font-size: 16px;
-    line-height: 1.2;
-  }
-}
-.account-pix { display: block; width: 100%; text-align: center; margin-top: 10px; }
-.benefits-pix-secondary {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.35;
-}
 .account-terms {
   margin: 12px 0 0;
   color: var(--ink-soft);
@@ -8326,16 +6325,8 @@ table.standings {
   border: 2px solid var(--ink);
   background: var(--paper);
 }
-.account-member {
-  display: flex; align-items: center; gap: 13px;
-  background: rgba(25, 113, 58, 0.12); border: 2px solid var(--green);
-  padding: 13px 15px; margin: 6px 0 4px;
-}
-.account-crown { font-size: 30px; line-height: 1; }
-.account-member p { margin: 0; font-weight: 600; color: var(--green-dark); font-size: 14.5px; line-height: 1.45; }
 .account-back { margin-top: 16px; display: inline-block; }
 .account-msg { margin-top: 14px; font-size: 14px; font-style: italic; color: var(--red); }
-:root[data-theme='dark'] .account-member p { color: var(--green); }
 :root[data-theme='dark'] .account-code { color: var(--ink); }
 
 .account-captcha { margin: 0 0 14px; min-height: 65px; }
@@ -8355,17 +6346,7 @@ table.standings {
 }
 .account-captcha-notice p { margin: 0 0 8px; color: var(--ink-soft); font-size: 13.5px; line-height: 1.45; }
 .account-renew { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-soft); }
-.account-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-top: 16px; }
-.account-provider-note { flex-basis: 100%; margin: 0; color: var(--ink-soft); font-size: 13px; font-style: italic; }
-.account-signout { margin-left: auto; }
-.account-delete { color: var(--red); }
 .scoreline-extra { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 4px 0 2px; font-size: 14px; font-style: italic; color: var(--ink-soft); }
-
-
-.account-benefits { display: inline-block; } /* lives in .account-foot, aligned with Sair */
-@media (max-width: 560px) {
-  .account-member-ad-perks { grid-template-columns: 1fr; }
-}
 
 
 /* ───────────── membership tiers: plan cards, gift, lifetime band ───────────── */
@@ -8441,15 +6422,6 @@ table.standings {
 .gift-notice-text em{font-style:italic;color:var(--ink-soft);font-size:12px}
 .gift-notice-x{border:0;background:transparent;color:var(--ink);font-size:20px;line-height:1;padding:0 4px}
 :root[data-theme='dark'] .gift-notice{background:color-mix(in srgb,var(--yellow) 16%,var(--paper-card))}
-
-.account-tier-extras{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--ink-soft)}
-.account-tier-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.account-tier-copy{display:grid;gap:3px;min-width:0;flex:1 1 200px}
-.account-tier-copy strong{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-.account-tier-copy small{font-size:11px;line-height:1.45;color:var(--ink-soft)}
-.account-gift-toggle{justify-self:start}
-.account-tier-extras .gift-form{margin:0;max-width:none;padding:14px}
-.account-patron-status strong{letter-spacing:.08em}
 
 @media(max-width:760px){
   .plan-card{padding:20px 18px}
@@ -8835,19 +6807,16 @@ table.standings {
 }
 
 /* Friends, public profiles and direct messages. */
-.friends-screen,
-.profile-screen {
+.friends-screen {
   max-width: 980px;
   margin: 0 auto;
   padding: 8px 4px 52px;
 }
-.friends-back,
-.profile-back {
+.friends-back {
   display: inline-block;
   margin-bottom: 12px;
 }
-.friends-head,
-.profile-head {
+.friends-head {
   border-bottom: 4px solid var(--ink);
   margin-bottom: 18px;
   padding-bottom: 10px;
@@ -8872,17 +6841,14 @@ table.standings {
   font: 700 11px/1 'Courier Prime', monospace;
   letter-spacing: 0.09em;
 }
-.friends-title,
-.profile-title {
+.friends-title {
   font-size: clamp(44px, 8vw, 78px);
   line-height: 0.9;
 }
-.friends-gate,
-.profile-error {
+.friends-gate {
   max-width: 680px;
 }
-.friends-loading,
-.profile-loading {
+.friends-loading {
   color: var(--ink-soft);
   font: 700 13px 'Courier Prime', monospace;
 }
@@ -9029,22 +6995,6 @@ table.standings {
   color: var(--ink);
   padding: 8px 9px;
   font: 12px 'Courier Prime', monospace;
-}
-
-.profile-head {
-  position: relative;
-}
-.profile-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  color: var(--ink-soft);
-  font: 700 12px 'Courier Prime', monospace;
-}
-.profile-meta .member-badge {
-  margin-left: 0;
 }
 .profile-actions h2,
 .profile-dm h2 {
@@ -9211,303 +7161,6 @@ table.standings {
 }
 
 /* ───────────── Multiplayer pre-room lobby redesign ───────────── */
-.multiplayer-lobby-hero {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin: 0 0 20px;
-  border: 4px solid var(--ink);
-  background: var(--blue);
-  color: #fff8e7;
-  box-shadow: var(--shadow);
-  padding: clamp(18px, 3.4vw, 34px);
-}
-.multiplayer-lobby-hero-copy {
-  min-width: 0;
-}
-.multiplayer-lobby-strip {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0 0 12px;
-  font: 700 13px/1 'Courier Prime', monospace;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.multiplayer-lobby-strip strong {
-  border: 2px solid #221c13;
-  background: var(--yellow);
-  color: #221c13;
-  padding: 3px 7px;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-}
-.multiplayer-lobby-hero .display {
-  margin: 0;
-  max-width: 760px;
-  color: #fff8e7;
-  font-size: clamp(50px, 7.3vw, 88px);
-  line-height: 0.9;
-}
-.multiplayer-lobby-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 9px;
-  margin: 16px 0 0;
-  max-width: 820px;
-  color: #fff8e7;
-  font: 700 13px/1.35 'Courier Prime', monospace;
-  text-transform: lowercase;
-}
-.multiplayer-lobby-meta a {
-  color: #ffe08a;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.multiplayer-lobby-hero .daily-ranking-help {
-  margin: 12px 0 0;
-  color: #fff8e7;
-}
-.multiplayer-lobby-back {
-  flex: 0 0 auto;
-  background: #fff8e7;
-  color: #221c13;
-  white-space: nowrap;
-}
-
-.multiplayer-lobby-grid {
-  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 0.9fr);
-  grid-template-areas:
-    "daily daily"
-    "saved saved"
-    "create join"
-    "create discord"
-    "create ranking"
-    "board board";
-  align-items: start;
-}
-.multiplayer-lobby-grid > .paper-panel {
-  margin-bottom: 0;
-}
-.multiplayer-lobby-saved { grid-area: saved; }
-.multiplayer-daily-card { grid-area: daily; }
-.multiplayer-create-card { grid-area: create; }
-.multiplayer-join-card { grid-area: join; }
-.multiplayer-lobby-discord-card { grid-area: discord; }
-.multiplayer-ranking-card { grid-area: ranking; }
-.multiplayer-lobby-grid > .public-rooms-panel { grid-area: board; }
-
-.multiplayer-create-card,
-.multiplayer-join-card,
-.multiplayer-lobby-discord-card,
-.multiplayer-ranking-card,
-.multiplayer-lobby-grid > .public-rooms-panel {
-  min-width: 0;
-}
-.multiplayer-create-card > h2 {
-  border-bottom: 3px solid var(--ink);
-  padding-bottom: 12px;
-  margin-bottom: 15px;
-}
-.multiplayer-lobby-nick {
-  border-bottom: 2px dashed rgba(var(--ink-rgb), 0.28);
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-}
-.multiplayer-lobby-nick > .kicker {
-  display: block;
-  color: var(--ink);
-  font-weight: 700;
-}
-.multiplayer-nick-status {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  border: 3px solid rgba(var(--ink-rgb), 0.42);
-  background: rgba(var(--ink-rgb), 0.05);
-  color: var(--ink-soft);
-  padding: 7px 11px;
-  font: 700 11px/1.15 'Courier Prime', monospace;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.multiplayer-nick-status.is-available {
-  border-color: var(--green-dark);
-  background: rgba(25, 113, 58, 0.12);
-  color: var(--green-dark);
-}
-.multiplayer-nick-status.is-action {
-  border-color: var(--blue);
-  color: var(--blue);
-  cursor: pointer;
-}
-.multiplayer-nick-status.is-action:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.multiplayer-lobby-nick .account-nick-note {
-  margin: 7px 0 0;
-}
-.multiplayer-create-card .multiplayer-create-option-block,
-.multiplayer-create-card .multiplayer-formation-block {
-  margin-bottom: 14px;
-}
-.multiplayer-create-card .segmented button,
-.multiplayer-create-card .formation-chips .chip {
-  min-height: 40px;
-}
-.multiplayer-option-note {
-  margin: 7px 0 0;
-  font-size: 12px;
-  line-height: 1.35;
-}
-.multiplayer-create-cta-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  border-top: 3px solid var(--ink);
-  margin-top: 16px;
-  padding-top: 15px;
-}
-.multiplayer-lobby-grid .btn.blue {
-  background: var(--blue);
-  color: #fff8e7;
-}
-.multiplayer-create-cta {
-  order: 0;
-  flex: 0 0 auto;
-  max-width: 300px;
-}
-.multiplayer-create-helper {
-  order: 1;
-  flex: 1 1 260px;
-  margin: 0 !important;
-  font-size: 13px;
-}
-
-.multiplayer-join-card {
-  border-color: #221c13;
-  background: #221c13;
-  color: #fff8e7;
-}
-.multiplayer-join-card h2 {
-  color: #fff8e7;
-  margin-bottom: 16px;
-}
-.multiplayer-join-card .kicker,
-.multiplayer-join-card .field-label {
-  color: #d7ccb3;
-}
-.multiplayer-join-card .field-label input {
-  border-color: #fff8e7;
-  background: #fff8e7;
-  color: #221c13;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.multiplayer-join-card > .btn {
-  width: 100%;
-}
-.multiplayer-join-card .spectate-offer {
-  border-color: rgba(255, 248, 231, 0.5);
-  background: rgba(255, 248, 231, 0.08);
-}
-.multiplayer-join-card .spectate-offer span {
-  color: #fff8e7;
-}
-.multiplayer-lobby-discord-card {
-  border-color: #5865f2;
-  background:
-    linear-gradient(115deg, rgba(88, 101, 242, 0.14), rgba(15, 127, 68, 0.08)),
-    var(--paper-card);
-}
-.multiplayer-lobby-discord-card p {
-  margin-bottom: 6px;
-}
-.multiplayer-lobby-discord-card > div > a {
-  display: inline-block;
-  font: 700 13px/1.3 'Courier Prime', monospace;
-}
-
-.multiplayer-ranking-card {
-  border-color: var(--green);
-  background:
-    linear-gradient(115deg, rgba(15, 127, 68, 0.13), rgba(240, 179, 19, 0.12)),
-    var(--paper-card);
-  padding: 16px 18px;
-}
-.multiplayer-ranking-card p {
-  margin: 0;
-  line-height: 1.35;
-}
-.multiplayer-ranking-card p + p {
-  margin-top: 7px;
-}
-.multiplayer-profile-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.multiplayer-daily-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.34fr);
-  gap: 18px;
-  border-color: var(--blue);
-  background:
-    linear-gradient(125deg, rgba(13, 139, 163, 0.17), rgba(240, 179, 19, 0.15)),
-    var(--paper-card);
-  box-shadow: 5px 5px 0 var(--ink);
-}
-.multiplayer-daily-card h2 {
-  margin-bottom: 8px;
-  font-size: clamp(34px, 5vw, 50px);
-}
-.multiplayer-daily-card-copy > p:not(.kicker) {
-  max-width: 720px;
-}
-.multiplayer-daily-card-copy > small {
-  display: block;
-  color: var(--ink-soft);
-  font: 700 11px/1.35 'Courier Prime', monospace;
-}
-.multiplayer-daily-specs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 11px 0;
-}
-.multiplayer-daily-specs > span {
-  border: 2px solid var(--ink);
-  background: var(--paper-card);
-  padding: 5px 7px;
-  font: 700 11px/1 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-daily-card-action {
-  display: grid;
-  align-content: center;
-  gap: 12px;
-  border-left: 2px dashed rgba(var(--ink-rgb), 0.28);
-  padding-left: 18px;
-}
-.multiplayer-daily-attempts {
-  display: grid;
-  gap: 4px;
-  font: 700 12px/1.3 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-daily-attempts strong { color: var(--green-dark); }
-.multiplayer-daily-attempts small { color: var(--ink-soft); }
-.multiplayer-daily-cta { width: 100%; }
-.multiplayer-daily-card-copy > small.multiplayer-daily-windows { margin-top: 6px; }
-.multiplayer-daily-attempts .multiplayer-daily-window-status { color: var(--ink); }
-.multiplayer-daily-attempts .multiplayer-daily-window-status.is-open { color: var(--green-dark); }
 .multiplayer-daily-room-badge {
   display: inline-block;
   width: fit-content;
@@ -9526,196 +7179,6 @@ table.standings {
   margin-top: 9px !important;
   padding: 7px 9px;
   font: 700 12px/1.3 'Courier Prime', monospace;
-}
-
-.multiplayer-lobby-grid > .public-rooms-panel {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  /* Explicit tracks: the watch column spans rows 3-4, and with auto rows its height would
-     distribute into row 3, shoving the open-rooms list to mid-panel (owner, 17/07). */
-  grid-template-rows: auto auto auto 1fr;
-  column-gap: 18px;
-  align-items: start;
-}
-.multiplayer-lobby-grid > .public-rooms-panel > .panel-title-row,
-.multiplayer-lobby-grid > .public-rooms-panel > .public-refresh-note {
-  grid-column: 1 / -1;
-}
-.multiplayer-lobby-grid > .public-rooms-panel > .panel-title-row {
-  border-bottom: 3px solid var(--ink);
-  padding-bottom: 13px;
-}
-.multiplayer-lobby-grid > .public-rooms-panel > .public-refresh-note {
-  margin: -7px 0 14px;
-  font: 700 11px/1.2 'Courier Prime', monospace;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.public-room-column-title {
-  grid-column: 1;
-  grid-row: 3;
-  margin: 0 0 10px;
-  font: 700 15px/1.2 'Courier Prime', monospace;
-  text-transform: uppercase;
-}
-.multiplayer-lobby-grid > .public-rooms-panel > .public-room-list,
-.multiplayer-lobby-grid > .public-rooms-panel > .multiplayer-room-empty {
-  grid-column: 1;
-  grid-row: 4;
-}
-.multiplayer-lobby-grid .public-room-subsection {
-  grid-column: 2;
-  grid-row: 3 / span 2;
-  border-top: 0;
-  border-left: 3px solid var(--ink);
-  margin: 0;
-  padding: 0 0 0 18px;
-}
-.multiplayer-lobby-grid .public-room-subsection h3 {
-  min-height: 18px;
-  margin-bottom: 10px;
-  font: 700 15px/1.2 'Courier Prime', monospace;
-}
-.multiplayer-room-empty {
-  display: grid;
-  gap: 4px;
-  min-height: 92px;
-  align-content: center;
-  border: 2px dashed rgba(var(--ink-rgb), 0.42);
-  padding: 14px;
-  color: var(--ink-soft);
-}
-.multiplayer-room-empty strong {
-  color: var(--ink);
-  font-size: 15px;
-}
-.multiplayer-room-empty span {
-  font-size: 13px;
-}
-.multiplayer-lobby-grid .public-room {
-  min-height: 126px;
-  align-content: start;
-}
-.multiplayer-lobby-grid .public-room > strong,
-.multiplayer-lobby-grid .public-room-info > strong {
-  font-size: 14px;
-  text-transform: uppercase;
-}
-.multiplayer-lobby-grid .public-room-host {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 3px;
-}
-.multiplayer-lobby-grid .member-room-star {
-  color: #b57900;
-  font-size: 13px;
-  line-height: 1;
-}
-.multiplayer-lobby-grid .public-room > .member-room-badge {
-  width: fit-content;
-  margin: 4px 0 0;
-}
-.multiplayer-lobby-grid .public-room-watch-action {
-  border-color: var(--ink);
-  background: var(--blue);
-  color: #fff8e7 !important;
-  padding: 5px 8px;
-  font-size: 11px;
-}
-
-@media (max-width: 900px) {
-  .multiplayer-lobby-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "daily"
-      "saved"
-      "create"
-      "join"
-      "discord"
-      "ranking"
-      "engine"
-      "board";
-  }
-  .multiplayer-lobby-grid > .public-rooms-panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .multiplayer-lobby-grid > .public-rooms-panel > .panel-title-row,
-  .multiplayer-lobby-grid > .public-rooms-panel > .public-refresh-note,
-  .public-room-column-title,
-  .multiplayer-lobby-grid > .public-rooms-panel > .public-room-list,
-  .multiplayer-lobby-grid > .public-rooms-panel > .multiplayer-room-empty,
-  .multiplayer-lobby-grid .public-room-subsection {
-    grid-column: 1;
-    grid-row: auto;
-  }
-  .multiplayer-lobby-grid .public-room-subsection {
-    border-top: 3px solid var(--ink);
-    border-left: 0;
-    margin-top: 18px;
-    padding: 16px 0 0;
-  }
-}
-
-@media (max-width: 640px) {
-  .multiplayer-passport-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .multiplayer-daily-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .multiplayer-daily-card-action {
-    border-top: 2px dashed rgba(var(--ink-rgb), 0.28);
-    border-left: 0;
-    padding-top: 14px;
-    padding-left: 0;
-  }
-  .multiplayer-lobby-hero {
-    flex-direction: column;
-    gap: 18px;
-    border-width: 3px;
-    padding: 18px 15px;
-  }
-  .multiplayer-lobby-hero .display {
-    font-size: clamp(45px, 15vw, 66px);
-  }
-  .multiplayer-lobby-meta {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .multiplayer-lobby-meta > span[aria-hidden='true'] {
-    display: none;
-  }
-  .multiplayer-lobby-back {
-    align-self: stretch;
-  }
-  .multiplayer-create-cta-row {
-    align-items: stretch;
-    flex-direction: column;
-  }
-  .multiplayer-create-cta,
-  .multiplayer-create-helper {
-    max-width: none;
-    width: 100%;
-  }
-  .multiplayer-create-helper {
-    flex: 0 1 auto;
-  }
-  .multiplayer-create-card .segmented,
-  .multiplayer-create-card .formation-chips {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .multiplayer-create-card .segmented button,
-  .multiplayer-create-card .formation-chips .chip {
-    width: 100%;
-  }
-}
-
-.account-player-profile {
-  width: 100%;
-  margin: 0 0 14px;
 }
 .multiplayer-medal-grid {
   display: grid;
@@ -10401,8 +7864,7 @@ table.standings {
    the drift in three different orders, so they move apart. The gallery card keeps
    paper, because its copy and its button need the paper palette. */
 .player-seat.is-patron-frame.has-equipped-frame,
-.player-actions-profile-frame.is-patron-frame.has-equipped-frame,
-.multiplayer-profile-screen .multiplayer-profile-avatar.player-actions-profile-frame.is-patron-frame {
+.player-actions-profile-frame.is-patron-frame.has-equipped-frame {
   background:
     var(--patron-fill-1) padding-box,
     var(--patron-fill-2) padding-box,
@@ -10512,7 +7974,6 @@ table.standings {
 .player-seat.is-patron-frame-eclipse.has-equipped-frame { padding-right: 40px; }
 .player-seat-frame-change { position: relative; z-index: 1; }
 .player-seat.is-patron-frame.has-equipped-frame .player-seat-frame-change { color: #b9f5d3; }
-.multiplayer-profile-screen .multiplayer-profile-avatar.player-actions-profile-frame.is-patron-frame { color: #ffffff; }
 
 /* 1. Aurora Real — double ring: the frame plus an offset outer ring. */
 .multiplayer-medal.is-patron-frame-aurora,
@@ -10967,16 +8428,6 @@ table.standings {
   transform: translateY(-50%);
 }
 .player-actions-profile-frame.has-equipped-frame.has-displayed-medal { padding-right: 40px; }
-.multiplayer-profile-avatar .player-frame-medal-seal.is-profile {
-  top: auto;
-  right: 7px;
-  bottom: 7px;
-  width: 34px;
-  height: 34px;
-  transform: none;
-  font-size: 16px;
-}
-.multiplayer-profile-avatar.is-patron-frame-mare .player-frame-medal-seal.is-profile { bottom: 14px; }
 @keyframes patron-aurora-nebula {
   0%, 100% { --patron-drift-x: 32%; --patron-drift-y: 68%; }
   50% { --patron-drift-x: 74%; --patron-drift-y: 26%; }
@@ -11156,122 +8607,6 @@ table.standings {
   justify-content: flex-end;
   gap: 8px;
 }
-.multiplayer-profile-hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  overflow: hidden;
-  border: 4px solid var(--profile-ink);
-  background:
-    linear-gradient(118deg, var(--profile-soft), transparent 58%),
-    var(--profile-surface);
-  box-shadow: 8px 8px 0 var(--profile-ink);
-  padding: clamp(22px, 4vw, 42px);
-}
-.multiplayer-profile-hero::after {
-  content: '38';
-  position: absolute;
-  right: -12px;
-  bottom: -46px;
-  color: var(--profile-soft);
-  font: 900 clamp(120px, 22vw, 250px)/1 'Bebas Neue', sans-serif;
-  pointer-events: none;
-}
-.multiplayer-profile-identity {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  min-width: 0;
-  gap: clamp(18px, 3vw, 30px);
-  align-items: center;
-}
-.multiplayer-profile-avatar.player-actions-profile-frame,
-.multiplayer-profile-avatar.player-actions-profile-frame.has-equipped-frame {
-  display: grid;
-  flex: 0 0 auto;
-  width: clamp(104px, 16vw, 158px);
-  height: clamp(104px, 16vw, 158px);
-  place-items: center;
-  border-width: var(--achievement-width, 5px);
-  border-style: solid;
-  border-radius: 24px 4px 24px 4px;
-  box-shadow: 6px 6px 0 var(--profile-ink);
-  margin: 0;
-  padding: 0;
-  font: 900 clamp(42px, 7vw, 76px)/1 'Bebas Neue', sans-serif;
-  letter-spacing: 0.02em;
-}
-/* Member frames keep their animated gradient and transparent border. */
-.multiplayer-profile-avatar.player-actions-profile-frame:where(:not(.is-member-tuned)),
-.multiplayer-profile-avatar.player-actions-profile-frame.has-equipped-frame:where(:not(.is-member-tuned)) {
-  border-color: var(--medal-accent, var(--profile-ink));
-  background:
-    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.3), transparent 26%),
-    var(--profile-surface);
-}
-.multiplayer-profile-avatar .player-actions-frame-medal {
-  top: 7px;
-  left: 7px;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  transform: none;
-  border: 2px solid var(--medal-accent, var(--profile-ink));
-  border-radius: 50%;
-  background: var(--profile-surface);
-  font-size: 18px;
-  box-shadow: 2px 2px 0 var(--profile-ink);
-}
-.multiplayer-profile-identity .mode-kicker { margin: 0 0 4px; }
-.multiplayer-profile-identity .display {
-  overflow-wrap: anywhere;
-  margin: 0;
-  font-size: clamp(48px, 8vw, 92px);
-  line-height: 0.88;
-  text-transform: uppercase;
-}
-.multiplayer-profile-handle {
-  overflow-wrap: anywhere;
-  margin: 9px 0 0;
-  opacity: 0.7;
-  font: 700 12px/1.25 'Courier Prime', monospace;
-}
-.multiplayer-profile-member {
-  position: relative;
-  z-index: 1;
-  align-self: start;
-  display: grid;
-  min-width: 150px;
-  gap: 5px;
-  border: 3px solid var(--profile-ink);
-  background: var(--profile-surface);
-  padding: 12px 14px;
-  text-align: right;
-}
-.multiplayer-profile-member strong {
-  color: var(--profile-accent);
-  font: 900 17px/1 'Courier Prime', monospace;
-}
-.multiplayer-profile-member.is-member {
-  border-color: #9d6800;
-  background: linear-gradient(135deg, rgba(240, 179, 19, 0.22), var(--profile-surface));
-}
-.multiplayer-profile-member.is-member strong { color: #9d6800; }
-.multiplayer-profile-member span,
-.multiplayer-profile-member small { font: 700 11px/1.25 'Courier Prime', monospace; }
-.multiplayer-profile-bio {
-  position: relative;
-  z-index: 1;
-  grid-column: 1 / -1;
-  max-width: 720px;
-  margin: 0;
-  border-left: 5px solid var(--profile-accent);
-  padding: 4px 0 4px 13px;
-  font-size: clamp(16px, 2vw, 20px);
-  line-height: 1.4;
-}
 .multiplayer-profile-social {
   margin-top: 24px;
   color: var(--profile-ink);
@@ -11287,24 +8622,6 @@ table.standings {
     repeating-linear-gradient(90deg, rgba(15, 127, 68, 0.06) 0 9%, transparent 9% 18%),
     linear-gradient(145deg, rgba(15, 127, 68, 0.13), rgba(117, 214, 144, 0.04));
 }
-.multiplayer-profile-screen.is-theme-stadium .multiplayer-profile-hero {
-  background:
-    linear-gradient(90deg, transparent 49.6%, rgba(255, 255, 255, 0.28) 49.6% 50.4%, transparent 50.4%),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 9%, transparent 9% 18%),
-    linear-gradient(135deg, #0c6a39, #0f7f44 58%, #07592e);
-  color: #fffbea;
-}
-.multiplayer-profile-screen.is-theme-stadium .multiplayer-profile-hero::before {
-  content: '';
-  position: absolute;
-  inset: 12% 31%;
-  border: 3px solid rgba(255, 255, 255, 0.23);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.multiplayer-profile-screen.is-theme-stadium .multiplayer-profile-hero::after { color: rgba(255, 255, 255, 0.08); }
-.multiplayer-profile-screen.is-theme-stadium .multiplayer-profile-member,
-.multiplayer-profile-screen.is-theme-stadium .multiplayer-profile-avatar { color: var(--ink); }
 .multiplayer-profile-screen.is-theme-midnight {
   --profile-accent: #7ee7ff;
   --profile-accent-2: #f0b313;
@@ -11317,18 +8634,6 @@ table.standings {
     radial-gradient(circle at 84% 12%, rgba(51, 176, 218, 0.16), transparent 30%),
     linear-gradient(145deg, #050b17, #0b1730 58%, #121f3e);
 }
-.multiplayer-profile-screen.is-theme-midnight .multiplayer-profile-hero {
-  background:
-    radial-gradient(circle at 82% 18%, rgba(240, 179, 19, 0.17), transparent 18%),
-    radial-gradient(circle at 14% 82%, rgba(51, 176, 218, 0.2), transparent 25%),
-    linear-gradient(135deg, #071020, #101c35 62%, #18264a);
-}
-.multiplayer-profile-screen.is-theme-midnight .multiplayer-profile-member,
-.multiplayer-profile-screen.is-theme-midnight .multiplayer-profile-avatar {
-  --paper-card: #101c35;
-  color: #eef9ff;
-}
-.multiplayer-profile-screen.is-theme-midnight .multiplayer-profile-member.is-member strong { color: #ffd95f; }
 .multiplayer-profile-screen.is-theme-gold,
 .multiplayer-profile-theme.is-gold {
   --profile-theme-animation-name: multiplayer-profile-gold-shimmer;
@@ -11347,14 +8652,6 @@ table.standings {
     linear-gradient(145deg, #c49328, #f7dfa0 42%, #fff2be 62%, #b67d14);
   background-size: 230% 100%, 100% 100%;
 }
-.multiplayer-profile-screen.is-theme-gold .multiplayer-profile-hero {
-  background:
-    linear-gradient(115deg, transparent 0 36%, rgba(255, 255, 255, 0.72) 47%, transparent 58% 100%),
-    linear-gradient(145deg, #d1a23e, #fff0ad 45%, #f6d777 68%, #b87c13);
-  background-size: 230% 100%, 100% 100%;
-  animation: multiplayer-profile-gold-shimmer 12s ease-in-out infinite alternate;
-}
-.multiplayer-profile-screen.is-theme-gold .multiplayer-profile-member.is-member strong { color: var(--profile-accent); }
 .multiplayer-profile-screen.is-theme-neon,
 .multiplayer-profile-theme.is-neon {
   --profile-theme-animation-name: multiplayer-profile-neon-wash;
@@ -11373,20 +8670,6 @@ table.standings {
     radial-gradient(circle at 86% 72%, rgba(79, 245, 255, 0.19), transparent 34%),
     #020705;
 }
-.multiplayer-profile-screen.is-theme-neon .multiplayer-profile-hero {
-  border-color: #69ff78;
-  background:
-    linear-gradient(118deg, rgba(105, 255, 120, 0.11), transparent 45%),
-    radial-gradient(circle at 82% 18%, rgba(79, 245, 255, 0.2), transparent 25%),
-    #050d0b;
-  box-shadow: 8px 8px 0 #031f12, 0 0 20px rgba(105, 255, 120, 0.54), inset 0 0 18px rgba(79, 245, 255, 0.12);
-  animation: multiplayer-profile-neon-glow 4s ease-in-out infinite;
-}
-.multiplayer-profile-screen.is-theme-neon .multiplayer-profile-member,
-.multiplayer-profile-screen.is-theme-neon .multiplayer-profile-avatar:where(:not(.is-member-tuned)) {
-  border-color: var(--profile-accent-2);
-}
-.multiplayer-profile-screen.is-theme-neon .multiplayer-profile-member.is-member strong { color: var(--profile-accent); }
 .multiplayer-profile-screen.is-theme-aurora,
 .multiplayer-profile-theme.is-aurora {
   --profile-theme-animation-name: multiplayer-profile-aurora-drift;
@@ -11407,32 +8690,6 @@ table.standings {
     #070718;
   background-size: 170% 170%;
 }
-.multiplayer-profile-screen.is-theme-aurora .multiplayer-profile-hero {
-  background:
-    radial-gradient(ellipse at 10% 82%, rgba(40, 245, 197, 0.35), transparent 38%),
-    radial-gradient(ellipse at 78% 18%, rgba(151, 86, 255, 0.4), transparent 42%),
-    linear-gradient(145deg, #09091b, #161431 62%, #091f27);
-  background-size: 170% 170%;
-  animation: multiplayer-profile-aurora-position 18s ease-in-out infinite alternate;
-}
-.multiplayer-profile-screen.is-theme-aurora .multiplayer-profile-member,
-.multiplayer-profile-screen.is-theme-aurora .multiplayer-profile-avatar:where(:not(.is-member-tuned)) {
-  border-color: var(--profile-accent-2);
-}
-.multiplayer-profile-screen.is-theme-aurora .multiplayer-profile-member.is-member strong { color: var(--profile-accent); }
-/* The Patrono plate uses the neon patron palette in every theme, never the member gold.
-   The selector matches the theme rules above in weight and comes later, so it wins. */
-.multiplayer-profile-screen .multiplayer-profile-member.is-member.is-patron {
-  border-color: #d42fa2;
-  /* Dark glass in every theme, so the neon text keeps its contrast on the light themes too. */
-  background: linear-gradient(135deg, #2a1245, #1d1033);
-  box-shadow: 0 0 14px rgba(212, 47, 162, 0.35);
-  color: #f3e8ff;
-}
-.multiplayer-profile-screen .multiplayer-profile-member.is-member.is-patron strong {
-  color: #ff9be8;
-  text-shadow: 0 0 4px #ff4fd1, 0 0 10px rgba(212, 47, 162, 0.8), 0 0 16px rgba(106, 91, 214, 0.7);
-}
 
 @keyframes multiplayer-profile-gold-shimmer {
   from { background-position: 135% 0, 0 0; }
@@ -11444,19 +8701,9 @@ table.standings {
   to { filter: brightness(1.14) saturate(1.2); }
 }
 
-@keyframes multiplayer-profile-neon-glow {
-  0%, 100% { box-shadow: 8px 8px 0 #031f12, 0 0 14px rgba(105, 255, 120, 0.4), inset 0 0 13px rgba(79, 245, 255, 0.1); }
-  50% { box-shadow: 8px 8px 0 #031f12, 0 0 30px rgba(79, 245, 255, 0.7), inset 0 0 24px rgba(105, 255, 120, 0.18); }
-}
-
 @keyframes multiplayer-profile-aurora-drift {
   from { background-position: 0% 25%; filter: hue-rotate(-9deg); }
   to { background-position: 100% 72%; filter: hue-rotate(16deg); }
-}
-
-@keyframes multiplayer-profile-aurora-position {
-  from { background-position: 0% 25%; }
-  to { background-position: 100% 72%; }
 }
 .multiplayer-profile-editor,
 .multiplayer-profile-medals {
@@ -11865,17 +9112,12 @@ table.standings {
 
 @media (prefers-reduced-motion: reduce) {
   .multiplayer-profile-screen::before,
-  .multiplayer-profile-screen.is-theme-gold .multiplayer-profile-hero,
-  .multiplayer-profile-screen.is-theme-neon .multiplayer-profile-hero,
-  .multiplayer-profile-screen.is-theme-aurora .multiplayer-profile-hero,
   .multiplayer-profile-theme.is-animated > span {
     animation: none;
   }
 }
 
 @media (max-width: 820px) {
-  .multiplayer-profile-hero { grid-template-columns: minmax(0, 1fr); }
-  .multiplayer-profile-member { justify-self: start; text-align: left; }
   .multiplayer-profile-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .multiplayer-profile-stats .multiplayer-profile-rank-card { grid-column: span 2; }
   .multiplayer-profile-editor { grid-template-columns: minmax(0, 1fr); }
@@ -11886,22 +9128,6 @@ table.standings {
   .multiplayer-profile-screen { padding-inline: 0; }
   .multiplayer-profile-topbar { align-items: flex-start; }
   .multiplayer-profile-actions { display: grid; justify-items: end; }
-  .multiplayer-profile-hero { gap: 18px; border-width: 3px; box-shadow: 5px 5px 0 var(--profile-ink); padding: 18px 15px 22px; }
-  .multiplayer-profile-identity { align-items: flex-start; gap: 13px; }
-  .multiplayer-profile-avatar.player-actions-profile-frame,
-  .multiplayer-profile-avatar.player-actions-profile-frame.has-equipped-frame {
-    width: 84px;
-    height: 84px;
-    border-width: var(--achievement-width, 4px);
-    border-radius: 16px 3px 16px 3px;
-    box-shadow: 4px 4px 0 var(--profile-ink);
-    font-size: 37px;
-  }
-  .multiplayer-profile-avatar .player-actions-frame-medal { width: 27px; height: 27px; font-size: 14px; }
-  .multiplayer-profile-avatar .player-frame-medal-seal.is-profile { width: 27px; height: 27px; font-size: 13px; }
-  .multiplayer-profile-identity .display { font-size: clamp(40px, 13vw, 61px); }
-  .multiplayer-profile-handle { font-size: 10px; }
-  .multiplayer-profile-bio { font-size: 15px; }
   .multiplayer-profile-theme-picker { grid-template-columns: minmax(0, 1fr); }
   .multiplayer-profile-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .multiplayer-profile-stats .multiplayer-profile-rank-card { grid-column: 1 / -1; }
@@ -11912,18 +9138,15 @@ table.standings {
 
 
 /* Ligas: the private-league list and the league page. */
-.leagues-screen,
 .league-screen {
   max-width: 980px;
   margin: 0 auto;
   padding: 8px 4px 52px;
 }
-.leagues-back,
 .league-back {
   display: inline-block;
   margin-bottom: 12px;
 }
-.leagues-head,
 .league-head {
   display: flex;
   align-items: end;
@@ -11933,7 +9156,6 @@ table.standings {
   margin-bottom: 18px;
   padding-bottom: 10px;
 }
-.leagues-head > p,
 .league-head > p {
   max-width: 360px;
   margin: 0;
@@ -11947,7 +9169,6 @@ table.standings {
   font: 700 11px/1 'Courier Prime', monospace;
   letter-spacing: 0.09em;
 }
-.leagues-title,
 .league-title {
   font-size: clamp(40px, 7vw, 72px);
   line-height: 0.9;
@@ -11960,24 +9181,8 @@ table.standings {
   padding: 9px 11px;
   font: 700 13px/1.3 'Courier Prime', monospace;
 }
-.leagues-gate,
 .league-missing {
   max-width: 680px;
-}
-.leagues-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
-  gap: 18px;
-  align-items: start;
-}
-.leagues-main-column,
-.leagues-side-column {
-  min-width: 0;
-}
-.leagues-section,
-.leagues-create,
-.leagues-join {
-  margin-bottom: 18px;
 }
 .leagues-section-head {
   display: flex;
@@ -11991,59 +9196,6 @@ table.standings {
   color: #1a1a1a;
   padding: 3px 7px;
   font: 700 12px 'Courier Prime', monospace;
-}
-.leagues-list {
-  display: grid;
-  gap: 8px;
-  list-style: none;
-}
-.leagues-row {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px dashed rgba(var(--ink-rgb), 0.25);
-  padding: 8px 0;
-}
-.leagues-row:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-.leagues-row.is-closed {
-  opacity: 0.7;
-}
-.leagues-row-button {
-  display: grid;
-  min-width: 0;
-  gap: 4px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  padding: 3px 0;
-  text-align: left;
-}
-.leagues-row-button strong {
-  display: block;
-  max-width: min(260px, 52vw);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 17px;
-}
-.leagues-row-button:hover strong,
-.leagues-row-button:focus-visible strong {
-  color: var(--green-dark);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.leagues-row-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  color: var(--ink-soft);
-  font: 700 11px 'Courier Prime', monospace;
 }
 .leagues-key-chip {
   border: 2px solid var(--ink);
@@ -12061,34 +9213,6 @@ table.standings {
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
-.leagues-row-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 7px;
-}
-.leagues-rank {
-  color: var(--ink-soft);
-  font: 700 11px 'Courier Prime', monospace;
-}
-.leagues-empty {
-  border: 2px dashed rgba(var(--ink-rgb), 0.35);
-  background: rgba(var(--ink-rgb), 0.03);
-  padding: 14px;
-}
-.leagues-empty strong {
-  display: block;
-  margin-bottom: 5px;
-}
-.leagues-empty p,
-.leagues-create p,
-.leagues-join p {
-  margin: 0 0 10px;
-  color: var(--ink-soft);
-}
-.leagues-create form,
-.leagues-join form,
 .league-owner-tools form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -12098,8 +9222,6 @@ table.standings {
 .league-owner-tools form {
   grid-template-columns: minmax(0, 1fr) auto auto;
 }
-.leagues-create input,
-.leagues-join input,
 .league-owner-tools input {
   min-width: 0;
   border: 2px solid var(--ink);
@@ -12107,14 +9229,6 @@ table.standings {
   color: var(--ink);
   padding: 8px 9px;
   font: 12px 'Courier Prime', monospace;
-}
-.leagues-locked {
-  display: grid;
-  justify-items: start;
-  gap: 9px;
-  border: 2px dashed rgba(var(--ink-rgb), 0.35);
-  background: rgba(var(--ink-rgb), 0.03);
-  padding: 14px;
 }
 .league-hero,
 .league-owner-tools,
@@ -12204,63 +9318,23 @@ table.standings {
 }
 .league-board .ranking-name-line { column-gap: 4px; }
 .league-board .ranking-name-line .leagues-owner-chip { flex: none; }
-.ranking-leagues-chip,
 .friends-leagues-link {
   margin-left: auto;
 }
 /* The Daily rematches link sits beside the leagues one, closer than the gap of the head. */
 .friends-leagues-link + .friends-rematches-link { margin-left: -12px; }
-.multiplayer-leagues-card h2 {
-  margin: 4px 0 8px;
-}
-.multiplayer-leagues-card p {
-  color: var(--ink-soft);
-}
-
-.ranking-frame-mark {
-  position: relative;
-  display: inline-grid;
-  grid-auto-flow: column;
-  gap: 3px;
-  min-width: 22px;
-  height: 22px;
-  place-items: center;
-  vertical-align: middle;
-  margin-right: 5px;
-}
-.ranking-frame-mark .player-seat-frame-icon,
-.ranking-frame-mark .player-frame-medal-seal {
-  position: static;
-  width: 22px;
-  height: 22px;
-  font-size: 12px;
-}
-.ranking-frame-mark .player-frame-medal-seal { box-shadow: none; }
 
 @media (max-width: 720px) {
-  .leagues-head,
   .league-head {
     display: block;
   }
-  .leagues-head > p,
   .league-head > p {
     margin-top: 9px;
     text-align: left;
   }
-  .leagues-layout {
-    grid-template-columns: 1fr;
-  }
-  .leagues-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .leagues-row-actions {
-    justify-content: flex-start;
-  }
   .league-owner-tools form {
     grid-template-columns: minmax(0, 1fr);
   }
-  .ranking-leagues-chip,
   .friends-leagues-link {
     margin-left: 0;
   }
@@ -12293,7 +9367,6 @@ table.standings {
 
 .club-picker { position: relative; }
 .club-picker .club-picker-field { margin-bottom: 0; }
-.favorite-club-field .club-picker { margin-bottom: 7px; }
 /* Below the field's focus ring, which reaches 5px. */
 .club-picker-list {
   position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5;

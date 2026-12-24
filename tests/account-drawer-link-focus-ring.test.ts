@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 // The text links of the account drawer's plan and the buttons of its profile show the same keyboard
-// ring as the payment buttons, not the browser's own.
+// ring as every other control of the drawer, not the browser's own.
 //
 // Manage, restore, benefits and "my subscription" (`link-btn account-plan-link`), the profile button
 // and the club's remove link had no :focus-visible rule, so each browser drew its default ring. They
-// now share the rule of the payment buttons: 3px of dark green, 2px off the box. On the yellow offer
+// now share one rule: 3px of dark green, 2px off the box. On the yellow offer
 // card the ring takes the card's dark text color, as ASSINAR's does. jsdom has no :focus-visible nor
 // layout, so this reads the rules and resolves their colors with the theme tokens; the pixels are in
 // the PR.
@@ -20,7 +20,6 @@ const SHEET = read('src/components/OverlaySheet.css')
 const ACCOUNT = read('src/components/AccountModal.css')
 const ALL = [...parseRules(INDEX), ...parseRules(ACCOUNT)].filter((rule) => !rule.keyframes)
 
-const PAYMENT = '.account-payment-methods button:focus-visible'
 const PLAN_LINK = '.account-drawer .link-btn.account-plan-link:focus-visible'
 const PROFILE_BUTTON = '.account-drawer .account-profile .btn:focus-visible'
 const PROFILE_LINK = '.account-drawer .account-profile .link-btn:focus-visible'
@@ -80,8 +79,8 @@ afterEach(() => {
 })
 
 describe('account drawer · the keyboard ring of the plan links and the profile buttons', () => {
-  it('reuses the rule of the payment buttons instead of the browser ring', () => {
-    const shared = ALL.filter((rule) => selectorsOf(rule.selector).includes(PAYMENT))
+  it('shares one rule instead of the browser ring', () => {
+    const shared = ALL.filter((rule) => selectorsOf(rule.selector).includes(PLAN_LINK))
     expect(shared).toHaveLength(1)
     expect(selectorsOf(shared[0].selector)).toEqual(expect.arrayContaining([PLAN_LINK, PROFILE_BUTTON, PROFILE_LINK]))
     expect(shared[0].media).toBeNull()

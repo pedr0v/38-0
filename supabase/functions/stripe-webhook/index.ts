@@ -21,13 +21,22 @@ import Stripe from 'https://esm.sh/stripe@14.25.0?target=deno'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { stripeAttemptStatus } from '../_shared/billingAudit.ts'
-import { applyBillingEvent, recordBillingAttempt, type AttemptRow } from '../_shared/membership.ts'
+import { applyBillingEvent, recordBillingAttempt, type AttemptRow, type BillingEvent } from '../_shared/membership.ts'
 import { recordReferralRefund, reverseReferralPayment, stripeCheckoutInvoiceId } from '../_shared/referralBilling.ts'
 import { stripeRenewalCanceled } from '../_shared/stripeRenewal.ts'
+import {
+  fillStripeCheckoutDates,
+  grantedWithoutSubscription,
+  provisionalPatronUntil,
+  STRIPE_CHECKOUT_READ,
+  stripePatronUntil,
+  stripeSessionTier,
+} from '../_shared/stripeCheckoutTerms.ts'
 import {
   PROMO_REPEAT,
   replaceStripeSubscriptions,
   STRIPE_CANCEL_OLD_LOG,
+  stripeNotFound,
   stripeOfferPlanFromRequest,
   stripePromoRepeat,
   stripeSubscriptionReplaced,
@@ -74,6 +83,8 @@ function stripePurchaseCycle(session: Stripe.Checkout.Session, sub: Stripe.Subsc
   const interval = stripeSubscriptionPrice(sub)?.recurring?.interval
   if (interval === 'year') return 'annual'
   if (interval === 'month') return 'monthly'
+  const offer = stripeOfferPlanFromRequest(session.metadata?.plan)
+  if (offer) return offer.includes('annual') ? 'annual' : 'monthly'
   const value = cents(session.amount_total) ?? cents(session.amount_subtotal) ?? cents(stripeSubscriptionPrice(sub)?.unit_amount)
   return value && value >= 40 ? 'annual' : 'monthly'
 }
@@ -299,17 +310,18 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
 
   // Patrono by card carries its own clock. The tier rides on the subscription metadata that
   // create-checkout stamps, so every later lifecycle event still knows which tier was bought.
-  const PATRON_GRACE_MS = 3 * 24 * 3600_000
   const tierOf = (sub: Stripe.Subscription | null): 'member' | 'patron' =>
     sub?.metadata?.tier === 'patron' ? 'patron' : 'member'
   const patronUntilOf = (sub: Stripe.Subscription | null): string | undefined => {
     if (!sub || tierOf(sub) !== 'patron') return undefined
     const end = periodEndISO(sub)
-    return end ? new Date(Date.parse(end) + PATRON_GRACE_MS).toISOString() : undefined
+    return end ? stripePatronUntil(Date.parse(end)) : undefined
   }
 
   // Set when a paid offer could not end the subscription the account paid before (0188).
   let previousSubscriptionAlive = false
+  // Set when a paid checkout was granted without its subscription, whose dates are still to come.
+  let subscriptionUnread = false
   try {
     let appliedBillingEvent = false
     switch (event.type) {
@@ -323,17 +335,22 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
           let sub: Stripe.Subscription | null = null
           if (subscriptionId) {
             try {
-              sub = await stripe.subscriptions.retrieve(subscriptionId)
+              sub = await stripe.subscriptions.retrieve(subscriptionId, STRIPE_CHECKOUT_READ)
             } catch (e) {
               console.warn('[stripe-webhook] subscription lookup failed after completed checkout; granting on payment proof', subscriptionId, String(e))
+              // Stripe answers that it does not exist: resending the event would never find it.
+              if (stripeNotFound(e)) console.error('[stripe-webhook] subscription of a paid checkout does not exist; renewal date left empty, check by hand', event.id, subscriptionId)
+              else subscriptionUnread = true
             }
+          } else {
+            console.error('[stripe-webhook] paid checkout without a subscription id; renewal date left empty, check by hand', event.id, s.id)
           }
           let paymentIntentId = typeof s.payment_intent === 'string' ? s.payment_intent : undefined
           // latest_invoice is mutable: a replay after renewal must still point at this checkout.
           const invoiceId = stripeCheckoutInvoiceId(s)
           if (!paymentIntentId && invoiceId) {
             try {
-              const invoice = await stripe.invoices.retrieve(invoiceId)
+              const invoice = await stripe.invoices.retrieve(invoiceId, undefined, STRIPE_CHECKOUT_READ)
               paymentIntentId = typeof invoice.payment_intent === 'string' ? invoice.payment_intent : undefined
             } catch (error) { console.warn('[stripe-webhook] invoice lookup failed for referral payment mapping', invoiceId, String(error)) }
           }
@@ -351,19 +368,23 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
           const usdOfferPlan = stripeOfferPlanFromRequest(s.metadata?.plan)
           const promoRepeat = !!usdOfferPlan && paid
             && await stripePromoRepeat(db, { userId, plan: usdOfferPlan, checkoutId: s.id })
-          await applyBillingEvent(db, {
+          const tier = sub ? tierOf(sub) : await stripeSessionTier(db, s)
+          const renewsAt = sub ? periodEndISO(sub) : null
+          const patronUntil = sub ? patronUntilOf(sub)
+            : tier === 'patron' ? provisionalPatronUntil(s, event.created) : undefined
+          const grant: BillingEvent = {
             provider: 'stripe',
             grantKey: event.id,
             eventId: event.id,
             eventType: event.type,
             userId,
             paid,
-            tier: tierOf(sub),
-            expiresAt: sub ? periodEndISO(sub) : null,
+            tier,
+            expiresAt: renewsAt,
             providerPatch: {
               stripe_event_created_at: event.created,
               stripe_customer_id: typeof s.customer === 'string' ? s.customer : undefined,
-              _membership_patron_until: patronUntilOf(sub),
+              _membership_patron_until: patronUntil,
             },
             audit: {
               attempt_key: `checkout:${s.id}`,
@@ -394,7 +415,17 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
               currency: stripePurchaseCurrency(s, sub),
               transactionId: subscriptionId ?? s.id,
             },
-          })
+          }
+          const result = await applyBillingEvent(db, grant)
+          // A resent event: SQL applied it the first time, maybe before the subscription could be read.
+          if (result === 'duplicate' && !stripeSubscriptionReplaced(sub)) {
+            if (paid) {
+              await fillStripeCheckoutDates(db, { userId, eventCreated: event.created, renewsAt, patronUntil })
+            } else if (await grantedWithoutSubscription(db, userId, event.created)) {
+              // The subscription was already over: its own key takes back what the first delivery gave.
+              await applyBillingEvent(db, { ...grant, grantKey: `${event.id}:ended`, expiresAt: null, ga4: undefined })
+            }
+          }
           // A new checkout's subscription renews unless Stripe already says otherwise.
           await recordStripeRenewal(userId, sub ? stripeRenewalCanceled(sub) : false, event.created)
           // The offer replaces the Stripe subscription the account paid before: it ends now, so the
@@ -530,7 +561,12 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
     // resend this event: it retries a non-2xx answer for up to three days. The resent event grants
     // nothing twice (the grant key is the event id) and ends only what is still alive.
     console.error(`${STRIPE_CANCEL_OLD_LOG} answering 503 so Stripe resends the event`, event.id)
+    if (subscriptionUnread) console.error('[stripe-webhook] the resent event also reads the subscription of the new checkout', event.id)
     return new Response('previous subscription not ended yet; resend', { status: 503 })
+  }
+  if (subscriptionUnread) {
+    console.error('[stripe-webhook] access granted without the subscription; answering 503 so Stripe resends the event', event.id)
+    return new Response('subscription not read yet; resend', { status: 503 })
   }
   return new Response('ok', { status: 200 })
 }))

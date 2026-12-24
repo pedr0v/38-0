@@ -31,6 +31,7 @@ export interface BillingDbMutation extends PromiseLike<BillingDbResult> {
   eq: (column: string, value: unknown) => BillingDbMutation
   in: (column: string, values: readonly unknown[]) => BillingDbMutation
   is: (column: string, value: null) => BillingDbMutation
+  lt: (column: string, value: unknown) => BillingDbMutation
   /** The rows the write changed (PostgREST `return=representation`). */
   select: (columns?: string) => PromiseLike<BillingDbResult<Record<string, unknown>[]>>
 }

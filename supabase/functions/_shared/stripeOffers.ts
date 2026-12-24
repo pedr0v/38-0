@@ -218,7 +218,7 @@ function stripeErrorCode(error: unknown): string | undefined {
   return text(row.code) ?? text(record(row.raw).code)
 }
 
-function stripeNotFound(error: unknown): boolean {
+export function stripeNotFound(error: unknown): boolean {
   return stripeErrorCode(error) === 'resource_missing' || record(error).statusCode === 404
 }
 

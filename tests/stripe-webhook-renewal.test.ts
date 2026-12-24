@@ -9,6 +9,7 @@ import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
 import * as membership from '../supabase/functions/_shared/membership'
 import * as referralBilling from '../supabase/functions/_shared/referralBilling'
+import * as stripeCheckoutTerms from '../supabase/functions/_shared/stripeCheckoutTerms'
 import * as stripeOffers from '../supabase/functions/_shared/stripeOffers'
 import * as stripeRenewal from '../supabase/functions/_shared/stripeRenewal'
 import { loadEdgeFunction } from './edge-function'
@@ -110,6 +111,7 @@ const handler = loadEdgeFunction('stripe-webhook', {
   '../_shared/membership.ts': membership,
   '../_shared/referralBilling.ts': referralBilling,
   '../_shared/stripeRenewal.ts': stripeRenewal,
+  '../_shared/stripeCheckoutTerms.ts': stripeCheckoutTerms,
   '../_shared/stripeOffers.ts': stripeOffers,
 }, ENV)
 

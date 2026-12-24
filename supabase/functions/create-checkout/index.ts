@@ -124,6 +124,8 @@ Deno.serve(withSentry('create-checkout', async (req) => {
       success_url: `${safeOrigin}/?paid=1`,
       cancel_url: `${safeOrigin}/?paid=0`,
       client_reference_id: user.id,
+      // The session names the tier too: stripe-webhook grants from it when the subscription cannot be read.
+      metadata: { user_id: user.id, tier: patron ? 'patron' : 'member' },
       // Stamp the user on the subscription itself so customer.subscription.* events can map back.
       subscription_data: { metadata: { user_id: user.id, tier: patron ? 'patron' : 'member' } },
     })

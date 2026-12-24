@@ -26,6 +26,7 @@ import * as railReplacementRetry from '../supabase/functions/_shared/railReplace
 import * as referralBilling from '../supabase/functions/_shared/referralBilling'
 import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
+import * as stripeCheckoutTerms from '../supabase/functions/_shared/stripeCheckoutTerms'
 import * as stripeOffers from '../supabase/functions/_shared/stripeOffers'
 import * as stripeRenewal from '../supabase/functions/_shared/stripeRenewal'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
@@ -1076,6 +1077,7 @@ function stripeWebhookHandler(db: MemoryDb, stripe: ReturnType<typeof fakeStripe
     '../_shared/membership.ts': membership,
     '../_shared/referralBilling.ts': referralBilling,
     '../_shared/stripeRenewal.ts': stripeRenewal,
+    '../_shared/stripeCheckoutTerms.ts': stripeCheckoutTerms,
     '../_shared/stripeOffers.ts': stripeOffers,
   }, env)
 }

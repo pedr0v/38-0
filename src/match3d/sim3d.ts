@@ -181,7 +181,7 @@ export interface Sim3DState {
   queuedPenalty: QueuedPenalty | null
   completedPenaltyKey: string | null
   pendingPenaltyMiss: Sim3DPenalty | null
-  lastSaveTimer: number // how long full time still waits on the save of a penalty
+  lastSaveTimer: number // how long the whistle still waits on the save of a penalty
   offsideLineX: number
   rngState: number
   home: boolean
@@ -1261,6 +1261,9 @@ function isBallInOpponentBox(state: Sim3DState, attackSide: 'left' | 'right'): b
 // this scene never saw called ends here and goes straight to the spot.
 const UNCALLED_PENALTY_MAX_WAIT_S = 15
 
+// How long the save of a penalty stays on view when the half ends with it.
+export const PENALTY_SAVE_HOLD_S = 0.9
+
 // The side whose penalty still needs its foul: a call, or a result this scene never saw called.
 function pendingPenaltyFoulSide({ queuedPenalty, queuedGoal, penaltyStagedSide }: Sim3DState): 'left' | 'right' | null {
   if (queuedPenalty) {
@@ -1341,13 +1344,17 @@ function triggerPenaltyBoxFoul(
 
 // Leaves a penalty the match no longer has: the defending side restarts from where the ball is.
 export function cancelPenalty(state: Sim3DState): void {
+  leavePenalty(state)
+  // The events drawn in its place may reuse its minute and position, which make up these keys.
+  state.completedPenaltyKey = null
+  state.penaltyFoulTriggeredForKey = null
+}
+
+function leavePenalty(state: Sim3DState): void {
   const attackSide = state.foulTimer > 0 && state.activeFoul?.isPenalty
     ? state.activeFoul.penaltyGoalSide
     : state.action === 'penalty' ? state.penaltyStagedSide : null
   state.penaltyStagedSide = null
-  // The events drawn in its place may reuse its minute and position, which make up these keys.
-  state.completedPenaltyKey = null
-  state.penaltyFoulTriggeredForKey = null
   if (!attackSide) return
   const { x, z } = state.ball
   const defendSide = attackSide === 'left' ? 'right' : 'left'
@@ -1502,6 +1509,14 @@ export function stepSim3D(
   if (qf?.foul.ready) state.foulWaitTimer += dt
   if (qp?.penalty.ready) state.penaltyWaitTimer += dt
 
+  // The match has another goal or penalty before the result of the one on the spot. Play goes on
+  // with it, and the result is acted later like that of a penalty this scene never saw called.
+  const stagedGoalReady = Boolean(goal?.ready && goal.event.penalty && goal.side === state.penaltyStagedSide)
+  const stagedMissReady = Boolean(qp?.penalty.ready && qp.penalty.kind === 'missed' && qp.side === state.penaltyStagedSide)
+  if (state.action === 'penalty' && (goal?.ready || qp?.penalty.ready) && !stagedGoalReady && !stagedMissReady) {
+    leavePenalty(state)
+  }
+
   // 1. Goal celebration -> kickoff setup, Offside -> indirect free kick, or Foul stoppage -> free-kick / penalty restart
   if (state.celebrationTimer > 0) {
     state.celebrationTimer -= dt
@@ -1653,6 +1668,8 @@ export function stepSim3D(
       // Stop play cleanly at the ball without snapping across the pitch or into a box.
       triggerFoulStoppage(state, qf)
     }
+  } else if (goal && stagedGoalReady && state.action !== 'penalty' && state.ballState !== 'in-flight') {
+    stagePenalty(state, goal.side, 0.45, goal.event.scorer)
   } else if (qp?.penalty.ready && qp.penalty.kind === 'missed' &&
       (state.penaltyStagedSide === qp.side || state.penaltyWaitTimer >= UNCALLED_PENALTY_MAX_WAIT_S) &&
       state.action !== 'penalty' && state.ballState !== 'in-flight') {
@@ -1979,7 +1996,8 @@ export function stepSim3D(
             if (state.pendingPenaltyMiss && receiver.role === 'gk') {
               const missed = state.pendingPenaltyMiss
               state.pendingPenaltyMiss = null
-              if (clock >= matchEnd) state.lastSaveTimer = 0.9
+              // A solo broadcast acts the last minute with its clock still on the one before.
+              if (Math.max(clock, missed.incident.minute) >= matchEnd) state.lastSaveTimer = PENALTY_SAVE_HOLD_S
               onPenalty?.(missed)
             }
             state.holdTimer = state.queuedGoal?.side === receiver.side

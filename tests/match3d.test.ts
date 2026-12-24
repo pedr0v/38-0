@@ -1039,6 +1039,31 @@ describe('3D match simulation and viewer', () => {
     expect(sim.action).toBe('penalty')
   })
 
+  it('does not act a call again after play left its penalty for a goal of the other side', () => {
+    for (const team of ['user', 'opp'] as const) {
+      for (const seed of [1, 2, 3, 4]) {
+        const sim = createSim3DState(true, seed)
+        const call: Sim3DPenalty = {
+          incident: { minute: 30, icon: '⚪', text: '', team, penalty: 'call', taker: 'Striker' }, index: 0, kind: 'call', team, takerName: 'Striker', ready: true,
+        }
+        const goal: Sim3DGoal = { event: { minute: 31, team: team === 'user' ? 'opp' : 'user', scorer: 'Rival' }, index: 0, ready: true }
+        const fired: Sim3DPenalty[] = []
+        // The call stays on offer the whole time: only the scene knows that it was already acted.
+        const step = (next: Sim3DGoal | null) => stepSim3D(sim, 30, 90, next, FIXED_DT, null, undefined, call, (penalty) => fired.push(penalty))
+        for (let frame = 0; frame < 60 * 30 && !fired.length; frame += 1) step(null)
+        expect(sim.action).toBe('penalty')
+        let scored: Sim3DGoal | undefined
+        for (let frame = 0; frame < 60 * 30 && !scored; frame += 1) scored = step(goal)
+        expect(scored?.event).toBe(goal.event)
+        for (let frame = 0; frame < 60 * 30; frame += 1) {
+          step(null)
+          expect(sim.activeFoul?.isPenalty).not.toBe(true)
+        }
+        expect(fired).toEqual([call])
+      }
+    }
+  })
+
   it('leaves play alone when there is no penalty to cancel', () => {
     const sim = createSim3DState(true, 44)
     const untouched = createSim3DState(true, 44)

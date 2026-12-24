@@ -227,8 +227,10 @@ function database() {
       const key = `${params.p_provider}:${params.p_grant_key}`
       if (world.grantKeys.has(key)) return { data: false, error: null }
       world.grantKeys.add(key)
-      world.grants.push(params)
       const patch = params.p_profile_patch as Row
+      // 0272: a renewal date on the profile stops the takeback of a checkout.
+      if (patch._stripe_unless_renewing === true && world.profile.renews_at) return { data: false, error: null }
+      world.grants.push(params)
       Object.assign(world.profile, {
         paid: patch._membership_paid === true,
         renews_at: params.p_renews_at ?? null,

@@ -127,9 +127,12 @@ export function fillStripeCheckoutDates(db: BillingDbClient, input: CheckoutEven
   ], 'checkout-dates-not-saved')
 }
 
-/** True while the profile still holds the access this event gave without reading the subscription. */
-export async function grantedWithoutSubscription(db: BillingDbClient, userId: string, eventCreated: number): Promise<boolean> {
-  const { data, error } = await db.from('profiles').select('paid,renews_at,stripe_event_created_at').eq('id', userId).maybeSingle()
+/**
+ * True while the account is still paid and this is its newest Stripe event. A payment on another rail
+ * may have set a renewal date since: the grant, which holds the row, decides what is left (0273).
+ */
+export async function stillPaidAtCheckout(db: BillingDbClient, userId: string, eventCreated: number): Promise<boolean> {
+  const { data, error } = await db.from('profiles').select('paid,stripe_event_created_at').eq('id', userId).maybeSingle()
   if (error) throw new Error(`checkout-profile-not-read: ${error.code ?? 'unknown'}`)
-  return data?.paid === true && !data.renews_at && Number(data.stripe_event_created_at) === eventCreated
+  return data?.paid === true && Number(data.stripe_event_created_at) === eventCreated
 }

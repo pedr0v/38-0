@@ -68,7 +68,7 @@ $$;
 
 insert into auth.users (id, email) values
   ('00000000-0000-4000-8000-000000027201', 'takeback-upgrade@example.invalid'),
-  ('00000000-0000-4000-8000-000000027202', 'takeback-month@example.invalid'),
+  ('00000000-0000-4000-8000-000000027202', 'takeback-gift@example.invalid'),
   ('00000000-0000-4000-8000-000000027203', 'takeback-free@example.invalid'),
   ('00000000-0000-4000-8000-000000027204', 'takeback-timed-member@example.invalid'),
   ('00000000-0000-4000-8000-000000027205', 'takeback-old-webhook@example.invalid'),
@@ -80,7 +80,7 @@ where id in ('00000000-0000-4000-8000-000000027201', '00000000-0000-4000-8000-00
 
 -- 1. A Pix payment after the webhook read the profile: the upgrade of a timed member (it adds no
 --    day, so the clock keeps the provisional value), for a monthly and a yearly purchase, and a
---    month bought by an account that had nothing else.
+--    month given to an account that had nothing else (a month it pays itself: stripe-saved-pix-period.sql).
 do $$
 declare
   c record;
@@ -89,7 +89,7 @@ begin
   for c in
     select * from (values
       ('00000000-0000-4000-8000-000000027201'::uuid, 'an upgrade', '{"_membership_patron_until_sync":"true"}'::jsonb),
-      ('00000000-0000-4000-8000-000000027202'::uuid, 'a month', '{}'::jsonb)
+      ('00000000-0000-4000-8000-000000027202'::uuid, 'a gift', '{}'::jsonb)
     ) as payment(user_id, name, patch)
     cross join (values ('monthly', interval '34 days'), ('yearly', interval '368 days')) as purchase(cycle, provisional)
   loop

@@ -340,10 +340,15 @@ describe('Woovi account tier extras', () => {
     fireEvent.change(screen.getByPlaceholderText('38zero.com.br/u/craque-10'), {
       target: { value: 'https://38zero.com.br/u/amigo-9' },
     })
+    let opened: (value: { ok: boolean }) => void = () => {}
+    mocks.startCheckout.mockImplementationOnce(() => new Promise((resolve) => { opened = resolve }))
     fireEvent.click(screen.getByRole('button', { name: /Presentear Patrono · R\$36/ }))
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: 'Abrindo…' }).disabled).toBe(true)
 
     await waitFor(() => expect(mocks.startCheckout).toHaveBeenCalledWith('gift-patron-pix', { recipient: 'amigo-9', payerStep: true, owner: expect.objectContaining({ userId: expect.any(String) }) }))
     expect(prompt).not.toHaveBeenCalled()
+    await act(async () => { opened({ ok: true }) })
+    expect(screen.getByRole<HTMLButtonElement>('button', { name: /Presentear Patrono · R\$36/ }).disabled).toBe(false)
   })
 
   // 0184: a member who pays in the App Store or Google Play gets no website Patrono here while the

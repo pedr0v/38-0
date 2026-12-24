@@ -1952,7 +1952,7 @@ export function AccountModal({
         )}
         {renderDiscordAction()}
       </div>
-      {tierExtrasOn && giftOpen && <MembershipGiftForm surface="account_modal" busy={busy} onGift={(plan, options) => void buyPlan(plan, options)} />}
+      {tierExtrasOn && giftOpen && <MembershipGiftForm surface="account_modal" busy={busy} opening={busy && !signingOut} onGift={(plan, options) => void buyPlan(plan, options)} />}
     </>
   )
 

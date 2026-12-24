@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   getSupabase: vi.fn(),
   forgetPushDevice: vi.fn(async (userId: string | null) => { void userId }),
   setNativeStoreUserId: vi.fn(),
+  wooviPix: false,
 }))
 
 vi.mock('../src/lib/supabase', () => ({ cloudEnabled: true, getSupabase: mocks.getSupabase }))
@@ -25,6 +26,10 @@ vi.mock('../src/native', async (importOriginal) => ({
   nativeStoreProvider: () => null,
   NATIVE_APP_BUILD: false,
   NATIVE_AUTH_REDIRECT: 'zero38://auth/callback',
+}))
+vi.mock('../src/billing', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/billing')>(),
+  wooviPixAvailable: () => mocks.wooviPix,
 }))
 vi.mock('../src/pushNotifications', async (importOriginal) => ({
   ...await importOriginal<typeof import('../src/pushNotifications')>(),
@@ -81,6 +86,7 @@ beforeEach(() => {
   // A stored session: the provider wakes Supabase only when there is one.
   localStorage.setItem('sb-test-auth-token', '{}')
   vi.clearAllMocks()
+  mocks.wooviPix = false
   vi.spyOn(console, 'warn').mockImplementation(() => {})
   stored = session('user-a')
   authChanged = null
@@ -679,6 +685,27 @@ describe('the account sheet while it signs out', () => {
     expect(screen.queryByRole('button', { name: leaving })).toBeNull()
   })
 
+  it.each([
+    ['pt', 'Presentear um amigo', 'Sair', 'Saindo…'],
+    ['en', 'Gift a friend', 'Sign out', 'Signing out…'],
+    ['es', 'Regalar a un amigo', 'Salir', 'Saliendo…'],
+  ] as const)('changes no other button, with the gift form open (%s)', async (lang, gift, idle, leaving) => {
+    mocks.wooviPix = true
+    setLang(lang)
+    const settle = heldLogout()
+    render(page())
+    fireEvent.click(await screen.findByRole('button', { name: gift }))
+    const payment = () => document.querySelector<HTMLButtonElement>('.gift-form-cta')!
+    const texts = () => screen.getAllByRole('button').map((each) => each.textContent)
+    expect(payment().disabled).toBe(false)
+    const before = texts()
+    fireEvent.click(button(idle))
+    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    expect(payment().disabled).toBe(true)
+    expect(texts()).toEqual(before.map((text) => text === idle ? leaving : text))
+    await settle()
+  })
+
   it('still says so when it is closed and opened again, and is free for the next account', async () => {
     const settle = heldLogout()
     const { rerender } = render(page())
@@ -706,6 +733,22 @@ describe('the account sheet while it signs out', () => {
     await settle(new Error('Failed to fetch'))
     expect(screen.getByTestId('user').textContent).toBe('user-b')
     expect(button('Sair').disabled).toBe(false)
+  })
+
+  it('still says so for a second sign-out of the same account when the first one ends', async () => {
+    const settleFirst = heldLogout()
+    render(page())
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair' }))
+    await waitFor(() => expect(signOut).toHaveBeenCalledOnce())
+    otherTab(null)
+    otherTab(session('user-a'))
+    const settleSecond = heldLogout()
+    fireEvent.click(button('Sair'))
+    await waitFor(() => expect(signOut).toHaveBeenCalledTimes(2))
+    await settleFirst()
+    expect(button('Saindo…').disabled).toBe(true)
+    await settleSecond()
+    expect(screen.getByTestId('user').textContent).toBe('none')
   })
 
   it('is free again when the sign-out could not run', async () => {

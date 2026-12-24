@@ -6,11 +6,10 @@
 // Two surfaces share the one server window: BRL prices on the Brazilian rails (card on Asaas, Pix on
 // Woovi), and USD prices by card on Stripe for a visitor whose country is known and is not Brazil.
 // Never on the native apps (App Store 3.1.1/3.1.3, Google Play payments policy).
-import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth, type AuthValue } from './authContext'
 import {
   asaasCardOffersAvailable,
-  fetchMembershipPromoStatus,
   isBrazilBillingHost,
   stripeCardOffersAvailable,
   wooviPixAvailable,
@@ -20,9 +19,9 @@ import { L } from './i18n'
 import { isNativeExperience, nativeStoreProvider } from './native'
 import { isLifetimeUntil, membershipPlan, pricePeriodLabel, type MembershipPromoStatus, type MembershipTier } from './membershipTiers'
 import type { MemberPlan, MemberPlanScope } from './memberPlans'
+import { promoAccountKey, usePromoStatus } from './promoStatus'
 import { loadRecords, RECORDS_CHANGED } from './records'
 import type { StorageScope } from './storageScope'
-import { onTabReturn } from './tabReturn'
 
 export const BLACK_FRIDAY_CAMPAIGN = 'black-friday-2026'
 
@@ -278,72 +277,6 @@ export function blackFridayPlanRail(plan: string): 'card' | 'pix' | 'usd' | null
   return null
 }
 
-// One status read per minute for the whole page: the top bar, the notice and the plans page share it.
-// A tab that comes back to the foreground reads it again (src/tabReturn.ts): an offer paid in another
-// tab must leave this one too.
-interface PromoSnapshot { rows: readonly MembershipPromoStatus[]; loaded: boolean }
-const EMPTY_SNAPSHOT: PromoSnapshot = { rows: [], loaded: false }
-let snapshot = EMPTY_SNAPSHOT
-let inflight: Promise<void> | null = null
-let refreshAgain = false
-let timer: ReturnType<typeof setInterval> | null = null
-let stopTabReturn: (() => void) | null = null
-const listeners = new Set<() => void>()
-// The account the readers on screen show (`blackFridayAccountKey`), and the one it was when the
-// latest read was sent. The per-account answer (`eligible`) is only good for that account.
-let shownAccount: string | undefined
-let readAccount: string | undefined
-
-function refreshPromoSnapshot(): void {
-  if (inflight) {
-    // A read already in flight may carry the previous session: read once more after it.
-    refreshAgain = true
-    return
-  }
-  readAccount = shownAccount
-  inflight = fetchMembershipPromoStatus().then((rows) => {
-    if (listeners.size === 0) return
-    snapshot = { rows, loaded: true }
-    for (const listener of listeners) listener()
-  }).catch((error) => console.warn('[black-friday] status failed', error)).finally(() => {
-    inflight = null
-    const again = refreshAgain
-    refreshAgain = false
-    if (again && listeners.size > 0) refreshPromoSnapshot()
-  })
-}
-
-function subscribePromoSnapshot(listener: () => void): () => void {
-  listeners.add(listener)
-  if (listeners.size === 1) {
-    refreshPromoSnapshot()
-    timer = setInterval(refreshPromoSnapshot, 60_000)
-    stopTabReturn = onTabReturn(refreshPromoSnapshot)
-  }
-  return () => {
-    listeners.delete(listener)
-    if (listeners.size > 0) return
-    if (timer) clearInterval(timer)
-    timer = null
-    stopTabReturn?.()
-    stopTabReturn = null
-    // Nothing on screen reads it: the next reader starts from a fresh server read.
-    snapshot = EMPTY_SNAPSHOT
-  }
-}
-
-/**
- * Reads the promo status again now, for a reader that learned the server's answer changed (a
- * checkout that refused an offer). Only while something on screen reads it.
- */
-export function refreshMembershipPromoStatus(): void {
-  if (listeners.size > 0) refreshPromoSnapshot()
-}
-
-const noSubscription = () => () => {}
-const readSnapshot = () => snapshot
-const readEmpty = () => EMPTY_SNAPSHOT
-
 /**
  * Whether the trophy room of `scope` (an account, or this device for a visitor) holds a finished
  * campaign: a season, a Daily Challenge or a multiplayer room. Every finished campaign leaves a
@@ -385,36 +318,18 @@ function useCountdownClock(active: boolean, stepMs = 1000): number {
 }
 
 /**
- * What the status answers for: the account and its membership. A change (sign-in, sign-out, a paid
- * offer) reads the status again, so an offer the account just bought disappears at once.
- */
-export function blackFridayAccountKey(account: BlackFridayAccount & { userId?: string | null }): string {
-  return [account.userId ?? 'guest', account.paid, account.patron, account.paidUntil ?? '', account.patronUntil ?? '',
-    account.provider ?? '', account.subscriptionActive, account.subscriptionCanceled === true].join('|')
-}
-
-/**
- * Reads the window from the server once a minute; the clock ticks every second for the countdown.
- * `accountKey` (`blackFridayAccountKey`) reads the status again when the account changes, so the
- * per-account answer never belongs to another session and an offer just bought disappears.
- * `rows` are every promo row of that read, for another promotion of the same status (the 7-day
- * trial, src/memberTrial.ts): one read per page, never a second poll.
+ * The window from the shared status read of the page (src/promoStatus.ts); the clock ticks every
+ * second for the countdown. `accountKey` (`blackFridayAccountKey`) reads the status again when the
+ * account changes, so the per-account answer never belongs to another session and an offer just
+ * bought disappears. `rows` are every promo row of that read, for another promotion of the same
+ * status (the 7-day trial, src/memberTrial.ts): one read per page, never a second poll.
  */
 export function useBlackFridayOffers(
-  accountKey?: string,
+  accountKey: string,
   options: { countdown?: boolean } = {},
 ): { offers: BlackFridayOffer[]; rows: readonly MembershipPromoStatus[]; now: number; loaded: boolean } {
   const surface = blackFridaySurface()
-  // Before the store subscription reads (layout effects run first), so that read already counts
-  // for this account and the page sends one read, not two.
-  useLayoutEffect(() => {
-    if (surface && accountKey !== undefined) shownAccount = accountKey
-  }, [surface, accountKey])
-  const state = useSyncExternalStore(surface ? subscribePromoSnapshot : noSubscription, surface ? readSnapshot : readEmpty, readEmpty)
-  useEffect(() => {
-    if (!surface || accountKey === undefined || readAccount === accountKey) return
-    refreshPromoSnapshot()
-  }, [surface, accountKey])
+  const state = usePromoStatus(!!surface, accountKey)
   const open = !!surface && state.rows.some((row) => row.active && LISTED_OFFERS.some((offer) => offer.promoKey === row.key)
     // A row without a USD price sells nothing outside Brazil: no countdown to run for it.
     && (surface === 'BRL' || (row.amountUsd ?? 0) > 0))
@@ -437,7 +352,7 @@ export function useBlackFridayAccountOffers(options: { countdown?: boolean } = {
 } {
   const auth = useAuth()
   const account = blackFridayAccount(auth)
-  const { offers, rows, now, loaded } = useBlackFridayOffers(blackFridayAccountKey({ ...account, userId: auth.userId }), options)
+  const { offers, rows, now, loaded } = useBlackFridayOffers(promoAccountKey(auth), options)
   return { offers: offers.filter((offer) => blackFridayOfferVisible(offer, account, now)), rows, account, now, loaded }
 }
 
@@ -590,4 +505,5 @@ export function blackFridayRenewalNote(offer: BlackFridayOffer): { card: string;
 }
 
 /** Countdown text until the window closes, e.g. `3d 04:12:33`. */
+export { promoAccountKey as blackFridayAccountKey } from './promoStatus'
 export { promoCountdownLabel as blackFridayCountdown } from './lifetimeCampaign'

@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { fetchMembershipPromoStatus, wooviPixAvailable } from './billing'
+import { useAuth } from './authContext'
+import { wooviPixAvailable } from './billing'
 import { isNativeExperience } from './native'
 import { openLifetimePromos, type MembershipPromoStatus } from './membershipTiers'
+import { promoAccountKey, usePromoStatus } from './promoStatus'
 
 export const LIFETIME_CAMPAIGN = 'lifetime-reminder-2026-09-30'
 
@@ -22,21 +24,9 @@ export function currentLifetimePromos(promos: readonly MembershipPromoStatus[], 
 }
 
 export function useLifetimePromos() {
-  const [promos, setPromos] = useState<MembershipPromoStatus[]>([])
-  const now = usePromoClock()
-  useEffect(() => {
-    if (isNativeExperience() || !wooviPixAvailable()) return
-    let cancelled = false
-    const refresh = () => {
-      void fetchMembershipPromoStatus().then(rows => {
-        if (!cancelled) setPromos(rows)
-      }).catch(error => console.warn('[lifetime-promo] status failed', error))
-    }
-    refresh()
-    const timer = setInterval(refresh, 60_000)
-    return () => { cancelled = true; clearInterval(timer) }
-  }, [])
-  return currentLifetimePromos(promos, now)
+  const accountKey = promoAccountKey(useAuth())
+  const { rows } = usePromoStatus(!isNativeExperience() && wooviPixAvailable(), accountKey)
+  return currentLifetimePromos(rows, usePromoClock())
 }
 
 const MINUTE_MS = 60_000

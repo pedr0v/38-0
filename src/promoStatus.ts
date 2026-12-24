@@ -9,6 +9,8 @@ import type { MembershipPromoStatus } from './membershipTiers'
 import { onTabReturn } from './tabReturn'
 
 const PROMO_READ_MS = 60_000
+// Past the time a refused session takes to refresh (REFUSED_SESSION_WAIT_MS), within the minute.
+const PROMO_READ_TIMEOUT_MS = 20_000
 
 interface PromoAccount {
   userId?: string | null
@@ -40,6 +42,19 @@ let readAccount: string | undefined
 
 const tabHidden = () => document.visibilityState === 'hidden'
 
+// Rejects at the limit instead of only aborting: loading the client or its session can hang before
+// there is a request to abort, and the next read waits for this one to end.
+function readPromoStatus(): Promise<MembershipPromoStatus[]> {
+  const controller = new AbortController()
+  return new Promise((resolve, reject) => {
+    const limit = setTimeout(() => {
+      reject(new Error(`no answer in ${PROMO_READ_TIMEOUT_MS} ms`))
+      controller.abort()
+    }, PROMO_READ_TIMEOUT_MS)
+    fetchMembershipPromoStatus(controller.signal).finally(() => clearTimeout(limit)).then(resolve, reject)
+  })
+}
+
 function refreshPromoSnapshot(): void {
   // The return to the tab reads whatever changed meanwhile.
   if (tabHidden()) return
@@ -50,10 +65,11 @@ function refreshPromoSnapshot(): void {
   }
   const account = shownAccount
   readAccount = account
-  inflight = fetchMembershipPromoStatus().then((rows) => {
+  inflight = readPromoStatus().then((rows) => {
     if (listeners.size === 0) return
     snapshot = { rows, loaded: true, account }
     for (const listener of listeners) listener()
+    // A read that failed or was cut keeps the last answer: it says nothing about the offers.
   }).catch((error) => console.warn('[promo-status] read failed', error)).finally(() => {
     inflight = null
     const again = refreshAgain

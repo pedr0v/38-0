@@ -276,6 +276,12 @@ function homeSnapshot(overrides: {
   }
 }
 
+// No campaign open. supabase-js answers a call with a builder: awaited as it is, or after abortSignal().
+function noPromoStatus() {
+  const answer = Promise.resolve({ data: [], error: null })
+  return Object.assign(answer, { abortSignal: () => answer })
+}
+
 function snapshotClient(
   overrides: Parameters<typeof homeSnapshot>[0] = {},
   from?: ReturnType<typeof vi.fn>,
@@ -285,7 +291,7 @@ function snapshotClient(
   )
   // The member line of the Home reads the campaign status through the same client. That read gets
   // an answer of its own (no campaign open), so `rpc` counts the Daily Challenge reads alone.
-  const promoStatus = vi.fn(async () => ({ data: [], error: null }))
+  const promoStatus = vi.fn(noPromoStatus)
   const route = (name: string, ...rest: unknown[]) => name === 'membership_promo_status' ? promoStatus() : rpc(name, ...rest)
   return { client: { rpc: route, ...(from ? { from } : {}) }, rpc, promoStatus }
 }
@@ -497,7 +503,7 @@ describe('Home Daily Challenge leaderboard', () => {
     // The member line of the Home reads the campaign status through the same client (#103); that
     // read gets its own answer, so `rpc` counts the Daily Challenge reads alone.
     const route = (name: string, ...rest: unknown[]) =>
-      name === 'membership_promo_status' ? Promise.resolve({ data: [], error: null }) : rpc(name, ...rest)
+      name === 'membership_promo_status' ? noPromoStatus() : rpc(name, ...rest)
     mockedGetSupabase.mockResolvedValue({ rpc: route } as never)
 
     const { container } = renderHome(authValue())
@@ -564,7 +570,7 @@ describe('Home Daily Challenge leaderboard', () => {
     // The member line of the Home reads the campaign status through the same client; that read
     // gets its own answer, so `rpc` counts the Daily Challenge reads alone.
     const route = (name: string, ...rest: unknown[]) =>
-      name === 'membership_promo_status' ? Promise.resolve({ data: [], error: null }) : rpc(name, ...rest)
+      name === 'membership_promo_status' ? noPromoStatus() : rpc(name, ...rest)
     mockedGetSupabase.mockResolvedValue({ rpc: route } as never)
 
     const { container } = renderHome(authValue())

@@ -595,6 +595,18 @@ describe('a malformed function answer', () => {
     ])
   })
 
+  it('throws when the promo status read is cancelled, which supabase-js answers as an error', async () => {
+    const controller = new AbortController()
+    const abortSignal = vi.fn(async (signal: AbortSignal) => {
+      controller.abort()
+      return { data: null, error: { message: String(signal.reason) } }
+    })
+    supabaseMocks.rpc.mockReturnValue({ abortSignal })
+    const { fetchMembershipPromoStatus } = await import('../src/billing')
+    await expect(fetchMembershipPromoStatus(controller.signal)).rejects.toThrow('promo status read cancelled')
+    expect(abortSignal).toHaveBeenCalledWith(controller.signal)
+  })
+
   it('reads no promo when the promo status fails', async () => {
     supabaseMocks.rpc.mockResolvedValue({ data: [{ key: 'black-2026-member-annual' }], error: { message: 'boom' } })
     const { fetchMembershipPromoStatus } = await import('../src/billing')

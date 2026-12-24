@@ -291,8 +291,19 @@ export function AccountModal({
   const { origin: session } = useConfirmedAction(auth.userId)
   const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' | 'checkout' | 'restore' } | null>(null)
   const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
-  const busy = otherBusy || !!pending || !!sessionAction
+  const signingOut = !!auth.signingOut
+  const busy = otherBusy || !!pending || !!sessionAction || signingOut
   const runningAction = pending?.surface === 'account_cancel' ? 'manage' : sessionAction ?? otherAction
+  // A session that ends leaves a fresh sign-in, here or from another tab. It follows the session and not
+  // the end of signOut(): by then the player may have asked for the next code.
+  const [wasRegistered, setWasRegistered] = useState(auth.isRegistered)
+  if (wasRegistered !== auth.isRegistered) {
+    setWasRegistered(auth.isRegistered)
+    if (!auth.isRegistered) {
+      setStep('email')
+      setCode('')
+    }
+  }
   // A code request or a confirmation that leaves the player on the same step gives the focus to the field
   // to correct: its button was disabled while it ran, and the browser dropped the focus to the page.
   const returnLostFocus = useLostFocusReturn()
@@ -343,7 +354,7 @@ export function AccountModal({
   // The native app uses the bridge iframe below instead.
   useEffect(() => {
     const sitekey = turnstileSiteKey
-    if (!open || step !== 'email' || !sitekey || captchaBridge) return
+    if (!open || auth.isRegistered || step !== 'email' || !sitekey || captchaBridge) return
     let cancelled = false
     void loadTurnstile().then((ok) => {
       if (cancelled || !ok || !captchaRef.current || !window.turnstile || widgetId.current) return
@@ -363,7 +374,7 @@ export function AccountModal({
         setCaptchaToken(null)
       }
     }
-  }, [open, step, captchaBridge])
+  }, [open, auth.isRegistered, step, captchaBridge])
 
   // Native app: read the messages of the bridge page. The modal accepts a message only from the
   // bridge origin and from the window of the bridge iframe.
@@ -1775,7 +1786,7 @@ export function AccountModal({
         >
           <PixNoticeBar />
           <button type="button" className="account-plan-button" disabled={busy} onClick={renewWithPix}>
-            {busy
+            {busy && !signingOut
               ? L('Abrindo…', 'Opening…', 'Abriendo…')
               : L(`Renovar com PIX · ${pixPriceLabel('monthly')}`,
                   `Renew with PIX · ${pixPriceLabel('monthly')}`,
@@ -1941,7 +1952,7 @@ export function AccountModal({
         )}
         {renderDiscordAction()}
       </div>
-      {tierExtrasOn && giftOpen && <MembershipGiftForm surface="account_modal" busy={busy} onGift={(plan, options) => void buyPlan(plan, options)} />}
+      {tierExtrasOn && giftOpen && <MembershipGiftForm surface="account_modal" busy={busy} opening={busy && !signingOut} onGift={(plan, options) => void buyPlan(plan, options)} />}
     </>
   )
 
@@ -1979,7 +1990,9 @@ export function AccountModal({
           {statusLine}
           <div className="account-sheet-foot-row">
             <button type="button" className="link-btn account-foot-signout" disabled={busy} onClick={() => void signOut()}>
-              {L('Sair', 'Sign out', 'Salir')}
+              {signingOut
+                ? L('Saindo…', 'Signing out…', 'Saliendo…')
+                : L('Sair', 'Sign out', 'Salir')}
             </button>
             <button type="button" className="link-btn account-foot-delete" disabled={busy} onClick={deleteAccount}>
               {L('Apagar conta', 'Delete account', 'Borrar cuenta')}

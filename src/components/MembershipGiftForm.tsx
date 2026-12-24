@@ -15,12 +15,14 @@ interface Props {
   /** Where the form sits. It only labels the analytics event. */
   surface: 'benefits' | 'account_modal'
   busy?: boolean
+  /** The host is opening a payment. Without it, `busy` says so. */
+  opening?: boolean
   onGift: (plan: CheckoutPlan, options: { recipient: string; message?: string }) => void
 }
 
 // Gifts run on one-off PIX only. The server resolves the recipient and rejects a self gift; this
 // form checks the same two rules first so the player never opens a checkout that cannot close.
-export function MembershipGiftForm({ surface, busy = false, onGift }: Props) {
+export function MembershipGiftForm({ surface, busy = false, opening = busy, onGift }: Props) {
   const [tier, setTier] = useState<MembershipTier>('member')
   const form = useGiftRecipientForm()
 
@@ -63,7 +65,7 @@ export function MembershipGiftForm({ surface, busy = false, onGift }: Props) {
       </div>
       <GiftRecipientFields form={form} />
       <button type="button" className="btn btn-primary gift-form-cta" disabled={busy} onClick={submit}>
-        {busy
+        {opening
           ? L('Abrindo…', 'Opening…', 'Abriendo…')
           : L(
               `Presentear ${membershipTierLabel(tier)} · ${plan ? membershipPlanPriceLabel(plan) : ''}`,

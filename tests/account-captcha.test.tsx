@@ -353,4 +353,21 @@ describe('account modal captcha widget (website)', () => {
     act(() => widget?.callback('tok-2'))
     expect(sendButton().disabled).toBe(false)
   })
+
+  it('asks for the check again after a sign-out with the drawer open', async () => {
+    const drawer = (auth: Partial<AuthValue>) => (
+      <AuthCtx.Provider value={authValue(auth)}>
+        <AccountModal open onClose={() => {}} />
+      </AuthCtx.Provider>
+    )
+    const { rerender } = render(drawer({ userId: 'player-1', email: 'player@test.local', isRegistered: true }))
+    await act(async () => {})
+    expect(window.turnstile?.render).not.toHaveBeenCalled()
+
+    rerender(drawer({}))
+    await waitFor(() => expect(widget).not.toBeNull())
+    fireEvent.change(emailInput(), { target: { value: 'player@test.local' } })
+    act(() => widget?.callback('tok-1'))
+    expect(sendButton().disabled).toBe(false)
+  })
 })

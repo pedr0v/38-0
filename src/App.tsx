@@ -975,6 +975,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   const handledShareRouteRef = useRef(false)
   const shortChallengeRequestRef = useRef(0)
   const [storageOwner, setStorageOwner] = useState<string | null | undefined>(auth.ready ? auth.userId : undefined)
+  const [seasonLoading, setSeasonLoading] = useState(false)
   // The signed-in account of the last owner change, read by the next one: a room code in the address
   // is that account's room, never the next owner's.
   const registeredOwnerRef = useRef<string | null>(auth.ready && auth.isRegistered ? auth.userId : null)
@@ -1243,6 +1244,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const adoptingCareer = careerEnabled && careerApi && previousOwner === null && nextOwner
       ? careerApi.adoptAnonymousCareer(nextOwner) : false
     setStorageOwner(nextOwner)
+    setSeasonLoading(false)
     setCareerError(null)
     setPlayDraftOffer(null)
     setCareerDraftPool(null)
@@ -1273,8 +1275,9 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     const restoredDraft = challengeRoute ? null : loadDraftOnScreen(nextOwner, previousOwner === undefined ? bootEntryScreen : null)
     // Only a cold auth resolution may hydrate /play directly. Switching accounts mid-run keeps the
     // existing isolation behavior: reset to that account's Home (or its resumable draft), rather
-    // than silently opening a different account's saved season.
-    const restoredGame = previousOwner === undefined && path === '/play' && !restoredDraft ? loadGame(nextOwner) : null
+    // than silently opening a different account's saved season. A page loaded on /play counts after
+    // Back too: Forward returns to that entry.
+    const restoredGame = previousOwner === undefined && (path === '/play' || initialPathIsPlay) && !restoredDraft ? loadGame(nextOwner) : null
     const nextScreen = screenFromUrl(
       currentUrl,
       restoredDraft ? 'draft' : restoredGame ? 'season' : 'home',
@@ -1307,7 +1310,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     setProfileUserKey(nextScreen === 'profile' ? profileUserKeyFromUrl(currentUrl.href) : null)
     setShortProfileSlug(nextScreen === 'profile' ? shortProfileSlugFromUrl(currentUrl.href) : null)
     setLeagueKey(nextScreen === 'league' ? leagueKeyFromUrl(currentUrl.href) : null)
-    if (restoredGame && nextScreen === 'season') void restoreSavedGame(restoredGame, nextOwner)
+    if (restoredGame) {
+      setSeasonLoading(true)
+      void restoreSavedGame(restoredGame, nextOwner).finally(() => setSeasonLoading(false))
+    }
     if (nextScreen === 'draft' && path === '/') navigateToScreen('draft')
     else if (nextScreen === 'home' && path === '/play') navigateBack()
     else {
@@ -1522,9 +1528,11 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
     if (config?.careerId) return saved
     const nothingInMemory = target === 'season' ? !season : !draft && !rosterDraft
     // The entry outlives its game: a sign-out drops the game and leaves /play in the history.
-    if (!saved) return ownerSettled && nothingInMemory ? null : undefined
+    // A season that is still loading is not gone: the page waits for it.
+    const waitsForSeason = target === 'season' && seasonLoading
+    if (!saved) return ownerSettled && nothingInMemory && !waitsForSeason ? null : undefined
     return nothingInMemory || (isRankedDaily(saved.config) && !sameDailyRun(saved.config, config)) ? saved : undefined
-  }, [config, draft, rosterDraft, season, storageOwner, auth.ready, auth.userId])
+  }, [config, draft, rosterDraft, season, seasonLoading, storageOwner, auth.ready, auth.userId])
 
   const restorePlayDraft = useCallback((saved: DraftSnapshot) => {
     setConfig(saved.config)

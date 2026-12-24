@@ -71,13 +71,14 @@ as $$
   );
 $$;
 
-create function pg_temp.gift(p_user uuid)
+-- A gift, as wooviBilling sends it: no identifier of its charge, since the recipient keeps their own (0276).
+create function pg_temp.gift(p_user uuid, p_key text default 'gift_', p_tier text default 'patron', p_lifetime boolean default false)
 returns boolean
 language sql
 as $$
   select public.grant_billing_entitlement(
-    'woovi', 'gift_' || p_user, 'gift_' || p_user, 'OPENPIX:CHARGE_COMPLETED', p_user, 33 * 86400,
-    now() + interval '30 days', '{}'::jsonb, 'patron', false
+    'woovi', p_key || p_user, p_key || p_user, 'OPENPIX:CHARGE_COMPLETED', p_user, 33 * 86400,
+    now() + interval '30 days', '{}'::jsonb, p_tier, p_lifetime
   );
 $$;
 
@@ -96,7 +97,7 @@ end;
 $$;
 
 insert into auth.users (id, email)
-select pg_temp.id(n), 'saved-period-' || n || '@example.invalid' from generate_series(1, 25) as n;
+select pg_temp.id(n), 'saved-period-' || n || '@example.invalid' from generate_series(1, 33) as n;
 
 -- 1. The subscription was already over when the Pix was paid: the takeback closes the open clock at
 --    the end of the Pix, from a webhook of either version, and a repeat changes nothing.
@@ -234,7 +235,58 @@ begin
   perform pg_temp.assert_true((pg_temp.profile(u)).paid is false, 'a removed access stays removed');
 end $$;
 
--- 7. What does not change: lifetime, gifts, stores, a timed clock and a Patrono year already paid.
+-- 7. A gift paid for the recipient (0276): its days count like those of a Pix, and it writes no
+--    billing identifier.
+do $$
+declare
+  c record;
+  u uuid;
+  v_before public.profiles;
+  v_patron timestamptz;
+begin
+  for c in select * from (values (16, 'member'), (26, 'patron')) as t(n, tier) loop
+    -- Stripe cancels after the gift.
+    u := pg_temp.id(c.n);
+    v_patron := case when c.tier = 'patron' then now() + interval '33 days' end;
+    perform pg_temp.stripe(u, 0, true, now() + interval '20 days');
+    v_before := pg_temp.profile(u);
+    perform pg_temp.gift(u, 'gift_', c.tier);
+    perform pg_temp.assert_member(u, null, now() + interval '30 days', 'a gift leaves the open clock open');
+    perform pg_temp.assert_true(pg_temp.gift(u, 'gift_', c.tier) is false, 'a replayed gift is refused');
+    v_before.renews_at := now() + interval '30 days';
+    v_before.patron_until := v_patron;
+    perform pg_temp.assert_true(pg_temp.profile(u) is not distinct from v_before,
+      'a gift moves the renewal date and the Patrono clock alone: the billing identifiers stay');
+    perform pg_temp.stripe(u, 60, false);
+    perform pg_temp.assert_member(u, now() + interval '33 days', now() + interval '30 days',
+      format('a cancellation leaves the days of a %s gift', c.tier));
+    perform pg_temp.assert_true((pg_temp.profile(u)).patron_until is not distinct from v_patron, 'and its Patrono clock');
+  end loop;
+
+  -- The subscription was already over: the takeback closes the clock at the end of the gift.
+  for c in select * from (values (27, 'member', true), (28, 'patron', true), (29, 'member', false)) as t(n, tier, keyed) loop
+    u := pg_temp.id(c.n);
+    perform pg_temp.stripe(u, 0, true, null);
+    perform pg_temp.gift(u, 'gift_', c.tier);
+    perform pg_temp.take_back(u, c.keyed);
+    perform pg_temp.assert_member(u, now() + interval '33 days', now() + interval '30 days',
+      format('a %s gift after a subscription that was over ends the access with it (key %s)', c.tier, c.keyed));
+  end loop;
+
+  -- It adds to a Pix already saved, and a Pix adds to it, each once.
+  u := pg_temp.id(30);
+  perform pg_temp.stripe(u, 0, true, now() + interval '20 days');
+  perform pg_temp.pix(u, 'pix_');
+  perform pg_temp.gift(u, 'gift_', 'member');
+  perform pg_temp.gift(u, 'gift_', 'member');
+  perform pg_temp.stripe(u, 60, false);
+  perform pg_temp.assert_member(u, now() + interval '66 days', now() + interval '30 days', 'a gift goes after a saved Pix');
+  perform pg_temp.gift(u, 'more_', 'member');
+  perform pg_temp.pix(u, 'last_');
+  perform pg_temp.assert_member(u, now() + interval '132 days', now() + interval '30 days', 'and later payments go after both');
+end $$;
+
+-- 8. What does not change: lifetime, stores, a timed clock and a Patrono year already paid.
 do $$
 declare
   u uuid := pg_temp.id(14);
@@ -252,15 +304,6 @@ begin
   perform pg_temp.stripe(u, 0, true, now() + interval '20 days');
   perform pg_temp.stripe(u, 60, false);
   perform pg_temp.assert_member(u, v_lifetime, null, 'a lifetime clock never moves');
-
-  -- A gift on an open clock, then the end of Stripe: as before 0273.
-  u := pg_temp.id(16);
-  perform pg_temp.stripe(u, 0, true, null);
-  perform pg_temp.gift(u);
-  perform pg_temp.assert_member(u, null, now() + interval '30 days', 'a gift leaves the open clock open');
-  perform pg_temp.assert_true(pg_temp.take_back(u) is false, 'the takeback says it changed nothing after a gift');
-  perform pg_temp.stripe(u, 60, false);
-  perform pg_temp.assert_true((pg_temp.profile(u)).paid is false, 'a cancellation after a gift ends the access');
 
   -- A store member: the clock is the store's own.
   u := pg_temp.id(17);
@@ -288,13 +331,30 @@ begin
   perform pg_temp.stripe(u, 60, false);
   perform pg_temp.assert_true((pg_temp.profile(u)).patron_until = now() + interval '300 days', 'a paid Patrono clock never moves');
 
+  -- A gift on a timed clock, a lifetime one and one a store keeps.
+  u := pg_temp.id(31);
+  update public.profiles set paid = true, paid_until = now() + interval '10 days' where id = u;
+  perform pg_temp.gift(u);
+  perform pg_temp.assert_member(u, now() + interval '43 days', now() + interval '30 days', 'a gift extends a timed clock');
+  u := pg_temp.id(32);
+  perform pg_temp.stripe(u, 0, true, now() + interval '20 days');
+  perform pg_temp.gift(u, 'life_', 'patron', true);
+  perform pg_temp.stripe(u, 60, false);
+  perform pg_temp.assert_true((pg_temp.profile(u)).paid is true and (pg_temp.profile(u)).paid_until = v_lifetime
+    and (pg_temp.profile(u)).patron_until = v_lifetime, 'a lifetime gift stays');
+  u := pg_temp.id(33);
+  update public.profiles set paid = true, paid_until = now() + interval '25 days', native_store_platform = 'apple',
+    native_subscription_status = 'active', native_subscription_expires_at = now() + interval '25 days' where id = u;
+  perform pg_temp.gift(u);
+  perform pg_temp.assert_member(u, now() + interval '58 days', now() + interval '30 days', 'a gift extends the clock of a store member');
+
   perform pg_temp.assert_true(not exists (
     select 1 from public.billing_webhook_events
-    where access_until is not null and user_id in (select pg_temp.id(n) from unnest(array[11, 14, 15, 16, 17, 18]) as n)
+    where access_until is not null and user_id in (select pg_temp.id(n) from unnest(array[11, 14, 15, 17, 18, 31, 32, 33]) as n)
   ), 'only a period paid on an open clock is saved');
 end $$;
 
--- 8. Only the server reads the saved period and calls the grant.
+-- 9. Only the server reads the saved period and calls the grant.
 do $$
 declare
   f text := 'public.grant_billing_entitlement(text,text,text,text,uuid,integer,timestamptz,jsonb,text,boolean)';

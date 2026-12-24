@@ -28,7 +28,7 @@ const CONFLICT_KEYS: Record<string, string[]> = {
  * The member clock follows `grant_billing_entitlement` on one more point: a member with an open
  * clock (`paid` with no `paid_until`, which is a Stripe member) keeps it open through a timed
  * payment, and only the Patrono clock moves. The payment saves where the open clock would end
- * (0273), unless it is a gift. `settle_replaced_stripe_clock` (0274) is the one call that closes the
+ * (0273), a gift included (0276). `settle_replaced_stripe_clock` (0274) is the one call that closes the
  * clock, and it counts from that end or the Patrono's. `failing.rpc` makes one RPC answer an error.
  */
 export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: string; email?: string } = {}) {
@@ -152,7 +152,7 @@ export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: strin
           ? new Date(Math.max(period, Date.parse(String(clock ?? '')) || 0)).toISOString()
           : extend(clock, Number(args.p_access_seconds))
         if (!openClock(account)) account.paid_until = grown(account.paid_until)
-        else if (args.p_provider !== 'woovi' || patchOf.woovi_charge_id) savedUntil = grown(savedUntil)
+        else savedUntil = grown(savedUntil)
         account.paid = true
         if (args.p_tier === 'patron') account.patron_until = grown(account.patron_until)
       }

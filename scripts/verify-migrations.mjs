@@ -442,6 +442,20 @@ function checkPixAutomaticFirstPayment(dbPort) {
   if (test.status !== 0) failCommand('Pix Automático first installment database test', test)
 }
 
+// A gift paid by Pix for a member Stripe charges (0276): the access goes to the end of its days once
+// Stripe ends, and no further. The real claim, grant SQL and payment code, fake Woovi.
+function checkStripeMemberGift(dbPort) {
+  console.log('Checking a gift paid by Pix for a Stripe member against the database...')
+  const test = runCommand('deno', [
+    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/stripeMemberGiftDb.ts',
+  ], {
+    stdio: 'inherit',
+    timeout: 600_000,
+    env: { ...commandEnvironment, MP_SETTLEMENT_DB_URL: `postgres://postgres:postgres@127.0.0.1:${dbPort}/postgres` },
+  })
+  if (test.status !== 0) failCommand('Stripe member gift database test', test)
+}
+
 // A contraction must keep the code a rollback brings back working (migrationContractions.mjs). It
 // needs no database, so it runs before Docker and also where Docker is missing.
 const git = (gitArgs) => runCommand('git', gitArgs, { timeout: 10_000 })
@@ -582,6 +596,7 @@ try {
   checkOnePixCharge(dbPort)
   checkPixMemberToPatron(dbPort)
   checkPixAutomaticFirstPayment(dbPort)
+  checkStripeMemberGift(dbPort)
   console.log(`Running ${basename(smokePath)}...`)
   runSqlFile(containerName, smokePath, 'Smoke test')
   runSqlFile(containerName, weekendSmokePath, 'Weekend League smoke test')

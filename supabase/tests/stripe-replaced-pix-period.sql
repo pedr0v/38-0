@@ -73,13 +73,13 @@ as $$
   );
 $$;
 
-create function pg_temp.gift(p_user uuid)
+create function pg_temp.gift(p_user uuid, p_tier text default 'patron')
 returns boolean
 language sql
 as $$
   select public.grant_billing_entitlement(
     'woovi', 'gift_' || p_user, 'gift_' || p_user, 'OPENPIX:CHARGE_COMPLETED', p_user, 33 * 86400,
-    now() + interval '30 days', '{}'::jsonb, 'patron', false
+    now() + interval '30 days', '{}'::jsonb, p_tier, false
   );
 $$;
 
@@ -113,7 +113,7 @@ end;
 $$;
 
 insert into auth.users (id, email)
-select pg_temp.id(n), 'replaced-period-' || n || '@example.invalid' from generate_series(1, 28) as n;
+select pg_temp.id(n), 'replaced-period-' || n || '@example.invalid' from generate_series(1, 29) as n;
 
 -- 1. A Pix month, then a Patrono that ends the Stripe subscription with 10 days of it left: 33 days
 --    of Pix, 33 of Patrono and 10 of Stripe, whichever rail the Patrono is on and whichever came first.
@@ -285,6 +285,14 @@ begin
   perform pg_temp.settle(u, interval '10 days');
   perform pg_temp.assert_clock(u, interval '43 days', 'a gift of Patrono settles as before');
 
+  -- 0276: a member gift under a Patrono that takes the place of Stripe counts, like a member Pix.
+  u := pg_temp.id(29);
+  perform pg_temp.stripe(u, 0, true, now() + interval '20 days');
+  perform pg_temp.gift(u, 'member');
+  perform pg_temp.pix(u, 'patron_', 'patron');
+  perform pg_temp.settle(u, interval '10 days');
+  perform pg_temp.assert_clock(u, interval '76 days', 'the days of a member gift stay when a Patrono replaces Stripe');
+
   u := pg_temp.id(16);
   update public.profiles set paid = true, paid_until = now() + interval '25 days', stripe_customer_id = 'cus_' || right(u::text, 4),
     native_store_platform = 'apple', native_subscription_status = 'active', native_subscription_expires_at = now() + interval '25 days'
@@ -390,7 +398,7 @@ begin
   perform pg_temp.stripe_patron(u, 0, interval '23 days');
   perform pg_temp.gift(u);
   perform pg_temp.stripe(u, 60, false);
-  perform pg_temp.assert_true((pg_temp.profile(u)).paid is false, 'a gift on a Stripe Patrono saves no end, as before');
+  perform pg_temp.assert_clock(u, interval '56 days', 'a Patrono gift goes after the days of the Stripe Patrono (0276)');
 
   u := pg_temp.id(27);
   perform pg_temp.stripe_patron(u, 0, interval '23 days');

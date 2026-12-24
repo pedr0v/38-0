@@ -1265,6 +1265,10 @@ const UNCALLED_PENALTY_MAX_WAIT_S = 15
 // closed down as it is for a goal, which leaves the attack time to win the ball and cross the pitch.
 const PENALTY_WIN_BACK_AFTER_S = 8
 
+// Bodies never overlap, so a player holding his own ground can keep the taker of a foul just short of his
+// mark for good. An open walk there is over by now: from here on he takes it from where he is held.
+const FOUL_TAKER_HELD_AFTER_S = 4
+
 // How long the save of a penalty stays on view when the half ends with it.
 export const PENALTY_SAVE_HOLD_S = 0.9
 
@@ -1643,7 +1647,8 @@ export function stepSim3D(
         victim.fallenTimer = 0
         const desiredX = clamp(state.activeFoul.x - dir * 0.72, -PITCH_LENGTH_M / 2 + 1, PITCH_LENGTH_M / 2 - 1)
         const desiredZ = state.activeFoul.z
-        if (Math.hypot(taker.x - desiredX, taker.z - desiredZ) <= 0.45) {
+        const heldFor = Math.max(0, state.foulWaitTimer - FOUL_TAKER_HELD_AFTER_S)
+        if (Math.hypot(taker.x - desiredX, taker.z - desiredZ) <= 0.45 + heldFor * 0.5) {
           taker.vx = 0
           taker.vz = 0
           taker.facing = dir * (Math.PI / 2)
@@ -1660,6 +1665,7 @@ export function stepSim3D(
         } else {
           // Walk smoothly behind the ball instead of snapping across the pitch.
           state.foulTimer = dt
+          state.foulWaitTimer += dt
         }
       }
     }

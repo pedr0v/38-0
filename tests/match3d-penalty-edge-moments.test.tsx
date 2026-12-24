@@ -14,6 +14,8 @@ type Speed = 'normal' | 'fast'
 const scene = vi.hoisted(() => ({
   log: [] as string[],
   takers: [] as string[],
+  // The action play went on with after each foul.
+  restarts: [] as string[],
   saveSteps: 0,
   changes: 0,
   action: '',
@@ -96,6 +98,7 @@ vi.mock('../src/match3d/sim3d', async (original) => {
       if (goal) scene.log.push('goal')
       if (state.action !== before && (state.action === 'penalty' || state.action === 'fulltime')) scene.log.push(state.action)
       if (state.action !== before && state.action === 'penalty') scene.takers.push(state.penaltyTakerName)
+      if (state.action !== before && before === 'foul') scene.restarts.push(state.action)
       if (state.action === 'save' && scene.log.at(-1) === 'miss') scene.saveSteps += 1
       scene.action = state.action
       return goal
@@ -138,6 +141,7 @@ function reset() {
   localStorage.clear()
   scene.log = []
   scene.takers = []
+  scene.restarts = []
   scene.saveSteps = 0
   scene.changes = 0
   scene.action = ''
@@ -321,8 +325,8 @@ describe.each(['normal', 'fast'] as const)('at %s speed', (speed) => {
         const incidents = order === 'after' ? [...drawn.incidents, card(30, booked)] : [card(30, booked), ...drawn.incidents]
         for (const seed of SEEDS) {
           await playSolo({ events: drawn.events, incidents }, 24, seed, speed, resultShown)
-          expect({ seed, log: scene.log, takers: scene.takers })
-            .toEqual({ seed, log: ['penalty', 'card', 'penalty', result], takers: ['Striker', 'Striker'] })
+          expect({ seed, log: scene.log, restarts: scene.restarts, takers: scene.takers })
+            .toEqual({ seed, log: ['penalty', 'card', 'penalty', result], restarts: ['penalty', 'penalty'], takers: ['Striker', 'Striker'] })
           cleanup()
         }
       }, 30_000)
@@ -333,7 +337,8 @@ describe.each(['normal', 'fast'] as const)('at %s speed', (speed) => {
       ])('is taken once after $stoppage and the change it forces', async ({ cards, shown }) => {
         for (const seed of SEEDS) {
           await playManager({ events: drawn.events, incidents: [...cards, ...drawn.incidents] }, 30, 24, seed, speed, resultShown)
-          expect({ seed, changes: scene.changes, log: scene.log }).toEqual({ seed, changes: 1, log: [...shown, result] })
+          expect({ seed, changes: scene.changes, log: scene.log, restarts: scene.restarts })
+            .toEqual({ seed, changes: 1, log: [...shown, result], restarts: shown.filter((moment) => moment === 'penalty') })
           cleanup()
         }
       }, 30_000)

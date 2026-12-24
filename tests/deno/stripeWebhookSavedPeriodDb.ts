@@ -13,6 +13,9 @@ import { postgrestOver, type Row, type Tx } from './postgrestOver.ts'
 import { fakes } from './stripeWebhookFakes.ts'
 
 const url = Deno.env.get('MP_SETTLEMENT_DB_URL')
+// Not a literal in the import: `npm run deno:cache` in CI follows literal ones without the import map of
+// this test, down to the real Stripe SDK, whose run-time modules deno.lock does not have.
+const WEBHOOK = new URL('../../supabase/functions/stripe-webhook/index.ts', import.meta.url).href
 const ROLLBACK = new Error('stripe-webhook-e2e-rollback')
 const DAY_MS = 86_400_000
 const MINUTE = 60_000
@@ -27,7 +30,7 @@ async function loadWebhook(): Promise<(req: Request) => Promise<Response>> {
   const serve = Deno.serve
   Object.assign(Deno, { serve: (given: typeof handler) => { handler = given } })
   try {
-    await import('../../supabase/functions/stripe-webhook/index.ts')
+    await import(WEBHOOK)
   } finally {
     Object.assign(Deno, { serve })
   }

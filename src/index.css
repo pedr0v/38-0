@@ -3538,16 +3538,13 @@ body .app:has(.multiplayer-screen) {
   color: var(--ink-soft);
 }
 /* The room kept for six characters pushed the badge of a shorter name over the closing parenthesis. */
-.multiplayer-scorers-box .ranking-club .team-name-copy { min-width: 0; }
-@media (max-width: 1100px) {
-  /* The owner goes on a line of its own: after the scorer, the ellipsis took the whole name and its badge. */
-  .multiplayer-scorers-box .ranking-club { display: flex; align-items: baseline; }
-  /* A badge that does not fit beside the name goes under it: at 320 px it covered the closing parenthesis. */
-  .multiplayer-scorers-box .ranking-club .team-name-label { flex-wrap: wrap; gap: 2px 5px; }
-  .multiplayer-scorers-box .ranking-club .team-name-copy { flex-grow: 0; }
-  .multiplayer-scorers-box .ranking-club .is-member .team-name-copy { max-width: calc(100% - 5px - 1em); }
-  .multiplayer-scorers-box .ranking-club :is(.member-badge, .admin-badge) { margin-left: 0; }
-}
+.multiplayer-scorers-box .ranking-club .team-name-copy { flex-grow: 0; min-width: 0; }
+/* The owner goes on a line of its own: after the scorer, the ellipsis took the whole name and its badge. */
+.multiplayer-scorers-box .ranking-club { display: flex; align-items: baseline; }
+/* A badge that does not fit beside the name goes under it: at 320 px it covered the closing parenthesis. */
+.multiplayer-scorers-box .ranking-club .team-name-label { flex-wrap: wrap; gap: 2px 5px; }
+.multiplayer-scorers-box .ranking-club .is-member .team-name-copy { max-width: calc(100% - 5px - 1em); }
+.multiplayer-scorers-box .ranking-club :is(.member-badge, .admin-badge) { margin-left: 0; }
 
 .slot-alert {
   background: rgba(189, 51, 39, 0.12);

@@ -21,7 +21,7 @@ vi.mock('../src/catalogPools', async (original) => {
 const seeds = vi.hoisted(() => ({ career: 0, game: 0 }))
 vi.mock('../src/engine/rng', async (original) => ({
   ...await original<typeof import('../src/engine/rng')>(),
-  randomSeed: () => seeds.game,
+  randomSeed: () => seeds.game++,
 }))
 
 const flags = vi.hoisted(() => ({ enabled: true as boolean | null, runtimeLoads: 0, realDraft: false, realSeason: false }))
@@ -48,7 +48,7 @@ const countedCareerRuntime = vi.hoisted(() => async (original: () => Promise<unk
   const module = await original() as typeof import('../src/career/runtime')
   return {
     ...module,
-    createCareer: (input: Parameters<typeof module.createCareer>[0]) => module.createCareer({ ...input, seed: seeds.career }),
+    createCareer: (input: Parameters<typeof module.createCareer>[0]) => ({ ...module.createCareer(input), seed: seeds.career }),
     createCareerActions: (...args: Parameters<typeof module.createCareerActions>) => {
       const actions = module.createCareerActions(...args)
       return {
@@ -157,7 +157,7 @@ vi.mock('../src/screens/Season', async (original) => {
 beforeEach(async () => {
   flags.enabled = true
   catalog.override = undefined
-  Object.assign(seeds, { career: 5, game: 5 })
+  Object.assign(seeds, { career: 1000, game: 5 })
   flags.runtimeLoads = 0
   flags.realDraft = false
   flags.realSeason = false

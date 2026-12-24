@@ -5,8 +5,8 @@
 // and the sign-out rely on (the mocked cases are in tests/account-delete-session.test.tsx).
 import './dom-setup'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { useState } from 'react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { useState, type ReactElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({ getSupabase: vi.fn() }))
@@ -229,5 +229,94 @@ describe('auth.signOut with the real client', () => {
     await signOut()
     expect(storedUser()).toBe('user-b')
     await reload('user-b')
+  })
+})
+
+/** What the browser tells a tab when another one changes the stored session. */
+const storageNotice = (key: string | null, newValue: string | null) =>
+  window.dispatchEvent(new StorageEvent('storage', { key, newValue }))
+
+describe('another tab of the same browser', () => {
+  const failures: [string, () => Response][] = [
+    ['the server fails', () => json({ message: 'down' }, 500)],
+    ['the network fails', () => { throw new TypeError('Failed to fetch') }],
+  ]
+
+  // The two tabs share the window of jsdom, which never tells itself what it stored: here a removal does.
+  beforeEach(() => {
+    const target = Object.hasOwn(localStorage, 'removeItem') ? localStorage : Storage.prototype
+    const removeItem = target.removeItem
+    vi.spyOn(target, 'removeItem').mockImplementation((key: string) => {
+      const stored = localStorage.getItem(key) !== null
+      removeItem.call(localStorage, key)
+      if (stored) setTimeout(() => act(() => { storageNotice(key, null) }))
+    })
+  })
+
+  /** One more tab, with its own client on the shared storage. Only the last one opened can act: getSupabase answers with its client. */
+  const openTab = async (probe: ReactElement, shown: string) => {
+    mocks.getSupabase.mockResolvedValue(device())
+    const tab = within(render(<AuthProvider>{probe}</AuthProvider>, { container: document.body.appendChild(document.createElement('div')) }).container)
+    await waitFor(() => expect(tab.getByTestId('user').textContent).toBe(shown))
+    return tab
+  }
+  const shownIn = (tab: Awaited<ReturnType<typeof openTab>>) => tab.getByTestId('user').textContent
+  const settle = () => act(() => new Promise((resolve) => { setTimeout(resolve, 50) }))
+
+  it.each([...failures, ['nothing fails', () => new Response(null, { status: 204 })] satisfies (typeof failures)[number]])('signs out with the tab that signed out when %s', async (_, answer) => {
+    store(session('user-a'))
+    const other = await openTab(<SignOutProbe />, 'user-a')
+    const leaving = await openTab(<SignOutProbe />, 'user-a')
+    logout = answer
+    fireEvent.click(leaving.getByRole('button', { name: 'sign out' }))
+    await waitFor(() => expect(leaving.getByTestId('done').textContent).toBe('true'))
+    await waitFor(() => expect(shownIn(other)).toBe('none'))
+    expect(shownIn(leaving)).toBe('none')
+    expect(calls.filter((path) => path === '/auth/v1/logout')).toHaveLength(1)
+  })
+
+  it.each(failures)('signs out with the tab that deleted the account when %s on the logout', async (_, fail) => {
+    store(session('user-a'))
+    const other = await openTab(<SignOutProbe />, 'user-a')
+    const leaving = await openTab(<DeleteProbe />, 'user-a')
+    logout = fail
+    fireEvent.click(leaving.getByRole('button', { name: 'delete' }))
+    await waitFor(() => expect(leaving.getByTestId('result').textContent).toBe('ok'))
+    await waitFor(() => expect(shownIn(other)).toBe('none'))
+  })
+
+  it.each(failures)('stays in another account when told late of a sign-out where %s', async (_, fail) => {
+    store(session('user-a'))
+    const leaving = await openTab(<SignOutProbe />, 'user-a')
+    logout = fail
+    fireEvent.click(leaving.getByRole('button', { name: 'sign out' }))
+    await waitFor(() => expect(leaving.getByTestId('done').textContent).toBe('true'))
+    store(session('user-b'))
+    const other = await openTab(<SignOutProbe />, 'user-b')
+    act(() => { storageNotice(STORAGE_KEY, null) })
+    await settle()
+    expect(shownIn(other)).toBe('user-b')
+    expect(storedUser()).toBe('user-b')
+  })
+
+  it('stays signed in when another tab renews the session or removes another key', async () => {
+    store(session('user-a'))
+    const tab = await openTab(<SignOutProbe />, 'user-a')
+    const renewed = session('user-a', HOUR, 'renewed')
+    store(renewed)
+    act(() => {
+      storageNotice(STORAGE_KEY, JSON.stringify(renewed))
+      storageNotice(`${STORAGE_KEY}-code-verifier`, null)
+    })
+    await settle()
+    expect(shownIn(tab)).toBe('user-a')
+  })
+
+  it('signs out when another tab clears the whole storage', async () => {
+    store(session('user-a'))
+    const tab = await openTab(<SignOutProbe />, 'user-a')
+    localStorage.clear()
+    act(() => { storageNotice(null, null) })
+    await waitFor(() => expect(shownIn(tab)).toBe('none'))
   })
 })

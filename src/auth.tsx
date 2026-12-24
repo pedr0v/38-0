@@ -65,11 +65,13 @@ function isNativeAuthRedirectUrl(url: string): boolean {
 }
 
 /** Where the Supabase client keeps its session: `sb-<project>-auth-token`. */
+const isAuthKey = (key: string) => key.startsWith('sb-') && key.endsWith('-auth-token')
+
 function storedAuthKeys(): string[] {
   if (!cloudEnabled || typeof localStorage === 'undefined') return []
   try {
     const keys = Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))
-    return keys.filter((key): key is string => !!key && key.startsWith('sb-') && key.endsWith('-auth-token') && !!localStorage.getItem(key))
+    return keys.filter((key): key is string => !!key && isAuthKey(key) && !!localStorage.getItem(key))
   } catch {
     return []
   }
@@ -360,6 +362,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       removeUrlListener?.()
     }
   }, [authBootRequested, adoptSession])
+
+  // Another tab removed the stored session. After a logout call that failed, the client tells the
+  // other tabs nothing, so this one would keep showing the account. The storage is read again: a
+  // late notice must not sign out an account stored since. A null key is a localStorage.clear().
+  useEffect(() => {
+    if (!userId) return
+    const onStorage = (event: StorageEvent) => {
+      const removed = event.key === null || (isAuthKey(event.key) && event.newValue === null)
+      if (removed && !hasStoredAuthSession()) adoptSession(null)
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [userId, adoptSession])
 
   // When a user appears: load their profile and merge the trophy room once per user id.
   const trophySyncState = useRef(new Map<string, 'syncing' | 'complete'>())

@@ -9,6 +9,7 @@ import {
   writeDailyStreak, type DailyStreak,
 } from '../src/persistence'
 import { RECORDS_CHANGED } from '../src/records'
+import { noteCoarseServerTime, resetServerClock } from '../src/serverClock'
 
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
@@ -340,6 +341,66 @@ describe('right before a Daily starts', () => {
   it('asks nothing for a Daily of another day (a challenge link)', async () => {
     saveStreak({ current: 4, best: 4, last: TODAY - 2 })
     await expect(applyStreakShieldBeforeDaily(PATRON, challengeNumber(TODAY - 5), 1500, NOW)).resolves.toBe('skipped')
+    expect(mocks.rpc).not.toHaveBeenCalled()
+  })
+})
+
+describe('on a device with a wrong clock, once the time of the server is known', () => {
+  const MINUTE = 60_000
+  // Wednesday 2026-12-23, 00:00 in São Paulo: the Daily turns.
+  const ROLLOVER = Date.UTC(2026, 11, 23, 3)
+  const SLOW = { clock: '35 min slow, 10 min after the rollover', serverMs: ROLLOVER + 10 * MINUTE, error: -35 * MINUTE }
+  const FAST = { clock: '35 min fast, 10 min before the rollover', serverMs: ROLLOVER - 10 * MINUTE, error: 35 * MINUTE }
+
+  /** Sets both clocks, and answers the day that is open on the server. */
+  function clocks({ serverMs, error }: typeof SLOW): number {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(serverMs + error)
+    noteCoarseServerTime(serverMs, Date.now(), Date.now())
+    const open = challengeDayIndex(serverMs)
+    expect(challengeDayIndex(Date.now())).not.toBe(open)
+    return open
+  }
+
+  beforeEach(() => {
+    resetServerClock()
+    mocks.rpc.mockImplementation(async (_name: string, { p_missed_day }: { p_missed_day: number }) => okAnswer(p_missed_day))
+  })
+  afterEach(resetServerClock)
+
+  it.each([SLOW, FAST])('asks for the day before the open Daily, clock $clock', async (clock) => {
+    const open = clocks(clock)
+    saveStreak({ current: 6, best: 6, last: open - 2 })
+    await expect(applyStreakShield(PATRON, 'app_open')).resolves.toBe('covered')
+    expect(mocks.rpc.mock.calls).toEqual([['daily_streak_shield_use', { p_missed_day: open - 1 }]])
+    expect(liveDailyStreak(loadDailyStreak(USER), open)).toBe(6)
+  })
+
+  // On the day of the device, each of these is the one-day gap the shield closes.
+  it.each([
+    { ...SLOW, what: 'two days were missed', ago: 3 },
+    { ...FAST, what: 'only the open Daily is left to play', ago: 1 },
+  ])('spends nothing when $what, clock $clock', async ({ ago, ...clock }) => {
+    const open = clocks(clock)
+    const streak = { current: 6, best: 6, last: open - ago }
+    saveStreak(streak)
+    await expect(applyStreakShield(PATRON, 'app_open')).resolves.toBe('skipped')
+    expect(mocks.rpc).not.toHaveBeenCalled()
+    expect(loadDailyStreak(USER)).toEqual(streak)
+  })
+
+  it.each([SLOW, FAST])('covers the gap before the open Daily starts, clock $clock', async (clock) => {
+    const open = clocks(clock)
+    saveStreak({ current: 4, best: 4, last: open - 2 })
+    await expect(applyStreakShieldBeforeDaily(PATRON, challengeNumber(open))).resolves.toBe('covered')
+    expect(mocks.rpc.mock.calls).toEqual([['daily_streak_shield_use', { p_missed_day: open - 1 }]])
+    expect(recordDailyPlay('br', open, USER).current).toBe(5)
+  })
+
+  it.each([SLOW, FAST])('asks nothing before the Daily of the day of the device, clock $clock', async (clock) => {
+    const open = clocks(clock)
+    saveStreak({ current: 4, best: 4, last: open - 2 })
+    await expect(applyStreakShieldBeforeDaily(PATRON, challengeNumber(challengeDayIndex(Date.now())))).resolves.toBe('skipped')
     expect(mocks.rpc).not.toHaveBeenCalled()
   })
 })

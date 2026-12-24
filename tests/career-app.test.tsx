@@ -1165,10 +1165,14 @@ it('drops a matchday update that waits for the catalog when the player leaves th
   const first = await mount('/carreira', null, 'rail')
   await startCareerGame('season')
   first.unmount()
+  const firstPageMatchdays = careerRuns.updateMatchdays
   // A fresh page has no catalog pool in memory, so the first matchday update past round 18 loads it.
   await mount('/carreira', null, 'rail')
   fireEvent.click(await screen.findByRole('button', { name: 'Resume Career' }))
   await screen.findByText('Playing league')
+  // The season can be on screen before its effects run, and one of them warms this same pool.
+  await waitFor(() => expect(careerRuns.updateMatchdays).toBe(firstPageMatchdays + 1))
+  await vi.dynamicImportSettled()
   const before = loadCareer(null)
   expect(before?.matchesPlayedInSeason).toBe(0)
   const { loadCatalogPool } = await import('../src/catalogPools')

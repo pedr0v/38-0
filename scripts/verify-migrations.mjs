@@ -649,6 +649,7 @@ try {
   runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-takeback.sql'), 'Stripe takeback test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-saved-pix-period.sql'), 'Stripe saved Pix period test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/stripe-replaced-pix-period.sql'), 'Stripe replaced Pix period test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/asaas-recovered-period.sql'), 'Asaas recovered period test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/black-2026-frame.sql'), 'Black 26 frame test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/patron-season-frames.sql'), 'Patrono season frames test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/woovi-renewal.sql'), 'Woovi renewal test')

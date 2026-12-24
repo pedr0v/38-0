@@ -27,8 +27,8 @@ import { stripeRenewalCanceled } from '../_shared/stripeRenewal.ts'
 import {
   clearProvisionalPatronUntil,
   fillStripeCheckoutDates,
-  grantedWithoutSubscription,
   provisionalPatronUntil,
+  stillPaidAtCheckout,
   STRIPE_CHECKOUT_READ,
   stripePatronUntil,
   stripeSessionTier,
@@ -427,16 +427,18 @@ Deno.serve(withSentry('stripe-webhook', async (req) => {
             if (paid) {
               await fillStripeCheckoutDates(db, { userId, eventCreated: event.created, renewsAt, patronUntil })
             } else {
-              if (await grantedWithoutSubscription(db, userId, event.created)) {
-                // The subscription was already over: its own key takes back what the first delivery gave,
-                // unless another payment set a renewal date after the read above (0272).
-                await applyBillingEvent(db, {
+              if (await stillPaidAtCheckout(db, userId, event.created)) {
+                // The subscription was already over: its own key takes back what the first delivery gave.
+                // The days of a Pix paid meanwhile stay (0273), and a renewal date from anywhere else
+                // leaves the access as it is (0272).
+                const ended = await applyBillingEvent(db, {
                   ...grant,
                   grantKey: `${event.id}:ended`,
                   expiresAt: null,
                   providerPatch: { ...grant.providerPatch, _stripe_unless_renewing: true },
                   ga4: undefined,
                 })
+                if (ended === 'duplicate') console.warn('[stripe-webhook] checkout already over; the access it finds was kept', s.id)
               }
               // After the grant, which reports the tier the account had. Outside the condition, so a
               // resend still clears the date when this write failed.

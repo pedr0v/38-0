@@ -16,6 +16,7 @@ import {
   promoPurchaseStep,
   promoReuseApplies,
   recurringOwnAttemptStale,
+  recurringOwnAttemptUnusable,
   reminderAttemptAfterDuplicate,
   wooviAttemptOpen,
 } from '../supabase/functions/_shared/promoCharges'
@@ -98,20 +99,49 @@ describe('rule 2, PIX Automático: one open mandate per account', () => {
     expect(recurringOwnAttemptStale(null, now)).toBe(false)
   })
 
-  it('sends the page to the open mandate of another attempt, or closes it when it can no longer start', () => {
-    const input = { attemptKey: keyOf(tabB), userId: account, now }
-    expect(openMandateDecision(null, input)).toEqual({ kind: 'proceed' })
-    expect(openMandateDecision({ attempt_key: null }, input)).toEqual({ kind: 'proceed' })
+  it('sends the page to the open mandate of the same plan, or closes it when it can no longer start', () => {
+    const input = { attemptKey: keyOf(tabB), userId: account, plan: 'pix-recurring', now }
+    const member = { plan: 'pix-recurring', status: 'started' }
+    const nothing = { kind: 'proceed', close: [] }
+    expect(openMandateDecision([], input)).toEqual(nothing)
+    expect(openMandateDecision([{ ...member, attempt_key: null }], input)).toEqual(nothing)
+    // A payment that was refused leaves an audit row, not a checkout.
+    expect(openMandateDecision([{ ...member, plan: 'patron-pix-recurring', attempt_key: 'event:made-up' }], input)).toEqual(nothing)
     // This browser's own attempt is no other mandate.
-    expect(openMandateDecision({ attempt_key: keyOf(tabB), context: deferred(1) }, input)).toEqual({ kind: 'proceed' })
-    expect(openMandateDecision({ attempt_key: keyOf(tabA), context: deferred(1) }, input)).toEqual({ kind: 'close' })
-    expect(openMandateDecision({ attempt_key: keyOf(tabA), context: deferred(20) }, input))
+    expect(openMandateDecision([{ ...member, attempt_key: keyOf(tabB), context: deferred(1) }], input)).toEqual(nothing)
+    const stale = { ...member, attempt_key: keyOf(tabA), context: deferred(1) }
+    expect(openMandateDecision([stale], input))
+      .toEqual({ kind: 'proceed', close: [{ row: stale, reason: 'deferred-start-stale' }] })
+    expect(openMandateDecision([{ ...member, attempt_key: keyOf(tabA), context: deferred(20) }], input))
       .toEqual({ kind: 'reply', reply: { status: 409, body: { ok: false, error: 'woovi-active-checkout', resumeAttemptId: tabA } } })
-    expect(openMandateDecision({ attempt_key: keyOf(tabA), context: null }, input))
+    expect(openMandateDecision([{ ...member, attempt_key: keyOf(tabA), context: null }], input))
       .toEqual({ kind: 'reply', reply: activeCheckoutReply(tabA) })
     // A key the page cannot resume still holds the mandate: no second one, and no ID to follow.
-    expect(openMandateDecision({ attempt_key: 'attempt:legacy', context: null }, input))
+    expect(openMandateDecision([{ ...member, attempt_key: 'attempt:legacy', context: null }], input))
       .toEqual({ kind: 'reply', reply: { status: 409, body: { error: 'woovi-active-checkout' } } })
+  })
+
+  it('closes every open mandate of another plan, but never the one the account pays', () => {
+    const input = { attemptKey: keyOf(tabB), userId: account, plan: 'patron-pix-recurring', now }
+    const member = { plan: 'pix-recurring', status: 'started', attempt_key: keyOf(tabA), subscription_id: 'sub-a' }
+    const failedPoll = { plan: 'pix-recurring', status: 'error', attempt_key: keyOf(tabC), subscription_id: 'sub-c' }
+    expect(openMandateDecision([member, failedPoll], input)).toEqual({
+      kind: 'proceed',
+      close: [{ row: member, reason: 'plan-switched' }, { row: failedPoll, reason: 'plan-switched' }],
+    })
+    expect(openMandateDecision([failedPoll], { ...input, heldMandate: 'sub-c' })).toEqual({ kind: 'proceed', close: [] })
+    // A code of the plan asked for that is already open wins: nothing closes.
+    const asked = { plan: 'patron-pix-recurring', status: 'started', attempt_key: keyOf(tabC) }
+    expect(openMandateDecision([member, asked], input)).toEqual({ kind: 'reply', reply: activeCheckoutReply(tabC) })
+  })
+
+  it('gives up this browser\'s own attempt when it is of another plan or its mandate was canceled', () => {
+    const own = { plan: 'pix-recurring', status: 'started', provider_status: 'ACTIVE' }
+    expect(recurringOwnAttemptUnusable(null, 'pix-recurring')).toBe(false)
+    expect(recurringOwnAttemptUnusable(own, 'pix-recurring')).toBe(false)
+    expect(recurringOwnAttemptUnusable(own, 'patron-pix-recurring')).toBe(true)
+    expect(recurringOwnAttemptUnusable({ ...own, status: 'canceled', provider_status: 'CANCELED' }, 'pix-recurring')).toBe(true)
+    expect(recurringOwnAttemptUnusable({ ...own, status: 'canceled', provider_status: 'EXPIRED' }, 'pix-recurring')).toBe(false)
   })
 })
 

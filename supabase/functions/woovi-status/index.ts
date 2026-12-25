@@ -12,7 +12,9 @@ import {
   wooviAttemptId,
   wooviCorrelationId,
   wooviDeferredStartStale,
+  wooviInstallmentPaid,
   wooviInstallments,
+  wooviMandateClosed,
   wooviPlan,
   wooviRecurringStartOf,
   wooviText,
@@ -96,6 +98,7 @@ Deno.serve(withSentry('woovi-status', async (req) => {
     const start = plan.recurring ? wooviRecurringStartOf(attempt.context) : null
     let authorized = false
     let staleClosed = false
+    const mandateClosed = plan.recurring && wooviMandateClosed(attempt)
     if (!plan.recurring) {
       const payload = await wooviApiRequest(apiUrl, appId, `/api/v1/charge/${encodeURIComponent(correlationID)}`)
         .catch((error: unknown) => {
@@ -142,10 +145,7 @@ Deno.serve(withSentry('woovi-status', async (req) => {
         `/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}/installments`,
       )
       for (const installment of wooviInstallments(installmentsPayload)) {
-        const cobr = record(installment.cobr)
-        const completed = wooviText(installment.status)?.toUpperCase() === 'COMPLETED'
-          || wooviText(cobr.status)?.toUpperCase() === 'COMPLETED'
-        if (!completed) continue
+        if (!wooviInstallmentPaid(installment)) continue
         const result = await processWooviPayment(asBillingDbClient(admin), {
           ...installment,
           event: 'PIX_AUTOMATIC_COBR_COMPLETED',
@@ -168,7 +168,7 @@ Deno.serve(withSentry('woovi-status', async (req) => {
           // Nobody approved it and its first charge is too close: the code ends here, and the page
           // offers a new one (which charges on approval and adds its month after the paid period).
           const closed = await closeStaleWooviMandate(admin, apiUrl, appId, {
-            userId: user.id, attemptKey, correlationId: correlationID,
+            userId: user.id, attemptKey, correlationId: correlationID, reason: 'deferred-start-stale',
           })
           if (closed.outcome === 'approved') {
             authorized = await bindDeferredWooviMandate(admin, {
@@ -188,12 +188,14 @@ Deno.serve(withSentry('woovi-status', async (req) => {
           updated_at: new Date().toISOString(),
         }).eq('correlation_id', correlationID).eq('user_id', user.id)
       }
-      if (!paid && !staleClosed) {
+      if (!paid && !staleClosed && !mandateClosed) {
+        // Only over the status this poll read: a tab left open on the old code must not reopen an
+        // attempt that a checkout of another plan closed while Woovi was answering.
         await admin.from('billing_attempts').update({
           status: wooviAttemptStatus('PIX_AUTOMATIC_STATUS', providerStatus),
           provider_status: providerStatus,
           updated_at: new Date().toISOString(),
-        }).eq('provider', 'woovi').eq('attempt_key', attemptKey).eq('user_id', user.id)
+        }).eq('provider', 'woovi').eq('attempt_key', attemptKey).eq('user_id', user.id).eq('status', attempt.status)
       }
     }
 
@@ -214,7 +216,8 @@ Deno.serve(withSentry('woovi-status', async (req) => {
       status: paid ? 'paid'
         : authorized ? 'authorized'
           : staleClosed ? 'expired'
-            : closed?.status ?? publicStatus(providerStatus),
+            : mandateClosed ? 'canceled'
+              : closed?.status ?? publicStatus(providerStatus),
       ...(!paid && authorized && start?.mode === 'deferred' ? { firstChargeAt: start.firstChargeAt } : {}),
       // Why a closed Black Friday QR ended: `superseded`, the player chose the card for this offer.
       ...(!paid && closed?.reason ? { reason: closed.reason } : {}),

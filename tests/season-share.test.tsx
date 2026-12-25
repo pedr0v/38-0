@@ -38,16 +38,19 @@ import { squadToTeam, xiEntries } from '../src/engine/team'
 import { mulberry32, shuffle, type Rng } from '../src/engine/rng'
 import { MODE_CONFIG, sortTable, type League, type Mode } from '../src/engine/sim'
 import { setLang } from '../src/i18n'
+import { countShortLinkRequest } from '../src/shortLinkBudget'
 import { loadDailyPlayed, loadDailyStreak } from '../src/persistence'
 import { loadCareer, loadRecords, RECORDS_CHANGED, saveRecord, withoutRecount } from '../src/records'
 import type { Squad } from '../src/data/types'
 import type { HeadlineCard } from '../src/share'
 import type { GameConfig } from '../src/screens/Home'
 import { HEADLINE_CARD_PROFILE_WAIT_MS } from '../src/useHeadlineCardOnDemand'
-import { buildUser, draftXI, fieldFor, POOLS, runSeason } from './harness'
+import { buildUser, draftXI, fieldFor, playLeaguePhaseRound, POOLS, runSeason, startSeason } from './harness'
 import { recordHeadlineCardCanvas } from './headline-card-canvas'
 
 const SEED = 731
+// The short links this device asked for (src/shortLinkBudget.ts).
+const REQUESTS_KEY = '38-0:short-link-requests:v1'
 const SHORT_LINK = { id: 'x7k2m9p', url: 'https://38zero.com.br/d/x7k2m9p' }
 // The two prints of the headline card (HeadlineCardPrint in src/share.ts).
 const STANDARD_PRINT = { patron: false }
@@ -187,6 +190,8 @@ let writeText: ReturnType<typeof vi.fn>
 beforeEach(() => {
   setLang('pt')
   history.replaceState(null, '', '/')
+  countShortLinkRequest('a write that works ends the list kept in memory')
+  localStorage.removeItem(REQUESTS_KEY)
   shareHarness.createShortLink.mockReset().mockResolvedValue(SHORT_LINK)
   shareHarness.buildHeadlineCard.mockReset().mockImplementation(async () => new Blob(['card'], { type: 'image/png' }))
   shareHarness.patronCallAvailable.mockReset().mockReturnValue(false)
@@ -363,6 +368,363 @@ describe('primary share button on a touch device', () => {
     expect(eventParams(gtag, 'share_primary_clicked')).toEqual([
       expect.objectContaining({ outcome: 'title', share_method: 'copy' }),
     ])
+  })
+})
+
+// The server limits the short links of a device in 24 hours. While the device asked for few, the final
+// paper asks when the campaign ends; past that, when the player goes for a share button. No share
+// waits for the link.
+describe('when the short link is asked for', () => {
+  const LINK_LINE = /\nBate essa\? https:\/\/38zero\.com\.br\/d\/x7k2m9p$/
+  const LONG_LINK_LINE = /\nBate essa\? http:\/\/localhost(:\d+)?\/\?desafio=[\w-]+$/
+  const settle = () => act(async () => { await new Promise((done) => setTimeout(done, 30)) })
+  const asked = () => shareHarness.createShortLink.mock.calls.length
+  const action = (container: HTMLElement, name: string) =>
+    within(container.querySelector<HTMLElement>('.final-actions')!).getByRole('button', { name })
+
+  function phone() {
+    const share = vi.fn<(data: ShareData) => Promise<void>>(async () => {})
+    pointer(true)
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share })
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: vi.fn(() => true) })
+    return share
+  }
+
+  // An answer of the server the test releases.
+  function heldLink() {
+    let release!: (link: typeof SHORT_LINK | null) => void
+    shareHarness.createShortLink.mockReturnValue(new Promise((done) => { release = done }))
+    return (link: typeof SHORT_LINK | null = SHORT_LINK) => act(async () => { release(link) })
+  }
+
+  // The mouse of the player moves onto a button.
+  const moveMouseTo = (button: HTMLElement) => {
+    fireEvent.pointerEnter(button, { pointerType: 'mouse' })
+    fireEvent.pointerMove(button, { pointerType: 'mouse', movementX: 0, movementY: -2 })
+  }
+  const aimAtShare = () => moveMouseTo(document.querySelector<HTMLElement>('.final-actions .share-primary')!)
+
+  // One mounted screen that goes from one state, campaign or account to the next.
+  function screen(first: SeasonState, rng: Rng, over: Partial<GameConfig> = {}, account?: AuthValue) {
+    const tree = (season: SeasonState, config: GameConfig, auth?: AuthValue) => {
+      const paper = createElement(Season, {
+        season, config, picks: [] as PickedPlayer[], teamName: config.teamName, encyclopedia: false, rng,
+        onChange: noop, onHome: noop, onRematch: noop,
+      })
+      return auth ? createElement(AuthCtx.Provider, { value: auth }, paper) : paper
+    }
+    const view = render(tree(first, paperConfig(first, over), account))
+    return {
+      view,
+      show: (season: SeasonState, next: Partial<GameConfig> = {}, auth?: AuthValue) =>
+        view.rerender(tree(season, paperConfig(season, next), auth)),
+    }
+  }
+
+  // Campaigns of this device that asked for their link `ago` milliseconds back.
+  function askedBefore(count: number, ago = 60_000) {
+    localStorage.setItem(REQUESTS_KEY, JSON.stringify(
+      Array.from({ length: count }, (_, n) => ({ token: `campaign-${n}`, at: Date.now() - ago }))))
+  }
+
+  it.each(['league', 'playoffs'] as const)('asks for none before the campaign ends (%s), and for one when it does', async (phase) => {
+    const { s: season, rng } = startSeason('champions', 'champions', POOLS.champions(), SEED, 0)!
+    for (let round = 0; season.phase === 'league' && (phase === 'playoffs' || round < 3); round++) playLeaguePhaseRound(season, rng)
+    expect(season.phase).toBe(phase)
+    const { view, show } = screen(season, rng)
+    await settle()
+    expect(view.container.querySelector('.final-actions')).toBeNull()
+    expect(asked()).toBe(0)
+    expect(localStorage.getItem(REQUESTS_KEY)).toBeNull()
+
+    show({ ...season, phase: 'eliminated' })
+    await settle()
+    expect(asked()).toBe(1)
+  })
+
+  it('never shares the link of one campaign from another shown on the same screen', async () => {
+    const { season, rng } = finishedSeason('title')
+    const { view, show } = screen(season, rng)
+    const share = () => act(async () => { fireEvent.click(view.container.querySelector('.final-actions .share-primary')!) })
+    await settle()
+    await share()
+    expect(writeText.mock.lastCall![0]).toMatch(LINK_LINE)
+
+    // The next campaign has no link yet: the long one goes out, and the card prints none.
+    const answer = heldLink()
+    show(finishedSeason('out').season, { seed: SEED + 1 })
+    await settle()
+    expect(asked()).toBe(2)
+    await share()
+    expect(writeText.mock.lastCall![0]).toMatch(LONG_LINK_LINE)
+    expect(shareHarness.buildHeadlineCard.mock.lastCall![0].linkId).toBeUndefined()
+
+    await answer({ id: 'n3xt0ne', url: 'https://38zero.com.br/d/n3xt0ne' })
+    await share()
+    expect(writeText.mock.lastCall![0]).toMatch(/\/d\/n3xt0ne$/)
+    await settle()
+  })
+
+  describe('while the device asked for few links', () => {
+    it.each(['perfect', 'title', 'out'] as const)('asks when the campaign ends, and the first tap shares the short link in the text and the image (%s)', async (result) => {
+      askedBefore(5)
+      const share = phone()
+      shareHarness.buildHeadlineCard.mockImplementation(async (card: HeadlineCard) => new Blob([card.linkId ?? 'no link'], { type: 'image/png' }))
+      const { button } = renderSeason(result)
+      await settle()
+      expect(asked()).toBe(1)
+
+      fireEvent.click(button)
+      expect(share).toHaveBeenCalledTimes(1)
+      const [data] = share.mock.calls[0]
+      expect(data.text).toMatch(LINK_LINE)
+      expect(await data.files?.[0].text()).toBe('x7k2m9p')
+      expect(asked()).toBe(1)
+      await settle()
+    })
+
+    it('opens the share sheet inside the tap with the long link when the early one has not arrived', async () => {
+      const share = phone()
+      const answer = heldLink()
+      const { button } = renderSeason('title')
+      await settle()
+      expect(asked()).toBe(1)
+      fireEvent.click(button)
+      expect(share).toHaveBeenCalledTimes(1)
+      expect(share.mock.calls[0][0].text).toMatch(LONG_LINK_LINE)
+      await answer()
+      fireEvent.click(button)
+      expect(share.mock.calls[1][0].text).toMatch(LINK_LINE)
+      expect(asked()).toBe(1)
+      await settle()
+    })
+
+    it('asks early for six campaigns, then waits for the player', async () => {
+      for (let n = 1; n <= 8; n++) {
+        renderSeason('title', { seed: SEED + n }).view.unmount()
+        expect(asked()).toBe(Math.min(n, 6))
+      }
+      renderSeason('title', { seed: SEED + 9 })
+      aimAtShare()
+      expect(asked()).toBe(7)
+      await settle()
+    })
+
+    it('counts a campaign once when the page is loaded again, and gives it its link again', async () => {
+      askedBefore(5)
+      for (let load = 1; load <= 3; load++) {
+        const { view } = renderSeason('title')
+        await settle()
+        expect(asked()).toBe(load)
+        view.unmount()
+      }
+      const tokens = shareHarness.createShortLink.mock.calls.map((call) => (call[1] as { token: string }).token)
+      expect(new Set(tokens).size).toBe(1)
+      expect(JSON.parse(localStorage.getItem(REQUESTS_KEY)!)).toHaveLength(6)
+    })
+
+    it('asks when the campaign ends again once the requests are 24 hours old', async () => {
+      askedBefore(6, 24 * 60 * 60 * 1000 - 60_000)
+      const first = renderSeason('title')
+      expect(asked()).toBe(0)
+      first.view.unmount()
+      askedBefore(6, 24 * 60 * 60 * 1000)
+      renderSeason('title')
+      expect(asked()).toBe(1)
+      await settle()
+    })
+
+    it('shows the paper and shares the short link when the stored count is broken', async () => {
+      localStorage.setItem(REQUESTS_KEY, '{oops')
+      const { button } = renderSeason('title')
+      await settle()
+      await act(async () => { fireEvent.click(button) })
+      expect(writeText.mock.calls[0][0]).toMatch(LINK_LINE)
+    })
+
+    it('shows the paper and shares the short link when the browser refuses to store the count', async () => {
+      const refuse = () => { throw new DOMException('denied', 'SecurityError') }
+      const store = Object.hasOwn(localStorage, 'setItem') ? localStorage : Storage.prototype
+      const read = store.getItem
+      vi.spyOn(store, 'getItem').mockImplementation(function (this: Storage, key: string) {
+        return key === REQUESTS_KEY ? refuse() : read.call(this, key)
+      })
+      vi.spyOn(store, 'setItem').mockImplementation(refuse)
+      const { button } = renderSeason('title')
+      await settle()
+      expect(asked()).toBe(1)
+      await act(async () => { fireEvent.click(button) })
+      expect(writeText.mock.calls[0][0]).toMatch(LINK_LINE)
+    })
+  })
+
+  describe('past that', () => {
+    beforeEach(() => askedBefore(6))
+
+    it.each(['perfect', 'title', 'out'] as const)('asks for none when the campaign ends and the player does not go for a share button (%s)', async (result) => {
+      const { view } = renderSeason(result)
+      await settle()
+      // The card is ready for a share all the same.
+      expect(shareHarness.buildHeadlineCard).toHaveBeenCalledTimes(1)
+
+      // What is around the share buttons is not a share: the replay buttons, a swipe over a button.
+      const rematch = action(view.container, 'Revanche (mesmo time)')
+      moveMouseTo(rematch)
+      fireEvent.focus(rematch)
+      fireEvent.click(rematch)
+      for (const name of ['💾 Salvar manchete', 'WhatsApp', 'Instagram']) {
+        fireEvent.pointerEnter(action(view.container, name), { pointerType: 'touch' })
+        fireEvent.pointerDown(action(view.container, name), { pointerType: 'touch' })
+        fireEvent.pointerMove(action(view.container, name), { pointerType: 'touch', movementX: 0, movementY: -9 })
+        fireEvent.pointerCancel(action(view.container, name), { pointerType: 'touch' })
+      }
+      await settle()
+      expect(asked()).toBe(0)
+    })
+
+    // "Pular mesmo assim" ends the campaign and the paper opens under the cursor. The browser sends
+    // pointerenter for a mouse that did not move, and Safari a pointermove of 0 by 0.
+    it.each(['⚔️ Desafiar um amigo', '💾 Salvar manchete', 'WhatsApp'])('asks for none while the cursor rests on %s, and for one when the mouse moves', async (name) => {
+      const { view } = renderSeason('title')
+      const button = action(view.container, name)
+      fireEvent.pointerOver(button, { pointerType: 'mouse' })
+      fireEvent.pointerEnter(button, { pointerType: 'mouse' })
+      fireEvent.pointerMove(button, { pointerType: 'mouse', movementX: 0, movementY: 0 })
+      await settle()
+      expect(asked()).toBe(0)
+
+      for (const movementX of [1, 4, -2]) fireEvent.pointerMove(button, { pointerType: 'mouse', movementX, movementY: 0 })
+      await settle()
+      moveMouseTo(button)
+      expect(asked()).toBe(1)
+      await settle()
+    })
+
+    it.each([
+      ['the primary button', '⚔️ Desafiar um amigo'],
+      ['the save button', '💾 Salvar manchete'],
+      ['WhatsApp', 'WhatsApp'],
+      ['X', 'X'],
+      ['Instagram', 'Instagram'],
+      ['Facebook', 'Facebook'],
+    ])('asks for it when the mouse, the focus or a tap reaches %s', async (_what, name) => {
+      vi.spyOn(window, 'open').mockReturnValue(null)
+      Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: () => 'blob:card' })
+      Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: () => {} })
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+      for (const reach of [
+        moveMouseTo,
+        (button: HTMLElement) => fireEvent.focus(button),
+        (button: HTMLElement) => fireEvent.click(button),
+      ]) {
+        shareHarness.createShortLink.mockClear()
+        askedBefore(6)
+        const { view } = renderSeason('title')
+        await settle()
+        expect(asked()).toBe(0)
+        reach(action(view.container, name))
+        expect(asked()).toBe(1)
+        await settle()
+        view.unmount()
+      }
+    })
+
+    // "Salvar manchete" is off while a tap waits for the profile of the account. That tap asked for the
+    // link of its challenge; another team name makes another challenge, which nobody went to share yet.
+    it.each([
+      ['the mouse', moveMouseTo],
+      ['the focus', (button: HTMLElement) => { fireEvent.focus(button) }],
+      ['a touch', (button: HTMLElement) => {
+        fireEvent.pointerEnter(button, { pointerType: 'touch' })
+        fireEvent.pointerDown(button, { pointerType: 'touch' })
+        fireEvent.pointerUp(button, { pointerType: 'touch' })
+        fireEvent.click(button)
+      }],
+    ])('asks for none when %s reaches the save button while it is off, and asks once it is on again', async (_what, reach) => {
+      Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: () => 'blob:card' })
+      Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: () => {} })
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+      const account = (paidResolved: boolean) => ({
+        ready: true, paidResolved, userId: 'user-1', email: 'player@test.local', isRegistered: true, displayName: 'Player',
+        paid: false, patron: false, cloudEnabled: false,
+      } as AuthValue)
+      const { season, rng } = finishedSeason('title')
+      const { view, show } = screen(season, rng, {}, account(false))
+      const save = action(view.container, '💾 Salvar manchete') as HTMLButtonElement
+      await act(async () => { fireEvent.click(save) })
+      expect(save.disabled).toBe(true)
+      show(season, { teamName: 'OTHER XI' }, account(false))
+      expect(save.disabled).toBe(true)
+      shareHarness.createShortLink.mockClear()
+
+      reach(save)
+      await settle()
+      expect(asked()).toBe(0)
+
+      show(season, { teamName: 'OTHER XI' }, account(true))
+      await settle()
+      expect(save.disabled).toBe(false)
+      expect(asked()).toBe(0)
+      reach(save)
+      expect(asked()).toBe(1)
+      await settle()
+    })
+
+    it('opens the share sheet inside the tap with the long link while the short one is on its way, then with the short one', async () => {
+      const share = phone()
+      const answer = heldLink()
+      const { button } = renderSeason('title')
+      await settle()
+
+      fireEvent.click(button)
+      // Nothing awaited: the sheet is open before the click returns, and the link is still pending.
+      expect(share).toHaveBeenCalledTimes(1)
+      expect(asked()).toBe(1)
+      const first = share.mock.calls[0][0]
+      expect(first.text).toMatch(LONG_LINK_LINE)
+      expect(first.files).toHaveLength(1)
+      expect(shareHarness.buildHeadlineCard.mock.lastCall![0].linkId).toBeUndefined()
+
+      // The link arrives: the card is drawn again with it, and the next share carries both.
+      shareHarness.buildHeadlineCard.mockResolvedValue(new Blob(['card with the link'], { type: 'image/png' }))
+      await answer()
+      expect(shareHarness.buildHeadlineCard).toHaveBeenLastCalledWith(expect.objectContaining({ linkId: 'x7k2m9p' }), STANDARD_PRINT)
+      fireEvent.click(button)
+      expect(share).toHaveBeenCalledTimes(2)
+      const second = share.mock.calls[1][0]
+      expect(second.text).toMatch(LINK_LINE)
+      expect(await second.files?.[0].text()).toBe('card with the link')
+      // One campaign, one link.
+      expect(asked()).toBe(1)
+      await settle()
+    })
+
+    it('keeps sharing the long link when the request fails', async () => {
+      const share = phone()
+      const answer = heldLink()
+      const { button } = renderSeason('out')
+      await settle()
+      fireEvent.click(button)
+      await answer(null)
+      fireEvent.click(button)
+      expect(share.mock.calls.map(([data]) => data.text)).toEqual([expect.stringMatching(LONG_LINK_LINE), expect.stringMatching(LONG_LINK_LINE)])
+      await settle()
+    })
+
+    it('keeps the link of the campaign when the paper is closed and opened again', async () => {
+      const { view, button } = renderSeason('title')
+      moveMouseTo(button)
+      await settle()
+      fireEvent.click(view.container.querySelector('.close-paper')!)
+      expect(view.container.querySelector('.final-actions')).toBeNull()
+      fireEvent.click(view.container.querySelector('.season-actions .btn')!)
+      aimAtShare()
+      await settle()
+      expect(asked()).toBe(1)
+      fireEvent.click(view.container.querySelector('.final-actions .share-primary')!)
+      expect(writeText.mock.calls[0][0]).toMatch(LINK_LINE)
+      await settle()
+    })
   })
 })
 

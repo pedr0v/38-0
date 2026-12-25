@@ -4295,3 +4295,211 @@ describe('from the checkout to the payment: a Patron who adds a member plan keep
     })
   })
 })
+
+// ─── 7. A member plan in between never keeps the Patrono rail charging under a new Patrono plan ───
+
+describe('from the checkout to the payment: a Patron who added a member plan and then changes the Patrono rail', () => {
+  const { RAIL_STEP_GAVE_UP } = membershipRails
+  const patronUntil = () => new Date(Date.now() + 12 * DAY_MS).toISOString()
+  const grantPatch = (db: MemoryDb, key: string) => {
+    const grant = db.rpc.mock.calls.find(([name, args]) => name === 'grant_billing_entitlement' && (args as Row).p_grant_key === key)
+    return (grant?.[1] as Row).p_profile_patch as Row
+  }
+
+  /** A Patron on the card who added the membership by Pix Automático (`mandate_1`), and opened the Patrono one (`mandate_2`). */
+  async function patronCardThenBothMandates(options: { asaasDown?: boolean } = {}) {
+    const until = patronUntil()
+    const db = memoryDb({
+      profile: { paid: true, paid_until: until, patron_until: until, asaas_subscription_id: 'sub_patron', asaas_canceled: false },
+      attempts: [paidRow('sub_patron', 'pay_patron_1', 'patron-card')],
+    })
+    const provider = providers(db)
+    provider.subscription('sub_patron', { pay_patron_1: 'RECEIVED', pay_patron_2: 'PENDING' }, { value: 30 })
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    const pay = (mandate: 'mandate_1' | 'mandate_2', number = 1) => {
+      const [attempt, cents] = mandate === 'mandate_1' ? [pixCorrelation, 1000] as const : [secondCorrelation, 3000] as const
+      return processWooviPayment(db as never, installmentPaid(attempt, mandate, cents, number), { railDeps: provider.deps })
+    }
+    if (options.asaasDown) provider.deps.fetchImpl = failingAsaas(provider.fetchImpl)
+    expect((await openPixCheckout(db, 'pix-recurring')).status).toBe(200)
+    await expect(pay('mandate_1')).resolves.toMatchObject({ state: 'paid', tier: 'member' })
+    expect(card(db)).toMatchObject({
+      ...(options.asaasDown ? { provider_status: RAIL_STEP_FAILED } : { provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron' }),
+      context: { replacedBy: 'mandate_1', plan: 'pix-recurring' },
+    })
+    expect((await openPixCheckout(db, 'patron-pix-recurring', { attemptId: secondAttempt })).status).toBe(200)
+    expect(db.attempt('woovi', `attempt:${secondCorrelation}`)?.context).toEqual({ replaces: { asaas: 'sub_patron', woovi: 'mandate_1' } })
+    return { db, provider, pay, until }
+  }
+  const secondAttempt = '00000000-0000-4000-8000-0000000000a2'
+  const secondCorrelation = `${userId}:${secondAttempt}`
+  const failingAsaas = (fetchImpl: typeof fetch) => (async (input: RequestInfo | URL, init?: RequestInit) => {
+    if (String(input instanceof Request ? input.url : input).includes('api.asaas.com')) throw new TypeError('network')
+    return fetchImpl(input, init)
+  }) as typeof fetch
+  const later = { now: Date.now() + DAY_MS }
+  const card = (db: MemoryDb) => db.attempt('asaas', cardReplacementKey('sub_patron'))
+  const mandateStep = (db: MemoryDb) => db.attempt('woovi', mandateReplacementKey('mandate_patron'))
+
+  it('Patrono card, member Pix Automático, Patrono Pix Automático: only the Patrono mandate keeps charging', async () => {
+    quiet()
+    const { db, provider, pay, until } = await patronCardThenBothMandates()
+
+    await expect(pay('mandate_2')).resolves.toMatchObject({ state: 'paid', tier: 'patron' })
+
+    expect(provider.asaas.subscriptions.get('sub_patron')?.deleted).toBe(true)
+    expect(provider.asaas.payments.get('pay_patron_2')?.deleted).toBe(true)
+    expect(provider.mandates.get('mandate_1')).toBe('CANCELED')
+    expect(provider.mandates.get('mandate_2')).toBe('ACTIVE')
+    // The grant knew the card ends: the Patrono month goes after the days already paid on it.
+    expect(grantPatch(db, 'installment:inst_mandate_2_1')).toMatchObject({ _asaas_replaces: 'sub_patron', _woovi_replaces: 'mandate_1' })
+    expect(db.profile()).toMatchObject({
+      paid: true, patron_until: new Date(monthAfter(Date.parse(until))).toISOString(),
+      woovi_subscription_id: 'mandate_2', woovi_canceled: false, asaas_subscription_id: 'sub_patron', asaas_canceled: true,
+    })
+    expect(card(db)).toMatchObject({
+      status: 'canceled', provider_status: 'DELETED', error: null,
+      context: { removed: 'sub_patron', replacedBy: 'mandate_2', plan: 'patron-pix-recurring' },
+    })
+    // The replays of both first installments, and the next one, ask the providers nothing.
+    const calls = provider.calls.length
+    for (const mandate of ['mandate_1', 'mandate_2', 'mandate_1'] as const) await expect(pay(mandate)).resolves.toMatchObject({ state: 'duplicate' })
+    await expect(pay('mandate_2', 2)).resolves.toMatchObject({ state: 'paid' })
+    expect(provider.calls.length).toBe(calls)
+  })
+
+  /** A Patron on Pix Automático (`mandate_patron`) who added the membership by card (`sub_member`), and opened the Patrono card checkout. */
+  async function patronMandateThenBothCards() {
+    const until = patronUntil()
+    const db = memoryDb({
+      profile: { paid: true, paid_until: until, patron_until: until, woovi_subscription_id: 'mandate_patron', woovi_canceled: false },
+      attempts: [installmentRow('mandate_patron', 'patron-pix-recurring')],
+    })
+    const provider = providers(db)
+    provider.mandates.set('mandate_patron', 'ACTIVE')
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    expect((await openCheckout(db, 'card')).status).toBe(200)
+    const memberPayment = provider.payCheckout('chk_1', 'sub_member', 'pay_member_1')
+    expect((await webhook(db, 'PAYMENT_CONFIRMED', memberPayment)).status).toBe(200)
+    expect(mandateStep(db)).toMatchObject({ provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron', context: { plan: 'card' } })
+    expect((await openCheckout(db, 'patron-card')).status).toBe(200)
+    expect(db.attempt('asaas', 'checkout:chk_2')?.context).toEqual({ replaces: { asaas: 'sub_member', woovi: 'mandate_patron' } })
+    const patronPayment = provider.payCheckout('chk_2', 'sub_patron', 'pay_patron_1', 30)
+    return { db, provider, memberPayment, patronPayment }
+  }
+
+  it('Patrono Pix Automático, member card, Patrono card: only the Patrono card keeps charging', async () => {
+    quiet()
+    const { db, provider, memberPayment, patronPayment } = await patronMandateThenBothCards()
+
+    expect((await webhook(db, 'PAYMENT_CONFIRMED', patronPayment)).status).toBe(200)
+
+    expect(provider.mandates.get('mandate_patron')).toBe('CANCELED')
+    expect(provider.asaas.subscriptions.get('sub_member')?.deleted).toBe(true)
+    expect(provider.asaas.subscriptions.get('sub_patron')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile()).toMatchObject({
+      paid: true, asaas_subscription_id: 'sub_patron', asaas_canceled: false, woovi_subscription_id: 'mandate_patron', woovi_canceled: true,
+    })
+    expect(mandateStep(db)).toMatchObject({
+      status: 'ignored', provider_status: RAIL_STEP_DONE, error: null,
+      context: { removed: 'mandate_patron', replacedBy: 'sub_patron', plan: 'patron-card' },
+    })
+    // A later event of either first payment asks the providers nothing.
+    const calls = provider.calls.length
+    for (const payment of [memberPayment, patronPayment]) {
+      expect((await webhook(db, 'PAYMENT_RECEIVED', { ...payment, status: 'RECEIVED' })).status).toBe(200)
+    }
+    // The webhook only looks up which payment of the subscription is its first.
+    expect(provider.calls.slice(calls).filter((call) => call !== 'GET /v3/payments')).toEqual([])
+  })
+
+  it('Asaas refuses the removal: a replay of the member installment does not drop it, and the worker finishes it', async () => {
+    quiet()
+    const { db, provider, pay } = await patronCardThenBothMandates()
+    provider.asaas.refuse.remove = true
+    await expect(pay('mandate_2')).resolves.toMatchObject({ state: 'paid', tier: 'patron' })
+    const pending = { status: 'error', provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_2', plan: 'patron-pix-recurring', retries: 0 } }
+    expect(card(db)).toMatchObject(pending)
+    await expect(pay('mandate_1')).resolves.toMatchObject({ state: 'duplicate' })
+    expect(card(db)).toMatchObject(pending)
+    // Nor once the scheduled retry gave up on it.
+    Object.assign(card(db)!, { provider_status: RAIL_STEP_GAVE_UP })
+    await expect(pay('mandate_1')).resolves.toMatchObject({ state: 'duplicate' })
+    expect(card(db)).toMatchObject({ ...pending, provider_status: RAIL_STEP_GAVE_UP })
+
+    Object.assign(card(db)!, { provider_status: RAIL_STEP_FAILED })
+    provider.asaas.refuse.remove = false
+    await expect(retryCardReplacements(db as never, provider.deps, later)).resolves.toEqual({ ran: 1, removed: 1, left: 0 })
+    expect(provider.asaas.subscriptions.get('sub_patron')?.deleted).toBe(true)
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: false, asaas_canceled: true })
+  })
+
+  it.each([RAIL_STEP_FAILED, RAIL_STEP_GAVE_UP])('Asaas down for both payments: the pending row of the member mandate (%s) becomes the Patrono one', async (state) => {
+    quiet()
+    const { db, provider, pay } = await patronCardThenBothMandates({ asaasDown: true })
+    Object.assign(card(db)!, { provider_status: state, context: { ...card(db)!.context as Row, retries: 3 } })
+    await expect(pay('mandate_2')).resolves.toMatchObject({ state: 'paid', tier: 'patron' })
+    // By the plan of the member mandate the retry would keep the Patrono card charging.
+    expect(card(db)).toMatchObject({
+      status: 'error', provider_status: RAIL_STEP_FAILED,
+      context: { removed: 'sub_patron', replacedBy: 'mandate_2', plan: 'patron-pix-recurring', retries: 0 },
+    })
+    provider.deps.fetchImpl = provider.fetchImpl
+    await expect(retryCardReplacements(db as never, provider.deps, later)).resolves.toEqual({ ran: 1, removed: 1, left: 0 })
+    expect(provider.asaas.subscriptions.get('sub_patron')?.deleted).toBe(true)
+  })
+
+  it('a decision of the Patrono mandate stands: no replay of either mandate asks Asaas again', async () => {
+    quiet()
+    const { db, provider, pay } = await patronCardThenBothMandates()
+    // Nothing tells what the subscription bills any more, so the Patrono mandate leaves it too.
+    provider.asaas.subscriptions.get('sub_patron')!.value = 13
+    Object.assign(db.attempt('asaas', 'payment:pay_patron_1')!, { plan: null, tier: null })
+    await expect(pay('mandate_2')).resolves.toMatchObject({ state: 'paid', tier: 'patron' })
+    const decided = { provider_status: RAIL_STEP_CLOSED, error: 'rail-tier-unknown', context: { replacedBy: 'mandate_2', plan: 'patron-pix-recurring' } }
+    expect(card(db)).toMatchObject(decided)
+    const calls = provider.calls.length
+    for (const mandate of ['mandate_1', 'mandate_2', 'mandate_1'] as const) await expect(pay(mandate)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(provider.calls.length).toBe(calls)
+    expect(card(db)).toMatchObject(decided)
+  })
+
+  it('Woovi refuses the cancel: a later event of the member payment does not drop it, and the worker finishes it', async () => {
+    quiet()
+    const { db, provider, memberPayment, patronPayment } = await patronMandateThenBothCards()
+    provider.quirks.mandateCancelRefused = true
+    expect((await webhook(db, 'PAYMENT_CONFIRMED', patronPayment)).status).toBe(200)
+    const pending = { status: 'error', provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'sub_patron', plan: 'patron-card', retries: 0 } }
+    expect(mandateStep(db)).toMatchObject(pending)
+    expect((await webhook(db, 'PAYMENT_RECEIVED', { ...memberPayment, status: 'RECEIVED' })).status).toBe(200)
+    expect(mandateStep(db)).toMatchObject(pending)
+    provider.quirks.mandateCancelRefused = false
+    await expect(retryMandateReplacements(db as never, provider.deps, later)).resolves.toEqual({ ran: 1, removed: 1, left: 0 })
+    expect(provider.mandates.get('mandate_patron')).toBe('CANCELED')
+  })
+
+  it('Woovi refuses the cancel over a pending row of the member card: the row becomes the Patrono one', async () => {
+    quiet()
+    const { db, provider, patronPayment } = await patronMandateThenBothCards()
+    // The member payment could not read what the mandate bills, so its step was left pending.
+    Object.assign(mandateStep(db)!, { status: 'error', provider_status: RAIL_STEP_FAILED, error: 'rail-tier-read-failed:XX000' })
+    provider.quirks.mandateCancelRefused = true
+    expect((await webhook(db, 'PAYMENT_CONFIRMED', patronPayment)).status).toBe(200)
+    expect(mandateStep(db)).toMatchObject({
+      status: 'error', provider_status: RAIL_STEP_FAILED, context: { removed: 'mandate_patron', replacedBy: 'sub_patron', plan: 'patron-card', retries: 0 },
+    })
+  })
+
+  it('a new card subscription over the Patrono one: a replay of the member mandate does not drop its pending removal', async () => {
+    quiet()
+    const { db, provider, pay } = await patronCardThenBothMandates()
+    // Any new card subscription takes the place of the earlier one, whatever the tiers.
+    const replace = () => replaceCardSubscription(db as never, { userId, plan: planOf('card'), previous: 'sub_patron', current: 'sub_member' }, provider.deps)
+    provider.asaas.refuse.remove = true
+    await expect(replace()).resolves.toBe('failed')
+    await expect(pay('mandate_1')).resolves.toMatchObject({ state: 'duplicate' })
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'sub_member', plan: 'card' } })
+    provider.asaas.refuse.remove = false
+    await expect(replace()).resolves.toBe('done')
+  })
+})

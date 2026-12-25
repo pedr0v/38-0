@@ -1522,7 +1522,9 @@ describe('account drawer · every plan reaches its checkout', () => {
   })
 
   it('shows the PIX QR code, polls the payment and refreshes the account inside the drawer', async () => {
-    mocks.wooviStatus.mockResolvedValue({ ok: true, status: 'paid', paid: true })
+    // The paid screen takes the place of the QR code, so the payment waits until the code was seen.
+    let pay: (value: { ok: true; status: 'paid'; paid: true }) => void = () => {}
+    mocks.wooviStatus.mockReturnValue(new Promise((resolve) => { pay = resolve }))
     const refreshProfile = vi.fn(async () => true)
     renderDrawer(authValue({ refreshProfile }), { initialCheckoutIntent: { method: 'pix', cycle: 'monthly' } })
 
@@ -1530,6 +1532,8 @@ describe('account drawer · every plan reaches its checkout', () => {
     expect(await screen.findByRole('img', { name: 'QR Code do pagamento PIX' })).toBeTruthy()
     expect(mocks.wooviCreate).toHaveBeenCalledWith(expect.objectContaining({ plan: 'pix', attemptId: 'attempt-pix' }))
     await waitFor(() => expect(mocks.wooviStatus).toHaveBeenCalledWith('attempt-pix', expect.objectContaining({ userId: expect.any(String) })))
+    expect(refreshProfile).not.toHaveBeenCalled()
+    await act(async () => pay({ ok: true, status: 'paid', paid: true }))
     await waitFor(() => expect(refreshProfile).toHaveBeenCalledOnce())
     expect(mocks.trackMembershipPurchasedOnce).toHaveBeenCalledOnce()
   })

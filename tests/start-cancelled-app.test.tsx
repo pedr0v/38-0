@@ -1132,6 +1132,8 @@ const openGames = [
       window.history.replaceState(window.history.state, '', homeAddress)
       await press('continue the season of Ordinary FC')
       await screen.findByRole('button', { name: 'rematches of Ordinary FC' })
+      // The season is on screen before its first autosave, which takes the place of the save made here.
+      await waitFor(async () => expect((await progressOf(USER)).game?.savedAt).not.toBe('now'))
       return app
     },
     resumed: async () => {

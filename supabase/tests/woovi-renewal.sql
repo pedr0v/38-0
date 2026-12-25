@@ -1,6 +1,7 @@
 \set ON_ERROR_STOP on
 -- Pix Automático renewals (0182). A Woovi installment other than the first adds one calendar month
--- to the running period (the three-day grace kept after it), once per installment; a lapsed period
+-- to the running period (the three-day grace kept after it), once per installment, and so does the
+-- first one while no other rail renews the account (0278); a lapsed period
 -- restarts from the payment and never ends before a month from now. Every other grant keeps its
 -- 0115 behaviour. The guard (repair_woovi_renewal_gaps) raises an account whose newest paid
 -- installment did not extend the access, once, and touches nothing else. Runs as postgres inside
@@ -176,11 +177,11 @@ begin
     'a renewal without a floor opens a month from now'
   );
 
-  -- The first installment keeps its 0115 period: the larger clock, no month on top.
+  -- The first installment goes after the member days still to run, flag or not (0278).
   perform pg_temp.installment(v_first, 'sql_first_1', false, pg_temp.floor_now());
   perform pg_temp.assert_true(
-    (select paid_until = pg_temp.ahead(5, 20) from public.profiles where id = v_first),
-    'the first installment keeps the larger clock'
+    (select paid_until = pg_temp.ahead(6, 20) from public.profiles where id = v_first),
+    'the first installment adds one calendar month to the running period'
   );
 
   -- A lifetime clock never moves, and an open member clock stays open.
@@ -504,20 +505,18 @@ begin
     renews_at = excluded.renews_at, woovi_charge_id = excluded.woovi_charge_id,
     woovi_subscription_id = null, woovi_canceled = false, patron_until = null;
 
-  -- What happened before: the first installment, charged on approval, asked for one month and the
-  -- grace from the payment, and the 33 days the one-off Pix had paid vanished inside it: the clock
-  -- keeps the larger of the two, so it moves by a day at most (not at all after a short month).
+  -- A checkout with no stored start, opened before the one-off Pix was paid: the payment sends no
+  -- flag, and the grant puts the month after the paid period by itself (0278).
   perform pg_temp.assert_true(
     pg_temp.installment(v_restart, 'sql_restart_1', false, pg_temp.floor_now()),
     'a first installment without the renewal flag is granted'
   );
   perform pg_temp.assert_true(
-    (select paid_until = greatest(v_paid_until, pg_temp.floor_now()) and paid_until - v_paid_until < interval '3 days'
-      from public.profiles where id = v_restart),
-    'without the flag the first installment buys its month from the payment: the paid days are charged twice'
+    (select paid_until = pg_temp.month_after(v_paid_until) from public.profiles where id = v_restart),
+    'without the flag the month still goes after the paid period'
   );
 
-  -- Now: the same payment with the flag the stored start sends. One calendar month after the
+  -- The same payment with the flag the stored start sends. One calendar month after the
   -- period the one-off Pix paid for (its 30 days; the grace moves after the new month), once.
   perform pg_temp.assert_true(
     pg_temp.installment(v_append, 'sql_append_1', true, pg_temp.floor_now()),

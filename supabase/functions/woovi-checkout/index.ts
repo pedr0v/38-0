@@ -44,6 +44,7 @@ import {
   wooviPlan,
   wooviPublicStart,
   wooviRecurringStartFor,
+  WOOVI_START_COLUMNS,
   wooviRecurringStartOf,
   wooviSubscriptionBody,
   wooviText,
@@ -147,7 +148,7 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
     let recurringProfile: WooviRecord | null = null
     if (plan.recurring) {
       const { data: profile, error: profileError } = await admin.from('profiles')
-        .select('woovi_subscription_id,woovi_canceled,paid_until,patron_until,asaas_subscription_id,asaas_canceled,abacatepay_subscription_id,abacatepay_canceled,native_store_platform')
+        .select(`woovi_subscription_id,woovi_canceled,${WOOVI_START_COLUMNS}`)
         .eq('id', user.id)
         .maybeSingle()
       if (profileError?.code === '42703') return json({ error: 'woovi-migration-missing' }, 500)

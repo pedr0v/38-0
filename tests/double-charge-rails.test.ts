@@ -64,7 +64,7 @@ const { applyAsaasPayment } = asaasPayments
 const { BR_CHECKOUT_PLANS, BR_RAIL_REPLACING_PLAN_KEYS, brPlanKeepsRail, brPlanReplacesRails, brPlanSwitchesRail, brRailSwitchEnds } = brPlans
 const { CARD_CHECKOUT_PENDING, CARD_DUPLICATE, CARD_SUPERSEDED } = cardCheckouts
 const {
-  cardReplacementKey, mandateReplacementKey, replaceCardSubscription, replaceMembershipRails, replacePixMandate,
+  cardEndsWithMandate, cardReplacementKey, mandateReplacementKey, replaceCardSubscription, replaceMembershipRails, replacePixMandate,
   CARD_REPLACED_EVENT, MANDATE_REPLACED_EVENT, RAIL_STEP_CLOSED, RAIL_STEP_DONE, RAIL_STEP_FAILED,
 } = membershipRails
 const { retryCardReplacements, retryMandateReplacements } = railReplacementRetry
@@ -91,6 +91,16 @@ const userId = '00000000-0000-4000-8000-000000019601'
 const otherUser = '00000000-0000-4000-8000-000000019602'
 const email = 'double@example.invalid'
 const DAY_MS = 86_400_000
+
+/** One calendar month after a clock, its 3 days of grace counted once, as the grant does it. */
+const monthAfter = (clock: number) => {
+  const paid = new Date(clock - 3 * DAY_MS)
+  const day = paid.getUTCDate()
+  paid.setUTCDate(1)
+  paid.setUTCMonth(paid.getUTCMonth() + 1)
+  paid.setUTCDate(Math.min(day, new Date(Date.UTC(paid.getUTCFullYear(), paid.getUTCMonth() + 1, 0)).getUTCDate()))
+  return paid.getTime() + 3 * DAY_MS
+}
 
 const CONFLICT_KEYS: Record<string, string[]> = {
   billing_attempts: ['provider', 'attempt_key'],
@@ -212,12 +222,16 @@ function memoryDb(seed: { profile?: Row; attempts?: Row[] } = {}) {
         account.paid_until = brPlans.LIFETIME_UNTIL
         if (args.p_tier === 'patron') account.patron_until = brPlans.LIFETIME_UNTIL
       } else {
-        // A Pix Automático installment names its period: the clock is the later of the two. Any
-        // other payment adds its days after the ones already paid.
+        // A Pix Automático installment names its period: the clock is the later of the two, and one
+        // month after the days paid on the card this installment ends (0278). Any other payment adds
+        // its days after the ones already paid.
         const period = Date.parse(String(patchOf._membership_paid_until ?? ''))
-        const grown = (clock: unknown) => Number.isFinite(period)
-          ? new Date(Math.max(period, Date.parse(String(clock ?? '')) || 0)).toISOString()
-          : extend(clock, Number(args.p_access_seconds))
+        const endsCard = !!patchOf._asaas_replaces && patchOf._asaas_replaces === account.asaas_subscription_id
+        const grown = (clock: unknown) => {
+          if (!Number.isFinite(period)) return extend(clock, Number(args.p_access_seconds))
+          const end = Date.parse(String(clock ?? '')) || 0
+          return new Date(Math.max(period, endsCard && end > Date.now() ? monthAfter(end) : end)).toISOString()
+        }
         account.paid = true
         account.paid_until = grown(account.paid_until)
         if (args.p_tier === 'patron') account.patron_until = grown(account.patron_until)
@@ -2857,13 +2871,13 @@ describe('the first installment of a Pix Automático mandate removes the card su
     expect(replaced(db)).not.toHaveProperty('amount')
   })
 
-  it('takes no paid day away: a member with most of a paid year left keeps it', async () => {
+  it('takes no paid day away: a member with most of a paid year left gets the month after it', async () => {
     quiet()
     const until = new Date(Date.now() + 200 * DAY_MS).toISOString()
     const { db, provider, pay } = switchToPix({ price: 90, recorded: 'card-annual', profile: { paid: true, paid_until: until } })
     await expect(pay()).resolves.toMatchObject({ state: 'paid' })
     expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
-    expect(db.profile()).toMatchObject({ paid: true, paid_until: until })
+    expect(db.profile()).toMatchObject({ paid: true, paid_until: new Date(monthAfter(Date.parse(until))).toISOString() })
   })
 
   it.each([
@@ -2896,12 +2910,12 @@ describe('the first installment of a Pix Automático mandate removes the card su
     expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
     expect(provider.asaas.payments.get('pay_card_3')?.deleted).toBe(true)
     expect(provider.asaas.payments.get('pay_card_1')).toMatchObject({ status: 'RECEIVED', deleted: false })
-    // After the grant: the Patrono month is there, and no member day already paid is taken away.
+    // After the grant: the Patrono month is there, and the member month goes after the days already paid.
     expect(db.timeline.indexOf('grant installment:inst_mandate_new_1')).toBeGreaterThanOrEqual(0)
     expect(db.timeline.indexOf('grant installment:inst_mandate_new_1')).toBeLessThan(db.timeline.indexOf('DELETE /v3/subscriptions/sub_card'))
     expect(Date.parse(String(db.profile().patron_until))).toBeGreaterThan(Date.now() + 27 * DAY_MS)
     expect(db.profile()).toMatchObject({
-      paid: true, paid_until: memberUntil, woovi_subscription_id: 'mandate_new', woovi_canceled: false,
+      paid: true, paid_until: new Date(monthAfter(Date.parse(memberUntil))).toISOString(), woovi_subscription_id: 'mandate_new', woovi_canceled: false,
       asaas_subscription_id: 'sub_card', asaas_canceled: true,
     })
     expect(replaced(db)).toMatchObject({
@@ -3001,17 +3015,80 @@ describe('the first installment of a Pix Automático mandate removes the card su
 
   it('leaves alone a card subscription that no longer charges, says so once and asks nothing again', async () => {
     quiet()
+    const asked = ['GET /v3/subscriptions/sub_card', 'GET /v3/subscriptions/sub_card']
     for (const [fields, reason] of [[{ status: 'INACTIVE' }, 'asaas-subscription-inactive'], [{ status: 'EXPIRED' }, 'asaas-subscription-expired']] as const) {
       const { db, provider, pay } = switchToPix({ fields })
       await expect(pay()).resolves.toMatchObject({ state: 'paid' })
-      expect(provider.calls, reason).toEqual(['GET /v3/subscriptions/sub_card'])
+      // Read before the grant, for the days paid on it, and after it.
+      expect(provider.calls, reason).toEqual(asked)
       expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ ...fields, deleted: false })
       expect(replaced(db), reason).toMatchObject({ status: 'ignored', provider_status: RAIL_STEP_CLOSED, error: reason })
       // The profile names that subscription and not the mandate: it reads as not renewing.
       expect(db.profile().asaas_canceled, reason).toBe(true)
       await expect(pay()).resolves.toMatchObject({ state: 'duplicate' })
-      expect(provider.calls, reason).toEqual(['GET /v3/subscriptions/sub_card'])
+      expect(provider.calls, reason).toEqual(asked)
     }
+  })
+
+  /** The card subscription the grant was told this installment ends: its month then goes after the days paid on it. */
+  const endedCardOf = async ({ db, pay }: ReturnType<typeof switchToPix>, number = 1) => {
+    const rpc = vi.spyOn(db, 'rpc')
+    await expect(pay(number)).resolves.toMatchObject({ state: 'paid' })
+    const grant = rpc.mock.calls.find(([name]) => name === 'grant_billing_entitlement')
+    rpc.mockRestore()
+    return ((grant?.[1] as Row).p_profile_patch as Row)._asaas_replaces
+  }
+
+  it.each([
+    ['a member card under a member mandate', {}, 'sub_card'],
+    ['a member card under a Patrono mandate', { plan: 'patron-pix-recurring' }, 'sub_card'],
+    ['a Patrono card under a Patrono mandate', { plan: 'patron-pix-recurring', price: 30, recorded: 'patron-card' }, 'sub_card'],
+    ['a card already stopped at Asaas', { fields: { status: 'INACTIVE' } }, 'sub_card'],
+    ['a Patrono card under a member mandate, which keeps charging', { price: 30, recorded: 'patron-card' }, undefined],
+    ['a checkout that named no card', { previous: null }, undefined],
+    ['a card billing never tied to the account', { previous: 'sub_of_nobody' }, undefined],
+  ] as const)('tells the grant which card it ends: %s', async (_label, options, expected) => {
+    quiet()
+    expect(await endedCardOf(switchToPix(options))).toBe(expected)
+  })
+
+  it('tells the grant nothing about the card on a renewal, or when nothing tells its tier', async () => {
+    quiet()
+    expect(await endedCardOf(switchToPix(), 2)).toBeUndefined()
+    const unknown = switchToPix({ price: 13 })
+    Object.assign(unknown.db.attempt('asaas', 'payment:pay_card_1')!, { plan: null, tier: null })
+    expect(await endedCardOf(unknown)).toBeUndefined()
+  })
+
+  it.each([
+    ['card', 'sub_card'],
+    ['patron-card', undefined],
+  ] as const)('grants the installment when Asaas does not answer, by the plan billing recorded (%s)', async (recorded, expected) => {
+    quiet()
+    const account = switchToPix({ recorded })
+    account.provider.deps.fetchImpl = async () => { throw new TypeError('network') }
+    expect(await endedCardOf(account)).toBe(expected)
+    expect(account.db.profile()).toMatchObject({ paid: true, woovi_subscription_id: 'mandate_new' })
+  })
+
+  it('grants the installment when billing cannot be read for the card', async () => {
+    quiet()
+    const { db, provider } = switchToPix()
+    Object.assign(db.failing, { table: 'billing_attempts', op: 'select' })
+    await expect(cardEndsWithMandate(db as never, { userId, plan: planOf('pix-recurring'), previous: 'sub_card' }, provider.deps)).resolves.toBe(false)
+    expect(provider.calls).toEqual([])
+  })
+
+  it('goes by the decision on record without asking Asaas again', async () => {
+    quiet()
+    const { db, provider, pay } = switchToPix()
+    await pay()
+    const asked = provider.calls.length
+    const ends = () => cardEndsWithMandate(db as never, { userId, plan: planOf('pix-recurring'), previous: 'sub_card' }, provider.deps)
+    await expect(ends()).resolves.toBe(true)
+    Object.assign(replaced(db)!, { status: 'ignored', provider_status: RAIL_STEP_CLOSED })
+    await expect(ends()).resolves.toBe(false)
+    expect(provider.calls.length).toBe(asked)
   })
 
   it('removes nothing when the checkout named no subscription (opened before this shipped, or no card subscription)', async () => {
@@ -4168,8 +4245,9 @@ describe('from the checkout to the payment: a Patron who adds a member plan keep
     const paid = () => processWooviPayment(db as never, installmentPaid(pixCorrelation, 'mandate_1', 1000), { railDeps: provider.deps })
     await expect(paid()).resolves.toMatchObject({ state: 'paid', tier: 'member' })
 
-    // Asaas was only asked what the subscription bills. Nothing was removed.
-    expect(provider.calls.filter((call) => call.includes('/v3/'))).toEqual(['GET /v3/subscriptions/sub_patron'])
+    // Asaas was only asked what the subscription bills, before the grant and after it. Nothing was removed.
+    expect(provider.calls.filter((call) => call.includes('/v3/')))
+      .toEqual(['GET /v3/subscriptions/sub_patron', 'GET /v3/subscriptions/sub_patron'])
     expect(provider.asaas.subscriptions.get('sub_patron')).toMatchObject({ status: 'ACTIVE', deleted: false })
     expect(provider.asaas.payments.get('pay_patron_2')).toMatchObject({ status: 'PENDING', deleted: false })
     expect(provider.mandates.get('mandate_1')).toBe('ACTIVE')

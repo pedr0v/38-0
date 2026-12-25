@@ -79,8 +79,8 @@
   color: var(--paper-card);
 }
 
-/* The keyboard ring of every control of the drawer (3px of dark green, 2px off the box) is the one
-   of the payment buttons, in index.css. The rules below change only its color where a control sits
+/* The keyboard ring of every control of the drawer (3px of dark green, 2px off the box) is one
+   rule, in index.css. The rules below change only its color where a control sits
    on another paint. */
 
 /* Tab scrolls a control only until its box meets the bottom of the scroll area, so the 5px of the

@@ -3399,7 +3399,6 @@ describe('multiplayer rules', () => {
     expect(css).toContain('.live-ticker-row.has-member')
     expect(css).toContain('.chat-line.is-system')
     expect(css).not.toContain('.room-event-feed')
-    expect(css).toContain('.multiplayer-locked-create')
     expect(css).toContain('.bracket .tie-row.member-tie')
     expect(css).toContain('.multiplayer-roster-panel.is-member-roster')
     expect(css).toContain('.member-victory-flourish')

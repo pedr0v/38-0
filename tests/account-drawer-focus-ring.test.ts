@@ -8,7 +8,7 @@
 // anti-robot retry, influencer code, Terms and Privacy links and way back, the foot's sign out and
 // delete, the legal document's close button and frame, the annual offer's dismiss, the store's
 // legal links and price retry and the gift's button drew the browser's own. They all share the dark
-// green ring of the payment buttons and the plan links (index.css). Where a control sits on another
+// green ring of the plan links (index.css). Where a control sits on another
 // paint the ring changes only its color: yellow on the green player card, the dark text on the
 // yellow offer card and member line. The member line and the foot's links sit against the panel's
 // clipping bottom edge, so their ring is drawn inside the box. The e-mail and code fields had only a
@@ -41,7 +41,6 @@ const FOCUS = ':focus-visible'
 const TABBED = '.is-tabbed'
 /** The frame of the e-mail field while the field has the focus. */
 const EMAIL_ROW = `.account-drawer .account-email-row:has(input${FOCUS})`
-const PAYMENT = `.account-payment-methods button${FOCUS}`
 /** The controls of the drawer that draw a keyboard ring. */
 const GROUP = [
   '.account-drawer .link-btn.account-plan-link',
@@ -228,8 +227,8 @@ afterEach(() => {
 })
 
 describe('account drawer · one keyboard ring for every control', () => {
-  it('puts every control in the rule of the payment buttons: 3px of dark green, 2px off the box', () => {
-    const shared = ALL.filter((rule) => selectorsOf(rule.selector).includes(PAYMENT))
+  it('puts every control in one rule: 3px of dark green, 2px off the box', () => {
+    const shared = ALL.filter((rule) => selectorsOf(rule.selector).includes(GROUP[0]))
     expect(shared).toHaveLength(1)
     expect(selectorsOf(shared[0].selector)).toEqual(expect.arrayContaining(GROUP))
     expect(shared[0].media).toBeNull()

@@ -462,7 +462,7 @@ describe('patron frame motion in every seat state', () => {
     }
     expect(bases.size).toBe(MULTIPLAYER_PATRON_FRAMES.length)
     // One shared rule paints the fill, and the drift moves the three scene layers.
-    const fill = ruleBody('.multiplayer-profile-screen .multiplayer-profile-avatar.player-actions-profile-frame.is-patron-frame')
+    const fill = ruleBody('.player-actions-profile-frame.is-patron-frame.has-equipped-frame')
     expect(fill).toContain('var(--patron-fill-1) padding-box')
     expect(fill).toContain('calc(100% - var(--patron-drift-x)) var(--patron-drift-y)')
     expect(css).toContain('.player-seat.is-patron-frame.has-equipped-frame,')
@@ -479,8 +479,8 @@ describe('patron frame motion in every seat state', () => {
     expect(wash).not.toContain('--patron-surface')
   })
 
-  it('keeps the patron gradient on the profile avatar above the theme borders', () => {
-    const avatar = ruleBody('.multiplayer-profile-screen .multiplayer-profile-avatar.player-actions-profile-frame.is-patron-frame')
+  it('keeps the patron gradient on the border of a profile frame', () => {
+    const avatar = ruleBody('.player-actions-profile-frame.is-patron-frame.has-equipped-frame')
     expect(avatar).toContain('border-color: transparent')
     expect(avatar).toContain('var(--patron-border-gradient) border-box')
     expect(avatar).toContain('var(--patron-drift-x) var(--patron-drift-y)')

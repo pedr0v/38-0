@@ -8,6 +8,7 @@
 .club-profile-header .club-public-identity h1 { font-size:clamp(32px,4.5vw,54px); line-height:1.05; }
 .club-profile-header .club-public-identity .club-crest { width:72px; height:86px; }
 .club-profile-membership { display:flex; flex-direction:column; align-items:flex-end; gap:8px; align-self:center; max-width:200px; text-align:right; }
+.club-profile-membership .member-badge { font-size:10px; }
 .club-profile-membership > :is(span:not(.member-badge),small) { font:11px/1.4 'Courier Prime',monospace; }
 .club-profile-page .club-profile-bio { grid-column:1/-1; margin:0; max-width:680px; font:17px/1.5 'Archivo Narrow',sans-serif; }
 .club-profile-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:36px; }
@@ -17,25 +18,33 @@
 .club-profile-page .multiplayer-profile-stats article:last-child { border-right:0; }
 .club-profile-page .multiplayer-profile-stats article strong { font:clamp(24px,3vw,36px)/1 'Anton',sans-serif; color:var(--ink); }
 .club-profile-page .multiplayer-profile-rank-card .kicker { display:none; }
-.club-profile-page .multiplayer-profile-stats article span { font-size:9px; line-height:1.4; }
+.club-profile-page .multiplayer-profile-stats article span { font-size:11px; line-height:1.4; }
 .club-profile-page .multiplayer-profile-medals { margin-top:30px; padding:0; background:none; box-shadow:none; border:0; }
 .club-profile-page .multiplayer-profile-section-head { padding-bottom:16px; border-bottom:2px solid var(--ink); align-items:end; }
 .club-profile-page .multiplayer-profile-section-head h2 { font:30px/1.1 'Anton',sans-serif; text-transform:uppercase; margin:5px 0 0; }
 .club-profile-page .multiplayer-profile-section-head > strong { font:30px/1 'Anton',sans-serif; }
-.club-profile-page .multiplayer-profile-section-head .kicker,.club-profile-sidebar .kicker { font:700 10px/1.4 'Courier Prime',monospace; letter-spacing:.06em; text-transform:uppercase; margin:0 0 12px; }
+.club-profile-page .multiplayer-profile-section-head .kicker,.club-profile-sidebar .kicker { font:700 11px/1.4 'Courier Prime',monospace; letter-spacing:.06em; text-transform:uppercase; margin:0 0 12px; }
 .club-profile-sidebar { display:flex; flex-direction:column; gap:24px; }
 .club-profile-sidebar > section { border-top:2px solid var(--ink); padding-top:16px; }
-.club-profile-page .multiplayer-profile-social { display:grid; gap:24px; margin:0; }
+.club-profile-page .multiplayer-profile-social { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; margin:0; }
 .club-profile-page .profile-actions { padding:18px; border:2px solid var(--ink); box-shadow:4px 4px 0 var(--ink); background:var(--paper-card); }
 .club-profile-page .profile-actions h2 { margin:0 0 12px; font:24px/1.1 'Anton',sans-serif; text-transform:uppercase; }
 .club-profile-page .profile-actions p { font:15px/1.5 'Archivo Narrow',sans-serif; }
 .club-profile-page .profile-action-row { gap:12px; }
 .club-profile-page .profile-action-row .btn,.club-profile-page .profile-signin-gate .btn { width:100%; font-size:13px; padding:12px 10px; white-space:normal; }
 .club-profile-page .profile-head-to-head { margin:0; }
+.club-profile-page .profile-head-to-head .ranking-table { min-width:0; }
+.club-profile-page .profile-head-to-head .ranking-table th { padding:6px 3px; font-family:'Archivo Narrow',sans-serif; }
+.club-profile-page .profile-head-to-head .ranking-table td { padding:9px 3px; }
 .club-profile-page .multiplayer-medal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media(max-width:900px) {
   .club-profile-layout { grid-template-columns:minmax(0,1fr) 260px; gap:24px; }
   .club-profile-page .multiplayer-medal-grid { grid-template-columns:1fr; }
+  /* A fifth of this column is narrower than "competiciones": three stats over two. */
+  .club-profile-page .multiplayer-profile-stats { grid-template-columns:repeat(6,minmax(0,1fr)); row-gap:14px; }
+  .club-profile-page .multiplayer-profile-stats article { grid-column:span 2; }
+  .club-profile-page .multiplayer-profile-stats article:nth-child(n+4) { grid-column:span 3; }
+  .club-profile-page .multiplayer-profile-stats article:nth-child(3) { border-right:0; }
 }
 @media(max-width:700px) {
   .multiplayer-profile-screen.club-profile-page { padding:12px 14px 48px; }
@@ -50,7 +59,6 @@
   .club-profile-page .multiplayer-profile-stats { padding:14px 0; }
   .club-profile-page .multiplayer-profile-stats article { min-height:58px; padding:4px; }
   .club-profile-page .multiplayer-profile-stats article strong { font-size:24px; }
-  .club-profile-page .multiplayer-profile-stats article span { font-size:8px; }
   .club-profile-page .multiplayer-profile-section-head h2 { font-size:26px; }
 }
 .club-profile-page .multiplayer-profile-rank-card { grid-column:auto; }

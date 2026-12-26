@@ -167,8 +167,7 @@ button {
   outline-offset: 4px;
 }
 
-/* The old hero giant-score shadow language lives on in the masthead logo (owner, 16/07):
-   gold under the 38, soft ink under the 0. */
+/* The old hero giant-score shadow lives on under the 0 of the logo (owner, 16/07). */
 .logo .zero { color: var(--red); text-shadow: 3px 3px 0 rgba(var(--ink-rgb), 0.18); }
 .masthead .logo { align-self: flex-end; margin-bottom: -2px; }
 
@@ -391,7 +390,7 @@ button {
 .daily-ranking-you {
   margin-left: 6px;
   font-family: 'Courier Prime', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--green-dark);
   text-transform: uppercase;
 }
@@ -806,6 +805,7 @@ body .app:has(.multiplayer-screen) {
   font-family: 'Anton', sans-serif;
   letter-spacing: 0.06em;
 }
+/* The badge has one size on every screen: a rule of a screen sets its place, never its font. */
 .member-badge {
   display: inline-block;
   vertical-align: middle;
@@ -814,7 +814,7 @@ body .app:has(.multiplayer-screen) {
   background: var(--yellow);
   color: var(--ink);
   font-family: 'Courier Prime', monospace;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1;
   padding: 2px 4px;
@@ -937,10 +937,6 @@ body .app:has(.multiplayer-screen) {
   flex: 0 0 auto;
   align-self: center;
   margin-left: 0;
-  border-width: 2px;
-  font-size: clamp(8px, 0.34em, 11px);
-  padding: 0.2em 0.42em;
-  transform: translateY(0.02em);
 }
 .large-display-viewer-tag {
   display: inline-flex;
@@ -950,7 +946,7 @@ body .app:has(.multiplayer-screen) {
   background: var(--paper-card);
   color: var(--ink-soft);
   font-family: 'Courier Prime', monospace;
-  font-size: clamp(9px, 0.4em, 12px);
+  font-size: clamp(10px, 0.4em, 12px);
   font-weight: 700;
   line-height: 1;
   padding: 2px 5px;
@@ -964,7 +960,7 @@ body .app:has(.multiplayer-screen) {
   background: var(--red);
   color: var(--paper-card);
   font-family: 'Courier Prime', monospace;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1;
   padding: 2px 4px;
@@ -981,7 +977,7 @@ body .app:has(.multiplayer-screen) {
   background: var(--green);
   color: var(--paper);
   font-family: 'Courier Prime', monospace;
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1;
   padding: 2px 4px;
@@ -1366,7 +1362,7 @@ body .app:has(.multiplayer-screen) {
   color: var(--paper);
   cursor: pointer;
   padding: 4px 6px;
-  font: 700 9px/1.15 'Courier Prime', monospace;
+  font: 700 11px/1.15 'Courier Prime', monospace;
   text-align: left;
 }
 .chat-filter-toggle[aria-pressed='true'] {
@@ -1825,7 +1821,7 @@ body .app:has(.multiplayer-screen) {
 }
 .friends-dock-friend-meta time {
   color: var(--ink-soft);
-  font: 700 10px/1.2 'Courier Prime', monospace;
+  font: 700 11px/1.2 'Courier Prime', monospace;
   white-space: nowrap;
 }
 .friends-dock-dm {
@@ -2586,6 +2582,9 @@ body .app:has(.multiplayer-screen) {
 }
 .live-ticker-row .team-name-label {
   overflow: visible;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  padding: 3px 0;
 }
 .live-ticker-row .team-name-copy {
   min-width: min(6ch, 100%);
@@ -2593,6 +2592,7 @@ body .app:has(.multiplayer-screen) {
   text-overflow: ellipsis;
 }
 .live-ticker-row span:nth-of-type(2) { text-align: right; }
+.live-ticker-row > span:nth-of-type(2) .team-name-label { justify-content: flex-end; }
 .live-ticker-row strong {
   font-family: 'Anton', sans-serif;
   font-size: 15px;
@@ -3534,9 +3534,17 @@ body .app:has(.multiplayer-screen) {
 }
 
 .ranking-club {
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink-soft);
 }
+/* The room kept for six characters pushed the badge of a shorter name over the closing parenthesis. */
+.multiplayer-scorers-box .ranking-club .team-name-copy { flex-grow: 0; min-width: 0; }
+/* The owner goes on a line of its own: after the scorer, the ellipsis took the whole name and its badge. */
+.multiplayer-scorers-box .ranking-club { display: flex; align-items: baseline; }
+/* A badge that does not fit beside the name goes under it: at 320 px it covered the closing parenthesis. */
+.multiplayer-scorers-box .ranking-club .team-name-label { flex-wrap: wrap; gap: 2px 5px; }
+.multiplayer-scorers-box .ranking-club .is-member .team-name-copy { max-width: calc(100% - 5px - 1em); }
+.multiplayer-scorers-box .ranking-club :is(.member-badge, .admin-badge) { margin-left: 0; }
 
 .slot-alert {
   background: rgba(189, 51, 39, 0.12);
@@ -5325,7 +5333,7 @@ table.standings {
   top: 3px;
   right: 5px;
   font-family: 'Courier Prime', monospace;
-  font-size: 9px;
+  font-size: 11px;
   color: var(--ink-soft);
   opacity: 0.55;
   pointer-events: none;
@@ -6932,9 +6940,6 @@ table.standings {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.friends-person-button .member-badge {
-  font-size: 9px;
-}
 .friends-row-actions,
 .profile-action-row {
   display: flex;
@@ -7169,7 +7174,7 @@ table.standings {
   color: var(--blue) !important;
   margin: 0 7px 3px 0;
   padding: 2px 4px;
-  font: 700 9px/1 'Courier Prime', monospace !important;
+  font: 700 11px/1 'Courier Prime', monospace !important;
   vertical-align: middle;
 }
 .multiplayer-daily-room-note {

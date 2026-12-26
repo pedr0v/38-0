@@ -1444,7 +1444,7 @@
   .mpl-stars .mpl-option-note { display: none; }
 
   .mpl-seats { min-height: 48px; }
-  .mpl-seats span { font-size: 10px; }
+  .mpl-seats span { font-size: 11px; }
 
   /* The call to action stays on screen while the form is in view. It stops at the end of the
      form, so it never sits next to the insert at the end of the page. */

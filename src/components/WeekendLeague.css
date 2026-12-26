@@ -29,7 +29,6 @@
 .weekend-league-footer { padding: 14px 22px; border: 3px solid var(--ink); border-top: 0; background: var(--paper-card); color: var(--ink); }
 .weekend-league-top .team-name-label { flex-wrap: wrap; }
 .weekend-league-top .team-name-copy { font-size: 15px; font-weight: 700; }
-.weekend-league-top .member-badge { font-size: 9px; }
 @media (max-width: 640px) { .weekend-league-footer { padding: 12px 16px; } .weekend-league-top { flex-direction: column; gap: 9px; } }
 .weekend-league .team-name-label { flex-wrap: nowrap; }
 .weekend-league .team-name-copy { flex: 0 1 auto; min-width: 0; }

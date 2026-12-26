@@ -193,7 +193,7 @@
 }
 .commentary-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px; border-bottom: 2px solid var(--ink); color: var(--ink); }
 .commentary-heading h3 { font: 400 24px/1.1 'Anton', sans-serif; text-transform: uppercase; }
-.commentary-heading > span { font: 700 10px/1.3 'Courier Prime', monospace; text-transform: uppercase; }
+.commentary-heading > span { font: 700 11px/1.3 'Courier Prime', monospace; text-transform: uppercase; }
 .broadcast-edition .commentary .event { display: flex; gap: 12px; padding: 13px 14px; border-bottom: 1px solid rgba(var(--ink-rgb), .2); font-size: 14px; line-height: 1.5; }
 .broadcast-edition .event-minute { flex: 0 0 34px; font: 700 12px/1.6 'Courier Prime', monospace; }
 .broadcast-edition .event-copy { min-width: 0; overflow-wrap: anywhere; }
@@ -261,7 +261,6 @@
   .broadcast-edition .commentary { height: min(420px, calc(var(--broadcast-commentary-rows, 6) * 48px + 62px)); }
   .commentary-heading { padding: 12px 10px; }
   .commentary-heading h3 { font-size: 21px; }
-  .commentary-heading > span { font-size: 9px; }
   .broadcast-edition .commentary .event { padding: 12px 10px; gap: 8px; font-size: 13px; }
   .final-paper.campaign-edition { padding: 18px 14px; border-width: 3px; }
   .campaign-edition .mini-header { gap: 12px; align-items: flex-start; }
@@ -308,6 +307,9 @@
 
 .broadcast-edition .broadcast-team-text { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .broadcast-edition .broadcast-team-label.is-member { color: #f0b313; }
+/* On the narrowest phones the side of a team is about 60px: the crest goes above the name, or the crest and
+   the badge run off the card. */
+@media (max-width: 360px) { .broadcast-team-side .club-broadcast-side { flex-direction: column; align-items: inherit; gap: 4px; } }
 .campaign-team { margin-top: 20px; text-align: center; text-transform: uppercase; font: 400 clamp(24px, 4vw, 42px)/1.1 'Anton', sans-serif; overflow-wrap: anywhere; }
 .campaign-edition .campaign-team + .final-headline { margin-top: 8px; }
 .campaign-edition .daily-result { max-width: none; }

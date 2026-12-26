@@ -494,63 +494,113 @@ export async function bindDeferredWooviMandate(
   }
 }
 
-/** An update filtered with `.eq`, awaited for its error. */
+/** A filtered update, awaited for its error. */
 interface WooviFilteredUpdate extends PromiseLike<{ error: { code?: string } | null }> {
   eq(column: string, value: string): WooviFilteredUpdate
+  in(column: string, values: string[]): WooviFilteredUpdate
 }
 
-/** The little of a Supabase client the stale-mandate close needs. */
+/** The little of a Supabase client the close of an unauthorized mandate needs. */
 interface WooviAttemptDb {
   from(table: string): { update(values: Record<string, unknown>): WooviFilteredUpdate }
 }
 
 /**
- * Ends a mandate that was to start after the paid period and that nobody authorized in time (see
- * `wooviDeferredStartStale`): Woovi could no longer charge it on its date, and an authorization
- * now might put the first charge a month later, leaving the member without access in between.
- * Woovi is asked first: a mandate approved meanwhile is kept (`approved`, the caller records it).
- * Otherwise it is canceled there and its attempt closes, so the account can open a new checkout.
- * `failed`: Woovi did not answer; nothing changed and no second mandate may be opened.
+ * Why a mandate nobody authorized is closed; the attempt keeps it in `error`.
+ * - `deferred-start-stale`: it was to start after the paid period and ran out of time (see
+ *   `wooviDeferredStartStale`). Woovi could no longer charge it on its date, and an authorization now
+ *   might put the first charge a month later, leaving the member without access in between.
+ * - `plan-switched`: the account asked for a PIX Automático of another plan.
+ */
+export type WooviMandateCloseReason = 'deferred-start-stale' | 'plan-switched'
+
+const MANDATE_CLOSED_LOG: Record<WooviMandateCloseReason, string> = {
+  'deferred-start-stale': '[woovi-deferred-mandate] closed a mandate nobody authorized before its start',
+  'plan-switched': '[woovi-mandate] closed a mandate nobody authorized: another plan was asked for',
+}
+
+const MANDATE_CANCELED = ['CANCELED', 'CANCELLED']
+const MANDATE_ENDED = [...MANDATE_CANCELED, 'REJECTED']
+
+/** Whether an attempt holds a mandate that was canceled at Woovi: its code can never be authorized. */
+export function wooviMandateClosed(
+  attempt: { status?: unknown; provider_status?: unknown } | null | undefined,
+): boolean {
+  return attempt?.status === 'canceled'
+    && MANDATE_CANCELED.includes(wooviText(attempt.provider_status)?.toUpperCase() ?? '')
+}
+
+// `EXPIRED` is not an end: it only says that one installment expired.
+function wooviMandateEnded(subscription: WooviRecord): boolean {
+  return [...MANDATE_ENDED, 'INACTIVE'].includes(wooviText(subscription.status)?.toUpperCase() ?? '')
+    || MANDATE_ENDED.includes(wooviText(record(subscription.pixRecurring).status)?.toUpperCase() ?? '')
+}
+
+/**
+ * Ends a mandate nobody authorized (`reason` says why). Woovi is asked first: a mandate approved
+ * meanwhile is kept (`approved`, the caller records it). Otherwise it is canceled there and its
+ * attempt closes, so the account can open a new checkout.
+ * `failed`: Woovi did not answer; no second mandate may be opened.
  */
 export async function closeStaleWooviMandate(
   db: WooviAttemptDb,
   apiUrl: string,
   appId: string,
-  input: { userId: string; attemptKey: string; correlationId: string },
+  input: { userId: string; attemptKey: string; correlationId: string; reason: WooviMandateCloseReason },
   fetchImpl: typeof fetch = fetch,
 ): Promise<{ outcome: 'closed' | 'failed' } | { outcome: 'approved'; subscription: WooviRecord }> {
+  const { reason } = input
+  const switched = reason === 'plan-switched'
   const path = `/api/v1/subscriptions/${encodeURIComponent(input.correlationId)}`
+  const saveTarget = async (values: Record<string, unknown>) => {
+    const { error } = await db.from('woovi_reconcile_targets')
+      .update({ ...values, updated_at: new Date().toISOString() })
+      .eq('correlation_id', input.correlationId).eq('user_id', input.userId)
+    if (error) console.warn('[woovi-mandate] reconcile target not saved', reason, error.code ?? 'unknown')
+  }
+  // A code replaced by another plan's could be paid until this moment, so the reconciler reads it
+  // once more: a payment that crossed the close still becomes access.
+  const queueRead = () => saveTarget({ state: 'active', next_reconcile_at: new Date().toISOString(), last_error: null })
   try {
-    let known = true
+    let open = true
     try {
       const payload = await wooviApiRequest(apiUrl, appId, path, {}, fetchImpl)
       const subscription = record(payload.subscription)
-      if (wooviText(record(subscription.pixRecurring).status)?.toUpperCase() === 'APPROVED') {
-        return { outcome: 'approved', subscription }
+      open = !wooviMandateEnded(subscription)
+      if (open) {
+        let approved = wooviText(record(subscription.pixRecurring).status)?.toUpperCase() === 'APPROVED'
+        const subscriptionId = wooviText(subscription.globalID)
+        if (!approved && switched && subscriptionId) {
+          const installments = await wooviApiRequest(
+            apiUrl, appId, `/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}/installments`, {}, fetchImpl,
+          )
+          approved = wooviInstallments(installments).some(wooviInstallmentPaid)
+        }
+        if (approved) {
+          if (switched) await queueRead()
+          return { outcome: 'approved', subscription }
+        }
       }
     } catch (error) {
       if (!isWooviSubscriptionNotFound(error)) throw error
-      known = false
+      open = false
     }
-    if (known) await wooviApiRequest(apiUrl, appId, `${path}/cancel`, { method: 'PUT' }, fetchImpl)
+    if (open) await wooviApiRequest(apiUrl, appId, `${path}/cancel`, { method: 'PUT' }, fetchImpl)
   } catch (error) {
-    console.error('[woovi-deferred-mandate] stale mandate not closed',
+    console.error('[woovi-mandate] mandate not closed', reason,
       error instanceof WooviApiError ? error.diagnostic : NOT_AN_ERROR)
     return { outcome: 'failed' }
   }
-  const now = new Date().toISOString()
   const { error: attemptError } = await db.from('billing_attempts').update({
-    status: 'canceled', provider_status: 'CANCELED', error: 'deferred-start-stale', updated_at: now,
-  }).eq('provider', 'woovi').eq('attempt_key', input.attemptKey).eq('user_id', input.userId).eq('status', 'started')
+    status: 'canceled', provider_status: 'CANCELED', error: reason, updated_at: new Date().toISOString(),
+  }).eq('provider', 'woovi').eq('attempt_key', input.attemptKey).eq('user_id', input.userId)
+    .in('status', ['started', 'error'])
   if (attemptError) {
-    console.error('[woovi-deferred-mandate] stale attempt not closed', attemptError.code ?? 'unknown')
+    console.error('[woovi-mandate] attempt not closed', reason, attemptError.code ?? 'unknown')
     return { outcome: 'failed' }
   }
-  const { error: targetError } = await db.from('woovi_reconcile_targets').update({
-    state: 'canceled', next_reconcile_at: null, updated_at: now,
-  }).eq('correlation_id', input.correlationId).eq('user_id', input.userId)
-  if (targetError) console.warn('[woovi-deferred-mandate] stale target not closed', targetError.code ?? 'unknown')
-  console.log('[woovi-deferred-mandate] closed a mandate nobody authorized before its start')
+  await (switched ? queueRead() : saveTarget({ state: 'canceled', next_reconcile_at: null }))
+  console.log(MANDATE_CLOSED_LOG[reason])
   return { outcome: 'closed' }
 }
 
@@ -733,6 +783,12 @@ export function wooviInstallments(payload: unknown): WooviRecord[] {
       : Array.isArray(root.charges) ? root.charges
         : []
   return values.map(record)
+}
+
+/** Whether an installment of a mandate was paid. */
+export function wooviInstallmentPaid(installment: WooviRecord): boolean {
+  return wooviText(installment.status)?.toUpperCase() === 'COMPLETED'
+    || wooviText(record(installment.cobr).status)?.toUpperCase() === 'COMPLETED'
 }
 
 function decodeBase64(value: string): Uint8Array | null {

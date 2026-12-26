@@ -15,7 +15,13 @@
 // woovi-checkout imports this file through `promoCharges.ts` (`export *`), so the entrypoint keeps the
 // dependency list its tests load it with.
 import type { OpenPixDecision, PixPromoDecision } from './promoCharges.ts'
-import { wooviAttemptIdFromKey, wooviDeferredStartStale, wooviRecurringStartOf } from './woovi.ts'
+import {
+  wooviAttemptIdFromKey,
+  wooviDeferredStartStale,
+  wooviMandateClosed,
+  wooviRecurringStartOf,
+  type WooviMandateCloseReason,
+} from './woovi.ts'
 
 /** The answer of the request. `body` is the JSON the page reads. */
 export interface CheckoutReply {
@@ -115,7 +121,10 @@ export function promoChargeStep(
 /** An attempt row as the recurring rule reads it. */
 export interface MandateAttempt {
   status?: unknown
+  provider_status?: unknown
+  plan?: unknown
   attempt_key?: string | null
+  subscription_id?: unknown
   context?: unknown
 }
 
@@ -128,23 +137,46 @@ export function recurringOwnAttemptStale(own: MandateAttempt | null | undefined,
   return own?.status === 'started' && wooviDeferredStartStale(wooviRecurringStartOf(own.context), now)
 }
 
-export type OpenMandateDecision =
-  | { kind: 'proceed' }
-  /** The open mandate of another attempt can no longer start on its date: it closes, and the request goes on. */
-  | { kind: 'close' }
+/**
+ * Whether this browser's own attempt can never open the plan it asks for: it belongs to a PIX
+ * Automático of another plan (a page once followed `resumeAttemptId` there and kept it), or its
+ * mandate was canceled. The page retries once under a fresh attempt.
+ */
+export function recurringOwnAttemptUnusable(own: MandateAttempt | null | undefined, plan: string): boolean {
+  return !!own && (own.plan !== plan || wooviMandateClosed(own))
+}
+
+export type OpenMandateDecision<Row> =
+  /** The mandates in `close` end first, then the request goes on. */
+  | { kind: 'proceed'; close: Array<{ row: Row; reason: WooviMandateCloseReason }> }
   | { kind: 'reply'; reply: CheckoutReply }
 
 /**
- * The newest open recurring attempt of the account (`status = started`), read after this browser's
- * own one. Another attempt's mandate that can still start sends the page to it: no second mandate.
+ * The open recurring attempts of the account (`started`, or `error` after a failed status poll),
+ * newest first, read after this browser's own one. A mandate of the same plan that can still start
+ * sends the page to it: no second mandate. One of another plan closes, because the account now asks
+ * for this one.
  */
-export function openMandateDecision(
-  open: MandateAttempt | null | undefined,
-  input: { attemptKey: string; userId: string; now?: Date },
-): OpenMandateDecision {
-  if (!open?.attempt_key || open.attempt_key === input.attemptKey) return { kind: 'proceed' }
-  if (wooviDeferredStartStale(wooviRecurringStartOf(open.context), input.now ?? new Date())) return { kind: 'close' }
-  return { kind: 'reply', reply: activeCheckoutReply(wooviAttemptIdFromKey(open.attempt_key, input.userId)) }
+export function openMandateDecision<Row extends MandateAttempt>(
+  open: readonly Row[],
+  input: { attemptKey: string; userId: string; plan: string; heldMandate?: string; now?: Date },
+): OpenMandateDecision<Row> {
+  const close: Array<{ row: Row; reason: WooviMandateCloseReason }> = []
+  for (const row of open) {
+    // Rows under other keys (`event:`) record a refused payment, not a checkout.
+    if (!row.attempt_key?.startsWith('attempt:') || row.attempt_key === input.attemptKey) continue
+    if (row.plan !== input.plan) {
+      // The mandate the account already pays ends only when the new one is paid, never here.
+      const held = row.status === 'error' && !!input.heldMandate && row.subscription_id === input.heldMandate
+      if (!held) close.push({ row, reason: 'plan-switched' })
+    } else if (row.status === 'started') {
+      if (!wooviDeferredStartStale(wooviRecurringStartOf(row.context), input.now ?? new Date())) {
+        return { kind: 'reply', reply: activeCheckoutReply(wooviAttemptIdFromKey(row.attempt_key, input.userId)) }
+      }
+      close.push({ row, reason: 'deferred-start-stale' })
+    }
+  }
+  return { kind: 'proceed', close }
 }
 
 // --- 3. Every other one-off Pix: one open charge per account and plan ------------------------------

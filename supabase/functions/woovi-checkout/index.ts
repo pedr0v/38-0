@@ -18,6 +18,7 @@ import {
   promoPurchaseStep,
   promoReuseApplies,
   recurringOwnAttemptStale,
+  recurringOwnAttemptUnusable,
   settleOpenPixCharge,
   settlePromoChargeForPix,
   wooviAttemptOpen,
@@ -49,6 +50,7 @@ import {
   wooviSubscriptionBody,
   wooviText,
   WOOVI_PLAN_KEYS,
+  type WooviMandateCloseReason,
   type WooviRecord,
   type WooviRecurringStart,
 } from '../_shared/woovi.ts'
@@ -173,18 +175,24 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
     }
     const attemptKey = `attempt:${user.id}:${attemptId}`
     const correlationID = wooviCorrelationId(user.id, attemptId)
-    // A mandate that was to start after the paid period and that nobody authorized in time is ended
-    // at Woovi before anything else is opened: the account never holds two mandates, and one
-    // authorized too late could put its first charge a month after the paid period ended. One that
-    // was approved meanwhile is recorded instead, and is the account's subscription.
-    const closeStaleMandate = async (row: { attempt_key: string; checkout_id?: string | null; user_id?: string | null; subscription_id?: string | null; customer_id?: string | null; context?: unknown }): Promise<Response | null> => {
-      const staleCorrelation = wooviText(row.checkout_id)
-      if (!staleCorrelation) return json({ error: 'woovi-active-checkout' }, 409)
+    // A mandate nobody authorized is ended at Woovi before anything else is opened, because the
+    // account never holds two (`reason` says why it ends). One that was approved meanwhile is kept
+    // instead: it is the account's subscription, and nothing else opens.
+    const closeMandate = async (
+      row: { attempt_key: string; checkout_id?: string | null; user_id?: string | null; subscription_id?: string | null; customer_id?: string | null; context?: unknown },
+      reason: WooviMandateCloseReason,
+    ): Promise<Response | null> => {
+      const correlationId = wooviText(row.checkout_id)
+      if (!correlationId) {
+        console.warn('[woovi-checkout] open mandate without a checkout id', reason)
+        return json({ error: 'woovi-active-checkout' }, 409)
+      }
       const closed = await closeStaleWooviMandate(admin, apiUrl, appId, {
-        userId: user.id, attemptKey: row.attempt_key, correlationId: staleCorrelation,
+        userId: user.id, attemptKey: row.attempt_key, correlationId, reason,
       })
       if (closed.outcome === 'failed') return json({ error: 'woovi-api-unavailable' }, 502)
       if (closed.outcome === 'approved') {
+        console.warn('[woovi-checkout] open mandate approved meanwhile, no other opens', reason)
         await bindDeferredWooviMandate(admin, {
           attempt: { ...row, user_id: user.id },
           subscriptionId: wooviText(closed.subscription.globalID),
@@ -200,7 +208,13 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       .eq('attempt_key', attemptKey)
       .maybeSingle()
     if (existingError && existingError.code !== 'PGRST116') return json({ error: 'woovi-attempt-read-failed' }, 500)
-    if (existing && (existing.user_id !== user.id || existing.plan !== plan.key)) {
+    // A browser may hold the attempt of another PIX Automático under this plan: that one is answered
+    // below with an attempt it can use, instead of a conflict it could never leave.
+    const otherMandate = plan.recurring && wooviPlan(existing?.plan)?.recurring === true
+    if (existing && (existing.user_id !== user.id || (existing.plan !== plan.key && !otherMandate))) {
+      console.warn('[woovi-checkout] attempt conflict', {
+        asked: plan.key, stored: existing.plan, sameAccount: existing.user_id === user.id,
+      })
       return json({ error: 'attempt-conflict' }, 409)
     }
     // Black Friday: one open charge per account and offer (0178). This browser's own attempt resumes
@@ -232,30 +246,42 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       }))
       if (settled) return settled
     }
+    const { email } = user
+    const customer = plan.recurring ? normalizeWooviCustomer(input.customer, email) : null
+    const refuseCustomer = () => {
+      // The form marks the field. Only its name leaves the function, never what was typed.
+      const field = wooviCustomerProblem(input.customer, email)
+      console.warn('[woovi-checkout] recurring customer incomplete', field ?? 'unknown')
+      return json({ error: 'invalid-recurring-customer', ...(field ? { field } : {}) }, 400)
+    }
     // PIX Automático: one open mandate per account.
     if (plan.recurring) {
       // This browser's own attempt, when its mandate can no longer start on its date: it closes and
       // the page retries once under a fresh attempt, the same way it follows a resumed code.
       if (existing && recurringOwnAttemptStale(existing)) {
-        const refusal = await closeStaleMandate({ ...existing, attempt_key: attemptKey })
+        const refusal = await closeMandate({ ...existing, attempt_key: attemptKey }, 'deferred-start-stale')
         if (refusal) return refusal
         return reply(activeCheckoutReply(crypto.randomUUID()))
       }
-      const { data: openAttempt, error: openError } = await admin.from('billing_attempts')
-        .select('attempt_key,checkout_id,subscription_id,customer_id,context')
+      const { data: openAttempts, error: openError } = await admin.from('billing_attempts')
+        .select('attempt_key,plan,status,provider_status,updated_at,checkout_id,subscription_id,customer_id,context')
         .eq('provider', 'woovi')
         .eq('user_id', user.id)
         .in('plan', WOOVI_PLAN_KEYS.filter((key) => wooviPlan(key)?.recurring))
-        .eq('status', 'started')
+        .in('status', ['started', 'error'])
         .order('updated_at', { ascending: false })
-        .limit(1)
-        .maybeSingle()
-      if (openError && openError.code !== 'PGRST116') return json({ error: 'woovi-attempt-read-failed' }, 500)
-      const mandate = openMandateDecision(openAttempt, { attemptKey, userId: user.id })
+      if (openError) return json({ error: 'woovi-attempt-read-failed' }, 500)
+      const mandate = openMandateDecision(openAttempts ?? [], { attemptKey, userId: user.id, plan: plan.key, heldMandate })
       if (mandate.kind === 'reply') return reply(mandate.reply)
-      if (mandate.kind === 'close') {
-        // The open code of another attempt can no longer be used: it closes and this request goes on.
-        const refusal = await closeStaleMandate(openAttempt!)
+      if (recurringOwnAttemptUnusable(existing, plan.key)) return reply(activeCheckoutReply(crypto.randomUUID()))
+      // An incomplete form opens nothing, so it must not cost the person the code they still have.
+      if (mandate.close.length > 0 && !customer) return refuseCustomer()
+      for (const { row, reason } of mandate.close) {
+        // Woovi may still be creating it, and a mandate it does not know yet cannot be canceled.
+        if (wooviChargeBeingCreated(row.provider_status, row.updated_at)) {
+          return json({ error: 'woovi-checkout-in-progress' }, 409)
+        }
+        const refusal = await closeMandate(row, reason)
         if (refusal) return refusal
       }
     }
@@ -277,13 +303,7 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
     if (roomContext && !roomContext.ok) {
       console.warn('[woovi-checkout] gift room context dropped', roomContext.reason)
     }
-    const customer = plan.recurring ? normalizeWooviCustomer(input.customer, user.email) : null
-    if (plan.recurring && !customer) {
-      // The form marks the field. Only its name leaves the function, never what was typed.
-      const field = wooviCustomerProblem(input.customer, user.email)
-      console.warn('[woovi-checkout] recurring customer incomplete', field ?? 'unknown')
-      return json({ error: 'invalid-recurring-customer', ...(field ? { field } : {}) }, 400)
-    }
+    if (plan.recurring && !customer) return refuseCustomer()
     if (wooviChargeBeingCreated(existing?.provider_status, existing?.updated_at)) {
       return json({ error: 'woovi-checkout-in-progress' }, 409)
     }

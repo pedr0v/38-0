@@ -16,6 +16,7 @@ import {
   wooviApiBaseUrl,
   WooviApiError,
   wooviApiRequest,
+  wooviInstallmentPaid,
   wooviInstallments,
   wooviPlan,
   wooviText,
@@ -248,9 +249,7 @@ Deno.serve(withSentry('woovi-reconcile', async (req) => {
       )
       let foundPaid = false
       for (const installment of wooviInstallments(installmentsPayload)) {
-        const installmentStatus = wooviText(installment.status)?.toUpperCase()
-        const cobrStatus = wooviText(record(installment.cobr).status)?.toUpperCase()
-        if (installmentStatus !== 'COMPLETED' && cobrStatus !== 'COMPLETED') continue
+        if (!wooviInstallmentPaid(installment)) continue
         const result = await processWooviPayment(db, {
           ...installment,
           event: 'PIX_AUTOMATIC_COBR_COMPLETED',

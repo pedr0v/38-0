@@ -1,3 +1,5 @@
+import { wooviInstallmentPaidAt, type WooviRecurringStart } from './woovi.ts'
+
 export type FocusEnvironment = 'homologation' | 'production'
 export type FiscalRecord = Record<string, unknown>
 
@@ -99,6 +101,7 @@ export function fiscalTimestamp(value: Date): string {
 export async function loadFocusPaymentProof(
   payment: FocusPayment, subscriptionId: string | null,
   request: (path: string) => Promise<FiscalRecord>,
+  start: WooviRecurringStart | null = null,
 ): Promise<FiscalRecord> {
   if (!subscriptionId) return request(`/api/v1/charge/${encodeURIComponent(payment.payment_id)}`)
   const response = await request(`/api/v1/installments/${encodeURIComponent(payment.payment_id)}`)
@@ -124,8 +127,7 @@ export async function loadFocusPaymentProof(
   return { charge: {
     globalID: installment.globalID, correlationID: installment.correlationID,
     status: 'COMPLETED', value: installment.value,
-    // The billing grant records this installment date as the service period start.
-    paidAt: installment.createdAt ?? installment.dateGenerateCharge,
+    paidAt: wooviInstallmentPaidAt(installment, start),
     customer: subscription.customer,
   } }
 }
@@ -150,8 +152,10 @@ export function buildFocusInvoice(
     throw new FocusInvoiceError('focus-payer-fiscal-data-missing', true)
   }
   const paidAt = required(charge.paidAt)
+  // By fiscal day, not by instant: Woovi charges a renewal early in the morning, and its charge date
+  // carries the hour the subscription was opened, often later on that same day.
   if (!paidAt || fiscalDate(paidAt) !== fiscalDate(payment.paid_at)
-    || Date.parse(paidAt) > now.getTime()) {
+    || fiscalDate(paidAt) > fiscalDate(now.toISOString())) {
     throw new FocusInvoiceError('focus-payment-date-mismatch', true)
   }
   return {

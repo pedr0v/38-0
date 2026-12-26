@@ -22,6 +22,7 @@ import { announceRoomGift } from './roomGift.ts'
 import { reverseReferralPayment } from './referralBilling.ts'
 import { replaceStripeRail } from './stripeMemberRail.ts'
 import {
+  wooviInstallmentPaidAt,
   wooviPaymentResult,
   wooviPlan,
   wooviPlanFromAmount,
@@ -247,11 +248,9 @@ export async function processWooviPayment(
   const attempt = proof.correlationId === probeCorrelationId
     ? earlyAttempt
     : await findWooviCheckoutAttempt(db, proof.correlationId)
-  // How this PIX Automático started (decided when its checkout opened). A mandate that starts
-  // after the paid period creates its first installment with the mandate, weeks before it is
-  // charged: that installment is dated by its charge date, never by when it was created.
+  // How this PIX Automático started (decided when its checkout opened).
   const start = proof.kind === 'recurring' ? wooviRecurringStartOf(attempt?.context) : null
-  const paidAtSource = start?.mode === 'deferred' && proof.installmentNumber === 1 ? proof.chargeDate : proof.paidAt
+  const paidAtSource = proof.kind === 'recurring' ? wooviInstallmentPaidAt(payload, start) : proof.paidAt
   const paidAt = paidAtSource && Number.isFinite(Date.parse(paidAtSource))
     ? new Date(paidAtSource).toISOString() : undefined
   const userId = wooviText(attempt?.user_id) ?? await resolveBillingUser(db, 'woovi', {

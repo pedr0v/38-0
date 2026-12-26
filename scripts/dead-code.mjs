@@ -31,6 +31,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GROWTH_FILE, GrowthError, checkDeclared, newDeclarations } from './baseline-growth.mjs'
+import { rawPath, writeRaw } from './ci-metrics-raw.mjs'
 
 export const KNIP_SUPPRESSIONS = '.knip-suppressions.json'
 export const CYCLES_FILE = 'import-cycles.json'
@@ -368,7 +369,9 @@ const KNIP_ARGS = ['--config', 'knip.jsonc', '--no-progress', '--cache', '--cach
 
 /** Runs Knip with its own report on the console. True when it passed. */
 export function runKnip(cwd, extra = ['--check-suppressions']) {
-  return run(cwd, bin(cwd, 'knip'), [...KNIP_ARGS, ...extra], { allowExit1: true, inherit: true }).status === 0
+  const raw = rawPath('knip')
+  const report = raw ? ['--reporter', 'symbols', '--reporter', 'json', '--output-file', `json=${raw}`] : []
+  return run(cwd, bin(cwd, 'knip'), [...KNIP_ARGS, ...extra, ...report], { allowExit1: true, inherit: true }).status === 0
 }
 
 /** The import cycles of the tree under `cwd`, as cycle keys. */
@@ -430,13 +433,18 @@ export function main(argv, { cwd = process.cwd(), knip = runKnip, cycles = findC
 
   const frozenCycles = cycleEntries(readOrNull(join(cwd, CYCLES_FILE)))
   const currentCycles = cycles(cwd)
-  const cycleReport = formatCycles(compareCycles(frozenCycles, currentCycles))
+  const cycleChange = compareCycles(frozenCycles, currentCycles)
+  writeRaw('import-cycles', { added: cycleChange.added })
+  const cycleReport = formatCycles(cycleChange)
   if (cycleReport.lines.length) out.push('', ...cycleReport.lines)
 
-  const growth = frozenGrowth(frozenAt(cwd, commit), {
-    knip: knipEntries(readOrNull(join(cwd, KNIP_SUPPRESSIONS))),
-    cycles: frozenCycles,
+  const before = frozenAt(cwd, commit)
+  const frozen = { knip: knipEntries(readOrNull(join(cwd, KNIP_SUPPRESSIONS))), cycles: frozenCycles }
+  writeRaw('suppressions-dead-code', {
+    knip: { current: frozen.knip.length, baseline: before.knip.length },
+    'import-cycles': { current: frozen.cycles.length, baseline: before.cycles.length },
   })
+  const growth = frozenGrowth(before, frozen)
   const configChanged = git(cwd, ['diff', '--name-only', commit, '--', ...CONFIG_FILES]).trim() !== ''
   const declared = newDeclarations(textAt(cwd, commit, GROWTH_FILE), readOrNull(join(cwd, GROWTH_FILE)))
   const growthReport = formatGrowth(baseLabel, growth, configChanged, configChanged ? touchedFiles(cwd, commit) : new Set(), declared)

@@ -5,6 +5,7 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
+import { REQUIRED, decideCheck } from '../scripts/ci-check.mjs'
 import { JOBS, WORKFLOW, closureReads, decideJobs, decidePush, passedMarkName, readClosure, repoIndex, workflowJobRoots } from '../scripts/ci-changes.mjs'
 
 // The `changes` job of CI (scripts/ci-changes.mjs) decides which of the jobs `check`, `functions`
@@ -284,7 +285,7 @@ describe('ci-changes: this repository', () => {
 
   it('wires the three jobs to the decision with a job-level `if`, so a skipped job still reports', () => {
     const jobs = workflowJobs()
-    expect(Object.keys(jobs)).toEqual(['changes', ...CHECK_PARTS, ...JOBS])
+    expect(Object.keys(jobs)).toEqual(['changes', ...CHECK_PARTS, ...JOBS, 'ci-metrics'])
     expect(jobs.changes).not.toMatch(/^ {4}(?:if|needs):/m)
     expect(jobs.changes).toContain('fetch-depth: 2')
     expect(jobs.changes).toContain('node scripts/ci-changes.mjs')
@@ -307,20 +308,40 @@ describe('ci-changes: this repository', () => {
 
   it('passes the check job only when changes and every job it gathers passed', () => {
     const gathered = ['changes', ...CHECK_PARTS]
-    const [step] = stepsOf(workflowJobs().check)
-    const env = Object.fromEntries([...step.matchAll(/^ {10}([A-Z_]+): \$\{\{ needs\.([\w-]+)\.result \}\}$/gm)].map(([, name, job]) => [job, name]))
-    expect(Object.keys(env)).toEqual(gathered)
-    const script = step.split(/^ {8}run: \|\n/m)[1].replace(/^ {10}/gm, '')
-    const outcome = (results: Record<string, string>) => spawnSync('bash', ['-eo', 'pipefail', '-c', script], {
-      env: { PATH: process.env.PATH, ...Object.fromEntries(gathered.map((job) => [env[job], results[job]])) },
-    }).status
-    const allPassed = Object.fromEntries(gathered.map((job) => [job, 'success']))
-    expect(outcome(allPassed)).toBe(0)
+    expect(REQUIRED).toEqual(gathered)
+    const steps = stepsOf(workflowJobs().check)
+    expect(steps).toHaveLength(2)
+    expect(steps[0]).toMatch(/^uses: actions\/checkout@[0-9a-f]{40} /)
+    expect(steps[0]).toContain('          sparse-checkout: scripts/ci-check.mjs\n')
+    expect(steps[1].trimEnd()).toBe('run: node scripts/ci-check.mjs\n        env:\n          NEEDS: ${{ toJSON(needs) }}')
+
+    type Needs = Record<string, { result?: string }>
+    const passed: Needs = Object.fromEntries(gathered.map((job) => [job, { result: 'success' }]))
+    expect(decideCheck(passed)).toEqual({ passed: true, results: gathered.map((job) => ({ job, result: 'success' })) })
     // What check sees when changes failed: the parts never ran.
-    expect(outcome({ changes: 'failure', ...Object.fromEntries(CHECK_PARTS.map((job) => [job, 'skipped'])) })).not.toBe(0)
+    expect(decideCheck({ changes: { result: 'failure' }, ...Object.fromEntries(CHECK_PARTS.map((job) => [job, { result: 'skipped' }])) }).passed).toBe(false)
     for (const job of gathered) {
-      for (const result of ['failure', 'cancelled', 'skipped', '']) expect(outcome({ ...allPassed, [job]: result }), `${job} ${result}`).not.toBe(0)
+      for (const result of ['failure', 'cancelled', 'skipped', '', 'Success']) expect(decideCheck({ ...passed, [job]: { result } }).passed, `${job} ${result}`).toBe(false)
+      const others = Object.fromEntries(Object.entries(passed).filter(([name]) => name !== job))
+      for (const needs of [others, { ...passed, [job]: {} }]) {
+        const decision = decideCheck(needs)
+        expect(decision.passed, `${job} missing`).toBe(false)
+        expect(decision.results).toContainEqual({ job, result: 'missing' })
+      }
     }
+    for (const needs of [null, undefined, [], 'success', {}]) expect(decideCheck(needs).passed).toBe(false)
+  })
+
+  it('exits with the decision of the check job, and fails without a readable NEEDS', () => {
+    const outcome = (needs?: string) => spawnSync(process.execPath, [resolve(root, 'scripts/ci-check.mjs')], {
+      encoding: 'utf8', env: { PATH: process.env.PATH, ...(needs !== undefined && { NEEDS: needs }) },
+    })
+    const passed = Object.fromEntries(REQUIRED.map((job) => [job, { result: 'success', outputs: {} }]))
+    expect(outcome(JSON.stringify(passed))).toMatchObject({ status: 0, stdout: 'changes: success\ntest: success\nlint: success\ntypes: success\nbuild: success\n' })
+    const skipped = outcome(JSON.stringify({ ...passed, lint: { result: 'skipped' } }))
+    expect(skipped.status).toBe(1)
+    expect(skipped.stdout).toContain('lint: skipped\n')
+    for (const needs of [undefined, '', '{', 'null']) expect(outcome(needs).status, String(needs)).toBe(1)
   })
 
   it('runs lint, types, every test shard and the build whenever check runs', () => {
@@ -341,7 +362,10 @@ describe('ci-changes: this repository', () => {
     expect(testStep('npx cap sync android')).toBeLessThan(testStep('run: npx vitest run'))
     // One shard per index of the count the step passes to Vitest, none cancelled by another's failure.
     expect(jobs.test).toContain('      fail-fast: false\n      matrix:\n        shard: [1, 2, 3, 4]\n')
-    expect(jobs.test).not.toMatch(/^ {4,}(?:exclude|include|continue-on-error):/m)
+    expect(jobs.test).not.toMatch(/^ {4,}(?:exclude|include):|^ {4}continue-on-error:/m)
+    // Only the two steps of the metrics may fail without failing the job.
+    expect(stepsOf(jobs.test).filter((step) => step.includes('continue-on-error')).map((step) => step.match(/(?:run|uses): (.*)/)?.[1]))
+      .toEqual(['node scripts/ci-metrics.mjs rerun', './.github/actions/ci-metrics'])
   })
 
   it('type-checks once per run: the types job runs tsc, the build skips the one in build:graph', () => {
@@ -372,7 +396,9 @@ describe('ci-changes: this repository', () => {
     // The lint script turns the cache on at that path; the step only adds what a fresh checkout needs.
     const { scripts } = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
     expect(scripts.lint).toBe('eslint . --max-warnings 0 --cache --cache-location node_modules/.cache/eslint/')
-    expect(lint[at('run: npm run lint')]).toBe('run: npm run lint -- --cache-strategy content\n\n')
+    expect(lint[at('run: npm run lint')]).toBe(
+      'run: npm run lint -- --cache-strategy content --format ./scripts/eslint-ci-formatter.mjs\n' +
+        '        env:\n          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics\n        id: eslint\n\n')
     expect(at('actions/cache/save@')).toBeGreaterThan(at('run: npm run lint'))
     // The same for the Knip cache of the dead code check, at the path scripts/dead-code.mjs gives Knip.
     expect(at('id: knip-cache')).toBeGreaterThan(at('run: npm ci '))
@@ -397,7 +423,7 @@ describe('ci-changes: this repository', () => {
     expect(text).toContain("  cancel-in-progress: ${{ github.event_name == 'pull_request' }}\n")
     const { changes } = workflowJobs()
     expect(text).toMatch(/^permissions:\n {2}contents: read$/m)
-    expect(text).not.toMatch(/pull_request_target|GITHUB_TOKEN:|secrets\.|upload-artifact|: write$/m)
+    expect(text).not.toMatch(/pull_request_target|GITHUB_TOKEN:|secrets\.|: write$/m)
     expect(changes).toContain('node scripts/ci-changes.mjs --range HEAD^1 HEAD')
     expect(changes).toContain('"check=true" "functions=true" "db=true"')
   })

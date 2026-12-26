@@ -24,6 +24,7 @@ import { appendFileSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GROWTH_FILE, GrowthError, checkDeclared, newDeclarations } from './baseline-growth.mjs'
+import { writeRaw } from './ci-metrics-raw.mjs'
 
 export const SUPPRESSIONS_FILE = 'eslint-suppressions.json'
 // The rule of a directive that names no rule: it turns off every rule.
@@ -267,7 +268,10 @@ export function main(argv, cwd = process.cwd()) {
     ...paths(git(cwd, ['ls-files', '-z', '--others', '--exclude-standard'])),
   ]
   const declared = newDeclarations(textAt(cwd, base, GROWTH_FILE), readOrNull(cwd, GROWTH_FILE))
-  return formatReport(label, baseEntries, workingTreeEntries(cwd), { configChanged, changedFiles, declared })
+  const entries = workingTreeEntries(cwd)
+  const { baseTotal, currentTotal } = compareCounts(baseEntries, entries)
+  writeRaw('suppressions-eslint', { eslint: { current: currentTotal, baseline: baseTotal } })
+  return formatReport(label, baseEntries, entries, { configChanged, changedFiles, declared })
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -192,7 +192,7 @@ describe('the script on a git repository', () => {
     dirs.push(dir)
     mkdirSync(join(dir, 'src'))
     mkdirSync(join(dir, 'scripts'))
-    for (const file of ['scripts/lint-baseline.mjs', 'scripts/baseline-growth.mjs']) cpSync(join(root, file), join(dir, file))
+    for (const file of ['scripts/lint-baseline.mjs', 'scripts/baseline-growth.mjs', 'scripts/ci-metrics-raw.mjs']) cpSync(join(root, file), join(dir, file))
     writeFileSync(join(dir, 'eslint-suppressions.json'), json({ 'src/a.ts': { 'no-var': 2 } }))
     writeFileSync(join(dir, 'eslint.config.js'), 'export default []\n')
     writeFileSync(join(dir, 'src/a.ts'), `var a = 1\nvar b = 2\nx() // ${D}-line no-alert\n`)

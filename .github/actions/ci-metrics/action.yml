@@ -1,0 +1,28 @@
+name: CI metrics
+description: Uploads what one job did as JSON lines of metadata (scripts/ci-metrics.mjs). Call it last, with always() and continue-on-error.
+inputs:
+  status:
+    description: job.status
+    required: true
+  steps:
+    description: toJSON(steps); only the outcome of each step is read
+    required: true
+  shard:
+    description: The number of the shard, in a job that has them
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
+        CI_METRICS_OUT: ${{ runner.temp }}/ci-metrics-out/metrics.jsonl
+        STATUS: ${{ inputs.status }}
+        STEPS: ${{ inputs.steps }}
+        SHARD: ${{ inputs.shard }}
+      run: node scripts/ci-metrics.mjs collect
+    - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: ci-metrics-${{ github.job }}${{ inputs.shard && format('-{0}', inputs.shard) }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/ci-metrics-out/metrics.jsonl
+        retention-days: 30

@@ -1,5 +1,8 @@
 # Public snapshot CI: no environment bindings, deployment, or production credentials.
 # Change routing is local. Do not reuse check results or upload build artifacts.
+# The one artifact is metadata about the run (.github/actions/ci-metrics): results
+# and times, never a log, an error message, code or a file the build made. Its
+# steps never change the result of a job.
 name: CI
 
 on:
@@ -118,6 +121,27 @@ jobs:
       - run: npx vitest run --shard=${{ matrix.shard }}/4
         env:
           VITEST_MAX_WORKERS: 2
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
+        id: vitest
+
+      # Only when tests failed, and only those: one more run tells a flaky test
+      # from a broken one in the metrics. The job stays red either way.
+      - if: failure() && steps.vitest.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/ci-metrics.mjs rerun
+        env:
+          VITEST_MAX_WORKERS: 2
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
+
+      - if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/ci-metrics
+        with:
+          status: ${{ job.status }}
+          steps: ${{ toJSON(steps) }}
+          shard: ${{ matrix.shard }}
 
   lint:
     name: lint
@@ -144,8 +168,10 @@ jobs:
       # runs before the install and fails fast. A push of several commits and a
       # manual run compare with the commit before the push and with main.
       - name: Lint suppressions only go down
+        id: suppressions
         env:
           PUSH_BEFORE: ${{ github.event.before }}
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
         run: |
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             base=HEAD^1
@@ -201,8 +227,10 @@ jobs:
       # import-cycles.json, and a new one fails. A multi-commit main update and a
       # manual run compare with the commit before it and with main.
       - name: Dead code only goes down
+        id: dead-code
         env:
           PUSH_BEFORE: ${{ github.event.before }}
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
         run: |
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             base=HEAD^1
@@ -222,7 +250,11 @@ jobs:
       # `npx eslint . --prune-suppressions` in the same PR. The suppression check
       # above keeps the file from growing.
       # The lint script already turns the cache on at node_modules/.cache/eslint/.
-      - run: npm run lint -- --cache-strategy content
+      # The formatter prints ESLint's default report.
+      - run: npm run lint -- --cache-strategy content --format ./scripts/eslint-ci-formatter.mjs
+        env:
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
+        id: eslint
 
       - if: github.event_name == 'push' && steps.npm-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -241,6 +273,14 @@ jobs:
         with:
           path: node_modules/.cache/knip
           key: ${{ steps.knip-cache.outputs.cache-primary-key }}
+
+      - if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/ci-metrics
+        with:
+          status: ${{ job.status }}
+          steps: ${{ toJSON(steps) }}
 
   # The one type check of the run: the build below skips its own.
   types:
@@ -271,6 +311,15 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       - run: npx tsc -b
+        id: tsc
+
+      - if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/ci-metrics
+        with:
+          status: ${{ job.status }}
+          steps: ${{ toJSON(steps) }}
 
   build:
     name: build
@@ -309,11 +358,20 @@ jobs:
       # The types job checks this tree, so build:graph skips its own type check here,
       # in this tree and in the main reference it builds.
       - name: Build with public CI fixtures
+        id: build
         run: npm run build
         env:
           VITE_SUPABASE_URL: https://public-ci.invalid
           VITE_SUPABASE_ANON_KEY: public-ci-fixture-not-a-credential
           CI_TYPES_CHECKED: '1'
+
+      - if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/ci-metrics
+        with:
+          status: ${{ job.status }}
+          steps: ${{ toJSON(steps) }}
 
   # The merge rules and the rollout wait for a job named check: it passes only
   # when every job above that check decided to run passed. A skipped one fails
@@ -327,15 +385,15 @@ jobs:
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:
-      - env:
-          CHANGES: ${{ needs.changes.result }}
-          TEST: ${{ needs.test.result }}
-          LINT: ${{ needs.lint.result }}
-          TYPES: ${{ needs.types.result }}
-          BUILD: ${{ needs.build.result }}
-        run: |
-          printf 'changes: %s\ntest: %s\nlint: %s\ntypes: %s\nbuild: %s\n' "$CHANGES" "$TEST" "$LINT" "$TYPES" "$BUILD"
-          [[ "$CHANGES" == success && "$TEST" == success && "$LINT" == success && "$TYPES" == success && "$BUILD" == success ]]
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci-check.mjs
+          sparse-checkout-cone-mode: false
+
+      - run: node scripts/ci-check.mjs
+        env:
+          NEEDS: ${{ toJSON(needs) }}
 
   functions:
     name: functions
@@ -402,6 +460,26 @@ jobs:
       - run: npx vitest run tests/multiplayer-room-behavior.test.ts tests/daily-challenge-submit-behavior.test.ts tests/mp-standings-compare-diagnostic.test.ts
         env:
           REQUIRE_DENO: '1'
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
+        id: vitest
+
+      # Only when tests failed, and only those: one more run tells a flaky test
+      # from a broken one in the metrics. The job stays red either way.
+      - if: failure() && steps.vitest.outcome == 'failure'
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node scripts/ci-metrics.mjs rerun
+        env:
+          REQUIRE_DENO: '1'
+          CI_METRICS_DIR: ${{ runner.temp }}/ci-metrics
+
+      - if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/ci-metrics
+        with:
+          status: ${{ job.status }}
+          steps: ${{ toJSON(steps) }}
 
   db:
     name: db
@@ -460,3 +538,53 @@ jobs:
       # Starts a local Supabase Postgres 17 in Docker, applies every migration
       # from scratch, and runs the SQL smoke tests in supabase/tests/.
       - run: npm run db:verify
+        id: db-verify
+
+      - if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: ./.github/actions/ci-metrics
+        with:
+          status: ${{ job.status }}
+          steps: ${{ toJSON(steps) }}
+
+  # Joins the fragments of this attempt and records what is missing and why. No
+  # job waits for it, and no step of it can fail it.
+  ci-metrics:
+    name: ci-metrics
+    needs: [changes, test, lint, types, build, check, functions, db]
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        continue-on-error: true
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        timeout-minutes: 2
+        with:
+          pattern: ci-metrics-*-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/fragments
+
+      - run: node scripts/ci-metrics-summary.mjs
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+          CI_METRICS_IN: ${{ runner.temp }}/fragments
+          CI_METRICS_OUT: ${{ runner.temp }}/metrics.jsonl
+          # Read only: the times of the steps come from the Actions API.
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        continue-on-error: true
+        timeout-minutes: 1
+        with:
+          name: ci-metrics-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/metrics.jsonl
+          retention-days: 30

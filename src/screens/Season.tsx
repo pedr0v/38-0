@@ -100,9 +100,10 @@ import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
 import { useNativeBackHandler } from '../nativeBack'
 import { useAuth } from '../authContext'
 import { headlineCardWaitingLabel, useHeadlineCardOnDemand, type HeadlineCardPrint } from '../useHeadlineCardOnDemand'
-import { createDailySubmissionId, dailyChallengeIdentity, pendingDailySubmissions, submitDailyChallengeScoreWithRetry } from '../dailyLeaderboard'
+import { dailyChallengeIdentity, pendingDailySubmissions, settledDailySubmission, submitDailyChallengeScoreWithRetry } from '../dailyLeaderboard'
 import { gameEngineVersion } from '../engineSchedule'
 import { recordDailyArchiveResult } from '../dailyArchive'
+import { campaignSubmissionId, claimCampaignSave } from '../finishedCampaign'
 import { dailyReplayLabel, dailyReplayNote, dailyRematchRun, isDailyReplay, isRankedDaily } from '../dailyReplayRun'
 import { DailyRematchEntry } from '../components/DailyRematchEntry'
 import { DailyRematchOutcome } from '../components/DailyRematchOutcome'
@@ -689,9 +690,7 @@ export function Season({
   // the other keeps the sheet, and the unit with it. The call-up of the World Cup keeps one dialog
   // at every width, so the unit of its draft stays where it is.
   const finalPaperUnits = useShellPageUnits(isOver && !broadcasting && paperOpen, 'shell')
-  const savedRef = useRef(false)
   const leaderboardSubmittedRef = useRef(false)
-  const leaderboardSubmissionIdRef = useRef<string | null>(null)
   const usedFastForwardRef = useRef(false) // did the player skip any matches this campaign?
   const eventMode = compSlug(season.league, season.mode) // analytics: stable competition slug
   // The Daily of its own day, or a Daily played again as practice (src/dailyReplayRun.ts): only the
@@ -1500,8 +1499,7 @@ export function Season({
   // Checked when the campaign ends, its broadcast stops or its storage is known; the values it
   // saves are those of that render.
   const saveFinishedCampaign = useEffectEvent(() => {
-    if (persistenceReady && isOver && !savedRef.current && !broadcasting) {
-      savedRef.current = true
+    if (persistenceReady && isOver && !broadcasting && claimCampaignSave(season)) {
       // Career progress is handled by App and the dedicated autosave slot.
       if (config.careerId) return
       // Funnel: the campaign is over. One event with the headline result; daily / deep-link runs also
@@ -1582,8 +1580,12 @@ export function Season({
     if (!persistenceReady || !rankedDaily || config.daily === undefined || !auth.isRegistered || !persistenceScope) return
     if (auth.userId !== persistenceScope) return
     leaderboardSubmittedRef.current = true
-    leaderboardSubmissionIdRef.current ??= createDailySubmissionId()
-    const submissionId = leaderboardSubmissionIdRef.current
+    const submissionId = campaignSubmissionId(season)
+    const settled = settledDailySubmission(persistenceScope, submissionId)
+    if (settled) {
+      if (!settled.ok) setDailyRankingSubmissionFailed(true)
+      return
+    }
 
     const dayIndex = challengeDayFromNumber(config.daily)
     const identity = dailyChallengeIdentity({
@@ -1619,7 +1621,7 @@ export function Season({
       if (!queuedForRetry) setDailyRankingSubmissionFailed(true)
     })
   }, [
-    isOver, broadcasting, rankedDaily, config.daily, config.dailySlot, config.league, config.mode, config.engineVersion, auth.isRegistered, auth.userId,
+    season, isOver, broadcasting, rankedDaily, config.daily, config.dailySlot, config.league, config.mode, config.engineVersion, auth.isRegistered, auth.userId,
     auth.displayName, auth.email, auth.paid, dailyPoints, rec.w, rec.d, rec.l, dailyGd, dailyPosition, outcome, wonTitle,
     dailyTrace, persistenceReady, persistenceScope,
   ])

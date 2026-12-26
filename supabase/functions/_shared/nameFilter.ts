@@ -333,23 +333,48 @@ export function nameFilterStemPattern(stem: string): string {
   return runs.map(({ letter, count }) => runPattern(letter, letter, count, 0)).join('')
 }
 
-let cachedPatterns: string[] | null = null
+interface TermMatcher {
+  letters: string
+  pattern: string
+  regex: RegExp | null
+}
+
+// The letters of a term or of a form with no spaces and no letter twice in a row. Every pattern asks
+// for the letters of its term in order, only repeated or split by spaces, so a form it matches always
+// holds the letters of the term.
+function bareLetters(text: string): string {
+  return text.replaceAll(' ', '').replace(/(.)\1+/g, '$1')
+}
+
+function termMatcher(term: string, pattern: string): TermMatcher {
+  return { letters: bareLetters(term), pattern, regex: null }
+}
+
+let cachedMatchers: TermMatcher[] | null = null
+
+function matchers(): TermMatcher[] {
+  cachedMatchers ??= [
+    ...nameFilterTerms().map((term) => termMatcher(term, nameFilterPattern(term))),
+    ...nameFilterClippedTerms().map((term) => termMatcher(term, nameFilterPattern(term, false))),
+    ...NAME_FILTER_STEMS.map((stem) => termMatcher(stem, nameFilterStemPattern(stem))),
+  ]
+  return cachedMatchers
+}
 
 /** Every pattern: one per term (whole words), one per clipped term (one word), then one per stem (inside a word). */
 export function nameFilterPatterns(): string[] {
-  cachedPatterns ??= [
-    ...nameFilterTerms().map((term) => nameFilterPattern(term)),
-    ...nameFilterClippedTerms().map((term) => nameFilterPattern(term, false)),
-    ...NAME_FILTER_STEMS.map(nameFilterStemPattern),
-  ]
-  return cachedPatterns
+  return matchers().map(({ pattern }) => pattern)
 }
 
-let cachedMatcher: RegExp | null = null
-
-function matcher(): RegExp {
-  cachedMatcher ??= new RegExp(nameFilterPatterns().join('|'))
-  return cachedMatcher
+// One RegExp per term, made the first time a form holds its letters. All the patterns in one RegExp
+// take the engine hundreds of milliseconds to compile, and an Edge isolate answers nobody meanwhile.
+function matchesTerm(form: string): boolean {
+  const letters = bareLetters(form)
+  return matchers().some((matcher) => {
+    if (!letters.includes(matcher.letters)) return false
+    matcher.regex ??= new RegExp(matcher.pattern)
+    return matcher.regex.test(form)
+  })
 }
 
 const INVISIBLE = new RegExp(NAME_FILTER_INVISIBLE_CLASS, 'g')
@@ -387,8 +412,7 @@ export function nameFilterForms(value: string): string[] {
 export function isNameNotAllowed(value: unknown): boolean {
   if (typeof value !== 'string' || !value) return false
   try {
-    const pattern = matcher()
-    return nameFilterForms(value).some((form) => pattern.test(form))
+    return nameFilterForms(value).some(matchesTerm)
   } catch (error) {
     console.error('[name-filter]', error instanceof Error ? error.message : String(error))
     return false

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { draftSlotLabel } from '../draftUi'
 import type { Formation } from '../engine/formations'
 import { L } from '../i18n'
 import { pitchLines } from '../pitchLayout'
@@ -57,7 +58,7 @@ export function PitchMap({ formation, slots, ariaLabel, swap, onSlot, className,
             lineIndex === 1 && (formation.id === '3-5-2' || formation.id === '3-4-3') ? 'wrap-names' : '',
           ].filter(Boolean).join(' ')}>
             {line.map(({ slot: index, back }) => {
-              const slot = slots[index] ?? { label: formation.slots[index].label }
+              const slot = slots[index] ?? { label: draftSlotLabel(formation.slots[index]) }
               const filled = !!slot.name
               const swapProps = swap?.slotProps(index)
               const classes = [

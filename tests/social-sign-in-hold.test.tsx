@@ -164,6 +164,19 @@ describe('a sign-in that did not finish gives the buttons back', () => {
     await expectRetry(google)
   })
 
+  it('and the deadline of a start that ended does not cut the next one short', async () => {
+    const google = started()
+    openDrawer(google)
+    await tap('Entrar com Google')
+    await act(async () => { await vi.advanceTimersByTimeAsync(10_000) })
+    showPage(true)
+    await tap('Entrar com Google')
+    await act(async () => { await vi.advanceTimersByTimeAsync(14_000) })
+    expect(button('Entrando…').disabled).toBe(true)
+    await act(async () => { await vi.advanceTimersByTimeAsync(1_000) })
+    expect(button('Entrar com Google').disabled).toBe(false)
+  })
+
   it('but not while the start itself is still running', async () => {
     let finish: (result: { ok: boolean }) => void = () => {}
     const google = vi.fn<SignIn>(() => new Promise((resolve) => { finish = resolve }))
@@ -188,6 +201,23 @@ describe('a sign-in that did not finish gives the buttons back', () => {
     expect(screen.getByRole('status').textContent).toContain('Não consegui entrar com o Google.')
     await expectRetry(google)
   })
+})
+
+it('does not hold the account of a player who signed in from another tab meanwhile', async () => {
+  const google = started()
+  const visiting = visitor(google, started())
+  const drawer = (auth: AuthValue) => (
+    <AuthCtx.Provider value={auth}><AccountModal open onClose={() => {}} /></AuthCtx.Provider>
+  )
+  const view = render(drawer(visiting))
+  await tap('Entrar com Google')
+  expect(button('Entrando…').disabled).toBe(true)
+  view.rerender(drawer({
+    ...visiting, isRegistered: true, userId: 'player', email: 'player@test.local', provider: 'google',
+    session: { user: { id: 'player', email: 'player@test.local' } } as AuthValue['session'],
+  }))
+  await settle()
+  expect(button('Sair').disabled).toBe(false)
 })
 
 it('gives the buttons back at once in the app, where the sign-in opens in a browser over it', async () => {

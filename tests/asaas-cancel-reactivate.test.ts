@@ -35,8 +35,9 @@ function database(profile: Row, attempts: Row[] = []) {
     billing_attempts: attempts,
     membership_trials: [],
   }
-  // `lostAnswers`: how many profile writes are made and still answer an error.
-  const fail: { profileWrite?: boolean; lostAnswers?: number; accessRead?: boolean; tierRead?: boolean; afterLost?: () => void } = {}
+  // `lostAnswers`: how many profile writes are made and still answer an error. `beforeWrite`: runs
+  // before a profile write reaches the table, to let another request go first.
+  const fail: { profileWrite?: boolean; lostAnswers?: number; accessRead?: boolean; tierRead?: boolean; afterLost?: () => void; beforeWrite?: (patch: Row) => Promise<void> } = {}
   const writes: string[] = []
   function from(table: string) {
     const filters: ((row: Row) => boolean)[] = []
@@ -65,7 +66,7 @@ function database(profile: Row, attempts: Row[] = []) {
       limit: () => query,
       update: (row: Row) => { patch = row; writes.push(table); return query },
       maybeSingle: async () => { const { data, error } = run(); return { data: data?.[0] ?? null, error } },
-      then: (done: (value: unknown) => unknown) => Promise.resolve(run()).then(done),
+      then: async (done: (value: unknown) => unknown) => { if (patch && table === 'profiles') await fail.beforeWrite?.(patch); return done(run()) },
     }
     return query
   }
@@ -352,7 +353,7 @@ describe('asaas-reactivate', () => {
     db.fail.profileWrite = false
     expect(await reactivate(db)).toEqual([200, { ok: true }])
     const resume = { status: 'ACTIVE', nextDueDate: '2026-12-31' }
-    expect(asaas.puts).toEqual([resume, { status: 'INACTIVE' }, resume])
+    expect(asaas.puts).toEqual([resume, { status: 'INACTIVE' }, { status: 'INACTIVE' }, resume])
     expect(asaas.status()).toBe('ACTIVE')
     expect(asaas.open()).toEqual(['pay_new'])
     expect(db.profile.asaas_canceled).toBe(false)
@@ -389,7 +390,7 @@ describe('asaas-reactivate', () => {
   it.each([
     ['list', LIST],
     ['removal', 'DELETE /v3/payments/pay_new'],
-  ])('marks the card canceled once it is paused again, also when the %s of its new charge fails; trying again removes it', async (_name, broken) => {
+  ])('keeps the cancel button when the card is paused again and the %s of its new charge fails; canceling removes it', async (_name, broken) => {
     const db = paused()
     const asaas = provider({}, 'INACTIVE')
     let resumed = false
@@ -404,17 +405,53 @@ describe('asaas-reactivate', () => {
     expect(await reactivate(db)).toEqual([503, { error: 'reactivate-not-saved' }])
     expect(asaas.status()).toBe('INACTIVE')
     expect(asaas.open()).toEqual(['pay_new'])
-    expect(db.profile.asaas_canceled).toBe(true)
+    expect(db.profile.asaas_canceled).toBe(false)
     const lines = JSON.stringify(logged.mock.calls)
     expect(lines).toContain('subscription may still charge: paused again, open charges not removed')
     expect(lines).not.toContain('not paused again')
     for (const id of [USER, SUB, 'pay_new']) expect(lines).not.toContain(id)
 
     asaas.state.answer = undefined
-    asaas.calls.length = 0
-    expect(await reactivate(db)).toEqual([200, { ok: true }])
-    expect(asaas.calls).toEqual([LIST, 'DELETE /v3/payments/pay_new', PUT])
-    expect(db.profile.asaas_canceled).toBe(false)
+    expect(await cancel(db)).toEqual([200, { ok: true }])
+    expect(asaas.open()).toEqual([])
+    expect(db.profile.asaas_canceled).toBe(true)
+  })
+
+  /** One request undoes a resume whose answer was lost; right before it saves "canceled", another one resumes the card. */
+  function crossedRequests() {
+    const db = paused()
+    const asaas = provider({}, 'INACTIVE')
+    const other: unknown[] = []
+    asaas.state.answer = (_call, body) => {
+      if (body.status === 'ACTIVE') asaas.asaas.payments.set('pay_new', { id: 'pay_new', subscription: SUB, status: 'PENDING', deleted: false })
+      return undefined
+    }
+    db.fail.lostAnswers = 1
+    db.fail.beforeWrite = async (patch) => {
+      if (patch.asaas_canceled !== true) return
+      db.fail.beforeWrite = undefined
+      other.push(await reactivate(db), asaas.status(), db.profile.asaas_canceled)
+    }
+    return { db, asaas, other }
+  }
+
+  it('never leaves the card active on a profile that says canceled when another request resumes it during the undo', async () => {
+    const { db, asaas, other } = crossedRequests()
+    expect(await reactivate(db)).toEqual([503, { error: 'reactivate-not-saved' }])
+    expect(other).toEqual([[200, { ok: true }], 'ACTIVE', false])
+    expect(db.profile.asaas_canceled).toBe(true)
+    expect(asaas.status()).toBe('INACTIVE')
+    expect(asaas.open()).toEqual([])
+  })
+
+  it('logs, naming no account or subscription, when the card another request resumed cannot be paused', async () => {
+    const { db, asaas, other } = crossedRequests()
+    const answer = asaas.state.answer
+    asaas.state.answer = (call, body) => other.length && body.status === 'INACTIVE' ? down() : answer?.(call, body)
+    expect(await reactivate(db)).toEqual([503, { error: 'reactivate-not-saved' }])
+    const lines = JSON.stringify(logged.mock.calls)
+    expect(lines).toContain('subscription may still charge: not paused again')
+    for (const id of [USER, SUB, 'pay_new']) expect(lines).not.toContain(id)
   })
 
   it('does not say canceled of a card it could not pause again', async () => {

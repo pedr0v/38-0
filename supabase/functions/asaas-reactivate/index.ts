@@ -27,20 +27,21 @@ const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
 }).format(at)
 
-/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. True once the card is paused, also when such a charge is left: trying again removes it first. */
-async function pauseAgain(subscriptionId: string): Promise<boolean> {
+/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. */
+async function pauseAgain(subscriptionId: string): Promise<{ paused: boolean; chargesRemoved: boolean }> {
   try {
     await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
   } catch (error) {
     console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
-    return false
+    return { paused: false, chargesRemoved: false }
   }
   try {
     await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
   } catch (error) {
     console.error('[asaas-reactivate] subscription may still charge: paused again, open charges not removed', asaasFailure(error))
+    return { paused: true, chargesRemoved: false }
   }
-  return true
+  return { paused: true, chargesRemoved: true }
 }
 
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
@@ -116,11 +117,16 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
     if (flagError) {
       console.error('[asaas-reactivate] resume not saved', flagError.code ?? 'unknown')
       // The app may still say canceled, so the card must not be billed.
-      if (await pauseAgain(subId)) {
+      const undone = await pauseAgain(subId)
+      // While something can still bill the card, a resume that was saved keeps the cancel button.
+      if (undone.paused && undone.chargesRemoved) {
         // An error can also be a lost answer to a write that was made: the app would say it renews.
         const { error: restoreError } = await admin.from('profiles')
           .update({ asaas_canceled: true }).eq('id', user.id).eq('asaas_subscription_id', subId)
         if (restoreError) console.error('[asaas-reactivate] paused again, not saved as canceled', restoreError.code ?? 'unknown')
+        // Another request may have resumed the card after the pause above and before this write, and
+        // the app would call canceled a card that charges. Pausing twice changes nothing otherwise.
+        await pauseAgain(subId)
       }
       return json({ error: 'reactivate-not-saved' }, 503)
     }

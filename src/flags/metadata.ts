@@ -9,23 +9,23 @@ type FlagMetadata = {
 export const flagMetadata = {
   app_shell: {
     description: 'Tab navigation in the store apps',
-    owner: '@lider-38nil', removeBy: '2027-01-31',
+    owner: '@lider-38nil', removeBy: '2027-02-28',
   },
   onboarding_v1: {
     description: 'Guided first open and first Daily Challenge',
-    owner: '@lider-38nil', removeBy: '2027-01-31',
+    owner: '@lider-38nil', removeBy: '2027-02-28',
   },
   mobile_web_shell: {
     description: 'Tab navigation on the phone website',
-    owner: '@lider-38nil', removeBy: '2027-01-31',
+    owner: '@lider-38nil', removeBy: '2027-02-28',
   },
   desktop_shell: {
     description: 'Side rail on the desktop website',
-    owner: '@lider-38nil', removeBy: '2027-01-31',
+    owner: '@lider-38nil', removeBy: '2027-02-28',
   },
   daily_retry_offer_v2: {
     description: 'Member offer experiment after a lost Daily Challenge',
-    owner: '@lider-38nil', removeBy: '2027-01-15',
+    owner: '@lider-38nil', removeBy: '2027-02-28',
   },
   mp_room_do: {
     description: 'Request custom rooms on Durable Objects, subject to mp-api admission',

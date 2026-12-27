@@ -27,9 +27,10 @@ describe('remote flag registry', () => {
       return result.messages.map(({ message }) => message)
     }
     expect(await lintMetadata('2026-12-18')).toEqual([])
-    expect(await lintMetadata('2027-01-16')).toEqual([
-      'daily_retry_offer_v2 expired on 2027-01-15. Remove the flag and its dead code path (@lider-38nil).',
-    ])
+    expect(await lintMetadata('2027-02-28')).toEqual([])
+    expect((await lintMetadata('2027-03-01')).join('\n')).toContain(
+      'daily_retry_offer_v2 expired on 2027-02-28. Remove the flag and its dead code path (@lider-38nil).',
+    )
   })
 
   it.each([

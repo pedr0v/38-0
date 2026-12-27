@@ -23,6 +23,8 @@
 //   - the reset has not committed: a refresh returns at once and stores nothing.
 // The first order is run through both ways into the reset: admin_reset_display_name, and
 // moderation_reset_name, the function the panel and the rooms call.
+// And the refresh against a result (0279): one that commits while the refresh is running is not in
+// what it stores, and the next refresh must not take it for already seen.
 // Everything it creates is deleted at the end.
 import { assert, assertEquals } from 'jsr:@std/assert@1'
 import { connectSettlementSql } from '../../supabase/functions/_shared/mpSettlement/postgres.ts'
@@ -33,7 +35,7 @@ const EVENT_ID = `test-ranking-cache-${Date.now().toString(36)}`
 const WAIT_MS = 10_000
 
 type RankingRow = { rank: number; user_id: string; display_name: string }
-type SeasonCacheRow = { user_id: string; display_name: string; rank: number; refreshed_at: string }
+type SeasonCacheRow = { user_id: string; display_name: string; rank: number; rooms: number; refreshed_at: string }
 // The key refresh_multiplayer_profile_season_cache (0148) stores under.
 const SEASON_CACHE_LOCK = 'multiplayer-profile-season-cache'
 
@@ -103,20 +105,24 @@ Deno.test({
         `update public.weekend_league_ranking_cache set refreshed_at = clock_timestamp() - interval '11 minutes' where event_id = $1`,
         [EVENT_ID])
     }
-    /** Waits until one statement is waiting for a lock: by default, the one of the edition's stored ranking. */
-    const changeIsWaiting = async (label: string, lock = `weekend-league-ranking-cache:${EVENT_ID}`) => {
+    /** Asks the database until `query` answers `waiting` = 1. */
+    const untilWaiting = async (failure: string, query: string, param: string | number) => {
       const started = Date.now()
       while (Date.now() - started < WAIT_MS) {
-        const [row] = await sql.unsafe(
-          `select count(*)::integer as waiting from pg_locks
-           where locktype = 'advisory' and not granted
-             and ((classid::bigint << 32) | objid::bigint) = hashtextextended($1, 0)`,
-          [lock])
+        const [row] = await sql.unsafe(query, [param])
         if (Number(row.waiting) === 1) return
         await new Promise((resolve) => setTimeout(resolve, 20))
       }
-      throw new Error(`${label}: the change did not wait for the lock of the stored ranking`)
+      throw new Error(failure)
     }
+    /** Waits until one statement is waiting for a lock: by default, the one of the edition's stored ranking. */
+    const changeIsWaiting = (label: string, lock = `weekend-league-ranking-cache:${EVENT_ID}`) =>
+      untilWaiting(
+        `${label}: the change did not wait for the lock of the stored ranking`,
+        `select count(*)::integer as waiting from pg_locks
+         where locktype = 'advisory' and not granted
+           and ((classid::bigint << 32) | objid::bigint) = hashtextextended($1, 0)`,
+        lock)
 
     // The season ranking cache: three accounts with a result in the current season.
     const seasonUsers: string[] = Array.from({ length: 3 }, () => crypto.randomUUID())
@@ -125,10 +131,22 @@ Deno.test({
     const seasonCache = async (client: SqlTx): Promise<SeasonCacheRow[]> =>
       (await client.unsafe(
         `select user_id::text as user_id, current_season ->> 'display_name' as display_name,
-           (current_season ->> 'rank')::integer as rank, refreshed_at::text as refreshed_at
+           (current_season ->> 'rank')::integer as rank, (current_season ->> 'rooms_played')::integer as rooms,
+           refreshed_at::text as refreshed_at
          from public.multiplayer_profile_season_cache
          where user_id = any(array(select jsonb_array_elements_text($1::text::jsonb))::uuid[])
          order by user_id`, [JSON.stringify(seasonUsers)])) as unknown as SeasonCacheRow[]
+    const seasonCacheOf = async (user: string) => (await seasonCache(sql)).find((row) => row.user_id === user)
+    /** One room of the current season: `players` in the order they finished. */
+    const playSeasonRoom = async (client: SqlTx, code: string, players: string[]) => {
+      await client.unsafe(
+        `insert into public.multiplayer_results (room_id, room_code, competition, user_id, display_name, final_rank,
+           engine_version, server_verified, human_count, season_started_at)
+         select $2::uuid, $3, 'brasileirao2026', (seat.player ->> 'id')::uuid, seat.player ->> 'name', seat.n,
+           7, true, 4, (select season_start from public.multiplayer_current_season_window())
+         from jsonb_array_elements($1::text::jsonb) with ordinality as seat(player, n)`,
+        [JSON.stringify(players.map((id) => ({ id, name: seasonNameOf(id) }))), crypto.randomUUID(), code])
+    }
     const seasonBoardNameOf = async (user: string) => {
       const rows = await sql.unsafe(
         `select display_name from public.multiplayer_season_ranking(100, null, 0) where user_id = $1::uuid`, [user])
@@ -249,13 +267,7 @@ Deno.test({
         // key lock on its profile. A reset that locked the profile before the lock of the cache
         // would wait for that row, not for the lock.
         const refresh = await openTransaction(reader, 'season cache refresh', async (tx) => {
-          await tx.unsafe(
-            `insert into public.multiplayer_results (room_id, room_code, competition, user_id, display_name, final_rank,
-               engine_version, server_verified, human_count, season_started_at)
-             select $2::uuid, 'CACHESEASON', 'brasileirao2026', seat.user_id::uuid, 'Season ' || seat.n, seat.n,
-               7, true, 4, (select season_start from public.multiplayer_current_season_window())
-             from jsonb_array_elements_text($1::text::jsonb) with ordinality as seat(user_id, n)`,
-            [JSON.stringify(seasonUsers), crypto.randomUUID()])
+          await playSeasonRoom(tx, 'CACHESEASON', seasonUsers)
           await refreshSeasonCache(tx)
           return await seasonCache(tx)
         })
@@ -273,6 +285,32 @@ Deno.test({
         assertEquals(await seasonBoardNameOf(seasonStays), seasonNameOf(seasonStays))
       })
 
+      await step('a result that commits while the season cache is being refreshed is stored by the next refresh', async () => {
+        const roomsBefore = (await seasonCacheOf(seasonEarly))!.rooms
+        const refresh = await openTransaction(reader, 'season cache refresh', async (tx) => {
+          const [{ pid }] = await tx.unsafe(`select pg_backend_pid() as pid`)
+          await tx.unsafe(`select pg_advisory_xact_lock(hashtextextended($1, 0))`, [SEASON_CACHE_LOCK])
+          // The refresh has a new row to store for this player and waits for whoever holds the old
+          // one: by then it has read the results.
+          const cacheRow = await openTransaction(changer, 'cache row', async (holder) =>
+            await holder.unsafe(`select 1 from public.multiplayer_profile_season_cache where user_id = $1::uuid for update`, [seasonStays]))
+          await playSeasonRoom(tx, 'CACHEBEFORE', [seasonStays])
+          const running = Promise.resolve(tx.unsafe(`select public.refresh_multiplayer_profile_season_cache()`))
+          await untilWaiting(
+            'season cache refresh: it did not wait for the cache row',
+            `select (cardinality(pg_blocking_pids($1::integer)) > 0)::integer as waiting`,
+            Number(pid))
+          await playSeasonRoom(sql, 'CACHEDURING', [seasonEarly])
+          await cacheRow.commit()
+          await running
+          return await seasonCache(tx)
+        })
+        assertEquals(refresh.value.find((row) => row.user_id === seasonEarly)?.rooms, roomsBefore)
+        await refresh.commit()
+        await reader.begin(refreshSeasonCache)
+        assertEquals((await seasonCacheOf(seasonEarly))?.rooms, roomsBefore + 1)
+      })
+
       await step('a refresh of the season cache during a name reset that has not committed stores nothing', async () => {
         const reset = await openTransaction(changer, 'name reset', async (tx) => {
           const [{ name }] = await tx.unsafe(
@@ -282,6 +320,8 @@ Deno.test({
         // From here to the commit of the reset nothing can store: the reset holds the lock.
         const before = await seasonCache(sql)
         assertEquals(before.find((row) => row.user_id === seasonEarly)?.display_name, seasonNameOf(seasonEarly))
+        // A new result, so that the refresh is held back by the lock and not by having nothing to do.
+        await playSeasonRoom(sql, 'CACHERESET', [seasonStays])
         await within(reader.unsafe(`select public.refresh_multiplayer_profile_season_cache()`), 'refresh during a name reset')
         assertEquals(await seasonCache(sql), before)
         await reset.commit()
@@ -294,6 +334,9 @@ Deno.test({
         const refreshed = await seasonCache(sql)
         assertEquals(refreshed.find((row) => row.user_id === seasonEarly)?.display_name, reset.value)
         assertEquals(refreshed.find((row) => row.user_id === seasonStays)?.display_name, seasonNameOf(seasonStays))
+        assertEquals(
+          refreshed.find((row) => row.user_id === seasonStays)?.rooms,
+          before.find((row) => row.user_id === seasonStays)!.rooms + 1)
         assert(!JSON.stringify(refreshed).includes(seasonNameOf(seasonEarly)))
       })
 

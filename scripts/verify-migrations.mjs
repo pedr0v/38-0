@@ -645,6 +645,7 @@ try {
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/weekend-pix-tiers.sql'), 'Weekend Pix by paid tier test')
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/patron-leagues.sql'), 'Patrono leagues test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/profile-cache.sql'), 'Profile cache smoke test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/season-cache-refresh.sql'), 'Season cache refresh test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/club-entrances.sql'), 'Club entrances test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/club-kits.sql'), 'Club kits test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/series-table-cache.sql'), 'Série table cache test')

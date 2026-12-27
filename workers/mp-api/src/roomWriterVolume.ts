@@ -1,8 +1,8 @@
-// The volume alert of the Durable Object rooms (Phase 3; migration 0281): each minute mp-api's cron
-// (cron.ts) counts what mp_api_writer added in the last hour (rooms in the directory,
-// results of those rooms, chat moderations) and compares it with what MP_ROOM_RUNTIME should
-// produce. Over a limit it sends one Sentry event, `mp-room-writer-volume-exceeded`, with the
-// counts and the limits.
+// The volume alert of the Durable Object rooms (Phase 3; migrations 0281 and 0282): each minute
+// mp-api's cron (cron.ts) counts what mp_api_writer added in the last hour (rooms in the directory,
+// results of those rooms, chat moderations, name resets) and the result and standings rows it
+// changed, and compares them with what MP_ROOM_RUNTIME should produce. Over a limit it sends one
+// Sentry event, `mp-room-writer-volume-exceeded`, with the counts and the limits.
 //
 // Limits per hour (roomVolumeLimits):
 //
@@ -12,6 +12,10 @@
 //   do-percent:N  20 + N    half          min(10 x rooms, reported seats + 128)      20
 //   do-all        120       60            min(1200, reported seats + 128)            20
 //
+//                 changes            irregular changes    name resets
+//   edge          0                  0                    0
+//   any other     300 x rooms        0                    20
+//
 //   - rooms: the larger of the rows dated in the hour and the growth of Postgres' own insert counter,
 //     which a backdated created_at does not escape. Growth is judged per hour since its baseline.
 //   - unreported: rooms older than 10 minutes that their Durable Object never reported. A row that
@@ -19,6 +23,12 @@
 //     room is already over the limit, so this one is not judged apart.
 //   - results: 10 per room, and never more than the seats of the rooms reported finished plus two
 //     full rooms (128), whose finish may still wait in their outbox.
+//   - changes: rows, not accounts. A result rewrites at most CHANGES_PER_RESULT rows of its account,
+//     and 10 results per room are allowed, whatever the reported seats: a settlement tried again may
+//     write its standings long after its results.
+//   - irregular changes: what no settlement does (0282 has the rule of each table), so one is over
+//     the limit under every runtime, also while a change of runtime settles.
+//   - name resets: player names that moderators of the rooms reset.
 //
 // A change of MP_ROOM_RUNTIME to a lower limit does not count what the old value allowed: other
 // isolates and KV follow within RUNTIME_SETTLE_MS, so until then the old limits hold, and from then
@@ -47,6 +57,7 @@ import { errorClass, intIn, isObject, own, sqlState } from './effectValues.ts'
 import { roomRuntime, type RoomRuntime } from './roomRuntimeFlag.ts'
 import type { ReadSql } from './seasonRanking.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
+import { PASSPORT_FAMILIES } from '../../../supabase/functions/_shared/mpScoring/index.ts'
 
 export const VOLUME_EXCEEDED = 'mp-room-writer-volume-exceeded'
 export const VOLUME_UNMEASURED = 'mp-room-writer-volume-unmeasured'
@@ -68,10 +79,25 @@ const VOLUME_CALL_MS = 8_000
 export const VOLUME_SQL = `
   select v.rooms::text as rooms, v.rooms_inserted_total::text as rooms_inserted_total,
     v.rooms_unreported::text as rooms_unreported, v.reported_seats::text as reported_seats,
-    v.results::text as results, v.moderations::text as moderations
-  from public.mp_room_writer_volume($1::text::integer) v`
+    v.results::text as results, v.moderations::text as moderations,
+    c.changes::text as changes, c.changes_irregular::text as changes_irregular, c.name_resets::text as name_resets
+  from public.mp_room_writer_volume($1::text::integer) v, public.mp_room_writer_changes($1::text::integer) c`
 
-export type VolumeLimits = { rooms: number; unreported: number; results: number; moderations: number }
+/**
+ * The most existing rows one result rewrites: the result itself, frozen after its insert; and, of its
+ * account, the season, each family of the season, the day, and each day of the week of its competition.
+ */
+export const CHANGES_PER_RESULT = 1 + 1 + PASSPORT_FAMILIES.length + 1 + 7
+
+export type VolumeLimits = {
+  rooms: number
+  unreported: number
+  results: number
+  moderations: number
+  changes: number
+  irregular: number
+  nameResets: number
+}
 
 /** Rooms per hour each runtime may add. */
 function roomsLimit(runtime: RoomRuntime): number {
@@ -84,7 +110,12 @@ function roomsLimit(runtime: RoomRuntime): number {
 /** What one hour may add. `results` is the ceiling before the reported seats lower it. */
 export function roomVolumeLimits(runtime: RoomRuntime): VolumeLimits {
   const rooms = roomsLimit(runtime)
-  return { rooms, unreported: Math.floor(rooms / 2), results: rooms * 10, moderations: rooms === 0 ? 0 : 20 }
+  const results = rooms * 10
+  const commands = rooms === 0 ? 0 : 20
+  return {
+    rooms, unreported: Math.floor(rooms / 2), results, moderations: commands,
+    changes: results * CHANGES_PER_RESULT, irregular: 0, nameResets: commands,
+  }
 }
 
 /** The numbers of an event: these keys and nothing else (sentryScrub.ts keeps the same list). */
@@ -95,10 +126,16 @@ export type VolumeCounts = {
   reported_seats: number
   results: number
   moderations: number
+  changes: number
+  changes_irregular: number
+  name_resets: number
   limit_rooms: number
   limit_unreported: number
   limit_results: number
   limit_moderations: number
+  limit_changes: number
+  limit_changes_irregular: number
+  limit_name_resets: number
   window_minutes: number
 }
 
@@ -109,10 +146,13 @@ type Measure = {
   reportedSeats: number
   results: number
   moderations: number
+  changes: number
+  irregular: number
+  nameResets: number
 }
 
 type Metric = keyof VolumeLimits
-const METRICS: readonly Metric[] = ['rooms', 'unreported', 'results', 'moderations']
+const METRICS: readonly Metric[] = ['rooms', 'unreported', 'results', 'moderations', 'changes', 'irregular', 'nameResets']
 type Excess = Partial<Record<Metric, number>>
 
 /** What one run leaves for the next. */
@@ -245,8 +285,12 @@ function measureOf(rows: Record<string, unknown>[]): Measure | null {
   const reportedSeats = count('reported_seats')
   const results = count('results')
   const moderations = count('moderations')
-  if (rooms === null || insertedTotal === null || unreported === null || reportedSeats === null || results === null || moderations === null) return null
-  return { rooms, insertedTotal, unreported, reportedSeats, results, moderations }
+  const changes = count('changes')
+  const irregular = count('changes_irregular')
+  const nameResets = count('name_resets')
+  if (rooms === null || insertedTotal === null || unreported === null || reportedSeats === null || results === null || moderations === null
+    || changes === null || irregular === null || nameResets === null) return null
+  return { rooms, insertedTotal, unreported, reportedSeats, results, moderations, changes, irregular, nameResets }
 }
 
 /** Whether an excess is news next to the last event. */
@@ -371,7 +415,7 @@ async function measureAndJudge(deps: VolumeDeps, db: VolumeDb, say: Say): Promis
   try {
     measure = measureOf(await within(db.sql.unsafe(VOLUME_SQL, [String(Math.floor(windowMs / 1_000))]), callMs))
   } catch (error) {
-    // 42883: the function is not there (0281 not applied yet).
+    // 42883: a function is not there (0281 or 0282 not applied yet).
     return await unmeasured(deps, say, sqlState(error) === '42883' ? 'function-missing' : `db:${errorClass(error)}`)
   }
   if (!measure) return await unmeasured(deps, say, 'bad-answer')
@@ -381,6 +425,7 @@ async function measureAndJudge(deps: VolumeDeps, db: VolumeDb, say: Say): Promis
   const draining = judged.mode !== 'edge' && state.before !== null && now < state.since + ROOM_DRAIN_MS
   const resultsCeiling = draining ? Math.max(limits.results, roomVolumeLimits(roomRuntime(state.before)).results) : limits.results
   limits.results = judged.mode === 'edge' ? 0 : Math.min(resultsCeiling, measure.reportedSeats + RESULTS_SLACK)
+  limits.changes = resultsCeiling * CHANGES_PER_RESULT
 
   // A counter below its baseline was reset: this run starts it again.
   const baseline = state.baseline && measure.insertedTotal >= state.baseline.inserted && now >= state.baseline.at ? state.baseline : null
@@ -392,6 +437,9 @@ async function measureAndJudge(deps: VolumeDeps, db: VolumeDb, say: Say): Promis
   if (judged.mode !== 'edge' && measure.unreported > limits.unreported) excess.unreported = measure.unreported
   if (measure.results > limits.results) excess.results = measure.results
   if (measure.moderations > limits.moderations) excess.moderations = measure.moderations
+  if (measure.changes > limits.changes) excess.changes = measure.changes
+  if (measure.irregular > limits.irregular) excess.irregular = measure.irregular
+  if (measure.nameResets > limits.nameResets) excess.nameResets = measure.nameResets
 
   let run: VolumeRun = 'within'
   if (Object.keys(excess).length > 0) {
@@ -402,10 +450,16 @@ async function measureAndJudge(deps: VolumeDeps, db: VolumeDb, say: Say): Promis
       reported_seats: measure.reportedSeats,
       results: measure.results,
       moderations: measure.moderations,
+      changes: measure.changes,
+      changes_irregular: measure.irregular,
+      name_resets: measure.nameResets,
       limit_rooms: limits.rooms,
       limit_unreported: limits.unreported,
       limit_results: limits.results,
       limit_moderations: limits.moderations,
+      limit_changes: limits.changes,
+      limit_changes_irregular: limits.irregular,
+      limit_name_resets: limits.nameResets,
       window_minutes: Math.ceil(windowMs / 60_000),
     }
     if (isNews(state.alert, excess, now)) {

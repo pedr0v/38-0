@@ -33,6 +33,7 @@ import { AnnualSwitchOffer } from '../components/AnnualSwitchOffer'
 import {
   membershipPlanShortLabel,
   membershipTierLabel,
+  planSwitchOffered,
   type SubscriptionRail,
   type SubscriptionStatus,
 } from '../membershipTiers'
@@ -401,7 +402,7 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // authorization (`authorize-mandate`), a payment outside the store. Inside the apps that change and
   // its undo stay out, and the page says where the plan changes instead (lead's decision, t_ef74ae7d).
   const webPatronRenewal = tier === 'patron' && !lifetime && rail !== 'native' && isRecurringRail(rail)
-  const showDowngradeAlternative = webPatronRenewal && !status?.pendingChange && webBilling
+  const showDowngradeAlternative = webPatronRenewal && planSwitchOffered(rail) && !status?.pendingChange && webBilling
   // The one-off PIX is a website plan. Inside the apps Benefícios sells store plans only.
   const showOneOffAlternative = tier === 'member' && !lifetime && isRecurringRail(rail) && rail !== 'native' && webBilling
   // No rail exposes a pause today. The option appears here the moment one does.

@@ -41,6 +41,13 @@ vi.mock('../src/nativeBilling', () => ({
   startNativeCheckout: vi.fn(async () => ({ ok: true })),
 }))
 
+// No rail of the website offers the move back to Membro today. The tests of that flow open it here.
+const planSwitch = vi.hoisted(() => ({ open: false }))
+vi.mock('../src/membershipTiers', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/membershipTiers')>()
+  return { ...actual, planSwitchOffered: (rail: Parameters<typeof actual.planSwitchOffered>[0]) => planSwitch.open || actual.planSwitchOffered(rail) }
+})
+
 vi.mock('../src/lib/supabase', () => ({
   cloudEnabled: true,
   getSupabase: async () => ({
@@ -141,6 +148,7 @@ beforeEach(() => {
   setLang('pt')
   vi.clearAllMocks()
   platformMocks.platform = 'web'
+  planSwitch.open = false
   server.stored = { id: 'member-1', token: 'first' }
   server.wooviCanceled = false
   server.cancelError = null
@@ -398,6 +406,7 @@ describe('the focus after a request on Minha assinatura', () => {
   })
 
   it('goes to the result once the move back to Membro is scheduled', async () => {
+    planSwitch.open = true
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     server.rpc.mockImplementation(async () => ({ data: patronRow(null), error: null }))
     renderPage(patron)

@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import * as billing from '../supabase/functions/_shared/billing'
+import * as membershipManage from '../supabase/functions/_shared/membershipManage'
+import * as woovi from '../supabase/functions/_shared/woovi'
 import {
   cancelDowngrade,
   memberPlanForRail,
@@ -9,6 +12,7 @@ import {
 } from '../supabase/functions/_shared/membershipManage'
 import { setAsaasSubscriptionPlan } from '../supabase/functions/_shared/asaasPayments'
 import { toSubscriptionStatus } from '../src/membershipManage'
+import { loadEdgeFunction } from './edge-function'
 
 const rootDir = resolve(__dirname, '..')
 const read = (path: string) => readFileSync(resolve(rootDir, path), 'utf8')
@@ -250,6 +254,115 @@ describe('membership-manage edge contract', () => {
 
   it('schedules the change for the end of the cycle already paid for', () => {
     expect(fn()).toContain('const effectiveAt = text(status.patronUntil) ?? text(status.paidUntil) ?? null')
+  })
+})
+
+// The real function over a fake database and fake providers.
+describe('membership-manage on each rail', () => {
+  const recurringRails = ['asaas-card', 'woovi-pix-recurring', 'stripe-card'] as const
+  const effectiveAt = '2026-10-01T00:00:00.000Z'
+
+  function edge(rail: string, options: { pending?: boolean; fetchImpl?: typeof fetch } = {}) {
+    const status = {
+      tier: 'patron',
+      rail,
+      lifetimePatron: false,
+      patronUntil: effectiveAt,
+      pendingChange: options.pending ? { kind: 'downgrade-member', effectiveAt } : null,
+    }
+    const { db, rpc, update } = database({
+      asaas_subscription_id: 'sub_card',
+      woovi_subscription_id: 'sub_pix',
+      pending_plan_change: options.pending ? 'member' : null,
+      pending_subscription_id: options.pending && rail === 'woovi-pix-recurring' ? 'sub_new' : null,
+    })
+    const caller = {
+      auth: { getUser: async () => ({ data: { user: { id: userId, email: 'owner@example.invalid' } } }) },
+      rpc: async () => ({ data: status, error: null }),
+    }
+    const provider = vi.fn(options.fetchImpl ?? (async () => new Response('{}', { status: 200 })))
+    vi.stubGlobal('fetch', provider)
+    const env = {
+      SUPABASE_URL: 'https://db.example.invalid',
+      SUPABASE_ANON_KEY: 'anon-test',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-test',
+      ASAAS_API_KEY: 'asaas-test',
+      WOOVI_API_URL: 'https://api.woovi.com',
+      WOOVI_APP_ID: 'woovi-test',
+    }
+    const handler = loadEdgeFunction('membership-manage', {
+      'https://esm.sh/@supabase/supabase-js@2.108.2': {
+        createClient: (_url: string, key: string) => key === env.SUPABASE_SERVICE_ROLE_KEY ? db : caller,
+      },
+      '../_shared/billing.ts': billing,
+      '../_shared/woovi.ts': woovi,
+      '../_shared/membershipManage.ts': membershipManage,
+    }, env)
+    const call = async (action: string) => {
+      const response = await handler(new Request('https://db.example.invalid/functions/v1/membership-manage', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer caller', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action,
+          attemptId,
+          customer: {
+            name: 'Jogador Um', taxId: '12345678901',
+            address: {
+              zipcode: '01234567', street: 'Rua A', number: '10',
+              neighborhood: 'Centro', city: 'Sao Paulo', state: 'SP', country: 'BR',
+            },
+          },
+        }),
+      }))
+      return { status: response.status, body: await response.json() as Record<string, unknown> }
+    }
+    return { call, provider, rpc, update }
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  it.each(recurringRails)('refuses a new downgrade on %s before any provider call or write, and logs why', async (rail) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const { call, provider, rpc, update } = edge(rail)
+
+    expect(await call('schedule_downgrade')).toEqual({ status: 409, body: { error: 'rail-not-downgradable' } })
+    expect(provider).not.toHaveBeenCalled()
+    expect(rpc).not.toHaveBeenCalled()
+    expect(update).not.toHaveBeenCalled()
+    expect(warn.mock.calls).toEqual([
+      ['[membership-manage] downgrade refused', JSON.stringify({ reason: 'rail-not-downgradable', rail })],
+    ])
+  })
+
+  it.each(recurringRails)('still undoes a downgrade already scheduled on %s', async (rail) => {
+    const { call, provider, rpc } = edge(rail, { pending: true, fetchImpl: asaasApi(30) })
+
+    expect(await call('cancel_downgrade')).toMatchObject({ status: 200, body: { ok: true, action: 'cancelled' } })
+    expect(rpc).toHaveBeenCalledWith('membership_set_pending_plan_change', expect.objectContaining({
+      p_user_id: userId, p_change: null, p_at: null,
+    }))
+    const requests = provider.mock.calls.map(([url, init]) => `${init?.method ?? 'GET'} ${String(url)}`)
+    expect(requests).toEqual({
+      'asaas-card': [
+        'PUT https://api.asaas.com/v3/subscriptions/sub_card',
+        'GET https://api.asaas.com/v3/subscriptions/sub_card',
+      ],
+      'woovi-pix-recurring': ['POST https://api.woovi.com/api/v1/subscriptions/sub_new/cancel'],
+      'stripe-card': [],
+    }[rail])
+  })
+
+  it('still records the end of a one-off period and sends a store subscriber to the store', async () => {
+    const oneOff = edge('pix-once')
+    expect(await oneOff.call('schedule_downgrade')).toMatchObject({ status: 200, body: { ok: true, action: 'scheduled', effectiveAt } })
+    expect(oneOff.rpc).toHaveBeenCalledWith('membership_set_pending_plan_change', expect.objectContaining({ p_change: 'member', p_at: effectiveAt }))
+
+    const store = edge('native')
+    expect(await store.call('schedule_downgrade')).toMatchObject({ status: 200, body: { ok: true, action: 'store-managed' } })
+    expect(store.rpc).not.toHaveBeenCalled()
   })
 })
 

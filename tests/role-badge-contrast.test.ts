@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // The letters of the ADMIN and HOST badges read at WCAG 4.5:1 or more in both themes, wherever a
-// screen draws them, with the stylesheets of the app.
+// screen draws them, with the stylesheets of the app. The shadow of a member's large name stays off
+// the ADMIN badge beside it.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -49,6 +50,27 @@ describe.each([390, 1440])('role badges at %i px', (width) => {
       const { text, fill } = colours(theme, width, markup)
       expect(fill.a).toBe(1)
       expect(contrastRatio(text, fill), `${theme}: ${hex(text)} on ${hex(fill)}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  it.each([
+    ['member', 'is-member'],
+    ['Patrono', 'is-member is-patron'],
+  ])('keeps the shadow of the large name of a %s off the ADMIN badge', (_name, tier) => {
+    for (const theme of ['light', 'dark']) {
+      document.documentElement.dataset.theme = theme
+      document.body.innerHTML = `<span class="large-display-name ${tier} is-admin"><span class="large-display-name-line"><span class="large-display-name-copy">Ana</span>${ADMIN.replace('admin-badge', 'admin-badge large-display-badge')}</span></span>`
+      const css = createCssResolver(styles, { width, height: 900 })
+      // text-shadow is inherited: the nearest element that sets it decides.
+      const shadow = (selector: string) => {
+        for (let node = document.querySelector(selector); node; node = node.parentElement) {
+          const set = css.winners(node).get('text-shadow')
+          if (set) return set.value
+        }
+        return 'none'
+      }
+      expect(shadow('[data-badge]'), theme).toBe('none')
+      expect(shadow('.large-display-name-copy'), theme).not.toBe('none')
     }
   })
 

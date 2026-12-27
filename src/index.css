@@ -966,6 +966,7 @@ body .app:has(.multiplayer-screen) {
   padding: 2px 4px;
   text-decoration: none !important;
   text-decoration-line: none !important;
+  text-shadow: none;
   text-transform: uppercase;
   white-space: nowrap;
 }

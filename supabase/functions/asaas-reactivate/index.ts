@@ -27,13 +27,15 @@ const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
 }).format(at)
 
-/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. */
-async function pauseAgain(subscriptionId: string): Promise<void> {
+/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. False when the card may still be billed. */
+async function pauseAgain(subscriptionId: string): Promise<boolean> {
   try {
     await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
     await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
+    return true
   } catch (error) {
     console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
+    return false
   }
 }
 
@@ -107,8 +109,13 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
       .update({ asaas_canceled: false }).eq('id', user.id).eq('asaas_subscription_id', subId)
     if (flagError) {
       console.error('[asaas-reactivate] resume not saved', flagError.code ?? 'unknown')
-      // The app still says canceled, so the card must not be billed.
-      await pauseAgain(subId)
+      // The app may still say canceled, so the card must not be billed.
+      if (await pauseAgain(subId)) {
+        // An error can also be a lost answer to a write that was made: the app would say it renews.
+        const { error: restoreError } = await admin.from('profiles')
+          .update({ asaas_canceled: true }).eq('id', user.id).eq('asaas_subscription_id', subId)
+        if (restoreError) console.error('[asaas-reactivate] paused again, not saved as canceled', restoreError.code ?? 'unknown')
+      }
       return json({ error: 'reactivate-not-saved' }, 503)
     }
     // A promo subscription paused before its move to the renewal price held has that step closed.

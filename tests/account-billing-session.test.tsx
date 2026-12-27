@@ -137,6 +137,38 @@ describe('a refusal that no other try can change', () => {
     expect(read).toHaveBeenCalledOnce()
     expect(screen.queryByRole('button', { name })).toBeNull()
   })
+
+  const DAY = 86_400_000
+  const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString()
+  const askAndReadAgain = async (reread: Partial<AuthValue>, name: string) => {
+    server.invoke.mockResolvedValueOnce(refusal('access-lapsed'))
+    function Page() {
+      const [profile, setProfile] = useState<Partial<AuthValue>>({ patron: true, patronUntil: inDays(5), paidUntil: inDays(20) })
+      return drawer({ ...profile, refreshProfile: async () => { setProfile(reread); return reread.paid ?? true } })
+    }
+    render(<Page />)
+    fireEvent.click(await screen.findByRole('button', { name }))
+    return (await screen.findByText(/reativar essa assinatura|dá para reativar|be reactivated|se puede reactivar/)).textContent
+  }
+
+  it.each([
+    ['pt', 'Reativar assinatura', 'Seu período de Patrono já acabou ou acaba hoje, então não dá para reativar essa assinatura. Seus dias de Membro continuam valendo.'],
+    ['en', 'Reactivate subscription', 'Your Patron period is over or ends today, so this subscription can\'t be reactivated. Your Member days continue.'],
+    ['es', 'Reactivar suscripción', 'Tu período de Patrono ya terminó o termina hoy, así que no se puede reactivar esta suscripción. Tus días de Miembro continúan.'],
+  ] as const)('says in %s that only the Patrono is over while Membro days are left', async (lang, name, text) => {
+    setLang(lang)
+    expect(await askAndReadAgain({ paid: true, patron: false, patronUntil: inDays(-3), paidUntil: inDays(20) }, name)).toBe(text)
+  })
+
+  it.each([
+    ['no access is left', { paid: false, patron: false, patronUntil: inDays(-3), paidUntil: inDays(-3) }],
+    ['the account is not paid, whatever its dates', { paid: false, patron: false, patronUntil: inDays(-3), paidUntil: inDays(20) }],
+    ['the Membro access ends today too', { paid: true, patron: false, patronUntil: inDays(-3), paidUntil: new Date().toISOString() }],
+    ['there was no Patrono', { paid: true, patron: false, patronUntil: null, paidUntil: inDays(20) }],
+    ['the profile could not be read again', { paid: true, patron: true, patronUntil: inDays(5), paidUntil: inDays(20) }],
+  ] as [string, Partial<AuthValue>][])('keeps the general sentence when %s', async (_case, reread) => {
+    expect(await askAndReadAgain(reread, 'Reativar assinatura')).toMatch(/^O período pago dessa assinatura já acabou ou acaba hoje.*assine de novo\.$/)
+  })
 })
 
 // App.tsx renders `{accountOpen && <AccountModal … />}`: closing the drawer unmounts it.

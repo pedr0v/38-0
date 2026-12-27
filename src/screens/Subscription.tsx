@@ -8,6 +8,7 @@ import type { Confirmation } from '../confirmedRequest'
 import { useConfirmedAction } from '../useConfirmedAction'
 import { useLostFocusReturn } from '../useLostFocusReturn'
 import { isNativeExperience, nativeStoreProvider } from '../native'
+import { brasiliaDaysUntil } from '../memberTrialDates'
 import { BackButton } from '../components/BackButton'
 import { MemberTrialBlock } from '../components/MemberTrialBlock'
 import { MembershipBadge } from '../components/MembershipBadge'
@@ -179,9 +180,16 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // Stripe members carry no paid_until, and Stripe ends the subscription (and the access) on that date,
   // before the grace days of a card Patrono clock.
   const stripeEnds = rail === 'stripe-card' && !!status?.subscriptionCanceled
-  const endDate = stripeEnds
-    ? renewDate ?? fmtDate(status?.paidUntil ?? null)
-    : fmtDate(status?.patronUntil ?? status?.paidUntil ?? auth.paidUntil ?? null)
+  const patronEnd = status?.patronUntil, memberEnd = status?.paidUntil
+  // An access that is over ended with its Membro clock, which outlasts the Patrono one.
+  const accessEnd = (stripeEnds
+    ? status?.renewsAt ?? auth.renewsAt ?? memberEnd
+    : (tier === 'free' ? memberEnd ?? patronEnd : patronEnd ?? memberEnd) ?? auth.paidUntil) ?? null
+  const endDate = fmtDate(accessEnd)
+  const ended = tier === 'free' && !!endDate && brasiliaDaysUntil(Date.parse(accessEnd!), openedAt) < 0
+  const endLine = ended
+    ? L(`Terminou em ${endDate}`, `Ended on ${endDate}`, `Terminó el ${endDate}`)
+    : L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
   const pendingDate = fmtDate(status?.pendingChange?.effectiveAt ?? null)
 
   // A member whose time came from a one-off PIX has nothing that renews. The website offers PIX
@@ -453,11 +461,11 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
           {lifetime
             ? L('Vitalício — enquanto o 38-0 existir.', 'Lifetime — for as long as 38-0 exists.', 'Vitalicio — mientras 38-0 exista.')
             : status?.subscriptionCanceled || (status && !status.subscriptionActive && endDate)
-              ? L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
+              ? endLine
               : renewDate
                 ? L(`Renova em ${renewDate}`, `Renews on ${renewDate}`, `Se renueva el ${renewDate}`)
                 : endDate
-                  ? L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
+                  ? endLine
                   : L('Sem data de renovação.', 'No renewal date.', 'Sin fecha de renovación.')}
         </p>}
         {tier === 'patron' && (status?.savedMemberDays ?? 0) > 0 && (

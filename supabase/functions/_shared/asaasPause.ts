@@ -60,3 +60,27 @@ export async function removeOpenAsaasCharges(apiKey: string, subscriptionId: str
     }
   }
 }
+
+/**
+ * Pauses a subscription that a resume may have left active, and removes the charges Asaas can
+ * generate as soon as it is active. Never throws: a failure is logged under the name of the function.
+ */
+export async function pauseAsaasAgain(
+  apiKey: string,
+  subscriptionId: string,
+  caller: 'asaas-cancel' | 'asaas-reactivate',
+): Promise<{ paused: boolean; chargesRemoved: boolean }> {
+  try {
+    await updateAsaasSubscription(apiKey, subscriptionId, { status: 'INACTIVE' })
+  } catch (error) {
+    console.error(`[${caller}] subscription may still charge: not paused again`, asaasFailure(error))
+    return { paused: false, chargesRemoved: false }
+  }
+  try {
+    await removeOpenAsaasCharges(apiKey, subscriptionId)
+  } catch (error) {
+    console.error(`[${caller}] subscription may still charge: paused again, open charges not removed`, asaasFailure(error))
+    return { paused: true, chargesRemoved: false }
+  }
+  return { paused: true, chargesRemoved: true }
+}

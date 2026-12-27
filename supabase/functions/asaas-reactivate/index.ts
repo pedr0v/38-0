@@ -6,7 +6,7 @@
 // Deploy: `supabase functions deploy asaas-reactivate`.
 // Secrets needed: ASAAS_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
-import { AsaasRefusal, asaasFailure, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
+import { AsaasRefusal, asaasFailure, pauseAsaasAgain, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { brPlanFromKey } from '../_shared/brPlans.ts'
 import { isLifetimeUntil } from '../_shared/membership.ts'
@@ -26,23 +26,6 @@ const json = (body: unknown, status = 200) =>
 const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
 }).format(at)
-
-/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. */
-async function pauseAgain(subscriptionId: string): Promise<{ paused: boolean; chargesRemoved: boolean }> {
-  try {
-    await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
-  } catch (error) {
-    console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
-    return { paused: false, chargesRemoved: false }
-  }
-  try {
-    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
-  } catch (error) {
-    console.error('[asaas-reactivate] subscription may still charge: paused again, open charges not removed', asaasFailure(error))
-    return { paused: true, chargesRemoved: false }
-  }
-  return { paused: true, chargesRemoved: true }
-}
 
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -109,7 +92,7 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
     } catch (error) {
       console.error('[asaas-reactivate] subscription not resumed', asaasFailure(error))
       // It may be active on a date nobody asked for.
-      await pauseAgain(subId)
+      await pauseAsaasAgain(ASAAS_KEY, subId, 'asaas-reactivate')
       return json({ error: (error instanceof AsaasRefusal && error.description) || 'asaas-error' }, 400)
     }
     const { error: flagError } = await admin.from('profiles')
@@ -117,7 +100,7 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
     if (flagError) {
       console.error('[asaas-reactivate] resume not saved', flagError.code ?? 'unknown')
       // The app may still say canceled, so the card must not be billed.
-      const undone = await pauseAgain(subId)
+      const undone = await pauseAsaasAgain(ASAAS_KEY, subId, 'asaas-reactivate')
       // While something can still bill the card, a resume that was saved keeps the cancel button.
       if (undone.paused && undone.chargesRemoved) {
         // An error can also be a lost answer to a write that was made: the app would say it renews.
@@ -126,7 +109,7 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
         if (restoreError) console.error('[asaas-reactivate] paused again, not saved as canceled', restoreError.code ?? 'unknown')
         // Another request may have resumed the card after the pause above and before this write, and
         // the app would call canceled a card that charges. Pausing twice changes nothing otherwise.
-        await pauseAgain(subId)
+        await pauseAsaasAgain(ASAAS_KEY, subId, 'asaas-reactivate')
       }
       return json({ error: 'reactivate-not-saved' }, 503)
     }

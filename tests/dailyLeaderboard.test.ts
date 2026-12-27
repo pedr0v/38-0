@@ -2,6 +2,7 @@
 import './dom-setup'
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { FunctionsClient } from '@supabase/functions-js'
 
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn() }))
 
@@ -802,6 +803,74 @@ describe('daily leaderboard submission', () => {
     expect(invoke.mock.calls.map((call) => call[1].body.submissionId)).toEqual([
       '00000000-0000-4000-8000-000000000010', '00000000-0000-4000-8000-000000000010',
     ])
+  })
+
+  // The real client of supabase-js over a fetch of the test, so the errors are the ones the app gets.
+  function clientOver(fetch: () => Promise<Response>) {
+    const functions = new FunctionsClient('https://functions.invalid', { customFetch: fetch })
+    return authenticatedClient(vi.fn<Invoke>((name, options) => functions.invoke(name, options)))
+  }
+  const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+    status, headers: { 'content-type': 'application/json' },
+  })
+  const offline = (): Promise<Response> => Promise.reject(new TypeError('Failed to fetch'))
+
+  it('sends an offline completion again after 1, 3 and 10 s, and keeps it in the outbox when all fail', async () => {
+    vi.useFakeTimers()
+    const fetch = vi.fn(offline)
+    mockedGetSupabase.mockResolvedValue(clientOver(fetch) as never)
+
+    const sent = submitDailyChallengeScoreWithRetry(submission())
+    await vi.advanceTimersByTimeAsync(0)
+    expect(fetch).toHaveBeenCalledTimes(1)
+    for (const [index, delay] of [1_000, 3_000, 10_000].entries()) {
+      await vi.advanceTimersByTimeAsync(delay - 1)
+      expect(fetch).toHaveBeenCalledTimes(index + 1)
+      await vi.advanceTimersByTimeAsync(1)
+      expect(fetch).toHaveBeenCalledTimes(index + 2)
+    }
+
+    expect(await sent).toEqual({ ok: false, error: 'Failed to send a request to the Edge Function' })
+    expect(pendingDailySubmissions('user-1').map((item) => item.submissionId)).toEqual([submission().submissionId])
+    expect(nextPendingDailyRecoveryDelay('user-1')).toBe(5 * 60_000)
+  })
+
+  it('takes an offline completion once when the connection is back during the retries', async () => {
+    vi.useFakeTimers()
+    const fetch = vi.fn(offline)
+      .mockImplementationOnce(offline)
+      .mockImplementationOnce(offline)
+      .mockImplementationOnce(async () => answer({ ok: true, row: row({ points: 10 }) }))
+    const client = clientOver(fetch)
+    mockedGetSupabase.mockResolvedValue(client as never)
+
+    const sent = submitDailyChallengeScoreWithRetry(submission())
+    await vi.advanceTimersByTimeAsync(60_000)
+
+    expect(await sent).toMatchObject({ ok: true, row: { points: 10 } })
+    expect(fetch).toHaveBeenCalledTimes(3)
+    expect(new Set(client.functions.invoke.mock.calls.map((call) => call[1].body.submissionId)))
+      .toEqual(new Set([submission().submissionId]))
+    expect(pendingDailySubmissions('user-1')).toEqual([])
+    expect(await recoverPendingDailySubmission('user-1')).toEqual({ ok: true, skipped: true })
+    expect(fetch).toHaveBeenCalledTimes(3)
+  })
+
+  it.each([
+    ['attempt-limit', 429],
+    ['invalid-score', 422],
+    ['replay-mismatch', 422],
+    ['unauthorized', 401],
+  ])('does not send a completion refused with %s again', async (error, status) => {
+    vi.useFakeTimers()
+    const fetch = vi.fn(async () => answer({ error }, status))
+    mockedGetSupabase.mockResolvedValue(clientOver(fetch) as never)
+
+    const sent = submitDailyChallengeScoreWithRetry(submission())
+    await vi.advanceTimersByTimeAsync(60_000)
+
+    expect(await sent).toEqual({ ok: false, error })
+    expect(fetch).toHaveBeenCalledOnce()
   })
 
   it('reads an explicit 429 quota code from FunctionsHttpError and does not retry it', async () => {

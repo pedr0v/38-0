@@ -285,7 +285,7 @@ describe('ci-changes: this repository', () => {
 
   it('wires the three jobs to the decision with a job-level `if`, so a skipped job still reports', () => {
     const jobs = workflowJobs()
-    expect(Object.keys(jobs)).toEqual(['changes', ...CHECK_PARTS, ...JOBS, 'ci-metrics'])
+    expect(Object.keys(jobs)).toEqual(['changes', ...CHECK_PARTS, ...JOBS, 'mutation', 'ci-metrics'])
     expect(jobs.changes).not.toMatch(/^ {4}(?:if|needs):/m)
     expect(jobs.changes).toContain('fetch-depth: 2')
     expect(jobs.changes).toContain('node scripts/ci-changes.mjs')
@@ -434,7 +434,11 @@ describe('ci-changes: this repository', () => {
     const text = readFileSync(resolve(root, WORKFLOW), 'utf8')
     const on = text.split(/^on:\s*$/m)[1].split(/^\S/m)[0].replace(/^\s*#.*$/gm, '')
     expect(on.match(/^ {2}\S+:/gm)).toEqual(['  pull_request:', '  push:', '  workflow_dispatch:'])
-    expect(on).toMatch(/\n {2}workflow_dispatch:\s*$/)
+    expect(on).toMatch(/\n {2}workflow_dispatch:\n {4}inputs:\n {6}mutation:\n {8}description: .*\n {8}type: boolean\n {8}default: false\s*$/)
+    // The mutation job is the only one that reads the input, and a pull request or a push never runs it.
+    expect(text.match(/inputs\.\w+/g)).toEqual(['inputs.mutation'])
+    expect(workflowJobs().mutation).toContain("\n    if: github.event_name == 'workflow_dispatch' && inputs.mutation\n")
+    expect(text.match(/^ {4}needs: .*mutation.*$/gm)).toEqual(['    needs: [changes, test, lint, types, build, check, functions, db, mutation]'])
     expect(text).toMatch(/^name: CI$/m)
     // Only a push reads a range; every other event, a manual run included, asks the script, which
     // runs every job when the event is not a pull request (see "on a checkout" below).

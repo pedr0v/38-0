@@ -350,7 +350,7 @@ describe('the workflow', () => {
   })
 
   it('joins them in a last job that nothing waits for, where every step may fail', () => {
-    expect(Object.keys(jobs)).toEqual([...JOBS.slice(0, 5), 'check', 'functions', 'db', 'ci-metrics'])
+    expect(Object.keys(jobs)).toEqual([...JOBS.slice(0, 5), 'check', 'functions', 'db', 'mutation', 'ci-metrics'])
     expect(jobs['ci-metrics']).toContain(`    needs: [${JOBS.join(', ')}]\n    if: always()\n`)
     for (const step of stepsOf('ci-metrics')) expect(step).toMatch(/^ {8}continue-on-error: true$/m)
     for (const job of JOBS) expect(jobs[job].match(/^ {4}needs: .*$/m)?.[0] ?? '', job).not.toContain('ci-metrics')

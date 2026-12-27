@@ -125,6 +125,23 @@ describe.each(['light', 'dark'] as const)('club editor, %s theme', (theme) => {
   })
 })
 
+describe('frame samples', () => {
+  it.each([320, 390, 768, 901, 1440])('are wide enough for the icon, two wide initials and the corner inlay at %i px', (width) => {
+    setLang('pt')
+    const container = open(owner(patron))
+    const css = createCssResolver(STYLESHEETS, { width })
+    const options = container.querySelector('#club-frame>.club-options')!
+    const columns = css.winners(options).get('grid-template-columns')?.value
+    const floor = Number(/^repeat\(auto-fill,minmax\((\d+)px,1fr\)\)$/.exec(columns ?? '')?.[1])
+    const button = css.winners(options.querySelector(':scope>button')!)
+    const padding = Number.parseFloat(button.get('padding')!.value)
+    const border = Number.parseFloat(button.get('border')!.value)
+    expect(floor - 2 * (padding + border)).toBeGreaterThanOrEqual(74)
+    // The category titles take a row of their own, not a column.
+    for (const title of options.querySelectorAll('.club-option-category')) expect(css.winners(title).get('grid-column')?.value).toBe('1/-1')
+  })
+})
+
 describe('kit names', () => {
   it.each([320, 390, 768, 900, 1440])('wrap between words at %i px', (width) => {
     setLang('pt')

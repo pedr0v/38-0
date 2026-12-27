@@ -265,6 +265,9 @@ describe('ci-changes: this repository', () => {
     const suites = [...readFileSync(resolve(root, 'scripts/verify-migrations.mjs'), 'utf8').matchAll(/'(tests\/[\w./-]+\.ts)'/g)].map((match) => match[1])
     expect(suites.length).toBeGreaterThan(1)
     for (const suite of suites) expect(db.files.has(suite), suite).toBe(true)
+    // db:verify type checks tests/deno/*Db.ts once and runs its suites with --no-check, so a suite
+    // with another name would run without a type check.
+    for (const suite of suites.filter((path) => path.startsWith('tests/deno/'))) expect(suite).toMatch(/^tests\/deno\/\w+Db\.ts$/)
     const shared = [...db.files].filter((path) => path.startsWith('supabase/functions/_shared/'))
     expect(shared.length).toBeGreaterThan(0)
     expect(decideHere([shared[0]])).toEqual(run)

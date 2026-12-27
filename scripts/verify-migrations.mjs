@@ -1,7 +1,7 @@
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { closeSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { basename, join, resolve } from 'node:path'
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 import { checkDocker, dockerCheckPlan } from './dockerAvailability.mjs'
 import { replayMigrations } from './migrationReplay.mjs'
 import { addedMigrations, mergedPullRequests, migrationContractionError, migrationExecuteWarnings, unusedSinceWarnings } from './migrationContractions.mjs'
@@ -185,12 +185,49 @@ async function checkNameFilterParity(containerName) {
   console.log(`The two name filters agree on ${cases.length} names.`)
 }
 
+// `deno test` type checks its suites again on every run, about 40 s of this script in CI. One check of
+// all of them takes less than 10 s and runs while Postgres starts, so the suites run with --no-check.
+// stripeWebhookSavedPeriodDb.ts stays out: its import map swaps the SDKs for fakes.
+function startSuiteTypeCheck() {
+  const suites = readdirSync(resolve(root, 'tests/deno'))
+    .filter((name) => name.endsWith('Db.ts') && name !== 'stripeWebhookSavedPeriodDb.ts')
+    .map((name) => `tests/deno/${name}`)
+  const directory = mkdtempSync(join(tmpdir(), 'deno-check-'))
+  const logPath = join(directory, 'output.log')
+  // A file, not a pipe: spawnSync blocks this process, so nothing would drain a pipe.
+  const log = openSync(logPath, 'w')
+  const child = spawn('deno', ['check', '--allow-import', ...suites], {
+    cwd: root,
+    env: commandEnvironment,
+    stdio: ['ignore', log, log],
+    timeout: 300_000,
+  })
+  closeSync(log)
+  const finished = new Promise((done) => {
+    child.once('error', (error) => done({ status: null, error }))
+    child.once('exit', (status) => done({ status }))
+  })
+  return {
+    async wait() {
+      const result = await finished
+      if (result.status !== 0) {
+        failCommand('Type check of the Deno suites', { ...result, stderr: `${readFileSync(logPath, 'utf8')}${result.error?.message ?? ''}` })
+      }
+      console.log(`Type checked ${suites.length} Deno suites.`)
+    },
+    stop() {
+      child.kill()
+      rmSync(directory, { recursive: true, force: true })
+    },
+  }
+}
+
 // The settlement writer (supabase/functions/_shared/mpSettlement) runs against this database:
 // concurrency, idempotency, sweeper, prune and a full compare with the legacy ranking SQL.
 function checkSettlementWriter(dbPort) {
   console.log('Checking the mp-settlement writer against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/mpSettlementDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/mpSettlementDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -214,7 +251,7 @@ function checkSettlementWriter(dbPort) {
 function checkReadApi(dbPort) {
   console.log('Checking the mp-api read API and room ticket claims as mp_api_reader, and the effect sink as mp_api_writer...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/mpReadApiDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/mpReadApiDb.ts',
     'tests/deno/mpRoomTicketClaimsDb.ts',
     'tests/deno/mpRoomCreateDb.ts',
     'tests/deno/mpRoomLiveRoomsDb.ts',
@@ -239,7 +276,7 @@ function checkReadApi(dbPort) {
 function checkReadSwitch(dbPort) {
   console.log('Comparing the reads of the read switch with the bodies they replace...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/readSwitchDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/readSwitchDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -252,7 +289,7 @@ function checkReadSwitch(dbPort) {
 function checkStandingsSmoke(dbPort) {
   console.log('Running smoke.sql and weekend-league.sql with the read switch active...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/standingsSqlTestsDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/standingsSqlTestsDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 300_000,
@@ -266,7 +303,7 @@ function checkStandingsSmoke(dbPort) {
 function checkQuickPlayPruneAnchor(dbPort) {
   console.log('Checking the prune against the anchor of the "Jogar agora" lobby chain...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/quickPlayPruneAnchorDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/quickPlayPruneAnchorDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -280,7 +317,7 @@ function checkQuickPlayPruneAnchor(dbPort) {
 function checkQuickPlayCatalogAdmission(dbPort) {
   console.log('Checking the catalog admission of the "Jogar agora" lobbies against older writers and the switch...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/quickPlayCatalogAdmissionDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/quickPlayCatalogAdmissionDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -292,7 +329,7 @@ function checkQuickPlayCatalogAdmission(dbPort) {
 function checkWeekendRotation(dbPort) {
   console.log('Playing Weekend rotation rooms against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/weekendRotationDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/weekendRotationDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -305,7 +342,7 @@ function checkWeekendRotation(dbPort) {
 function checkWeekendRankingCache(dbPort) {
   console.log('Checking the stored Weekend ranking against a name reset and an account deletion on another connection...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/weekendRankingCacheDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/weekendRankingCacheDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -319,7 +356,7 @@ function checkWeekendRankingCache(dbPort) {
 function checkRoomGiftNames(dbPort) {
   console.log('Checking the gift notice of a room against a name reset of the payer and of the recipient...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/roomGiftNamesDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/roomGiftNamesDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -332,7 +369,7 @@ function checkRoomGiftNames(dbPort) {
 function checkBlackFridayBilling(dbPort) {
   console.log('Checking Black Friday checkouts and webhooks against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/blackFridayBillingDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/blackFridayBillingDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -345,7 +382,7 @@ function checkBlackFridayBilling(dbPort) {
 function checkWooviRenewals(dbPort) {
   console.log('Checking Pix Automático renewals and the renewal guard against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/wooviRenewalDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/wooviRenewalDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -360,7 +397,7 @@ function checkWooviRenewals(dbPort) {
 function checkDoubleCharges(dbPort) {
   console.log('Checking the rails a lifetime purchase and a new card subscription replace against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/doubleChargeBillingDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/doubleChargeBillingDb.ts',
     'tests/deno/paymentInvariantsDb.ts',
   ], {
     stdio: 'inherit',
@@ -375,7 +412,7 @@ function checkDoubleCharges(dbPort) {
 function checkStripeMemberRail(dbPort) {
   console.log('Checking the Stripe subscription a Patrono paid in Brazil ends against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/stripeMemberRailDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/stripeMemberRailDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -405,7 +442,7 @@ function checkStripeWebhookSavedPeriod(dbPort) {
 function checkOnePixCharge(dbPort) {
   console.log('Checking the abandoned-checkout candidate of a duplicate Pix claim against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/onePixChargeDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/onePixChargeDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -419,7 +456,7 @@ function checkOnePixCharge(dbPort) {
 function checkPixMemberToPatron(dbPort) {
   console.log('Checking a Patrono Pix Automático that takes the place of a member mandate against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/pixMemberToPatronDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/pixMemberToPatronDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -433,7 +470,7 @@ function checkPixMemberToPatron(dbPort) {
 function checkPixAutomaticFirstPayment(dbPort) {
   console.log('Checking the first Pix Automático installment after member days already paid against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/pixAutomaticFirstPaymentDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/pixAutomaticFirstPaymentDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -447,7 +484,7 @@ function checkPixAutomaticFirstPayment(dbPort) {
 function checkStripeMemberGift(dbPort) {
   console.log('Checking a gift paid by Pix for a Stripe member against the database...')
   const test = runCommand('deno', [
-    'test', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/stripeMemberGiftDb.ts',
+    'test', '--no-check', '--allow-net', '--allow-env', '--allow-read', '--allow-write', '--allow-import', 'tests/deno/stripeMemberGiftDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -513,12 +550,14 @@ if (versionError) throw new Error(versionError)
 
 let startupAttempted = false
 let failure = null
+let suiteTypeCheck = null
 
 try {
   console.log(`Preparing empty PostgreSQL for ${migrations.length} migrations...`)
   startupAttempted = true
   runSupabase(['stop', '--no-backup'], 'Supabase cleanup', 120_000)
 
+  suiteTypeCheck = startSuiteTypeCheck()
   runSupabase(
     ['start', '--exclude', excludedServices, '--yes'],
     'Supabase database startup',
@@ -526,6 +565,7 @@ try {
   )
   assertPostgres17(containerName)
   console.log('PostgreSQL 17 is ready.')
+  await suiteTypeCheck.wait()
 
   for (const migration of migrations) {
     const readSwitch = basename(migration) === readSwitchMigration
@@ -676,6 +716,7 @@ try {
     console.error(error instanceof Error ? error.message : String(error))
   }
 } finally {
+  suiteTypeCheck?.stop()
   if (startupAttempted && !keep) {
     try {
       runSupabase(['stop', '--no-backup'], 'Supabase teardown', 120_000)

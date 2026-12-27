@@ -9,7 +9,7 @@
 // Deploy: `supabase functions deploy asaas-cancel`.
 // Secrets needed: ASAAS_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
-import { AsaasRefusal, asaasFailure, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
+import { AsaasRefusal, asaasFailure, pauseAsaasAgain, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
 import { closeRemovedSubscriptionCharges, removeAsaasSubscription } from '../_shared/memberTrial.ts'
 import { withSentry } from '../_shared/sentry.ts'
 
@@ -95,10 +95,19 @@ Deno.serve(withSentry('asaas-cancel', async (req) => {
     }
     const { error: flagError } = await admin.from('profiles')
       .update({ asaas_canceled: true }).eq('id', user.id).eq('asaas_subscription_id', subId)
-    if (flagError) {
-      console.error('[asaas-cancel] cancel not saved', flagError.code ?? 'unknown')
-      return json({ error: 'cancel-not-saved' }, 503)
+    if (flagError) console.error('[asaas-cancel] cancel not saved', flagError.code ?? 'unknown')
+    // A resume may have made the card active after the pause above and before this write, and the app
+    // would call canceled a card that charges. An error can be a lost answer to a write that was made,
+    // so it goes through here too. Pausing twice changes nothing otherwise.
+    const again = await pauseAsaasAgain(ASAAS_KEY, subId, 'asaas-cancel')
+    if (!again.paused || !again.chargesRemoved) {
+      // While something can still bill the card, the app keeps the cancel button: trying again finishes it.
+      const { error: reopenError } = await admin.from('profiles')
+        .update({ asaas_canceled: false }).eq('id', user.id).eq('asaas_subscription_id', subId)
+      if (reopenError) console.error('[asaas-cancel] subscription may still charge: profile may say canceled', reopenError.code ?? 'unknown')
+      return json({ error: 'asaas-error' }, 503)
     }
+    if (flagError) return json({ error: 'cancel-not-saved' }, 503)
 
     return json({ ok: true })
   } catch (e) {

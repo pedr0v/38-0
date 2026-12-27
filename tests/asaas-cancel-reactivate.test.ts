@@ -61,6 +61,7 @@ function database(profile: Row, attempts: Row[] = []) {
     const query = {
       select: (list = '') => { columns = list; return query },
       eq: (column: string, value: unknown) => { filters.push((row) => row[column] === value); return query },
+      in: (column: string, values: unknown[]) => { filters.push((row) => values.includes(row[column])); return query },
       is: (column: string, value: null) => { filters.push((row) => (row[column] ?? null) === value); return query },
       order: () => query,
       limit: () => query,
@@ -98,19 +99,22 @@ const post = async (handler: (request: Request) => Promise<Response>) => {
   const response = await handler(new Request('https://functions.example.invalid/', { method: 'POST', body: '{}' }))
   return [response.status, await response.json()]
 }
-const cancel = (db: ReturnType<typeof database>) => post(loadEdgeFunction('asaas-cancel', {
-  'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db.client },
+type Database = ReturnType<typeof database>
+const cancelFunction = (db: () => Database) => loadEdgeFunction('asaas-cancel', {
+  'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db().client },
   '../_shared/asaasPause.ts': asaasPause,
   '../_shared/memberTrial.ts': memberTrial,
-}, ENV))
-const reactivate = (db: ReturnType<typeof database>) => post(loadEdgeFunction('asaas-reactivate', {
-  'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db.client },
+}, ENV)
+const reactivateFunction = (db: () => Database) => loadEdgeFunction('asaas-reactivate', {
+  'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => db().client },
   '../_shared/asaasPause.ts': asaasPause,
   '../_shared/billing.ts': billing,
   '../_shared/brPlans.ts': brPlans,
   '../_shared/membership.ts': membership,
   '../_shared/membershipRails.ts': membershipRails,
-}, ENV))
+}, ENV)
+const cancel = (db: Database) => post(cancelFunction(() => db))
+const reactivate = (db: Database) => post(reactivateFunction(() => db))
 const paidAs = (plan: string): Row => ({
   provider: 'asaas', attempt_key: 'payment:pay_paid', user_id: USER, subscription_id: SUB, plan, status: 'approved',
 })
@@ -132,8 +136,8 @@ describe('asaas-cancel', () => {
     const db = database({})
     const asaas = provider({ pay_paid: 'RECEIVED', pay_late: 'OVERDUE', pay_next: 'PENDING' })
     expect(await cancel(db)).toEqual([200, { ok: true }])
-    expect(asaas.calls).toEqual([PUT, LIST, 'DELETE /v3/payments/pay_late', 'DELETE /v3/payments/pay_next'])
-    expect(asaas.puts).toEqual([{ status: 'INACTIVE' }])
+    expect(asaas.calls).toEqual([PUT, LIST, 'DELETE /v3/payments/pay_late', 'DELETE /v3/payments/pay_next', PUT, LIST])
+    expect(asaas.puts).toEqual([{ status: 'INACTIVE' }, { status: 'INACTIVE' }])
     expect(asaas.open()).toEqual([])
     expect(asaas.asaas.payments.get('pay_paid')).toMatchObject({ deleted: false })
     expect(db.profile).toMatchObject({ asaas_canceled: true, paid: true, paid_until: MEMBER_END })
@@ -145,7 +149,7 @@ describe('asaas-cancel', () => {
     asaas.state.answer = (call) => call === LIST
       ? Response.json({ data: [...asaas.asaas.payments.values()], hasMore: false }) : undefined
     expect(await cancel(database({}))).toEqual([200, { ok: true }])
-    expect(asaas.calls).toEqual([PUT, LIST])
+    expect(asaas.calls).toEqual([PUT, LIST, PUT, LIST])
   })
 
   it('does not mark as canceled a subscription that took its place meanwhile', async () => {
@@ -199,6 +203,48 @@ describe('asaas-cancel', () => {
     expect(await cancel(db)).toEqual([200, { ok: true }])
     expect(asaas.open()).toEqual([])
     expect(db.profile.asaas_canceled).toBe(true)
+  })
+
+  it('counts a charge as removed when Asaas no longer has it after the cancel is saved', async () => {
+    const db = database({})
+    const asaas = provider({})
+    asaas.state.answer = (call) => {
+      if (call === LIST && db.profile.asaas_canceled) return Response.json({ data: [{ id: 'pay_gone', subscription: SUB, status: 'PENDING' }], hasMore: false })
+      return call === 'DELETE /v3/payments/pay_gone' ? Response.json({}, { status: 404 }) : undefined
+    }
+    expect(await cancel(db)).toEqual([200, { ok: true }])
+    expect(asaas.calls).toEqual([PUT, LIST, PUT, LIST, 'DELETE /v3/payments/pay_gone'])
+    expect(db.profile.asaas_canceled).toBe(true)
+  })
+
+  it('leaves alone a subscription that took its place when the last pause fails', async () => {
+    const db = database({})
+    const asaas = provider({})
+    asaas.state.answer = (call) => {
+      if (call !== PUT || !db.profile.asaas_canceled) return undefined
+      db.profile.asaas_subscription_id = 'sub_new'
+      return down()
+    }
+    expect(await cancel(db)).toEqual([503, { error: 'asaas-error' }])
+    expect(db.profile.asaas_canceled).toBe(true)
+  })
+
+  it('logs that the profile may say canceled when the last pause and the write after it both fail', async () => {
+    const db = database({})
+    const asaas = provider({})
+    asaas.state.answer = (call) => {
+      if (call !== PUT || !db.profile.asaas_canceled) return undefined
+      db.fail.profileWrite = true
+      return down()
+    }
+    expect(await cancel(db)).toEqual([503, { error: 'asaas-error' }])
+    expect(logged.mock.calls).toContainEqual(['[asaas-cancel] subscription may still charge: profile may say canceled', '57014'])
+    for (const id of [USER, SUB]) expect(JSON.stringify(logged.mock.calls)).not.toContain(id)
+
+    db.fail.profileWrite = false
+    asaas.state.answer = undefined
+    expect(await cancel(db)).toEqual([200, { ok: true }])
+    expect(asaas.status()).toBe('INACTIVE')
   })
 
   it('touches no charge and saves nothing when Asaas refuses the pause, and logs no personal data', async () => {
@@ -482,5 +528,130 @@ describe('asaas-reactivate', () => {
     const lines = JSON.stringify(logged.mock.calls)
     expect(lines).toContain('subscription may still charge: not paused again')
     for (const id of [USER, SUB]) expect(lines).not.toContain(id)
+  })
+})
+
+describe('a cancel and a resume at the same time', () => {
+  type Name = 'cancel' | 'resume'
+  type End = { db: Database; asaas: ReturnType<typeof provider>; answers: Record<Name, unknown>; order: string }
+  /** What the cancel meets: an error on its profile write, made or not, or on a call after that write. */
+  type Trouble = 'lost' | 'unsaved' | 'pause' | 'list' | 'removal'
+
+  let db: Database
+  const handlers = { cancel: cancelFunction(() => db), resume: reactivateFunction(() => db) }
+
+  /**
+   * Runs both requests one call at a time. Each stops before every call to Asaas and every profile
+   * write, and `choices` says which one goes on at each point where both could (0 when it runs out).
+   */
+  async function run(canceled: boolean, choices: number[], trouble?: Trouble): Promise<End & { taken: number[] }> {
+    db = database({ asaas_canceled: canceled }, [paidAs('card')])
+    const asaas = provider({ pay_next: 'PENDING' }, canceled ? 'INACTIVE' : 'ACTIVE')
+    const answers: Record<Name, unknown> = { cancel: undefined, resume: undefined }
+    const parked = new Map<Name, () => void>()
+    const steps: string[] = []
+    const taken: number[] = []
+    let current: Name = 'cancel'
+    let saved = false
+    let stopped = () => {}
+    const turn = (name: Name, go: () => void) => new Promise<void>((resolve) => { current = name; stopped = resolve; go() })
+    const park = () => new Promise<void>((go) => { parked.set(current, go); stopped() })
+
+    const breaks = (method: string, body: Row) => (trouble === 'pause' && body.status === 'INACTIVE')
+      || (trouble === 'list' && method === 'GET') || (trouble === 'removal' && method === 'DELETE')
+    asaas.state.answer = (call, body) => {
+      steps.push(`${current} ${call} ${body.status ?? ''}`)
+      if (current === 'cancel' && saved && breaks(call.split(' ')[0], body)) return down()
+      if (body.status === 'ACTIVE') asaas.asaas.payments.set('pay_new', { id: 'pay_new', subscription: SUB, status: 'PENDING', deleted: false })
+      return undefined
+    }
+    const send = globalThis.fetch
+    vi.stubGlobal('fetch', (async (...call: Parameters<typeof fetch>) => { await park(); return send(...call) }) as typeof fetch)
+    db.fail.beforeWrite = async (patch) => {
+      await park()
+      steps.push(`${current} saves ${String(patch.asaas_canceled)}`)
+      const first = current === 'cancel' && !saved
+      if (current === 'cancel') saved = true
+      db.fail.lostAnswers = first && trouble === 'lost' ? 1 : 0
+      db.fail.profileWrite = first && trouble === 'unsaved'
+    }
+
+    for (const name of ['cancel', 'resume'] as const) {
+      await turn(name, () => { void post(handlers[name]).then((answer) => { answers[name] = answer; stopped() }) })
+    }
+    while (parked.size) {
+      const waiting = [...parked.keys()].sort()
+      const choice = waiting.length > 1 ? choices[taken.length] ?? 0 : 0
+      if (waiting.length > 1) taken.push(choice)
+      const go = parked.get(waiting[choice])!
+      parked.delete(waiting[choice])
+      await turn(waiting[choice], go)
+    }
+    // The next request finds nothing broken and nobody to wait for.
+    vi.stubGlobal('fetch', send)
+    asaas.state.answer = undefined
+    db.fail.beforeWrite = undefined
+    return { db, asaas, answers, order: steps.join('\n'), taken }
+  }
+
+  /** Every order in which the two can cross, from a card that renews and from a paused one. */
+  async function everyOrder(check: (end: End) => void | Promise<void>, trouble?: Trouble): Promise<number> {
+    let orders = 0
+    for (const canceled of [false, true]) {
+      let choices: number[] | undefined = []
+      while (choices) {
+        const end = await run(canceled, choices, trouble)
+        orders += 1
+        await check(end)
+        const last = end.taken.lastIndexOf(0)
+        choices = last < 0 ? undefined : [...end.taken.slice(0, last), 1]
+      }
+    }
+    return orders
+  }
+  const state = ({ db: { profile }, asaas }: End) => ({ card: asaas.status(), canceled: profile.asaas_canceled, open: asaas.open() })
+
+  it.each([
+    ['both are saved', undefined, [200, { ok: true }]],
+    ['the answer to the write of the cancel is lost', 'lost', [503, { error: 'cancel-not-saved' }]],
+    ['the write of the cancel is not made', 'unsaved', [503, { error: 'cancel-not-saved' }]],
+  ] as [string, Trouble | undefined, unknown][])('never leaves the card active, or a charge open, on a profile that says canceled, in any order: %s', async (_name, trouble, answer) => {
+    const wrong: string[] = []
+    const cards = new Set<unknown>()
+    const orders = await everyOrder((end) => {
+      const { card, canceled, open } = state(end)
+      cards.add(card)
+      expect(end.answers).toEqual({ cancel: answer, resume: [200, { ok: true }] })
+      if (canceled === true && (card !== 'INACTIVE' || open.length)) wrong.push(end.order)
+    }, trouble)
+    expect(orders).toBeGreaterThan(100)
+    expect(cards).toEqual(new Set(['ACTIVE', 'INACTIVE']))
+    expect(wrong).toEqual([])
+  })
+
+  it.each([
+    ['pause', 'not paused again'],
+    ['list', 'paused again, open charges not removed'],
+    ['removal', 'paused again, open charges not removed'],
+  ] as [Trouble, string][])('keeps the cancel button when the last %s fails, in any order; canceling again finishes it', async (trouble, line) => {
+    let failed = 0
+    await everyOrder(async (end) => {
+      const lines = JSON.stringify(logged.mock.calls)
+      logged.mockClear()
+      // With no new charge there is no removal to fail.
+      if (JSON.stringify(end.answers.cancel) === JSON.stringify([200, { ok: true }])) {
+        expect(trouble).toBe('removal')
+        return
+      }
+      failed += 1
+      expect(end.answers.cancel).toEqual([503, { error: 'asaas-error' }])
+      expect(end.db.profile.asaas_canceled).toBe(false)
+      expect(lines).toContain(`[asaas-cancel] subscription may still charge: ${line}`)
+      for (const id of [USER, SUB, 'pay_new']) expect(lines).not.toContain(id)
+
+      expect(await post(handlers.cancel)).toEqual([200, { ok: true }])
+      expect(state(end)).toEqual({ card: 'INACTIVE', canceled: true, open: [] })
+    }, trouble)
+    expect(failed).toBeGreaterThan(0)
   })
 })

@@ -1034,7 +1034,7 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     db.tables.membership_trials[0].converted_at = new Date().toISOString()
     const response = await cancel(db)
     expect(await response.json()).toEqual({ ok: true })
-    expect(asaas.sent.filter((entry) => entry.call === 'PUT /v3/subscriptions/sub_trial').map((entry) => entry.body)).toEqual(['{"status":"INACTIVE"}'])
+    expect(asaas.sent.filter((entry) => entry.call === 'PUT /v3/subscriptions/sub_trial').map((entry) => entry.body)).toEqual(['{"status":"INACTIVE"}', '{"status":"INACTIVE"}'])
     expect(asaas.calls).not.toContain('DELETE /v3/subscriptions/sub_trial')
     expect(db.rpcCalls('cancel_membership_trial')).toEqual([])
     expect(db.profile()).toMatchObject({ asaas_canceled: true, asaas_subscription_id: 'sub_trial' })
@@ -1048,8 +1048,8 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     vi.stubGlobal('fetch', asaas.fetchImpl)
     const response = await cancel(db)
     expect(await response.json()).toEqual({ ok: true })
-    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member', 'GET /v3/payments'])
-    expect(asaas.sent.map((entry) => entry.body)).toEqual(['{"status":"INACTIVE"}'])
+    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member', 'GET /v3/payments', 'PUT /v3/subscriptions/sub_member', 'GET /v3/payments'])
+    expect(asaas.sent.map((entry) => entry.body)).toEqual(['{"status":"INACTIVE"}', '{"status":"INACTIVE"}'])
     expect(db.rpcCalls('cancel_membership_trial')).toEqual([])
     expect(db.profile()).toMatchObject({ asaas_canceled: true })
   })
@@ -1064,7 +1064,7 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     asaas.subscription('sub_member', { pay_paid: 'RECEIVED' })
     vi.stubGlobal('fetch', asaas.fetchImpl)
     await cancel(db)
-    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member', 'GET /v3/payments'])
+    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member', 'GET /v3/payments', 'PUT /v3/subscriptions/sub_member', 'GET /v3/payments'])
   })
 
   it('answers 503 and changes nothing when the trial cancel is not saved; trying again saves it', async () => {

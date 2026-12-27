@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Profiler, useEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -44,6 +46,8 @@ import { swapDraftSlots } from '../src/engine/draftSwap'
 import { offeredMoves } from './draftSwapRun'
 import { stageLabel } from '../src/engine/season'
 import { DEFAULT_CLUB_IDENTITY } from '../src/clubIdentity'
+import { MULTIPLAYER_PATRON_FRAMES } from '../src/multiplayerMedals'
+import { createCssResolver, textContrast } from './css-computed'
 import { loadCareer, loadRecords, writeTrophyRoom } from '../src/records'
 import { resetServerClock } from '../src/serverClock'
 import { AD_SLOTS } from '../src/ads'
@@ -4415,6 +4419,76 @@ describe('Multiplayer screen', () => {
     expect(labelChildren[1]).toBe(badgeRow)
     expect(within(memberSeat!).getByText('member')).toBeTruthy()
     expect(within(memberSeat!).queryByText('ADMIN')).toBeNull()
+  })
+
+  it.each((['light', 'dark'] as const).flatMap((theme) => (['online', 'offline', 'idle'] as const).map((presence) => [presence, theme] as const)))('keeps every text of an %s seat readable over the scene of each Patrono frame, %s theme', async (presence, theme) => {
+    const css = createCssResolver(['../src/index.css', '../src/components/ClubIdentity.css', '../src/screens/GameEditorial.css']
+      .map((path) => readFileSync(resolve(__dirname, path), 'utf8')), { width: 390 })
+    const base = liveSnapshot()
+    const session = { roomCode: 'ABC123', playerId: 'p1', playerToken: 'token-1' }
+    const lobby: MultiplayerSnapshot = {
+      ...base,
+      room: { ...base.room, status: 'lobby', capacity: 8, current_round: 0, live_state: null, started_at: null },
+      // The last seat has no club, so it shows its letter in place of the crest.
+      players: [...MULTIPLAYER_PATRON_FRAMES, MULTIPLAYER_PATRON_FRAMES[0]].map(({ key }, i, all) => ({
+        ...base.players[0],
+        id: `p${i + 1}`,
+        slot_number: i + 1,
+        display_name: `Craque ${i + 1}`,
+        last_seen_at: new Date(presence === 'offline' ? Date.now() - 3_600_000 : Date.now()).toISOString(),
+        presence_idle: presence === 'idle',
+        is_member: true,
+        is_patron: true,
+        // Every badge a Patrono frame can carry: PATRONO, ADMIN on the third seat, HOST on the first.
+        is_admin: i === 2,
+        draft_status: i % 2 ? 'confirmed' : 'drafting',
+        equipped_frame_key: key,
+        club_identity: i === all.length - 1 ? undefined : { ...DEFAULT_CLUB_IDENTITY, clubName: 'Vila Nova', featuredMedalKey: 'v3_champion' },
+      })),
+    }
+    setLang('pt')
+    multiplayerMocks.sessions.set('ABC123', session)
+    multiplayerMocks.request.mockImplementation(async (action: string) => {
+      if (action === 'join_room') return { ok: true, snapshot: lobby, session }
+      if (action === 'list_chat') return { ok: true, messages: [] }
+      if (action === 'heartbeat') return { ok: true }
+      return { ok: true, rooms: [], activeRooms: [] }
+    })
+    document.documentElement.dataset.theme = theme
+    try {
+      const { container } = renderMultiplayer(authValue({ paid: true, displayName: 'Craque 1' }), { initialCode: 'ABC123' })
+      await screen.findByText('Craque 7', { selector: '.player-seat .team-name-copy' })
+      const seats = [...container.querySelectorAll('.player-seat.is-patron-frame')]
+      expect(seats).toHaveLength(MULTIPLAYER_PATRON_FRAMES.length + 1)
+      expect([...container.querySelectorAll('.player-seat.is-patron-frame .seat-badge-row > *')].map((badge) => badge.textContent))
+        .toEqual(['PATRONO', 'HOST', 'PATRONO', 'ADMIN', 'PATRONO', 'PATRONO', 'PATRONO', 'PATRONO'])
+      for (const seat of seats) {
+        expect([...seat.classList].filter((name) => name === 'is-offline' || name === 'is-idle')).toEqual(presence === 'online' ? [] : [`is-${presence}`])
+        const texts = [...seat.querySelectorAll('.seat-num, .seat-club-primary, .team-name-copy, .member-flourish, .club-player-title, .club-featured-medal, .seat-status')]
+        expect(texts).toHaveLength(seat === seats.at(-1) ? 4 : 6)
+        for (const text of texts) {
+          const plate = [...seat.children].find((child) => child.contains(text))!
+          // The scene moves behind the plate: white is the brightest it can get.
+          expect(textContrast(css, text, { r: 255, g: 255, b: 255, a: 1 }, plate), `${seat.className} ${text.className}`).toBeGreaterThanOrEqual(4.5)
+          // Its glints pass in front of anything that is not raised above them.
+          expect(css.winners(plate).get('position')?.value).toBe('relative')
+          expect(css.winners(plate).get('z-index')?.value).toBe('1')
+        }
+        // An online badge keeps the colors it has on every screen. A faded one has to stay readable.
+        for (const badge of presence === 'online' ? [] : seat.querySelectorAll('.seat-badge-row > *')) {
+          const plate = [...seat.children].find((child) => child.contains(badge))!
+          expect(textContrast(css, badge, { r: 255, g: 255, b: 255, a: 1 }, plate), `${seat.className} ${badge.className}`).toBeGreaterThanOrEqual(4.5)
+          if (badge.matches('.is-patron')) expect(css.winners(badge).get('text-shadow')?.value).toBe('none')
+        }
+        // The tight pink glow of the name is almost as light as its letters.
+        expect(css.winners(seat).get('--patron-name-glow')?.value).toBe('0 0 0 transparent')
+        // A faded seat has no room for the wide one either.
+        expect(css.winners(seat).get('--patron-name-halo')?.value).toBe(presence === 'online' ? undefined : '0 0 0 transparent')
+        if (presence !== 'online') expect(css.winners(seat.querySelector('.member-flourish')!).get('text-shadow')?.value).toBe('none')
+      }
+    } finally {
+      delete document.documentElement.dataset.theme
+    }
   })
 
   it('marks the seat name and the club name as Portuguese in every UI language, and not the badges', async () => {

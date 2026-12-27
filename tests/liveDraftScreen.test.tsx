@@ -5,6 +5,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { setLang } from '../src/i18n'
 import type { LiveDraftMeView, LiveDraftPick, LiveDraftPos, LiveDraftView } from '../src/multiplayerLiveDraft'
 import {
+  LIVE_DRAFT_POLLING,
   formatClock,
   liveDraftPollDelayMs,
   liveDraftServerList,
@@ -110,7 +111,7 @@ describe('Live draft screen', () => {
     render(<LiveDraft code="ROOM1" playerId="p1" playerToken="t1" />)
 
     expect(await screen.findByText('Rodada 4/11')).toBeTruthy()
-    expect(mocks.request).toHaveBeenCalledWith('live_draft_state', expect.objectContaining({ code: 'ROOM1', playerId: 'p1', playerToken: 't1' }))
+    expect(mocks.request).toHaveBeenCalledWith('live_draft_state', expect.objectContaining({ code: 'ROOM1', playerId: 'p1', playerToken: 't1' }), LIVE_DRAFT_POLLING.stuckMs)
     expect(screen.getByText(/Sua prioridade: 5ª de 16\./)).toBeTruthy()
     const fit = screen.getByText('4 jogadores servem pra você')
     expect(fit.closest('.live-draft-fit')?.className).toContain('is-amber')
@@ -204,7 +205,7 @@ describe('Live draft screen', () => {
     respondWith(view({ me: null }))
     const watching = render(<LiveDraft code="ROOM1" />)
     expect(await screen.findByText(/Os técnicos escolhem em segredo/)).toBeTruthy()
-    expect(mocks.request).toHaveBeenCalledWith('live_draft_state', { code: 'ROOM1' })
+    expect(mocks.request).toHaveBeenCalledWith('live_draft_state', { code: 'ROOM1' }, LIVE_DRAFT_POLLING.stuckMs)
     for (const row of screen.getAllByRole('button', { name: /Taffarel|Jorginho|Branco|Romário|Dunga/ })) {
       expect((row as HTMLButtonElement).disabled).toBe(true)
     }

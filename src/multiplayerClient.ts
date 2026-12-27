@@ -37,9 +37,6 @@ import type { LiveDraftActResult, LiveDraftView } from './multiplayerLiveDraft'
 const SESSION_PREFIX = '38-0:multi-session:'
 const BROADCAST_INVALIDATION_COOLDOWN_MS = 1_500
 const REQUEST_TIMEOUT_MS = 12_000
-// The live draft polls one request at a time in a phase of 15 to 20 s, so a request that never
-// answers must not hold the board for 12 s. This is a read: asking again is safe.
-const LIVE_DRAFT_STATE_TIMEOUT_MS = 5_000
 const RETRY_DELAYS_MS = [450, 1_100, 2_400]
 const RESUBSCRIBE_BASE_DELAY_MS = 5_000
 const RESUBSCRIBE_MAX_DELAY_MS = 60_000
@@ -362,21 +359,25 @@ export function loadMultiplayerSession(code: string, scope?: StorageScope): Mult
   }
 }
 
-export async function multiplayerRequest(action: MultiplayerAction, payload: RequestPayload = {}): Promise<MultiplayerResponse> {
+// timeoutMs applies to each attempt on the legacy function, not to a Durable Object room.
+export async function multiplayerRequest(
+  action: MultiplayerAction,
+  payload: RequestPayload = {},
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
+): Promise<MultiplayerResponse> {
   // A Durable Object room (a 7-character code, with `mp_room_do` on) answers on its socket; the
   // module is loaded only then (src/mpRoomRoute.ts).
   if (mpRoomRoutesRequest(action, payload.code)) return (await import('./mpRoomTransport')).mpRoomRequest(action, payload)
   // The lobby lists also hold the rooms of mp-api with the switch on (src/mpRoomLists.ts).
-  if (mpRoomListsRequest(action)) return (await import('./mpRoomLists')).mpRoomListRequest(action, () => functionRequest(action, payload))
-  return functionRequest(action, payload)
+  if (mpRoomListsRequest(action)) return (await import('./mpRoomLists')).mpRoomListRequest(action, () => functionRequest(action, payload, timeoutMs))
+  return functionRequest(action, payload, timeoutMs)
 }
 
 // A request to the legacy function (multiplayer-room), with its retries.
-async function functionRequest(action: MultiplayerAction, payload: RequestPayload): Promise<MultiplayerResponse> {
+async function functionRequest(action: MultiplayerAction, payload: RequestPayload, timeoutMs: number): Promise<MultiplayerResponse> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const shouldRetry = canRetryAction(action, payload)
-  const timeoutMs = action === 'live_draft_state' ? LIVE_DRAFT_STATE_TIMEOUT_MS : REQUEST_TIMEOUT_MS
   let last: MultiplayerResponse = { ok: false, error: 'function-failed' }
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
     let timeout: ReturnType<typeof setTimeout> | null = null

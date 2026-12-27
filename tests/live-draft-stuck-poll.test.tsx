@@ -13,7 +13,7 @@ vi.mock('../src/lib/supabase', () => ({
 }))
 
 const STATE_TIMEOUT_MS = 5_000
-const OTHER_TIMEOUT_MS = 12_000
+const DEFAULT_TIMEOUT_MS = 12_000
 // The fake clock runs a timer of 0 ms one millisecond later.
 const AT_ONCE_MS = 1
 const SEAT = { code: 'ROOM1', playerId: 'p1', playerToken: 't1', enabled: true }
@@ -80,7 +80,7 @@ afterEach(() => {
 
 describe('request limit of the room function', () => {
   // A Record, so a new action has to be listed here.
-  const others: Record<Exclude<MultiplayerAction, 'live_draft_state'>, true> = {
+  const actions: Record<MultiplayerAction, true> = {
     list_public: true,
     list_my_rooms: true,
     get_room: true,
@@ -105,14 +105,15 @@ describe('request limit of the room function', () => {
     admin_reset_name: true,
     leave_room: true,
     heartbeat: true,
+    live_draft_state: true,
     live_draft_act: true,
   }
 
   it.each([
-    ['live_draft_state', STATE_TIMEOUT_MS] as const,
-    ...(Object.keys(others) as MultiplayerAction[]).map((action) => [action, OTHER_TIMEOUT_MS] as const),
-  ])('gives up on %s after %i ms', async (action, limit) => {
-    void multiplayerRequest(action, { code: 'ROOM1' })
+    ...(Object.keys(actions) as MultiplayerAction[]).map((action) => [action, DEFAULT_TIMEOUT_MS, undefined] as const),
+    ['live_draft_state', STATE_TIMEOUT_MS, STATE_TIMEOUT_MS] as const,
+  ])('gives up on %s after %i ms (limit given: %s)', async (action, limit, given) => {
+    void multiplayerRequest(action, { code: 'ROOM1' }, given)
     await vi.advanceTimersByTimeAsync(limit - 1)
     expect(calls).toHaveLength(1)
     expect(consoleError).not.toHaveBeenCalled()
@@ -144,9 +145,9 @@ describe('live draft with a stuck poll', () => {
 
   it('goes back to the error interval when timeouts repeat, until a poll answers', async () => {
     await openDraft()
-    await advance(30_000)
+    await advance(55_000)
     const starts = callsOf('live_draft_state').map((call) => call.at)
-    const gap = STATE_TIMEOUT_MS + LIVE_DRAFT_POLLING.errorMs
+    const gap = DEFAULT_TIMEOUT_MS + LIVE_DRAFT_POLLING.errorMs
     const second = STATE_TIMEOUT_MS + AT_ONCE_MS
     expect(starts).toEqual([0, second, second + gap, second + 2 * gap, second + 3 * gap])
 
@@ -157,6 +158,24 @@ describe('live draft with a stuck poll', () => {
     await advance(STATE_TIMEOUT_MS + AT_ONCE_MS)
     expect(calls).toHaveLength(7)
     expect(calls[6].at - calls[5].at).toBe(STATE_TIMEOUT_MS + AT_ONCE_MS)
+  })
+
+  it.each([6_000, 9_000])('keeps updating the board when every answer takes %i ms', async (answerMs) => {
+    let version = 0
+    mocks.invoke.mockImplementation(() => new Promise((resolve) => {
+      version += 1
+      const data = drafting(version)
+      setTimeout(() => resolve({ data, error: null }), answerMs)
+    }))
+    const { result } = renderHook(() => useLiveDraft(SEAT))
+    const seen = new Set<number>()
+    for (let elapsed = 0; elapsed < 120_000; elapsed += 500) {
+      await advance(500)
+      if (result.current.view) seen.add(result.current.view.version)
+    }
+    // One poll of 5 s is dropped, the next one gets its answer, and the cycle starts again.
+    const cycleMs = STATE_TIMEOUT_MS + AT_ONCE_MS + answerMs + LIVE_DRAFT_POLLING.baseMs
+    expect(seen.size).toBeGreaterThanOrEqual(Math.floor(120_000 / cycleMs))
   })
 
   it.each([
@@ -202,7 +221,7 @@ describe('live_draft_act with no answer', () => {
     await advance(0)
     let outcome: unknown = 'waiting'
     act(() => { void result.current.act(2).then((value) => { outcome = value }) })
-    await advance(OTHER_TIMEOUT_MS - 1)
+    await advance(DEFAULT_TIMEOUT_MS - 1)
     expect(outcome).toBe('waiting')
     await advance(1)
     expect(outcome).toBeNull()
@@ -215,7 +234,7 @@ describe('live_draft_act with no answer', () => {
     calls[0].answer(drafting(3))
     await advance(0)
     act(() => { result.current.toggleListPlayer(2) })
-    await advance(OTHER_TIMEOUT_MS - 1)
+    await advance(DEFAULT_TIMEOUT_MS - 1)
     expect(result.current.listSaving).toBe(true)
     await advance(1)
     expect(result.current.listSaving).toBe(false)

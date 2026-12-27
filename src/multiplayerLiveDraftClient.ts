@@ -6,8 +6,10 @@
 // retries (canRetryAction in src/multiplayerClient.ts): a claim that the server already applied
 // must not be sent again.
 //
-// A poll that times out (5 s) is asked again at once, one time. If the next one times out too, the
-// polls go back to the error interval, like after any other failure.
+// A poll that times out (stuckMs) is asked again at once, one time. If the next one times out too,
+// the polls go back to the error interval, like after any other failure. Asking again is safe:
+// live_draft_state can advance the draft, but the server writes with a version check and commits
+// the XIs once.
 //
 // Rules 2 (view.rules = 2): the human builds a ranked list. The hook keeps the list in memory while
 // a change is unsent or in flight, and it sends the full list (squadIndexes). It never runs two
@@ -30,6 +32,10 @@ export const LIVE_DRAFT_POLLING = {
   // Spreads the phase-end polls of every viewer, so they do not reach the server in the same instant.
   phaseEndJitterMs: 300,
   errorMs: 3_000,
+  // One poll runs at a time in a phase of 15 to 20 s, so a stuck one must not hold the board for the
+  // default limit. The polls after a timeout do get the default limit: with a server that always
+  // takes longer than this, a short limit on every poll would drop every answer.
+  stuckMs: 5_000,
 } as const
 
 export interface LiveDraftSeat {
@@ -60,12 +66,12 @@ function liveDraftResponse(res: Awaited<ReturnType<typeof multiplayerRequest>>):
   }
 }
 
-export async function fetchLiveDraftState(seat: LiveDraftSeat, version?: number): Promise<LiveDraftResponse> {
+export async function fetchLiveDraftState(seat: LiveDraftSeat, version?: number, timeoutMs?: number): Promise<LiveDraftResponse> {
   const res = await multiplayerRequest('live_draft_state', {
     code: seat.code,
     ...seatPayload(seat),
     ...(version != null ? { version } : {}),
-  })
+  }, timeoutMs)
   return liveDraftResponse(res)
 }
 
@@ -230,7 +236,7 @@ export function useLiveDraft({ code, playerId, playerToken, enabled }: LiveDraft
       let failed: boolean
       let status: string | null = null
       try {
-        const res = await fetchLiveDraftState(seat, viewRef.current?.version)
+        const res = await fetchLiveDraftState(seat, viewRef.current?.version, timeoutsInARow === 0 ? LIVE_DRAFT_POLLING.stuckMs : undefined)
         if (cancelled) return
         failed = !res.ok
         timeoutsInARow = res.error === 'request-timeout' ? timeoutsInARow + 1 : 0

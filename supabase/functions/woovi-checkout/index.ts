@@ -24,6 +24,7 @@ import {
   wooviAttemptOpen,
   wooviChargeBeingCreated,
   wooviChargeEnded,
+  WOOVI_MANDATE_CREATING_MS,
   type CheckoutReply,
   type CheckoutStep,
 } from '../_shared/promoCharges.ts'
@@ -31,6 +32,7 @@ import { resolveGiftRoomContext } from '../_shared/roomGift.ts'
 import {
   bindDeferredWooviMandate,
   closeStaleWooviMandate,
+  wooviMandateClosed,
   normalizeWooviCustomer,
   wooviApiBaseUrl,
   WooviApiError,
@@ -278,7 +280,7 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       if (mandate.close.length > 0 && !customer) return refuseCustomer()
       for (const { row, reason } of mandate.close) {
         // Woovi may still be creating it, and a mandate it does not know yet cannot be canceled.
-        if (wooviChargeBeingCreated(row.provider_status, row.updated_at)) {
+        if (wooviChargeBeingCreated(row.provider_status, row.updated_at, Date.now(), WOOVI_MANDATE_CREATING_MS)) {
           return json({ error: 'woovi-checkout-in-progress' }, 409)
         }
         const refusal = await closeMandate(row, reason)
@@ -459,6 +461,10 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
     const chargedAmount = Number(claim.amount)
     const amountBrl = Number.isFinite(chargedAmount) && chargedAmount > 0 ? chargedAmount : plan.amount
     const recurring = plan.recurring
+    // A checkout of another plan may close this attempt while Woovi creates its mandate. A failure is
+    // written only over an open status, or over the one this request found and resumed.
+    const openStatuses = ['started', 'error', 'approved']
+    const writableStatuses = [...openStatuses, ...(existing?.status ? [String(existing.status)] : [])]
     const subscriptionBody = (value: WooviRecurringStart | null) => wooviSubscriptionBody(
       correlationID, customer!, new Date(), plan, value?.mode === 'deferred' ? value.firstChargeAt : undefined,
     )
@@ -494,11 +500,12 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       // indeterminate and keeps the claim as it was. That includes a 400 of the read that comes
       // before the create: it is no refusal of the payer and must not ask the form for an address.
       const refusal = recurring && error instanceof WooviCreateRefusedError ? error : null
-      const { error: evidenceError } = await admin.from('billing_attempts').update({
+      const evidence = admin.from('billing_attempts').update({
         error: error instanceof WooviApiError ? error.diagnostic : 'woovi-checkout-failed',
         ...(refusal ? { provider_status: 'CREATE_REFUSED' } : {}),
         updated_at: new Date().toISOString(),
       }).eq('provider', 'woovi').eq('attempt_key', attemptKey).eq('user_id', user.id)
+      const { error: evidenceError } = await (recurring ? evidence.in('status', writableStatuses) : evidence)
       if (evidenceError) console.error('[woovi-checkout] could not persist provider failure')
       if (refusal) {
         // The short form sends no address. Woovi's guide and its help center disagree on whether
@@ -527,8 +534,9 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       const invalid = admin.from('billing_attempts').update({
         status: 'error', error: 'invalid-woovi-checkout-response', updated_at: new Date().toISOString(),
       }).eq('provider', 'woovi').eq('attempt_key', attemptKey)
-      // A Black Friday claim closed meanwhile stays closed: `error` would count it as open again.
-      await (promoOnceKey ? invalid.in('status', ['started', 'error']) : invalid)
+      // A Black Friday or PIX Automático claim closed meanwhile stays closed: `error` would count it
+      // as open again.
+      await (promoOnceKey || recurring ? invalid.in('status', ['started', 'error']) : invalid)
       return json({ error: 'invalid-woovi-checkout-response' }, 502)
     }
     // A Black Friday QR resumed after it expired never shows again: the attempt closes and the client
@@ -546,7 +554,7 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       return json({ ok: false, error: 'woovi-active-checkout', resumeAttemptId: crypto.randomUUID() }, 409)
     }
 
-    const save = admin.from('billing_attempts').update({
+    const save = () => admin.from('billing_attempts').update({
       customer_id: details.customerId,
       subscription_id: recurring ? details.providerId : null,
       payment_id: recurring ? null : details.providerId,
@@ -558,8 +566,27 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
     // Black Friday: the claim may have been closed while Woovi created this charge (another checkout
     // of the offer found it abandoned and opened its own). The charge is saved only on an open claim
     // (or a paid one, resumed); otherwise it is deleted at Woovi and its QR never shows (review, 11/11).
-    const saved = promoOnceKey ? await save.in('status', ['started', 'error', 'approved']).select('attempt_key') : await save
-    if (saved.error) return json({ error: 'woovi-checkout-not-saved' }, 500)
+    // PIX Automático: the same, when its mandate was canceled meanwhile.
+    let saved = promoOnceKey || recurring
+      ? await save().in('status', openStatuses).select('attempt_key')
+      : await save()
+    let mandateClosed = false
+    // An event (a refused installment) moves the attempt too, and its mandate is still payable. Only a
+    // canceled one is over; any other attempt is saved over exactly as it was just read.
+    for (let reads = 0; recurring && !saved.error && !saved.data?.length && !mandateClosed && reads < 3; reads++) {
+      const { data: moved, error: movedError } = await admin.from('billing_attempts')
+        .select('status,provider_status,updated_at')
+        .eq('provider', 'woovi').eq('attempt_key', attemptKey).eq('user_id', user.id)
+        .maybeSingle()
+      if (movedError || !moved) return json({ error: 'woovi-checkout-not-saved' }, 500)
+      mandateClosed = wooviMandateClosed(moved)
+      if (!mandateClosed) {
+        saved = await save().eq('status', moved.status).eq('updated_at', moved.updated_at).select('attempt_key')
+      }
+    }
+    if (saved.error || (recurring && !mandateClosed && !saved.data?.length)) {
+      return json({ error: 'woovi-checkout-not-saved' }, 500)
+    }
     if (promoOnceKey && !saved.data?.length) {
       const deleted = await deleteOrphanWooviCharge({
         provider: 'woovi', attemptKey, plan: plan.key, checkoutId: correlationID, paymentId: details.providerId,
@@ -567,6 +594,19 @@ Deno.serve(withSentry('woovi-checkout', async (req) => {
       console.warn('[woovi-checkout] promo claim closed while its charge was created',
         JSON.stringify({ plan: plan.key, attempt: attemptKey, charge: details.providerId, deleted }))
       return json({ error: 'billing-promo-pending' }, 409)
+    }
+    if (mandateClosed) {
+      // Two mandates must never be alive: this one ends at Woovi and its code never shows. The page
+      // is not sent to a fresh attempt, which would close the plan the account asked for last.
+      console.warn('[woovi-checkout] attempt closed while its mandate was created', plan.key)
+      const refusal = await closeMandate({
+        attempt_key: attemptKey,
+        checkout_id: correlationID,
+        subscription_id: details.providerId,
+        customer_id: details.customerId,
+        context: start ? { recurringStart: start } : null,
+      }, 'plan-switched')
+      return refusal ?? reply(activeCheckoutReply())
     }
     const { data: targetSaved, error: targetError } = await admin.rpc('upsert_woovi_reconcile_target', {
       p_correlation_id: correlationID,

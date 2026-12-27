@@ -341,7 +341,6 @@
 .room-now-panel > .room-broadcast-grid { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
 .room-now-panel > .room-ready-panel { grid-column: 2; grid-row: 2 / span 2; }
 .room-now-panel > .multiplayer-elimination-note { grid-column: 1; }
-.room-now-panel .room-other-matches .live-ticker { max-height: 200px; overflow-y: auto; }
 .room-now-panel .room-other-matches h3 { margin: 0; font-size: 18px; padding: 8px 12px; }
 .room-ready-panel { min-width: 0; padding: 22px; color: #faf3e3; background: #24241e; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .room-ready-panel h2 { font: 400 32px/1.25 'Anton', sans-serif; margin: 8px 0 18px; text-transform: uppercase; }

@@ -15,6 +15,8 @@ import { fileURLToPath } from 'node:url'
 export const SCHEMA = 'faberi.ci-metrics/v1'
 // A file that only a probe branch adds, to prove that a lint finding is recorded.
 export const LINT_PROBE = 'tests/ci-metrics-probe.ts'
+// The reporter that vitest.config.ts adds in CI. It names the report after the attempt.
+const VITEST_REPORTER = './scripts/vitest-ci-reporter.mjs'
 
 /**
  * The sources each job is expected to leave, with the id of the step that writes them. A step with
@@ -138,13 +140,14 @@ export function lintRows(findings) {
   return [...rows.values()]
 }
 
-/** The findings of Knip's JSON report, by issue type. The names of the symbols are left out. */
-export const knipFindings = report => (report?.issues ?? []).flatMap(({ file, ...types }) => Object.entries(types)
-  .filter(([type, items]) => type !== 'owners' && Array.isArray(items))
-  .flatMap(([type, items]) => items.map(item => {
-    const { line = null, col = null } = (Array.isArray(item) ? item[0] : item) ?? {}
-    return { file, rule: `knip/${type}`, severity: 'error', line, column: col }
-  })))
+/** What Knip reported, by issue type: `issues` is type -> file -> symbol. The names of the symbols are left out. */
+export const knipFindings = ({ report, issues }, cwd) => Object.keys(report)
+  .filter(type => report[type])
+  .flatMap(type => Object.values(issues[type]).flatMap(found => Object.values(found)).map(issue => {
+    // Duplicates and cycles have their places in a list.
+    const { line = null, col = null } = issue.symbols?.[0] ?? issue
+    return { file: relative(cwd, issue.filePath).split(sep).join('/'), rule: `knip/${type}`, severity: 'error', line, column: col }
+  }))
 
 const cycleFindings = added => added.map(cycle => ({ file: cycle.split(' -> ')[0], rule: 'dpdm/circular', severity: 'error' }))
 
@@ -200,7 +203,7 @@ export function collect({ job, status, steps, raw, cwd }) {
     const suppressions = data => Object.entries(data).map(([list, { current, baseline }]) => ({ kind: 'suppressions', list, current, baseline }))
     from('suppressions-eslint', data => add('suppressions:eslint', suppressions(data)))
     from('suppressions-dead-code', data => add('suppressions:dead-code', suppressions(data)))
-    from('knip', data => add('knip', lintRows(knipFindings(data))))
+    from('knip', data => add('knip', lintRows(knipFindings(data, cwd))))
     from('import-cycles', data => add('import-cycles', lintRows(cycleFindings(data.added))))
     from('eslint', data => add('eslint', lintRows(data)))
   }
@@ -219,7 +222,7 @@ export function rerunArgs(report, cwd) {
   const names = `^(?:${[...new Set(broken.map(row => escapeRegExp(row.name)))].join('|')})$`
   // A file that failed outside its tests has no name to select. Linux refuses an argument over 128 KiB.
   const byName = broken.every(row => row.name) && Buffer.byteLength(names) < 100_000
-  return ['vitest', 'run', ...files, ...(byName ? ['-t', names] : []), '--reporter=default', '--reporter=json']
+  return ['vitest', 'run', ...files, ...(byName ? ['-t', names] : []), '--reporter=default', `--reporter=${VITEST_REPORTER}`]
 }
 
 const COMMANDS = {
@@ -241,7 +244,6 @@ const COMMANDS = {
     const path = join(process.env.CI_METRICS_DIR ?? '', 'vitest-1.json')
     const args = existsSync(path) ? rerunArgs(readJson(path), process.cwd()) : null
     if (!args) return console.log('ci-metrics: no failed test to rerun')
-    // vitest.config.ts names the report after the attempt.
     spawnSync('npx', args, { stdio: 'inherit', env: { ...process.env, CI_METRICS_ATTEMPT: '2' } })
   },
 }

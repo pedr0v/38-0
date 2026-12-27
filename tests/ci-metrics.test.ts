@@ -1,9 +1,9 @@
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
-import { GATES, LINT_PROBE, SCHEMA, SOURCES, classifyFailure, collect, envelope, rerunArgs } from '../scripts/ci-metrics.mjs'
+import { GATES, LINT_PROBE, SCHEMA, SOURCES, classifyFailure, collect, envelope, knipFindings, rerunArgs } from '../scripts/ci-metrics.mjs'
 import { API_ONLY, JOBS, SHARDS, cleanRow, joinAttempt, readFragment, summarize } from '../scripts/ci-metrics-summary.mjs'
 import { findings } from '../scripts/eslint-ci-formatter.mjs'
 
@@ -116,7 +116,15 @@ describe('the fragment of a job', () => {
         'suppressions-eslint': { eslint: { current: 2, baseline: 3 } },
         'suppressions-dead-code': { knip: { current: 5, baseline: 5 }, 'import-cycles': { current: 1, baseline: 1 } },
         'import-cycles': { added: ['src/a.ts -> src/b.ts'] },
-        knip: { issues: [{ file: 'src/a.ts', exports: [{ name: LEAK, line: 4, col: 2 }], files: [], owners: [{ name: LEAK }] }], suppressed: [{ file: 'src/z.ts', exports: [{ name: LEAK }] }] },
+        knip: {
+          report: { exports: true, files: true, duplicates: true, types: false },
+          issues: {
+            files: {},
+            exports: { 'src/a.ts': { [LEAK]: { filePath: `${cwd}/src/a.ts`, symbol: LEAK, line: 4, col: 2 } } },
+            duplicates: { 'src/b.ts': { [LEAK]: { filePath: `${cwd}/src/b.ts`, symbol: LEAK, symbols: [{ symbol: LEAK, line: 7, col: 1 }, { symbol: LEAK, line: 8, col: 1 }] } } },
+            types: { 'src/c.ts': { [LEAK]: { filePath: `${cwd}/src/c.ts`, symbol: LEAK } } },
+          },
+        },
         eslint: findings([{ filePath: `${cwd}/${LINT_PROBE}`, messages: [
           { ruleId: 'no-x', severity: 2, message: LEAK, line: 1, column: 3, source: LEAK },
           { ruleId: null, fatal: true, severity: 2, message: LEAK },
@@ -124,7 +132,7 @@ describe('the fragment of a job', () => {
       })[name] ?? null,
     })
     expect(rows.filter((row) => row.kind === 'lint').map(({ file, rule, line, synthetic }) => [file, rule, line, synthetic])).toEqual([
-      ['src/a.ts', 'knip/exports', 4, false], ['src/a.ts', 'dpdm/circular', null, false], [LINT_PROBE, 'no-x', 1, true], [LINT_PROBE, 'parse-error', null, true],
+      ['src/a.ts', 'knip/exports', 4, false], ['src/b.ts', 'knip/duplicates', 7, false], ['src/a.ts', 'dpdm/circular', null, false], [LINT_PROBE, 'no-x', 1, true], [LINT_PROBE, 'parse-error', null, true],
     ])
     expect(rows.filter((row) => row.kind === 'suppressions')).toHaveLength(3)
     expect(Object.keys(snapshot(rows)?.sources ?? {}).sort()).toEqual(Object.keys(SOURCES.lint).sort())
@@ -133,8 +141,8 @@ describe('the fragment of a job', () => {
 
   it('reruns only the failed tests, by name, or the whole file when it failed outside them', () => {
     const args = rerunArgs(report(module('tests/a.test.ts', [['costs $1 (a|b)', 'failed'], ['works', 'passed']]), module('tests/b.test.ts', [['works', 'passed']])), cwd)
-    expect(args).toEqual(['vitest', 'run', 'tests/a.test.ts', '-t', '^(?:group costs \\$1 \\(a\\|b\\))$', '--reporter=default', '--reporter=json'])
-    expect(rerunArgs(report(module('tests/a.test.ts', [], 'failed')), cwd)).toEqual(['vitest', 'run', 'tests/a.test.ts', '--reporter=default', '--reporter=json'])
+    expect(args).toEqual(['vitest', 'run', 'tests/a.test.ts', '-t', '^(?:group costs \\$1 \\(a\\|b\\))$', '--reporter=default', '--reporter=./scripts/vitest-ci-reporter.mjs'])
+    expect(rerunArgs(report(module('tests/a.test.ts', [], 'failed')), cwd)).toEqual(['vitest', 'run', 'tests/a.test.ts', '--reporter=default', '--reporter=./scripts/vitest-ci-reporter.mjs'])
     expect(rerunArgs(report(module('tests/a.test.ts', [['works', 'passed']])), cwd)).toBeNull()
   })
 
@@ -171,6 +179,87 @@ describe('the fragment of a job', () => {
         for (const row of rows.filter((candidate) => candidate.kind === kind)) expect(Object.keys(row).sort(), kind).toEqual([...common, ...own].sort())
       }
     }
+  })
+})
+
+describe('the reports of Vitest and Knip', () => {
+  // Both are written inside a required step. The real tools run here on a small project.
+  function project(files: Record<string, string>) {
+    const dir = temporaryDir()
+    for (const folder of ['node_modules', 'src', 'tests']) mkdirSync(join(dir, folder))
+    symlinkSync(join(root, 'scripts'), join(dir, 'scripts'))
+    // Not the whole folder: the caches of these runs stay in the project.
+    for (const name of ['.bin', 'vitest']) symlinkSync(join(root, 'node_modules', name), join(dir, 'node_modules', name))
+    for (const [file, text] of Object.entries(files)) writeFileSync(join(dir, file), text)
+    return dir
+  }
+  const run = (dir: string, command: string, args: string[], raw: string) => {
+    const env = { PATH: process.env.PATH, HOME: process.env.HOME, CI_METRICS_DIR: join(dir, raw) }
+    const result = spawnSync(command, args, { cwd: dir, encoding: 'utf8', env })
+    return { status: result.status, out: result.stdout + result.stderr }
+  }
+  // A folder at the path of the file: the write fails, for root too.
+  const block = (dir: string, name: string) => mkdirSync(join(dir, 'blocked', `${name}.json`), { recursive: true })
+  const rawFile = (dir: string, name: string) => JSON.parse(readFileSync(join(dir, 'raw', `${name}.json`), 'utf8'))
+
+  it('never change the result of Vitest, and the rerun leaves its own', () => {
+    const dir = project({
+      'vitest.config.mjs': `export { default } from ${JSON.stringify(join(root, 'vitest.config.ts'))}\n`,
+      'vitest.setup.ts': '',
+      'tests/good.test.ts': "import { expect, it } from 'vitest'\nit('good', () => expect(1).toBe(1))\n",
+      // Fails the first time only.
+      'tests/flaky.test.ts': "import { existsSync, writeFileSync } from 'node:fs'\nimport { expect, it } from 'vitest'\nit('flaky', () => {\n  const seen = existsSync('seen')\n  writeFileSync('seen', '')\n  expect(seen).toBe(true)\n})\n",
+    })
+    const vitest = (raw: string, ...files: string[]) => run(dir, join(dir, 'node_modules/.bin/vitest'), ['run', ...files], raw)
+    block(dir, 'vitest-1')
+
+    const passing = vitest('blocked', 'tests/good.test.ts')
+    expect(passing, passing.out).toMatchObject({ status: 0 })
+    expect(passing.out).toContain('ci-metrics: vitest-1 not recorded (EISDIR)')
+    const failing = vitest('blocked')
+    expect(failing, failing.out).toMatchObject({ status: 1 })
+    expect(failing.out).toContain('ci-metrics: vitest-1 not recorded (EISDIR)')
+
+    rmSync(join(dir, 'seen'))
+    expect(vitest('raw').status).toBe(1)
+    const rerun = run(dir, process.execPath, [join(root, 'scripts/ci-metrics.mjs'), 'rerun'], 'raw')
+    expect(rerun, rerun.out).toMatchObject({ status: 0 })
+    const rows: Row[] = collect({
+      job: 'test', status: 'failure', steps: { vitest: { outcome: 'failure' } }, cwd: realpathSync(dir), raw: (name: string) => rawFile(dir, name),
+    })
+    expect(rows.filter((row) => row.kind === 'test').map(({ file, result, attempt_in_job }) => [file, result, attempt_in_job]).sort()).toEqual([
+      ['tests/flaky.test.ts', 'fail', 1], ['tests/flaky.test.ts', 'pass', 2], ['tests/good.test.ts', 'pass', 1],
+    ])
+    expect(verdicts(rows)).toEqual(['flaky_same_env'])
+  })
+
+  it('never change the result of Knip', () => {
+    const dir = project({
+      'package.json': JSON.stringify({ name: 'project', version: '1.0.0', type: 'module' }),
+      'knip.jsonc': JSON.stringify({ entry: ['src/index.ts'], project: ['src/**/*.ts'] }),
+      'src/index.ts': "import { used } from './used'\nconsole.log(used)\n",
+      'src/used.ts': 'export const used = 1\n',
+    })
+    const knip = (raw: string) => run(dir, process.execPath, ['--input-type=module', '-e', `import { runKnip } from ${JSON.stringify(join(root, 'scripts/dead-code.mjs'))}\nconsole.log('passed:', runKnip(process.cwd()))`], raw)
+    block(dir, 'knip')
+
+    const passing = knip('blocked')
+    expect(passing.out).toContain('passed: true')
+    expect(passing.out).toContain('ci-metrics: knip not recorded (EISDIR)')
+    expect(knip('raw').out).toContain('passed: true')
+    expect(knipFindings(rawFile(dir, 'knip'), realpathSync(dir))).toEqual([])
+
+    writeFileSync(join(dir, 'src/used.ts'), 'export const used = 1\nexport const extra = 2\n')
+    writeFileSync(join(dir, 'src/unused.ts'), 'export {}\n')
+    const failing = knip('blocked')
+    expect(failing.out).toContain('passed: false')
+    expect(failing.out).toContain('src/unused.ts')
+    expect(failing.out).toContain('ci-metrics: knip not recorded (EISDIR)')
+    expect(knip('raw').out).toContain('passed: false')
+    expect(knipFindings(rawFile(dir, 'knip'), realpathSync(dir))).toEqual([
+      { file: 'src/unused.ts', rule: 'knip/files', severity: 'error', line: null, column: null },
+      { file: 'src/used.ts', rule: 'knip/exports', severity: 'error', line: 2, column: 14 },
+    ])
   })
 })
 

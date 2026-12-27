@@ -31,7 +31,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { GROWTH_FILE, GrowthError, checkDeclared, newDeclarations } from './baseline-growth.mjs'
-import { rawPath, writeRaw } from './ci-metrics-raw.mjs'
+import { writeRaw } from './ci-metrics-raw.mjs'
 
 export const KNIP_SUPPRESSIONS = '.knip-suppressions.json'
 export const CYCLES_FILE = 'import-cycles.json'
@@ -366,11 +366,11 @@ const readOrNull = path => {
 const bin = (cwd, name) => join(cwd, 'node_modules', '.bin', name)
 
 const KNIP_ARGS = ['--config', 'knip.jsonc', '--no-progress', '--cache', '--cache-location', 'node_modules/.cache/knip']
+const KNIP_REPORTER = fileURLToPath(new URL('knip-ci-reporter.mjs', import.meta.url))
 
 /** Runs Knip with its own report on the console. True when it passed. */
 export function runKnip(cwd, extra = ['--check-suppressions']) {
-  const raw = rawPath('knip')
-  const report = raw ? ['--reporter', 'symbols', '--reporter', 'json', '--output-file', `json=${raw}`] : []
+  const report = process.env.CI_METRICS_DIR ? ['--reporter', 'symbols', '--reporter', KNIP_REPORTER] : []
   return run(cwd, bin(cwd, 'knip'), [...KNIP_ARGS, ...extra, ...report], { allowExit1: true, inherit: true }).status === 0
 }
 

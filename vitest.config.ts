@@ -1,4 +1,3 @@
-import { join } from 'node:path'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { championsPoolAsJson } from './vitest.champions-json'
@@ -6,9 +5,8 @@ import { DurationShardSequencer } from './vitest.shard-sequencer'
 
 // CI also wants a JSON report, for scripts/ci-metrics.mjs. Naming a reporter drops the two that Vitest
 // picks by itself on Actions, so they are named too.
-const metricsDir = process.env.CI_METRICS_DIR
-const reporters = metricsDir
-  ? { reporters: ['default', 'github-actions', ['json', { outputFile: join(metricsDir, `vitest-${process.env.CI_METRICS_ATTEMPT ?? 1}.json`) }]] }
+const reporters = process.env.CI_METRICS_DIR
+  ? { reporters: ['default', 'github-actions', './scripts/vitest-ci-reporter.mjs'] }
   : {}
 
 // The engine tests run hundreds of full simulated seasons, so each test needs room to breathe.

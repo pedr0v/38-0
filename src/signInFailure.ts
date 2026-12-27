@@ -1,5 +1,6 @@
-// Why asking for an e-mail code, or confirming it, failed. The player reads a different text for each
-// cause, and analytics gets the cause alone: never the e-mail, the code or the text of the error.
+// Why asking for an e-mail code, confirming it, or starting a sign-in with Google or Apple failed. The
+// player reads a different text for each cause, and analytics gets the cause alone: never the e-mail,
+// the code or the text of the error.
 
 import { failureMessage, isBackendUnavailableError } from './backendStatus'
 import { L } from './i18n'
@@ -91,6 +92,11 @@ export function sendCodeFailureMessage(reason: SignInFailure | undefined, cause?
     'Check the e-mail and try again.',
     'Revisa el correo e inténtalo de nuevo.',
   )}`
+}
+
+/** The text when the sign-in with Google or Apple did not start: `base` names the provider. */
+export function socialSignInFailureMessage(base: string, reason: SignInFailure | undefined, cause?: string): string {
+  return reason === 'unavailable' ? unreachedMessage(base, cause) : failureMessage(base, cause)
 }
 
 /** The text when the code could not be confirmed. Only `wrong_code` blames the code. */

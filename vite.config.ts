@@ -5,6 +5,7 @@ import { execFileSync } from 'child_process'
 import { existsSync } from 'fs'
 import { resolve } from 'path'
 import { asyncStylesheetLinks } from './vite.async-css'
+import { lazyFilePreloads } from './vite.module-preload'
 import { squadLanguagePools } from './vite.squad-language-pools'
 import { nativeCompetitionBranding } from './vite.native-competition-branding'
 import { siteContentPages } from './vite.site-content'
@@ -89,6 +90,10 @@ export default defineConfig(({ command, mode }) => {
     build: {
       manifest: !playReference,
       sourcemap: sentry ? 'hidden' : false,
+      modulePreload: {
+        resolveDependencies: (file, dependencies, { hostType }) =>
+          hostType === 'js' ? lazyFilePreloads(file, dependencies) : dependencies,
+      },
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'index.html'),

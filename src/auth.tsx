@@ -23,7 +23,7 @@ import { claimPendingReferral, clearPendingReferral, prepareReferralSignup } fro
 import { forgetPushDevice } from './pushNotifications'
 import { ANALYTICS_OPT_OUT_KEY } from './posthog'
 import { syncAnalyticsOptOut } from './analyticsOptOutSync'
-import { reviewSignInFailure, signInFailure } from './signInFailure'
+import { reviewSignInFailure, signInFailure, thrownSignInFailure } from './signInFailure'
 import { clearPendingOAuth, isNewAccount, rememberPendingOAuth, trackOAuthCompletedOnce } from './analytics'
 import { onTabReturn } from './tabReturn'
 
@@ -557,9 +557,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithOAuth = async (provider: 'apple' | 'google') => {
     wakeAuth()
-    const supabase = await getSupabase()
-    if (!supabase) return { ok: false, error: 'cloud-disabled' }
     try {
+      const supabase = await getSupabase()
+      if (!supabase) return { ok: false, error: 'cloud-disabled' }
       const referralIntent = await prepareReferralSignup(provider)
       const redirect = NATIVE_APP_BUILD ? NATIVE_AUTH_REDIRECT : window.location.origin
       const redirectTo = referralIntent
@@ -574,7 +574,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       if (error) {
         clearPendingOAuth()
-        return { ok: false, error: error.message }
+        console.error('[auth] signInWithOAuth failed:', error)
+        return { ok: false, error: error.message, reason: signInFailure(error) }
       }
       if (NATIVE_APP_BUILD) {
         if (!data.url) return { ok: false, error: 'oauth-url-missing' }
@@ -587,7 +588,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { ok: true }
     } catch (e) {
       clearPendingOAuth()
-      return { ok: false, error: e instanceof Error ? e.message : 'oauth-failed' }
+      console.error('[auth] signInWithOAuth failed:', e)
+      return thrownSignInFailure(e)
     }
   }
 

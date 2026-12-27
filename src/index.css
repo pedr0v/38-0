@@ -8832,13 +8832,13 @@ table.standings {
   margin-bottom: 7px;
   font: 700 12px/1.25 'Courier Prime', monospace;
 }
+/* Three columns at most. 150px holds the swatch, the longest theme name and the crown. */
 .multiplayer-profile-theme-picker {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(150px, 30%), 1fr));
   gap: 9px;
 }
 .multiplayer-profile-theme {
-  position: relative;
   display: grid;
   grid-template-columns: 42px minmax(0, 1fr);
   gap: 9px;
@@ -8887,9 +8887,7 @@ table.standings {
   cursor: not-allowed;
 }
 .multiplayer-profile-theme-crown {
-  position: absolute;
-  top: 3px;
-  right: 4px;
+  grid-column: 3;
   display: grid;
   width: 20px;
   height: 20px;

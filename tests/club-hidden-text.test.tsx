@@ -6,7 +6,7 @@
 import './dom-setup'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BackButton } from '../src/components/BackButton'
 import { ClubCustomizer } from '../src/components/ClubCustomizer'
@@ -15,9 +15,15 @@ import type { ClubProfile } from '../src/clubProfile'
 import { setLang } from '../src/i18n'
 import { MULTIPLAYER_PATRON_FRAMES, type MultiplayerMedalAward } from '../src/multiplayerMedals'
 import { MULTIPLAYER_PROFILE_THEME_META } from '../src/multiplayerProfile'
+import type { PatronSeasonFrameWindow } from '../src/patronSeasonFrames'
 import { createCssResolver, gradientCentre, over, textContrast as contrast, type Rgba } from './css-computed'
 
 vi.mock('../src/clubProfile', () => ({ saveClubProfile: vi.fn() }))
+const season = vi.hoisted(() => ({ window: null as PatronSeasonFrameWindow | null }))
+vi.mock('../src/patronSeasonFrames', async (original) => ({
+  ...await original<typeof import('../src/patronSeasonFrames')>(),
+  fetchPatronSeasonFrameWindow: async () => season.window,
+}))
 
 const read = (path: string) => readFileSync(resolve(__dirname, path), 'utf8')
 const STYLESHEETS = ['../src/index.css', '../src/components/ClubIdentity.css', '../src/components/ClubProfileIdentity.css', '../src/screens/MultiplayerProfile.css', '../src/components/ClubCustomizer.css'].map(read)
@@ -37,6 +43,7 @@ const open = (profile: ClubProfile) => render(<main className="app"><ClubCustomi
 
 afterEach(() => {
   cleanup()
+  season.window = null
   delete document.documentElement.dataset.theme
 })
 
@@ -122,6 +129,14 @@ describe('frame samples', () => {
     expect(floor - 2 * (padding + border)).toBeGreaterThanOrEqual(74)
     // The category titles take a row of their own, not a column.
     for (const title of options.querySelectorAll('.club-option-category')) expect(css.winners(title).get('grid-column')?.value).toBe('1/-1')
+  })
+
+  it.each([320, 390, 768, 901, 1440])('leave the note of the season frames a whole row at %i px', async (width) => {
+    setLang('pt')
+    season.window = { seasonNumber: 7, medalKeys: ['patron_s7_listrada', 'patron_s7_faixa', 'patron_s7_aros'] }
+    const container = open(owner())
+    const note = await waitFor(() => container.querySelector('.club-season-frames>.club-season-frames-note') ?? Promise.reject(new Error('no note')))
+    expect(createCssResolver(STYLESHEETS, { width }).winners(note).get('grid-column')?.value).toBe('1/-1')
   })
 })
 

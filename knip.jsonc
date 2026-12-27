@@ -25,5 +25,6 @@
   // scripts/dead-code.mjs runs dpdm by its path in node_modules/.bin, which Knip does not follow.
   "ignoreDependencies": ["jsr", "npm", "dpdm"],
   // The Supabase CLI is installed on the machine that runs these scripts, not from npm.
-  "ignoreBinaries": ["supabase"]
+  // StrykerJS is installed by the only CI job that runs it (scripts/mutation.mjs).
+  "ignoreBinaries": ["supabase", "stryker"]
 }

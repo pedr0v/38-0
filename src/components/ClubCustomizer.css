@@ -102,7 +102,7 @@
 /* Unframed cards need paper; equipped frames own their background and silhouette. */
 .club-room-preview:not(.has-equipped-frame){background:var(--paper-card);border:2px solid var(--ink)}
 
-.club-frame-options>button>.club-option-lock{position:absolute;top:-8px;right:-2px;font-size:10px;padding:2px 5px}.club-options .member-badge{font-size:10px}:root[data-theme="dark"] .club-frame-options>button>.club-option-lock.is-patron{background-color:var(--paper-card)}
+.club-frame-options>button>.club-option-lock{position:absolute;top:-8px;right:-2px;font-size:10px;padding:2px 5px}:root[data-theme="dark"] .club-frame-options>button>.club-option-lock.is-patron{background-color:var(--paper-card)}
 #club-kit>.club-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}#club-kit>.club-options>button{min-width:0;padding:10px 6px;gap:8px;align-items:center;text-align:center;font-size:13px;overflow-wrap:break-word}
 .club-kit-lock{clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 4px}.club-kit-lock p{margin:0;font:14px/1.5 'Archivo Narrow',sans-serif;color:var(--ink-soft)}
 @media (max-width:900px){#club-kit>.club-options{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:760px){#club-kit>.club-options{gap:7px}}

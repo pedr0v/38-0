@@ -25,22 +25,6 @@ const DRAWN_SYMBOLS: Record<string, string[]> = {
   'src/components/RankingTable.css': ['.ranking-avatar .player-seat-frame-icon', '.ranking-avatar .player-frame-medal-seal.is-seat'],
 }
 
-/** The club profile and its editor grow in a change of their own. Delete this list with it. */
-const CLUB_PROFILE: Record<string, string[]> = {
-  'src/components/ClubCustomizer.css': [
-    '.club-preview-stats small',
-    '.club-options small',
-    '.club-controls fieldset>.club-tier-tag',
-    '.club-frame-options>button>small',
-    '.club-options .club-stadium>span',
-    '.club-broadcast-preview>.club-stadium',
-    '.club-broadcast-preview>small',
-    '.club-frame-options>button>.club-option-lock',
-    '.club-option-category .member-badge',
-  ],
-  'src/screens/MultiplayerProfile.css': ['.club-profile-page .multiplayer-profile-stats article span'],
-}
-
 /** Sizes the test cannot read, checked by hand: each one stays at 10px or more where it is used. */
 const CHECKED_BY_HAND: Record<string, Record<string, string>> = {
   // The tokens are read by a test below.
@@ -104,7 +88,7 @@ describe('small text', () => {
   it('writes no text under 10px', () => {
     const excused = ({ file, selector, size, px }: (typeof FOUND)[number]) => px === null
       ? CHECKED_BY_HAND[file]?.[selector] === size
-      : [DRAWN_SYMBOLS, CLUB_PROFILE].some((list) => list[file]?.includes(selector))
+      : DRAWN_SYMBOLS[file]?.includes(selector)
     const small = FOUND.filter((found) => !excused(found)).map(({ file, selector, size, px }) => `${file}: ${selector} (${px === null ? `cannot read ${size}` : `${px}px`})`)
     expect(small, HOW_TO_FIX).toEqual([])
   })
@@ -127,7 +111,7 @@ describe('small text', () => {
   })
 
   it('gives the member badge its size in the shared rule only', () => {
-    const sized = FILES.filter((file) => !(file in CLUB_PROFILE)).flatMap((file) => flatRules(readFileSync(resolve(ROOT, file), 'utf8'))
+    const sized = FILES.flatMap((file) => flatRules(readFileSync(resolve(ROOT, file), 'utf8'))
       .filter((rule) => declarations(rule.body).some(({ property }) => property === 'font' || property === 'font-size'))
       .flatMap((rule) => selectorsOf(rule.selector))
       .filter((selector) => /\.(member-badge|patron-badge|large-display-badge)(?![\w-])/.test(selector.replace(/:not\([^)]*\)/g, '')))

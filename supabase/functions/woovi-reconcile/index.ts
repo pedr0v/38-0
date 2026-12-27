@@ -18,6 +18,7 @@ import {
   wooviApiRequest,
   wooviInstallmentPaid,
   wooviInstallments,
+  wooviMandateEnded,
   wooviPlan,
   wooviText,
   type WooviRecord,
@@ -255,7 +256,7 @@ Deno.serve(withSentry('woovi-reconcile', async (req) => {
           event: 'PIX_AUTOMATIC_COBR_COMPLETED',
           correlationID: wooviText(installment.correlationID) ?? target.correlation_id,
           paymentSubscriptionGlobalID: wooviText(installment.paymentSubscriptionGlobalID) ?? subscriptionId,
-        })
+        }, { mandateEnded: wooviMandateEnded(subscription) })
         if (result.state === 'failed') throw new Error(result.reason)
         foundPaid = true
       }

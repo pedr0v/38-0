@@ -1469,11 +1469,12 @@ function takeoverEvidence(input: { plan: BrCheckoutPlan; previous: string; curre
  *   closed card subscription always, since the player may have resumed it or moved it to another
  *   price. Over a closed mandate, which does neither, only when a member plan left it charging and
  *   this plan ends more.
- * - `ended`: it would reopen the row, but it no longer renews (`mandateRenews`). The rail on the row
+ * - `ended`: it would reopen the row, but it no longer renews (`mandateState`). The rail on the row
  *   may be the only one the player kept, so the decision stays.
  * - `closed`: decided, nothing to ask again.
  * - `held`: the removal is pending for a plan that ends more. This one would decide to keep the
- *   rail and drop it, so it leaves the row alone.
+ *   rail and drop it, so it leaves the row alone. Not a removal of a card subscription that was given
+ *   up: nothing retries it, and a new mandate is only signed once the one that asked for it ended.
  */
 function takeoverOnRecord(
   rail: ReplacedRail,
@@ -1491,35 +1492,36 @@ function takeoverOnRecord(
   const decidedBy = text(context.replacedBy)
   const another = !!decidedBy && decidedBy !== current
   if (!pending) return another && rail === 'asaas' ? reopened : 'closed'
-  if (writer && endsEitherTier(rail, writer) && !endsEitherTier(rail, plan)) return 'held'
+  const retried = state === RAIL_STEP_FAILED || rail === 'woovi'
+  if (retried && writer && endsEitherTier(rail, writer) && !endsEitherTier(rail, plan)) return 'held'
   return another ? reopened : null
 }
 
 /**
  * Whether a Pix Automático mandate still renews, by what billing holds: the profile, and the cancel
  * row of the mandate, which stays after a grant writes the profile again. A mandate cancelled in the
- * bank is on the profile before its installments are read again (woovi-reconcile, woovi-status). A
- * read that fails says no: what depends on it removes a card subscription, which cannot be undone,
- * and the installment is read again in a few hours. Never throws.
+ * bank is on neither when the profile does not name it yet: woovi-reconcile and woovi-status say so
+ * to `processWooviPayment`. `unread` is a read that failed: it must not end a card subscription,
+ * which cannot be undone, and the installment is read again in a few hours. Never throws.
  */
-export async function mandateRenews(db: BillingDbClient, userId: string, mandate: string): Promise<boolean> {
+export async function mandateState(db: BillingDbClient, userId: string, mandate: string): Promise<'renews' | 'ended' | 'unread'> {
   try {
     const { data: profile, error: profileError } = await db.from('profiles')
       .select('woovi_subscription_id,woovi_canceled')
       .eq('id', userId)
       .maybeSingle()
     if (profileError) throw new Error(`profile-read-failed:${profileError.code ?? 'unknown'}`)
-    if (profile?.woovi_subscription_id === mandate && profile.woovi_canceled === true) return false
+    if (profile?.woovi_subscription_id === mandate && profile.woovi_canceled === true) return 'ended'
     const { data: canceled, error: canceledError } = await db.from('billing_attempts')
       .select('attempt_key')
       .eq('provider', 'woovi')
       .eq('attempt_key', mandateCancelKey(mandate))
       .maybeSingle()
     if (canceledError && canceledError.code !== 'PGRST116') throw new Error(`woovi-cancel-read-failed:${canceledError.code ?? 'unknown'}`)
-    return !canceled
+    return canceled ? 'ended' : 'renews'
   } catch (error) {
     console.warn('[membership-rails] mandate not read: it takes over no earlier decision', errorName(error))
-    return false
+    return 'unread'
   }
 }
 
@@ -1588,7 +1590,9 @@ export const RAIL_TAKEOVER_STEP = { asaas: CARD_REPLACED_EVENT, woovi: MANDATE_R
  * as it is (`recorded` is the row as the step read it), because the retry owns its wait and its
  * count. Not when that row is of another subscription and this one decides now (`takeoverOnRecord`):
  * the retry goes by the plan on the row, which may keep the rail, and may have given up. A failed
- * retry counts on the row, and at `RAIL_RETRY_LIMIT` the row stops being retried. Never throws.
+ * retry counts on the row, and at `RAIL_RETRY_LIMIT` the row stops being retried. When the row could
+ * not be read (`recorded` undefined), one that exists stays as it is: writing over it would drop the
+ * decision it holds and who decided before. Never throws.
  */
 async function recordTakeoverFailure(
   db: BillingDbClient,
@@ -1615,7 +1619,7 @@ async function recordTakeoverFailure(
       context: { ...step.evidence, retries: failed.retries },
       currency: 'BRL',
       ...failed.clock,
-    }, { onConflict: 'provider,attempt_key' })
+    }, { onConflict: 'provider,attempt_key', ignoreDuplicates: recorded === undefined })
     if (error) console.warn('[membership-rails] failure evidence not saved', error.code ?? 'unknown')
   } catch {
     console.warn('[membership-rails] failure evidence not saved', 'write-threw')

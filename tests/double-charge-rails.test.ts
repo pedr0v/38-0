@@ -174,12 +174,13 @@ function memoryDb(seed: { profile?: Row; attempts?: Row[] } = {}) {
         return { data: result.data?.[0] ?? null, error: result.error }
       },
       update: (row: Row) => { patch = row; return query },
-      upsert: async (row: Row) => {
+      upsert: async (row: Row, options?: { ignoreDuplicates?: boolean }) => {
         if (failed('upsert')) return { error: { code: 'XX000', message: 'write failed' } }
         const keys = CONFLICT_KEYS[table] ?? ['id']
         const defined = Object.fromEntries(Object.entries(row).filter(([, value]) => value !== undefined))
         const existing = rowsOf(table).find((item) => keys.every((key) => item[key] === defined[key]))
         const now = new Date().toISOString()
+        if (existing && options?.ignoreDuplicates) return { error: null }
         if (existing) Object.assign(existing, defined)
         else rowsOf(table).push({ created_at: now, updated_at: now, ...defined })
         return { error: null }
@@ -4528,10 +4529,10 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
     const provider = providers(db)
     provider.subscription('sub_card', { pay_card_1: 'RECEIVED', pay_card_2: 'PENDING' }, { value: price, status: paused ? 'INACTIVE' : 'ACTIVE' })
     vi.stubGlobal('fetch', provider.fetchImpl)
-    const pay = (mandate: 1 | 2, number = 1) => processWooviPayment(
+    const pay = (mandate: 1 | 2, number = 1, options: { mandateEnded?: boolean } = {}) => processWooviPayment(
       db as never,
       installmentPaid(mandate === 1 ? pixCorrelation : secondCorrelation, `mandate_${mandate}`, planOf(plans[mandate - 1]).amount * 100, number),
-      { railDeps: provider.deps },
+      { railDeps: provider.deps, ...options },
     )
     const sign = async (mandate: 1 | 2) => {
       expect((await openPixCheckout(db, plans[mandate - 1], mandate === 1 ? {} : { attemptId: secondAttempt })).status).toBe(200)
@@ -4755,7 +4756,17 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
     expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
   })
 
-  it('a second mandate cancelled before its first installment is granted decides nothing, though the grant writes it as running', async () => {
+  const attemptOf = (db: MemoryDb) => db.attempt('woovi', `attempt:${secondCorrelation}`)!
+  /** What `closeStaleWooviMandate` leaves on the attempt when another plan is asked for. */
+  const closeByCheckout = (db: MemoryDb) => Object.assign(attemptOf(db), { status: 'canceled', provider_status: 'CANCELED', error: 'plan-switched' })
+
+  it.each<[string, { before?: (db: MemoryDb) => void; duringGrant?: (db: MemoryDb) => void; options?: { mandateEnded: boolean } }]>([
+    ['on the profile, which names it since the approval', { before: (db) => { Object.assign(db.profile(), { woovi_subscription_id: 'mandate_2', woovi_canceled: true }) } }],
+    ['on its cancel row', { before: (db) => { db.tables.billing_attempts.push({ ...cancelRow }) } }],
+    ['by a checkout of another plan', { before: closeByCheckout }],
+    ['by a checkout of another plan, while the grant runs', { duringGrant: closeByCheckout }],
+    ['at the bank, as Woovi just answered', { options: { mandateEnded: true } }],
+  ])('a second mandate that ended before its first installment is granted decides nothing, nor does a replay: %s', async (_where, { before, duringGrant, options }) => {
     quiet()
     const account = accountOnCard({ paused: true })
     const { db, provider, pay } = account
@@ -4763,13 +4774,98 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
     account.cancelMandate()
     account.resumeCard()
     expect((await openPixCheckout(db, 'pix-recurring', { attemptId: secondAttempt })).status).toBe(200)
-    // Approved in the bank and cancelled there: the profile names it, and woovi-reconcile marked it.
-    db.profile().woovi_subscription_id = 'mandate_2'
-    const calls = provider.calls.length
+    expect(db.profile().woovi_subscription_id).toBe('mandate_1')
+    before?.(db)
+    const rpc = db.rpc.getMockImplementation()!
+    db.rpc.mockImplementation(async (name, args) => {
+      const answer = await rpc(name, args)
+      if (name === 'grant_billing_entitlement') duringGrant?.(db)
+      return answer
+    })
     const row = structuredClone(card(db)!)
-    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
-    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: false })
-    cardStays(account, calls, row)
+    const calls = provider.calls.length
+    await expect(pay(2, 1, options)).resolves.toMatchObject({ state: 'paid' })
+    // Known before the grant, it does not even read the card.
+    if (!duringGrant) expect(provider.calls.length).toBe(calls)
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+    // The webhook of the same installment again: it carries no answer of Woovi about the mandate.
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(card(db)).toEqual(row)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile().asaas_canceled).toBe(false)
+  })
+
+  it.each<[string, Price, Row]>([
+    ['a member one: it ends', 10, { status: 'canceled', provider_status: 'DELETED' }],
+    ['a Patrono one: it stays, and the row says why', 30, { status: 'ignored', provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron' }],
+  ])('a removal given up under a cancelled Patrono mandate does not hold the row of a member mandate. The card is %s', async (_what, price, outcome) => {
+    quiet()
+    const account = accountOnCard({ price, plans: ['patron-pix-recurring', 'pix-recurring'] })
+    const { db, provider } = account
+    provider.asaas.refuse.remove = true
+    await account.sign(1)
+    Object.assign(card(db)!, { provider_status: RAIL_STEP_GAVE_UP })
+    account.cancelMandate()
+    provider.asaas.refuse.remove = false
+    await account.sign(2)
+    expect(card(db)).toMatchObject({ ...outcome, context: { replacedBy: 'mandate_2', decidedBefore: ['mandate_1'] } })
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(price === 10)
+    await account.replaysAskNothing()
+  })
+
+  it('a removal still being retried under a Patrono mandate holds the row: a member mandate does not decide', async () => {
+    quiet()
+    const account = accountOnCard({ price: 30, plans: ['patron-pix-recurring', 'pix-recurring'] })
+    account.provider.asaas.refuse.remove = true
+    await account.sign(1)
+    account.cancelMandate()
+    const row = structuredClone(card(account.db)!)
+    expect(row).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_1' } })
+    await account.sign(2)
+    expect(card(account.db)).toEqual(row)
+  })
+
+  it('the cancel of a mandate given up under a Patrono card still holds its row against a member card', async () => {
+    quiet()
+    const { db, provider } = accountOnCard()
+    db.tables.billing_attempts.push({
+      provider: 'woovi', attempt_key: mandateReplacementKey('mandate_1'), user_id: userId, status: 'error', provider_status: RAIL_STEP_GAVE_UP,
+      context: { removed: 'mandate_1', replacedBy: 'sub_patron', plan: 'patron-card', retries: RAIL_RETRY_LIMIT },
+    })
+    const row = structuredClone(db.attempt('woovi', mandateReplacementKey('mandate_1'))!)
+    await expect(replacePixMandate(db as never, { userId, plan: planOf('card'), previous: 'mandate_1', current: 'sub_card' }, provider.deps)).resolves.toBe('skipped')
+    expect(db.attempt('woovi', mandateReplacementKey('mandate_1'))).toEqual(row)
+  })
+
+  it('a row that cannot be read keeps the decision it holds and who decided before', async () => {
+    quiet()
+    const account = accountOnCard({ paused: true })
+    const { db, pay } = account
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    account.provider.asaas.refuse.remove = true
+    await account.sign(2)
+    const row = structuredClone(card(db)!)
+    expect(row).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_2', decidedBefore: ['mandate_1'] } })
+    const from = db.from
+    let reads = 0
+    const spy = vi.spyOn(db, 'from').mockImplementation((name: string) => {
+      const query = from(name)
+      const eq = query.eq
+      query.eq = (column: string, value: unknown) => {
+        if (value === cardReplacementKey('sub_card')) {
+          reads++
+          query.maybeSingle = async () => ({ data: null, error: { code: 'XX000', message: 'read failed' } }) as never
+        }
+        return eq(column, value)
+      }
+      return query
+    })
+    await expect(pay(1)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(reads).toBeGreaterThan(0)
+    expect(card(db)).toEqual(row)
+    spy.mockRestore()
   })
 
   it('a late event of an earlier card subscription does not take the row back, and a removal a person asks for still runs', async () => {

@@ -570,7 +570,7 @@ export function wooviMandateClosedByCheckout(
 }
 
 // `EXPIRED` is not an end: it only says that one installment expired.
-function wooviMandateEnded(subscription: WooviRecord): boolean {
+export function wooviMandateEnded(subscription: WooviRecord): boolean {
   return [...MANDATE_ENDED, 'INACTIVE'].includes(wooviText(subscription.status)?.toUpperCase() ?? '')
     || MANDATE_ENDED.includes(wooviText(record(subscription.pixRecurring).status)?.toUpperCase() ?? '')
 }

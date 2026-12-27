@@ -11,7 +11,7 @@ import {
 import {
   railDepsFromEnv,
   cardEndsWithMandate,
-  mandateRenews,
+  mandateState,
   replaceCardSubscription,
   replacedRailsOf,
   replaceMembershipRails,
@@ -187,6 +187,8 @@ export interface WooviProcessOptions {
    * A failure here never rolls back the grant; the reconcile queue retries it.
    */
   onPatronUpgrade?: (context: WooviUpgradeContext) => Promise<void>
+  /** Woovi just answered that the mandate of this installment is over. Billing may not hold it yet. */
+  mandateEnded?: boolean
   /** Provider access to stop the rails a paid plan replaces. Defaults to the function's secrets. */
   railDeps?: RailDeps
 }
@@ -318,9 +320,12 @@ export async function processWooviPayment(
   const replacedMandate = switched.woovi && plan.tier === 'patron' ? switched.woovi : undefined
   // The card subscription this first installment ends below (`replaceCardSubscription`): the grant
   // then adds its month after the days already paid on the card (0278).
-  // Read once for both: the grant may write a mandate that already ended as running.
-  const currentRenews = !renewal && switched.asaas && proof.subscriptionId
-    ? await mandateRenews(db, userId, proof.subscriptionId) : undefined
+  // Read once for both. A checkout that closed the mandate leaves its reason on the attempt only.
+  const knownEnded = options.mandateEnded === true || wooviMandateClosedByCheckout(attempt)
+  const mandate = !renewal && switched.asaas && proof.subscriptionId
+    ? knownEnded ? 'ended' : await mandateState(db, userId, proof.subscriptionId)
+    : undefined
+  let currentRenews = mandate && mandate === 'renews'
   const endedCard = !renewal && switched.asaas && proof.subscriptionId
     && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas, current: proof.subscriptionId, currentRenews }, options.railDeps ?? railDepsFromEnv())
     ? switched.asaas : undefined
@@ -374,7 +379,8 @@ export async function processWooviPayment(
       woovi_charge_id: proof.chargeId,
       // A payment that crossed the close of its mandate is access all the same, but the profile must
       // hold that mandate as canceled: the next one paid takes its place, and the app cancels that one.
-      woovi_canceled: proof.kind === 'recurring' ? String(wooviMandateClosedByCheckout(attempt)) : undefined,
+      // The same for one that ended any other way, or a replay would read it as running.
+      woovi_canceled: proof.kind === 'recurring' ? String(knownEnded || mandate === 'ended') : undefined,
       _membership_renewal: renewal ? 'true' : undefined,
       _woovi_replaces: replacedMandate,
       _asaas_replaces: endedCard,
@@ -424,7 +430,10 @@ export async function processWooviPayment(
       console.error('[woovi] attempt not read again after the grant', errorMessage(error))
       return attempt
     })
-    if (wooviMandateClosedByCheckout(current)) await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+    if (wooviMandateClosedByCheckout(current)) {
+      await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+      currentRenews = false
+    }
   }
 
   // Move the recurring rail onto the patron price. The grant already landed, so a provider failure

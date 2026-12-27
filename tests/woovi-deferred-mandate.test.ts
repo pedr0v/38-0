@@ -1065,6 +1065,17 @@ describe('a PIX Automático of another plan is open and nobody authorized it', (
     expect(w.me()).toMatchObject({ paid: true })
   })
 
+  it.each(['woovi-reconcile', 'woovi-status'])('%s: a first installment paid on a mandate cancelled at the bank is access, and the profile holds it as canceled', async (name) => {
+    const { w, provider } = await started()
+    const mandate = provider.find(correlation())!
+    Object.assign(mandate, { status: 'INACTIVE', mandate: 'CANCELED', installments: [paidInstallment(mandate)] })
+    expect(w.me().woovi_subscription_id).toBeNull()
+    await edge(name, w.db)(post({ attemptId: ATTEMPT }))
+
+    expect(w.grants()).toHaveLength(1)
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: true })
+  })
+
   it('with Woovi down nothing closes or opens, and the next try works', async () => {
     const { w, provider } = await started()
     provider.setDown(true)

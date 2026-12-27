@@ -15,6 +15,7 @@ import {
   wooviInstallmentPaid,
   wooviInstallments,
   wooviMandateClosed,
+  wooviMandateEnded,
   wooviPlan,
   wooviRecurringStartOf,
   wooviText,
@@ -151,7 +152,7 @@ Deno.serve(withSentry('woovi-status', async (req) => {
           event: 'PIX_AUTOMATIC_COBR_COMPLETED',
           correlationID: wooviText(installment.correlationID) ?? correlationID,
           paymentSubscriptionGlobalID: wooviText(installment.paymentSubscriptionGlobalID) ?? subscriptionId,
-        })
+        }, { mandateEnded: wooviMandateEnded(subscription) })
         if (result.state === 'failed') throw new Error(result.reason)
         if (result.state === 'paid' || result.state === 'duplicate') paid = true
       }

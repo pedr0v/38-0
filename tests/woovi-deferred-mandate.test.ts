@@ -1148,6 +1148,129 @@ describe('a PIX Automático of another plan is open and nobody authorized it', (
     expect(race.w.attempt()).toMatchObject({ status: 'canceled' })
     expect(provider.cancels()).toBe(1)
   })
+
+  /** Holds the create of the first attempt at Woovi until `land`, optionally with another answer. */
+  const slowCreate = async (w: ReturnType<typeof world>, answer?: () => Response) => {
+    const fetchNow = globalThis.fetch
+    let land = () => {}
+    const landed = new Promise<void>((done) => { land = done })
+    let arrive = () => {}
+    const arrived = new Promise<void>((done) => { arrive = done })
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (init?.method === 'POST' && String(init.body).includes(correlation())) {
+        arrive()
+        await landed
+        if (answer) return answer()
+      }
+      return fetchNow(input, init)
+    })
+    const reply = checkout(w.db, {})
+    await arrived
+    return { reply, land }
+  }
+
+  it.each([31, 60, 89])('a create still running after %i s makes the other plan wait', async (seconds) => {
+    const w = world()
+    const provider = fakeWoovi(w.timeline)
+    const slow = await slowCreate(w)
+    vi.setSystemTime(NOW + seconds * 1000)
+    expect(await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT }))
+      .toEqual({ status: 409, body: { error: 'woovi-checkout-in-progress' } })
+
+    slow.land()
+    expect((await slow.reply).status).toBe(200)
+    expect((await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })).status).toBe(200)
+    expect(alive(provider).map((item) => item.correlationID)).toEqual([correlation(OTHER_ATTEMPT)])
+  })
+
+  it('a create that lands after its attempt closed ends at Woovi and shows no code', async () => {
+    const w = world()
+    const provider = fakeWoovi(w.timeline)
+    const slow = await slowCreate(w)
+    vi.setSystemTime(NOW + 91_000)
+    expect((await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })).status).toBe(200)
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED', error: 'plan-switched' })
+
+    slow.land()
+    expect(await slow.reply).toEqual({ status: 409, body: { error: 'woovi-active-checkout' } })
+    expect(provider.posts()).toBe(2)
+    expect(alive(provider).map((item) => item.correlationID)).toEqual([correlation(OTHER_ATTEMPT)])
+    await status(w.db)
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED', error: 'plan-switched' })
+    expect(w.attempt(OTHER_ATTEMPT)).toMatchObject({ status: 'started', plan: PATRON })
+  })
+
+  it('a late create Woovi does not let end shows no code either', async () => {
+    const w = world()
+    const provider = fakeWoovi(w.timeline)
+    const slow = await slowCreate(w)
+    vi.setSystemTime(NOW + 91_000)
+    await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })
+    const fetchNow = globalThis.fetch
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => init?.method === 'PUT'
+      ? Response.json({ error: 'unavailable' }, { status: 503 }) : fetchNow(input, init))
+
+    slow.land()
+    expect(await slow.reply).toEqual({ status: 502, body: { error: 'woovi-api-unavailable' } })
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED' })
+    expect(provider.cancels()).toBe(0)
+  })
+
+  it.each([
+    ['a refusal', () => Response.json({ error: 'CPF inválido' }, { status: 400 }), 400],
+    ['an answer that is not the mandate asked for', () => Response.json({ subscription: { correlationID: 'other' } }), 502],
+  ])('%s that lands late never reopens the closed attempt', async (_, answer, code) => {
+    const w = world()
+    fakeWoovi(w.timeline)
+    const slow = await slowCreate(w, answer)
+    vi.setSystemTime(NOW + 91_000)
+    await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })
+
+    slow.land()
+    expect((await slow.reply).status).toBe(code)
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED', error: 'plan-switched' })
+  })
+
+  it('an attempt a refused payment left as rejected still shows its code', async () => {
+    const { w, provider } = await started()
+    w.attempt()!.status = 'rejected'
+    expect(await checkout(w.db, {})).toMatchObject({ status: 200, body: { brCode: 'code-sub-1' } })
+    expect(provider.cancels()).toBe(0)
+  })
+
+  it('a payment that crossed the cancel is access, and the new mandate takes the profile once paid', async () => {
+    const { w, provider } = await started()
+    await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation())!))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: true })
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED' })
+
+    provider.approve(correlation(OTHER_ATTEMPT))
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation(OTHER_ATTEMPT))!))
+    expect(w.grants()).toHaveLength(2)
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-2', woovi_canceled: false })
+
+    const third = await checkout(w.db, { plan: PATRON, attemptId: '00000000-0000-4000-8000-0000000000b3' })
+    expect(third).toEqual({ status: 409, body: { error: 'woovi-active-subscription' } })
+    expect(provider.posts()).toBe(2)
+  })
+
+  it('one canceled installment does not mark the mandate that was then paid as canceled', async () => {
+    const { w, provider } = await started()
+    Object.assign(w.attempt()!, { status: 'canceled', provider_status: 'CANCELED', error: null })
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation())!))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: false })
+  })
+
+  it('a payment that crossed the cancel, read after the new mandate was paid, leaves that one on the profile', async () => {
+    const { w, provider } = await started()
+    await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation(OTHER_ATTEMPT))!))
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation())!))
+
+    expect(w.grants()).toHaveLength(2)
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-2', woovi_canceled: false })
+  })
 })
 
 describe('migration 0222: the mandate is recorded without moving a clock', () => {

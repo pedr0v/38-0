@@ -546,6 +546,17 @@ export function wooviMandateClosed(
     && MANDATE_CANCELED.includes(wooviText(attempt.provider_status)?.toUpperCase() ?? '')
 }
 
+/**
+ * Whether a checkout ended the mandate of an attempt (`closeStaleWooviMandate`). `wooviMandateClosed`
+ * is not enough to say so about a mandate that was just paid: the event of one canceled installment
+ * leaves the same two statuses on the attempt while the mandate goes on charging.
+ */
+export function wooviMandateClosedByCheckout(
+  attempt: { status?: unknown; provider_status?: unknown; error?: unknown } | null | undefined,
+): boolean {
+  return wooviMandateClosed(attempt) && Object.keys(MANDATE_CLOSED_LOG).includes(wooviText(attempt?.error) ?? '')
+}
+
 // `EXPIRED` is not an end: it only says that one installment expired.
 function wooviMandateEnded(subscription: WooviRecord): boolean {
   return [...MANDATE_ENDED, 'INACTIVE'].includes(wooviText(subscription.status)?.toUpperCase() ?? '')

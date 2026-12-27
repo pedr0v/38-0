@@ -47,10 +47,18 @@ const INVOICE_SWEEP_SCAN = 50
  */
 export const WOOVI_CHARGE_CREATING_MS = 30_000
 
-/** Whether woovi-checkout may still be creating the charge of a claim (`CREATING`, written in the last 30 s). */
-export function wooviChargeBeingCreated(providerStatus: unknown, updatedAt: unknown, now = Date.now()): boolean {
+/**
+ * The same for the claim of a PIX Automático, whose create is a read plus a create of up to 15 s each,
+ * and both again when Woovi refuses the deferred start: 60 s, plus the writes in between.
+ */
+export const WOOVI_MANDATE_CREATING_MS = 90_000
+
+/** Whether woovi-checkout may still be creating the charge of a claim (`CREATING`, written in the last `windowMs`). */
+export function wooviChargeBeingCreated(
+  providerStatus: unknown, updatedAt: unknown, now = Date.now(), windowMs = WOOVI_CHARGE_CREATING_MS,
+): boolean {
   const updated = Date.parse(String(updatedAt ?? ''))
-  return providerStatus === 'CREATING' && Number.isFinite(updated) && updated > now - WOOVI_CHARGE_CREATING_MS
+  return providerStatus === 'CREATING' && Number.isFinite(updated) && updated > now - windowMs
 }
 
 export interface OpenPromoCharge {

@@ -275,6 +275,13 @@ Deno.test({
           // And never the mandate a Patrono installment took the place of: it names one that is gone.
           assertEquals(await grant('guard:back', 'patron', { woovi_subscription_id: 'woovi_pmp_guard', _woovi_replaces: 'woovi_pmp_guard' }),
             [true, 'woovi_pmp_guard_5', false])
+          // An installment of a mandate its checkout had ended is access, but never a running mandate:
+          // it leaves the one on the profile, and on an empty profile the next one paid takes its place.
+          const ended = { woovi_subscription_id: 'woovi_pmp_guard_ended', woovi_canceled: 'true' }
+          assertEquals(await grant('guard:ended-late', 'member', ended), [true, 'woovi_pmp_guard_5', false])
+          await tx.unsafe('update public.profiles set woovi_subscription_id = null where id = $1::uuid', [USERS.guard])
+          assertEquals(await grant('guard:ended', 'member', ended), [true, 'woovi_pmp_guard_ended', true])
+          assertEquals(await grant('guard:next', 'patron', { woovi_subscription_id: 'woovi_pmp_guard_next' }), [true, 'woovi_pmp_guard_next', false])
         } finally {
           Object.assign(console, quiet)
         }

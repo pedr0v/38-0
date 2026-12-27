@@ -23,6 +23,7 @@ import { reverseReferralPayment } from './referralBilling.ts'
 import { replaceStripeRail } from './stripeMemberRail.ts'
 import {
   wooviInstallmentPaidAt,
+  wooviMandateClosedByCheckout,
   wooviPaymentResult,
   wooviPlan,
   wooviPlanFromAmount,
@@ -79,7 +80,7 @@ function upgradeAttemptCents(attempt: WooviRecord | null): number | undefined {
 
 export async function findWooviCheckoutAttempt(db: BillingDbClient, correlationId: string): Promise<WooviRecord | null> {
   const { data, error } = await db.from('billing_attempts')
-    .select('user_id,checkout_id,payment_id,customer_id,subscription_id,plan,email,tier,lifetime,beneficiary_user_id,gift_message,amount,upgrade_from,context')
+    .select('user_id,checkout_id,payment_id,customer_id,subscription_id,plan,email,tier,lifetime,beneficiary_user_id,gift_message,amount,upgrade_from,context,status,provider_status,error')
     .eq('provider', 'woovi')
     .eq('checkout_id', correlationId)
     // Poll/webhook audit rows share this correlation but do not own price or gift metadata.
@@ -366,7 +367,9 @@ export async function processWooviPayment(
       woovi_customer_id: customerId,
       woovi_subscription_id: proof.subscriptionId,
       woovi_charge_id: proof.chargeId,
-      woovi_canceled: proof.kind === 'recurring' ? 'false' : undefined,
+      // A payment that crossed the close of its mandate is access all the same, but the profile must
+      // hold that mandate as canceled: the next one paid takes its place, and the app cancels that one.
+      woovi_canceled: proof.kind === 'recurring' ? String(wooviMandateClosedByCheckout(attempt)) : undefined,
       _membership_renewal: renewal ? 'true' : undefined,
       _woovi_replaces: replacedMandate,
       _asaas_replaces: endedCard,

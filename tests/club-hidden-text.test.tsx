@@ -15,7 +15,7 @@ import type { ClubProfile } from '../src/clubProfile'
 import { setLang } from '../src/i18n'
 import { MULTIPLAYER_PATRON_FRAMES, type MultiplayerMedalAward } from '../src/multiplayerMedals'
 import { MULTIPLAYER_PROFILE_THEME_META } from '../src/multiplayerProfile'
-import { contrastRatio, createCssResolver, over, type CssResolver, type Rgba } from './css-computed'
+import { contrastRatio, createCssResolver, gradientCentre, over, type CssResolver, type Rgba } from './css-computed'
 
 vi.mock('../src/clubProfile', () => ({ saveClubProfile: vi.fn() }))
 
@@ -77,7 +77,13 @@ describe.each(['light', 'dark'] as const)('club editor, %s theme', (theme) => {
     const container = paint(owner({ ...patron, theme: card }))
     const texts = [...container.querySelectorAll('.club-public-preview :is(.club-player-title,h2,p,.club-preview-stats small,.club-preview-stats strong)')]
     expect(texts.length).toBeGreaterThan(8)
-    for (const text of texts) expect(contrast(css, text, card === 'stadium' ? GRASS : undefined), text.textContent!).toBeGreaterThanOrEqual(4.5)
+    const preview = container.querySelector('.club-public-preview')!
+    // The gold wash is see-through: the paper of the page and its dots of 7% ink show behind it. It is
+    // brightest in the middle of its gradient, and it moves: any text can sit there.
+    const dot = over({ ...css.textColor(document.body), a: 0.07 }, css.background(document.body).color)
+    const gold = () => over(gradientCentre(css.background(preview).images[0], css.textColor(preview)), dot)
+    const surface = card === 'stadium' ? GRASS : card === 'gold' ? gold() : undefined
+    for (const text of texts) expect(contrast(css, text, surface), text.textContent!).toBeGreaterThanOrEqual(4.5)
   })
 
   it('shows the READY seal of the room card', () => {

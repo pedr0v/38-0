@@ -1317,11 +1317,6 @@
         "Specificity": {}
       }
     },
-    "tests/css-computed.ts": {
-      "exports": {
-        "gradientCentre": {}
-      }
-    },
     "tests/harness.ts": {
       "exports": {
         "seasonFieldFor": {}

@@ -1,16 +1,19 @@
 // Reactivate a PAUSED Asaas subscription in one click — no re-checkout, no new payment. Called by the
-// client (src/billing.ts) with the user's JWT; sets the subscription status back to ACTIVE. We do not
-// send nextDueDate here: Asaas rejects due-date changes for credit-card subscriptions that already have
-// paid invoices, and reactivation should only resume the existing subscription schedule.
+// client (src/billing.ts) with the user's JWT; sets the subscription status back to ACTIVE with
+// nextDueDate on the day the access it pays for ends. Asaas asks for a new nextDueDate on every
+// reactivation (https://docs.asaas.com/reference/atualizar-assinatura-existente). An access that ended,
+// or ends today, is refused: the card could be billed at once, and the button does not say so.
 // Deploy: `supabase functions deploy asaas-reactivate`.
 // Secrets needed: ASAAS_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { AsaasRefusal, asaasFailure, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
 import { asBillingDbClient } from '../_shared/billing.ts'
-import { reopenRenewalPriceStep } from '../_shared/membershipRails.ts'
+import { brPlanFromKey } from '../_shared/brPlans.ts'
+import { isLifetimeUntil } from '../_shared/membership.ts'
+import { recordedRailTier, reopenRenewalPriceStep } from '../_shared/membershipRails.ts'
 import { withSentry } from '../_shared/sentry.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
-const ASAAS_API = 'https://api.asaas.com/v3'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -18,6 +21,21 @@ const cors = {
 }
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
+
+/** The day of a moment in the calendar Asaas bills by, `YYYY-MM-DD`. */
+const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(at)
+
+/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. */
+async function pauseAgain(subscriptionId: string): Promise<void> {
+  try {
+    await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
+    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
+  } catch (error) {
+    console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
+  }
+}
 
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
@@ -45,18 +63,54 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
         : null
     if (otherRail) return json({ error: 'other-rail-active', rail: otherRail }, 409)
 
-    const res = await fetch(`${ASAAS_API}/subscriptions/${subId}`, {
-      method: 'PUT',
-      headers: { access_token: ASAAS_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: 'ACTIVE' }),
-    })
-    const data = await res.json()
-    if (!res.ok) {
-      console.error('[asaas-reactivate] error', res.status, JSON.stringify(data))
-      return json({ error: data?.errors?.[0]?.description || 'asaas-error' }, 400)
-    }
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
-    await admin.from('profiles').update({ asaas_canceled: false }).eq('id', user.id)
+    const { data: access, error: accessError } = await admin.from('profiles')
+      .select('paid_until,patron_until,asaas_plan').eq('id', user.id).maybeSingle()
+    if (accessError) {
+      console.error('[asaas-reactivate] access not read', accessError.code ?? 'unknown')
+      return json({ error: 'reactivate-check-failed' }, 503)
+    }
+    // asaas_plan follows a price changed in place but can outlive its subscription; the billing rows
+    // name the subscription but not such a change. Patrono runs its own clock, never past the member
+    // one, so it counts only when neither says Membro: a wrong guess bills later, not sooner.
+    let recordedTier: string | null
+    try {
+      recordedTier = await recordedRailTier(asBillingDbClient(admin), 'asaas', user.id, subId)
+    } catch (error) {
+      console.error('[asaas-reactivate] tier not read', asaasFailure(error))
+      return json({ error: 'reactivate-check-failed' }, 503)
+    }
+    const tiers = [brPlanFromKey(access?.asaas_plan)?.tier, recordedTier]
+    const until = tiers.includes('patron') && !tiers.includes('member') ? access?.patron_until : access?.paid_until
+    if (isLifetimeUntil(until)) return json({ error: 'access-lifetime' }, 409)
+    const untilMs = Date.parse(String(until ?? ''))
+    const nextDueDate = Number.isFinite(untilMs) ? billingDay(new Date(untilMs)) : ''
+    if (nextDueDate <= billingDay(new Date())) return json({ error: 'access-lapsed' }, 409)
+
+    // A charge left from before the pause would bill the card next to the one of the new date.
+    try {
+      await removeOpenAsaasCharges(ASAAS_KEY, subId)
+    } catch (error) {
+      console.error('[asaas-reactivate] open charges not removed', asaasFailure(error))
+      return json({ error: 'asaas-error' }, 503)
+    }
+    try {
+      const held = await updateAsaasSubscription(ASAAS_KEY, subId, { status: 'ACTIVE', nextDueDate })
+      if (held !== nextDueDate) throw new AsaasRefusal('asaas-next-due-date-not-applied')
+    } catch (error) {
+      console.error('[asaas-reactivate] subscription not resumed', asaasFailure(error))
+      // It may be active on a date nobody asked for.
+      await pauseAgain(subId)
+      return json({ error: (error instanceof AsaasRefusal && error.description) || 'asaas-error' }, 400)
+    }
+    const { error: flagError } = await admin.from('profiles')
+      .update({ asaas_canceled: false }).eq('id', user.id).eq('asaas_subscription_id', subId)
+    if (flagError) {
+      console.error('[asaas-reactivate] resume not saved', flagError.code ?? 'unknown')
+      // The app still says canceled, so the card must not be billed.
+      await pauseAgain(subId)
+      return json({ error: 'reactivate-not-saved' }, 503)
+    }
     // A promo subscription paused before its move to the renewal price held has that step closed.
     // It charges again from here, so the step goes back to the scheduled retry (it never throws).
     await reopenRenewalPriceStep(asBillingDbClient(admin), { userId: user.id, subscriptionId: subId })

@@ -1,0 +1,62 @@
+import { asaasText, listAsaasPayments } from './asaasPayments.ts'
+import { errorMessage, errorName } from './errorLabel.ts'
+import { asaasErrorDetail } from './membershipRails.ts'
+
+const ASAAS_API = 'https://api.asaas.com/v3'
+const OPEN_STATUSES = new Set(['PENDING', 'OVERDUE'])
+
+/** Asaas answered, and the answer is not the one asked for. `description` is its text for the player's screen. */
+export class AsaasRefusal extends Error {
+  constructor(reason: string, readonly detail?: string, readonly description?: string) {
+    super(reason)
+  }
+}
+
+/** What a log line says of a failed call. A code of ours as it is; a runtime message can carry the address called, so only its name. */
+export function asaasFailure(error: unknown): string {
+  if (error instanceof AsaasRefusal) return [error.message, error.detail].filter(Boolean).join(' | ')
+  const message = errorMessage(error)
+  return /\s/.test(message) ? errorName(error) : message
+}
+
+/** Changes a subscription and answers the date of its next charge as Asaas now holds it. Throws when refused. */
+export async function updateAsaasSubscription(
+  apiKey: string,
+  subscriptionId: string,
+  change: { status: 'ACTIVE' | 'INACTIVE'; nextDueDate?: string },
+): Promise<string | undefined> {
+  const response = await fetch(`${ASAAS_API}/subscriptions/${encodeURIComponent(subscriptionId)}`, {
+    method: 'PUT',
+    headers: { access_token: apiKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify(change),
+    signal: AbortSignal.timeout(15_000),
+  })
+  if (!response.ok) {
+    const detail = await asaasErrorDetail(response.clone())
+    const body = await response.json().catch(() => null)
+    throw new AsaasRefusal(`asaas-subscription-update-http-${response.status}`, detail, asaasText(body?.errors?.[0]?.description))
+  }
+  const body = await response.json().catch(() => null)
+  return asaasText(body?.nextDueDate)
+}
+
+/**
+ * Removes every charge of a subscription that nobody paid yet. Asaas generates a charge up to 40
+ * days before it is due, and pausing the subscription does not stop it: the card is still billed on
+ * the due date. A paid charge is never touched, and one that is already gone (404) counts as
+ * removed. Throws when the list or a removal fails; running it again finishes what is left.
+ */
+export async function removeOpenAsaasCharges(apiKey: string, subscriptionId: string): Promise<void> {
+  const charges = await listAsaasPayments(apiKey, { subscription: subscriptionId })
+  for (const charge of charges) {
+    if (charge.deleted === true || !OPEN_STATUSES.has(String(charge.status))) continue
+    const response = await fetch(`${ASAAS_API}/payments/${encodeURIComponent(String(charge.id))}`, {
+      method: 'DELETE',
+      headers: { access_token: apiKey },
+      signal: AbortSignal.timeout(15_000),
+    })
+    if (!response.ok && response.status !== 404) {
+      throw new AsaasRefusal(`asaas-payment-delete-http-${response.status}`, await asaasErrorDetail(response))
+    }
+  }
+}

@@ -68,6 +68,8 @@ export function fakeAsaasInvoices() {
     laterInvoicePaid?: { status: string; when: 'created' | 'priceChanged'; value?: number }
     /** A paid invoice no longer stops a price change (what enabling it on the account would do). */
     priceChangeAfterPayment?: boolean
+    /** A new `nextDueDate` is accepted and the subscription keeps the date it had. */
+    dueDateIgnored?: boolean
   } = {}
   /** How long before its due date Asaas generates a charge of a subscription (account setting). */
   const settings = { generationDays: 40 }
@@ -184,6 +186,7 @@ export function fakeAsaasInvoices() {
           }
         }
         if (typeof body.status === 'string') current.status = body.status
+        if (typeof body.nextDueDate === 'string' && !quirks.dueDateIgnored) current.nextDueDate = body.nextDueDate
       }
       return reply({ object: 'subscription', ...current })
     }

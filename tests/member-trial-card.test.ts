@@ -7,6 +7,7 @@
 // PostgREST whose trial RPCs do what the doc says the SQL of 0259 does) and Asaas are fakes.
 import { createHash, createHmac } from 'node:crypto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import * as asaasPause from '../supabase/functions/_shared/asaasPause'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasPromoInvoice from '../supabase/functions/_shared/asaasPromoInvoice'
 import * as billing from '../supabase/functions/_shared/billing'
@@ -388,6 +389,7 @@ async function reconcile(db: MemoryDb): Promise<Response> {
 function cancel(db: MemoryDb): Promise<Response> {
   const handler = loadEdgeFunction('asaas-cancel', {
     'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
+    '../_shared/asaasPause.ts': asaasPause,
     '../_shared/memberTrial.ts': memberTrial,
   }, env)
   return handler(new Request('https://functions.example.invalid/asaas-cancel', { method: 'POST', body: '{}' }))
@@ -1046,7 +1048,7 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     vi.stubGlobal('fetch', asaas.fetchImpl)
     const response = await cancel(db)
     expect(await response.json()).toEqual({ ok: true })
-    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member'])
+    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member', 'GET /v3/payments'])
     expect(asaas.sent.map((entry) => entry.body)).toEqual(['{"status":"INACTIVE"}'])
     expect(db.rpcCalls('cancel_membership_trial')).toEqual([])
     expect(db.profile()).toMatchObject({ asaas_canceled: true })
@@ -1062,7 +1064,7 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     asaas.subscription('sub_member', { pay_paid: 'RECEIVED' })
     vi.stubGlobal('fetch', asaas.fetchImpl)
     await cancel(db)
-    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member'])
+    expect(asaas.calls).toEqual(['PUT /v3/subscriptions/sub_member', 'GET /v3/payments'])
   })
 
   it('answers 503 and changes nothing when the trial cancel is not saved; trying again saves it', async () => {
@@ -1076,6 +1078,56 @@ describe('asaas-cancel during the trial removes the subscription instead of paus
     const retried = await cancel(db)
     expect(await retried.json()).toMatchObject({ ok: true, trial: true })
     expect(asaas.calls.filter((call) => call === 'DELETE /v3/subscriptions/sub_trial')).toHaveLength(2)
+  })
+})
+
+describe('after a member cancels the card subscription', () => {
+  const paidUntil = () => new Date(Date.now() + 20 * DAY_MS).toISOString()
+
+  it('keeps the paid access and the earlier payment when the webhook reports the removed charge', async () => {
+    quiet()
+    const until = paidUntil()
+    const db = memoryDb({ profile: { paid: true, paid_until: until, asaas_subscription_id: 'sub_member' } })
+    const paid = {
+      provider: 'asaas', attempt_key: 'payment:pay_paid', user_id: userId, payment_id: 'pay_paid', subscription_id: 'sub_member',
+      status: 'approved', provider_status: 'CONFIRMED', plan: 'card', tier: 'member', amount: 10, updated_at: '2026-11-05T12:00:00.000Z',
+    }
+    db.tables.billing_attempts.push({ ...paid })
+    const asaas = asaasFake()
+    asaas.subscription('sub_member', { pay_paid: 'CONFIRMED', pay_next: 'PENDING' })
+    vi.stubGlobal('fetch', asaas.fetchImpl)
+
+    expect(await (await cancel(db)).json()).toEqual({ ok: true })
+    const removed = asaas.asaas.payments.get('pay_next')!
+    expect(removed).toMatchObject({ deleted: true })
+    const profile = { ...db.profile() }
+    expect(profile).toMatchObject({ paid: true, paid_until: until, asaas_canceled: true })
+
+    const response = await webhook(db, 'PAYMENT_DELETED', { ...removed })
+    expect(response.status).toBe(200)
+    expect(db.profile()).toEqual(profile)
+    expect(db.attempt('payment:pay_paid')).toEqual(paid)
+    expect(db.attempt('payment:pay_next')).toMatchObject({ status: 'canceled' })
+    expect(db.rpcCalls('grant_asaas_payment')).toEqual([])
+    // The reversal names the removed charge alone; that it leaves a paid first purchase as it is runs in smoke.sql.
+    expect(db.rpcCalls('referral_reverse_payment')).toEqual([
+      { p_provider: 'asaas', p_payment_key: 'pay_next', p_reason: 'PAYMENT_DELETED' },
+    ])
+  })
+
+  it('can subscribe again once the access lapsed: a new checkout, charged from today', async () => {
+    quiet()
+    const db = memoryDb({ profile: {
+      paid: true, paid_until: new Date(Date.now() - 5 * DAY_MS).toISOString(), asaas_subscription_id: 'sub_member', asaas_canceled: true,
+    } })
+    const asaas = asaasFake()
+    asaas.subscription('sub_member', { pay_paid: 'RECEIVED' }, { status: 'INACTIVE' })
+    vi.stubGlobal('fetch', asaas.fetchImpl)
+    const response = await openCheckout(db, { plan: 'card' })
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({ url: expect.stringContaining('chk_1') })
+    expect(String((checkoutBody(asaas).subscription as Row).nextDueDate).slice(0, 10)).toBe(brasiliaDay(Date.now()))
+    expect(db.attempt('checkout:chk_1')).toMatchObject({ context: { replaces: { asaas: 'sub_member' } } })
   })
 })
 

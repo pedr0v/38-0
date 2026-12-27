@@ -6058,6 +6058,8 @@ begin
     perform public.referral_record_payout(code_id,'BRL',2.00,'too-much',null,now(),'admin@example.com');
     raise exception 'excess payout accepted';
   exception when sqlstate '22023' then null; end;
+  perform pg_temp.assert_true(not public.referral_reverse_payment('asaas','pay-removed','PAYMENT_DELETED'),'a removed later charge reverses nothing');
+  perform pg_temp.assert_true((select commission=2.00 and reversed_at is null from public.referral_first_purchases where user_id=buyer),'the paid first purchase keeps its commission');
   perform pg_temp.assert_true(public.referral_reverse_payment('asaas','pay-first','refund'),'refund reverses first purchase');
   perform pg_temp.assert_true(not public.referral_reverse_payment('asaas','pay-first','refund'),'reversal is idempotent');
   perform pg_temp.assert_true((select reversed_at is not null from public.referral_first_purchases where user_id=buyer),'reversal retained evidence');

@@ -70,6 +70,9 @@ import {
   checkoutAlreadyOwned, checkoutAlreadyOwnedCopy, checkoutStepTitle, forgetCheckoutForOAuth, rememberCheckoutForOAuth,
   waitingCheckoutAnalytics, waitingCheckoutLabel, waitingCheckoutOf, type WaitingCheckout,
 } from '../checkoutSignIn'
+import {
+  holdSocialSignIn, releaseSocialSignIn, releaseSocialSignInOnReturn, useHeldSocialSignIn, type SocialProvider,
+} from '../socialSignInHold'
 import { pendingReferralCode } from '../referrals'
 import { ReferralCodeEntry } from './ReferralCodeEntry'
 import { ClubPicker } from './ClubPicker'
@@ -242,7 +245,7 @@ export function AccountModal({
   // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
   const [otherAction, setRunningAction] = useState<'discord' | null>(null)
-  const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
+  const socialProvider = useHeldSocialSignIn()
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
   const [captchaBridgeTimedOut, setCaptchaBridgeTimedOut] = useState(false)
@@ -292,7 +295,9 @@ export function AccountModal({
   const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' | 'checkout' | 'restore' } | null>(null)
   const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
   const signingOut = !!auth.signingOut
-  const busy = otherBusy || !!pending || !!sessionAction || signingOut
+  // A sign-in finished in another tab shows the account here: the hold is only for the sign-in buttons.
+  const signingInSocially = !!socialProvider && !auth.isRegistered
+  const busy = otherBusy || signingInSocially || !!pending || !!sessionAction || signingOut
   const runningAction = pending?.surface === 'account_cancel' ? 'manage' : sessionAction ?? otherAction
   // A session that ends leaves a fresh sign-in, here or from another tab. It follows the session and not
   // the end of signOut(): by then the player may have asked for the next code.
@@ -686,10 +691,12 @@ export function AccountModal({
     // On success, onAuthStateChange swaps this modal to the signed-in view automatically.
   }
 
-  const startSocialSignIn = async (provider: 'apple' | 'google') => {
+  const startSocialSignIn = async (provider: SocialProvider) => {
+    if (!holdSocialSignIn(provider)) return
+    let leaving = false
     trackAuthMethod(provider)
     void nativeImpact(ImpactStyle.Light)
-    setBusy(true); setSocialProvider(provider); setMsg(null)
+    setMsg(null)
     // On the website Apple and Google take the page, and this drawer's state goes with it: the
     // purchase of the step waits in the tab, and App opens its payment on the way back.
     if (checkoutStep) rememberCheckoutForOAuth(checkoutStep)
@@ -699,6 +706,8 @@ export function AccountModal({
       : L('Não consegui entrar com o Google.', 'Couldn\'t sign in with Google.', 'No pude entrar con Google.')
     try {
       const r = provider === 'apple' ? await auth.signInWithApple() : await auth.signInWithGoogle()
+      // The app opens the provider in a browser over it and stays.
+      leaving = r.ok && !isNativeExperience()
       if (!r.ok) {
         forgetCheckoutForOAuth()
         void nativeNotify(NotificationType.Error)
@@ -709,8 +718,8 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(failureMessage(base, e))
     } finally {
-      setBusy(false)
-      setSocialProvider(null)
+      if (leaving) releaseSocialSignInOnReturn()
+      else releaseSocialSignIn()
     }
   }
 
@@ -1354,7 +1363,7 @@ export function AccountModal({
   )
 
   // ─── signed out: sign in, then the email code ───
-  const socialButton = (provider: 'apple' | 'google') => (
+  const socialButton = (provider: SocialProvider) => (
     <button
       key={provider}
       type="button"

@@ -31,10 +31,23 @@ export interface InvokeAnswer<T = unknown> {
 export const cloudEnabled = !!(url && anon)
 
 let clientPromise: Promise<SupabaseClient | null> | null = null
+let failedLoads = 0
+
+const importClient = () => import('@supabase/supabase-js').then(({ createClient }) => createClient)
+
+// Safari remembers a failed import() until the page reloads: the same address fails again without a
+// request. After a failure the file is asked for under a new address. Only the import() of the build
+// has the name of the file, next to this one, so it is read from there; the dev server has no such name.
+async function loadCreateClient() {
+  const file = failedLoads ? /\bimport\(\s*["'`]\.\/([^"'`]+)["'`]\s*\)/.exec(String(importClient))?.[1] : undefined
+  if (!file) return importClient()
+  const client = await import(/* @vite-ignore */ `./${file}?retry=${failedLoads}`) as typeof import('@supabase/supabase-js')
+  return client.createClient
+}
 
 export async function getSupabase(): Promise<SupabaseClient | null> {
   if (!url || !anon) return null
-  clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) => {
+  clientPromise ??= loadCreateClient().then((createClient) => {
     let auth: SessionSource | null = null
     const client = createClient(url, anon, {
       auth: {
@@ -57,6 +70,7 @@ export async function getSupabase(): Promise<SupabaseClient | null> {
     return client
   }).catch((error) => {
     clientPromise = null
+    failedLoads += 1
     throw error
   })
   return clientPromise

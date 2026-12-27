@@ -5,7 +5,6 @@ import { execFileSync } from 'child_process'
 import { existsSync } from 'fs'
 import { resolve } from 'path'
 import { asyncStylesheetLinks } from './vite.async-css'
-import { lazyFilePreloads } from './vite.module-preload'
 import { squadLanguagePools } from './vite.squad-language-pools'
 import { nativeCompetitionBranding } from './vite.native-competition-branding'
 import { siteContentPages } from './vite.site-content'
@@ -110,7 +109,6 @@ export default defineConfig(({ command, mode }) => {
       squadLanguagePools(),
       dailyDuelNamesTable(),
       asyncStylesheetLinks(),
-      lazyFilePreloads(),
       sentry,
     ],
   }

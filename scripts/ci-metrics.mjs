@@ -52,8 +52,16 @@ const readJson = path => {
 }
 const whole = value => (Number.isFinite(value) && value >= 0 ? Math.round(value) : null)
 
+const readCommit = sha => spawnSync('git', ['cat-file', '-p', sha], { encoding: 'utf8' }).stdout
+// The event keeps the base of when the pull request was opened. The merge commit under test was
+// made on the main of the moment, its first parent (named in the commit even in a shallow clone).
+function mergedBase(commit) {
+  const parents = [...(commit ?? '').split('\n\n')[0].matchAll(/^parent ([0-9a-f]{40})$/gm)]
+  return parents.length === 2 ? parents[0][1] : null
+}
+
 /** The fields every line has. `sha` is the head of the pull request, `tested_sha` what the job checked out. */
-export function envelope(env = process.env) {
+export function envelope(env = process.env, commit = readCommit) {
   const event = readJson(env.GITHUB_EVENT_PATH) ?? {}
   const pr = event.pull_request
   return {
@@ -62,7 +70,7 @@ export function envelope(env = process.env) {
     pr: pr?.number ?? null,
     sha: pr?.head?.sha ?? env.GITHUB_SHA,
     tested_sha: env.GITHUB_SHA,
-    base_sha: pr?.base?.sha ?? event.before ?? null,
+    base_sha: (pr ? mergedBase(commit(env.GITHUB_SHA)) ?? pr.base?.sha : event.before) ?? null,
     run_id: Number(env.GITHUB_RUN_ID),
     run_attempt: Number(env.GITHUB_RUN_ATTEMPT),
     workflow: env.GITHUB_WORKFLOW,

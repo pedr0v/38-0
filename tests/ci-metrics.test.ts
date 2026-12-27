@@ -51,7 +51,10 @@ describe('the fragment of a job', () => {
   it('records the head of the pull request and the merge commit that was tested', () => {
     const event = join(temporaryDir(), 'event.json')
     writeFileSync(event, JSON.stringify({ pull_request: { number: 9, head: { sha: 'a'.repeat(40) }, base: { sha: 'c'.repeat(40) }, title: LEAK } }))
-    const line = envelope({ ...actions, GITHUB_JOB: 'test', SHARD: '3', GITHUB_EVENT_PATH: event })
+    const env = { ...actions, GITHUB_JOB: 'test', SHARD: '3', GITHUB_EVENT_PATH: event }
+    const merge = `tree ${'e'.repeat(40)}\nparent ${'d'.repeat(40)}\nparent ${'a'.repeat(40)}\n\n${LEAK}`
+    expect(envelope(env, () => merge).base_sha).toBe('d'.repeat(40))
+    const line = envelope(env, () => '')
     expect(line).toMatchObject({
       schema: 'faberi.ci-metrics/v1', repo: 'pedr0v/38-0', pr: 9, sha: 'a'.repeat(40), tested_sha: 'b'.repeat(40), base_sha: 'c'.repeat(40),
       run_id: 77, run_attempt: 2, workflow: 'CI', job: 'test', shard: 3, event: 'pull_request',

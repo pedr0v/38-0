@@ -108,6 +108,37 @@ it('keeps the running button busy when the drawer hides and shows again', async 
   expect(refreshProfile).toHaveBeenCalledOnce()
 })
 
+// A page open since before the access ended still shows the button; asaas-reactivate answers 409.
+describe('a refusal that no other try can change', () => {
+  const refusal = (error: string) => ({ data: null, error: { message: 'Edge Function returned a non-2xx status code', context: { json: async () => ({ error }) } } })
+
+  it.each([
+    ['access-lapsed', 'pt', 'Reativar assinatura', /já acabou ou acaba hoje.*assine de novo\.$/],
+    ['access-lapsed', 'en', 'Reactivate subscription', /is over or ends today.*subscribe again\.$/],
+    ['access-lapsed', 'es', 'Reactivar suscripción', /ya terminó o termina hoy.*suscríbete de nuevo\.$/],
+    ['access-lifetime', 'pt', 'Reativar assinatura', /^Seu acesso é vitalício/],
+    ['access-lifetime', 'en', 'Reactivate subscription', /^Your access is for life/],
+    ['access-lifetime', 'es', 'Reactivar suscripción', /^Tu acceso es vitalicio/],
+  ] as const)('explains %s in %s without its code, and drops the button', async (code, lang, name, text) => {
+    setLang(lang)
+    server.invoke.mockResolvedValueOnce(refusal(code))
+    const read = vi.fn()
+    function Page() {
+      const [stale, setStale] = useState(true)
+      return drawer({
+        paid: stale, subscriptionReactivatable: stale,
+        refreshProfile: async () => { read(); setStale(false); return false },
+      })
+    }
+    render(<Page />)
+    fireEvent.click(await screen.findByRole('button', { name }))
+    expect(await screen.findByText(text)).toBeTruthy()
+    expect(document.body.textContent).not.toContain(code)
+    expect(read).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('button', { name })).toBeNull()
+  })
+})
+
 // App.tsx renders `{accountOpen && <AccountModal … />}`: closing the drawer unmounts it.
 describe('the drawer closed before the answer', () => {
   const ok = { data: { ok: true }, error: null }

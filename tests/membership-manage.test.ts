@@ -12,6 +12,7 @@ import {
 } from '../supabase/functions/_shared/membershipManage'
 import { setAsaasSubscriptionPlan } from '../supabase/functions/_shared/asaasPayments'
 import { toSubscriptionStatus } from '../src/membershipManage'
+import { planSwitchOffered } from '../src/membershipTiers'
 import { loadEdgeFunction } from './edge-function'
 
 const rootDir = resolve(__dirname, '..')
@@ -353,6 +354,13 @@ describe('membership-manage on each rail', () => {
       'woovi-pix-recurring': ['POST https://api.woovi.com/api/v1/subscriptions/sub_new/cancel'],
       'stripe-card': [],
     }[rail])
+  })
+
+  it.each([...recurringRails, 'pix-once', 'native'] as const)('refuses a new downgrade on %s exactly when the page does not offer it', async (rail) => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const { body } = await edge(rail).call('schedule_downgrade')
+
+    expect(body.error === 'rail-not-downgradable').toBe(!planSwitchOffered(rail))
   })
 
   it('still records the end of a one-off period and sends a store subscriber to the store', async () => {

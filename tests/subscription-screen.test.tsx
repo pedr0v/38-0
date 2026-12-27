@@ -798,6 +798,13 @@ describe('the step before cancelling only points at alternatives it shows', () =
     ['en', 'One of these may be enough. Either way, your access runs until the date you already paid for.', 'Whether you cancel or not, your access runs until the date you already paid for.'],
     ['es', 'Quizá alguna de estas sirva. De cualquier modo, tu acceso llega hasta la fecha ya pagada.', 'Canceles o no, tu acceso llega hasta la fecha ya pagada.'],
   ] as const
+  // The lead of a Patrono on the website: what cancelling does to Patrono, then the way to Membro.
+  const patronLeads = [
+    ['pt', 'Cancelando, você segue Patrono até a data já paga. Depois, pode assinar Membro.'],
+    ['en', 'If you cancel, you stay Patron until the date you already paid for. After that, you can subscribe to Member.'],
+    ['es', 'Si cancelas, sigues siendo Patrono hasta la fecha ya pagada. Después, puedes suscribirte a Miembro.'],
+  ] as const
+  const webPatronRails = [['asaas-card', 'asaas'], ['woovi-pix-recurring', 'woovi'], ['stripe-card', 'stripe']] as const
   // Every recurring rail of the website, per tier, with the provider the account reports and the
   // alternative the website offers before cancelling, if any.
   const webAccounts = [
@@ -828,7 +835,7 @@ describe('the step before cancelling only points at alternatives it shows', () =
     const { container } = renderPage({ provider, patron: tier === 'patron' })
 
     const step = await openCancelStep(container)
-    expect(step.lead).toBe(alternative ? leads[0][1] : leads[0][2])
+    expect(step.lead).toBe(alternative ? leads[0][1] : patronLeads[0][1])
     expect(step.alts?.textContent ?? null).toBe(alternative)
   })
 
@@ -842,14 +849,31 @@ describe('the step before cancelling only points at alternatives it shows', () =
     expect(step.alts).toBeNull()
   })
 
-  it('says only that to a Patrono whose move back to Membro is already scheduled', async () => {
-    manageMocks.status = account('patron', 'asaas-card', { pendingChange: { kind: 'downgrade-member', effectiveAt: '2026-11-04T00:00:00.000Z' } })
-    const { container } = renderPage({ patron: true })
+  it.each(webPatronRails.flatMap(([rail, provider]) => patronLeads.map(([lang, lead]) => [rail, lang, provider, lead] as const)))(
+    'tells a Patrono on %s on the website that Patrono runs until the paid date and Membro comes after (%s)',
+    async (rail, lang, provider, lead) => {
+      setLang(lang)
+      manageMocks.status = account('patron', rail)
+      const { container } = renderPage({ provider, patron: true })
 
-    const step = await openCancelStep(container)
-    expect(step.lead).toBe(leads[0][2])
-    expect(step.alts).toBeNull()
-  })
+      const step = await openCancelStep(container)
+      expect(step.lead).toBe(lead)
+      expect(step.alts).toBeNull()
+    },
+  )
+
+  it.each(webPatronRails.flatMap(([rail, provider]) => leads.map(([lang, , lead]) => [rail, lang, provider, lead] as const)))(
+    'says only that access runs until the paid date to a Patrono on %s whose move back to Membro is already scheduled (%s)',
+    async (rail, lang, provider, lead) => {
+      setLang(lang)
+      manageMocks.status = account('patron', rail, { pendingChange: { kind: 'downgrade-member', effectiveAt: '2026-11-04T00:00:00.000Z' } })
+      const { container } = renderPage({ provider, patron: true })
+
+      const step = await openCancelStep(container)
+      expect(step.lead).toBe(lead)
+      expect(step.alts).toBeNull()
+    },
+  )
 
   describe.each(['ios', 'android'] as const)('%s app', (platform) => {
     beforeEach(() => {

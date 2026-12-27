@@ -413,9 +413,14 @@ export async function processWooviPayment(
   })
 
   // The close may land between the read of the attempt and the grant, which then wrote the mandate as
-  // running. The last read the close queues replays this payment with the reason stored.
-  if (recurring && proof.subscriptionId && wooviMandateClosedByCheckout(attempt)) {
-    await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+  // running. It stores its reason before it marks the profile, so either that mark lands after the
+  // grant or this read sees the reason. The grant already landed: a failed read is only logged.
+  if (recurring && proof.subscriptionId) {
+    const current = await findWooviCheckoutAttempt(db, proof.correlationId).catch((error: unknown) => {
+      console.error('[woovi] attempt not read again after the grant', errorMessage(error))
+      return attempt
+    })
+    if (wooviMandateClosedByCheckout(current)) await markWooviMandateCanceled(db, userId, proof.subscriptionId)
   }
 
   // Move the recurring rail onto the patron price. The grant already landed, so a provider failure

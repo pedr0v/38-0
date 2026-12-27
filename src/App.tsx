@@ -71,11 +71,10 @@ import {
   createDailyChallengeTrace,
   dailyChallengeDateIso,
   dailyTraceAllowsSwap,
-  nextPendingDailyRecoveryDelay,
-  recoverPendingDailySubmission,
   type DailyChallengeTrace,
   type DailyTraceStage,
 } from './dailyLeaderboard'
+import { startDailyOutboxRecovery } from './dailyOutboxRecovery'
 import { loadDailyAgenda } from './dailyAgenda'
 import { loadDailyHomeSnapshot } from './dailyHome'
 import { checkDailyClientCurrent } from './dailyClientGate'
@@ -1393,28 +1392,10 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
   }, [auth.ready, auth.isRegistered, auth.userId])
 
   // A completed Daily result is stored in a tiny per-account outbox before its first Edge call.
-  // Recover a tiny bounded batch on auth/app start; normal gameplay never creates a polling loop.
+  // While its account is on screen, what is left there is sent again when its time comes.
   useEffect(() => {
     if (!auth.ready || !auth.isRegistered || !auth.userId) return
-    const owner = auth.userId
-    let stopped = false
-    let timer: ReturnType<typeof setTimeout> | null = null
-    const recover = async () => {
-      if (stopped) return
-      await recoverPendingDailySubmission(owner)
-      if (stopped) return
-      const nextDelay = nextPendingDailyRecoveryDelay(owner)
-      if (nextDelay !== null) {
-        // A precise one-shot deadline, not a polling loop. Limit due backlog to three calls per
-        // 30-second window; retained failures carry their own 30s/5m/1h nextAttemptAt.
-        timer = setTimeout(() => { void recover() }, Math.max(30_000, nextDelay))
-      }
-    }
-    timer = setTimeout(() => { void recover() }, 750)
-    return () => {
-      stopped = true
-      if (timer) clearTimeout(timer)
-    }
+    return startDailyOutboxRecovery(auth.userId)
   }, [auth.ready, auth.isRegistered, auth.userId])
 
   // What a trial checkout answered on the way back (started or refused), until the player closes it.

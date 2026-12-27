@@ -7,6 +7,8 @@ import * as focusInvoice from '../supabase/functions/_shared/focusInvoice.ts'
 import * as discord from '../supabase/functions/_shared/discord.ts'
 import * as sentry from '../supabase/functions/_shared/sentry.ts'
 import * as woovi from '../supabase/functions/_shared/woovi.ts'
+import * as wooviBilling from '../supabase/functions/_shared/wooviBilling.ts'
+import { asBillingDbClient } from '../supabase/functions/_shared/billing.ts'
 import { loadEdgeFunction } from './edge-function'
 
 // These values test the API contract. They are not the company's fiscal configuration.
@@ -70,7 +72,7 @@ describe('Focus reconciliation', () => {
     const request = vi.fn().mockResolvedValueOnce({ installment: {
       globalID: payment.payment_id, correlationID: payment.checkout_id,
       paymentSubscriptionGlobalID: 'subscription-1', status: 'COMPLETED', value: 1000,
-      createdAt: payment.paid_at, cobr: { status: 'COMPLETED', value: 1000 },
+      installmentNumber: 1, createdAt: payment.paid_at, cobr: { status: 'COMPLETED', value: 1000 },
     } }).mockResolvedValueOnce({ subscription: {
       globalID: 'subscription-1', correlationID: payment.checkout_id, customer: charge.charge.customer,
     } })
@@ -174,6 +176,92 @@ describe('Focus reconciliation', () => {
   })
 })
 
+// The dates Woovi gives the installments of one mandate: the next one is created with the mandate, and
+// its charge date keeps the hour the mandate was opened. Woovi charges it early in the morning.
+const installments = {
+  first: { installmentNumber: 1, createdAt: '2026-10-09T12:33:22.541Z', dateGenerateCharge: '2026-10-09T12:33:22.276Z' },
+  renewal: { installmentNumber: 2, createdAt: '2026-10-09T12:33:22.597Z', dateGenerateCharge: '2026-11-09T12:33:22.276Z' },
+  deferredFirst: { installmentNumber: 1, createdAt: '2026-10-09T12:33:22.541Z', dateGenerateCharge: '2026-10-30T12:33:22.276Z' },
+}
+const renewalDay = installments.renewal.dateGenerateCharge
+const deferred = { recurringStart: { mode: 'deferred', firstChargeAt: installments.deferredFirst.dateGenerateCharge } }
+const wooviAnswer = (dates: Record<string, unknown>, paymentId = payment.payment_id) => async (path: string) =>
+  path.startsWith('/api/v1/installments/')
+    ? { installment: {
+        globalID: paymentId, correlationID: payment.checkout_id, paymentSubscriptionGlobalID: 'subscription-1',
+        status: 'COMPLETED', value: 1000, cobr: { status: 'COMPLETED', value: 1000 }, ...dates,
+      } }
+    : { subscription: { globalID: 'subscription-1', correlationID: payment.checkout_id, customer: charge.charge.customer } }
+
+describe('the date of a Pix Automático invoice', () => {
+  const invoice = async (dates: Record<string, unknown>, paidAt: string, at: string, context: unknown = null) => {
+    const row = { ...payment, paid_at: paidAt }
+    const proof = await loadFocusPaymentProof(row, 'subscription-1', wooviAnswer(dates), woovi.wooviRecurringStartOf(context))
+    return buildFocusInvoice(template, row, proof, new Date(at))
+  }
+  const refused = { message: 'focus-payment-date-mismatch', permanent: true }
+
+  it('gives a renewal the competence of its charge day, not of the day it was created', async () => {
+    expect(await invoice(installments.renewal, renewalDay, '2026-11-20T12:00:00Z'))
+      .toMatchObject({ data_competencia: '2026-11-09', data_emissao: '2026-11-20T09:00:00-03:00' })
+  })
+  it('accepts the charge day before the recorded hour, and refuses the day before it', async () => {
+    expect(await invoice(installments.renewal, renewalDay, '2026-11-09T08:27:05Z'))
+      .toMatchObject({ data_competencia: '2026-11-09', data_emissao: '2026-11-09T05:27:05-03:00' })
+    // The day is the one in São Paulo, three hours behind UTC.
+    await expect(invoice(installments.renewal, renewalDay, '2026-11-09T03:00:00Z')).resolves.toBeTruthy()
+    await expect(invoice(installments.renewal, renewalDay, '2026-11-09T02:59:59Z')).rejects.toMatchObject(refused)
+  })
+  it('keeps the first installment on the day it was created', async () => {
+    const { createdAt } = installments.first
+    expect(await invoice(installments.first, createdAt, '2026-10-09T12:40:00Z')).toMatchObject({ data_competencia: '2026-10-09' })
+    // Created and charged on two sides of midnight: the approval is what was recorded.
+    const midnight = { ...installments.first, createdAt: '2026-10-10T03:00:00.100Z', dateGenerateCharge: '2026-10-10T02:59:59.900Z' }
+    expect(await invoice(midnight, midnight.createdAt, '2026-10-10T12:00:00Z')).toMatchObject({ data_competencia: '2026-10-10' })
+  })
+  it('gives the first installment of a mandate that starts later the competence of its charge day', async () => {
+    const { createdAt, dateGenerateCharge } = installments.deferredFirst
+    expect(await invoice(installments.deferredFirst, dateGenerateCharge, '2026-10-30T08:30:00Z', deferred))
+      .toMatchObject({ data_competencia: '2026-10-30' })
+    await expect(invoice(installments.deferredFirst, createdAt, '2026-10-30T08:30:00Z', deferred)).rejects.toMatchObject(refused)
+  })
+  it('refuses a renewal recorded with its creation date (before 0182) instead of issuing the wrong month', async () => {
+    await expect(invoice(installments.renewal, installments.renewal.createdAt, '2026-11-20T12:00:00Z')).rejects.toMatchObject(refused)
+  })
+  it('refuses a renewal whose charge date Woovi does not give', async () => {
+    const undated = { ...installments.renewal, dateGenerateCharge: undefined }
+    await expect(invoice(undated, undated.createdAt, '2026-11-20T12:00:00Z')).rejects.toMatchObject(refused)
+  })
+  it.each([
+    ['a first installment', installments.first, null],
+    ['a renewal', installments.renewal, null],
+    ['the first installment of a mandate that starts later', installments.deferredFirst, deferred],
+  ])('proves the date the grant recorded for %s', async (_case, dates, context) => {
+    const recorded: Array<Record<string, unknown>> = []
+    const attempt = { user_id: 'user-1', checkout_id: payment.checkout_id, plan: 'pix-recurring', context }
+    const from = () => {
+      const query: Record<string, unknown> = {}
+      for (const name of ['select', 'eq', 'neq', 'in', 'is', 'like', 'order', 'limit', 'update', 'insert']) query[name] = () => query
+      query.upsert = (row: Record<string, unknown>) => { recorded.push(row); return query }
+      query.maybeSingle = async () => ({ data: attempt, error: null })
+      query.then = (done: (result: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(done)
+      return query
+    }
+    const grants: Array<Record<string, unknown>> = []
+    const rpc = async (name: string, args: Record<string, unknown>) => {
+      if (name === 'grant_billing_entitlement') grants.push(args)
+      return { data: true, error: null }
+    }
+    const { installment } = await wooviAnswer(dates)('/api/v1/installments/payment-1') as { installment: Record<string, unknown> }
+    await wooviBilling.processWooviPayment(asBillingDbClient({ from, rpc }), { event: 'PIX_AUTOMATIC_COBR_COMPLETED', ...installment })
+    const paidAt = JSON.stringify([recorded, grants]).match(/"created_at":"([^"]+)"/)?.[1]
+    expect(paidAt).toBeTruthy()
+    const row = { ...payment, paid_at: paidAt! }
+    const proof = await loadFocusPaymentProof(row, 'subscription-1', wooviAnswer(dates), woovi.wooviRecurringStartOf(context))
+    expect((proof.charge as Record<string, unknown>).paidAt).toBe(paidAt)
+  })
+})
+
 describe('Focus API isolation', () => {
   it.each(['homologation', 'production'] as const)('uses the matching %s host and token', async environment => {
     const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ status: 'autorizado' })))
@@ -219,7 +307,10 @@ describe('the reconcile worker and a refusal by Focus', () => {
   })
 
   /** Runs the real worker once over `rows`. Focus answers with `focus`; the database is in memory. */
-  async function runWorker(rows: Row[], focus: (method: string, url: string) => Response) {
+  async function runWorker(rows: Row[], focus: (method: string, url: string) => Response, mandate?: {
+    dates: Record<string, unknown>
+    context?: unknown
+  }) {
     vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => focus(init.method!, url)))
     const events: Array<{ message: string, context: unknown }> = []
     const sdk = {
@@ -249,9 +340,14 @@ describe('the reconcile worker and a refusal by Focus', () => {
           eq: (column: string, value: unknown) => { filters[column] = value; return query },
           gt: () => query,
           single: async () => ({
-            data: table === 'focus_invoice_config' ? config : { subscription_id: null, status: 'approved' }, error: null,
+            data: table === 'focus_invoice_config' ? config
+              : { subscription_id: mandate ? 'subscription-1' : null, status: 'approved' }, error: null,
           }),
           maybeSingle: async () => {
+            if (table === 'billing_attempts') {
+              const found = mandate && filters.attempt_key === `attempt:${payment.checkout_id}`
+              return { data: found ? { context: mandate.context ?? null } : null, error: null }
+            }
             const row = rows.find(({ id }) => id === filters.id)
             if (row && change) Object.assign(row, change)
             return { data: row ? { id: row.id } : null, error: null }
@@ -262,14 +358,17 @@ describe('the reconcile worker and a refusal by Focus', () => {
     }
     const handler = loadEdgeFunction('focus-invoice-reconcile', {
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => admin },
+      '../_shared/billing.ts': { asBillingDbClient },
       '../_shared/discord.ts': discord,
       '../_shared/focusInvoice.ts': focusInvoice,
       '../_shared/sentry.ts': { ...sentry, withSentry: reporter.wrap },
       '../_shared/woovi.ts': {
         ...woovi,
-        wooviApiRequest: async (_base: string, _appId: string, path: string) =>
-          ({ charge: { ...charge.charge, globalID: path.split('/').at(-1) } }),
+        wooviApiRequest: async (_base: string, _appId: string, path: string) => mandate
+          ? wooviAnswer(mandate.dates, rows[0].payment_id as string)(path)
+          : { charge: { ...charge.charge, globalID: path.split('/').at(-1) } },
       },
+      '../_shared/wooviBilling.ts': wooviBilling,
     }, {
       SUPABASE_URL: 'https://database.invalid', SUPABASE_SERVICE_ROLE_KEY: 'fixture-service-role',
       FOCUS_NFE_HOMOLOG_TOKEN: token, WOOVI_API_URL: 'https://api.woovi-sandbox.com', WOOVI_APP_ID: 'fixture-app',
@@ -311,6 +410,17 @@ describe('the reconcile worker and a refusal by Focus', () => {
     expect(row).toMatchObject({ status: 'authorized', payload, last_error: null })
     const posts = vi.mocked(fetch).mock.calls.filter(([, init]) => init?.method === 'POST')
     expect(posts.map(([, init]) => JSON.parse(String(init?.body)))).toEqual([payload])
+  })
+  it.each([
+    ['a renewal', { dates: installments.renewal }, '2026-11-09'],
+    ['the first installment of a mandate that starts later', { dates: installments.deferredFirst, context: deferred }, '2026-10-30'],
+  ])('issues %s on the morning of the charge, before the recorded hour', async (_case, mandate, day) => {
+    vi.setSystemTime(new Date(`${day}T08:30:00Z`))
+    const row = queueRow(1, { paid_at: mandate.dates.dateGenerateCharge })
+    const { body } = await runWorker([row],
+      method => method === 'GET' ? missing() : Response.json({ status: 'autorizado' }), mandate)
+    expect(body).toMatchObject({ authorized: 1, blocked: 0 })
+    expect(row).toMatchObject({ status: 'authorized', payload: { data_competencia: day }, last_error: null })
   })
   it('does not issue again an invoice that Focus already has', async () => {
     const row = queueRow(1, { payload: savedPayload, last_error: 'focus-credential-refused:401:{}' })

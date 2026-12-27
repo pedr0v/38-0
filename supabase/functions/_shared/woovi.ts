@@ -94,8 +94,6 @@ export interface WooviPaidProof {
   grantKey: string
   amount: number
   paidAt?: string
-  /** The date the installment was due to be charged (`dateGenerateCharge`), when the payload has one. */
-  chargeDate?: string
   installmentNumber?: number
   warnings?: string[]
 }
@@ -333,6 +331,24 @@ export function wooviRecurringStartOf(context: unknown): WooviRecurringStart | n
     return { mode: 'now', append: start.append === true, ...(refused ? { deferredRefused: refused } : {}) }
   }
   return null
+}
+
+/**
+ * The payment date of a PIX Automático installment. The grant records it and the tax invoice proves
+ * it again from Woovi's API, so both read it here.
+ *
+ * Woovi creates the next installment with the subscription (installment 2) or when the previous one
+ * is paid (3 onward), so only the first one, paid on approval, is paid about when it is created. A
+ * renewal, or an installment without a number, is dated by its charge date; its access never comes
+ * from a payload date (0182). A mandate that starts after the paid period (`start`) also creates its
+ * first installment weeks before charging it, so that one goes by the charge date too.
+ */
+export function wooviInstallmentPaidAt(value: unknown, start: WooviRecurringStart | null = null): string | undefined {
+  const installment = record(value)
+  const chargeDate = wooviText(installment.dateGenerateCharge)
+  return finiteNumber(installment.installmentNumber) === 1 && start?.mode !== 'deferred'
+    ? wooviText(installment.createdAt) ?? chargeDate
+    : chargeDate
 }
 
 /** True when a payment of this checkout adds its month after the running period. */
@@ -721,7 +737,6 @@ export function wooviPaymentResult(value: unknown, expectedOneOffCents?: number)
       cobrStatus && cobrStatus !== 'COMPLETED' ? 'cobr-status-mismatch' : undefined,
       finiteNumber(cobr.value) !== undefined && finiteNumber(cobr.value) !== value ? 'cobr-value-mismatch' : undefined,
     ].filter((warning): warning is string => !!warning)
-    const installmentNumber = finiteNumber(root.installmentNumber)
     return {
       kind: 'paid',
       providerStatus: status ?? cobrStatus ?? 'COMPLETED',
@@ -729,15 +744,8 @@ export function wooviPaymentResult(value: unknown, expectedOneOffCents?: number)
         kind: 'recurring', eventType, correlationId, chargeId, subscriptionId,
         transactionId: wooviText(cobr.endToEndId) ?? wooviText(cobr.identifierId),
         mandateId: wooviText(cobr.recurrencyId), grantKey: `installment:${chargeId}`, amount: value / 100,
-        // Woovi creates the next installment with the subscription (installment 2) or when the
-        // previous one is paid (3 onward), so only the first one, paid on approval, is paid about
-        // when it is created. A renewal is dated by its charge date; its access never comes from a
-        // payload date (0182).
-        paidAt: installmentNumber === 1
-          ? wooviText(root.createdAt) ?? wooviText(root.dateGenerateCharge)
-          : wooviText(root.dateGenerateCharge),
-        chargeDate: wooviText(root.dateGenerateCharge),
-        installmentNumber,
+        paidAt: wooviInstallmentPaidAt(root),
+        installmentNumber: finiteNumber(root.installmentNumber),
         warnings,
       },
     }

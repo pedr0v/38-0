@@ -1,11 +1,13 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { asBillingDbClient } from '../_shared/billing.ts'
 import { isServiceRoleRequest, json, timingSafeEqual } from '../_shared/discord.ts'
 import {
   buildFocusInvoice, createFocusClient, fiscalRecord, FOCUS_CREDENTIAL_REFUSED, FocusCredentialError,
   FocusInvoiceError, focusResultStatus,
   loadFocusPaymentProof, reconcileFocusInvoice, validateFiscalTemplate, type FocusEnvironment, type FocusPayment,
 } from '../_shared/focusInvoice.ts'
-import { wooviApiBaseUrl, wooviApiRequest, WooviApiError } from '../_shared/woovi.ts'
+import { wooviApiBaseUrl, wooviApiRequest, WooviApiError, wooviRecurringStartOf } from '../_shared/woovi.ts'
+import { findWooviCheckoutAttempt } from '../_shared/wooviBilling.ts'
 import { withFailureCategory, withSentry } from '../_shared/sentry.ts'
 
 interface InvoiceRow extends FocusPayment {
@@ -50,6 +52,11 @@ Deno.serve(withSentry('focus-invoice-reconcile', async req => {
   if (!config.reviewed_at || !config.external_history_reviewed || !config.eligible_since) {
     return json({ enabled: config.enabled, ready: false, error: 'focus-fiscal-review-required' }, 503)
   }
+  const loadProof = async (payment: FocusPayment, subscriptionId: string | null) => {
+    const attempt = subscriptionId ? await findWooviCheckoutAttempt(asBillingDbClient(admin), payment.checkout_id) : null
+    return loadFocusPaymentProof(payment, subscriptionId,
+      path => wooviApiRequest(wooviUrl, wooviAppId, path), wooviRecurringStartOf(attempt?.context))
+  }
   if (input.preview_payment === true) {
     const { data: payment, error } = await admin.from('billing_attempts')
       .select('payment_id,checkout_id,amount,created_at,subscription_id').eq('provider', 'woovi').eq('status', 'approved')
@@ -58,8 +65,7 @@ Deno.serve(withSentry('focus-invoice-reconcile', async req => {
     if (error || !payment) return json({ error: 'focus-preview-payment-missing' }, 404)
     let response: Record<string, unknown> = {}
     try {
-      response = await loadFocusPaymentProof({ ...payment, paid_at: payment.created_at }, payment.subscription_id,
-        path => wooviApiRequest(wooviUrl, wooviAppId, path))
+      response = await loadProof({ ...payment, paid_at: payment.created_at }, payment.subscription_id)
       const payload = buildFocusInvoice(template, { ...payment, paid_at: payment.created_at }, response)
       return json({ ready: true, environment, amount: payload.valor_servico,
         competence: payload.data_competencia, payload_fields: Object.keys(payload) })
@@ -124,8 +130,7 @@ Deno.serve(withSentry('focus-invoice-reconcile', async req => {
           const { data: payment, error } = await admin.from('billing_attempts').select('subscription_id,status')
             .eq('provider', 'woovi').eq('attempt_key', `payment:${row.payment_id}`).single()
           if (error || !payment || payment.status !== 'approved') throw new FocusInvoiceError('focus-payment-read-failed')
-          const charge = await loadFocusPaymentProof(row, payment.subscription_id,
-            path => wooviApiRequest(wooviUrl, wooviAppId, path))
+          const charge = await loadProof(row, payment.subscription_id)
           return buildFocusInvoice(template, row, charge)
         },
         savePayload: payload => update({ payload, status: 'processing' }),

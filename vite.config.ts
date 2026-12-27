@@ -90,10 +90,6 @@ export default defineConfig(({ command, mode }) => {
     build: {
       manifest: !playReference,
       sourcemap: sentry ? 'hidden' : false,
-      modulePreload: {
-        resolveDependencies: (file, dependencies, { hostType }) =>
-          hostType === 'js' ? lazyFilePreloads(file, dependencies) : dependencies,
-      },
       rollupOptions: {
         input: {
           index: resolve(__dirname, 'index.html'),
@@ -114,6 +110,7 @@ export default defineConfig(({ command, mode }) => {
       squadLanguagePools(),
       dailyDuelNamesTable(),
       asyncStylesheetLinks(),
+      lazyFilePreloads(),
       sentry,
     ],
   }

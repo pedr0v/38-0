@@ -6,6 +6,8 @@ const PENDING_AT_KEY = '38-0:pending-influencer-at:v1'
 const INTENT_KEY = '38-0:referral-signup-intent:v1'
 const CODE_PATTERN = /^[A-Z0-9][A-Z0-9-]{3,23}$/
 const PENDING_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000
+// The sign-in waits for the intent, with its buttons off: past this it goes on without one.
+const BEGIN_SIGNUP_TIMEOUT_MS = 8_000
 
 type ReferralSource = 'link' | 'manual'
 type SignupFlow = 'email' | 'apple' | 'google'
@@ -105,12 +107,22 @@ export async function prepareReferralSignup(flow: SignupFlow, email?: string): P
   const prior = storedIntent(storage)
   if (prior?.code === code && prior.source === source && prior.flow === flow && prior.email === normalizedEmail) return prior.token
   clearIntent(storage)
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
   try {
     const supabase = await getSupabase()
     if (!supabase) return null
-    const reply: RpcAnswer = await supabase.rpc('referral_begin_signup', {
-      p_code: code, p_source: source, p_flow: flow, p_email: normalizedEmail,
+    // Raced as well as aborted: the client reads its session before the request, and no signal ends that.
+    const timedOut = new Promise<null>((resolve) => {
+      timer = setTimeout(() => { resolve(null); controller.abort() }, BEGIN_SIGNUP_TIMEOUT_MS)
     })
+    const reply: RpcAnswer | null = await Promise.race([
+      supabase.rpc('referral_begin_signup', {
+        p_code: code, p_source: source, p_flow: flow, p_email: normalizedEmail,
+      }).abortSignal(controller.signal),
+      timedOut,
+    ])
+    if (!reply) { console.warn('[referral] signup intent timed out'); return null }
     const { data, error } = reply
     if (error) { console.warn('[referral] signup intent failed', error.code ?? error.message); return null }
     const issued = data as { status?: string; token?: string; expires_at?: string; code?: string } | null
@@ -124,6 +136,8 @@ export async function prepareReferralSignup(flow: SignupFlow, email?: string): P
   } catch (error) {
     console.warn('[referral] signup intent failed', error)
     return null
+  } finally {
+    clearTimeout(timer)
   }
 }
 

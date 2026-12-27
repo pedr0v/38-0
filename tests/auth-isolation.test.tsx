@@ -44,6 +44,14 @@ function session(userId: string): Session {
   return { user: { id: userId, email: `${userId}@test.local` } } as Session
 }
 
+// supabase-js answers a call with a builder: awaited as it is, or after abortSignal().
+function builder<Args extends unknown[]>(rpc: (...args: Args) => Promise<unknown>) {
+  return (...args: Args) => {
+    const answer = rpc(...args)
+    return Object.assign(answer, { abortSignal: () => answer })
+  }
+}
+
 function deferred<T>() {
   let resolve!: (value: T) => void
   const promise = new Promise<T>((done) => { resolve = done })
@@ -374,7 +382,7 @@ describe('AuthProvider identity isolation', () => {
     const signInWithOtp = vi.fn<(input: unknown) => Promise<{ error: null }>>(async () => ({ error: null }))
     const signInWithOAuth = vi.fn<(input: unknown) => Promise<{ data: { url: string }; error: null }>>(async () => ({ data: { url: 'https://auth.example' }, error: null }))
     mocks.getSupabase.mockResolvedValue({
-      rpc,
+      rpc: builder(rpc),
       auth: {
         getSession: vi.fn(async () => ({ data: { session: null } })),
         onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),
@@ -412,7 +420,7 @@ describe('AuthProvider identity isolation', () => {
       ? { data: { status: 'issued', token: '33333333-3333-4333-8333-333333333333', expires_at: new Date(Date.now() + 60_000).toISOString() }, error: null }
       : { data: { status: 'applied', code: 'CREATOR-7' }, error: null })
     mocks.getSupabase.mockResolvedValue({
-      rpc,
+      rpc: builder(rpc),
       auth: {
         getSession: vi.fn(async () => ({ data: { session: currentSession } })),
         onAuthStateChange: vi.fn((listener: (event: string, session: Session | null) => void) => {
@@ -442,7 +450,7 @@ describe('AuthProvider identity isolation', () => {
     }))
     const signInWithOAuth = vi.fn(async () => ({ data: { url: null }, error: null }))
     mocks.getSupabase.mockResolvedValue({
-      rpc,
+      rpc: builder(rpc),
       auth: {
         getSession: vi.fn(async () => ({ data: { session: null } })),
         onAuthStateChange: vi.fn(() => ({ data: { subscription: { unsubscribe: vi.fn() } } })),

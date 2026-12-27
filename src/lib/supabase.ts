@@ -1,5 +1,6 @@
 import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js'
 import { backendFetch } from '../backendStatus'
+import { CLIENT_LOADED } from '../clientLoaded'
 import { functionsNearDatabase } from '../functionRegion'
 import { retryRefusedSession, type SessionSource } from '../refusedSession'
 import { noteResponseTime } from '../responseClock'
@@ -35,13 +36,22 @@ let failedLoads = 0
 
 const importClient = () => import('@supabase/supabase-js').then(({ createClient }) => createClient)
 
-// Safari remembers a failed import() until the page reloads: the same address fails again without a
-// request. After a failure the file is asked for under a new address. Only the import() of the build
-// has the name of the file, next to this one, so it is read from there; the dev server has no such name.
+// Safari on the iPhone remembers a failed import() for as long as the tab lives, also on the pages opened
+// or reloaded in it: the same address fails again without a request. So a failure is followed at once by a
+// second try under an address no page of the tab has used. Only the import() of the build has the name of
+// the file, next to this one, so it is read from there; the dev server has no such name.
 async function loadCreateClient() {
-  const file = failedLoads ? /\bimport\(\s*["'`]\.\/([^"'`]+)["'`]\s*\)/.exec(String(importClient))?.[1] : undefined
+  if (!failedLoads) {
+    try {
+      return await importClient()
+    } catch (e) {
+      failedLoads += 1
+      console.warn('[auth] client file failed, asking again:', e)
+    }
+  }
+  const file = /\bimport\(\s*["'`]\.\/([^"'`]+)["'`]\s*\)/.exec(String(importClient))?.[1]
   if (!file) return importClient()
-  const client = await import(/* @vite-ignore */ `./${file}?retry=${failedLoads}`) as typeof import('@supabase/supabase-js')
+  const client = await import(/* @vite-ignore */ `./${file}?retry=${Date.now()}-${failedLoads}`) as typeof import('@supabase/supabase-js')
   return client.createClient
 }
 
@@ -67,6 +77,7 @@ export async function getSupabase(): Promise<SupabaseClient | null> {
       },
     })
     auth = client.auth
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(CLIENT_LOADED))
     return client
   }).catch((error) => {
     clientPromise = null

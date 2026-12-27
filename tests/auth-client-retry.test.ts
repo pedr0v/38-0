@@ -27,12 +27,17 @@ globalThis.document = {
   getElementsByTagName: () => [], querySelector: () => null, createElement: () => ({}), head: { appendChild() {} },
   addEventListener() {},
 }
-const { getSupabase } = await import('./main.js')
-const load = () => getSupabase().then((client) => typeof client.auth.signInWithOAuth, (error) => error.message)
-const answers = [await load(), await load()]
+// Each query gives a new copy of the page's code, and the failures stay remembered: a page opened in the same tab.
+const openPage = async (name) => (await import('./main.js?page=' + name)).getSupabase
+const load = (getSupabase) => getSupabase().then((client) => typeof client.auth.signInWithOAuth, (error) => error.message)
+const first = await openPage('first')
+const answers = [await load(first), await load(first)]
+const second = await openPage('second')
+answers.push(await load(second))
 down = false
-answers.push(await load())
-const same = await Promise.all([getSupabase(), getSupabase()]).then(([one, other]) => one === other, () => false)
+const third = await openPage('third')
+answers.push(await load(second), await load(third))
+const same = await Promise.all([third(), third()]).then(([one, other]) => one === other, () => false)
 console.log(JSON.stringify({ answers, requests, same }))
 process.exit(0)
 `
@@ -66,11 +71,13 @@ beforeAll(async () => {
 
 afterAll(() => rmSync(root, { recursive: true, force: true }))
 
-it('asks for the file under a new address after each failure, so Safari can load it without a reload', () => {
+it('asks for the file under an address the tab never used, so Safari can load it on this page and on the next ones', () => {
   const output = execFileSync(process.execPath, [join(root, 'page.mjs')], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-  expect(JSON.parse(output)).toEqual({
-    answers: ['Importing a module script failed.', 'Importing a module script failed.', 'function'],
-    requests: ['', '?retry=1', '?retry=2'],
-    same: true,
-  })
+  const { answers, requests, same } = JSON.parse(output) as { answers: string[]; requests: string[]; same: boolean }
+  const failed = 'Importing a module script failed.'
+  expect(answers).toEqual([failed, failed, failed, 'function', 'function'])
+  expect(same).toBe(true)
+  // Only the first page asks for the plain address: Node, like Safari, fails it from memory afterwards.
+  expect(requests).toEqual(['', ...Array.from({ length: 5 }, () => expect.stringMatching(/^\?retry=/) as string)])
+  expect(new Set(requests).size).toBe(requests.length)
 })

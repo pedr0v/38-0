@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import * as filter from '../supabase/functions/_shared/nameFilter'
 import {
@@ -239,6 +239,79 @@ describe('name filter: what a saved name may not hold', () => {
     expect(clientFilter.isDisplayNameNotAllowed).toBe(isDisplayNameNotAllowed)
     expect(clientFilter.NAME_NOT_ALLOWED).toBe('name-not-allowed')
     expect(NAME_NOT_ALLOWED).toBe('name-not-allowed')
+  })
+})
+
+describe('name filter: one RegExp per term, made when a name holds its letters', () => {
+  // The patterns the filter compiles while a fresh copy of the module (a new isolate) reads the names.
+  async function compiledFor(names: string[]): Promise<string[]> {
+    const built: string[] = []
+    vi.resetModules()
+    vi.stubGlobal('RegExp', new Proxy(RegExp, {
+      construct(target, args) {
+        built.push(String(args[0]))
+        return Reflect.construct(target, args) as RegExp
+      },
+    }))
+    try {
+      const fresh = await import('../supabase/functions/_shared/nameFilter')
+      for (const name of names) fresh.isNameNotAllowed(name)
+      const patterns = new Set(fresh.nameFilterPatterns())
+      expect(built.filter((source) => source.length > 5_000)).toEqual([])
+      return built.filter((source) => patterns.has(source))
+    } finally {
+      vi.unstubAllGlobals()
+      vi.resetModules()
+    }
+  }
+
+  it('answers as all the patterns in a single RegExp do', () => {
+    const single = new RegExp(nameFilterPatterns().join('|'))
+    const expected = (name: string) => nameFilterForms(name).some((form) => single.test(form))
+    const names = new Set<string>([...cases.refused, ...cases.allowed])
+    for (const term of [...nameFilterTerms(), ...nameFilterClippedTerms(), ...NAME_FILTER_STEMS]) {
+      for (const name of termSpellings(term) as string[]) names.add(name)
+    }
+
+    // Pieces of the terms glued at random, with letters repeated, separators, capitals and leetspeak.
+    let seed = 3469
+    const next = (below: number) => {
+      seed = (Math.imul(seed, 1_103_515_245) + 12_345) & 0x7fffffff
+      return Math.floor((seed / 0x80000000) * below)
+    }
+    const terms = [...nameFilterTerms(), ...nameFilterClippedTerms(), ...NAME_FILTER_STEMS, ...NAME_FILTER_ALLOWED_WORDS]
+    const leet: Record<string, string> = { a: '4', e: '3', i: '1', o: '0', s: '$', t: '7' }
+    for (let count = 0; count < 5_000; count += 1) {
+      let name = ''
+      for (let piece = 0; piece <= next(3); piece += 1) {
+        const term = terms[next(terms.length)]
+        const start = next(3) === 0 ? next(term.length) : 0
+        for (const letter of term.slice(start, next(3) === 0 ? start + 1 + next(term.length) : undefined)) {
+          const written = next(8) === 0 ? leet[letter] ?? letter : next(8) === 0 ? letter.toUpperCase() : letter
+          name += written.repeat(next(6) === 0 ? 2 + next(2) : 1)
+          if (next(10) === 0) name += [' ', '.', '-', '_'][next(4)]
+        }
+        if (next(2) === 0) name += ' '
+      }
+      names.add(name)
+    }
+
+    const answers = Array.from(names, (name) => ({ name, refused: expected(name) }))
+    expect(answers.length).toBeGreaterThan(20_000)
+    expect(answers.filter(({ refused }) => refused).length).toBeGreaterThan(5_000)
+    expect(answers.filter(({ refused }) => !refused).length).toBeGreaterThan(5_000)
+    expect(answers.filter(({ name, refused }) => isNameNotAllowed(name) !== refused)).toEqual([])
+  })
+
+  it('compiles nothing for a clean name, and one pattern for a refused one', async () => {
+    expect(await compiledFor(['Zé Pequeno', 'Craque da Vila', 'Real Madrid'])).toEqual([])
+    expect(await compiledFor(['Porra Louca', 'PORRA'])).toEqual([nameFilterPattern('porra')])
+    // A clean name that holds the letters of some terms compiles those only.
+    const some = await compiledFor(['Cuiabá 1907', 'Disputa FC', 'Scunthorpe United'])
+    expect(some).toContain(nameFilterPattern('cu'))
+    expect(some).toContain(nameFilterPattern('puta'))
+    expect(some.length).toBeLessThan(15)
+    expect(new Set(some).size).toBe(some.length)
   })
 })
 

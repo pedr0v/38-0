@@ -247,7 +247,8 @@ function checkSettlementWriter(dbPort) {
 // the chat reports and moderations of a room (workers/mp-api/src/roomChat.ts, 0248), the name reset
 // of a moderator in a room (workers/mp-api/src/roomNameReset.ts, 0253), and the gift notices of a room
 // (supabase/functions/_shared/roomGift.ts and mp_room_gifts, 0254), and the deletion queue of the
-// rooms with the account check of a ticket (workers/mp-api/src/roomDeletions.ts, 0255).
+// rooms with the account check of a ticket (workers/mp-api/src/roomDeletions.ts, 0255), and the
+// counts of the volume alert as mp_api_reader (workers/mp-api/src/roomWriterVolume.ts, 0281).
 function checkReadApi(dbPort) {
   console.log('Checking the mp-api read API and room ticket claims as mp_api_reader, and the effect sink as mp_api_writer...')
   const test = runCommand('deno', [
@@ -262,6 +263,7 @@ function checkReadApi(dbPort) {
     'tests/deno/mpRoomNameResetDb.ts',
     'tests/deno/mpRoomGiftDb.ts',
     'tests/deno/mpRoomAccountDeletionDb.ts',
+    'tests/deno/mpRoomWriterVolumeDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,

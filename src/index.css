@@ -986,6 +986,9 @@ body .app:has(.multiplayer-screen) {
   text-transform: uppercase;
   white-space: nowrap;
 }
+/* --red and --green are lighter in the dark theme: 10px letters in the paper colors hold 4.45:1 (ADMIN)
+   and 4.66:1 (HOST) on them, black ones 5.63:1 and 5.28:1. */
+:root[data-theme='dark'] :is(.admin-badge, .host-badge) { color: #000; }
 .member-room-badge {
   display: inline-block;
   vertical-align: middle;

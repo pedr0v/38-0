@@ -140,9 +140,11 @@ describe('multiplayer client snapshots', () => {
     await expect(refreshMultiplayerRoom('ABC123', pinned)).resolves.toBe(recovered)
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(2, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', snapshotVersion: 'v1:opaque', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(3, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
   })
 
@@ -157,6 +159,7 @@ describe('multiplayer client snapshots', () => {
     await expect(refreshMultiplayerRoom('abc123')).resolves.toBe(first)
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(1, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
 
     // The next polls echo the server token verbatim (the client never recomputes it) and an
@@ -164,10 +167,12 @@ describe('multiplayer client snapshots', () => {
     await expect(refreshMultiplayerRoom('abc123', first)).resolves.toBe(first)
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(2, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', snapshotVersion: 'v1:server-token-1', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
     await expect(refreshMultiplayerRoom('abc123', first)).resolves.toBe(first)
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(3, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', snapshotVersion: 'v1:server-token-1', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
   })
 
@@ -183,11 +188,13 @@ describe('multiplayer client snapshots', () => {
     await expect(refreshMultiplayerRoom('abc123', joined)).resolves.toBe(fresh)
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(1, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
 
     await expect(refreshMultiplayerRoom('abc123', fresh)).resolves.toBe(fresh)
     expect(supabaseMocks.invoke).toHaveBeenNthCalledWith(2, 'multiplayer-room', {
       body: { action: 'get_room', code: 'ABC123', snapshotVersion: 'v1:server-token-2', ...engineIdentity },
+      signal: expect.any(AbortSignal),
     })
   })
 
@@ -202,6 +209,7 @@ describe('multiplayer client snapshots', () => {
         code: 'ABC123',
         ...engineIdentity,
       },
+      signal: expect.any(AbortSignal),
     })
   })
 

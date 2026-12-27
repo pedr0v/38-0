@@ -536,12 +536,8 @@
     },
     "src/multiplayerLiveDraftClient.ts": {
       "exports": {
-        "fetchLiveDraftState": {},
         "sendLiveDraftAct": {},
         "sendLiveDraftList": {}
-      },
-      "types": {
-        "LiveDraftResponse": {}
       }
     },
     "src/multiplayerLiveDraftStars.ts": {

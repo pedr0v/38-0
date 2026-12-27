@@ -2,7 +2,7 @@
 import './dom-setup'
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { FunctionsClient } from '@supabase/functions-js'
+import { createClient } from '@supabase/supabase-js'
 
 vi.mock('../src/lib/supabase', () => ({ getSupabase: vi.fn() }))
 
@@ -807,7 +807,10 @@ describe('daily leaderboard submission', () => {
 
   // The real client of supabase-js over a fetch of the test, so the errors are the ones the app gets.
   function clientOver(fetch: () => Promise<Response>) {
-    const functions = new FunctionsClient('https://functions.invalid', { customFetch: fetch })
+    const { functions } = createClient('https://project.invalid', 'anon-key', {
+      accessToken: async () => 'token',
+      global: { fetch },
+    })
     return authenticatedClient(vi.fn<Invoke>((name, options) => functions.invoke(name, options)))
   }
   const answer = (body: unknown, status = 200) => new Response(JSON.stringify(body), {

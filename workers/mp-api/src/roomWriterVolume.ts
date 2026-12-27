@@ -53,17 +53,17 @@ export const VOLUME_UNMEASURED = 'mp-room-writer-volume-unmeasured'
 /** The KV key of the state, next to the flags. */
 export const VOLUME_STATE_KEY = 'mp-room-writer-volume'
 
-export const VOLUME_WINDOW_MS = 60 * 60_000
+const VOLUME_WINDOW_MS = 60 * 60_000
 /** How long the same excess, or the same failure, stays quiet after its event. */
 export const VOLUME_REPEAT_MS = 60 * 60_000
 /** The flag cache of an isolate (30 s) plus the propagation of KV (60 s), and room to spare. */
-export const RUNTIME_SETTLE_MS = 2 * 60_000
+const RUNTIME_SETTLE_MS = 2 * 60_000
 /** ROOM_LIFETIME_MS of mpCore/room.ts, plus an hour for its last effects. */
 export const ROOM_DRAIN_MS = 7 * 60 * 60_000
 /** Results that may arrive before their room is reported finished: two full rooms. */
 export const RESULTS_SLACK = 128
 /** How long the flags, the state and the database each have to answer. */
-export const VOLUME_CALL_MS = 8_000
+const VOLUME_CALL_MS = 8_000
 
 export const VOLUME_SQL = `
   select v.rooms::text as rooms, v.rooms_inserted_total::text as rooms_inserted_total,
@@ -133,7 +133,7 @@ export type VolumeState = {
   unmeasuredAt: number | null
 }
 
-export type VolumeDb = { sql: ReadSql; close: () => Promise<void> }
+type VolumeDb = { sql: ReadSql; close: () => Promise<void> }
 
 export interface VolumeDeps {
   /** A client of mp_api_reader, or null when the deploy has no reader binding. */

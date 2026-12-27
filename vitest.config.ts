@@ -3,6 +3,12 @@ import react from '@vitejs/plugin-react'
 import { championsPoolAsJson } from './vitest.champions-json'
 import { DurationShardSequencer } from './vitest.shard-sequencer'
 
+// CI also wants a JSON report, for scripts/ci-metrics.mjs. Naming a reporter drops the two that Vitest
+// picks by itself on Actions, so they are named too.
+const reporters = process.env.CI_METRICS_DIR
+  ? { reporters: ['default', 'github-actions', './scripts/vitest-ci-reporter.mjs'] }
+  : {}
+
 // The engine tests run hundreds of full simulated seasons, so each test needs room to breathe.
 // Screen tests (*.test.tsx) opt into jsdom via a per-file `@vitest-environment jsdom` docblock;
 // the engine tests stay in the fast default node environment.
@@ -16,5 +22,6 @@ export default defineConfig({
     testTimeout: 60_000,
     hookTimeout: 60_000,
     sequence: { sequencer: DurationShardSequencer },
+    ...reporters,
   },
 })

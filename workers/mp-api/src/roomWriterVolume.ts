@@ -57,7 +57,6 @@ import { errorClass, intIn, isObject, own, sqlState } from './effectValues.ts'
 import { roomRuntime, type RoomRuntime } from './roomRuntimeFlag.ts'
 import type { ReadSql } from './seasonRanking.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
-import { PASSPORT_FAMILIES } from '../../../supabase/functions/_shared/mpScoring/index.ts'
 
 export const VOLUME_EXCEEDED = 'mp-room-writer-volume-exceeded'
 export const VOLUME_UNMEASURED = 'mp-room-writer-volume-unmeasured'
@@ -83,11 +82,14 @@ export const VOLUME_SQL = `
     c.changes::text as changes, c.changes_irregular::text as changes_irregular, c.name_resets::text as name_resets
   from public.mp_room_writer_volume($1::text::integer) v, public.mp_room_writer_changes($1::text::integer) c`
 
+/** PASSPORT_FAMILIES of mpScoring, which a Worker does not import; tests/mp-api-writer-volume.test.ts compares them. */
+const FAMILIES = 20
+
 /**
  * The most existing rows one result rewrites: the result itself, frozen after its insert; and, of its
  * account, the season, each family of the season, the day, and each day of the week of its competition.
  */
-export const CHANGES_PER_RESULT = 1 + 1 + PASSPORT_FAMILIES.length + 1 + 7
+export const CHANGES_PER_RESULT = 1 + 1 + FAMILIES + 1 + 7
 
 export type VolumeLimits = {
   rooms: number

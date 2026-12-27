@@ -4,6 +4,7 @@
 // against Postgres in tests/deno/mpRoomWriterVolumeDb.ts and tests/deno/mpRoomWriterChangesDb.ts
 // (db:verify); here the database, KV and the clock are fakes, one run per simulated minute.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { PASSPORT_FAMILIES } from '../supabase/functions/_shared/mpScoring/index'
 import { DEFAULT_FLAGS, resetFlagsCacheForTests, roomRuntime, type RoomRuntime } from '../workers/mp-api/src/flags'
 import { ROOM_DELETION_CLAIM_SQL, ROOM_DELETION_DONE_SQL } from '../workers/mp-api/src/roomDeletions'
 import {
@@ -289,7 +290,8 @@ describe('with rooms live', () => {
   })
 
   it('a full room of accounts with every row to rewrite fits in the smallest live limit', () => {
-    expect(CHANGES_PER_RESULT).toBe(30)
+    // The result, the season, the day, the 7 days of its competition's week, and each family.
+    expect(CHANGES_PER_RESULT).toBe(10 + PASSPORT_FAMILIES.length)
     expect(64 * CHANGES_PER_RESULT).toBeLessThanOrEqual(roomVolumeLimits(roomRuntime('do-staff')).changes)
   })
 

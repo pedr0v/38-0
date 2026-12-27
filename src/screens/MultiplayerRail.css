@@ -265,6 +265,14 @@
   }
 }
 
+/* These seats are as narrow as on a phone: the crest of a Patrono seat goes above the name, as on a
+   small phone (index.css). */
+.app.app-shell-rail .room-cols:not(.is-single):not(.has-draft-side) .player-seat.is-patron-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .app.app-shell-rail .room-edition .player-list-panel .room-capacity-note {
   margin-top: 16px;
 }

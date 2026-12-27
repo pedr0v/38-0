@@ -412,6 +412,7 @@ const SEATS: [string, SeatState][] = [
   ...MULTIPLAYER_PATRON_FRAME_KEYS.map((key): [string, SeatState] => [key, MEMBER]),
   ...FRAME_KEYS.flatMap((key) => [MEMBER, FREE, FREE_DRAFTING].map((state): [string, SeatState] => [key, state])),
 ]
+const ECLIPSE = MULTIPLAYER_PATRON_FRAME_KEYS.find((key) => multiplayerFrameClass(key).includes('eclipse'))
 const label = (key: string, state: SeatState) => `${key} ${state.member ? 'member' : 'free'} ${state.status}`
 
 describe('room seat: the name stops before the seal', () => {
@@ -431,12 +432,12 @@ describe('room seat: the name stops before the seal', () => {
     for (const room of ROOMS) for (const [key, state] of SEATS) {
       for (const side of seatSides(key, state, { room })) {
         const where = `${label(key, state)} ${room} @${side.width}`
-        // The seal sits 7px in from the padding edge and is 24px wide. A plaque wider than the seal
-        // (FDS BLACK, BLACK) reaches further in.
-        if (side.reach !== 31) failures.push(`${where}: the seal reaches ${side.reach}px`)
+        // The seal sits 7px in from the padding edge and is 24px wide. The round corners of Eclipse take
+        // it 3px further out. A plaque wider than the seal (FDS BLACK, BLACK) reaches further in.
+        if (side.reach !== (key === ECLIPSE ? 28 : 31)) failures.push(`${where}: the seal reaches ${side.reach}px`)
         const stop = Math.max(side.reach, side.plaqueReach)
         if (side.padding + side.name < stop + 4) failures.push(`${where}: ${side.padding} + ${side.name} < ${+stop.toFixed(2)} + 4`)
-        // No margin where the padding alone already clears the seal (Prisma and Eclipse keep 40px).
+        // No margin where the padding alone already clears the seal (Prisma keeps 40px and Eclipse 32px).
         if (side.padding >= stop + 4 && side.name !== 0) failures.push(`${where}: margin ${side.name} beside a ${side.padding}px padding`)
       }
     }
@@ -475,6 +476,11 @@ describe('room seat: the name stops before the seal', () => {
       for (const side of seatSides(key, state)) {
         const where = `${label(key, state)} @${side.width}`
         if (side.plaque) plaques.add(key)
+        // The name of a Patrono seat has a plate, and the badge row ends inside it.
+        if (isMultiplayerPatronFrameKey(key)) {
+          if (side.badges !== 0) failures.push(`${where}: the badge row runs ${-side.badges}px past the plate`)
+          continue
+        }
         // Below the seal the badge row ends where it ended before the name took a margin: at the padding.
         if (!side.plaque && side.name + side.badges !== 0) failures.push(`${where}: the badge row keeps ${side.name + side.badges}px`)
         // A plaque hangs beside the second line: the badge row stays as far from it as the name.

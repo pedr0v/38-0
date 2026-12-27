@@ -16,7 +16,7 @@ import { setLang } from '../src/i18n'
 import { MULTIPLAYER_PATRON_FRAMES, type MultiplayerMedalAward } from '../src/multiplayerMedals'
 import { MULTIPLAYER_PROFILE_THEME_META } from '../src/multiplayerProfile'
 import type { PatronSeasonFrameWindow } from '../src/patronSeasonFrames'
-import { contrastRatio, createCssResolver, gradientCentre, over, type CssResolver, type Rgba } from './css-computed'
+import { createCssResolver, gradientCentre, over, textContrast as contrast, type Rgba } from './css-computed'
 
 vi.mock('../src/clubProfile', () => ({ saveClubProfile: vi.fn() }))
 const season = vi.hoisted(() => ({ window: null as PatronSeasonFrameWindow | null }))
@@ -38,23 +38,6 @@ const owner = (own: Partial<ClubProfile> = {}) => ({
 const member = { isMember: true }
 const patron = { isMember: true, isPatron: true }
 const medals = ['arena_champion_1', 'season_top_10', 'arena_season_5_champion'].map((medalKey, i) => ({ id: `m${i}`, medalKey, awardedAt: '2026-01-01', sourceSeasonNumber: 1 })) as unknown as MultiplayerMedalAward[]
-
-/** The contrast of a text on what shows behind it, dimmed by the opacity of each ancestor. A `surface` is what shows behind `from`. */
-function contrast(css: CssResolver, text: Element, surface?: Rgba, from = text): number {
-  const chain: Element[] = []
-  for (let node: Element | null = text; node; node = node.parentElement) chain.unshift(node)
-  let behind: Rgba = css.discPaint(document.documentElement)
-  let dim = 1
-  for (const node of chain) {
-    dim *= Number(css.winners(node).get('opacity')?.value ?? 1)
-    if (surface && node === from) behind = surface
-    // The paper of a member frame is a gradient layer inside its border.
-    const own = node.matches('.player-actions-profile-frame:not(.is-patron-frame)') ? css.discPaint(node) : css.background(node).color
-    behind = over({ ...own, a: own.a * dim }, behind)
-  }
-  const ink = css.textColor(text)
-  return contrastRatio(over({ ...ink, a: ink.a * dim }, behind), behind)
-}
 
 const open = (profile: ClubProfile) => render(<main className="app"><ClubCustomizer profile={profile} medals={medals} onBack={() => {}} onSaved={() => {}} /></main>).container
 

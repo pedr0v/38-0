@@ -61,6 +61,7 @@ import {
   patronEndsInStore,
   patronNoticeEnd,
 } from '../planExpiry'
+import { memberOutlivesPatron } from '../profileBilling'
 import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, reactivationRefusal, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
 import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
@@ -118,7 +119,8 @@ type ActiveWooviCheckout = {
 }
 /** A card offer whose Asaas checkout asked for the payer's name and CPF/CNPJ. */
 type PayerCheckout = { plan: CheckoutPlan; userId: string }
-type Notice = { text: string; tone: 'error' | 'info' }
+// `refusal`: the code of a reactivation refusal, worded by the profile on screen.
+type Notice = { text: string; tone: 'error' | 'info'; refusal?: string }
 
 function fmtWait(ms: number): string {
   const totalHours = Math.max(1, Math.ceil(ms / (60 * 60 * 1000)))
@@ -959,7 +961,7 @@ export function AccountModal({
       if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
-        setMsg(refusal ?? failureMessage(base, r.error))
+        setNotice({ tone: 'error', text: refusal ?? failureMessage(base, r.error), refusal: refusal ? r.error : undefined })
         return
       }
       void nativeNotify(NotificationType.Success)
@@ -1352,8 +1354,9 @@ export function AccountModal({
   const tierExtrasOn = !appStoreBilling && wooviPixAvailable()
 
   const statusNotice = notice ?? discordReturnNotice
+  const statusText = (notice?.refusal && reactivationRefusal(notice.refusal, memberOutlivesPatron(auth))) || statusNotice?.text
   const statusLine = statusNotice
-    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
+    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusText}</p>
     : null
   const legalLinks = (
     <p className="account-terms account-auth-terms">

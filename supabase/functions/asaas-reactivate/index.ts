@@ -28,13 +28,20 @@ const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
 }).format(at)
 
 /** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. */
-async function pauseAgain(subscriptionId: string): Promise<void> {
+async function pauseAgain(subscriptionId: string): Promise<{ paused: boolean; chargesRemoved: boolean }> {
   try {
     await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
-    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
   } catch (error) {
     console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
+    return { paused: false, chargesRemoved: false }
   }
+  try {
+    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
+  } catch (error) {
+    console.error('[asaas-reactivate] subscription may still charge: paused again, open charges not removed', asaasFailure(error))
+    return { paused: true, chargesRemoved: false }
+  }
+  return { paused: true, chargesRemoved: true }
 }
 
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
@@ -65,11 +72,13 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
 
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
     const { data: access, error: accessError } = await admin.from('profiles')
-      .select('paid_until,patron_until,asaas_plan').eq('id', user.id).maybeSingle()
+      .select('paid,paid_until,patron_until,asaas_plan').eq('id', user.id).maybeSingle()
     if (accessError) {
       console.error('[asaas-reactivate] access not read', accessError.code ?? 'unknown')
       return json({ error: 'reactivate-check-failed' }, 503)
     }
+    // An access that was taken away can leave its date behind, and the date alone gives no access.
+    if (access?.paid !== true) return json({ error: 'access-lapsed' }, 409)
     // asaas_plan follows a price changed in place but can outlive its subscription; the billing rows
     // name the subscription but not such a change. Patrono runs its own clock, never past the member
     // one, so it counts only when neither says Membro: a wrong guess bills later, not sooner.
@@ -107,8 +116,18 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
       .update({ asaas_canceled: false }).eq('id', user.id).eq('asaas_subscription_id', subId)
     if (flagError) {
       console.error('[asaas-reactivate] resume not saved', flagError.code ?? 'unknown')
-      // The app still says canceled, so the card must not be billed.
-      await pauseAgain(subId)
+      // The app may still say canceled, so the card must not be billed.
+      const undone = await pauseAgain(subId)
+      // While something can still bill the card, a resume that was saved keeps the cancel button.
+      if (undone.paused && undone.chargesRemoved) {
+        // An error can also be a lost answer to a write that was made: the app would say it renews.
+        const { error: restoreError } = await admin.from('profiles')
+          .update({ asaas_canceled: true }).eq('id', user.id).eq('asaas_subscription_id', subId)
+        if (restoreError) console.error('[asaas-reactivate] paused again, not saved as canceled', restoreError.code ?? 'unknown')
+        // Another request may have resumed the card after the pause above and before this write, and
+        // the app would call canceled a card that charges. Pausing twice changes nothing otherwise.
+        await pauseAgain(subId)
+      }
       return json({ error: 'reactivate-not-saved' }, 503)
     }
     // A promo subscription paused before its move to the renewal price held has that step closed.

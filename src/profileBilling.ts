@@ -26,6 +26,16 @@ function endsAfterToday(until: unknown): boolean {
   return Number.isFinite(end) && !isLifetimeUntil(until) && brasiliaDaysUntil(end, Date.now()) > 0
 }
 
+/** The Patrono period is over, or ends today, and the Membro access goes on past today. */
+export function memberOutlivesPatron({ paid, paidUntil, patronUntil }: {
+  paid: boolean
+  paidUntil?: string | null
+  patronUntil?: string | null
+}): boolean {
+  return paid && !!patronUntil && !isLifetimeUntil(patronUntil) && !endsAfterToday(patronUntil)
+    && (!paidUntil || isLifetimeUntil(paidUntil) || endsAfterToday(paidUntil))
+}
+
 export function billingStateFromProfile(
   data: BillingProfile,
   isPaid: boolean,

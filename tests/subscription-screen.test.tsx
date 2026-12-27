@@ -5,7 +5,7 @@
 // as a button in the actions block, and it never reaches the provider before the alternatives step.
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { Subscription } from '../src/screens/Subscription'
@@ -179,6 +179,107 @@ describe('subscription page states', () => {
     expect(onBenefits).toHaveBeenCalledWith()
     expect(screen.queryByRole('button', { name: /Cancelar/ })).toBeNull()
     expect(screen.queryByText('Cancelar assinatura')).toBeNull()
+  })
+
+  describe('the date of an access that is over', () => {
+    // 23:30 of the 26th in Brasília, already the 27th in UTC.
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(Date.parse('2026-12-27T02:30:00Z'))
+    })
+    afterEach(() => { vi.useRealTimers() })
+    const line = async (overrides: Partial<SubscriptionStatus>, auth: Partial<AuthValue> = {}) => {
+      manageMocks.status = status({ rail: 'none', subscriptionActive: false, renewsAt: null, ...overrides })
+      const { container } = renderPage({ provider: null, subscriptionActive: false, ...auth })
+      await waitFor(() => expect(container.querySelector('.subscription-when')).toBeTruthy())
+      return container.querySelector('.subscription-when')!.textContent
+    }
+    const free = { tier: 'free' } as const
+
+    it.each([
+      ['pt', 'Terminou em 24 de dezembro de 2026'],
+      ['en', 'Ended on December 24, 2026'],
+      ['es', 'Terminó el 24 de diciembre de 2026'],
+    ] as const)('says in %s that it ended', async (lang, text) => {
+      setLang(lang)
+      expect(await line({ ...free, paidUntil: '2026-12-24T15:00:00Z' }, { paid: false })).toBe(text)
+    })
+
+    it.each([
+      ['earlier today', '2026-12-26T15:00:00Z', 'Vence em 26 de dezembro de 2026'],
+      ['tomorrow', '2026-12-27T15:00:00Z', 'Vence em 27 de dezembro de 2026'],
+      ['next month', '2027-01-20T15:00:00Z', 'Vence em 20 de janeiro de 2027'],
+    ])('keeps the wording of a date %s', async (_case, paidUntil, text) => {
+      expect(await line({ ...free, paidUntil }, { paid: false })).toBe(text)
+    })
+
+    it('says it of a canceled card and of a canceled Stripe renewal', async () => {
+      const canceled = { ...free, subscriptionCanceled: true, paidUntil: '2026-12-24T15:00:00Z' }
+      expect(await line({ ...canceled, rail: 'asaas-card' }, { paid: false })).toBe('Terminou em 24 de dezembro de 2026')
+      cleanup()
+      expect(await line({ ...canceled, rail: 'stripe-card', renewsAt: '2026-12-23T15:00:00Z' }, { paid: false })).toBe('Terminou em 23 de dezembro de 2026')
+    })
+
+    it('leaves the date of a canceled Patrono that still has access as it was', async () => {
+      const canceled = { tier: 'patron', subscriptionCanceled: true, patronUntil: '2027-01-23T15:00:00Z', paidUntil: '2027-01-20T15:00:00Z' } as const
+      expect(await line({ ...canceled, rail: 'asaas-card' })).toBe('Vence em 23 de janeiro de 2027')
+      cleanup()
+      expect(await line({ ...canceled, rail: 'stripe-card' }, { renewsAt: null })).toBe('Vence em 20 de janeiro de 2027')
+    })
+
+    it('does not say ended of a canceled Stripe period that is over while the access goes on', async () => {
+      expect(await line({ tier: 'patron', rail: 'stripe-card', subscriptionCanceled: true, renewsAt: '2026-12-24T15:00:00Z', patronUntil: '2026-12-27T15:00:00Z' }, { patron: true }))
+        .toBe('Vence em 24 de dezembro de 2026')
+    })
+
+    it('names no date when the one of a canceled card cannot be read', async () => {
+      expect(await line({ tier: 'member', rail: 'asaas-card', subscriptionCanceled: true, paidUntil: 'not a date' })).toBe('Sem data de renovação.')
+    })
+
+    it('dates the end of the whole access when both clocks are over', async () => {
+      expect(await line({ ...free, patronUntil: '2026-12-10T15:00:00Z', paidUntil: '2026-12-24T15:00:00Z' }, { paid: false }))
+        .toBe('Terminou em 24 de dezembro de 2026')
+    })
+
+    describe('of the Patrono of a member', () => {
+      const member = { tier: 'member', rail: 'pix-once', patronUntil: '2026-12-24T15:00:00Z', paidUntil: '2027-01-20T15:00:00Z' } as const
+
+      it.each([
+        ['pt', 'Vence em 20 de janeiro de 2027'],
+        ['en', 'Ends on January 20, 2027'],
+        ['es', 'Vence el 20 de enero de 2027'],
+      ] as const)('gives way to the Membro date in %s', async (lang, text) => {
+        setLang(lang)
+        expect(await line(member)).toBe(text)
+      })
+
+      it('gives way to it on a canceled card too', async () => {
+        expect(await line({ ...member, rail: 'asaas-card', subscriptionCanceled: true })).toBe('Vence em 20 de janeiro de 2027')
+      })
+
+      it.each([
+        ['nothing renews', { rail: 'none' }],
+        ['nothing renews and an old renewal date is left', { rail: 'none', renewsAt: '2026-12-21T15:00:00Z' }],
+        ['the renewal is canceled', { rail: 'asaas-card', subscriptionCanceled: true }],
+        ['the renewal is on and has no date', { rail: 'stripe-card', subscriptionActive: true }],
+      ] as [string, Partial<SubscriptionStatus>][])('is not shown when the Membro has no date and %s', async (_case, overrides) => {
+        expect(await line({ ...member, paidUntil: null, ...overrides })).toBe('Sem data de renovação.')
+      })
+
+      it('leaves a renewal that is on, a canceled Stripe renewal and a lifetime Membro as they were', async () => {
+        const renewsAt = '2027-01-05T15:00:00Z'
+        expect(await line({ ...member, rail: 'asaas-card', subscriptionActive: true, renewsAt })).toBe('Renova em 05 de janeiro de 2027')
+        cleanup()
+        expect(await line({ ...member, rail: 'stripe-card', subscriptionCanceled: true, renewsAt })).toBe('Vence em 05 de janeiro de 2027')
+        cleanup()
+        expect(await line({ ...member, rail: 'lifetime', lifetimeMember: true })).toBe('Vitalício — enquanto o 38-0 existir.')
+      })
+    })
+
+    it('leaves a running Patrono dated by its own clock', async () => {
+      expect(await line({ tier: 'patron', rail: 'pix-once', patronUntil: '2027-01-10T15:00:00Z', paidUntil: '2027-02-20T15:00:00Z' }, { patron: true }))
+        .toBe('Vence em 10 de janeiro de 2027')
+    })
   })
 
   // Owner's decision of 18/11: the Member to Patrono upgrade ended. This page sells no Patrono and

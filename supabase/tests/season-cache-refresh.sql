@@ -126,14 +126,15 @@ begin
   perform pg_temp.refresh(label, true);
 end $$;
 
--- One room: the players in the order they finished.
-create function pg_temp.room(code text, players integer[], at timestamptz, verified boolean default true, members boolean default false)
+-- One room: the players in the order they finished. `started`: whether its results keep the time the
+-- room started, or only the one they were created at, like the older ones.
+create function pg_temp.room(code text, players integer[], at timestamptz, verified boolean default true, members boolean default false, started boolean default true)
 returns uuid language sql as $$
   insert into public.multiplayer_results (room_id, room_code, competition, user_id, display_name, is_member,
     final_rank, engine_version, server_verified, human_count, season_started_at, created_at,
     wins, draws, losses, gf, ga, camp_pts, camp_max_pts)
   select md5(code)::uuid, code, 'brasileirao2026', pg_temp.player(seat.n), 'Cache P' || seat.n, members,
-    seat.place, 7, verified, 4, at, at, 7 - seat.place, 0, seat.place, 12, 4, 3 * (7 - seat.place), 21
+    seat.place, 7, verified, 4, case when started then at end, at, 7 - seat.place, 0, seat.place, 12, 4, 3 * (7 - seat.place), 21
   from unnest(players) with ordinality as seat(n, place);
   select md5(code)::uuid;
 $$;
@@ -176,6 +177,12 @@ begin
   -- A result of another season is not an input of this one.
   perform pg_temp.room('CACHE0', array[1, 2, 3, 4], v_start - interval '1 hour');
   perform pg_temp.refresh('result of the previous season', false);
+
+  -- Without a start, the season of a result is the one it was created in.
+  perform pg_temp.room('CACHE7', array[6, 2, 1, 3], v_start + interval '3 hours', started => false);
+  perform pg_temp.changed('result without a start');
+  perform pg_temp.room('CACHE8', array[1, 2, 3, 4], v_start - interval '1 hour', started => false);
+  perform pg_temp.refresh('result without a start of the previous season', false);
 
   -- The name. A reset (0242) writes the cache itself; the next refresh must keep what it wrote.
   update public.multiplayer_results set display_name = 'Renamed P2' where user_id = pg_temp.player(2);

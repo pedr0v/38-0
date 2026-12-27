@@ -94,7 +94,7 @@ import {
   noteDailyChallengeFinished,
 } from '../memberOffer'
 import type { StorageScope } from '../storageScope'
-import { L, posLabel, posList, teamLabel, getLang, tr } from '../i18n'
+import { L, posLabel, posList, teamLabel, getLang, tr, type Lang } from '../i18n'
 import { isNativeApp } from '../native'
 import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
 import { useNativeBackHandler } from '../nativeBack'
@@ -501,12 +501,15 @@ export function Season({
   }, [])
   const [sharedImage, setSharedImage] = useState(false)
   const [dailyRankingSubmissionFailed, setDailyRankingSubmissionFailed] = useState(false)
-  const [card, setCard] = useState<{ seasonId: number; patron: boolean; blob: Blob } | null>(null) // pre-built share image (see effect below)
+  const [card, setCard] = useState<{ seasonId: number; patron: boolean; lang: Lang; blob: Blob } | null>(null) // pre-built share image (see effect below)
   // The taps that find no pre-built image: they wait for the profile of the account, and say when the image cannot be generated.
   const cardOnDemand = useHeadlineCardOnDemand<CardAction>(season.id)
   // A pre-built image only counts for the print it was drawn for: the account may resolve, or change, after it.
   // Until the account is known no image counts: the standard print is not the card of a Patrono.
-  const cardBlob = card?.seasonId === season.id && card.patron === cardOnDemand.print?.patron ? card.blob : null
+  // The texts are part of the image, so it only counts for the language it was drawn in.
+  const lang = getLang()
+  const cardBlob = card?.seasonId === season.id && card.patron === cardOnDemand.print?.patron && card.lang === lang ? card.blob : null
+  const latestTapDrawRef = useRef<{ lang: Lang; draw: (print: HeadlineCardPrint) => Promise<Blob> } | null>(null) // see drawTappedCard below
   const [shortLink, setShortLink] = useState<{ token: string; link: ShortLink } | null>(null) // /d/<id>, see prepareShortLink below
   const shortLinkAskedRef = useRef('') // the challenge token of the last request
   // Skip shortcuts (group stage / straight to the end) both work — but every time you
@@ -1393,10 +1396,7 @@ export function Season({
     .map(([k, v]) => ({ name: k.slice(k.indexOf('|') + 1), goals: v }))
     .sort((a, b) => b.goals - a.goals)[0]
   const summaryMode = season.mode === 'season'
-  const seasonSummaries = useMemo(
-    () => summaryMode ? seasonCompetitionSummaries(season) : [],
-    [season, summaryMode],
-  )
+  const seasonSummaries = summaryMode ? seasonCompetitionSummaries(season) : []
   const seasonTrophies = summaryMode ? seasonTrophyCount(season) : 0
   const seasonTrophyTarget = summaryMode ? requiredSeasonTrophies(season) : 0
 
@@ -1772,7 +1772,7 @@ export function Season({
       }))
     : ''
   const challengeShortLink = shortLink?.token === challengeToken ? shortLink.link : null
-  const challengeLink = challengeToken ? challengeShareUrl(challengeToken, getLang(), challengeShortLink) : ''
+  const challengeLink = challengeToken ? challengeShareUrl(challengeToken, lang, challengeShortLink) : ''
   // The link of every share: the challenge link. A Daily run has none and links the site. So does a
   // save from before campaign seeds (June 2026), which cannot make a challenge link.
   const shareLink = challengeLink || `https://${shareSite}`
@@ -1903,27 +1903,36 @@ export function Season({
   // The tier is read when the card is drawn: a Patrono gets the Patrono print, everybody else the
   // standard one.
   const drawCard = (print: HeadlineCardPrint) => buildHeadlineCard(buildCardData(), print)
+  // A tap may wait for the profile and the fonts. When the language changed meanwhile, the image is
+  // drawn again by the render of the new language: the first one holds texts of both.
+  const drawTappedCard = async (print: HeadlineCardPrint): Promise<Blob> => {
+    const blob = await drawCard(print)
+    const latest = latestTapDrawRef.current
+    return latest && latest.lang !== lang ? latest.draw(print) : blob
+  }
+  useEffect(() => { latestTapDrawRef.current = { lang, draw: drawTappedCard } })
   // The image of a tap: the pre-built one, else the card drawn now for the print of the account.
   // Null when it cannot be generated; the paper then shows the notice with "Tentar de novo".
-  const cardFor = (action: CardAction) => cardOnDemand.draw(action, cardBlob, drawCard)
+  const cardFor = (action: CardAction) => cardOnDemand.draw(action, cardBlob, drawTappedCard)
   const cardFailedAction = cardOnDemand.failed
 
   // Pre-build the shareable card the moment the campaign ends, so the share buttons can fire
   // navigator.share() synchronously inside the click — iOS Safari voids the gesture (and silently
   // downloads instead of sharing) if the image is awaited after the tap. When the short link arrives
   // (prepareShortLink below), the card is built again: its footer bar prints the link. It is built
-  // again too when the account turns out to be a Patrono, or stops being one.
+  // again too when the account turns out to be a Patrono, or stops being one, and when the language
+  // changes: the last match may still be on screen by then.
   const terminal = season.phase === 'champion' || season.phase === 'eliminated' || season.phase === 'failed'
   const prebuildCard = useEffectEvent(() => {
     // The final papers for practice and Career have no share button.
     if (!terminal || !counts) return
     let alive = true
     const patron = auth.patron
-    drawCard({ patron }).then((b) => { if (alive) setCard({ seasonId: season.id, patron, blob: b }) }).catch(() => {})
+    drawCard({ patron }).then((b) => { if (alive) setCard({ seasonId: season.id, patron, lang, blob: b }) }).catch(() => {})
     return () => { alive = false }
   })
   const shortLinkId = challengeShortLink?.id
-  useEffect(() => prebuildCard(), [terminal, season.id, shortLinkId, auth.patron])
+  useEffect(() => prebuildCard(), [terminal, season.id, shortLinkId, auth.patron, lang])
 
   // The short link (/d/<id>) is asked for when the campaign ends, so the first tap already shares it,
   // while this device asked for few links (shortLinkBudget.ts). Past that, only when the player goes

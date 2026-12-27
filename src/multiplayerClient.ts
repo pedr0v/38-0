@@ -37,6 +37,9 @@ import type { LiveDraftActResult, LiveDraftView } from './multiplayerLiveDraft'
 const SESSION_PREFIX = '38-0:multi-session:'
 const BROADCAST_INVALIDATION_COOLDOWN_MS = 1_500
 const REQUEST_TIMEOUT_MS = 12_000
+// The live draft polls one request at a time in a phase of 15 to 20 s, so a request that never
+// answers must not hold the board for 12 s. This is a read: asking again is safe.
+const LIVE_DRAFT_STATE_TIMEOUT_MS = 5_000
 const RETRY_DELAYS_MS = [450, 1_100, 2_400]
 const RESUBSCRIBE_BASE_DELAY_MS = 5_000
 const RESUBSCRIBE_MAX_DELAY_MS = 60_000
@@ -373,6 +376,7 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const shouldRetry = canRetryAction(action, payload)
+  const timeoutMs = action === 'live_draft_state' ? LIVE_DRAFT_STATE_TIMEOUT_MS : REQUEST_TIMEOUT_MS
   let last: MultiplayerResponse = { ok: false, error: 'function-failed' }
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
     let timeout: ReturnType<typeof setTimeout> | null = null
@@ -400,7 +404,7 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
         },
       }),
       new Promise<{ data: null; error: Error }>((resolve) => {
-        timeout = setTimeout(() => resolve({ data: null, error: new Error('request-timeout') }), REQUEST_TIMEOUT_MS)
+        timeout = setTimeout(() => resolve({ data: null, error: new Error('request-timeout') }), timeoutMs)
       }),
     ]).finally(() => {
       if (timeout) clearTimeout(timeout)

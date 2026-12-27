@@ -54,6 +54,8 @@ const PENDING_FORMATIONS = new Set([
   '4-3-3', '4-4-2', '4-2-3-1', '3-5-2', '4-2-4', '4-3-2-1', '5-3-2', '5-4-1', '3-4-3',
 ])
 const submissionFlights = new Map<string, Promise<DailyChallengeSubmitResult>>()
+/** The last word of the server on each submission of this page: accepted, or refused for good. */
+const settledSubmissions = new Map<string, DailyChallengeSubmitResult>()
 
 // ['r'] = re-roll, ['p', playerIndex, slotIndex] = signing, ['s', fromSlot, toSlot] = a signed
 // player moved to another slot (the rule is src/engine/draftSwap.ts). Same ops as a room's draft
@@ -953,11 +955,19 @@ function refusedForGood(input: DailyChallengeScoreSubmission, error: string): bo
   return challengeDayFromNumber(input.dailyNumber) < currentDayIndex - DAILY_RANKED_DAYS_BACK
 }
 
+const submissionKey = ({ userId, submissionId }: Pick<DailyChallengeScoreSubmission, 'userId' | 'submissionId'>) => `${userId}:${submissionId}`
+
+/** What the server already answered to this submission, or undefined while it still has to be sent. */
+export function settledDailySubmission(userId: string, submissionId: string): DailyChallengeSubmitResult | undefined {
+  return settledSubmissions.get(submissionKey({ userId, submissionId }))
+}
+
 async function settlePendingSubmission(
   input: DailyChallengeScoreSubmission,
   result: DailyChallengeSubmitResult,
 ): Promise<void> {
   if (result.ok) {
+    settledSubmissions.set(submissionKey(input), result)
     removePendingDailySubmission(input.userId, input.submissionId)
     return
   }
@@ -966,6 +976,7 @@ async function settlePendingSubmission(
     lower.includes('submission id reused') || lower.includes('submission quota exceeded') ||
     lower.includes('attempt-limit')
   if (terminal) {
+    settledSubmissions.set(submissionKey(input), result)
     removePendingDailySubmission(input.userId, input.submissionId)
     if (lower === 'replay-mismatch') {
       try {
@@ -1018,7 +1029,7 @@ export function submitDailyChallengeScoreWithRetry(
   engineVersion: number = ENGINE_VERSION,
   engineFingerprint: string | null = ENGINE_FINGERPRINT,
 ): Promise<DailyChallengeSubmitResult> {
-  const key = `${input.userId}:${input.submissionId}`
+  const key = submissionKey(input)
   const existing = submissionFlights.get(key)
   if (existing) return existing
   const flight = runDailyChallengeScoreWithRetry(input, retryDelaysMs, engineVersion, engineFingerprint)

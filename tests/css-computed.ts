@@ -608,19 +608,25 @@ export function createCssResolver(stylesheets: string[], env: CssEnvironment) {
 
 export type CssResolver = ReturnType<typeof createCssResolver>
 
-/** The contrast of a text on what shows behind it, dimmed by the opacity of each ancestor. A `surface` is what shows behind `from`. */
+/** The contrast of a text on what shows behind it. An opacity fades its element and everything in it as one layer. A `surface` is what shows behind `from`. */
 export function textContrast(css: CssResolver, text: Element, surface?: Rgba, from = text): number {
-  const chain: Element[] = []
-  for (let node: Element | null = text; node; node = node.parentElement) chain.unshift(node)
-  let behind: Rgba = css.discPaint(document.documentElement)
-  let dim = 1
-  for (const node of chain) {
-    dim *= Number(css.winners(node).get('opacity')?.value ?? 1)
-    if (surface && node === from) behind = surface
+  let ink = css.textColor(text)
+  let ground: Rgba = { r: 0, g: 0, b: 0, a: 0 }
+  for (let node: Element | null = text; node; node = node.parentElement) {
     // The paper of a member frame is a gradient layer inside its border.
     const own = node.matches('.player-actions-profile-frame:not(.is-patron-frame)') ? css.discPaint(node) : css.background(node).color
-    behind = over({ ...own, a: own.a * dim }, behind)
+    const opacity = Number(css.winners(node).get('opacity')?.value ?? 1)
+    const layer = (top: Rgba) => {
+      const painted = over(top, own)
+      return { ...painted, a: painted.a * opacity }
+    }
+    ink = layer(ink)
+    ground = layer(ground)
+    if (surface && node === from) {
+      ink = over(ink, surface)
+      ground = over(ground, surface)
+    }
   }
-  const ink = css.textColor(text)
-  return contrastRatio(over({ ...ink, a: ink.a * dim }, behind), behind)
+  const page = css.discPaint(document.documentElement)
+  return contrastRatio(over(ink, page), over(ground, page))
 }

@@ -4417,7 +4417,7 @@ describe('Multiplayer screen', () => {
     expect(within(memberSeat!).queryByText('ADMIN')).toBeNull()
   })
 
-  it.each(['light', 'dark'] as const)('keeps every text of a seat readable over the scene of each Patrono frame, %s theme', async (theme) => {
+  it.each((['light', 'dark'] as const).flatMap((theme) => (['online', 'offline', 'idle'] as const).map((presence) => [presence, theme] as const)))('keeps every text of an %s seat readable over the scene of each Patrono frame, %s theme', async (presence, theme) => {
     const css = createCssResolver(['../src/index.css', '../src/components/ClubIdentity.css', '../src/screens/GameEditorial.css']
       .map((path) => readFileSync(resolve(__dirname, path), 'utf8')), { width: 390 })
     const base = liveSnapshot()
@@ -4425,17 +4425,19 @@ describe('Multiplayer screen', () => {
     const lobby: MultiplayerSnapshot = {
       ...base,
       room: { ...base.room, status: 'lobby', capacity: 8, current_round: 0, live_state: null, started_at: null },
-      players: MULTIPLAYER_PATRON_FRAMES.map(({ key }, i) => ({
+      // The last seat has no club, so it shows its letter in place of the crest.
+      players: [...MULTIPLAYER_PATRON_FRAMES, MULTIPLAYER_PATRON_FRAMES[0]].map(({ key }, i, all) => ({
         ...base.players[0],
         id: `p${i + 1}`,
         slot_number: i + 1,
         display_name: `Craque ${i + 1}`,
-        last_seen_at: new Date().toISOString(),
+        last_seen_at: new Date(presence === 'offline' ? Date.now() - 3_600_000 : Date.now()).toISOString(),
+        presence_idle: presence === 'idle',
         is_member: true,
         is_patron: true,
         draft_status: i % 2 ? 'confirmed' : 'drafting',
         equipped_frame_key: key,
-        club_identity: { ...DEFAULT_CLUB_IDENTITY, clubName: 'Vila Nova', featuredMedalKey: 'v3_champion' },
+        club_identity: i === all.length - 1 ? undefined : { ...DEFAULT_CLUB_IDENTITY, clubName: 'Vila Nova', featuredMedalKey: 'v3_champion' },
       })),
     }
     setLang('pt')
@@ -4449,12 +4451,13 @@ describe('Multiplayer screen', () => {
     document.documentElement.dataset.theme = theme
     try {
       const { container } = renderMultiplayer(authValue({ paid: true, displayName: 'Craque 1' }), { initialCode: 'ABC123' })
-      await screen.findByText('Craque 6', { selector: '.player-seat .team-name-copy' })
+      await screen.findByText('Craque 7', { selector: '.player-seat .team-name-copy' })
       const seats = [...container.querySelectorAll('.player-seat.is-patron-frame')]
-      expect(seats).toHaveLength(MULTIPLAYER_PATRON_FRAMES.length)
+      expect(seats).toHaveLength(MULTIPLAYER_PATRON_FRAMES.length + 1)
       for (const seat of seats) {
-        const texts = [...seat.querySelectorAll('.seat-club-primary, .team-name-copy, .member-flourish, .club-player-title, .club-featured-medal, .seat-status')]
-        expect(texts).toHaveLength(6)
+        expect([...seat.classList].filter((name) => name === 'is-offline' || name === 'is-idle')).toEqual(presence === 'online' ? [] : [`is-${presence}`])
+        const texts = [...seat.querySelectorAll('.seat-num, .seat-club-primary, .team-name-copy, .member-flourish, .club-player-title, .club-featured-medal, .seat-status')]
+        expect(texts).toHaveLength(seat === seats.at(-1) ? 4 : 6)
         for (const text of texts) {
           const plate = [...seat.children].find((child) => child.contains(text))!
           // The scene moves behind the plate: white is the brightest it can get.
@@ -4465,6 +4468,9 @@ describe('Multiplayer screen', () => {
         }
         // The tight pink glow of the name is almost as light as its letters.
         expect(css.winners(seat).get('--patron-name-glow')?.value).toBe('0 0 0 transparent')
+        // A faded seat has no room for the wide one either.
+        expect(css.winners(seat).get('--patron-name-halo')?.value).toBe(presence === 'online' ? undefined : '0 0 0 transparent')
+        if (presence !== 'online') expect(css.winners(seat.querySelector('.member-flourish')!).get('text-shadow')?.value).toBe('none')
       }
     } finally {
       delete document.documentElement.dataset.theme

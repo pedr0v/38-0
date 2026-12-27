@@ -7865,8 +7865,9 @@ table.standings {
 }
 /* A seat drops the tight glow of the name: it is almost as light as the letters. */
 .player-seat.is-patron-frame { --patron-surface: var(--paper); --patron-name-glow: 0 0 0 transparent; }
-/* An offline or away seat fades over the page, so its plate is darker. */
-.player-seat.is-patron-frame:is(.is-offline, .is-idle) { --patron-plate: rgba(6, 4, 24, 0.95); }
+/* An offline or away seat fades over the page, so its plate lets nothing of the scene through and its
+   name has no glow, which would lighten the plate under the letters. */
+.player-seat.is-patron-frame:is(.is-offline, .is-idle) { --patron-plate: rgb(6, 4, 24); --patron-name-halo: 0 0 0 transparent; }
 
 /* Animated fill. Seats and name plates get a themed scene inside the ring, not paper.
    Each frame sets four fill layers: three moving layers and one base. The layers read
@@ -7963,9 +7964,10 @@ table.standings {
   color: #ffc2f1;
   -webkit-text-fill-color: #ffc2f1;
   text-decoration-color: #ff5ad7;
-  text-shadow: var(--patron-name-glow, 0 0 4px #ff4fd1), 0 0 10px rgba(212, 47, 162, 0.7);
+  text-shadow: var(--patron-name-glow, 0 0 4px #ff4fd1), var(--patron-name-halo, 0 0 10px rgba(212, 47, 162, 0.7));
 }
 .player-seat.is-patron-frame.has-equipped-frame .member-flourish { color: #ffc2f1; }
+.player-seat.is-patron-frame.has-equipped-frame:is(.is-offline, .is-idle) .member-flourish { text-shadow: none; }
 .player-actions-profile-frame.is-patron-frame.has-equipped-frame .member-flourish { color: #ff9be8; }
 .player-seat.is-patron-frame.has-equipped-frame .player-seat-frame-icon {
   background: rgba(6, 4, 24, 0.82);
@@ -7979,8 +7981,7 @@ table.standings {
   text-shadow: 0 0 6px var(--medal-highlight), 0 0 12px var(--medal-mid);
 }
 /* Prisma and Eclipse set their own side padding. The seat icon and seal need the right side. */
-.player-seat.is-patron-frame-prisma.has-equipped-frame,
-.player-seat.is-patron-frame-eclipse.has-equipped-frame { padding-right: 40px; }
+.player-seat.is-patron-frame-prisma.has-equipped-frame { padding-right: 40px; }
 .player-seat-frame-change { position: relative; z-index: 1; }
 .player-seat.is-patron-frame.has-equipped-frame .player-seat-frame-change { color: #b9f5d3; }
 /* The plate under each text of a room card, in the room and in the club editor. The scene moves behind
@@ -8002,6 +8003,24 @@ table.standings {
 /* The plate replaces the line above the status. */
 .player-seat.is-patron-frame.has-equipped-frame > .seat-status { padding-top: 0; border-top: 0; }
 .player-seat.is-patron-frame > .seat-num { position: relative; z-index: 1; }
+.player-seat.is-patron-frame.has-equipped-frame:is(.is-offline, .is-idle) > .seat-num { background: var(--patron-plate); }
+/* The room lets the badges run past the name (GameEditorial.css). Here that would be past its plate. */
+.player-seat.is-patron-frame.has-equipped-frame .seat-badge-row { margin-right: 0; }
+/* The padding of the room (GameEditorial.css) does not know the cut of each frame. These keep the
+   lowest plate above the waves, the notch and the corners. */
+.player-seat.is-patron-frame-mare.has-equipped-frame { padding-bottom: 20px; }
+.player-seat.is-patron-frame-brasa.has-equipped-frame { padding-bottom: 14px; }
+.player-seat.is-patron-frame-eclipse.has-equipped-frame { padding: 12px 32px 16px 7px; }
+.player-seat.is-patron-frame-eclipse > .player-seat-frame-icon { top: 4px; right: 4px; }
+/* The seat of another player is a button as wide as its cell. These two frames have a margin for their
+   outer ring, so without this they run past the cell and over the next seat. */
+.player-seat.is-patron-frame-aurora.is-actionable { width: calc(100% - 14px); }
+.player-seat.is-patron-frame-eclipse.is-actionable { width: calc(100% - 10px); }
+/* Two seats in a row on a small phone leave the name less width beside the crest than its tier badge
+   takes. The crest goes above the name, level with the seal. MultiplayerRail.css does the same. */
+@media (max-width: 379px) {
+  .player-seat.is-patron-frame.has-equipped-frame { display: flex; flex-direction: column; align-items: flex-start; }
+}
 
 /* 1. Aurora Real — double ring: the frame plus an offset outer ring. */
 .multiplayer-medal.is-patron-frame-aurora,
@@ -8184,6 +8203,11 @@ table.standings {
   opacity: 0.92;
   pointer-events: none;
 }
+/* A room card is taller than it is wide: a full oval would cut the corners where its texts sit. */
+.player-seat.is-patron-frame-eclipse,
+.club-room-preview.is-patron-frame-eclipse { border-radius: 32px; }
+.player-seat.is-patron-frame-eclipse::after,
+.club-room-preview.is-patron-frame-eclipse::after { border-radius: 37px; }
 
 /* Thematic motion. Each frame drives its own keyframes on transform, opacity and
    background-position only. The 0% frame is the rich state, so a still capture keeps the

@@ -43,4 +43,8 @@ export const flagMetadata = {
     description: '3D match broadcast on the website',
     owner: '@lider-38nil', removeBy: '2027-02-28',
   },
+  functions_near_database: {
+    description: 'Run friends, multiplayer-room and native-store-sync in the region of the database',
+    owner: '@lider-38nil', removeBy: '2027-02-28',
+  },
 } as const satisfies Record<RemoteFlagKey, FlagMetadata>

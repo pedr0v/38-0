@@ -1,5 +1,6 @@
 import type { PostgrestError, SupabaseClient } from '@supabase/supabase-js'
 import { backendFetch } from '../backendStatus'
+import { functionsNearDatabase } from '../functionRegion'
 import { retryRefusedSession, type SessionSource } from '../refusedSession'
 import { noteResponseTime } from '../responseClock'
 
@@ -44,8 +45,13 @@ export async function getSupabase(): Promise<SupabaseClient | null> {
       },
       // backendFetch tells "the backend does not answer" apart from "the device is offline"
       // (src/backendStatus.ts); noteResponseTime reads the time of the server from its answers;
-      // retryRefusedSession refreshes a session the server refused as expired.
-      global: { fetch: retryRefusedSession(noteResponseTime(backendFetch(url, anon), url), url, () => auth) },
+      // retryRefusedSession refreshes a session the server refused as expired;
+      // functionsNearDatabase, outside it, picks the region once, so the repeated call keeps it.
+      global: {
+        fetch: functionsNearDatabase(
+          retryRefusedSession(noteResponseTime(backendFetch(url, anon), url), url, () => auth), url,
+        ),
+      },
     })
     auth = client.auth
     return client

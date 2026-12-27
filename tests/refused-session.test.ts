@@ -8,6 +8,7 @@ import './dom-setup'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { resetBackendStatusForTests } from '../src/backendStatus'
+import { REMOTE_FLAGS_OVERRIDE_KEY } from '../src/remoteFlags'
 import { FRESH_TOKEN_MS, REFUSED_SESSION_WAIT_MS, retryRefusedSession, type SessionSource } from '../src/refusedSession'
 
 const URL_BASE = 'https://test.supabase.invalid'
@@ -20,7 +21,7 @@ const BEHIND = 50 * 60
 const JWT_EXPIRED = { code: 'PGRST303', details: null, hint: null, message: 'JWT expired' }
 const GATEWAY_REFUSAL = { code: 'UNAUTHORIZED_ASYMMETRIC_JWT', message: 'Invalid JWT' }
 
-type Call = { path: string; method: string; body: unknown; token: string | null; headers: Headers; signal: AbortSignal | null | undefined }
+type Call = { url: string; path: string; method: string; body: unknown; token: string | null; headers: Headers; signal: AbortSignal | null | undefined }
 type Handler = (call: Call) => Response | undefined | Promise<Response | undefined>
 
 const serverNow = () => Math.floor(Date.now() / 1000) + BEHIND
@@ -67,7 +68,7 @@ beforeEach(async () => {
     const headers = new Headers(init?.headers)
     const token = headers.get('Authorization')?.replace('Bearer ', '') ?? null
     const call: Call = {
-      path: new URL(input).pathname, method: init?.method ?? 'GET', body: init?.body, token, headers, signal: init?.signal,
+      url: String(input), path: new URL(input).pathname, method: init?.method ?? 'GET', body: init?.body, token, headers, signal: init?.signal,
     }
     calls.push(call)
     const special = await handle(call)
@@ -124,6 +125,20 @@ describe('a session the server refuses and the device still counts as valid', ()
     expect(data).toEqual({ ok: true })
     expect(refreshes()).toBe(1)
     expect(to('/functions/v1/friends')).toHaveLength(2)
+  })
+
+  it('a function called in the region of the database is repeated there', async () => {
+    localStorage.setItem(REMOTE_FLAGS_OVERRIDE_KEY, JSON.stringify({ functions_near_database: true }))
+    const old = storeRefusedSession()
+    const { data, error } = await client.functions.invoke('friends', { body: { action: 'list' } })
+    expect(error).toBeNull()
+    expect(data).toEqual({ ok: true })
+    expect(refreshes()).toBe(1)
+    const [first, second, ...more] = to('/functions/v1/friends')
+    expect(more).toEqual([])
+    expect(first.token).toBe(old.access_token)
+    expect(expiredOnServer(second.token!)).toBe(false)
+    expect([first.url, second.url]).toEqual(Array(2).fill(`${URL_BASE}/functions/v1/friends?forceFunctionRegion=sa-east-1`))
   })
 
   it('repeats the same method, body and headers, with only the token changed', async () => {

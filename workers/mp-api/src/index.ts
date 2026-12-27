@@ -9,17 +9,16 @@
 //     sends each row of its outbox to `apply`, which never throws: what it cannot apply it answers
 //     `retry`, and a throw on the way is a retry in the room too (roomRuntime.ts, deliver).
 //
-// The cron (wrangler.jsonc `triggers`, every minute) delivers the deletion queue of the rooms
-// (roomDeletions.ts, migration 0255): each deleted account to every room that must forget it,
-// through the ROOMS binding (RoomDO.accountDeleted).
-import { withSentry } from '@sentry/cloudflare'
+// The cron (wrangler.jsonc `triggers`, every minute) is cron.ts.
+import { captureMessage, withSentry } from '@sentry/cloudflare'
 import { WorkerEntrypoint } from 'cloudflare:workers'
 import type { RoomAccountAuth } from '../../../supabase/functions/_shared/mpCore/roomTicket.ts'
+import { runCron } from './cron.ts'
 import { openWriteDb } from './db.ts'
 import type { Env } from './env.ts'
 import { handleRequest } from './handler.ts'
 import { roomAccountAuth } from './roomAuth.ts'
-import { deliverAccountDeletions, subscribeRoomAccount, type RoomDeletionStub, type RoomSubscription } from './roomDeletions.ts'
+import { subscribeRoomAccount, type RoomSubscription } from './roomDeletions.ts'
 import { applyRoomEffect, type RoomEffectAnswer } from './roomEffects.ts'
 import { errorName } from '../../../supabase/functions/_shared/errorLabel.ts'
 import { localTraceRequest, sentryEnabled, workerSentryOptions } from '../../shared/src/sentry.ts'
@@ -63,25 +62,17 @@ export class RoomEffects extends WorkerEntrypoint<Env> {
   }
 }
 
-// One JSON line per run of the deletion queue: counts and error classes only (roomDeletions.ts).
-function deletionLog(line: Record<string, unknown>): void {
-  const text = JSON.stringify(line)
-  if (line.level === 'error') console.error(text)
-  else if (line.level === 'warn') console.warn(text)
-  else console.log(text)
-}
-
 const handler = {
   fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     return handleRequest(request, env, { waitUntil: (promise) => ctx.waitUntil(promise) })
   },
-  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    const rooms = env.ROOMS
-    await deliverAccountDeletions({
-      openDb: () => openWriteDb(env),
-      room: rooms ? (code) => rooms.getByName(code) as unknown as RoomDeletionStub : null,
+  scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    return runCron(env, {
       waitUntil: (promise) => ctx.waitUntil(promise),
-      log: deletionLog,
+      // sentryScrub.ts lets the names and these numbers through. Without SENTRY_DSN nothing is sent.
+      report: (name, counts) => {
+        captureMessage(name, { level: 'error', ...(counts ? { contexts: { writer_volume: counts } } : {}) })
+      },
     })
   },
 } satisfies ExportedHandler<Env>

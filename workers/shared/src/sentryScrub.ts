@@ -45,6 +45,7 @@ const EVENTS = [
   'mp-api-ticket-refused', 'mp-api-ticket-secret-unusable', 'mp-api-ticket-seat-check-error',
   'mp-api-ticket-claims-error', 'mp-api-room-forward-error', 'mp-api-room-create-error',
   'mp-api-room-list-error', 'mp-api-read-error', 'mp-api-room-auth-error', 'mp-api-jwk-skipped',
+  'mp-room-writer-volume-exceeded', 'mp-room-writer-volume-unmeasured',
   'mp-flags-unavailable', 'mp-client-flags-unavailable', 'mp-client-flags-invalid',
 ]
 
@@ -97,6 +98,19 @@ function numeric(input: Loose, keys: string[]): Loose {
   return out
 }
 
+// The counts of the volume alert (mp-api roomWriterVolume.ts, VolumeCounts): whole numbers under
+// these keys. Anything else in the context is dropped.
+const VOLUME_KEYS = [
+  'rooms', 'rooms_inserted', 'rooms_unreported', 'reported_seats', 'results', 'moderations',
+  'limit_rooms', 'limit_unreported', 'limit_results', 'limit_moderations', 'window_minutes',
+]
+
+function scrubVolume(input: Loose): Loose {
+  const out: Loose = {}
+  for (const key of VOLUME_KEYS) if (Number.isSafeInteger(input[key]) && (input[key] as number) >= 0) out[key] = input[key]
+  return out
+}
+
 function scrubException(value: Loose): Loose {
   const out: Loose = { type: known(value.type, ERRORS, 'Error'), value: REDACTED }
   if (isLoose(value.mechanism) && typeof value.mechanism.handled === 'boolean') {
@@ -145,7 +159,14 @@ export function scrubEvent<T extends object>(event: T, tags: Record<string, stri
     out.exception = { values: e.exception.values.filter(isLoose).map(scrubException) }
   }
   if (Array.isArray(e.breadcrumbs)) out.breadcrumbs = e.breadcrumbs.filter(isLoose).map(scrubBreadcrumb).filter(Boolean)
-  if (isLoose(e.contexts) && isLoose(e.contexts.trace)) out.contexts = { trace: scrubSpan(e.contexts.trace) }
+  if (isLoose(e.contexts)) {
+    const contexts: Loose = {}
+    if (isLoose(e.contexts.trace)) contexts.trace = scrubSpan(e.contexts.trace)
+    if (e.message === 'mp-room-writer-volume-exceeded' && isLoose(e.contexts.writer_volume)) {
+      contexts.writer_volume = scrubVolume(e.contexts.writer_volume)
+    }
+    if (Object.keys(contexts).length > 0) out.contexts = contexts
+  }
   if (Array.isArray(e.spans)) out.spans = e.spans.filter(isLoose).map(scrubSpan)
   return out as T
 }

@@ -18,6 +18,8 @@ import { ROOM_ID, U, actor } from './mpRoomHarness'
 const rootDir = resolve(import.meta.dirname, '..')
 const WORKERS_SECRET = 'test-secret-workers-0123456789-abcdefgh'
 const ROOM_CODE = 'SNT2345'
+// The reader binding, pointing at a port nothing listens on: every read of mp-api fails.
+const NO_DATABASE = { connectionString: 'postgres://nobody:db-password-synthetic@127.0.0.1:1/none' }
 
 describe('multiplayer Workers in workerd with Sentry on', () => {
   let signer: TestSigner
@@ -64,7 +66,7 @@ describe('multiplayer Workers in workerd with Sentry on', () => {
 
     api = createTestHarness({
       workers: [
-        { configPath: resolve(rootDir, 'workers/mp-api/wrangler.jsonc'), env: 'staging', vars: { SUPABASE_URL: supabaseUrl, MP_TICKET_SECRET: WORKERS_SECRET, ...sentry } },
+        { configPath: resolve(rootDir, 'workers/mp-api/wrangler.jsonc'), env: 'staging', vars: { SUPABASE_URL: supabaseUrl, MP_TICKET_SECRET: WORKERS_SECRET, HYPERDRIVE: NO_DATABASE, ...sentry } },
         { configPath: resolve(rootDir, 'workers/mp-rooms/wrangler.jsonc'), env: 'staging', vars: { MP_TICKET_SECRET: WORKERS_SECRET, ...sentry } },
       ],
     })
@@ -187,9 +189,17 @@ describe('multiplayer Workers in workerd with Sentry on', () => {
       if (Date.now() > deadline) throw new Error('the warn line of the cron never reached the ingest')
       await new Promise((done) => setTimeout(done, 100))
     }
+    // The volume check of the same run could not read the database: an event, not only a log line.
+    const events = () => envelopes
+      .map((body) => body.split('\n'))
+      .filter((lines) => (JSON.parse(lines[1]) as { type: string }).type === 'event')
+      .map((lines) => JSON.parse(lines[2]) as Record<string, unknown>)
+      .filter((event) => event.message === 'mp-room-writer-volume-unmeasured')
+    await expect.poll(() => events().length, { timeout: 15_000 }).toBe(1)
+    expect(events()[0]).toMatchObject({ level: 'error', tags: { surface: 'worker', worker: 'mp-api' } })
     const sent = envelopes.join('\n')
     expect(sent).toContain('"surface":{"value":"worker"')
-    for (const secret of [token, ticket, WORKERS_SECRET, TEST_USER_ID, U.bia, ROOM_ID, ROOM_CODE, 'someone@example.com']) {
+    for (const secret of [token, ticket, WORKERS_SECRET, TEST_USER_ID, U.bia, ROOM_ID, ROOM_CODE, 'someone@example.com', 'db-password-synthetic']) {
       expect(secret.length).toBeGreaterThan(0)
       expect(sent).not.toContain(secret)
     }

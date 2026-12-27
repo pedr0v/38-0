@@ -927,7 +927,7 @@ function retryableDailySubmitError(error?: string): boolean {
   if (!error || error === 'cloud-disabled' || error === 'missing-replay-trace') return false
   const lower = error.toLowerCase()
   if (['attempt-limit', 'quota', 'rate-limit', '429', 'unauthorized', 'forbidden', 'invalid', 'mismatch', 'unsupported'].some((marker) => lower.includes(marker))) return false
-  return ['network', 'fetch', 'timeout', 'temporar', 'unavailable', 'non-2xx', '503', 'compute'].some((marker) => lower.includes(marker))
+  return ['network', 'fetch', 'failed to send', 'timeout', 'temporar', 'unavailable', 'non-2xx', '503', 'compute'].some((marker) => lower.includes(marker))
 }
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))

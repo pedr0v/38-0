@@ -181,15 +181,20 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // before the grace days of a card Patrono clock.
   const stripeEnds = rail === 'stripe-card' && !!status?.subscriptionCanceled
   const patronEnd = status?.patronUntil, memberEnd = status?.paidUntil
-  // An access that is over ended with its Membro clock, which outlasts the Patrono one.
+  // Only a running Patrono is dated by its own clock. A member's Patrono is over, and an access that is
+  // over ended with its Membro clock, which outlasts the Patrono one.
   const accessEnd = (stripeEnds
     ? status?.renewsAt ?? auth.renewsAt ?? memberEnd
-    : (tier === 'free' ? memberEnd ?? patronEnd : patronEnd ?? memberEnd) ?? auth.paidUntil) ?? null
+    : (tier === 'patron' ? patronEnd ?? memberEnd : tier === 'member' ? memberEnd : memberEnd ?? patronEnd) ?? auth.paidUntil) ?? null
   const endDate = fmtDate(accessEnd)
   const ended = tier === 'free' && !!endDate && brasiliaDaysUntil(Date.parse(accessEnd!), openedAt) < 0
   const endLine = ended
     ? L(`Terminou em ${endDate}`, `Ended on ${endDate}`, `Terminó el ${endDate}`)
     : L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
+  const canceled = !!status?.subscriptionCanceled
+  const renews = !!status?.subscriptionActive && !canceled
+  // The renewal date of a Patrono that is over can stay on the profile of a member with nothing that renews.
+  const staleRenewal = canceled || (!!status && !renews && tier === 'member' && !!patronEnd)
   const pendingDate = fmtDate(status?.pendingChange?.effectiveAt ?? null)
 
   // A member whose time came from a one-off PIX has nothing that renews. The website offers PIX
@@ -460,9 +465,9 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
         {!trialBlock && <p className="subscription-when">
           {lifetime
             ? L('Vitalício — enquanto o 38-0 existir.', 'Lifetime — for as long as 38-0 exists.', 'Vitalicio — mientras 38-0 exista.')
-            : status?.subscriptionCanceled || (status && !status.subscriptionActive && endDate)
+            : status && !renews && endDate
               ? endLine
-              : renewDate
+              : renewDate && !staleRenewal
                 ? L(`Renova em ${renewDate}`, `Renews on ${renewDate}`, `Se renueva el ${renewDate}`)
                 : endDate
                   ? endLine

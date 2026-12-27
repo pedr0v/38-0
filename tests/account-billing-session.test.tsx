@@ -161,9 +161,17 @@ describe('a refusal that no other try can change', () => {
   })
 
   it.each([
+    ['has no end', null],
+    ['is for life', '2999-12-31T00:00:00Z'],
+  ])('says the same when the Membro access %s', async (_case, paidUntil) => {
+    expect(await askAndReadAgain({ paid: true, patron: false, patronUntil: inDays(-3), paidUntil }, 'Reativar assinatura')).toMatch(/Seus dias de Membro continuam valendo\.$/)
+  })
+
+  it.each([
     ['no access is left', { paid: false, patron: false, patronUntil: inDays(-3), paidUntil: inDays(-3) }],
     ['the account is not paid, whatever its dates', { paid: false, patron: false, patronUntil: inDays(-3), paidUntil: inDays(20) }],
     ['the Membro access ends today too', { paid: true, patron: false, patronUntil: inDays(-3), paidUntil: new Date().toISOString() }],
+    ['the Patrono is for life', { paid: true, patron: true, patronUntil: '2999-12-31T00:00:00Z', paidUntil: inDays(20) }],
     ['there was no Patrono', { paid: true, patron: false, patronUntil: null, paidUntil: inDays(20) }],
     ['the profile could not be read again', { paid: true, patron: true, patronUntil: inDays(5), paidUntil: inDays(20) }],
   ] as [string, Partial<AuthValue>][])('keeps the general sentence when %s', async (_case, reread) => {

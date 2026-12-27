@@ -27,16 +27,20 @@ const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
 }).format(at)
 
-/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. False when the card may still be billed. */
+/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. True once the card is paused, also when such a charge is left: trying again removes it first. */
 async function pauseAgain(subscriptionId: string): Promise<boolean> {
   try {
     await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
-    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
-    return true
   } catch (error) {
     console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
     return false
   }
+  try {
+    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
+  } catch (error) {
+    console.error('[asaas-reactivate] subscription may still charge: paused again, open charges not removed', asaasFailure(error))
+  }
+  return true
 }
 
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
@@ -67,11 +71,13 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
 
     const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
     const { data: access, error: accessError } = await admin.from('profiles')
-      .select('paid_until,patron_until,asaas_plan').eq('id', user.id).maybeSingle()
+      .select('paid,paid_until,patron_until,asaas_plan').eq('id', user.id).maybeSingle()
     if (accessError) {
       console.error('[asaas-reactivate] access not read', accessError.code ?? 'unknown')
       return json({ error: 'reactivate-check-failed' }, 503)
     }
+    // An access that was taken away can leave its date behind, and the date alone gives no access.
+    if (access?.paid !== true) return json({ error: 'access-lapsed' }, 409)
     // asaas_plan follows a price changed in place but can outlive its subscription; the billing rows
     // name the subscription but not such a change. Patrono runs its own clock, never past the member
     // one, so it counts only when neither says Membro: a wrong guess bills later, not sooner.

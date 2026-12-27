@@ -37,6 +37,7 @@ function database(profile: Row, attempts: Row[] = []) {
   }
   // `lostAnswers`: how many profile writes are made and still answer an error.
   const fail: { profileWrite?: boolean; lostAnswers?: number; accessRead?: boolean; tierRead?: boolean; afterLost?: () => void } = {}
+  const writes: string[] = []
   function from(table: string) {
     const filters: ((row: Row) => boolean)[] = []
     let patch: Row | undefined
@@ -62,13 +63,13 @@ function database(profile: Row, attempts: Row[] = []) {
       is: (column: string, value: null) => { filters.push((row) => (row[column] ?? null) === value); return query },
       order: () => query,
       limit: () => query,
-      update: (row: Row) => { patch = row; return query },
+      update: (row: Row) => { patch = row; writes.push(table); return query },
       maybeSingle: async () => { const { data, error } = run(); return { data: data?.[0] ?? null, error } },
       then: (done: (value: unknown) => unknown) => Promise.resolve(run()).then(done),
     }
     return query
   }
-  return { client: { from, auth: { getUser: async () => ({ data: { user: { id: USER } } }) } }, fail, profile: tables.profiles[0] }
+  return { client: { from, auth: { getUser: async () => ({ data: { user: { id: USER } } }) } }, fail, writes, profile: tables.profiles[0] }
 }
 
 /** Asaas with one subscription. `answer` takes the place of its answer to a call when it gives one. */
@@ -261,12 +262,19 @@ describe('asaas-reactivate', () => {
     ['ended for Patrono while Membro runs', { patron_until: '2026-12-01T15:00:00.000Z' }, 'patron-card', 'access-lapsed'],
     ['is for life', { paid_until: brPlans.LIFETIME_UNTIL }, 'card', 'access-lifetime'],
     ['is for life, Patrono', { patron_until: brPlans.LIFETIME_UNTIL }, 'patron-card', 'access-lifetime'],
-  ] as [string, Row, string, string][])('refuses without calling Asaas when the access %s', async (_name, profile, plan, error) => {
+    ['was taken away and left a Patrono date', { paid: false, patron_until: PATRON_END }, 'patron-card', 'access-lapsed'],
+    ['was taken away and left a Membro date', { paid: false }, 'card', 'access-lapsed'],
+    ['was taken away and left a date for life', { paid: false, paid_until: brPlans.LIFETIME_UNTIL }, 'card', 'access-lapsed'],
+    ['was taken away and left a Patrono date for life', { paid: false, patron_until: brPlans.LIFETIME_UNTIL }, 'patron-card', 'access-lapsed'],
+    ['has no paid flag', { paid: null }, 'card', 'access-lapsed'],
+  ] as [string, Row, string, string][])('refuses without calling Asaas or saving anything when the access %s', async (_name, profile, plan, error) => {
     const db = paused(profile, [paidAs(plan)])
     const asaas = provider({ pay_next: 'PENDING' }, 'INACTIVE')
+    const before = { ...db.profile }
     expect(await reactivate(db)).toEqual([409, { error }])
     expect(asaas.calls).toEqual([])
-    expect(db.profile.asaas_canceled).toBe(true)
+    expect(db.writes).toEqual([])
+    expect(db.profile).toEqual(before)
   })
 
   it.each([
@@ -376,6 +384,37 @@ describe('asaas-reactivate', () => {
     expect(asaas.status()).toBe('INACTIVE')
     expect(logged.mock.calls).toContainEqual(['[asaas-reactivate] paused again, not saved as canceled', '57014'])
     for (const id of [USER, SUB]) expect(JSON.stringify(logged.mock.calls)).not.toContain(id)
+  })
+
+  it.each([
+    ['list', LIST],
+    ['removal', 'DELETE /v3/payments/pay_new'],
+  ])('marks the card canceled once it is paused again, also when the %s of its new charge fails; trying again removes it', async (_name, broken) => {
+    const db = paused()
+    const asaas = provider({}, 'INACTIVE')
+    let resumed = false
+    asaas.state.answer = (call, body) => {
+      if (body.status === 'ACTIVE') {
+        resumed = true
+        asaas.asaas.payments.set('pay_new', { id: 'pay_new', subscription: SUB, status: 'PENDING', deleted: false })
+      }
+      return resumed && call === broken ? down() : undefined
+    }
+    db.fail.lostAnswers = 1
+    expect(await reactivate(db)).toEqual([503, { error: 'reactivate-not-saved' }])
+    expect(asaas.status()).toBe('INACTIVE')
+    expect(asaas.open()).toEqual(['pay_new'])
+    expect(db.profile.asaas_canceled).toBe(true)
+    const lines = JSON.stringify(logged.mock.calls)
+    expect(lines).toContain('subscription may still charge: paused again, open charges not removed')
+    expect(lines).not.toContain('not paused again')
+    for (const id of [USER, SUB, 'pay_new']) expect(lines).not.toContain(id)
+
+    asaas.state.answer = undefined
+    asaas.calls.length = 0
+    expect(await reactivate(db)).toEqual([200, { ok: true }])
+    expect(asaas.calls).toEqual([LIST, 'DELETE /v3/payments/pay_new', PUT])
+    expect(db.profile.asaas_canceled).toBe(false)
   })
 
   it('does not say canceled of a card it could not pause again', async () => {

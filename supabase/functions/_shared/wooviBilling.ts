@@ -23,6 +23,7 @@ import { reverseReferralPayment } from './referralBilling.ts'
 import { replaceStripeRail } from './stripeMemberRail.ts'
 import {
   wooviInstallmentPaidAt,
+  markWooviMandateCanceled,
   wooviMandateClosedByCheckout,
   wooviPaymentResult,
   wooviPlan,
@@ -410,6 +411,12 @@ export async function processWooviPayment(
       transactionId: proof.chargeId,
     } : undefined,
   })
+
+  // The close may land between the read of the attempt and the grant, which then wrote the mandate as
+  // running. The last read the close queues replays this payment with the reason stored.
+  if (recurring && proof.subscriptionId && wooviMandateClosedByCheckout(attempt)) {
+    await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+  }
 
   // Move the recurring rail onto the patron price. The grant already landed, so a provider failure
   // only logs and leaves the reconcile target to retry.

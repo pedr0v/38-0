@@ -517,8 +517,20 @@ interface WooviFilteredUpdate extends PromiseLike<{ error: { code?: string } | n
 }
 
 /** The little of a Supabase client the close of an unauthorized mandate needs. */
-interface WooviAttemptDb {
+interface WooviAttemptDb extends WooviRpcDb {
   from(table: string): { update(values: Record<string, unknown>): WooviFilteredUpdate }
+}
+
+/**
+ * Records on the profile that this mandate ended, when it is the one the profile holds: the next one
+ * paid then takes its place. It moves no clock and never touches another mandate. A failed write is
+ * only logged: the last read queued for a mandate closed for another plan repeats it.
+ */
+export async function markWooviMandateCanceled(db: WooviRpcDb, userId: string, subscriptionId: string): Promise<void> {
+  const { error } = await db.rpc('mark_woovi_subscription_canceled', {
+    p_user_id: userId, p_subscription_id: subscriptionId,
+  })
+  if (error) console.error('[woovi-mandate] ended mandate not marked on the profile', error.code ?? 'unknown')
 }
 
 /**
@@ -588,15 +600,16 @@ export async function closeStaleWooviMandate(
   // A code replaced by another plan's could be paid until this moment, so the reconciler reads it
   // once more: a payment that crossed the close still becomes access.
   const queueRead = () => saveTarget({ state: 'active', next_reconcile_at: new Date().toISOString(), last_error: null })
+  let subscriptionId: string | undefined
   try {
     let open = true
     try {
       const payload = await wooviApiRequest(apiUrl, appId, path, {}, fetchImpl)
       const subscription = record(payload.subscription)
+      subscriptionId = wooviText(subscription.globalID)
       open = !wooviMandateEnded(subscription)
       if (open) {
         let approved = wooviText(record(subscription.pixRecurring).status)?.toUpperCase() === 'APPROVED'
-        const subscriptionId = wooviText(subscription.globalID)
         if (!approved && switched && subscriptionId) {
           const installments = await wooviApiRequest(
             apiUrl, appId, `/api/v1/subscriptions/${encodeURIComponent(subscriptionId)}/installments`, {}, fetchImpl,
@@ -618,14 +631,18 @@ export async function closeStaleWooviMandate(
       error instanceof WooviApiError ? error.diagnostic : NOT_AN_ERROR)
     return { outcome: 'failed' }
   }
+  // An event may have moved the attempt to `canceled` or `rejected` since it was read. The reason is
+  // stored over those too: a payment that crossed the close is told apart by it.
   const { error: attemptError } = await db.from('billing_attempts').update({
     status: 'canceled', provider_status: 'CANCELED', error: reason, updated_at: new Date().toISOString(),
   }).eq('provider', 'woovi').eq('attempt_key', input.attemptKey).eq('user_id', input.userId)
-    .in('status', ['started', 'error'])
+    .in('status', ['started', 'error', 'canceled', 'rejected'])
   if (attemptError) {
     console.error('[woovi-mandate] attempt not closed', reason, attemptError.code ?? 'unknown')
     return { outcome: 'failed' }
   }
+  // A payment granted before the reason was stored left the profile on this mandate as running.
+  if (subscriptionId) await markWooviMandateCanceled(db, input.userId, subscriptionId)
   await (switched ? queueRead() : saveTarget({ state: 'canceled', next_reconcile_at: null }))
   console.log(MANDATE_CLOSED_LOG[reason])
   return { outcome: 'closed' }

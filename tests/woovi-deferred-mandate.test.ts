@@ -89,9 +89,17 @@ function world(profile: Row = {}) {
     const filters: Array<(row: Row) => boolean> = []
     let mutation: Row | undefined
     let descending = false
+    let columns: string[] | null = null
+    // Only the columns asked for, as the real client returns: one missing from a select is missing here.
+    const read = (row: Row): Row => columns
+      ? Object.fromEntries(columns.filter((key) => key in row).map((key) => [key, row[key]]))
+      : { ...row }
     const matches = () => rows.filter((row) => filters.every((test) => test(row)))
     const query = {
-      select: () => query,
+      select: (list?: string) => {
+        columns = list && list !== '*' ? list.split(',').map((key) => key.trim()) : null
+        return query
+      },
       eq: (key: string, value: unknown) => { filters.push((row) => row[key] === value); return query },
       in: (key: string, values: unknown[]) => { filters.push((row) => values.includes(row[key])); return query },
       is: (key: string, value: null) => { filters.push((row) => (row[key] ?? null) === value); return query },
@@ -100,7 +108,7 @@ function world(profile: Row = {}) {
       // A copy, as the real client returns: a later write never changes a row already read.
       maybeSingle: async () => {
         const row = (descending ? [...matches()].reverse() : matches())[0]
-        return { data: row ? { ...row } : null, error: null }
+        return { data: row ? read(row) : null, error: null }
       },
       update: (row: Row) => { mutation = row; return query },
       upsert: async (row: Row) => {
@@ -118,7 +126,7 @@ function world(profile: Row = {}) {
         }
         const hit = descending ? [...matches()].reverse() : matches()
         if (mutation) hit.forEach((row) => Object.assign(row, mutation))
-        return Promise.resolve({ data: hit.map((row) => ({ ...row })), error: null }).then(done)
+        return Promise.resolve({ data: hit.map(read), error: null }).then(done)
       },
     }
     return query
@@ -1253,6 +1261,117 @@ describe('a PIX Automático of another plan is open and nobody authorized it', (
     const third = await checkout(w.db, { plan: PATRON, attemptId: '00000000-0000-4000-8000-0000000000b3' })
     expect(third).toEqual({ status: 409, body: { error: 'woovi-active-subscription' } })
     expect(provider.posts()).toBe(2)
+  })
+
+  /** Holds what Woovi answers to the first request `matches` picks, already read there, until `land`. */
+  const holdAnswer = async (matches: (method: string, url: string) => boolean, send: () => Promise<unknown>) => {
+    const fetchNow = globalThis.fetch
+    let land = () => {}
+    const landed = new Promise<void>((done) => { land = done })
+    let arrive = () => {}
+    const arrived = new Promise<void>((done) => { arrive = done })
+    let held = false
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+      const answer = await fetchNow(input, init)
+      if (!held && matches(init?.method ?? 'GET', String(input))) {
+        held = true
+        arrive()
+        await landed
+      }
+      return answer
+    })
+    const reply = send()
+    await arrived
+    return { reply, land }
+  }
+  const isRead = (method: string) => method === 'GET'
+  const isCancel = (method: string) => method === 'PUT'
+  /** The event of one installment the bank refused or canceled. */
+  const installmentEvent = (item: Mandate, value: string) => paidInstallment(item, {
+    event: 'PIX_AUTOMATIC_COBR_REJECTED', status: value, cobr: { status: value, value: item.value, recurrencyId: 'RN1' },
+  })
+  const canceledEvent = (item: Mandate) => ({ ...installmentEvent(item, 'CANCELED'), event: 'PIX_AUTOMATIC_COBR_CREATED' })
+
+  it.each(['REJECTED', 'FAILED'])('an installment refused as %s while the code is resumed keeps the mandate and its code', async (value) => {
+    const { w, provider } = await started()
+    const resumed = await holdAnswer(isRead, () => checkout(w.db, {}))
+    await processWooviPayment(w.db as never, installmentEvent(provider.find(correlation())!, value))
+    expect(w.attempt()).toMatchObject({ status: 'rejected' })
+
+    resumed.land()
+    expect(await resumed.reply).toMatchObject({ status: 200, body: { brCode: 'code-sub-1' } })
+    expect(provider.cancels()).toBe(0)
+    expect(alive(provider)).toHaveLength(1)
+
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation())!))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: false })
+  })
+
+  it('a mandate the person cancels in the app while its code is resumed shows no code', async () => {
+    const { w, provider } = await started(MEMBER, asked, { paid: true, paid_until: PAID_UNTIL })
+    const resumed = await holdAnswer(isRead, () => checkout(w.db, asked))
+    Object.assign(w.me(), { woovi_subscription_id: 'sub-1', woovi_canceled: false })
+    expect((await edge('woovi-cancel', w.db)(post({}))).status).toBe(200)
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED' })
+
+    resumed.land()
+    expect(await resumed.reply).toEqual({ status: 409, body: { error: 'woovi-active-checkout' } })
+    expect(alive(provider)).toEqual([])
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED' })
+    expect(w.me()).toMatchObject({ woovi_canceled: true, paid_until: PAID_UNTIL })
+  })
+
+  it.each([
+    ['canceled', canceledEvent],
+    ['rejected', (item: Mandate) => installmentEvent(item, 'REJECTED')],
+  ])('an event that leaves the attempt %s during the close does not lose why it closed', async (moved, event) => {
+    const { w, provider } = await started()
+    const closing = await holdAnswer(isCancel, () => checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT }))
+    await processWooviPayment(w.db as never, event(provider.find(correlation())!))
+    expect(w.attempt()).toMatchObject({ status: moved })
+
+    closing.land()
+    expect(await closing.reply).toMatchObject({ status: 200 })
+    expect(w.attempt()).toMatchObject({ status: 'canceled', provider_status: 'CANCELED', error: 'plan-switched' })
+    expect(w.target()).toMatchObject({ state: 'active', next_reconcile_at: iso(NOW) })
+
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation())!))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: true })
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation(OTHER_ATTEMPT))!))
+    expect(w.grants()).toHaveLength(2)
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-2', woovi_canceled: false })
+  })
+
+  it('a payment recorded between the cancel at Woovi and the close is access on a canceled mandate', async () => {
+    const { w, provider } = await started()
+    const closing = await holdAnswer(isCancel, () => checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT }))
+    await processWooviPayment(w.db as never, paidInstallment(provider.find(correlation())!))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: false })
+    const paidUntil = w.me().paid_until
+
+    closing.land()
+    await closing.reply
+    expect(w.attempt()).toMatchObject({ status: 'approved' })
+    expect(w.me()).toMatchObject({ paid: true, paid_until: paidUntil, woovi_canceled: true })
+  })
+
+  it('a payment that read the attempt before the close is repaired by the read the close queued', async () => {
+    const { w, provider } = await started()
+    const mandate = provider.find(correlation())!
+    let closed = false
+    const crossing = { ...w.db, rpc: async (name: string, args: Row) => {
+      if (name === 'grant_billing_entitlement' && !closed) {
+        closed = true
+        expect((await checkout(w.db, { plan: PATRON, attemptId: OTHER_ATTEMPT })).status).toBe(200)
+      }
+      return w.db.rpc(name, args)
+    } }
+    await processWooviPayment(crossing as never, paidInstallment(mandate))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: false })
+
+    mandate.installments = [paidInstallment(mandate)]
+    await edge('woovi-reconcile', w.db)(post({}))
+    expect(w.me()).toMatchObject({ paid: true, woovi_subscription_id: 'sub-1', woovi_canceled: true })
   })
 
   it('one canceled installment does not mark the mandate that was then paid as canceled', async () => {

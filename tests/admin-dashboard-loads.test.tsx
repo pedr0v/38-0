@@ -7,13 +7,11 @@ import { readFileSync } from 'node:fs'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 import { getSupabase } from '../src/lib/supabase'
-import { remoteFlag } from '../src/remoteFlags'
 import { AdminDashboard } from '../src/screens/AdminDashboard'
 import { fetchAdminDashboard, fetchAdminReferrals, listChatModerationLog, listChatReports, type AdminChatReport, type AdminDashboardData, type AdminMember, type AdminPayment } from '../src/admin'
 import { contrastRatio, createCssResolver, over } from './css-computed'
 
 vi.mock('../src/lib/supabase', { spy: true })
-vi.mock('../src/remoteFlags', { spy: true })
 vi.mock('../src/authContext', () => ({
   useAuth: () => ({ cloudEnabled: true, ready: true, isRegistered: true, email: 'admin@example.com' }),
 }))
@@ -115,62 +113,43 @@ function checkoutHealthData(): AdminDashboardData {
   } }
 }
 
-it('shows 48-hour counts and names the stalled method only with the flag on', async () => {
-  const flag = vi.mocked(remoteFlag).mockReturnValue(false)
-  try {
-    mockLists()
-    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: checkoutHealthData() })
-    const view = render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
-    await screen.findByText('Membros ativos')
-    expect(screen.queryByText('Checkouts nas últimas 48 h')).toBeNull()
-    flag.mockImplementation((key) => key === 'admin_checkout_health')
-    view.rerender(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
-    expect(screen.getByText('Checkouts nas últimas 48 h')).toBeTruthy()
-    expect(screen.getByRole('alert').textContent).toContain('Cartão')
-    expect(screen.getByRole('alert').textContent).not.toContain('PIX')
-    expect(screen.getByText('0 de 5')).toBeTruthy()
-    expect(screen.getByText('3 de 7')).toBeTruthy()
-  } finally {
-    flag.mockRestore()
-  }
+it('shows 48-hour counts and names the stalled method', async () => {
+  mockLists()
+  vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: checkoutHealthData() })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  expect(await screen.findByText('Checkouts nas últimas 48 h')).toBeTruthy()
+  expect(screen.getByRole('alert').textContent).toContain('Cartão')
+  expect(screen.getByRole('alert').textContent).not.toContain('PIX')
+  expect(screen.getByText('0 de 5')).toBeTruthy()
+  expect(screen.getByText('3 de 7')).toBeTruthy()
 })
 
 it('hides the checkout section when the server does not send its counts', async () => {
-  const flag = vi.mocked(remoteFlag).mockReturnValue(true)
   const data = checkoutHealthData()
   delete data.analytics!.checkoutHealth
-  try {
-    mockLists()
-    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data })
-    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
-    await screen.findByText('Membros ativos')
-    expect(screen.queryByText('Checkouts nas últimas 48 h')).toBeNull()
-  } finally {
-    flag.mockRestore()
-  }
+  mockLists()
+  vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  await screen.findByText('Membros ativos')
+  expect(screen.queryByText('Checkouts nas últimas 48 h')).toBeNull()
 })
 
 it.each(['light', 'dark'])('keeps the checkout warning and captions at 4.5:1 or more in %s mode', async (theme) => {
   document.documentElement.dataset.theme = theme
-  const flag = vi.mocked(remoteFlag).mockImplementation((key) => key === 'admin_checkout_health')
-  try {
-    mockLists()
-    vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: checkoutHealthData() })
-    render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
-    const section = await screen.findByRole('region', { name: 'Checkouts nas últimas 48 h' })
-    const plane = section.closest('.admin-members-analytics')!
-    const captions = within(section).getAllByText('concluídos / abertos')
-    expect(captions).toHaveLength(4)
-    for (const width of [390, 1440]) {
-      const css = createCssResolver(styles, { width })
-      const contrast = (text: Element, box: Element) =>
-        contrastRatio(css.textColor(text), over(css.background(box).color, css.background(plane).color))
-      const alert = within(section).getByRole('alert')
-      expect(contrast(alert, alert)).toBeGreaterThanOrEqual(4.5)
-      for (const caption of captions) expect(contrast(caption, caption.closest('.admin-analytics-stat')!)).toBeGreaterThanOrEqual(4.5)
-    }
-  } finally {
-    flag.mockRestore()
+  mockLists()
+  vi.mocked(fetchAdminDashboard).mockResolvedValue({ ok: true, data: checkoutHealthData() })
+  render(<AdminDashboard onHome={() => {}} onSignIn={() => {}} />)
+  const section = await screen.findByRole('region', { name: 'Checkouts nas últimas 48 h' })
+  const plane = section.closest('.admin-members-analytics')!
+  const captions = within(section).getAllByText('concluídos / abertos')
+  expect(captions).toHaveLength(4)
+  for (const width of [390, 1440]) {
+    const css = createCssResolver(styles, { width })
+    const contrast = (text: Element, box: Element) =>
+      contrastRatio(css.textColor(text), over(css.background(box).color, css.background(plane).color))
+    const alert = within(section).getByRole('alert')
+    expect(contrast(alert, alert)).toBeGreaterThanOrEqual(4.5)
+    for (const caption of captions) expect(contrast(caption, caption.closest('.admin-analytics-stat')!)).toBeGreaterThanOrEqual(4.5)
   }
 })
 

@@ -61,7 +61,7 @@ import {
   patronEndsInStore,
   patronNoticeEnd,
 } from '../planExpiry'
-import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, reactivationRefusal, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
 import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
 import { MembershipGiftForm } from './MembershipGiftForm'
@@ -952,12 +952,14 @@ export function AccountModal({
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription(session)
+      // Such a refusal means the profile on screen is out of date: read again, it drops the button.
+      const refusal = r.ok ? null : reactivationRefusal(r.error)
       // Closing the drawer unmounts it. The profile still belongs to the session that asked.
-      if (r.ok && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
+      if ((r.ok || refusal) && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
       if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
-        setMsg(failureMessage(base, r.error))
+        setMsg(refusal ?? failureMessage(base, r.error))
         return
       }
       void nativeNotify(NotificationType.Success)

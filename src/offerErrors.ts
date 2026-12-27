@@ -77,6 +77,28 @@ function trialRefusalMessage(code: TrialRefusalCode): string {
 }
 
 /**
+ * Why `asaas-reactivate` will not resume the paused card, whatever the number of tries (409): the paid
+ * period is over or ends today, or the access is for life. Null for any other failure.
+ */
+export function reactivationRefusal(code: string | undefined): string | null {
+  if (code === 'access-lapsed') {
+    return L(
+      'O período pago dessa assinatura já acabou ou acaba hoje, então não dá para reativar. Para continuar, assine de novo.',
+      'The paid period of this subscription is over or ends today, so it can\'t be reactivated. To continue, subscribe again.',
+      'El período pagado de esta suscripción ya terminó o termina hoy, así que no se puede reactivar. Para continuar, suscríbete de nuevo.',
+    )
+  }
+  if (code === 'access-lifetime') {
+    return L(
+      'Seu acesso é vitalício: não precisa reativar a assinatura.',
+      'Your access is for life: there is no need to reactivate the subscription.',
+      'Tu acceso es vitalicio: no hace falta reactivar la suscripción.',
+    )
+  }
+  return null
+}
+
+/**
  * Player-facing text for the error codes the annual Patrono plan and Black Friday checkouts return
  * (`asaas-checkout`, `woovi-checkout`, `membership_card_offer`, `claim_woovi_checkout_attempt`), and
  * for the store subscription refusal of any plan, the card payer step of `asaas-checkout` and its open

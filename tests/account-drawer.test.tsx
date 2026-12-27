@@ -144,6 +144,7 @@ import { AccountModal } from '../src/components/AccountModal'
 import { accountPlanStatus } from '../src/components/accountPlanStatus'
 import { playerFrameClasses } from '../src/components/playerFrameClasses'
 import { setLang } from '../src/i18n'
+import { LIFETIME_UNTIL } from '../src/membershipTiers'
 import { billingStateFromProfile, liveRecurringRail } from '../src/profileBilling'
 import { reactivateSubscription } from '../src/billing'
 import { memberPerks, patronPerks } from '../src/membershipPerks'
@@ -1965,7 +1966,7 @@ describe('accountPlanStatus', () => {
 describe('the rail of an account that paid by card and by PIX Automático', () => {
   const renewsAt = '2031-10-27T12:00:00Z'
   const asaasLive = { asaas_customer_id: 'cus_a', asaas_subscription_id: 'sub_a', asaas_canceled: false }
-  const asaasPaused = { ...asaasLive, asaas_canceled: true }
+  const asaasPaused = { ...asaasLive, asaas_canceled: true, paid_until: renewsAt }
   const wooviLive = { woovi_customer_id: 'cus_w', woovi_subscription_id: 'sub_w', woovi_canceled: false }
   const wooviCanceled = { ...wooviLive, woovi_canceled: true }
   const fromProfile = (row: Record<string, unknown>) =>
@@ -2062,6 +2063,65 @@ describe('the rail of an account that paid by card and by PIX Automático', () =
     expect(manageButton()).not.toBeNull()
   })
 
+  // Card #3700: asaas-reactivate answers 409 `access-lapsed` or `access-lifetime` to these, every time.
+  // Its calendar is Brasília's (UTC-3): at 23:30 of the 10th there, UTC is already on the 11th.
+  describe('a paused card and the end of the access', () => {
+    const LATE_ON_THE_10TH = Date.parse('2027-03-11T02:30:00Z')
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(LATE_ON_THE_10TH)
+    })
+    afterEach(() => { vi.useRealTimers() })
+    const reactivatable = (row: Record<string, unknown>, isPaid = true) =>
+      billingStateFromProfile({ ...asaasPaused, ...row }, isPaid).subscriptionReactivatable
+
+    it.each([
+      ['the access is over', { paid_until: '2027-03-01T12:00:00Z' }, false],
+      ['the account is not paid, whatever its date', { paid_until: '2027-04-10T12:00:00Z' }, false],
+      ['the access ends later today, on the next day in UTC', { paid_until: '2027-03-11T02:45:00Z' }, true],
+      ['the access is for life', { paid_until: LIFETIME_UNTIL }, true],
+      ['the Membro and the Patrono are both for life', { paid_until: LIFETIME_UNTIL, patron_until: LIFETIME_UNTIL }, true],
+      ['the profile has no end date', { paid_until: null }, true],
+      ['the end date does not parse', { paid_until: 'soon' }, true],
+    ])('is not resumable when %s', (_case, row, isPaid) => {
+      expect(reactivatable(row, isPaid)).toBe(false)
+    })
+
+    it.each([
+      ['tomorrow, minutes away', { paid_until: '2027-03-11T03:05:00Z' }],
+      ['next month', { paid_until: '2027-04-10T12:00:00Z' }],
+      ['with the Patrono of a lifetime member', { paid_until: LIFETIME_UNTIL, patron_until: '2027-04-10T12:00:00Z' }],
+      ['after a Patrono that is over', { paid_until: '2027-04-10T12:00:00Z', patron_until: '2027-03-01T12:00:00Z' }],
+    ])('stays resumable while the access ends %s', (_case, row) => {
+      expect(reactivatable(row)).toBe(true)
+    })
+
+    it('gives an account without access the offer and the way to its subscription page', () => {
+      const row = { ...asaasPaused, paid_until: '2027-03-01T12:00:00Z' }
+      const onSeeBenefits = vi.fn()
+      const onManageSubscription = vi.fn()
+      renderDrawer(authValue({ paidUntil: row.paid_until, ...billingStateFromProfile(row, false) }), { onManageSubscription, onSeeBenefits })
+      expect(reactivateButton()).toBeNull()
+      fireEvent.click(manageButton()!)
+      expect(onManageSubscription).toHaveBeenCalledOnce()
+      fireEvent.click(screen.getByRole('button', { name: /^Assinar · / }))
+      expect(onSeeBenefits).toHaveBeenCalledOnce()
+    })
+
+    it('gives a member whose access ends today the PIX renewal, and a lifetime member the subscription page', () => {
+      const today = { ...asaasPaused, paid_until: '2027-03-11T02:45:00Z' }
+      const view = renderDrawer(member({ paidUntil: today.paid_until, ...billingStateFromProfile(today, true) }), { onManageSubscription: vi.fn() })
+      expect(reactivateButton()).toBeNull()
+      expect(screen.getByRole('button', { name: /^Renovar com PIX/ })).toBeTruthy()
+      view.unmount()
+
+      const forLife = { ...asaasPaused, paid_until: LIFETIME_UNTIL }
+      renderDrawer(member({ paidUntil: LIFETIME_UNTIL, lifetimeMember: true, ...billingStateFromProfile(forLife, true) }), { onManageSubscription: vi.fn() })
+      expect(reactivateButton()).toBeNull()
+      expect(manageButton()).not.toBeNull()
+    })
+  })
+
   // App Store 3.1.1 / Google Play billing (t_1a891cc5): inside the apps a website rail keeps no action
   // of its own and is named by where it was made.
   describe.each(['ios', 'android'] as const)('%s app', (platform) => {
@@ -2096,7 +2156,7 @@ describe('an action refused while the server is down', () => {
   const pausedCard = () => member({
     renewsAt: '2031-10-27T12:00:00Z',
     paidUntil: '2031-10-27T12:00:00Z',
-    ...billingStateFromProfile({ asaas_customer_id: 'cus_a', asaas_subscription_id: 'sub_a', asaas_canceled: true }, true),
+    ...billingStateFromProfile({ asaas_customer_id: 'cus_a', asaas_subscription_id: 'sub_a', asaas_canceled: true, paid_until: '2031-10-27T12:00:00Z' }, true),
   })
 
   it('Reativar says the server is unavailable; another refusal keeps its cause', async () => {

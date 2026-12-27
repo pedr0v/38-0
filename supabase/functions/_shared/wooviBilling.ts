@@ -11,6 +11,7 @@ import {
 import {
   railDepsFromEnv,
   cardEndsWithMandate,
+  mandateRenews,
   replaceCardSubscription,
   replacedRailsOf,
   replaceMembershipRails,
@@ -317,8 +318,11 @@ export async function processWooviPayment(
   const replacedMandate = switched.woovi && plan.tier === 'patron' ? switched.woovi : undefined
   // The card subscription this first installment ends below (`replaceCardSubscription`): the grant
   // then adds its month after the days already paid on the card (0278).
+  // Read once for both: the grant may write a mandate that already ended as running.
+  const currentRenews = !renewal && switched.asaas && proof.subscriptionId
+    ? await mandateRenews(db, userId, proof.subscriptionId) : undefined
   const endedCard = !renewal && switched.asaas && proof.subscriptionId
-    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas, current: proof.subscriptionId }, options.railDeps ?? railDepsFromEnv())
+    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas, current: proof.subscriptionId, currentRenews }, options.railDeps ?? railDepsFromEnv())
     ? switched.asaas : undefined
 
   // A gift never touches the payer's own clocks or provider identifiers.
@@ -479,7 +483,7 @@ export async function processWooviPayment(
     const { asaas: previous } = replacedRailsOf(attempt?.context)
     if (previous && proof.subscriptionId) {
       await replaceCardSubscription(db, {
-        userId, plan, previous, current: proof.subscriptionId,
+        userId, plan, previous, current: proof.subscriptionId, currentRenews,
       }, options.railDeps ?? railDepsFromEnv())
     }
   }

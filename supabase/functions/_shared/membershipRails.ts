@@ -1108,6 +1108,11 @@ async function cancelWooviRail(
   return cancelMandate(db, userId, subscriptionId, deps)
 }
 
+/** The billing_attempts row of a cancelled mandate, written by the player's own cancel and by `cancelMandate`. */
+function mandateCancelKey(subscriptionId: string): string {
+  return `subscription:${subscriptionId}:cancel`
+}
+
 /**
  * Cancels a Pix Automático mandate at Woovi, once: the cancel row of the mandate (the player's own
  * cancel writes it too) ends the step without a provider call. `context` says what took the place
@@ -1120,7 +1125,7 @@ async function cancelMandate(
   deps: RailDeps,
   context?: Record<string, unknown>,
 ): Promise<RailStepResult> {
-  const cancelKey = `subscription:${subscriptionId}:cancel`
+  const cancelKey = mandateCancelKey(subscriptionId)
   const { data: done, error: doneError } = await db.from('billing_attempts')
     .select('attempt_key')
     .eq('provider', 'woovi')
@@ -1464,27 +1469,58 @@ function takeoverEvidence(input: { plan: BrCheckoutPlan; previous: string; curre
  *   closed card subscription always, since the player may have resumed it or moved it to another
  *   price. Over a closed mandate, which does neither, only when a member plan left it charging and
  *   this plan ends more.
+ * - `ended`: it would reopen the row, but it no longer renews (`mandateRenews`). The rail on the row
+ *   may be the only one the player kept, so the decision stays.
  * - `closed`: decided, nothing to ask again.
  * - `held`: the removal is pending for a plan that ends more. This one would decide to keep the
  *   rail and drop it, so it leaves the row alone.
  */
 function takeoverOnRecord(
   rail: ReplacedRail,
-  { plan, current }: { plan: BrCheckoutPlan; current: string },
+  { plan, current, currentRenews }: { plan: BrCheckoutPlan; current: string; currentRenews?: boolean },
   recorded: unknown,
-): 'superseded' | 'closed' | 'reopened' | 'held' | null {
+): 'superseded' | 'closed' | 'reopened' | 'ended' | 'held' | null {
   const state = text(record(recorded).provider_status)
   const pending = state === RAIL_STEP_FAILED || state === RAIL_STEP_GAVE_UP
   if (!pending && state !== RAIL_STEP_CLOSED) return null
   if (decidedBefore(recorded).includes(current)) return 'superseded'
   const context = record(record(recorded).context)
   const writer = brPlanFromKey(context.plan)
-  if (writer && endsEitherTier(rail, plan) && !endsEitherTier(rail, writer)) return 'reopened'
+  const reopened = currentRenews === false ? 'ended' : 'reopened'
+  if (writer && endsEitherTier(rail, plan) && !endsEitherTier(rail, writer)) return reopened
   const decidedBy = text(context.replacedBy)
   const another = !!decidedBy && decidedBy !== current
-  if (!pending) return another && rail === 'asaas' ? 'reopened' : 'closed'
+  if (!pending) return another && rail === 'asaas' ? reopened : 'closed'
   if (writer && endsEitherTier(rail, writer) && !endsEitherTier(rail, plan)) return 'held'
-  return another ? 'reopened' : null
+  return another ? reopened : null
+}
+
+/**
+ * Whether a Pix Automático mandate still renews, by what billing holds: the profile, and the cancel
+ * row of the mandate, which stays after a grant writes the profile again. A mandate cancelled in the
+ * bank is on the profile before its installments are read again (woovi-reconcile, woovi-status). A
+ * read that fails says no: what depends on it removes a card subscription, which cannot be undone,
+ * and the installment is read again in a few hours. Never throws.
+ */
+export async function mandateRenews(db: BillingDbClient, userId: string, mandate: string): Promise<boolean> {
+  try {
+    const { data: profile, error: profileError } = await db.from('profiles')
+      .select('woovi_subscription_id,woovi_canceled')
+      .eq('id', userId)
+      .maybeSingle()
+    if (profileError) throw new Error(`profile-read-failed:${profileError.code ?? 'unknown'}`)
+    if (profile?.woovi_subscription_id === mandate && profile.woovi_canceled === true) return false
+    const { data: canceled, error: canceledError } = await db.from('billing_attempts')
+      .select('attempt_key')
+      .eq('provider', 'woovi')
+      .eq('attempt_key', mandateCancelKey(mandate))
+      .maybeSingle()
+    if (canceledError && canceledError.code !== 'PGRST116') throw new Error(`woovi-cancel-read-failed:${canceledError.code ?? 'unknown'}`)
+    return !canceled
+  } catch (error) {
+    console.warn('[membership-rails] mandate not read: it takes over no earlier decision', errorName(error))
+    return false
+  }
 }
 
 /** How long the grant of a first installment may wait for Asaas to say what the card bills. */
@@ -1498,12 +1534,13 @@ const CARD_END_READ_MS = 5_000
  * When Asaas does not answer in time, the plan billing recorded for the subscription decides: the
  * removal is retried until it is done. What still cannot be told is false, and the account keeps the
  * later of the two dates. Once a decision is on record the installment was already granted, so Asaas
- * is not asked again, unless another subscription decided and this one never did (`takeoverOnRecord`).
+ * is not asked again, unless another subscription decided and this one, which still renews
+ * (`currentRenews`), never did (`takeoverOnRecord`).
  * Never throws, never blocks the grant.
  */
 export async function cardEndsWithMandate(
   db: BillingDbClient,
-  input: { userId: string; plan: BrCheckoutPlan; previous: string; current: string },
+  input: { userId: string; plan: BrCheckoutPlan; previous: string; current: string; currentRenews?: boolean },
   deps: RailDeps,
 ): Promise<boolean> {
   try {
@@ -1514,7 +1551,7 @@ export async function cardEndsWithMandate(
       .maybeSingle()
     if (recorded?.status === 'canceled') return true
     const onRecord = takeoverOnRecord('asaas', input, recorded)
-    if (onRecord === 'closed' || onRecord === 'superseded') return false
+    if (onRecord === 'closed' || onRecord === 'superseded' || onRecord === 'ended') return false
     if (!await cardRailOwned(db, input.userId, input.previous)) return false
     const bounded = { ...deps, deadline: Math.min(deps.deadline ?? Infinity, Date.now() + CARD_END_READ_MS) }
     let tier: MembershipTier | null
@@ -1625,13 +1662,14 @@ export function cardReplacementKey(subscriptionId: string): string {
  * subscription had stopped, or bills Patrono under a member mandate), and a decision on record is
  * not asked of Asaas again, by the mandate that took it or by one that decided before. A mandate
  * that never decided does decide (`takeoverOnRecord`): the player may have cancelled the earlier one
- * and resumed the card, or moved it to the member price.
+ * and resumed the card, or moved it to the member price. Not one that no longer renews
+ * (`currentRenews` false): it would remove the only rail the player kept.
  *
  * `byHand` is a removal a person asked for (`doubleCharge`): it runs whoever decided last.
  */
 export async function replaceCardSubscription(
   db: BillingDbClient,
-  input: { userId: string; plan: BrCheckoutPlan; previous: string; current: string; byHand?: boolean },
+  input: { userId: string; plan: BrCheckoutPlan; previous: string; current: string; currentRenews?: boolean; byHand?: boolean },
   deps: RailDeps,
   retried?: { retries: number },
 ): Promise<RailStepResult> {
@@ -1654,6 +1692,7 @@ export async function replaceCardSubscription(
     const onRecord = takeoverOnRecord('asaas', input, recorded)
     if (switching && onRecord === 'closed') return 'closed'
     if (onRecord === 'superseded' && !input.byHand) return 'closed'
+    if (onRecord === 'ended') return 'closed'
     if (onRecord === 'held') return 'skipped'
     // The subscription to remove comes from the server's own records. Even so, nothing is removed
     // at the provider unless billing itself tied that subscription to this account.

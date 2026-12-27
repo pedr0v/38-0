@@ -4675,6 +4675,103 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
     await expect(retryCardReplacements(db as never, provider.deps, later)).resolves.toEqual({ ran: 1, removed: 1, left: 0 })
   })
 
+  /** What the code before `decidedBefore` left: the row names the first mandate only, and the card charges next to the second one. */
+  async function bothChargeOnAnOldRow(plans?: [MandatePlan, MandatePlan]) {
+    const account = accountOnCard({ paused: true, plans })
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    const old = structuredClone(card(account.db)!)
+    const subscription = account.provider.asaas.subscriptions.get('sub_card')!
+    const running = { ...subscription }
+    await account.sign(2)
+    Object.assign(card(account.db)!, old)
+    Object.assign(subscription, running)
+    account.db.profile().asaas_canceled = false
+    return account
+  }
+  const cancelRow = { provider: 'woovi', attempt_key: 'subscription:mandate_2:cancel', user_id: userId, subscription_id: 'mandate_2', status: 'canceled', provider_status: 'CANCELED' }
+  function cardStays({ db, provider }: ReturnType<typeof accountOnCard>, calls: number, row: Row) {
+    expect(provider.calls.length).toBe(calls)
+    expect(card(db)).toEqual(row)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile().asaas_canceled).toBe(false)
+  }
+
+  it.each<[string, (db: MemoryDb) => void]>([
+    ['on the profile', (db) => { db.profile().woovi_canceled = true }],
+    ['on its cancel row', (db) => { db.tables.billing_attempts.push({ ...cancelRow }) }],
+  ])('a row written before this rule: a replay of the second mandate, cancelled %s, leaves the card the player kept', async (_where, cancel) => {
+    quiet()
+    for (const plans of [undefined, ['pix-recurring', 'patron-pix-recurring']] as const) {
+      const account = await bothChargeOnAnOldRow(plans && [...plans])
+      const { db, provider, pay } = account
+      cancel(db)
+      for (const state of [RAIL_STEP_CLOSED, RAIL_STEP_GAVE_UP]) {
+        card(db)!.provider_status = state
+        const calls = provider.calls.length
+        const row = structuredClone(card(db)!)
+        await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+        cardStays(account, calls, row)
+      }
+    }
+  })
+
+  it('a row written before this rule: a replay of the second mandate, still running, removes the card', async () => {
+    quiet()
+    const account = await bothChargeOnAnOldRow()
+    await expect(account.pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(account.provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    await account.replaysAskNothing()
+  })
+
+  it.each(['profiles', 'billing_attempts'])('a mandate that cannot be read (%s) removes nothing, and the next replay decides', async (table) => {
+    quiet()
+    const account = await bothChargeOnAnOldRow()
+    const { db, provider, pay } = account
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    const from = db.from
+    const refused = { data: null, error: { code: 'XX000', message: 'read failed' } }
+    let reads = 0
+    const spy = vi.spyOn(db, 'from').mockImplementation((name: string) => {
+      const query = from(name)
+      // Only the read of the mandate: the profile, or its cancel row.
+      const eq = query.eq
+      query.eq = (column: string, value: unknown) => {
+        if (name === table && (value === userId && column === 'id' || value === cancelRow.attempt_key)) {
+          reads++
+          query.maybeSingle = async () => refused as never
+        }
+        return eq(column, value)
+      }
+      return query
+    })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(reads).toBeGreaterThan(0)
+    cardStays(account, calls, row)
+    spy.mockRestore()
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+  })
+
+  it('a second mandate cancelled before its first installment is granted decides nothing, though the grant writes it as running', async () => {
+    quiet()
+    const account = accountOnCard({ paused: true })
+    const { db, provider, pay } = account
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    expect((await openPixCheckout(db, 'pix-recurring', { attemptId: secondAttempt })).status).toBe(200)
+    // Approved in the bank and cancelled there: the profile names it, and woovi-reconcile marked it.
+    db.profile().woovi_subscription_id = 'mandate_2'
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: false })
+    cardStays(account, calls, row)
+  })
+
   it('a late event of an earlier card subscription does not take the row back, and a removal a person asks for still runs', async () => {
     quiet()
     const account = accountOnCard({ price: 30 })

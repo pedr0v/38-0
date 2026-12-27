@@ -536,7 +536,6 @@
     },
     "src/multiplayerLiveDraftClient.ts": {
       "exports": {
-        "LIVE_DRAFT_POLLING": {},
         "fetchLiveDraftState": {},
         "sendLiveDraftAct": {},
         "sendLiveDraftList": {}

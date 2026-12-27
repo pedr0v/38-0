@@ -607,6 +607,7 @@ try {
   runSql(containerName, 'select db_verify.assert_milestone_upgrade_functions(false);', milestoneUpgradeMigration, 'Milestone upgrades metadata check')
   runSqlFile(containerName, resolve(root, 'supabase/tests/seasonal-milestone-standings.sql'), 'Milestone standings regression')
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/seasonal-milestone-upgrades.sql'), 'Seasonal milestone upgrades test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/club-profile-lookup.sql'), 'Club profile lookup test')
   console.log('Checking standings smoke tests with milestone upgrades (0262) active...')
   checkStandingsSmoke(dbPort)
 

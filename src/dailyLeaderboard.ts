@@ -318,6 +318,10 @@ interface PendingDailySubmission {
   engineVersion: number
   /** Absent on legacy entries so their original server idempotency hash remains unchanged. */
   engineFingerprint?: string
+  /** The etag of the first send, null when it had none. Absent on entries of older builds. */
+  agendaEtag?: string | null
+  /** The last send did not reach the server, so it is due as soon as the connection is back. */
+  offline?: boolean
   savedAt: number
   nextAttemptAt: number
   submission: DailyChallengeScoreSubmission
@@ -331,7 +335,7 @@ function validSubmissionId(value: unknown): value is string {
   return typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)
 }
 
-function validEngineFingerprint(value: unknown): value is string {
+function validSha256(value: unknown): value is string {
   return typeof value === 'string' && /^[0-9a-f]{64}$/.test(value)
 }
 
@@ -417,8 +421,11 @@ function readPendingSubmissions(userId: string): PendingDailySubmission[] {
           validPendingSubmission(entry.submission, userId)) {
         // Fingerprint metadata can only make replay judgement stricter. Corrupt or pre-feature
         // metadata therefore degrades to omission instead of deleting an otherwise valid score.
-        if (entry.engineFingerprint !== undefined && !validEngineFingerprint(entry.engineFingerprint)) {
+        if (entry.engineFingerprint !== undefined && !validSha256(entry.engineFingerprint)) {
           delete entry.engineFingerprint
+        }
+        if (entry.agendaEtag !== undefined && entry.agendaEtag !== null && !validSha256(entry.agendaEtag)) {
+          delete entry.agendaEtag
         }
         entries.push(entry as unknown as PendingDailySubmission)
       } else {
@@ -483,6 +490,7 @@ export function queuePendingDailySubmission(
     v: PENDING_SUBMISSIONS_VERSION,
     engineVersion,
     ...(engineFingerprint ? { engineFingerprint } : {}),
+    agendaEtag: firstAgendaEtag(input),
     savedAt: Date.now(),
     nextAttemptAt: 0,
     // The server derives profile/member fields; avoid persisting unnecessary display data.
@@ -501,9 +509,25 @@ function removePendingDailySubmission(userId: string, submissionId: string): voi
   } catch { /* keep for the next recovery */ }
 }
 
-function deferPendingDailySubmission(userId: string, submissionId: string, delayMs: number): void {
+const deferredListeners = new Set<(userId: string) => void>()
+
+/** Calls `listener` each time a send fails and its result stays in the outbox for later. */
+export function onDailySubmissionDeferred(listener: (userId: string) => void): () => void {
+  deferredListeners.add(listener)
+  return () => { deferredListeners.delete(listener) }
+}
+
+function deferPendingDailySubmission(userId: string, submissionId: string, delayMs: number, offline: boolean): void {
   const entry = readPendingSubmissions(userId).find((candidate) => candidate.submission.submissionId === submissionId)
-  if (entry) writePendingSubmission({ ...entry, nextAttemptAt: Date.now() + delayMs })
+  if (!entry || !writePendingSubmission({ ...entry, offline, nextAttemptAt: Date.now() + delayMs })) return
+  for (const listener of [...deferredListeners]) listener(userId)
+}
+
+/** The connection is back: the results that failed for lack of it no longer wait for their time. */
+export function releaseOfflineDailySubmissions(userId: string): void {
+  for (const entry of readPendingSubmissions(userId)) {
+    if (entry.offline === true && entry.nextAttemptAt > 0) writePendingSubmission({ ...entry, nextAttemptAt: 0 })
+  }
 }
 
 export function createDailyChallengeTrace(input: {
@@ -830,10 +854,47 @@ export async function fetchDailyDuelResult(
   return { ok: true, rows }
 }
 
+/**
+ * Which published agenda this score was played against, when we can prove it.
+ *
+ * Keyed on THIS submission's own day, not on "is it fresh". A recovered outbox entry is replayed
+ * with its original payload, so asking for today's etag would attach today's agenda to an older
+ * challenge_date; the server would read that as skew and downgrade an honest, fully replayable
+ * score to permanently unverified. Both agenda caches return null unless the published row is for
+ * this exact day, so a stale entry sends nothing.
+ */
+function publishedAgendaEtag(input: DailyChallengeScoreSubmission): string | null {
+  const slot = input.slot === 'extra' ? 'extra' : 'main'
+  const dayIndex = challengeDayFromNumber(input.dailyNumber)
+  return dailyHomeAgendaEtag(slot, dayIndex) ?? dailyAgendaEtag(slot, dayIndex)
+}
+
+/** The etag each submission of this page was sent with, for when the outbox cannot be written. */
+const sentAgendaEtags = new Map<string, string | null>()
+
+function firstAgendaEtag(input: DailyChallengeScoreSubmission): string | null {
+  const sent = sentAgendaEtags.get(submissionKey(input))
+  return sent === undefined ? publishedAgendaEtag(input) : sent
+}
+
+/**
+ * The etag every send of this submission carries. The server hashes it into the idempotency key of
+ * the submission id, so a resend with another etag is refused as a reused id and the result is lost.
+ */
+function pinnedAgendaEtag(input: DailyChallengeScoreSubmission): string | null {
+  const entry = readPendingSubmissions(input.userId)
+    .find((candidate) => candidate.submission.submissionId === input.submissionId)
+  const etag = entry?.agendaEtag === undefined ? firstAgendaEtag(input) : entry.agendaEtag
+  sentAgendaEtags.set(submissionKey(input), etag)
+  if (entry && entry.agendaEtag === undefined) writePendingSubmission({ ...entry, agendaEtag: etag })
+  return etag
+}
+
 export async function submitDailyChallengeScore(
   input: DailyChallengeScoreSubmission,
   engineVersion: number = ENGINE_VERSION,
   engineFingerprint: string | null = ENGINE_FINGERPRINT,
+  etag: string | null = publishedAgendaEtag(input),
 ): Promise<DailyChallengeSubmitResult> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
@@ -879,19 +940,7 @@ export async function submitDailyChallengeScore(
       // Legacy outbox entries omit this field so their already-established idempotency hash does
       // not change during recovery. New completions bind the exact engine content that played them.
       ...(engineFingerprint ? { engineFingerprint } : {}),
-      // Which published agenda this score was played against, when we can prove it.
-      //
-      // Keyed on THIS submission's own day, not on "is it fresh". A recovered outbox entry is
-      // replayed with its original payload, so asking for today's etag would attach today's agenda
-      // to an older challenge_date; the server would read that as skew and downgrade an honest,
-      // fully replayable score to permanently unverified. Both agenda caches return null unless
-      // the published row is for this exact day, so a stale entry sends nothing.
-      ...(() => {
-        const slot = input.slot === 'extra' ? 'extra' : 'main'
-        const dayIndex = challengeDayFromNumber(input.dailyNumber)
-        const etag = dailyHomeAgendaEtag(slot, dayIndex) ?? dailyAgendaEtag(slot, dayIndex)
-        return etag ? { agendaEtag: etag } : {}
-      })(),
+      ...(etag ? { agendaEtag: etag } : {}),
     },
   })
   const { data, error } = answer
@@ -928,6 +977,11 @@ function retryableDailySubmitError(error?: string): boolean {
   const lower = error.toLowerCase()
   if (['attempt-limit', 'quota', 'rate-limit', '429', 'unauthorized', 'forbidden', 'invalid', 'mismatch', 'unsupported'].some((marker) => lower.includes(marker))) return false
   return ['network', 'fetch', 'failed to send', 'timeout', 'temporar', 'unavailable', 'non-2xx', '503', 'compute'].some((marker) => lower.includes(marker))
+}
+
+/** The words of supabase-js, and of each browser engine, for a request that got no answer. */
+function neverReachedServer(error: string): boolean {
+  return ['failed to send', 'failed to fetch', 'load failed', 'network'].some((marker) => error.includes(marker))
 }
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
@@ -988,7 +1042,7 @@ async function settlePendingSubmission(
   const retryDelay = lower.includes('replay-rate-limit') ? 60 * 60_000
     : lower.includes('auth') || lower.includes('account-mismatch') || lower.includes('unauthorized') ? 30_000
       : 5 * 60_000
-  deferPendingDailySubmission(input.userId, input.submissionId, retryDelay)
+  deferPendingDailySubmission(input.userId, input.submissionId, retryDelay, neverReachedServer(lower))
 }
 
 async function runDailyChallengeScoreWithRetry(
@@ -1001,9 +1055,10 @@ async function runDailyChallengeScoreWithRetry(
   // submission still runs — losing the local retry safety net is bad, silently losing the result
   // without ever contacting the server would be worse.
   queuePendingDailySubmission(input, engineVersion, engineFingerprint)
+  const etag = pinnedAgendaEtag(input)
   let result: DailyChallengeSubmitResult
   try {
-    result = await submitDailyChallengeScore(input, engineVersion, engineFingerprint)
+    result = await submitDailyChallengeScore(input, engineVersion, engineFingerprint, etag)
   } catch (error) {
     result = { ok: false, error: error instanceof Error ? error.message : String(error) }
   }
@@ -1014,7 +1069,7 @@ async function runDailyChallengeScoreWithRetry(
     }
     await wait(delay)
     try {
-      result = await submitDailyChallengeScore(input, engineVersion, engineFingerprint)
+      result = await submitDailyChallengeScore(input, engineVersion, engineFingerprint, etag)
     } catch (error) {
       result = { ok: false, error: error instanceof Error ? error.message : String(error) }
     }

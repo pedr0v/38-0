@@ -8,7 +8,8 @@ import { onlineNow } from './network'
 
 const listeners = new Set<() => void>()
 
-function subscribe(listener: () => void): () => void {
+/** Calls `listener` when the connection may have changed: an event of the window, or recheckOnline(). */
+export function subscribeConnection(listener: () => void): () => void {
   listeners.add(listener)
   if (typeof window !== 'undefined') {
     window.addEventListener('online', listener)
@@ -25,7 +26,7 @@ function subscribe(listener: () => void): () => void {
 
 /** True while the device has a connection. */
 export function useOnline(): boolean {
-  return useSyncExternalStore(subscribe, onlineNow, () => true)
+  return useSyncExternalStore(subscribeConnection, onlineNow, () => true)
 }
 
 /** Reads the connection again and tells every reader of useOnline(). Returns whether it is online. */

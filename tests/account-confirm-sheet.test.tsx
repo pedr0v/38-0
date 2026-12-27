@@ -47,6 +47,11 @@ vi.mock('../src/membershipManage', () => ({
   scheduleDowngrade: harness.scheduleDowngrade,
   cancelDowngrade: vi.fn(),
 }))
+// No rail of the website offers the move back to Membro today. Its question and its request stay tested here.
+vi.mock('../src/membershipTiers', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../src/membershipTiers')>(),
+  planSwitchOffered: () => true,
+}))
 vi.mock('../src/accountPlayerSnapshot', () => ({
   loadAccountPlayerSnapshot: vi.fn(async () => ({ profile: null, series: null, titles: null, passport: null, passLevel: null })),
   forgetAccountPlayerSnapshots: vi.fn(),

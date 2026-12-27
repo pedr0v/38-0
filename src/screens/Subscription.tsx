@@ -33,6 +33,7 @@ import { AnnualSwitchOffer } from '../components/AnnualSwitchOffer'
 import {
   membershipPlanShortLabel,
   membershipTierLabel,
+  planSwitchOffered,
   type SubscriptionRail,
   type SubscriptionStatus,
 } from '../membershipTiers'
@@ -401,13 +402,14 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // authorization (`authorize-mandate`), a payment outside the store. Inside the apps that change and
   // its undo stay out, and the page says where the plan changes instead (lead's decision, t_ef74ae7d).
   const webPatronRenewal = tier === 'patron' && !lifetime && rail !== 'native' && isRecurringRail(rail)
-  const showDowngradeAlternative = webPatronRenewal && !status?.pendingChange && webBilling
+  const webPatronWithoutChange = webPatronRenewal && !status?.pendingChange && webBilling
+  const showDowngradeAlternative = webPatronWithoutChange && planSwitchOffered(rail)
   // The one-off PIX is a website plan. Inside the apps Benefícios sells store plans only.
   const showOneOffAlternative = tier === 'member' && !lifetime && isRecurringRail(rail) && rail !== 'native' && webBilling
   // No rail exposes a pause today. The option appears here the moment one does.
   const showPauseAlternative = false
-  // With none of them to show, the step says only that access runs until the paid date, so its lead
-  // never points at a list that is not there (t_0607bcca).
+  // With none of them to show, the step's lead never points at a list that is not there (t_0607bcca).
+  // A Patrono on the website reads there the one way to Membro; everyone else, only the paid date.
   const hasCancelAlternative = showDowngradeAlternative || showOneOffAlternative || showPauseAlternative
   // Inside the apps a canceled renewal leaves nothing to cancel, and the apps open no portal to resume
   // it. The website keeps its way to the Stripe portal, where a member can also resume the renewal.
@@ -589,11 +591,17 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
                     'One of these may be enough. Either way, your access runs until the date you already paid for.',
                     'Quizá alguna de estas sirva. De cualquier modo, tu acceso llega hasta la fecha ya pagada.',
                   )
-                : L(
-                    'Cancelando ou não, seu acesso vai até a data já paga.',
-                    'Whether you cancel or not, your access runs until the date you already paid for.',
-                    'Canceles o no, tu acceso llega hasta la fecha ya pagada.',
-                  )}</p>
+                : webPatronWithoutChange
+                  ? L(
+                      'Cancelando, você segue Patrono até a data já paga. Depois, pode assinar Membro.',
+                      'If you cancel, you stay Patron until the date you already paid for. After that, you can subscribe to Member.',
+                      'Si cancelas, sigues siendo Patrono hasta la fecha ya pagada. Después, puedes suscribirte a Miembro.',
+                    )
+                  : L(
+                      'Cancelando ou não, seu acesso vai até a data já paga.',
+                      'Whether you cancel or not, your access runs until the date you already paid for.',
+                      'Canceles o no, tu acceso llega hasta la fecha ya pagada.',
+                    )}</p>
               {hasCancelAlternative && (
                 <div className="subscription-cancel-alts">
                   {showDowngradeAlternative && (

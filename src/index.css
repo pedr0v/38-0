@@ -6455,6 +6455,7 @@ table.standings {
 .subscription-saved{margin:0;font-size:13px;line-height:1.5;color:var(--ink-soft)}
 .subscription-pending{margin:0;padding:10px 12px;background:color-mix(in srgb,var(--yellow) 20%,transparent);border-left:3px solid var(--yellow);font-size:13px;line-height:1.5}
 .subscription-actions{display:grid;gap:12px}
+.subscription-actions:empty{display:none}
 .subscription-note{margin:0;font-size:14px;line-height:1.6;color:var(--ink-soft)}
 .patron-offer{display:grid;gap:8px;padding:18px 20px;border:2px solid #241d10;background:#241d10;color:#f7ecd2}
 .patron-offer .plan-card-eyebrow{color:#cdbf9c}

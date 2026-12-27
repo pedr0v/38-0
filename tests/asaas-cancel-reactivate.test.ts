@@ -323,15 +323,35 @@ describe('asaas-reactivate', () => {
     expect(db.profile.asaas_canceled).toBe(true)
   })
 
-  it('is an error when the profile is not saved; trying again finishes on the same date', async () => {
+  it('is an error when the profile is not saved, and pauses again with no charge left; trying again finishes on the same date', async () => {
     const db = paused()
     const asaas = provider({}, 'INACTIVE')
+    asaas.state.answer = (_call, body) => {
+      if (body.status === 'ACTIVE') asaas.asaas.payments.set('pay_new', { id: 'pay_new', subscription: SUB, status: 'PENDING', deleted: false })
+      return undefined
+    }
     db.fail.profileWrite = true
     expect(await reactivate(db)).toEqual([503, { error: 'reactivate-not-saved' }])
+    expect(asaas.status()).toBe('INACTIVE')
+    expect(asaas.open()).toEqual([])
     expect(db.profile.asaas_canceled).toBe(true)
     db.fail.profileWrite = false
     expect(await reactivate(db)).toEqual([200, { ok: true }])
-    expect(asaas.puts).toEqual(Array(2).fill({ status: 'ACTIVE', nextDueDate: '2026-12-31' }))
+    const resume = { status: 'ACTIVE', nextDueDate: '2026-12-31' }
+    expect(asaas.puts).toEqual([resume, { status: 'INACTIVE' }, resume])
+    expect(asaas.status()).toBe('ACTIVE')
+    expect(asaas.open()).toEqual(['pay_new'])
     expect(db.profile.asaas_canceled).toBe(false)
+  })
+
+  it('logs that it could not pause again after a profile not saved, naming no account, subscription or charge', async () => {
+    const db = paused()
+    const asaas = provider({}, 'INACTIVE')
+    asaas.state.answer = (_call, body) => body.status === 'INACTIVE' ? down() : undefined
+    db.fail.profileWrite = true
+    expect(await reactivate(db)).toEqual([503, { error: 'reactivate-not-saved' }])
+    const lines = JSON.stringify(logged.mock.calls)
+    expect(lines).toContain('subscription may still charge: not paused again')
+    for (const id of [USER, SUB]) expect(lines).not.toContain(id)
   })
 })

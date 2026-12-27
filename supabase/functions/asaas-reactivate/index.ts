@@ -27,6 +27,16 @@ const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
   timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
 }).format(at)
 
+/** Undoes a resume that did not finish. Asaas can generate a charge as soon as the subscription is active, so that goes too. */
+async function pauseAgain(subscriptionId: string): Promise<void> {
+  try {
+    await updateAsaasSubscription(ASAAS_KEY, subscriptionId, { status: 'INACTIVE' })
+    await removeOpenAsaasCharges(ASAAS_KEY, subscriptionId)
+  } catch (error) {
+    console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(error))
+  }
+}
+
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })
   try {
@@ -89,19 +99,16 @@ Deno.serve(withSentry('asaas-reactivate', async (req) => {
       if (held !== nextDueDate) throw new AsaasRefusal('asaas-next-due-date-not-applied')
     } catch (error) {
       console.error('[asaas-reactivate] subscription not resumed', asaasFailure(error))
-      // It may be active on a date nobody asked for, with a charge already generated for it.
-      try {
-        await updateAsaasSubscription(ASAAS_KEY, subId, { status: 'INACTIVE' })
-        await removeOpenAsaasCharges(ASAAS_KEY, subId)
-      } catch (pauseError) {
-        console.error('[asaas-reactivate] subscription may still charge: not paused again', asaasFailure(pauseError))
-      }
+      // It may be active on a date nobody asked for.
+      await pauseAgain(subId)
       return json({ error: (error instanceof AsaasRefusal && error.description) || 'asaas-error' }, 400)
     }
     const { error: flagError } = await admin.from('profiles')
       .update({ asaas_canceled: false }).eq('id', user.id).eq('asaas_subscription_id', subId)
     if (flagError) {
       console.error('[asaas-reactivate] resume not saved', flagError.code ?? 'unknown')
+      // The app still says canceled, so the card must not be billed.
+      await pauseAgain(subId)
       return json({ error: 'reactivate-not-saved' }, 503)
     }
     // A promo subscription paused before its move to the renewal price held has that step closed.

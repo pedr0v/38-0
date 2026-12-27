@@ -538,6 +538,48 @@ describe('room seat: the name stops before the seal', () => {
   })
 })
 
+// The displayed medal of a Patrono seat (.player-frame-medal-seal) used to sit in the bottom right corner,
+// over the end of the status line: "RECONECTANDO..." lost up to 28px at 320px.
+describe('room seat: the displayed medal stays off the status line', () => {
+  const RING = 2
+  const displayedMedal = (key: string, room: Room) => {
+    const parts = roomSeat(key, MEMBER, undefined, room)
+    parts.icon!.insertAdjacentHTML('afterend', '<span class="player-frame-medal-seal is-seat" role="img">🏆</span>')
+    return { ...parts, medal: document.querySelector('.player-frame-medal-seal')! }
+  }
+
+  it('hangs under the frame icon, in the strip the name leaves free, at every width, in every room state', () => {
+    const failures: string[] = []
+    for (const room of ROOMS) for (const key of MULTIPLAYER_PATRON_FRAME_KEYS) {
+      const { icon, medal } = displayedMedal(key, room)
+      const lists = new Map([icon!, medal].map((element) => [element, new Map(['top', 'right', 'bottom', 'width', 'height']
+        .map((property) => [property, declared(element, [property])]))]))
+      const value = (element: Element, property: string, width: number) => winnerAt(lists.get(element)!.get(property)!, width)?.value ?? 'auto'
+      for (const side of seatSides(key, MEMBER, { room })) {
+        const where = `${key} ${room} @${side.width}`
+        const [top, bottom] = [value(medal, 'top', side.width), value(medal, 'bottom', side.width)]
+        if (top === 'auto' || bottom !== 'auto') { failures.push(`${where}: top ${top}, bottom ${bottom}`); continue }
+        const iconEnd = px(value(icon!, 'top', side.width)) + px(value(icon!, 'height', side.width))
+        if (px(top) < iconEnd + RING) failures.push(`${where}: starts at ${top}, over the icon that ends at ${iconEnd}px`)
+        const reach = px(value(medal, 'right', side.width)) + px(value(medal, 'width', side.width)) + RING
+        if (side.padding + side.name < reach) failures.push(`${where}: ${side.padding} + ${side.name} < ${reach}`)
+      }
+    }
+    expect(failures).toEqual([])
+  })
+
+  // The badge does not wrap, so a name column narrower than PATRONO would let it reach the medal.
+  it('gives the PATRONO badge the room it takes on a phone', () => {
+    for (const key of MULTIPLAYER_PATRON_FRAME_KEYS) {
+      const { seat } = displayedMedal(key, 'waiting')
+      const display = declared(seat, ['display'])
+      expect([320, 389, 390].map((width) => winnerAt(display, width)?.value), key).toEqual(['flex', 'flex', 'grid'])
+    }
+    const { seat } = displayedMedal('patron_aurora', 'waiting')
+    expect(winnerAt(declared(seat, ['gap', 'column-gap']), 390)).toMatchObject({ property: 'column-gap', value: '5px' })
+  })
+})
+
 // After the draft the seat list kept a box up to 700px (12px padding, 2px border), and up to 640px
 // index.css takes 24px off the right of the room's panels (.multiplayer-screen > .paper-panel), so at
 // 360px a seat was 124px wide against 150px in the waiting room. With the 13px margin before the seal

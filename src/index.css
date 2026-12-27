@@ -8004,6 +8004,14 @@ table.standings {
 .player-seat.is-patron-frame.has-equipped-frame > .seat-status { padding-top: 0; border-top: 0; }
 .player-seat.is-patron-frame > .seat-num { position: relative; z-index: 1; }
 .player-seat.is-patron-frame.has-equipped-frame:is(.is-offline, .is-idle) > .seat-num { background: var(--patron-plate); }
+/* The badges of that seat fade with it, and their own fills are too close to their letters for it. They
+   take the plate and keep the color of their border. */
+.player-seat.is-patron-frame.has-equipped-frame:is(.is-offline, .is-idle) .seat-badge-row :is(.host-badge, .admin-badge, .patron-badge) {
+  background: var(--patron-plate);
+  color: #ffffff;
+  text-shadow: none;
+}
+.player-seat.is-patron-frame.has-equipped-frame:is(.is-offline, .is-idle) .seat-badge-row .patron-badge { color: #ffc2f1; box-shadow: none; }
 /* The room lets the badges run past the name (GameEditorial.css). Here that would be past its plate. */
 .player-seat.is-patron-frame.has-equipped-frame .seat-badge-row { margin-right: 0; }
 /* The padding of the room (GameEditorial.css) does not know the cut of each frame. These keep the

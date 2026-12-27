@@ -4435,6 +4435,8 @@ describe('Multiplayer screen', () => {
         presence_idle: presence === 'idle',
         is_member: true,
         is_patron: true,
+        // Every badge a Patrono frame can carry: PATRONO, ADMIN on the third seat, HOST on the first.
+        is_admin: i === 2,
         draft_status: i % 2 ? 'confirmed' : 'drafting',
         equipped_frame_key: key,
         club_identity: i === all.length - 1 ? undefined : { ...DEFAULT_CLUB_IDENTITY, clubName: 'Vila Nova', featuredMedalKey: 'v3_champion' },
@@ -4454,6 +4456,8 @@ describe('Multiplayer screen', () => {
       await screen.findByText('Craque 7', { selector: '.player-seat .team-name-copy' })
       const seats = [...container.querySelectorAll('.player-seat.is-patron-frame')]
       expect(seats).toHaveLength(MULTIPLAYER_PATRON_FRAMES.length + 1)
+      expect([...container.querySelectorAll('.player-seat.is-patron-frame .seat-badge-row > *')].map((badge) => badge.textContent))
+        .toEqual(['PATRONO', 'HOST', 'PATRONO', 'ADMIN', 'PATRONO', 'PATRONO', 'PATRONO', 'PATRONO'])
       for (const seat of seats) {
         expect([...seat.classList].filter((name) => name === 'is-offline' || name === 'is-idle')).toEqual(presence === 'online' ? [] : [`is-${presence}`])
         const texts = [...seat.querySelectorAll('.seat-num, .seat-club-primary, .team-name-copy, .member-flourish, .club-player-title, .club-featured-medal, .seat-status')]
@@ -4465,6 +4469,12 @@ describe('Multiplayer screen', () => {
           // Its glints pass in front of anything that is not raised above them.
           expect(css.winners(plate).get('position')?.value).toBe('relative')
           expect(css.winners(plate).get('z-index')?.value).toBe('1')
+        }
+        // An online badge keeps the colors it has on every screen. A faded one has to stay readable.
+        for (const badge of presence === 'online' ? [] : seat.querySelectorAll('.seat-badge-row > *')) {
+          const plate = [...seat.children].find((child) => child.contains(badge))!
+          expect(textContrast(css, badge, { r: 255, g: 255, b: 255, a: 1 }, plate), `${seat.className} ${badge.className}`).toBeGreaterThanOrEqual(4.5)
+          if (badge.matches('.is-patron')) expect(css.winners(badge).get('text-shadow')?.value).toBe('none')
         }
         // The tight pink glow of the name is almost as light as its letters.
         expect(css.winners(seat).get('--patron-name-glow')?.value).toBe('0 0 0 transparent')

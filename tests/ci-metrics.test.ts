@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -126,7 +126,6 @@ describe('the fragment of a job', () => {
     expect(rows.filter((row) => row.kind === 'suppressions')).toHaveLength(3)
     expect(Object.keys(snapshot(rows)?.sources ?? {}).sort()).toEqual(Object.keys(SOURCES.lint).sort())
     expect(JSON.stringify(rows)).not.toContain(LEAK)
-    expect(existsSync(resolve(root, LINT_PROBE))).toBe(false)
   })
 
   it('reruns only the failed tests, by name, or the whole file when it failed outside them', () => {

@@ -820,6 +820,7 @@ body .app:has(.multiplayer-screen) {
   padding: 2px 4px;
   text-decoration: none !important;
   text-decoration-line: none !important;
+  text-shadow: none;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -8031,8 +8032,12 @@ table.standings {
 .player-seat.is-patron-frame-eclipse.is-actionable { width: calc(100% - 10px); }
 /* Two seats in a row on a small phone leave the name less width beside the crest than its tier badge
    takes. The crest goes above the name, level with the seal. MultiplayerRail.css does the same. */
-@media (max-width: 379px) {
+@media (max-width: 389px) {
   .player-seat.is-patron-frame.has-equipped-frame { display: flex; flex-direction: column; align-items: flex-start; }
+}
+/* Aurora has the narrowest seat: at 390px PATRONO would run 2px under the displayed medal. */
+@media (max-width: 400px) {
+  .player-seat.is-patron-frame-aurora.has-equipped-frame { column-gap: 5px; }
 }
 
 /* 1. Aurora Real — double ring: the frame plus an offset outer ring. */
@@ -8481,12 +8486,13 @@ table.standings {
   font: 700 12px/1 'Courier Prime', monospace;
   letter-spacing: -1px;
 }
-.player-frame-medal-seal.is-seat {
+/* Under the frame icon, in the strip the name already leaves free. In the bottom corner it covered the
+   end of a long status ("reconectando...") on a narrow seat. */
+.player-seat .player-frame-medal-seal.is-seat {
+  top: 34px;
   right: 7px;
-  bottom: 6px;
 }
-/* Maré cuts a wave into the bottom edge, so the seal climbs above the cut. */
-.player-seat.is-patron-frame-mare .player-frame-medal-seal.is-seat { bottom: 20px; }
+.player-seat.is-patron-frame-eclipse .player-frame-medal-seal.is-seat { top: 32px; right: 4px; }
 .player-frame-medal-seal.is-profile {
   top: 50%;
   right: 8px;

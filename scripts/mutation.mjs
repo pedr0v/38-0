@@ -90,7 +90,8 @@ function runStryker(text) {
       reporters: ['json'],
       jsonReporter: { fileName: report },
     }))
-    const env = { ...process.env, KNOCKOUT_SEED: String(SAMPLE.seed), KNOCKOUT_CASES: String(SAMPLE.cases) }
+    // Without CI_METRICS_DIR, vitest.config.ts does not ask for a reporter that is not in the sandbox.
+    const env = { ...process.env, CI_METRICS_DIR: '', KNOCKOUT_SEED: String(SAMPLE.seed), KNOCKOUT_CASES: String(SAMPLE.cases) }
     const { status } = spawnSync('npx', ['--no-install', 'stryker', 'run', config], { stdio: 'inherit', env })
     if (status !== 0) throw new Error(`Stryker ended with ${status}`)
     return JSON.parse(readFileSync(report, 'utf8')).files[SOURCE].mutants

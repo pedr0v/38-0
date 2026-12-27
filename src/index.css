@@ -7841,6 +7841,7 @@ table.standings {
   --medal-highlight: #ded6ff;
   --medal-soft: rgba(111, 91, 208, 0.26);
   --patron-surface: var(--paper-card);
+  --patron-plate: rgba(6, 4, 24, 0.7);
   --patron-border-gradient: conic-gradient(from 140deg, var(--medal-accent), var(--medal-mid) 22%, var(--medal-highlight) 44%, var(--medal-mid) 66%, var(--medal-accent) 88%, var(--medal-accent));
   --patron-sweep-gradient: linear-gradient(
     105deg,
@@ -7862,7 +7863,10 @@ table.standings {
   background-position: 0 0, 0 0, var(--patron-drift-x) var(--patron-drift-y);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--medal-accent) 55%, transparent), 0 0 20px var(--medal-soft);
 }
-.player-seat.is-patron-frame { --patron-surface: var(--paper); }
+/* A seat drops the tight glow of the name: it is almost as light as the letters. */
+.player-seat.is-patron-frame { --patron-surface: var(--paper); --patron-name-glow: 0 0 0 transparent; }
+/* An offline or away seat fades over the page, so its plate is darker. */
+.player-seat.is-patron-frame:is(.is-offline, .is-idle) { --patron-plate: rgba(6, 4, 24, 0.95); }
 
 /* Animated fill. Seats and name plates get a themed scene inside the ring, not paper.
    Each frame sets four fill layers: three moving layers and one base. The layers read
@@ -7959,9 +7963,9 @@ table.standings {
   color: #ffc2f1;
   -webkit-text-fill-color: #ffc2f1;
   text-decoration-color: #ff5ad7;
-  text-shadow: 0 0 4px #ff4fd1, 0 0 10px rgba(212, 47, 162, 0.7);
+  text-shadow: var(--patron-name-glow, 0 0 4px #ff4fd1), 0 0 10px rgba(212, 47, 162, 0.7);
 }
-.player-seat.is-patron-frame.has-equipped-frame .member-flourish,
+.player-seat.is-patron-frame.has-equipped-frame .member-flourish { color: #ffc2f1; }
 .player-actions-profile-frame.is-patron-frame.has-equipped-frame .member-flourish { color: #ff9be8; }
 .player-seat.is-patron-frame.has-equipped-frame .player-seat-frame-icon {
   background: rgba(6, 4, 24, 0.82);
@@ -7979,6 +7983,25 @@ table.standings {
 .player-seat.is-patron-frame-eclipse.has-equipped-frame { padding-right: 40px; }
 .player-seat-frame-change { position: relative; z-index: 1; }
 .player-seat.is-patron-frame.has-equipped-frame .player-seat-frame-change { color: #b9f5d3; }
+/* The plate under each text of a room card, in the room and in the club editor. The scene moves behind
+   the text and its glints pass in front of anything that is not raised: the plate keeps every light
+   text above 4.5:1 even over white, so no point of the animation hides it. */
+.player-seat.is-patron-frame > :is(.seat-player-name, .club-seat-name, .club-featured-medal, .seat-status, .player-seat-frame-change),
+.club-room-preview.is-patron-frame > div {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius-sm);
+  background: var(--patron-plate);
+}
+/* On the seat each plate is as wide as its text, so the scene stays in view. The spread draws it past
+   the text without taking width from the name. */
+.player-seat.is-patron-frame.has-equipped-frame > :is(.seat-player-name, .club-seat-name, .club-featured-medal, .seat-status, .player-seat-frame-change) {
+  justify-self: start;
+  box-shadow: 0 0 0 3px var(--patron-plate);
+}
+/* The plate replaces the line above the status. */
+.player-seat.is-patron-frame.has-equipped-frame > .seat-status { padding-top: 0; border-top: 0; }
+.player-seat.is-patron-frame > .seat-num { position: relative; z-index: 1; }
 
 /* 1. Aurora Real — double ring: the frame plus an offset outer ring. */
 .multiplayer-medal.is-patron-frame-aurora,

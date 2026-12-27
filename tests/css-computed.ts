@@ -607,3 +607,20 @@ export function createCssResolver(stylesheets: string[], env: CssEnvironment) {
 }
 
 export type CssResolver = ReturnType<typeof createCssResolver>
+
+/** The contrast of a text on what shows behind it, dimmed by the opacity of each ancestor. A `surface` is what shows behind `from`. */
+export function textContrast(css: CssResolver, text: Element, surface?: Rgba, from = text): number {
+  const chain: Element[] = []
+  for (let node: Element | null = text; node; node = node.parentElement) chain.unshift(node)
+  let behind: Rgba = css.discPaint(document.documentElement)
+  let dim = 1
+  for (const node of chain) {
+    dim *= Number(css.winners(node).get('opacity')?.value ?? 1)
+    if (surface && node === from) behind = surface
+    // The paper of a member frame is a gradient layer inside its border.
+    const own = node.matches('.player-actions-profile-frame:not(.is-patron-frame)') ? css.discPaint(node) : css.background(node).color
+    behind = over({ ...own, a: own.a * dim }, behind)
+  }
+  const ink = css.textColor(text)
+  return contrastRatio(over({ ...ink, a: ink.a * dim }, behind), behind)
+}

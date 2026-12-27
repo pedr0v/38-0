@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 import './dom-setup'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Profiler, useEffect } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -44,6 +46,8 @@ import { swapDraftSlots } from '../src/engine/draftSwap'
 import { offeredMoves } from './draftSwapRun'
 import { stageLabel } from '../src/engine/season'
 import { DEFAULT_CLUB_IDENTITY } from '../src/clubIdentity'
+import { MULTIPLAYER_PATRON_FRAMES } from '../src/multiplayerMedals'
+import { createCssResolver, textContrast } from './css-computed'
 import { loadCareer, loadRecords, writeTrophyRoom } from '../src/records'
 import { resetServerClock } from '../src/serverClock'
 import { AD_SLOTS } from '../src/ads'
@@ -4411,6 +4415,60 @@ describe('Multiplayer screen', () => {
     expect(labelChildren[1]).toBe(badgeRow)
     expect(within(memberSeat!).getByText('member')).toBeTruthy()
     expect(within(memberSeat!).queryByText('ADMIN')).toBeNull()
+  })
+
+  it.each(['light', 'dark'] as const)('keeps every text of a seat readable over the scene of each Patrono frame, %s theme', async (theme) => {
+    const css = createCssResolver(['../src/index.css', '../src/components/ClubIdentity.css', '../src/screens/GameEditorial.css']
+      .map((path) => readFileSync(resolve(__dirname, path), 'utf8')), { width: 390 })
+    const base = liveSnapshot()
+    const session = { roomCode: 'ABC123', playerId: 'p1', playerToken: 'token-1' }
+    const lobby: MultiplayerSnapshot = {
+      ...base,
+      room: { ...base.room, status: 'lobby', capacity: 8, current_round: 0, live_state: null, started_at: null },
+      players: MULTIPLAYER_PATRON_FRAMES.map(({ key }, i) => ({
+        ...base.players[0],
+        id: `p${i + 1}`,
+        slot_number: i + 1,
+        display_name: `Craque ${i + 1}`,
+        last_seen_at: new Date().toISOString(),
+        is_member: true,
+        is_patron: true,
+        draft_status: i % 2 ? 'confirmed' : 'drafting',
+        equipped_frame_key: key,
+        club_identity: { ...DEFAULT_CLUB_IDENTITY, clubName: 'Vila Nova', featuredMedalKey: 'v3_champion' },
+      })),
+    }
+    setLang('pt')
+    multiplayerMocks.sessions.set('ABC123', session)
+    multiplayerMocks.request.mockImplementation(async (action: string) => {
+      if (action === 'join_room') return { ok: true, snapshot: lobby, session }
+      if (action === 'list_chat') return { ok: true, messages: [] }
+      if (action === 'heartbeat') return { ok: true }
+      return { ok: true, rooms: [], activeRooms: [] }
+    })
+    document.documentElement.dataset.theme = theme
+    try {
+      const { container } = renderMultiplayer(authValue({ paid: true, displayName: 'Craque 1' }), { initialCode: 'ABC123' })
+      await screen.findByText('Craque 6', { selector: '.player-seat .team-name-copy' })
+      const seats = [...container.querySelectorAll('.player-seat.is-patron-frame')]
+      expect(seats).toHaveLength(MULTIPLAYER_PATRON_FRAMES.length)
+      for (const seat of seats) {
+        const texts = [...seat.querySelectorAll('.seat-club-primary, .team-name-copy, .member-flourish, .club-player-title, .club-featured-medal, .seat-status')]
+        expect(texts).toHaveLength(6)
+        for (const text of texts) {
+          const plate = [...seat.children].find((child) => child.contains(text))!
+          // The scene moves behind the plate: white is the brightest it can get.
+          expect(textContrast(css, text, { r: 255, g: 255, b: 255, a: 1 }, plate), `${seat.className} ${text.className}`).toBeGreaterThanOrEqual(4.5)
+          // Its glints pass in front of anything that is not raised above them.
+          expect(css.winners(plate).get('position')?.value).toBe('relative')
+          expect(css.winners(plate).get('z-index')?.value).toBe('1')
+        }
+        // The tight pink glow of the name is almost as light as its letters.
+        expect(css.winners(seat).get('--patron-name-glow')?.value).toBe('0 0 0 transparent')
+      }
+    } finally {
+      delete document.documentElement.dataset.theme
+    }
   })
 
   it('marks the seat name and the club name as Portuguese in every UI language, and not the badges', async () => {

@@ -20,8 +20,8 @@
 // on GET /v1/client-flags (every device of a shared network reads the epoch).
 //
 // triggers: every minute the cron delivers the deletion queue of the rooms (src/roomDeletions.ts,
-// migration 0255), then checks the volume mp_api_writer added (src/roomWriterVolume.ts, migration
-// 0281; its state is one key of FLAGS). Unlike the bindings, `triggers` is inherited: it is written once, at the top
+// migration 0255), then checks the volume mp_api_writer wrote (src/roomWriterVolume.ts, migrations
+// 0281 and 0282; its state is one key of FLAGS). Unlike the bindings, `triggers` is inherited: it is written once, at the top
 // level, and every environment runs it (tests/mp-workers-deploy.test.ts reads each one).
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",

@@ -1,6 +1,7 @@
 // The counts of the volume alert (migration 0281) against the db:verify database:
 // public.mp_room_writer_volume as mp_api_reader, through the check of mp-api's cron
-// (workers/mp-api/src/roomWriterVolume.ts), and as the roles that may not call it.
+// (workers/mp-api/src/roomWriterVolume.ts), and as the roles that may not call it. The counts of the
+// changed rows (0282), which the same query reads: tests/deno/mpRoomWriterChangesDb.ts.
 //
 // Run by scripts/verify-migrations.mjs with the read API suites (checkReadApi):
 //   MP_SETTLEMENT_DB_URL=postgres://postgres:***@127.0.0.1:54328/postgres \
@@ -58,7 +59,7 @@ async function added(tx: SqlTx, fixtures: () => Promise<void>, seconds?: string 
   return Object.fromEntries(Object.keys(after).filter((key) => key !== 'rooms_inserted_total').map((key) => [key, after[key] - before[key]]))
 }
 
-const NOTHING = { rooms: 0, rooms_unreported: 0, reported_seats: 0, results: 0, moderations: 0 }
+const NOTHING = { rooms: 0, rooms_unreported: 0, reported_seats: 0, results: 0, moderations: 0, changes: 0, changes_irregular: 0, name_resets: 0 }
 
 type Room = { age?: string; status?: string; seq?: number; capacity?: number | null; finished?: string | null }
 
@@ -203,6 +204,7 @@ Deno.test({
         }
         // Start from an hour without rows, whatever the other suites left.
         await tx.unsafe(`delete from public.multiplayer_room_directory`)
+        await tx.unsafe(`delete from public.mp_room_writer_change_log`)
         assertEquals(await run(), 'within')
         const id = await room(tx)
         assertEquals(await run(), 'alerted')

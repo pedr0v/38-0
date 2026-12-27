@@ -68,7 +68,9 @@ describe('scrubEvent', () => {
   it('the volume alert keeps its name and its counts, and nothing else of its context', () => {
     const counts = {
       rooms: 3, rooms_inserted: 3, rooms_unreported: 1, reported_seats: 0, results: 0, moderations: 0,
-      limit_rooms: 0, limit_unreported: 0, limit_results: 0, limit_moderations: 0, window_minutes: 60,
+      changes: 4, changes_irregular: 2, name_resets: 1,
+      limit_rooms: 0, limit_unreported: 0, limit_results: 0, limit_moderations: 0,
+      limit_changes: 6000, limit_changes_irregular: 0, limit_name_resets: 20, window_minutes: 60,
     }
     const event = scrubEvent({
       message: 'mp-room-writer-volume-exceeded',

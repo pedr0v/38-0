@@ -2413,8 +2413,12 @@ describe('Multiplayer screen', () => {
       join(legacyCode)
       await untilOnRealClock(() => expect(invoke).toHaveBeenCalledWith('multiplayer-room', {
         body: expect.objectContaining({ action: 'get_room', code: legacyCode }),
+        signal: expect.any(AbortSignal),
       }))
-      expect(invoke).toHaveBeenCalledWith('multiplayer-room', { body: expect.objectContaining({ action: 'join_room', code: legacyCode }) })
+      expect(invoke).toHaveBeenCalledWith('multiplayer-room', {
+        body: expect.objectContaining({ action: 'join_room', code: legacyCode }),
+        signal: expect.any(AbortSignal),
+      })
       expect(roomSocketMocks.request).not.toHaveBeenCalled()
       expect(roomSocketMocks.connect).not.toHaveBeenCalled()
       expect({ rival: seatStatus('Rival'), lia: seatStatus('Lia'), startDisabled: startButton().disabled }).toEqual({

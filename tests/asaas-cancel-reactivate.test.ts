@@ -35,20 +35,23 @@ function database(profile: Row, attempts: Row[] = []) {
     billing_attempts: attempts,
     membership_trials: [],
   }
-  const fail: { profileWrite?: boolean; tierRead?: boolean } = {}
+  const fail: { profileWrite?: boolean; accessRead?: boolean; tierRead?: boolean } = {}
   function from(table: string) {
     const filters: ((row: Row) => boolean)[] = []
     let patch: Row | undefined
+    let columns = ''
     const run = () => {
-      const error = (patch && table === 'profiles' && fail.profileWrite) || (!patch && table === 'billing_attempts' && fail.tierRead)
-        ? { code: '57014' } : null
+      const broken = patch
+        ? table === 'profiles' && fail.profileWrite
+        : (columns.includes('patron_until') && fail.accessRead) || (table === 'billing_attempts' && fail.tierRead)
+      const error = broken ? { code: '57014' } : null
       if (error) return { data: null, error }
       const rows = tables[table].filter((row) => filters.every((test) => test(row)))
       if (patch) for (const row of rows) Object.assign(row, patch)
       return { data: rows, error: null }
     }
     const query = {
-      select: () => query,
+      select: (list = '') => { columns = list; return query },
       eq: (column: string, value: unknown) => { filters.push((row) => row[column] === value); return query },
       is: (column: string, value: null) => { filters.push((row) => (row[column] ?? null) === value); return query },
       order: () => query,
@@ -126,6 +129,33 @@ describe('asaas-cancel', () => {
     expect(asaas.open()).toEqual([])
     expect(asaas.asaas.payments.get('pay_paid')).toMatchObject({ deleted: false })
     expect(db.profile).toMatchObject({ asaas_canceled: true, paid: true, paid_until: MEMBER_END })
+  })
+
+  it('leaves alone a charge Asaas lists as already removed', async () => {
+    const asaas = provider({ pay_gone: 'PENDING' })
+    asaas.asaas.payments.get('pay_gone')!.deleted = true
+    asaas.state.answer = (call) => call === LIST
+      ? Response.json({ data: [...asaas.asaas.payments.values()], hasMore: false }) : undefined
+    expect(await cancel(database({}))).toEqual([200, { ok: true }])
+    expect(asaas.calls).toEqual([PUT, LIST])
+  })
+
+  it('does not mark as canceled a subscription that took its place meanwhile', async () => {
+    const db = database({})
+    const asaas = provider({})
+    asaas.state.answer = (call) => { if (call === LIST) db.profile.asaas_subscription_id = 'sub_new'; return undefined }
+    expect(await cancel(db)).toEqual([200, { ok: true }])
+    expect(db.profile.asaas_canceled).toBeUndefined()
+  })
+
+  it('logs only the name of a network error, whose message can carry the address called', async () => {
+    const asaas = provider({})
+    asaas.state.answer = (call) => {
+      if (call === PUT) throw new TypeError(`error sending request for url (https://api.example.invalid/${SUB})`)
+      return undefined
+    }
+    expect(await cancel(database({}))).toEqual([400, { error: 'asaas-error' }])
+    expect(logged.mock.calls).toEqual([['[asaas-cancel] subscription not paused', 'TypeError']])
   })
 
   it('counts a charge Asaas no longer has as removed', async () => {
@@ -233,10 +263,13 @@ describe('asaas-reactivate', () => {
     expect(db.profile.asaas_canceled).toBe(true)
   })
 
-  it('does not call Asaas when the plan of the subscription cannot be read', async () => {
+  it.each([
+    ['access', 'accessRead'],
+    ['plan of the subscription', 'tierRead'],
+  ] as const)('does not call Asaas when the %s cannot be read', async (_name, read) => {
     const db = paused()
     const asaas = provider({}, 'INACTIVE')
-    db.fail.tierRead = true
+    db.fail[read] = true
     expect(await reactivate(db)).toEqual([503, { error: 'reactivate-check-failed' }])
     expect(asaas.calls).toEqual([])
   })
@@ -280,6 +313,14 @@ describe('asaas-reactivate', () => {
     const lines = JSON.stringify(logged.mock.calls)
     expect(lines).toContain('subscription may still charge: not paused again')
     for (const id of [USER, SUB]) expect(lines).not.toContain(id)
+  })
+
+  it('does not mark as resumed a subscription that took its place meanwhile', async () => {
+    const db = paused()
+    const asaas = provider({}, 'INACTIVE')
+    asaas.state.answer = (call) => { if (call === PUT) db.profile.asaas_subscription_id = 'sub_new'; return undefined }
+    expect(await reactivate(db)).toEqual([200, { ok: true }])
+    expect(db.profile.asaas_canceled).toBe(true)
   })
 
   it('is an error when the profile is not saved; trying again finishes on the same date', async () => {

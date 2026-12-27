@@ -20,6 +20,9 @@ export const draftSectors = (): { name: string; pos: Pos[] }[] => [
 
 /** The label of a formation slot in the language on view, keeping a "1/2" suffix. */
 export function draftSlotLabel(slot: { pos: string; label: string }): string {
+  // The wing-backs are the only slots whose label does not hold their position code.
+  if (slot.label === 'ALA D') return L('ALA D', 'RWB', 'CAD')
+  if (slot.label === 'ALA E') return L('ALA E', 'LWB', 'CAI')
   return slot.label.replace(slot.pos, posLabel(slot.pos))
 }
 

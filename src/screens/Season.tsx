@@ -94,6 +94,7 @@ import {
   noteDailyChallengeFinished,
 } from '../memberOffer'
 import type { StorageScope } from '../storageScope'
+import { draftSlotLabel } from '../draftUi'
 import { L, posLabel, posList, teamLabel, getLang, tr, type Lang } from '../i18n'
 import { isNativeApp } from '../native'
 import { nativeBillingUnavailable } from '../nativeBillingUnavailable'
@@ -161,9 +162,6 @@ const commitRound = (
     : groupMode(s)
     ? commitUserGroupMatch(s, pending, events, rng, incidents)
     : commitUserLeagueMatch(s, pending, events, incidents)
-
-// Localized lineup-slot label: swaps the position code (ZAG 1 → CB 1) but keeps the number.
-const slotLabel = (slot: { pos: string; label: string }) => slot.label.replace(slot.pos, posLabel(slot.pos))
 
 const draftSectors = (): { name: string; pos: Pos[] }[] => [
   { name: L('Gol', 'Goal', 'Portería'), pos: ['GOL'] },
@@ -2887,7 +2885,7 @@ export function Season({
           formation={xiFormation}
           ariaLabel={L('Escalação', 'Line-up', 'Alineación')}
           slots={xi.map((entry, index): PitchMapSlot => ({
-            label: slotLabel(xiFormation.slots[index]),
+            label: draftSlotLabel(xiFormation.slots[index]),
             name: entry.name,
             mark: encyclopedia ? posLabel(entry.pos) : entry.overall,
             note: streak(entry.name),
@@ -3014,7 +3012,7 @@ export function Season({
         const { slot, p, isMustSub, fat, arrested, streak, tired, rating } = liveSlot(match, roster, si, clock)
         const body = (
           <>
-            <span className="slot-pos">{slotLabel(slot)}</span>
+            <span className="slot-pos">{draftSlotLabel(slot)}</span>
             {p ? (
               <>
                 <span className="slot-name">
@@ -3057,9 +3055,9 @@ export function Season({
   const livePitchSlots = (match: LiveMatchState, roster: RosterPlayer[], clock: number): PitchMapSlot[] =>
     formation.slots.map((_, si) => {
       const { slot, p, isMustSub, arrested, streak, tired, rating } = liveSlot(match, roster, si, clock)
-      if (!p) return { label: slotLabel(slot) }
+      if (!p) return { label: draftSlotLabel(slot) }
       return {
-        label: slotLabel(slot),
+        label: draftSlotLabel(slot),
         name: p.name,
         mark: encyclopedia ? posLabel(slot.pos) : rating,
         note: `${isMustSub ? (arrested ? ' 🚔' : ' 🚑') : ''}${streak}${tired}`,
@@ -3175,7 +3173,7 @@ export function Season({
             ariaLabel={L('Escolher substituto', 'Choose substitute', 'Elegir suplente')}
             onClose={() => setSubSlotOpen(null)}
           >
-            <h4 id={shell ? 'season-sub-title' : undefined}>{L(`Quem joga de ${slotLabel(formation.slots[subSlotOpen])}?`, `Who plays at ${slotLabel(formation.slots[subSlotOpen])}?`, `¿Quién juega de ${slotLabel(formation.slots[subSlotOpen])}?`)}</h4>
+            <h4 id={shell ? 'season-sub-title' : undefined}>{L(`Quem joga de ${draftSlotLabel(formation.slots[subSlotOpen])}?`, `Who plays at ${draftSlotLabel(formation.slots[subSlotOpen])}?`, `¿Quién juega de ${draftSlotLabel(formation.slots[subSlotOpen])}?`)}</h4>
             <div className="choice-list">
               {/* On the pitch: rearrange for free. The player who must leave is in no swap: his
                   slot offers only the bench (or a man down), and no other slot offers him. */}

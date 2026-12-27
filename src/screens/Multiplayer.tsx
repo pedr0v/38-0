@@ -89,7 +89,7 @@ import {
   type ChatNoticeEvent,
   type ChatTimelineMessage,
 } from '../multiplayerChatEvents'
-import { fmtNum, getLang, L, teamLabel } from '../i18n'
+import { fmtNum, getLang, L, posLabel, teamLabel } from '../i18n'
 import { listText } from '../listText'
 import type { Player, Squad } from '../data/types'
 import {
@@ -1382,7 +1382,7 @@ function renderRosterPanel(
       <ol className="multiplayer-roster-list">
         {activePlayer.xi.slice(0, 11).map((entry, index) => (
           <li key={`${entry.name}-${index}`}>
-            <span className="roster-pos">{entry.pos}</span>
+            <span className="roster-pos">{posLabel(entry.pos)}</span>
             <strong>{entry.name}</strong>
             {!encyclopedia && <span className="roster-overall">{entry.overall}</span>}
           </li>
@@ -2314,7 +2314,7 @@ function multiplayerHeadlineOutcome(
     // gets the trophy before the champion's name, like the champion's own card.
     noteIcon: place ? '🏆' : undefined,
     highlight: scorer ? { name: scorer.scorer, detail: L(`${scorer.goals} gols`, `${scorer.goals} goals`, `${scorer.goals} goles`) } : undefined,
-    xi: me.xi.slice(0, 11).map((player) => ({ name: player.name, meta: player.pos, ovr: player.overall })),
+    xi: me.xi.slice(0, 11).map((player) => ({ name: player.name, meta: posLabel(player.pos), ovr: player.overall })),
   }
   return {
     key: `${liveState.roundNumber}:${liveState.label}:${meId}:${championName ?? 'open'}:${headline}`,

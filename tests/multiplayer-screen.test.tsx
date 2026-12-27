@@ -5656,6 +5656,41 @@ describe('Multiplayer screen', () => {
     }
   })
 
+  // The room stores the Brazilian position codes, and the player reads the ones of the game's language.
+  it('shows the positions of the squad in the language of the game, on the final screen and on the saved image', async () => {
+    const labels = {
+      pt: ['GOL', 'LD', 'ZAG', 'ZAG', 'LE', 'VOL', 'MEI', 'MEI', 'PD', 'CA', 'PE'],
+      en: ['GK', 'RB', 'CB', 'CB', 'LB', 'DM', 'CM', 'CM', 'RW', 'ST', 'LW'],
+      es: ['POR', 'LD', 'DFC', 'DFC', 'LI', 'MCD', 'MC', 'MC', 'ED', 'DC', 'EI'],
+    }
+    const names = xi().map((entry) => entry.name)
+    const canvas = recordHeadlineCardCanvas({ exportAfterMs: 0 })
+    const images = recordSavedImages()
+    try {
+      const { view, headline } = renderLeague16FinalAsHost()
+      await waitFor(() => expect(headline()).toBe('You finished 2nd'))
+      const paper = await openHeadlinePaper(view.container, 'Open headline')
+      const texts = (selector: string) => Array.from(view.container.querySelectorAll(selector), (node) => node.textContent)
+
+      for (const [lang, save] of [['en', 'Save image'], ['es', 'Guardar imagen'], ['pt', 'Salvar imagem']] as const) {
+        setLang(lang)
+        view.renderAgain()
+        expect(texts('.roster-pos')).toEqual(labels[lang])
+        expect(texts('.campaign-squad .from')).toEqual(labels[lang])
+
+        const saved = images.saved.length
+        await waitFor(() => expect(canvas.blobs).toHaveLength(saved + 1))
+        fireEvent.click(within(paper).getByRole('button', { name: save }))
+        await waitFor(() => expect(images.saved).toHaveLength(saved + 1))
+        const drawn = canvas.cards[canvas.blobs.indexOf(images.saved[saved]!)]!
+        expect(names.map((name) => drawn[drawn.indexOf(name) + 1])).toEqual(labels[lang])
+      }
+    } finally {
+      images.restore()
+      canvas.restore()
+    }
+  })
+
   // A PNG still being drawn when the headline changes is dropped, and going back to a headline whose
   // PNG is stored does not draw it again.
   it('keeps each headline image with its own headline when the headline changes mid-draw', async () => {

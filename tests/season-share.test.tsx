@@ -33,7 +33,7 @@ vi.mock('../src/patronOffer', async (importOriginal) => ({
 import { Season } from '../src/screens/Season'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { splitPots, type PickedPlayer } from '../src/engine/draft'
-import { createSeason, userRecord, type SeasonState, type UserMatch } from '../src/engine/season'
+import { createSeason, seasonTrophyCount, userRecord, type SeasonState, type UserMatch } from '../src/engine/season'
 import { squadToTeam, xiEntries } from '../src/engine/team'
 import { mulberry32, shuffle, type Rng } from '../src/engine/rng'
 import { MODE_CONFIG, sortTable, type League, type Mode } from '../src/engine/sim'
@@ -1109,8 +1109,8 @@ describe('headline image after a language change', () => {
   }
 
   // What the menu does (pickLang in src/App.tsx): the module language, then a render of the tree.
-  function shown(account?: AuthValue) {
-    const { view, button, signIn } = renderSeason('title', {}, { auth: account })
+  function shown(account?: AuthValue, season = finishedSeason('title').season) {
+    const { view, button, signIn } = renderFinished(season, mulberry32(SEED), {}, { auth: account })
     const pick = (lang: Lang, auth = account) => act(() => {
       setLang(lang)
       signIn(auth as AuthValue)
@@ -1146,6 +1146,48 @@ describe('headline image after a language change', () => {
       // The image was ready for the tap, and the link is the one of before.
       expect(canvas.cards).toHaveLength(drawn)
       expect(shareHarness.createShortLink).toHaveBeenCalledTimes(1)
+    } finally {
+      canvas.restore()
+    }
+  })
+
+  // Season mode prints the name and the result of each competition, on the paper and on the image.
+  it.each([['pt', 'en'], ['en', 'es'], ['es', 'pt']] as const)('has the whole season retrospective in the new language, like the paper (%s to %s)', async (from, to) => {
+    const TITLE = { pt: 'Campeão', en: 'Champion', es: 'Campeón' } as const
+    const KNOCKOUT = { pt: 'Eliminado · ', en: 'Eliminated · ', es: 'Eliminado · ' } as const
+    const WORLD_CUP = { pt: 'Copa do Mundo', en: 'World Cup', es: 'Copa del Mundo' } as const
+    const canvas = recordHeadlineCardCanvas({ exportAfterMs: 0 })
+    shareHarness.buildHeadlineCard.mockImplementation(await realCard())
+    const saved = watchSaved()
+    const texts = async (container: HTMLElement) => {
+      await act(async () => { fireEvent.click(saveButton(container)) })
+      return {
+        paper: [...container.querySelectorAll('.season-retro-card')].map((card) => [...card.children].map((line) => line.textContent)),
+        image: canvas.cards[canvas.blobs.indexOf(saved.at(-1)!)],
+      }
+    }
+    // A title and a knockout in the same season: both results are translated.
+    const season = playedRun('season', 'brasileirao', POOLS.brasileirao(), (run) =>
+      seasonTrophyCount(run) > 0 && Object.values(run.seasonEliminated ?? {}).some(Boolean), { cupEdge: 6 })
+    try {
+      setLang(to)
+      const played = shown(undefined, season)
+      await settle()
+      const expected = await texts(played.view.container)
+      const paperTexts = expected.paper.flat()
+      expect(paperTexts).toContain(TITLE[to])
+      expect(paperTexts).toContain(WORLD_CUP[to])
+      expect(paperTexts).toContainEqual(expect.stringContaining(KNOCKOUT[to]))
+      expect(expected.image).toContain(TITLE[to])
+      played.view.unmount()
+
+      setLang(from)
+      const switched = shown(undefined, season)
+      await settle()
+      expect((await texts(switched.view.container)).paper).not.toEqual(expected.paper)
+      switched.pick(to)
+      await settle()
+      expect(await texts(switched.view.container)).toEqual(expected)
     } finally {
       canvas.restore()
     }

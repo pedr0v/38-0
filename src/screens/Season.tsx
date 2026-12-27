@@ -1397,10 +1397,7 @@ export function Season({
     .map(([k, v]) => ({ name: k.slice(k.indexOf('|') + 1), goals: v }))
     .sort((a, b) => b.goals - a.goals)[0]
   const summaryMode = season.mode === 'season'
-  const seasonSummaries = useMemo(
-    () => summaryMode ? seasonCompetitionSummaries(season) : [],
-    [season, summaryMode],
-  )
+  const seasonSummaries = summaryMode ? seasonCompetitionSummaries(season) : []
   const seasonTrophies = summaryMode ? seasonTrophyCount(season) : 0
   const seasonTrophyTarget = summaryMode ? requiredSeasonTrophies(season) : 0
 

@@ -1147,9 +1147,6 @@
       }
     },
     "supabase/functions/_shared/mpSettlement/writer.ts": {
-      "exports": {
-        "applyStandings": {}
-      },
       "types": {
         "ResultsWriteStatus": {},
         "SettlementDbAccess": {}

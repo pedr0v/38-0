@@ -434,17 +434,14 @@ Deno.test({
         for (const [seconds, expected] of [['300', 2], ['0', 1], ['-5', 1], ['999999', 3], [null, 3]] as const) {
           assertEquals((await added(tx, rows, seconds)).changes, expected, String(seconds))
         }
-        const [cron] = await tx.unsafe(`select exists (select 1 from pg_extension where extname = 'pg_cron') as installed`)
-        if (cron.installed) {
-          const [job] = await tx.unsafe(`select command, schedule from cron.job where jobname = 'prune-mp-room-writer-change-log'`)
-          assertEquals(job.schedule, '40 * * * *')
-          await tx.unsafe(String(job.command))
-          const [left] = await tx.unsafe(`
-            select count(*) filter (where recorded_at < now() - interval '2 days')::int as old, count(*) filter (where recorded_at < now() - interval '1 hour')::int as kept
-            from public.mp_room_writer_change_log`)
-          assertEquals(left.old, 0)
-          assert(Number(left.kept) >= 5)
-        }
+        const [job] = await tx.unsafe(`select command, schedule from cron.job where jobname = 'prune-mp-room-writer-change-log'`)
+        assertEquals(job.schedule, '40 * * * *')
+        await tx.unsafe(String(job.command))
+        const [left] = await tx.unsafe(`
+          select count(*) filter (where recorded_at < now() - interval '2 days')::int as old, count(*) filter (where recorded_at < now() - interval '1 hour')::int as kept
+          from public.mp_room_writer_change_log`)
+        assertEquals(left.old, 0)
+        assert(Number(left.kept) >= 5)
       }))
 
       await t.step('the role of the trigger is in its condition, on the five tables, and the two mp-api roles reach nothing new', () => inRollback(sql, async (tx) => {
@@ -520,8 +517,7 @@ Deno.test({
         // The rest of the rollback, for when no deployed mp-api calls the function.
         const rest = [...text.matchAll(/^-- {3}((?:select cron|drop ).*;)$/gm)].map((match) => match[1])
         assertEquals(rest.length, 3)
-        const [cron] = await tx.unsafe(`select exists (select 1 from pg_extension where extname = 'pg_cron') as installed`)
-        for (const statement of rest) if (cron.installed || !statement.includes('cron.')) await tx.unsafe(statement)
+        for (const statement of rest) await tx.unsafe(statement)
         const [left] = await tx.unsafe(`select to_regclass('public.mp_room_writer_change_log') is null and to_regprocedure('public.mp_room_writer_changes(integer)') is null as gone`)
         assertEquals(left.gone, true)
       }))

@@ -317,8 +317,8 @@ export async function processWooviPayment(
   const replacedMandate = switched.woovi && plan.tier === 'patron' ? switched.woovi : undefined
   // The card subscription this first installment ends below (`replaceCardSubscription`): the grant
   // then adds its month after the days already paid on the card (0278).
-  const endedCard = !renewal && switched.asaas
-    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas }, options.railDeps ?? railDepsFromEnv())
+  const endedCard = !renewal && switched.asaas && proof.subscriptionId
+    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas, current: proof.subscriptionId }, options.railDeps ?? railDepsFromEnv())
     ? switched.asaas : undefined
 
   // A gift never touches the payer's own clocks or provider identifiers.

@@ -359,17 +359,22 @@ export function loadMultiplayerSession(code: string, scope?: StorageScope): Mult
   }
 }
 
-export async function multiplayerRequest(action: MultiplayerAction, payload: RequestPayload = {}): Promise<MultiplayerResponse> {
+// timeoutMs applies to each attempt on the legacy function, not to a Durable Object room.
+export async function multiplayerRequest(
+  action: MultiplayerAction,
+  payload: RequestPayload = {},
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
+): Promise<MultiplayerResponse> {
   // A Durable Object room (a 7-character code, with `mp_room_do` on) answers on its socket; the
   // module is loaded only then (src/mpRoomRoute.ts).
   if (mpRoomRoutesRequest(action, payload.code)) return (await import('./mpRoomTransport')).mpRoomRequest(action, payload)
   // The lobby lists also hold the rooms of mp-api with the switch on (src/mpRoomLists.ts).
-  if (mpRoomListsRequest(action)) return (await import('./mpRoomLists')).mpRoomListRequest(action, () => functionRequest(action, payload))
-  return functionRequest(action, payload)
+  if (mpRoomListsRequest(action)) return (await import('./mpRoomLists')).mpRoomListRequest(action, () => functionRequest(action, payload, timeoutMs))
+  return functionRequest(action, payload, timeoutMs)
 }
 
 // A request to the legacy function (multiplayer-room), with its retries.
-async function functionRequest(action: MultiplayerAction, payload: RequestPayload): Promise<MultiplayerResponse> {
+async function functionRequest(action: MultiplayerAction, payload: RequestPayload, timeoutMs: number): Promise<MultiplayerResponse> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const shouldRetry = canRetryAction(action, payload)
@@ -400,7 +405,7 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
         },
       }),
       new Promise<{ data: null; error: Error }>((resolve) => {
-        timeout = setTimeout(() => resolve({ data: null, error: new Error('request-timeout') }), REQUEST_TIMEOUT_MS)
+        timeout = setTimeout(() => resolve({ data: null, error: new Error('request-timeout') }), timeoutMs)
       }),
     ]).finally(() => {
       if (timeout) clearTimeout(timeout)

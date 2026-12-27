@@ -20,6 +20,7 @@ export const flagRegistry = {
   career_mode: { defaultOn: false, surface: 'any', release: 'boot' },
   admin_checkout_health: { defaultOn: false, surface: 'web', release: 'navigation' },
   match_3d: { defaultOn: false, surface: 'web', release: 'navigation' },
+  functions_near_database: { defaultOn: false, surface: 'any', release: 'navigation' },
 } as const satisfies Record<string, FlagDefinition>
 
 export type RemoteFlagKey = keyof typeof flagRegistry

@@ -44,7 +44,11 @@ const ETAG = 'a'.repeat(64)
 const OTHER_ETAG = 'b'.repeat(64)
 const DAILY_NUMBER = 16
 
-const offline = async (): Promise<Answer> => ({ data: null, error: new Error('Failed to send a request to the Edge Function') })
+const unreachable = (message: string) => async (): Promise<Answer> => ({ data: null, error: new Error(message) })
+const offline = unreachable('Failed to send a request to the Edge Function')
+const slowlyAccepted = () => new Promise<Answer>((resolve) => {
+  setTimeout(() => resolve({ data: { ok: true, row: null }, error: null }), SECOND)
+})
 const refusal = (error: string) => async (): Promise<Answer> => ({ data: { ok: false, error }, error: null })
 
 /** The sends that got to `daily-challenge-submit`, in order. */
@@ -257,6 +261,74 @@ describe('the resend of the outbox', () => {
     expect(sent).toHaveLength(5)
   })
 
+  it('sends at most three results in 30 s when the connection comes back during a batch', async () => {
+    for (let n = 0; n < 5; n++) await queue(result(n))
+    await start()
+    failures = [slowlyAccepted, slowlyAccepted, slowlyAccepted]
+    await wait(750 + 2.5 * SECOND)
+    expect(sent).toHaveLength(3)
+    connectionIsBack()
+    await wait(10 * SECOND)
+    expect(sent).toHaveLength(3)
+  })
+
+  it('keeps one timer however many times the connection comes back', async () => {
+    await start()
+    failures = [offline]
+    await finish(result(), [])
+    for (let event = 0; event < 3; event++) connectionIsBack()
+    expect(vi.getTimerCount()).toBe(1)
+  })
+
+  it.each([
+    'Failed to fetch dynamically imported module: https://example.test/a.js',
+    'Load failed',
+    'NetworkError when attempting to fetch resource.',
+  ])('sends a result that failed with "%s" as soon as the connection is back', async (message) => {
+    await start()
+    failures = [unreachable(message)]
+    await finish(result(), [])
+    await wait(MINUTE)
+    expect(sent).toHaveLength(1)
+    connectionIsBack()
+    await wait(SECOND)
+    expect(sent).toHaveLength(2)
+  })
+
+  it('leaves the result waiting when the connection event finds the device offline', async () => {
+    await start()
+    failures = [offline]
+    await finish(result(), [])
+    await wait(MINUTE)
+    vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+    window.dispatchEvent(new Event('offline'))
+    await wait(31 * SECOND)
+    expect(sent).toHaveLength(1)
+  })
+
+  it('does not hold the outbox when the device clock is set back a day after a batch', async () => {
+    await start()
+    failures = [offline, offline]
+    await finish(result(), [])
+    await wait(5 * MINUTE)
+    expect(sent).toHaveLength(2)
+    vi.setSystemTime(Date.now() - 24 * HOUR)
+    connectionIsBack()
+    await wait(31 * SECOND)
+    expect(sent).toHaveLength(3)
+  })
+
+  it('does not arm its timer without end when the device clock is set back a month', async () => {
+    failures = [offline]
+    await finish(result(), [])
+    vi.setSystemTime(Date.now() - 30 * 24 * HOUR)
+    await start()
+    const armed = vi.spyOn(globalThis, 'setTimeout')
+    await vi.advanceTimersByTimeAsync(SECOND)
+    expect(armed).not.toHaveBeenCalled()
+    expect(vi.getTimerCount()).toBe(1)
+  })
+
   it('stops with a send under way', async () => {
     await start()
     let answer: (value: Answer) => void = () => {}
@@ -299,15 +371,18 @@ describe('the agenda each send of a result carries', () => {
     expect(await waiting()).toEqual([])
   })
 
-  it('is the one of the first send when the device cannot store the result', async () => {
-    await publish([agendaRow(ETAG)])
+  it.each([
+    { had: 'one', first: [agendaRow(ETAG)], then: [agendaRow(OTHER_ETAG)], etag: ETAG },
+    { had: 'none', first: [], then: [agendaRow(ETAG)], etag: undefined },
+  ])('is the one of the first send, which had $had, when the device cannot store the result', async ({ first, then, etag }) => {
+    await publish(first)
     vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw new Error('quota') })
     failures = [offline]
     expect((await finish(result(), [])).ok).toBe(false)
     expect(await waiting()).toEqual([])
-    await publish([agendaRow(OTHER_ETAG)])
+    await publish(then)
     expect((await finish(result(), [])).ok).toBe(true)
-    expect(etags()).toEqual([ETAG, ETAG])
+    expect(etags()).toEqual([etag, etag])
   })
 
   it.each([

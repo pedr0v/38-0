@@ -1,4 +1,4 @@
-import { asaasText, listAsaasPayments } from './asaasPayments.ts'
+import { asaasText, listAsaasPayments, type AsaasPayment } from './asaasPayments.ts'
 import { errorMessage, errorName } from './errorLabel.ts'
 import { asaasErrorDetail } from './membershipRails.ts'
 
@@ -40,16 +40,23 @@ export async function updateAsaasSubscription(
   return asaasText(body?.nextDueDate)
 }
 
+/** A charge nobody paid yet that can still bill the card. */
+export function isOpenAsaasCharge(charge: AsaasPayment): boolean {
+  return charge.deleted !== true && OPEN_STATUSES.has(String(charge.status))
+}
+
 /**
  * Removes every charge of a subscription that nobody paid yet. Asaas generates a charge up to 40
  * days before it is due, and pausing the subscription does not stop it: the card is still billed on
  * the due date. A paid charge is never touched, and one that is already gone (404) counts as
  * removed. Throws when the list or a removal fails; running it again finishes what is left.
+ * `listed`: the charges a caller already read, to remove none that appeared since.
  */
-export async function removeOpenAsaasCharges(apiKey: string, subscriptionId: string): Promise<void> {
-  const charges = await listAsaasPayments(apiKey, { subscription: subscriptionId })
-  for (const charge of charges) {
-    if (charge.deleted === true || !OPEN_STATUSES.has(String(charge.status))) continue
+export async function removeOpenAsaasCharges(
+  apiKey: string, subscriptionId: string, listed?: readonly AsaasPayment[],
+): Promise<void> {
+  const charges = listed ?? await listAsaasPayments(apiKey, { subscription: subscriptionId })
+  for (const charge of charges.filter(isOpenAsaasCharge)) {
     const response = await fetch(`${ASAAS_API}/payments/${encodeURIComponent(String(charge.id))}`, {
       method: 'DELETE',
       headers: { access_token: apiKey },

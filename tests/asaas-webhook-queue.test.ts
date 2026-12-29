@@ -15,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 import type { AsaasWebhookQueueReport } from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
@@ -181,6 +182,8 @@ const realSupabase = { 'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseJ
 function admin(db: Db) {
   const call = loadEdgeFunction('asaas-admin-reconcile', {
     ...supabase(db),
+    '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+    '../_shared/errorLabel.ts': errorLabel,
     '../_shared/billing.ts': billing,
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/doubleCharge.ts': doubleCharge,

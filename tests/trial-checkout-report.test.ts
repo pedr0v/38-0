@@ -3,6 +3,8 @@
 // return nothing that names anyone. Asaas and the database are fakes; the function is the real one.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as doubleCharge from '../supabase/functions/_shared/doubleCharge'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
@@ -89,6 +91,8 @@ function edge(world: ReturnType<typeof database>) {
     'https://esm.sh/@supabase/supabase-js@2.108.2': {
       createClient: () => ({ from: world.from, rpc: world.rpc, auth: { admin: { listUsers: async () => ({ error: { message: 'not allowed' } }) } } }),
     },
+    '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+    '../_shared/errorLabel.ts': errorLabel,
     '../_shared/billing.ts': billing,
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/doubleCharge.ts': doubleCharge,

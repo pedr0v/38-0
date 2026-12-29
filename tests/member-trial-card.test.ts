@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPause from '../supabase/functions/_shared/asaasPause'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasPromoInvoice from '../supabase/functions/_shared/asaasPromoInvoice'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
@@ -1882,6 +1883,8 @@ describe('admin trial recovery', () => {
     const handler = loadEdgeFunction('asaas-admin-reconcile', {
       'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
       '../_shared/asaasPayments.ts': asaasPayments,
+      '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+      '../_shared/errorLabel.ts': errorLabel,
       '../_shared/billing.ts': billing,
       '../_shared/doubleCharge.ts': doubleCharge,
       '../_shared/membershipRails.ts': membershipRails,

@@ -317,6 +317,28 @@ async function firstPaymentOfTrial(
   }
 }
 
+/**
+ * The `asaas_canceled` a grant writes: false for a subscription the profile does not name yet, and
+ * nothing for the one it names. A charge generated before a cancel can still be paid after it, and
+ * the subscription stays paused, so the member's own cancel and resume are the only ones to move
+ * the mark then. `isNew` decides when the profile cannot be read. Never throws: the grant goes on.
+ */
+export async function canceledMarkOfGrant(
+  db: BillingDbClient,
+  input: { userId: string; subscriptionId: string | undefined; isNew: boolean },
+): Promise<false | undefined> {
+  if (!input.subscriptionId) return undefined
+  let isNew = input.isNew
+  try {
+    const { data, error } = await db.from('profiles').select('asaas_subscription_id').eq('id', input.userId).maybeSingle()
+    if (error) console.warn('[asaas] subscription of the profile not read', error.code ?? 'unknown')
+    else isNew = data?.asaas_subscription_id !== input.subscriptionId
+  } catch (error) {
+    console.warn('[asaas] subscription of the profile not read', errorName(error))
+  }
+  return isNew ? false : undefined
+}
+
 export async function applyAsaasPayment(
   db: BillingDbClient,
   payment: AsaasPayment,
@@ -373,6 +395,8 @@ export async function applyAsaasPayment(
   // PostHog only: who was already a member, read alongside the audit write so the grant does not
   // wait for it twice. Null (no read) when PostHog is off; never throws.
   const beforeRead = readMembershipSnapshot(db, options.userId)
+  const canceledMark = options.recovery ? undefined
+    : canceledMarkOfGrant(db, { userId: options.userId, subscriptionId, isNew: maybeInitial })
   const runStart = Date.now()
   await recordBillingAttempt(db, 'asaas', {
     attempt_key: `payment:${paymentId}`,
@@ -407,7 +431,7 @@ export async function applyAsaasPayment(
     p_profile_patch: {
       asaas_customer_id: asaasText(payment.customer),
       asaas_subscription_id: subscriptionId,
-      asaas_canceled: options.recovery ? undefined : false,
+      asaas_canceled: await canceledMark,
     },
     p_recovery: options.recovery ?? false,
     p_tier: plan.tier,

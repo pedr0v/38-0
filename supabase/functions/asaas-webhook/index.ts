@@ -13,7 +13,7 @@
 // And every delivery is answered in time: its calls to Asaas and to the database stop by a deadline,
 // and a delivery still running then is answered 500, so Asaas sends the event again. Only the
 // `answered_at` marker of a 200 is written past it, after the answer.
-import { applyAsaasPayment, asaasPaid, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
+import { applyAsaasPayment, asaasPaid, canceledMarkOfGrant, firstAsaasPayment, listAsaasPayments } from '../_shared/asaasPayments.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { asaasAttemptStatus, asaasPaymentStatus } from '../_shared/billingAudit.ts'
@@ -386,7 +386,7 @@ async function deliver(req: Request, delivery: Delivery): Promise<Response> {
       providerPatch: {
         asaas_subscription_id: subscription,
         asaas_customer_id: customer,
-        asaas_canceled: 'false',
+        asaas_canceled: await canceledMarkOfGrant(db, { userId, subscriptionId: subscription, isNew: true }),
       },
       audit,
       ga4: {

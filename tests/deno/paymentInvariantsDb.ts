@@ -130,6 +130,35 @@ Deno.test('payment prefixes through length three agree with the invoice model', 
   }
 })
 
+Deno.test('a payment of the canceled subscription gives access and only a new subscription clears the mark', async () => {
+  const sql = connect()
+  const rollback = new Error('rollback payment fixtures')
+  try {
+    await sql.begin(async tx => {
+      await claims(tx)
+      await seed(tx)
+      await tx.unsafe(`update public.profiles set asaas_subscription_id = 'sub_model', asaas_canceled = true where id = $1`, [user])
+      const state = async () => {
+        const [row] = await tx.unsafe(`select asaas_subscription_id, asaas_canceled,
+          (extract(epoch from paid_until) * 1000)::float8 as expires from public.profiles where id = $1`, [user])
+        return [row.asaas_subscription_id, row.asaas_canceled, (Number(row.expires) - Date.parse(origin)) / day]
+      }
+      assertEquals(await deliver(tx, 'renew', 0), true)
+      assertEquals(await state(), ['sub_model', true, 33])
+      assertEquals(await applyAsaasPayment(adapter(tx), {
+        id: 'pay_other', subscription: 'sub_other', billingType: 'CREDIT_CARD', value: 10, status: 'CONFIRMED',
+        confirmedDate: '2027-02-02', dueDate: '2027-02-02',
+      }, { userId: user, initialPaymentId: 'pay_other', eventType: 'PAYMENT_CONFIRMED', railDeps: {} }), true)
+      assertEquals(await state(), ['sub_other', false, 66])
+      throw rollback
+    })
+  } catch (error) {
+    if (error !== rollback) throw error
+  } finally {
+    await sql.end()
+  }
+})
+
 // Stop the second request at the real RPC. An audit upsert in the same transaction would lock it earlier.
 async function grant(tx: SqlTx, event: Event) {
   const { data, error } = await adapter(tx).rpc('grant_asaas_payment', {

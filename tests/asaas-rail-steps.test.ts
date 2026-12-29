@@ -21,6 +21,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPause from '../supabase/functions/_shared/asaasPause'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
 import * as discord from '../supabase/functions/_shared/discord'
@@ -1381,6 +1383,8 @@ describe('asaas-admin-reconcile: the maintenance view of the pending steps', () 
     }
     return loadEdgeFunction('asaas-admin-reconcile', {
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => client },
+      '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+      '../_shared/errorLabel.ts': errorLabel,
       '../_shared/billing.ts': billing,
       '../_shared/asaasPayments.ts': asaasPayments,
       '../_shared/doubleCharge.ts': doubleCharge,

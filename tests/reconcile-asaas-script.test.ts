@@ -358,6 +358,20 @@ describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
     expect(doubleCharge(['--verify-double-charge', other], [{ body: { ...read, userId: USER } }]).asked).toEqual([{ doubleCharge: { userId: USER }, apply: false }])
   })
 
+  it('takes a case that only removes a subscription: the removal passes the closed list, and no refund does', () => {
+    const only = ['--verify-double-charge', 'bc94a126']
+    for (const flags of [['--refund', '4b376c'], ['--remove-subscription', '3e6333'], ['--remove-subscription', 'fb1e47', '--refund', '4b376c']]) {
+      const { run, sent } = doubleCharge([...only, ...flags, '--apply'], [])
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain('is not in the closed list of account bc94a126: nothing was asked.')
+      expect(sent).toEqual([])
+    }
+    // Past the list, the script looks for the account among the ones that paid: none here has this digest.
+    const { run, sent, asked } = doubleCharge([...only, '--remove-subscription', 'fb1e47'], [])
+    expect(run.stderr).toContain('0 accounts with a payment match bc94a126.')
+    expect([sent.length, asked]).toEqual([1, []])
+  })
+
   it('fails the run when the function refuses, when an action is not confirmed, and when the account is not found', () => {
     const flags = ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', '--apply']
     const refused = doubleCharge(flags, [{ body: read }, { body: { ...read, apply: true, actions: [{ kind: 'refund', id: PAYMENT, result: 'refused', blockers: ['payer-not-the-same'] }] } }])

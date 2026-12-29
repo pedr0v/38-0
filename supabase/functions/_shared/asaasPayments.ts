@@ -339,6 +339,21 @@ export async function canceledMarkOfGrant(
   return isNew ? false : undefined
 }
 
+/**
+ * A recovered payment links its subscription to a profile that names none, and the grant leaves the
+ * mark as it is. A mark an earlier subscription left would then say canceled for a card that charges,
+ * and no later payment clears it. It goes before the grant, which writes no renewal date under it.
+ * Never throws: the grant goes on.
+ */
+async function clearMarkOfNoSubscription(db: BillingDbClient, userId: string): Promise<void> {
+  try {
+    const { error } = await db.from('profiles').update({ asaas_canceled: false }).eq('id', userId).is('asaas_subscription_id', null)
+    if (error) console.error('[asaas] canceled mark not cleared before the recovery', error.code ?? 'unknown')
+  } catch (error) {
+    console.error('[asaas] canceled mark not cleared before the recovery', errorName(error))
+  }
+}
+
 export async function applyAsaasPayment(
   db: BillingDbClient,
   payment: AsaasPayment,
@@ -418,6 +433,7 @@ export async function applyAsaasPayment(
     error: auditError || undefined,
   })
   const before = await beforeRead
+  if (options.recovery && subscriptionId) await clearMarkOfNoSubscription(db, options.userId)
   const { data, error } = await db.rpc('grant_asaas_payment', {
     p_user_id: options.userId,
     p_payment_id: paymentId,

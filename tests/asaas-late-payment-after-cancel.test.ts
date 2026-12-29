@@ -179,6 +179,83 @@ describe('a profile that cannot be read before the grant', () => {
   })
 })
 
+// asaas-admin-reconcile grants a payment whose event was lost with `recovery: true`.
+describe('a payment granted by the recovery', () => {
+  const recovered = (db: MemoryDb, payment: Row) => asaasPayments.applyAsaasPayment(db as never, { status: 'CONFIRMED', ...payment }, {
+    userId: MEMORY_DB_USER, initialPaymentId: String(payment.id), eventType: 'ADMIN_RECONCILE', recovery: true,
+  })
+  const bought = charge('pay_bought', { subscription: 'sub_bought' })
+
+  /** The card trial, the switch to Pix Automático during it and the cancel of the trial. */
+  async function trialSwitchedAndCanceled() {
+    const db = member({ asaas_subscription_id: 'sub_trial' })
+    provider.subscription('sub_trial', { pay_trial: 'PENDING' })
+    provider.subscription('sub_bought', { pay_bought: 'CONFIRMED' })
+    db.tables.billing_attempts.push({
+      provider: 'asaas', attempt_key: 'checkout:chk_trial', user_id: MEMORY_DB_USER, subscription_id: 'sub_trial', plan: 'card', tier: 'member',
+    })
+    db.tables.membership_trials = [{
+      id: 1, user_id: MEMORY_DB_USER, provider: 'asaas', subscription_id: 'sub_trial', canceled_at: null, converted_at: null,
+    }]
+    const rpc = db.rpc.getMockImplementation()!
+    db.rpc.mockImplementation(async (name, args) => {
+      if (name !== 'cancel_membership_trial') return rpc(name, args)
+      db.profile().asaas_subscription_id = null
+      return { data: { status: 'canceled', accessUntil: PAID_UNTIL }, error: null } as never
+    })
+    expect(await membershipRails.replaceCardSubscription(db as never, {
+      userId: MEMORY_DB_USER, plan: brPlans.BR_CHECKOUT_PLANS['pix-recurring'], previous: 'sub_trial', current: 'mandate_1',
+    }, { asaasApiKey: ENV.ASAAS_API_KEY })).toBe('done')
+    expect((await cancel(db)).status).toBe(200)
+    expect(db.profile()).toMatchObject({ asaas_subscription_id: null, asaas_canceled: true })
+    return db
+  }
+
+  it('clears the mark an earlier subscription left, and the next payment keeps it cleared', async () => {
+    const db = await trialSwitchedAndCanceled()
+    expect(await recovered(db, bought)).toBe(true)
+    expect(db.profile()).toMatchObject({ paid: true, asaas_subscription_id: 'sub_bought', asaas_canceled: false })
+    expect(db.profile().renews_at).toEqual(expect.any(String))
+
+    await paid(db, 'PAYMENT_CONFIRMED', charge('pay_next', { subscription: 'sub_bought' }))
+    expect(db.timeline).toEqual(['grant pay_bought', 'grant pay_next'])
+    expect(db.profile()).toMatchObject({ asaas_subscription_id: 'sub_bought', asaas_canceled: false })
+  })
+
+  it.each([
+    ['of the canceled subscription', 'pay_2', SUB],
+    ['of another subscription, which the recovery does not link', 'pay_bought', 'sub_bought'],
+  ])('leaves the mark on a profile that names a canceled subscription: %s', async (_name, id, subscription) => {
+    const db = member()
+    await cancel(db)
+    expect(await recovered(db, charge(id, { subscription }))).toBe(true)
+    expect(db.timeline).toEqual([`grant ${id}`])
+    expect(db.profile()).toMatchObject({ paid: true, asaas_subscription_id: SUB, asaas_canceled: true })
+  })
+
+  it('leaves the mark for a one-off payment, which links no subscription', async () => {
+    const db = member({ asaas_subscription_id: null, asaas_canceled: true })
+    expect(await recovered(db, charge('pay_once', { subscription: undefined }))).toBe(true)
+    expect(db.profile()).toMatchObject({ asaas_subscription_id: null, asaas_canceled: true })
+  })
+
+  it.each(['answers an error', 'throws'])('still gives access when the write of the mark %s', async (how) => {
+    const db = member({ asaas_subscription_id: null, asaas_canceled: true, paid: false, paid_until: null })
+    if (how === 'throws') {
+      const from = db.from
+      vi.spyOn(db, 'from').mockImplementation((table) => {
+        const query = from(table)
+        if (table === 'profiles') query.update = () => { throw new Error('connection lost') }
+        return query
+      })
+    } else Object.assign(db.failing, { table: 'profiles', op: 'update' })
+    expect(await recovered(db, bought)).toBe(true)
+    expect(db.timeline).toEqual(['grant pay_bought'])
+    expect(db.profile()).toMatchObject({ paid: true, asaas_subscription_id: 'sub_bought' })
+    expect(console.error).toHaveBeenCalledWith('[asaas] canceled mark not cleared before the recovery', how === 'throws' ? 'Error' : 'XX000')
+  })
+})
+
 // The payment list of the checkout failed, so the checkout itself is granted.
 describe('the checkout granted without its payment', () => {
   const checkoutPaid = (db: MemoryDb, subscription: string) => {

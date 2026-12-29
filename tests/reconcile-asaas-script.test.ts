@@ -358,17 +358,20 @@ describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
     expect(doubleCharge(['--verify-double-charge', other], [{ body: { ...read, userId: USER } }]).asked).toEqual([{ doubleCharge: { userId: USER }, apply: false }])
   })
 
-  it('takes a case that only removes a subscription: the removal passes the closed list, and no refund does', () => {
-    const only = ['--verify-double-charge', 'bc94a126']
-    for (const flags of [['--refund', '4b376c'], ['--remove-subscription', '3e6333'], ['--remove-subscription', 'fb1e47', '--refund', '4b376c']]) {
+  it.each([
+    ['bc94a126', 'fb1e47', '55df25'],
+    ['41f766b9', '55df25', 'fb1e47'],
+  ])('takes a case that only removes a subscription (%s): the removal passes the closed list, and no refund or other subscription does', (account, leftover, ofAnotherCase) => {
+    const only = ['--verify-double-charge', account]
+    for (const flags of [['--refund', '4b376c'], ['--remove-subscription', ofAnotherCase], ['--remove-subscription', leftover, '--refund', '4b376c']]) {
       const { run, sent } = doubleCharge([...only, ...flags, '--apply'], [])
       expect(run.status).not.toBe(0)
-      expect(run.stderr).toContain('is not in the closed list of account bc94a126: nothing was asked.')
+      expect(run.stderr).toContain(`is not in the closed list of account ${account}: nothing was asked.`)
       expect(sent).toEqual([])
     }
     // Past the list, the script looks for the account among the ones that paid: none here has this digest.
-    const { run, sent, asked } = doubleCharge([...only, '--remove-subscription', 'fb1e47'], [])
-    expect(run.stderr).toContain('0 accounts with a payment match bc94a126.')
+    const { run, sent, asked } = doubleCharge([...only, '--remove-subscription', leftover], [])
+    expect(run.stderr).toContain(`0 accounts with a payment match ${account}.`)
     expect([sent.length, asked]).toEqual([1, []])
   })
 

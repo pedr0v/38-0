@@ -72,6 +72,7 @@ const DOUBLE_CHARGE_CASES = {
   'bc7f3c37': { remove: ['fcb95b'], refund: ['631b30'] },
   '423c9c3b': { remove: ['50ce88'], refund: ['748192'] },
   '49fc8083': { remove: ['b6c142'], refund: ['c6cecb'] },
+  'bc94a126': { remove: ['fb1e47'], refund: [] },
 }
 if (process.argv.includes('--verify-double-charge')) {
   const md5 = (value, length) => value ? createHash('md5').update(String(value)).digest('hex').slice(0, length) : null

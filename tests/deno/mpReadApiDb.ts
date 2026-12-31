@@ -203,7 +203,7 @@ Deno.test({
             where n.nspname not in ('pg_catalog', 'information_schema')
               and has_function_privilege('mp_api_reader', p.oid, 'execute')
               and not has_function_privilege('mp_api_reader_probe_nobody', p.oid, 'execute')
-            order by 1`)
+            order by p.oid::regprocedure::text collate "C"`)
           // mp_room_auth_state and mp_room_ticket_claims (0245): the authorization state of accounts and
           // the canonical claims, tests/deno/mpRoomTicketClaimsDb.ts. mp_room_live_rooms (0250):
           // the limits across both runtimes, tests/deno/mpRoomLiveRoomsDb.ts.

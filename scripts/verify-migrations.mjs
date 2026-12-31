@@ -249,7 +249,7 @@ function checkSettlementWriter(dbPort) {
 // (supabase/functions/_shared/roomGift.ts and mp_room_gifts, 0254), and the deletion queue of the
 // rooms with the account check of a ticket (workers/mp-api/src/roomDeletions.ts, 0255), and the
 // counts of the volume alert as mp_api_reader (workers/mp-api/src/roomWriterVolume.ts, 0281), and the
-// rows mp_api_writer changes, recorded by the triggers of 0282.
+// rows mp_api_writer changes or adds, recorded by the triggers of 0282 and 0283.
 function checkReadApi(dbPort) {
   console.log('Checking the mp-api read API and room ticket claims as mp_api_reader, and the effect sink as mp_api_writer...')
   const test = runCommand('deno', [

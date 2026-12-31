@@ -21,7 +21,7 @@
 //
 // triggers: every minute the cron delivers the deletion queue of the rooms (src/roomDeletions.ts,
 // migration 0255), then checks the volume mp_api_writer wrote (src/roomWriterVolume.ts, migrations
-// 0281 and 0282; its state is one key of FLAGS). Unlike the bindings, `triggers` is inherited: it is written once, at the top
+// 0281 to 0283; its state is one key of FLAGS). Unlike the bindings, `triggers` is inherited: it is written once, at the top
 // level, and every environment runs it (tests/mp-workers-deploy.test.ts reads each one).
 {
   "$schema": "../../node_modules/wrangler/config-schema.json",

@@ -5,6 +5,8 @@
 -- DROP TRIGGER takes an ACCESS EXCLUSIVE lock on each table for an instant; the lock_timeout makes it
 -- fail fast instead of queueing the readers behind a long query. Run it again if it does.
 --
+-- Run mp_room_writer_additions.sql (0283) first: its triggers call the function dropped here.
+--
 -- Once no deployed mp-api calls the function (the one before 0282 is back), the rest can go too:
 --   select cron.unschedule('prune-mp-room-writer-change-log');
 --   drop function public.mp_room_writer_changes(integer);

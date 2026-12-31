@@ -1,14 +1,16 @@
 // The volume alert of the Durable Object rooms, mp-api's side (workers/mp-api/src/roomWriterVolume.ts;
-// migrations 0281 and 0282): the limits of each MP_ROOM_RUNTIME, the repetition, a change of runtime,
+// migrations 0281 to 0283): the limits of each MP_ROOM_RUNTIME, the repetition, a change of runtime,
 // a failed measurement, and the cron that runs it after the deletion queue (cron.ts). The SQL runs
 // against Postgres in tests/deno/mpRoomWriterVolumeDb.ts and tests/deno/mpRoomWriterChangesDb.ts
 // (db:verify); here the database, KV and the clock are fakes, one run per simulated minute.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { PASSPORT_FAMILIES } from '../supabase/functions/_shared/mpScoring/index'
+import { MP_SCORING_FORMULA_VERSION, PASSPORT_FAMILIES } from '../supabase/functions/_shared/mpScoring/index'
 import { DEFAULT_FLAGS, resetFlagsCacheForTests, roomRuntime, type RoomRuntime } from '../workers/mp-api/src/flags'
 import { ROOM_DELETION_CLAIM_SQL, ROOM_DELETION_DONE_SQL } from '../workers/mp-api/src/roomDeletions'
 import {
+  ADDITIONS_PER_RESULT,
   CHANGES_PER_RESULT,
+  FORMULA_VERSION,
   RESULTS_SLACK,
   ROOM_DRAIN_MS,
   VOLUME_EXCEEDED,
@@ -33,7 +35,7 @@ const SECRET = '0b6f1c8e-3f0a-4b1e-9c2d-7a5e8f9d1c2b'
 
 const pgError = (code: string) => Object.assign(new Error(`detail naming ${SECRET}`), { name: 'PostgresError', code })
 
-type Row = { rooms: number; rooms_inserted_total: number; rooms_unreported: number; reported_seats: number; results: number; moderations: number; changes: number; changes_irregular: number; name_resets: number }
+type Row = { rooms: number; rooms_inserted_total: number; rooms_unreported: number; reported_seats: number; results: number; moderations: number; changes: number; changes_irregular: number; name_resets: number; additions: number; changes_unrecorded: number }
 
 /** A database that holds dated writes, KV, one isolate and a clock. `answer` replaces the counts. */
 function world(runtime: string) {
@@ -48,6 +50,8 @@ function world(runtime: string) {
     moderations: [] as number[],
     changes: [] as number[],
     irregular: [] as number[],
+    additions: [] as number[],
+    unrecorded: [] as number[],
     nameResets: [] as number[],
     counterOffset: 1_000,
     answer: null as (() => Promise<Record<string, unknown>[]>) | null,
@@ -64,7 +68,7 @@ function world(runtime: string) {
     windows: [] as number[],
     opened: 0,
     closed: 0,
-    put(list: 'rooms' | 'results' | 'moderations' | 'changes' | 'irregular' | 'nameResets', n: number) {
+    put(list: 'rooms' | 'results' | 'moderations' | 'changes' | 'irregular' | 'additions' | 'unrecorded' | 'nameResets', n: number) {
       for (let i = 0; i < n; i += 1) w[list].push(w.now)
     },
     run() {
@@ -76,6 +80,7 @@ function world(runtime: string) {
             sql: {
               unsafe: async (text: string, params: unknown[] = []) => {
                 expect(text).toBe(VOLUME_SQL)
+                expect(params).toEqual([expect.stringMatching(/^\d+$/), String(MP_SCORING_FORMULA_VERSION)])
                 const seconds = Number(params[0])
                 w.windows.push(seconds)
                 if (w.answer) return w.answer()
@@ -90,6 +95,8 @@ function world(runtime: string) {
                   changes: recent(w.changes),
                   changes_irregular: recent(w.irregular),
                   name_resets: recent(w.nameResets),
+                  additions: recent(w.additions),
+                  changes_unrecorded: recent(w.unrecorded),
                 }
                 return [Object.fromEntries(Object.entries(row).map(([key, value]) => [key, String(value)]))]
               },
@@ -135,12 +142,16 @@ function world(runtime: string) {
 
 describe('limits', () => {
   it('are the ones the pull request explains', () => {
-    expect(roomVolumeLimits(roomRuntime('edge'))).toEqual({ rooms: 0, unreported: 0, results: 0, moderations: 0, changes: 0, irregular: 0, nameResets: 0 })
-    expect(roomVolumeLimits(roomRuntime('do-staff'))).toEqual({ rooms: 20, unreported: 10, results: 200, moderations: 20, changes: 6_000, irregular: 0, nameResets: 20 })
-    expect(roomVolumeLimits(roomRuntime('do-percent:5'))).toEqual({ rooms: 25, unreported: 12, results: 250, moderations: 20, changes: 7_500, irregular: 0, nameResets: 20 })
-    expect(roomVolumeLimits(roomRuntime('do-percent:100'))).toEqual({ rooms: 120, unreported: 60, results: 1200, moderations: 20, changes: 36_000, irregular: 0, nameResets: 20 })
-    expect(roomVolumeLimits(roomRuntime('do-all'))).toEqual({ rooms: 120, unreported: 60, results: 1200, moderations: 20, changes: 36_000, irregular: 0, nameResets: 20 })
+    expect(roomVolumeLimits(roomRuntime('edge'))).toEqual({ rooms: 0, unreported: 0, results: 0, moderations: 0, changes: 0, irregular: 0, additions: 0, nameResets: 0 })
+    expect(roomVolumeLimits(roomRuntime('do-staff'))).toEqual({ rooms: 20, unreported: 10, results: 200, moderations: 20, changes: 6_000, irregular: 0, additions: 800, nameResets: 20 })
+    expect(roomVolumeLimits(roomRuntime('do-percent:5'))).toEqual({ rooms: 25, unreported: 12, results: 250, moderations: 20, changes: 7_500, irregular: 0, additions: 1_000, nameResets: 20 })
+    expect(roomVolumeLimits(roomRuntime('do-percent:100'))).toEqual({ rooms: 120, unreported: 60, results: 1200, moderations: 20, changes: 36_000, irregular: 0, additions: 4_800, nameResets: 20 })
+    expect(roomVolumeLimits(roomRuntime('do-all'))).toEqual({ rooms: 120, unreported: 60, results: 1200, moderations: 20, changes: 36_000, irregular: 0, additions: 4_800, nameResets: 20 })
   })
+})
+
+it('the highest version a row may have is the one the settlement writes', () => {
+  expect(FORMULA_VERSION).toBe(MP_SCORING_FORMULA_VERSION)
 })
 
 describe('with the rooms off (edge)', () => {
@@ -159,6 +170,7 @@ describe('with the rooms off (edge)', () => {
     ['moderations', 'moderations'],
     ['changes', 'changes'],
     ['irregular', 'changes_irregular'],
+    ['additions', 'additions'],
     ['nameResets', 'name_resets'],
   ] as const)('one row in %s is one event, and only one', async (list, key) => {
     const w = world('edge')
@@ -168,7 +180,7 @@ describe('with the rooms off (edge)', () => {
     expect(w.names()).toEqual([VOLUME_EXCEEDED])
     expect(w.events[0].at).toBe(START + 6 * MINUTE)
     expect(w.events[0].counts).toMatchObject({
-      [key]: 1, limit_rooms: 0, limit_results: 0, limit_moderations: 0, limit_changes: 0, limit_changes_irregular: 0, limit_name_resets: 0, window_minutes: 60,
+      [key]: 1, limit_rooms: 0, limit_results: 0, limit_moderations: 0, limit_changes: 0, limit_changes_irregular: 0, limit_additions: 0, limit_name_resets: 0, window_minutes: 60,
     })
   })
 
@@ -293,6 +305,29 @@ describe('with rooms live', () => {
     // The result, the season, the day, the 7 days of its competition's week, and each family.
     expect(CHANGES_PER_RESULT).toBe(10 + PASSPORT_FAMILIES.length)
     expect(64 * CHANGES_PER_RESULT).toBeLessThanOrEqual(roomVolumeLimits(roomRuntime('do-staff')).changes)
+  })
+
+  it.each(['do-staff', 'do-percent:30', 'do-all'])('%s: the standings added late, with no room finished in the hour, fit up to the ceiling', async (runtime) => {
+    const w = world(runtime)
+    const limit = roomVolumeLimits(roomRuntime(runtime)).additions
+    expect(limit).toBeGreaterThan(RESULTS_SLACK * ADDITIONS_PER_RESULT)
+    w.put('additions', limit)
+    await w.minutes(1)
+    expect(w.events).toEqual([])
+    w.put('additions', 1)
+    await w.minutes(1)
+    expect(w.events[0].counts).toMatchObject({ additions: limit + 1, limit_additions: limit, results: 0, reported_seats: 0 })
+  })
+
+  it.each(['do-staff', 'do-percent:30', 'do-all'])('%s: a full room of new accounts fits before it is reported finished', async (runtime) => {
+    const w = world(runtime)
+    w.put('rooms', 1)
+    w.put('results', 64)
+    w.put('changes', 64)
+    w.put('additions', 64 * ADDITIONS_PER_RESULT)
+    await w.minutes(120)
+    expect(w.events).toEqual([])
+    expect(w.lines).toEqual([])
   })
 
   it.each(['do-staff', 'do-percent:30', 'do-all'])('%s: one irregular change is an event', async (runtime) => {
@@ -457,6 +492,22 @@ describe('a change of MP_ROOM_RUNTIME', () => {
     expect(w.events[0].counts).toMatchObject({ changes: 6_001, limit_changes: 6_000 })
   })
 
+  it('do-all to do-staff: the standings the open rooms add still fit', async () => {
+    const w = world('do-all')
+    w.seats = 10_000
+    await w.minutes(1)
+    w.runtime = 'do-staff'
+    await w.minutes(5)
+    w.put('additions', 801)
+    await w.minutes(1)
+    expect(w.events).toEqual([])
+
+    w.now += ROOM_DRAIN_MS
+    w.put('additions', 801)
+    await w.minutes(1)
+    expect(w.events[0].counts).toMatchObject({ additions: 801, limit_additions: 800 })
+  })
+
   it('an irregular change is an event while the change settles', async () => {
     const w = world('do-all')
     await w.minutes(1)
@@ -497,7 +548,9 @@ describe('a failed measurement', () => {
     ['a missing function', () => Promise.reject(pgError('42883')), 'function-missing'],
     ['no answer in time', () => new Promise<never>(() => {}), 'db:TimeoutError'],
     ['no row', async () => [], 'bad-answer'],
-    ['a count that is not one', async () => [{ rooms: '1', rooms_inserted_total: null, rooms_unreported: '0', reported_seats: '0', results: '0', moderations: '0', changes: '0', changes_irregular: '0', name_resets: '0' }], 'bad-answer'],
+    ['a count that is not one', async () => [{ rooms: '1', rooms_inserted_total: null, rooms_unreported: '0', reported_seats: '0', results: '0', moderations: '0', changes: '0', changes_irregular: '0', name_resets: '0', additions: '0', changes_unrecorded: '0' }], 'bad-answer'],
+    ['no count of the additions', async () => [{ rooms: '0', rooms_inserted_total: '0', rooms_unreported: '0', reported_seats: '0', results: '0', moderations: '0', changes: '0', changes_irregular: '0', name_resets: '0', changes_unrecorded: '0' }], 'bad-answer'],
+    ['no count of the changes not recorded', async () => [{ rooms: '0', rooms_inserted_total: '0', rooms_unreported: '0', reported_seats: '0', results: '0', moderations: '0', changes: '0', changes_irregular: '0', name_resets: '0', additions: '0' }], 'bad-answer'],
     ['no count of the changes', async () => [{ rooms: '0', rooms_inserted_total: '0', rooms_unreported: '0', reported_seats: '0', results: '0', moderations: '0' }], 'bad-answer'],
   ])('%s: a line per run, an event per hour', async (_name, answer, reason) => {
     const w = world('edge')
@@ -521,6 +574,28 @@ describe('a failed measurement', () => {
     w.answer = null
     await w.minutes(1)
     expect(w.names()).toEqual([VOLUME_UNMEASURED, VOLUME_EXCEEDED])
+  })
+
+  it('a change the database could not record: a line per run while it is in the window, and one event', async () => {
+    const w = world('do-all')
+    await w.minutes(5)
+    w.put('unrecorded', 3)
+    w.now += MINUTE
+    expect(await w.run()).toBe('unmeasured')
+    await w.minutes(120)
+    expect(w.names()).toEqual([VOLUME_UNMEASURED])
+    expect(w.events[0].counts).toBeNull()
+    expect(w.lines[0]).toEqual({ evt: VOLUME_UNMEASURED, level: 'error', outcome: 'unmeasured', reason: 'changes-unrecorded', changes_unrecorded: 3 })
+    expect(w.lines).toHaveLength(60)
+  })
+
+  it('a change the database could not record does not hide an excess', async () => {
+    const w = world('do-all')
+    w.put('unrecorded', 1)
+    w.put('irregular', 1)
+    w.now += MINUTE
+    expect(await w.run()).toBe('alerted')
+    expect(w.names()).toEqual([VOLUME_EXCEEDED, VOLUME_UNMEASURED])
   })
 
   it('KV down: edge may be a default, so it says so and only the limits of do-all hold', async () => {
@@ -622,6 +697,7 @@ describe('the cron', () => {
   const reader = (unsafe: () => Promise<unknown>) => ({ sql: { unsafe: () => { order.push('measured'); return unsafe() } }, close: async () => {} })
   const oneRoom = {
     rooms: '1', rooms_inserted_total: '1', rooms_unreported: '0', reported_seats: '0', results: '0', moderations: '0', changes: '0', changes_irregular: '0', name_resets: '0',
+    additions: '0', changes_unrecorded: '0',
   }
 
   it('delivers the deletions first and then reports the excess', async () => {

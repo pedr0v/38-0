@@ -6,7 +6,7 @@
 //     and grants on the standings and the ranking boards only (the read API), plus EXECUTE on
 //     functions that answer for the tables it cannot read: the room tickets (0245), the room
 //     limits and lists (0250, 0251), the account check (0255) and the counts of the volume alert
-//     (0281, 0282);
+//     (0281 to 0283);
 //   - HYPERDRIVE_WRITER connects as mp_api_writer (migrations 0246 and 0247): the room directory
 //     and its members, and what settling a room writes (its settlement row, its results, the
 //     standings of its players, its head-to-head rows), plus durable ticket preparation (0255).

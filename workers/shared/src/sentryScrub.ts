@@ -102,9 +102,9 @@ function numeric(input: Loose, keys: string[]): Loose {
 // these keys. Anything else in the context is dropped.
 const VOLUME_KEYS = [
   'rooms', 'rooms_inserted', 'rooms_unreported', 'reported_seats', 'results', 'moderations',
-  'changes', 'changes_irregular', 'name_resets',
+  'changes', 'changes_irregular', 'additions', 'name_resets',
   'limit_rooms', 'limit_unreported', 'limit_results', 'limit_moderations',
-  'limit_changes', 'limit_changes_irregular', 'limit_name_resets', 'window_minutes',
+  'limit_changes', 'limit_changes_irregular', 'limit_additions', 'limit_name_resets', 'window_minutes',
 ]
 
 function scrubVolume(input: Loose): Loose {

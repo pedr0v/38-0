@@ -1,4 +1,4 @@
-// The rows mp_api_writer changes, as the volume alert counts them (migration 0282), against the
+// The rows mp_api_writer changes or adds, as the volume alert counts them (migrations 0282 and 0283), against the
 // db:verify database: the triggers with the role mp-api deploys with, behind the effect sink
 // (workers/mp-api/src/roomEffects.ts), and the counts as mp_api_reader gets them
 // (workers/mp-api/src/roomWriterVolume.ts).
@@ -12,14 +12,15 @@
 // the write, so rows another suite left behind do not matter.
 import { assert, assertEquals, assertRejects } from 'jsr:@std/assert@1'
 import { ENGINE_VERSION } from '../../src/engine/engineVersion.ts'
-import { PASSPORT_FAMILIES, isoWeekStart, saoPauloDate, seasonWindowAt } from '../../supabase/functions/_shared/mpScoring/index.ts'
+import { MP_SCORING_FORMULA_VERSION, PASSPORT_FAMILIES, isoWeekStart, saoPauloDate, seasonWindowAt } from '../../supabase/functions/_shared/mpScoring/index.ts'
 import { connectSettlementSql } from '../../supabase/functions/_shared/mpSettlement/postgres.ts'
 import { applyStandings, freezeRooms, settleRoom, type SqlClient, type SqlTx } from '../../supabase/functions/_shared/mpSettlement/writer.ts'
 import { applyRoomEffect, parseRoomEffectEnvelope, type EffectSql } from '../../workers/mp-api/src/roomEffects.ts'
 import { roomRuntime } from '../../workers/mp-api/src/roomRuntimeFlag.ts'
 import { roomResultsPayload, type ResultsEffect } from '../../workers/mp-api/src/roomSettlement.ts'
 import {
-  CHANGES_PER_RESULT, VOLUME_EXCEEDED, VOLUME_SQL, checkRoomWriterVolume, roomVolumeLimits, type VolumeCounts, type VolumeState,
+  ADDITIONS_PER_RESULT, CHANGES_PER_RESULT, RESULTS_SLACK, VOLUME_EXCEEDED, VOLUME_SQL, VOLUME_UNMEASURED, checkRoomWriterVolume, roomVolumeLimits,
+  volumeParams, type VolumeCounts, type VolumeState,
 } from '../../workers/mp-api/src/roomWriterVolume.ts'
 
 const url = Deno.env.get('MP_SETTLEMENT_DB_URL')
@@ -28,7 +29,7 @@ const STANDINGS = [
   'multiplayer_season_standings', 'multiplayer_season_family_standings', 'multiplayer_user_daily_stats', 'multiplayer_competition_daily_standings',
 ]
 const TABLES = ['multiplayer_results', ...STANDINGS]
-const NONE = { changes: 0, irregular: 0, nameResets: 0 }
+const NONE = { changes: 0, irregular: 0, nameResets: 0, additions: 0, unrecorded: 0 }
 
 class Rollback extends Error {}
 
@@ -75,17 +76,23 @@ async function as<T>(tx: SqlTx, role: 'mp_api_writer' | 'mp_api_reader', fn: () 
   return value
 }
 
-/** The counts of 0282 as the alert reads them. */
+/** The counts of 0283 as the alert reads them. */
 async function counts(tx: SqlTx, seconds: string | null = '3600'): Promise<typeof NONE> {
-  const [row] = await as(tx, 'mp_api_reader', () => tx.unsafe(VOLUME_SQL, [seconds]))
-  return { changes: Number(row.changes), irregular: Number(row.changes_irregular), nameResets: Number(row.name_resets) }
+  const [row] = await as(tx, 'mp_api_reader', () => tx.unsafe(VOLUME_SQL, volumeParams(seconds)))
+  return {
+    changes: Number(row.changes), irregular: Number(row.changes_irregular), nameResets: Number(row.name_resets),
+    additions: Number(row.additions), unrecorded: Number(row.changes_unrecorded),
+  }
 }
 
 async function added(tx: SqlTx, fn: () => Promise<void>, seconds?: string | null): Promise<typeof NONE> {
   const before = await counts(tx, seconds)
   await fn()
   const after = await counts(tx, seconds)
-  return { changes: after.changes - before.changes, irregular: after.irregular - before.irregular, nameResets: after.nameResets - before.nameResets }
+  return {
+    changes: after.changes - before.changes, irregular: after.irregular - before.irregular, nameResets: after.nameResets - before.nameResets,
+    additions: after.additions - before.additions, unrecorded: after.unrecorded - before.unrecorded,
+  }
 }
 
 /** A client over `tx` as postgres.js gives one to mp-api: each statement alone, `begin` a transaction. */
@@ -213,6 +220,15 @@ async function standingsOf(tx: SqlTx, users: string[]): Promise<Record<string, {
   return out
 }
 
+/** Removes the rows of the accounts; the answer adds them again as mp_api_writer, with `values` over their own. */
+async function takeOut(tx: SqlTx, table: string, users: string[], values: Record<string, number> = {}): Promise<() => Promise<number>> {
+  const [row] = await tx.unsafe(`
+    with gone as (delete from public.${table} where user_id = any($1::text[]::uuid[]) returning *)
+    select jsonb_agg(to_jsonb(gone) || $2::text::jsonb)::text as rows from gone`, [list(users), JSON.stringify(values)])
+  return async () => (await as(tx, 'mp_api_writer', () => tx.unsafe(`
+    insert into public.${table} select * from jsonb_populate_recordset(null::public.${table}, $1::text::jsonb) returning 1`, [row.rows]))).length
+}
+
 async function resultsOf(tx: SqlTx, room: Room): Promise<{ rows: number; frozen: number }> {
   const [row] = await tx.unsafe(`
     select count(*)::int as rows, count(formula_version)::int as frozen from public.multiplayer_results where room_id = $1::uuid`, [room.roomId])
@@ -238,10 +254,11 @@ function alertOf(tx: SqlTx, runtime: string) {
 async function quietHour(tx: SqlTx): Promise<void> {
   await tx.unsafe(`delete from public.multiplayer_room_directory`)
   await tx.unsafe(`delete from public.mp_room_writer_change_log`)
+  await tx.unsafe(`delete from public.mp_room_writer_change_failures`)
 }
 
 Deno.test({
-  name: 'mp room writer changes (0282)',
+  name: 'mp room writer changes (0282, 0283)',
   ignore: !url,
   sanitizeOps: false,
   sanitizeResources: false,
@@ -284,15 +301,73 @@ Deno.test({
         assertEquals(alert.events, [])
       }))
 
-      await t.step('new accounts: only the freeze of their results changes a row', () => inRollback(sql, async (tx) => {
-        const room = roomOf(await createUsers(tx, 4))
+      await t.step('a full room of new accounts: each standing added is counted, nothing irregular, no alert', () => inRollback(sql, async (tx) => {
+        await quietHour(tx)
+        const users = await createUsers(tx, 64)
+        const room = roomOf(users)
         await openRoom(tx, room)
+        const alert = alertOf(tx, 'do-staff')
+        // The freeze of each result is the only change of an existing row.
         assertEquals(await added(tx, async () => {
-          assertEquals((await deliver(tx, resultsEnvelope(room))).status, 'answered')
-        }), { ...NONE, changes: 4 })
+          const answer = await deliver(tx, resultsEnvelope(room))
+          assert(answer.status === 'answered' && answer.ok, JSON.stringify(answer))
+        }), { ...NONE, changes: 64, additions: 64 * ADDITIONS_PER_RESULT })
+        assert(64 <= RESULTS_SLACK)
+        assertEquals(await resultsOf(tx, room), { rows: 64, frozen: 64 })
+        assertEquals(await standingsOf(tx, users), Object.fromEntries(STANDINGS.map((table) => [table, { rows: 64, counted: 64 }])))
+        const sources = await tx.unsafe(`select source, count(*)::int as n from public.mp_room_writer_change_log where added group by 1`)
+        assertEquals(Object.fromEntries(sources.map((row) => [row.source, row.n])), Object.fromEntries(STANDINGS.map((table) => [table, 64])))
+        assertEquals(await alert.run(), 'within')
+
+        // A second delivery adds and changes nothing.
+        assertEquals(await added(tx, async () => {
+          assertEquals((await deliver(tx, resultsEnvelope(room, 2))).status, 'answered')
+        }), NONE)
+        // The function of 0282 keeps its meaning for the mp-api that calls it: rows changed.
+        const [old] = await tx.unsafe(`select changes::int, changes_irregular::int, name_resets::int from public.mp_room_writer_changes(3600)`)
+        assertEquals([old.changes, old.changes_irregular], [64, 0])
+        assertEquals(alert.events, [])
       }))
 
-      await t.step('a result: a change that does not raise its version is irregular', () => inRollback(sql, async (tx) => {
+      await t.step('a standing added: it counts once in each table, and one that counts more than the account has is irregular', () => inRollback(sql, async (tx) => {
+        const room = roomOf(await createUsers(tx, 4))
+        await openRoom(tx, room)
+        await deliver(tx, resultsEnvelope(room))
+        const version = MP_SCORING_FORMULA_VERSION
+        const cases: [Record<string, number>, number][] = [
+          [{}, 0],
+          [{ results_counted: 2 }, 4],
+          [{ formula_version: version + 1 }, 4],
+          [{ formula_version: version + 1, results_counted: 2 }, 4],
+        ]
+        for (const table of STANDINGS) {
+          for (const [values, irregular] of cases) {
+            await undone(tx, async () => {
+              const again = await takeOut(tx, table, room.users, values)
+              assertEquals(await added(tx, async () => assertEquals(await again(), 4, table)), { ...NONE, additions: 4, irregular }, `${table}: ${JSON.stringify(values)}`)
+            })
+          }
+        }
+      }))
+
+      await t.step('the alert with the rooms off: one standing added', () => inRollback(sql, async (tx) => {
+        await quietHour(tx)
+        const room = roomOf(await createUsers(tx, 4))
+        await openRoom(tx, room)
+        await deliver(tx, resultsEnvelope(room))
+        const again = await takeOut(tx, 'multiplayer_season_standings', [room.users[0]])
+        // The room itself, two hours ago.
+        await tx.unsafe(`update public.multiplayer_room_directory set created_at = created_at - interval '2 hours' where room_id = $1::uuid`, [room.roomId])
+        await tx.unsafe(`update public.multiplayer_results set created_at = created_at - interval '2 hours' where room_id = $1::uuid`, [room.roomId])
+        await tx.unsafe(`delete from public.mp_room_writer_change_log`)
+        const alert = alertOf(tx, 'edge')
+        assertEquals(await alert.run(), 'within')
+        assertEquals(await again(), 1)
+        assertEquals(await alert.run(), 'alerted')
+        assertEquals([alert.events[0].counts?.additions, alert.events[0].counts?.limit_additions, alert.events[0].counts?.changes], [1, 0, 0])
+      }))
+
+      await t.step('a result: a change that does not raise its version, or raises it above the one of the code, is irregular', () => inRollback(sql, async (tx) => {
         const room = roomOf(await createUsers(tx, 4))
         await openRoom(tx, room)
         await deliver(tx, resultsEnvelope(room))
@@ -300,7 +375,7 @@ Deno.test({
           ['score_points = score_points + 1', 4],
           ['formula_version = null', 4],
           ['formula_version = formula_version - 1', 4],
-          ['formula_version = formula_version + 1', 0],
+          ['formula_version = formula_version + 1', 4],
         ]
         for (const [change, irregular] of cases) {
           await undone(tx, async () => {
@@ -312,7 +387,7 @@ Deno.test({
         }
       }))
 
-      await t.step('a standing: raising neither the version nor the results counted, or counting more than the account has, is irregular', () => inRollback(sql, async (tx) => {
+      await t.step('a standing: raising neither the version nor the results counted, counting more than the account has, or a version above the one of the code is irregular', () => inRollback(sql, async (tx) => {
         const room = roomOf(await createUsers(tx, 4))
         await openRoom(tx, room)
         await deliver(tx, resultsEnvelope(room))
@@ -326,7 +401,7 @@ Deno.test({
           ['formula_version = formula_version - 1, results_counted = results_counted + 1', 4],
           ['results_counted = results_counted + 1', 0],
           ['results_counted = results_counted + 2', 4],
-          ['formula_version = formula_version + 1', 0],
+          ['formula_version = formula_version + 1', 4],
           ['formula_version = formula_version + 1, results_counted = 1000000', 4],
         ]
         for (const table of STANDINGS) {
@@ -338,6 +413,18 @@ Deno.test({
               }), { ...NONE, changes: 4, irregular }, `${table}: ${change}`)
             })
           }
+        }
+      }))
+
+      await t.step('a version is above the one the caller names, not a fixed one', () => inRollback(sql, async (tx) => {
+        await quietHour(tx)
+        const room = roomOf(await createUsers(tx, 4))
+        await openRoom(tx, room)
+        await deliver(tx, resultsEnvelope(room))
+        await as(tx, 'mp_api_writer', () => tx.unsafe(`update public.multiplayer_season_standings set formula_version = formula_version + 1 where user_id = $1::uuid`, [room.users[0]]))
+        for (const [version, irregular] of [[MP_SCORING_FORMULA_VERSION, 1], [MP_SCORING_FORMULA_VERSION + 1, 0], [MP_SCORING_FORMULA_VERSION + 2, 0]]) {
+          const [row] = await as(tx, 'mp_api_reader', () => tx.unsafe(`select changes_irregular::int as irregular from public.mp_room_writer_changes(3600, $1::text::integer)`, [String(version)]))
+          assertEquals(row.irregular, irregular, String(version))
         }
       }))
 
@@ -411,11 +498,35 @@ Deno.test({
         }), NONE)
       }))
 
-      await t.step('a change that cannot be recorded goes through', () => inRollback(sql, async (tx) => {
+      await t.step('a change that cannot be recorded goes through, and the alert says it could not measure', () => inRollback(sql, async (tx) => {
+        await quietHour(tx)
+        const users = await createUsers(tx, 4)
+        await withHistory(tx, users)
+        const before = await standingsOf(tx, users)
+        await tx.unsafe(`alter table public.mp_room_writer_change_log add constraint refuse_all check (false) not valid`)
+        const room = roomOf(users)
+        await openRoom(tx, room)
+        const alert = alertOf(tx, 'do-all')
+        assertEquals(await added(tx, async () => {
+          const answer = await deliver(tx, resultsEnvelope(room))
+          assert(answer.status === 'answered' && answer.ok, JSON.stringify(answer))
+        }), { ...NONE, unrecorded: 4 * CHANGES_PER_RESULT })
+        assertEquals(await resultsOf(tx, room), { rows: 4, frozen: 4 })
+        const after = await standingsOf(tx, users)
+        for (const table of STANDINGS) assertEquals(after[table].counted, before[table].counted + before[table].rows, table)
+        const failures = await tx.unsafe(`select distinct error_code from public.mp_room_writer_change_failures`)
+        assertEquals(failures.map((row) => row.error_code), ['23514'])
+        assertEquals(await alert.run(), 'unmeasured')
+        assertEquals(await alert.run(), 'unmeasured')
+        assertEquals(alert.events, [{ name: VOLUME_UNMEASURED, counts: null }])
+      }))
+
+      await t.step('a change goes through also when neither it nor its failure can be recorded', () => inRollback(sql, async (tx) => {
         const users = await createUsers(tx, 4)
         await withHistory(tx, users)
         const before = await standingsOf(tx, users)
         await tx.unsafe(`alter table public.mp_room_writer_change_log rename to mp_room_writer_change_log_gone`)
+        await tx.unsafe(`alter table public.mp_room_writer_change_failures rename to mp_room_writer_change_failures_gone`)
         const room = roomOf(users)
         await openRoom(tx, room)
         const answer = await deliver(tx, resultsEnvelope(room))
@@ -442,27 +553,54 @@ Deno.test({
           from public.mp_room_writer_change_log`)
         assertEquals(left.old, 0)
         assert(Number(left.kept) >= 5)
+
+        const failures = async () => {
+          await tx.unsafe(`
+            insert into public.mp_room_writer_change_failures (recorded_at, source, error_code)
+            select now() - age::interval, 'multiplayer_results', '23514' from unnest(array['0 seconds', '4 minutes', '61 minutes', '3 days']) age`)
+        }
+        assertEquals((await added(tx, failures, '300')).unrecorded, 2)
+        const [prune] = await tx.unsafe(`select command, schedule from cron.job where jobname = 'prune-mp-room-writer-change-failures'`)
+        assertEquals(prune.schedule, '45 * * * *')
+        await tx.unsafe(String(prune.command))
+        const [rest] = await tx.unsafe(`
+          select count(*) filter (where recorded_at < now() - interval '2 days')::int as old, count(*)::int as kept from public.mp_room_writer_change_failures`)
+        assertEquals(rest.old, 0)
+        assert(Number(rest.kept) >= 3)
       }))
 
-      await t.step('the role of the trigger is in its condition, on the five tables, and the two mp-api roles reach nothing new', () => inRollback(sql, async (tx) => {
-        const triggers = await tx.unsafe(`
-          select c.relname::text as name, t.tgenabled::text as enabled, pg_get_triggerdef(t.oid) as definition
-          from pg_trigger t join pg_class c on c.oid = t.tgrelid where t.tgname = 'mp_room_writer_change' order by 1`)
-        assertEquals(triggers.map((row) => row.name), [...TABLES].sort())
-        for (const row of triggers) {
-          assertEquals(row.enabled, 'O')
-          assert(/AFTER UPDATE ON .* FOR EACH ROW WHEN \(\(CURRENT_USER = 'mp_api_writer'::name\)\)/.test(String(row.definition)), String(row.definition))
+      await t.step('the role of the triggers is in their condition, on the tables they watch, and the two mp-api roles reach nothing new', () => inRollback(sql, async (tx) => {
+        for (const [trigger, event, tables] of [['mp_room_writer_change', 'UPDATE', TABLES], ['mp_room_writer_addition', 'INSERT', STANDINGS]] as const) {
+          const triggers = await tx.unsafe(`
+            select c.relname::text as name, t.tgenabled::text as enabled, pg_get_triggerdef(t.oid) as definition
+            from pg_trigger t join pg_class c on c.oid = t.tgrelid where t.tgname = $1 order by 1`, [trigger])
+          assertEquals(triggers.map((row) => row.name), [...tables].sort())
+          for (const row of triggers) {
+            assertEquals(row.enabled, 'O')
+            assert(new RegExp(`AFTER ${event} ON .* FOR EACH ROW WHEN \\(\\(CURRENT_USER = 'mp_api_writer'::name\\)\\)`).test(String(row.definition)), String(row.definition))
+          }
         }
         const roles = ['anon', 'authenticated', 'service_role', 'mp_api_reader', 'mp_api_writer']
         const [grants] = await tx.unsafe(`
-          select array(select r from unnest($1::text[]) r where has_function_privilege(r, 'public.mp_room_writer_changes(integer)', 'execute') order by 1) as counts,
+          select array(select r from unnest($1::text[]) r where has_function_privilege(r, 'public.mp_room_writer_changes(integer, integer)', 'execute') order by 1) as counts,
+            array(select r from unnest($1::text[]) r where has_function_privilege(r, 'public.mp_room_writer_changes(integer)', 'execute') order by 1) as old_counts,
             array(select r from unnest($1::text[]) r where has_function_privilege(r, 'public.mp_log_room_writer_change()', 'execute') order by 1) as log,
             array(select r from unnest($1::text[]) r
               where has_table_privilege(r, 'public.mp_room_writer_change_log', 'select, insert, update, delete, truncate, references, trigger')
                 or has_sequence_privilege(r, 'public.mp_room_writer_change_log_id_seq', 'usage, select, update') order by 1) as rows,
-            (select relrowsecurity from pg_class where oid = 'public.mp_room_writer_change_log'::regclass) as rls`, [list(roles)])
-        assertEquals(grants, { counts: ['mp_api_reader', 'service_role'], log: [], rows: ['service_role'], rls: true })
-        for (const statement of ['select * from public.mp_room_writer_changes(3600)', 'select 1 from public.mp_room_writer_change_log', 'delete from public.mp_room_writer_change_log']) {
+            array(select r from unnest($1::text[]) r
+              where has_table_privilege(r, 'public.mp_room_writer_change_failures', 'select, insert, update, delete, truncate, references, trigger')
+                or has_sequence_privilege(r, 'public.mp_room_writer_change_failures_id_seq', 'usage, select, update') order by 1) as failures,
+            (select bool_and(relrowsecurity) from pg_class
+              where oid in ('public.mp_room_writer_change_log'::regclass, 'public.mp_room_writer_change_failures'::regclass)) as rls`, [list(roles)])
+        assertEquals(grants, {
+          counts: ['mp_api_reader', 'service_role'], old_counts: ['mp_api_reader', 'service_role'], log: [], rows: ['service_role'], failures: ['service_role'], rls: true,
+        })
+        for (const statement of [
+          'select * from public.mp_room_writer_changes(3600)', 'select * from public.mp_room_writer_changes(3600, 1)',
+          'select 1 from public.mp_room_writer_change_log', 'delete from public.mp_room_writer_change_log',
+          'select 1 from public.mp_room_writer_change_failures', 'delete from public.mp_room_writer_change_failures',
+        ]) {
           await undone(tx, async () => {
             await asRole(tx, 'mp_api_writer')
             await assertRejects(() => Promise.resolve(clientOf(tx).unsafe(statement)), Error, 'permission denied', statement)
@@ -502,8 +640,35 @@ Deno.test({
         }
       }))
 
-      await t.step('the rollback file: the writes go on without the triggers, and the counts still answer', () => inRollback(sql, async (tx) => {
-        const text = Deno.readTextFileSync(new URL('../../supabase/rollback/mp_room_writer_changes.sql', import.meta.url))
+      const rollbackFile = (name: string) => Deno.readTextFileSync(new URL(`../../supabase/rollback/${name}.sql`, import.meta.url))
+      /** The end of a rollback file: what goes once no deployed mp-api calls the function. */
+      const finalDrops = (text: string) => [...text.matchAll(/^-- {3}((?:select cron|drop ).*;)$/gm)].map((match) => match[1])
+
+      await t.step('the rollback file of 0283: the changes are still recorded, the additions no more, and the counts still answer', () => inRollback(sql, async (tx) => {
+        const text = rollbackFile('mp_room_writer_additions')
+        await tx.unsafe(text)
+        const [recorder] = await tx.unsafe(`select prosrc from pg_proc where oid = 'public.mp_log_room_writer_change()'::regprocedure`)
+        const migration = Deno.readTextFileSync(new URL('../../supabase/migrations/0282_mp_room_writer_changes.sql', import.meta.url))
+        assert(migration.includes(String(recorder.prosrc)))
+        const room = roomOf(await createUsers(tx, 4))
+        await openRoom(tx, room)
+        assertEquals(await added(tx, async () => {
+          const answer = await deliver(tx, resultsEnvelope(room))
+          assert(answer.status === 'answered' && answer.ok, JSON.stringify(answer))
+          await as(tx, 'mp_api_writer', () => tx.unsafe(`update public.multiplayer_season_standings set updated_at = now() where user_id = $1::uuid`, [room.users[0]]))
+        }), { ...NONE, changes: 5, irregular: 1 })
+        const rest = finalDrops(text)
+        assertEquals(rest.length, 3)
+        for (const statement of rest) await tx.unsafe(statement)
+        const [left] = await tx.unsafe(`
+          select to_regclass('public.mp_room_writer_change_failures') is null and to_regprocedure('public.mp_room_writer_changes(integer, integer)') is null as gone,
+            (select changes::int from public.mp_room_writer_changes(3600)) >= 5 as answers`)
+        assertEquals(left, { gone: true, answers: true })
+      }))
+
+      await t.step('the rollback file of 0282, after the one of 0283: the writes go on without the triggers, and the counts still answer', () => inRollback(sql, async (tx) => {
+        await tx.unsafe(rollbackFile('mp_room_writer_additions'))
+        const text = rollbackFile('mp_room_writer_changes')
         await tx.unsafe(text)
         const users = await createUsers(tx, 4)
         await withHistory(tx, users)
@@ -514,8 +679,7 @@ Deno.test({
           assert(answer.status === 'answered' && answer.ok, JSON.stringify(answer))
         }), NONE)
         assertEquals(await resultsOf(tx, room), { rows: 4, frozen: 4 })
-        // The rest of the rollback, for when no deployed mp-api calls the function.
-        const rest = [...text.matchAll(/^-- {3}((?:select cron|drop ).*;)$/gm)].map((match) => match[1])
+        const rest = finalDrops(text)
         assertEquals(rest.length, 3)
         for (const statement of rest) await tx.unsafe(statement)
         const [left] = await tx.unsafe(`select to_regclass('public.mp_room_writer_change_log') is null and to_regprocedure('public.mp_room_writer_changes(integer)') is null as gone`)

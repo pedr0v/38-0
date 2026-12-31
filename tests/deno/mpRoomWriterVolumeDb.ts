@@ -14,7 +14,7 @@
 import { assert, assertEquals, assertRejects } from 'jsr:@std/assert@1'
 import { connectSettlementSql } from '../../supabase/functions/_shared/mpSettlement/postgres.ts'
 import type { SqlClient, SqlTx } from '../../supabase/functions/_shared/mpSettlement/writer.ts'
-import { VOLUME_EXCEEDED, VOLUME_SQL, checkRoomWriterVolume, type VolumeCounts, type VolumeState } from '../../workers/mp-api/src/roomWriterVolume.ts'
+import { VOLUME_EXCEEDED, VOLUME_SQL, checkRoomWriterVolume, volumeParams, type VolumeCounts, type VolumeState } from '../../workers/mp-api/src/roomWriterVolume.ts'
 
 const url = Deno.env.get('MP_SETTLEMENT_DB_URL')
 
@@ -45,7 +45,7 @@ async function asOwner(tx: SqlTx): Promise<void> {
 /** The counts as mp_api_reader gets them. */
 async function volume(tx: SqlTx, seconds: string | null = '3600'): Promise<Record<string, number>> {
   await asRole(tx, 'mp_api_reader')
-  const rows = await tx.unsafe(VOLUME_SQL, [seconds])
+  const rows = await tx.unsafe(VOLUME_SQL, volumeParams(seconds))
   await asOwner(tx)
   assertEquals(rows.length, 1)
   return Object.fromEntries(Object.entries(rows[0]).map(([key, value]) => [key, Number(value)]))
@@ -59,7 +59,7 @@ async function added(tx: SqlTx, fixtures: () => Promise<void>, seconds?: string 
   return Object.fromEntries(Object.keys(after).filter((key) => key !== 'rooms_inserted_total').map((key) => [key, after[key] - before[key]]))
 }
 
-const NOTHING = { rooms: 0, rooms_unreported: 0, reported_seats: 0, results: 0, moderations: 0, changes: 0, changes_irregular: 0, name_resets: 0 }
+const NOTHING = { rooms: 0, rooms_unreported: 0, reported_seats: 0, results: 0, moderations: 0, changes: 0, changes_irregular: 0, name_resets: 0, additions: 0, changes_unrecorded: 0 }
 
 type Room = { age?: string; status?: string; seq?: number; capacity?: number | null; finished?: string | null }
 
@@ -205,6 +205,7 @@ Deno.test({
         // Start from an hour without rows, whatever the other suites left.
         await tx.unsafe(`delete from public.multiplayer_room_directory`)
         await tx.unsafe(`delete from public.mp_room_writer_change_log`)
+        await tx.unsafe(`delete from public.mp_room_writer_change_failures`)
         assertEquals(await run(), 'within')
         const id = await room(tx)
         assertEquals(await run(), 'alerted')
@@ -231,7 +232,7 @@ Deno.test({
 
       await t.step('the writer is refused', () => inRollback(sql, async (tx) => {
         await asRole(tx, 'mp_api_writer')
-        await assertRejects(() => Promise.resolve(tx.unsafe(VOLUME_SQL, ['3600'])), Error, 'permission denied')
+        await assertRejects(() => Promise.resolve(tx.unsafe(VOLUME_SQL, volumeParams('3600'))), Error, 'permission denied')
         throw new Rollback()
       }))
     } finally {

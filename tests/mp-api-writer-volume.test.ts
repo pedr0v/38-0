@@ -307,24 +307,16 @@ describe('with rooms live', () => {
     expect(64 * CHANGES_PER_RESULT).toBeLessThanOrEqual(roomVolumeLimits(roomRuntime('do-staff')).changes)
   })
 
-  it('standings added: four for each result the hour may have', async () => {
-    const w = world('do-all')
-    w.seats = 16
-    w.put('additions', (16 + RESULTS_SLACK) * ADDITIONS_PER_RESULT)
+  it.each(['do-staff', 'do-percent:30', 'do-all'])('%s: the standings added late, with no room finished in the hour, fit up to the ceiling', async (runtime) => {
+    const w = world(runtime)
+    const limit = roomVolumeLimits(roomRuntime(runtime)).additions
+    expect(limit).toBeGreaterThan(RESULTS_SLACK * ADDITIONS_PER_RESULT)
+    w.put('additions', limit)
     await w.minutes(1)
     expect(w.events).toEqual([])
     w.put('additions', 1)
     await w.minutes(1)
-    expect(w.events[0].counts).toMatchObject({ additions: 577, limit_additions: 576, results: 0 })
-
-    const full = world('do-staff')
-    full.seats = 10_000
-    full.put('additions', 800)
-    await full.minutes(1)
-    expect(full.events).toEqual([])
-    full.put('additions', 1)
-    await full.minutes(1)
-    expect(full.events[0].counts).toMatchObject({ additions: 801, limit_additions: 800 })
+    expect(w.events[0].counts).toMatchObject({ additions: limit + 1, limit_additions: limit, results: 0, reported_seats: 0 })
   })
 
   it.each(['do-staff', 'do-percent:30', 'do-all'])('%s: a full room of new accounts fits before it is reported finished', async (runtime) => {

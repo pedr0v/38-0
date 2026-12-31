@@ -14,7 +14,7 @@
 //
 //                 changes            irregular changes    additions        name resets
 //   edge          0                  0                    0                0
-//   any other     300 x rooms        0                    4 x results      20
+//   any other     300 x rooms        0                    40 x rooms       20
 //
 //   - rooms: the larger of the rows dated in the hour and the growth of Postgres' own insert counter,
 //     which a backdated created_at does not escape. Growth is judged per hour since its baseline.
@@ -30,9 +30,8 @@
 //     added standing), or a row scored with a version above FORMULA_VERSION. One is over the
 //     limit under every runtime, also while a change of runtime settles. After mp-api goes back to a
 //     lower version, the rows of the higher one count for up to an hour.
-//   - additions: standings rows. A result adds at most ADDITIONS_PER_RESULT, so the limit is that many
-//     for each result the hour may have (the column above, not the results counted: a settlement tried
-//     again may write its standings after the hour of its results).
+//   - additions: standings rows. A result adds at most ADDITIONS_PER_RESULT, and 10 results per room are
+//     allowed, whatever the reported seats, for the reason given in changes.
 //   - name resets: player names that moderators of the rooms reset.
 //
 // A change of MP_ROOM_RUNTIME to a lower limit does not count what the old value allowed: other
@@ -129,7 +128,7 @@ function roomsLimit(runtime: RoomRuntime): number {
   return 120
 }
 
-/** What one hour may add. `results` and `additions` are the ceilings before the reported seats lower them. */
+/** What one hour may add. `results` is the ceiling before the reported seats lower it. */
 export function roomVolumeLimits(runtime: RoomRuntime): VolumeLimits {
   const rooms = roomsLimit(runtime)
   const results = rooms * 10
@@ -455,7 +454,7 @@ async function measureAndJudge(deps: VolumeDeps, db: VolumeDb, say: Say): Promis
   const resultsCeiling = draining ? Math.max(limits.results, roomVolumeLimits(roomRuntime(state.before)).results) : limits.results
   limits.results = judged.mode === 'edge' ? 0 : Math.min(resultsCeiling, measure.reportedSeats + RESULTS_SLACK)
   limits.changes = resultsCeiling * CHANGES_PER_RESULT
-  limits.additions = limits.results * ADDITIONS_PER_RESULT
+  limits.additions = resultsCeiling * ADDITIONS_PER_RESULT
 
   // A counter below its baseline was reset: this run starts it again.
   const baseline = state.baseline && measure.insertedTotal >= state.baseline.inserted && now >= state.baseline.at ? state.baseline : null

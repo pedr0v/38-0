@@ -28,8 +28,9 @@
 --
 -- Rollout: CREATE TRIGGER takes a SHARE ROW EXCLUSIVE lock on each of the four live tables, in the
 -- order the settlement writes them, and the log is altered after them because every one of those
--- writes ends in it. With the lock_timeout below the push fails fast behind a long write; apply it
--- outside the peak and before the mp-api that calls the function.
+-- writes ends in it. The function that records comes after the columns it fills, so no write finds
+-- one without the other. With the lock_timeout below the push fails fast behind a long write; apply
+-- it outside the peak and before the mp-api that calls the function.
 -- Rollback: supabase/rollback/mp_room_writer_additions.sql.
 set lock_timeout = '3s';
 
@@ -51,44 +52,6 @@ grant usage, select on sequence public.mp_room_writer_change_failures_id_seq to 
 
 comment on table public.mp_room_writer_change_failures is
   'One row per change of mp-api that mp_room_writer_change_log could not record, kept for two days (0283). No account, room or value.';
-
-create or replace function public.mp_log_room_writer_change()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
-declare
-  v_irregular boolean := false;
-begin
-  if tg_table_name = 'multiplayer_results' then
-    v_irregular := new.formula_version is null or new.formula_version <= old.formula_version;
-  else
-    if tg_op = 'UPDATE' then
-      v_irregular := (new.formula_version, new.results_counted) <= (old.formula_version, old.results_counted);
-    end if;
-    -- The limit stops the count at the number it is compared with.
-    v_irregular := v_irregular or new.results_counted > (
-      select count(*) from (
-        select 1 from public.multiplayer_results r
-        where r.user_id = new.user_id
-        limit greatest(new.results_counted, 0)
-      ) found
-    );
-  end if;
-  insert into public.mp_room_writer_change_log (source, irregular, added, formula_version)
-  values (tg_table_name, coalesce(v_irregular, false), tg_op = 'INSERT', new.formula_version);
-  return null;
-exception when others then
-  raise warning 'mp_log_room_writer_change: a change was not recorded (%)', sqlstate;
-  begin
-    insert into public.mp_room_writer_change_failures (source, error_code) values (tg_table_name, sqlstate);
-  exception when others then
-    raise warning 'mp_log_room_writer_change: the failure was not recorded either (%)', sqlstate;
-  end;
-  return null;
-end;
-$$;
 
 do $$
 begin
@@ -130,6 +93,44 @@ alter table public.mp_room_writer_change_log
 
 comment on table public.mp_room_writer_change_log is
   'One row per result changed, or standings row changed or added, by the role of mp-api, kept for two days (0282, 0283). Counts only: no account, room or value.';
+
+create or replace function public.mp_log_room_writer_change()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_irregular boolean := false;
+begin
+  if tg_table_name = 'multiplayer_results' then
+    v_irregular := new.formula_version is null or new.formula_version <= old.formula_version;
+  else
+    if tg_op = 'UPDATE' then
+      v_irregular := (new.formula_version, new.results_counted) <= (old.formula_version, old.results_counted);
+    end if;
+    -- The limit stops the count at the number it is compared with.
+    v_irregular := v_irregular or new.results_counted > (
+      select count(*) from (
+        select 1 from public.multiplayer_results r
+        where r.user_id = new.user_id
+        limit greatest(new.results_counted, 0)
+      ) found
+    );
+  end if;
+  insert into public.mp_room_writer_change_log (source, irregular, added, formula_version)
+  values (tg_table_name, coalesce(v_irregular, false), tg_op = 'INSERT', new.formula_version);
+  return null;
+exception when others then
+  raise warning 'mp_log_room_writer_change: a change was not recorded (%)', sqlstate;
+  begin
+    insert into public.mp_room_writer_change_failures (source, error_code) values (tg_table_name, sqlstate);
+  exception when others then
+    raise warning 'mp_log_room_writer_change: the failure was not recorded either (%)', sqlstate;
+  end;
+  return null;
+end;
+$$;
 
 create or replace function public.mp_room_writer_changes(p_window_seconds integer)
 returns table (

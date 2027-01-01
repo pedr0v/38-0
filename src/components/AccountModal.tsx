@@ -22,7 +22,9 @@ import { ImpactStyle, nativeImpact, nativeNotify, NotificationType } from '../na
 import { useNativeBackHandler } from '../nativeBack'
 import { nativeOffline } from '../network'
 import { failureMessage } from '../backendStatus'
-import { VERIFY_CODE_DEADLINE_MS, sendCodeFailureMessage, thrownSignInFailure, verifyCodeFailureMessage } from '../signInFailure'
+import {
+  VERIFY_CODE_DEADLINE_MS, sendCodeFailureMessage, socialSignInFailureMessage, thrownSignInFailure, verifyCodeFailureMessage,
+} from '../signInFailure'
 import {
   CAPTCHA_BRIDGE_READY_TIMEOUT_MS, captchaBridgeUrl, loadTurnstile, readCaptchaBridgeMessage, resetCaptchaBridge,
   turnstileSiteKey,
@@ -707,18 +709,14 @@ export function AccountModal({
       ? L('Não consegui entrar com a Apple.', 'Couldn\'t sign in with Apple.', 'No pude entrar con Apple.')
       : L('Não consegui entrar com o Google.', 'Couldn\'t sign in with Google.', 'No pude entrar con Google.')
     try {
-      const r = provider === 'apple' ? await auth.signInWithApple() : await auth.signInWithGoogle()
+      const r = await (provider === 'apple' ? auth.signInWithApple() : auth.signInWithGoogle()).catch(thrownSignInFailure)
       // The app opens the provider in a browser over it and stays.
       leaving = r.ok && !isNativeExperience()
       if (!r.ok) {
         forgetCheckoutForOAuth()
         void nativeNotify(NotificationType.Error)
-        setMsg(failureMessage(base, r.error))
+        setMsg(socialSignInFailureMessage(base, r.reason, r.error))
       }
-    } catch (e) {
-      forgetCheckoutForOAuth()
-      void nativeNotify(NotificationType.Error)
-      setMsg(failureMessage(base, e))
     } finally {
       if (leaving) releaseSocialSignInOnReturn()
       else releaseSocialSignIn()

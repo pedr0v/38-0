@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Session } from '@supabase/supabase-js'
+import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import { App as CapacitorApp } from '@capacitor/app'
 import { Browser } from '@capacitor/browser'
 import { failureCause } from './backendStatus'
+import { CLIENT_LOADED } from './clientLoaded'
 import { cloudEnabled, getSupabase, type InvokeAnswer } from './lib/supabase'
 import { syncTrophyRoom, pushTrophyRoom } from './cloud'
 import { RECORDS_CHANGED } from './records'
@@ -23,13 +24,16 @@ import { claimPendingReferral, clearPendingReferral, prepareReferralSignup } fro
 import { forgetPushDevice } from './pushNotifications'
 import { ANALYTICS_OPT_OUT_KEY } from './posthog'
 import { syncAnalyticsOptOut } from './analyticsOptOutSync'
-import { reviewSignInFailure, signInFailure } from './signInFailure'
+import { reviewSignInFailure, signInFailure, thrownSignInFailure } from './signInFailure'
 import { clearPendingOAuth, isNewAccount, rememberPendingOAuth, trackOAuthCompletedOnce } from './analytics'
 import { onTabReturn } from './tabReturn'
 
 // The email is not a secret; only the fixed reviewer code is. Native builds skip the inbox send for
 // this account because App Review cannot access our mailbox. The longer code is verified server-side.
 const STORE_REVIEW_EMAIL = 'review@38zero.com.br'
+
+// After a boot that failed, the file is asked for again after each of these waits.
+const BOOT_RETRY_WAITS_MS = [3_000, 15_000, 60_000]
 
 // The profiles table has no generated types, so its row is read as unknown.
 type ProfileAnswer = { data: unknown; error: { code?: string } | null }
@@ -301,10 +305,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return
     }
     let active = true
+    let connected = false
+    let failures = 0
+    let retry: ReturnType<typeof setTimeout> | undefined
     let unsubscribe: (() => void) | null = null
     let removeUrlListener: (() => void) | null = null
-    void getSupabase().then((supabase) => {
-      if (!active) return
+    const connect = (supabase: SupabaseClient | null) => {
+      if (!active || connected) return
+      connected = true
+      clearTimeout(retry)
       if (!supabase) {
         setReady(true)
         return
@@ -358,14 +367,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             void handleAuthUrl(launch.url)
           })
       }
-    }).catch((e) => {
-      if (!active) return
-      console.warn('[auth] supabase boot failed:', e)
-      setReady(true)
-    })
+    }
+    const boot = () => {
+      void getSupabase().then(connect).catch((e) => {
+        if (!active) return
+        console.warn('[auth] supabase boot failed:', e)
+        setReady(true)
+        if (!connected && failures < BOOT_RETRY_WAITS_MS.length) retry = setTimeout(boot, BOOT_RETRY_WAITS_MS[failures++])
+      })
+    }
+    // Another caller can load the client between the tries, for example the next tap on "Sign in".
+    window.addEventListener(CLIENT_LOADED, boot)
+    boot()
     return () => {
       if (!active) return
       active = false
+      clearTimeout(retry)
+      window.removeEventListener(CLIENT_LOADED, boot)
       unsubscribe?.()
       removeUrlListener?.()
     }
@@ -557,9 +575,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signInWithOAuth = async (provider: 'apple' | 'google') => {
     wakeAuth()
-    const supabase = await getSupabase()
-    if (!supabase) return { ok: false, error: 'cloud-disabled' }
     try {
+      const supabase = await getSupabase()
+      if (!supabase) return { ok: false, error: 'cloud-disabled' }
       const referralIntent = await prepareReferralSignup(provider)
       const redirect = NATIVE_APP_BUILD ? NATIVE_AUTH_REDIRECT : window.location.origin
       const redirectTo = referralIntent
@@ -574,7 +592,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       })
       if (error) {
         clearPendingOAuth()
-        return { ok: false, error: error.message }
+        console.error('[auth] signInWithOAuth failed:', error)
+        return { ok: false, error: error.message, reason: signInFailure(error) }
       }
       if (NATIVE_APP_BUILD) {
         if (!data.url) return { ok: false, error: 'oauth-url-missing' }
@@ -587,7 +606,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { ok: true }
     } catch (e) {
       clearPendingOAuth()
-      return { ok: false, error: e instanceof Error ? e.message : 'oauth-failed' }
+      console.error('[auth] signInWithOAuth failed:', e)
+      return thrownSignInFailure(e)
     }
   }
 

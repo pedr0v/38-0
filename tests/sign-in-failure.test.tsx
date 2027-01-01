@@ -3,10 +3,11 @@
 // The sign-in by e-mail code, from the HTTP answer to the text in the drawer: the real Supabase client
 // runs on a fake fetch, so the codes and the error names are the ones auth-js builds. Each cause has
 // its own text in the three languages and its own `reason` in the event, and nothing else leaves.
+// Also the start with Google or Apple when the file of the client never loads.
 import './dom-setup'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createClient } from '@supabase/supabase-js'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
   getSupabase: vi.fn(),
@@ -29,6 +30,7 @@ import { AuthProvider } from '../src/auth'
 import { AccountModal } from '../src/components/AccountModal'
 import { setLang } from '../src/i18n'
 import { reviewSignInFailure, signInFailure, thrownSignInFailure } from '../src/signInFailure'
+import { releaseSocialSignIn } from '../src/socialSignInHold'
 
 type Answer = () => Response | Promise<Response>
 
@@ -80,6 +82,13 @@ async function confirmCode(lang: Lang, email = EMAIL, code = CODE) {
   fireEvent.click(screen.getByRole('button', { name: LANGS[lang].confirm }))
   return view
 }
+
+const CLIENT_NEVER_LOADS = [
+  ['Chrome', 'Failed to fetch dynamically imported module: https://38zero.test/assets/supabase-js.js'],
+  ['Firefox', 'error loading dynamically imported module: https://38zero.test/assets/supabase-js.js'],
+  ['Safari', 'Importing a module script failed.'],
+  ['Firefox, from another release', "The requested module 'https://38zero.test/assets/supabase-js.js' doesn't provide an export named: 'createClient'"],
+]
 
 const events = (name: string) => mocks.trackEvent.mock.calls.filter(([event]) => event === name)
 
@@ -249,12 +258,7 @@ describe('asking for the code', () => {
     }
   })
 
-  it.each([
-    ['Chrome', 'Failed to fetch dynamically imported module: https://38zero.test/assets/supabase-js.js'],
-    ['Firefox', 'error loading dynamically imported module: https://38zero.test/assets/supabase-js.js'],
-    ['Safari', 'Importing a module script failed.'],
-    ['Firefox, from another release', "The requested module 'https://38zero.test/assets/supabase-js.js' doesn't provide an export named: 'createClient'"],
-  ])('a client that never loads in %s says the connection failed and leaves the drawer ready', async (_browser, message) => {
+  it.each(CLIENT_NEVER_LOADS)('a client that never loads in %s says the connection failed and leaves the drawer ready', async (_browser, message) => {
     for (const lang of Object.keys(LANGS) as Lang[]) {
       mocks.trackEvent.mockClear()
       mocks.getSupabase.mockRejectedValue(new TypeError(message))
@@ -271,6 +275,51 @@ describe('asking for the code', () => {
       expect((screen.getByRole('button', { name: LANGS[lang].send }) as HTMLButtonElement).disabled).toBe(false)
       view.unmount()
     }
+  })
+})
+
+describe('starting with Google or Apple', () => {
+  const START = {
+    pt: { button: 'Entrar com', Google: 'Não consegui entrar com o Google.', Apple: 'Não consegui entrar com a Apple.' },
+    en: { button: 'Sign in with', Google: 'Couldn\'t sign in with Google.', Apple: 'Couldn\'t sign in with Apple.' },
+    es: { button: 'Entrar con', Google: 'No pude entrar con Google.', Apple: 'No pude entrar con Apple.' },
+  } as const
+  const RETRY = {
+    pt: 'A conexão ou o servidor falhou. Tente de novo daqui a pouco.',
+    en: 'The connection or the server failed. Try again in a moment.',
+    es: 'Falló la conexión o el servidor. Inténtalo de nuevo en un rato.',
+  }
+  const button = (lang: Lang, label: 'Google' | 'Apple') =>
+    screen.getByRole<HTMLButtonElement>('button', { name: `${START[lang].button} ${label}` })
+
+  afterEach(releaseSocialSignIn)
+
+  describe.each(['Google', 'Apple'] as const)('%s', (label) => {
+    it.each(CLIENT_NEVER_LOADS)('says the connection failed when the client never loads in %s, and starts on the next tap', async (_browser, message) => {
+      for (const lang of Object.keys(LANGS) as Lang[]) {
+        const thrown = new TypeError(message)
+        mocks.getSupabase.mockRejectedValue(thrown)
+        setLang(lang)
+        const view = render(<AuthProvider><AccountModal open onClose={() => {}} /></AuthProvider>)
+        fireEvent.click(button(lang, label))
+        await screen.findByText(`${START[lang][label]} ${RETRY[lang]}`)
+        expect(document.body.textContent).not.toContain(message)
+        expect(document.body.textContent).not.toContain('38zero.test')
+        expect(console.error).toHaveBeenCalledWith('[auth] signInWithOAuth failed:', thrown)
+        expect(button(lang, 'Google').disabled).toBe(false)
+        expect(button(lang, 'Apple').disabled).toBe(false)
+
+        const authorize = vi.fn(async () => ({ data: { url: 'https://provider.test' }, error: null }))
+        mocks.getSupabase.mockResolvedValue({ auth: { signInWithOAuth: authorize } })
+        fireEvent.click(button(lang, label))
+        await waitFor(() => expect(authorize).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ provider: label.toLowerCase() }),
+        ))
+        expect(screen.queryByText(`${START[lang][label]} ${RETRY[lang]}`)).toBeNull()
+        view.unmount()
+        releaseSocialSignIn()
+      }
+    })
   })
 })
 

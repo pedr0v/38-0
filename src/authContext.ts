@@ -46,12 +46,12 @@ export interface AuthValue {
   favoriteClubPrompted: boolean // the player answered the favorite club prompt; true until the profile loads
   cloudEnabled: boolean
   wakeAuth: () => void
-  // Sends the code. `reason` is the cause of a failure, here and in verifyEmailCode (src/signInFailure.ts).
+  // Sends the code. `reason` is the cause of a failure, in every sign-in below (src/signInFailure.ts).
   signInWithEmail: (email: string, captchaToken?: string) => Promise<{ ok: boolean; error?: string; reason?: SignInFailure }>
   // Six-digit OTP or longer store-review credential. isNewAccount (analytics only): first sign-in.
   verifyEmailCode: (email: string, token: string) => Promise<{ ok: boolean; error?: string; reason?: SignInFailure; isNewAccount?: boolean }>
-  signInWithGoogle: () => Promise<{ ok: boolean; error?: string }>
-  signInWithApple: () => Promise<{ ok: boolean; error?: string }>
+  signInWithGoogle: () => Promise<{ ok: boolean; error?: string; reason?: SignInFailure }>
+  signInWithApple: () => Promise<{ ok: boolean; error?: string; reason?: SignInFailure }>
   signOut: () => Promise<void>
   signingOut?: boolean // signOut is running for the account on screen
   // Deletes `account` only while it is the session of this client, with that session's own token.

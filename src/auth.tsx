@@ -32,9 +32,6 @@ import { onTabReturn } from './tabReturn'
 // this account because App Review cannot access our mailbox. The longer code is verified server-side.
 const STORE_REVIEW_EMAIL = 'review@38zero.com.br'
 
-// The page stops waiting for the file of the client after this long and opens signed out. The account
-// still shows when the file comes.
-const BOOT_WAIT_MS = 10_000
 // After a boot that failed, the file is asked for again after each of these waits.
 const BOOT_RETRY_WAITS_MS = [3_000, 15_000, 60_000]
 
@@ -313,11 +310,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     let retry: ReturnType<typeof setTimeout> | undefined
     let unsubscribe: (() => void) | null = null
     let removeUrlListener: (() => void) | null = null
-    const stopWaiting = setTimeout(() => setReady(true), BOOT_WAIT_MS)
     const connect = (supabase: SupabaseClient | null) => {
       if (!active || connected) return
       connected = true
-      clearTimeout(stopWaiting)
       clearTimeout(retry)
       if (!supabase) {
         setReady(true)
@@ -387,7 +382,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       if (!active) return
       active = false
-      clearTimeout(stopWaiting)
       clearTimeout(retry)
       window.removeEventListener(CLIENT_LOADED, boot)
       unsubscribe?.()

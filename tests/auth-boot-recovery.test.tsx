@@ -26,6 +26,8 @@ const client = {
 const fileIsDown = () => mocks.createClient.mockImplementation(() => { throw new TypeError('Importing a module script failed.') })
 const fileIsBack = () => mocks.createClient.mockImplementation(() => client)
 const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
+/** Every state the page rendered, in order. */
+const states: string[] = []
 const shown = () => screen.getByTestId('auth').textContent
 
 /** Opens a page of a player who is already signed in. */
@@ -36,7 +38,9 @@ async function openPage(strict = false) {
   const { getSupabase } = await import('../src/lib/supabase')
   function Probe() {
     const auth = useAuth()
-    return <span data-testid="auth">{auth.ready ? 'ready' : 'waiting'}|{auth.userId ?? 'signed out'}</span>
+    const state = `${auth.ready ? 'ready' : 'waiting'}|${auth.userId ?? 'signed out'}`
+    states.push(state)
+    return <span data-testid="auth">{state}</span>
   }
   const page = <AuthProvider><Probe /></AuthProvider>
   const view = render(strict ? <StrictMode>{page}</StrictMode> : page)
@@ -46,6 +50,7 @@ async function openPage(strict = false) {
 beforeEach(() => {
   vi.useFakeTimers()
   vi.clearAllMocks()
+  states.length = 0
   localStorage.clear()
   localStorage.setItem('sb-test-auth-token', JSON.stringify(SESSION))
   vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -102,7 +107,7 @@ it('does not subscribe when the screen is gone before the client comes', async (
   expect(onAuthStateChange).not.toHaveBeenCalled()
 })
 
-it('opens signed out when the file takes too long, and shows the account when it comes', async () => {
+it('waits for a slow file, and opens with the account when it comes', async () => {
   let deliver = () => {}
   const file = new Promise<void>((resolve) => { deliver = resolve })
   vi.doMock('@supabase/supabase-js', async () => {
@@ -111,12 +116,12 @@ it('opens signed out when the file takes too long, and shows the account when it
   })
   fileIsBack()
   await openPage()
-  await wait(9_000)
+  await wait(120_000)
   expect(shown()).toBe('waiting|signed out')
-  await wait(1_000)
-  expect(shown()).toBe('ready|signed out')
   await act(async () => { deliver(); await file })
   vi.useRealTimers()
   await vi.waitFor(() => expect(shown()).toBe('ready|player'))
+  // Never ready without the account: the screens read that as a player who is signed out.
+  expect(states).not.toContain('ready|signed out')
   expect(onAuthStateChange).toHaveBeenCalledOnce()
 })

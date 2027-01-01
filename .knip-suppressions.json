@@ -536,13 +536,8 @@
     },
     "src/multiplayerLiveDraftClient.ts": {
       "exports": {
-        "LIVE_DRAFT_POLLING": {},
-        "fetchLiveDraftState": {},
         "sendLiveDraftAct": {},
         "sendLiveDraftList": {}
-      },
-      "types": {
-        "LiveDraftResponse": {}
       }
     },
     "src/multiplayerLiveDraftStars.ts": {
@@ -1152,9 +1147,6 @@
       }
     },
     "supabase/functions/_shared/mpSettlement/writer.ts": {
-      "exports": {
-        "applyStandings": {}
-      },
       "types": {
         "ResultsWriteStatus": {},
         "SettlementDbAccess": {}
@@ -1316,11 +1308,6 @@
       },
       "types": {
         "Specificity": {}
-      }
-    },
-    "tests/css-computed.ts": {
-      "exports": {
-        "gradientCentre": {}
       }
     },
     "tests/harness.ts": {

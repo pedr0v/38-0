@@ -17,7 +17,7 @@ export const SHARDS = { test: [1, 2, 3, 4] }
 // These two only decide or gather, on the path every pull request waits for: they upload no
 // fragment, and their line comes from `needs` and the API.
 export const API_ONLY = ['changes', 'check']
-export const JOBS = ['changes', 'test', 'lint', 'types', 'build', 'check', 'functions', 'db']
+export const JOBS = ['changes', 'test', 'lint', 'types', 'build', 'check', 'functions', 'db', 'mutation']
 const ROUTED = { test: 'check', lint: 'check', types: 'check', build: 'check', check: 'check', functions: 'functions', db: 'db' }
 
 const matches = pattern => value => typeof value === 'string' && pattern.test(value)
@@ -27,12 +27,21 @@ const count = value => Number.isSafeInteger(value) && value >= 0
 const mapOf = (key, value) => map => map !== null && typeof map === 'object' && !Array.isArray(map)
   && Object.keys(map).length <= 20 && Object.entries(map).every(([k, v]) => key(k) && value(v))
 
+const exactly = fields => value => value !== null && typeof value === 'object'
+  && Object.keys(value).length === Object.keys(fields).length && Object.entries(fields).every(([key, valid]) => Object.hasOwn(value, key) && valid(value[key]))
+const listOf = (valid, max) => value => Array.isArray(value) && value.length <= max && value.every(valid)
+
 const file = value => matches(/^[\w@()[\]$.+-][\w@()[\]$.+ /-]{0,299}$/)(value) && !value.split('/').includes('..')
 const slug = matches(/^[a-z][a-z:-]{0,39}$/)
 const hash = length => matches(new RegExp(`^[0-9a-f]{${length}}$`))
 const version = matches(/^[\w.+-]{1,40}$/)
 const outcome = oneOf('success', 'failure', 'cancelled', 'skipped')
 const verdict = oneOf('flaky_same_env', 'consistent_fail', 'not_rerun')
+
+const mutant = exactly({
+  mutant_id: hash(16), file, line: count, operator: matches(/^[A-Za-z]{1,40}$/),
+  status: oneOf('killed', 'survived', 'timeout', 'no_coverage', 'equivalent', 'invalid'),
+})
 
 /** @type {Record<string, Record<string, (value: any) => boolean>>} */
 const FIELDS = {
@@ -43,6 +52,12 @@ const FIELDS = {
     fingerprint: hash(64), synthetic: value => typeof value === 'boolean',
   },
   suppressions: { list: slug, current: count, baseline: count },
+  mutation: {
+    scope: listOf(file, 10), function: matches(/^[A-Za-z]\w{0,79}$/), sample: exactly({ seed: count, cases: count }),
+    generated: count, denominator: count, score: optional(value => typeof value === 'number' && value >= 0 && value <= 1),
+    killed: count, survived: count, timeout: count, no_coverage: count, equivalent: count, invalid: count,
+    survivors: listOf(mutant, 5000), mutants: listOf(mutant, 5000),
+  },
   job_snapshot: {
     status: outcome, gates: mapOf(slug, outcome), sources: mapOf(matches(/^[a-z][a-z:_-]{0,39}$/), count),
     failure_classification: optional(oneOf('infra', 'check_fail', 'consistent_fail', 'flaky_same_env', 'unclassified')),
@@ -161,6 +176,7 @@ export function summarize(rows, dropped = 0) {
     test_classifications: tally(of('classification').map(row => row.classification)),
     lints: { real: of('lint').filter(row => !row.synthetic).length, synthetic: of('lint').filter(row => row.synthetic).length },
     suppressions: Object.fromEntries(of('suppressions').map(({ list, current, baseline }) => [list, { current, baseline }])),
+    mutation: Object.fromEntries(of('mutation').map(({ function: name, score, survived }) => [name, { score, survived }])),
     absences: tally(of('absence').map(row => row.reason)),
     dropped_lines: dropped,
   }

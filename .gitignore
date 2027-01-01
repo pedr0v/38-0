@@ -21,6 +21,9 @@ secrets/
 # Capgo live-update private key
 .capgo_key_v2
 
+# Sandbox of scripts/mutation.mjs
+.stryker-tmp/
+
 # Wrangler local state (wrangler dev, workers/*)
 .wrangler/
 

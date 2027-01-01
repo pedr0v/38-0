@@ -33,11 +33,11 @@ vi.mock('../src/patronOffer', async (importOriginal) => ({
 import { Season } from '../src/screens/Season'
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { splitPots, type PickedPlayer } from '../src/engine/draft'
-import { createSeason, userRecord, type SeasonState, type UserMatch } from '../src/engine/season'
+import { createSeason, seasonTrophyCount, userRecord, type SeasonState, type UserMatch } from '../src/engine/season'
 import { squadToTeam, xiEntries } from '../src/engine/team'
 import { mulberry32, shuffle, type Rng } from '../src/engine/rng'
 import { MODE_CONFIG, sortTable, type League, type Mode } from '../src/engine/sim'
-import { setLang } from '../src/i18n'
+import { setLang, type Lang } from '../src/i18n'
 import { countShortLinkRequest } from '../src/shortLinkBudget'
 import { loadDailyPlayed, loadDailyStreak } from '../src/persistence'
 import { loadCareer, loadRecords, RECORDS_CHANGED, saveRecord, withoutRecount } from '../src/records'
@@ -1081,6 +1081,183 @@ describe('headline card print by tier', () => {
     lockedView.unmount()
     const unlockedView = renderSeason('title', {}, { auth: patron, onUpsell: vi.fn() }).view
     expect(perkLine(unlockedView.container)?.querySelector('.hd-card-perk-text')?.textContent).toBe(unlocked)
+  })
+})
+
+// The image is drawn when the last match starts, and its texts are part of it. The language can change
+// after that, from the menu: the image follows it, and the one of the old language never leaves.
+describe('headline image after a language change', () => {
+  const STAMP = { pt: '★ CAMPEÃO ★', en: '★ CHAMPION ★', es: '★ CAMPEÓN ★' } as const
+  const settle = () => act(async () => { await new Promise((done) => setTimeout(done, 30)) })
+  const saveButton = (container: HTMLElement) => container.querySelector<HTMLButtonElement>('.final-actions > button:not(.share-primary)')!
+  const realCard = async () => (await vi.importActual<typeof import('../src/share')>('../src/share')).buildHeadlineCard
+
+  function watchSaved() {
+    const saved: Blob[] = []
+    Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: (blob: Blob) => { saved.push(blob); return 'blob:card' } })
+    Object.defineProperty(URL, 'revokeObjectURL', { configurable: true, value: () => {} })
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    return saved
+  }
+
+  function phone() {
+    const share = vi.fn<(data: ShareData) => Promise<void>>(async () => {})
+    pointer(true)
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share })
+    Object.defineProperty(navigator, 'canShare', { configurable: true, value: vi.fn(() => true) })
+    return share
+  }
+
+  // What the menu does (pickLang in src/App.tsx): the module language, then a render of the tree.
+  function shown(account?: AuthValue, season = finishedSeason('title').season) {
+    const { view, button, signIn } = renderFinished(season, mulberry32(SEED), {}, { auth: account })
+    const pick = (lang: Lang, auth = account) => act(() => {
+      setLang(lang)
+      signIn(auth as AuthValue)
+    })
+    return { view, button, pick, signIn }
+  }
+
+  it.each([['pt', 'en'], ['en', 'es'], ['es', 'pt']] as const)('is the image of a campaign played in the new language, with the same short link (%s to %s)', async (from, to) => {
+    const canvas = recordHeadlineCardCanvas({ exportAfterMs: 0 })
+    shareHarness.buildHeadlineCard.mockImplementation(await realCard())
+    const saved = watchSaved()
+    const savedTexts = async (container: HTMLElement) => {
+      await act(async () => { fireEvent.click(saveButton(container)) })
+      return canvas.cards[canvas.blobs.indexOf(saved.at(-1)!)]
+    }
+    try {
+      setLang(to)
+      const played = shown()
+      await settle()
+      const expected = await savedTexts(played.view.container)
+      expect(expected).toContain(STAMP[to])
+      played.view.unmount()
+
+      setLang(from)
+      shareHarness.createShortLink.mockClear()
+      const switched = shown()
+      await settle()
+      expect(await savedTexts(switched.view.container)).toContain(STAMP[from])
+      switched.pick(to)
+      await settle()
+      const drawn = canvas.cards.length
+      expect(await savedTexts(switched.view.container)).toEqual(expected)
+      // The image was ready for the tap, and the link is the one of before.
+      expect(canvas.cards).toHaveLength(drawn)
+      expect(shareHarness.createShortLink).toHaveBeenCalledTimes(1)
+    } finally {
+      canvas.restore()
+    }
+  })
+
+  // Season mode prints the name and the result of each competition, on the paper and on the image.
+  it.each([['pt', 'en'], ['en', 'es'], ['es', 'pt']] as const)('has the whole season retrospective in the new language, like the paper (%s to %s)', async (from, to) => {
+    const TITLE = { pt: 'Campeão', en: 'Champion', es: 'Campeón' } as const
+    const KNOCKOUT = { pt: 'Eliminado · ', en: 'Eliminated · ', es: 'Eliminado · ' } as const
+    const WORLD_CUP = { pt: 'Copa do Mundo', en: 'World Cup', es: 'Copa del Mundo' } as const
+    const canvas = recordHeadlineCardCanvas({ exportAfterMs: 0 })
+    shareHarness.buildHeadlineCard.mockImplementation(await realCard())
+    const saved = watchSaved()
+    const texts = async (container: HTMLElement) => {
+      await act(async () => { fireEvent.click(saveButton(container)) })
+      return {
+        paper: [...container.querySelectorAll('.season-retro-card')].map((card) => [...card.children].map((line) => line.textContent)),
+        image: canvas.cards[canvas.blobs.indexOf(saved.at(-1)!)],
+      }
+    }
+    // A title and a knockout in the same season: both results are translated.
+    const season = playedRun('season', 'brasileirao', POOLS.brasileirao(), (run) =>
+      seasonTrophyCount(run) > 0 && Object.values(run.seasonEliminated ?? {}).some(Boolean), { cupEdge: 6 })
+    try {
+      setLang(to)
+      const played = shown(undefined, season)
+      await settle()
+      const expected = await texts(played.view.container)
+      const paperTexts = expected.paper.flat()
+      expect(paperTexts).toContain(TITLE[to])
+      expect(paperTexts).toContain(WORLD_CUP[to])
+      expect(paperTexts).toContainEqual(expect.stringContaining(KNOCKOUT[to]))
+      expect(expected.image).toContain(TITLE[to])
+      played.view.unmount()
+
+      setLang(from)
+      const switched = shown(undefined, season)
+      await settle()
+      expect((await texts(switched.view.container)).paper).not.toEqual(expected.paper)
+      switched.pick(to)
+      await settle()
+      expect(await texts(switched.view.container)).toEqual(expected)
+    } finally {
+      canvas.restore()
+    }
+  })
+
+  it('shares the text alone, and saves the new image, while the new image is on its way', async () => {
+    const share = phone()
+    const saved = watchSaved()
+    const held: (() => void)[] = []
+    let hold = false
+    shareHarness.buildHeadlineCard.mockImplementation((card: HeadlineCard) => new Promise<Blob>((done) => {
+      const finish = () => done(new Blob([card.stamp], { type: 'image/png' }))
+      if (hold) held.push(finish)
+      else finish()
+    }))
+    const { view, button, pick } = shown()
+    await settle()
+    hold = true
+    pick('en')
+
+    fireEvent.click(button)
+    expect(share).toHaveBeenCalledTimes(1)
+    expect(share.mock.calls[0][0].files).toBeUndefined()
+    expect(share.mock.calls[0][0].text).toMatch(/\nBeat this\? https:\/\/38zero\.com\.br\/d\/x7k2m9p$/)
+    fireEvent.click(saveButton(view.container))
+    await settle()
+    expect(saved).toEqual([])
+
+    await act(async () => { for (const finish of held) finish() })
+    await settle()
+    expect(await Promise.all(saved.map((blob) => blob.text()))).toEqual([STAMP.en])
+    await act(async () => { fireEvent.click(button) })
+    expect(await share.mock.lastCall![0].files?.[0].text()).toBe(STAMP.en)
+  })
+
+  it('drops an image of the old language that lands after the change', async () => {
+    const share = phone()
+    const old: (() => void)[] = []
+    shareHarness.buildHeadlineCard.mockImplementation((card: HeadlineCard) => new Promise<Blob>((done) => {
+      const finish = () => done(new Blob([card.stamp], { type: 'image/png' }))
+      if (card.stamp === STAMP.pt) old.push(finish)
+      else finish()
+    }))
+    const { button, pick } = shown()
+    await settle()
+    pick('en')
+    await settle()
+    await act(async () => { for (const finish of old) finish() })
+    await act(async () => { fireEvent.click(button) })
+    expect(await share.mock.lastCall![0].files?.[0].text()).toBe(STAMP.en)
+  })
+
+  it('saves one language when it changes while the tap waits for the profile or for the image', async () => {
+    const account = (paidResolved: boolean) => ({
+      ready: true, paidResolved, userId: 'user-1', email: 'player@test.local', isRegistered: true, displayName: 'Player',
+      paid: false, patron: false, cloudEnabled: false,
+    } as AuthValue)
+    const saved = watchSaved()
+    shareHarness.buildHeadlineCard.mockImplementation(async (card: HeadlineCard) => {
+      await new Promise((done) => setTimeout(done, 10))
+      return new Blob([[card.stamp, card.headline].join('|')], { type: 'image/png' })
+    })
+    const { view, pick, signIn } = shown(account(false))
+    await settle()
+    fireEvent.click(saveButton(view.container)) // waits for the profile
+    pick('en')
+    signIn(account(true)) // the draw of the tap starts now
+    pick('es', account(true))
+    await waitFor(() => expect(saved).toHaveLength(1))
+    expect(await saved[0].text()).toBe(`${STAMP.es}|¡CAMPEÓN!`)
   })
 })
 

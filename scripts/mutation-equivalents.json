@@ -1,0 +1,23 @@
+[
+  {
+    "id": "44322e27059464e4",
+    "file": "src/engine/season.ts",
+    "function": "runShootoutWithXI",
+    "operator": "UpdateOperator",
+    "reason": "The decisive pair uses the count before the update, and nothing reads the count of side A after it."
+  },
+  {
+    "id": "541f69ffd7cf0b75",
+    "file": "src/engine/season.ts",
+    "function": "runShootoutWithXI",
+    "operator": "UpdateOperator",
+    "reason": "The decisive pair uses the count before the update, and nothing reads the count of side B after it."
+  },
+  {
+    "id": "579acb1f790bd348",
+    "file": "src/engine/season.ts",
+    "function": "runShootoutWithXI",
+    "operator": "EqualityOperator",
+    "reason": "The score is never level at the return: the block before it breaks any tie left after the last round."
+  }
+]

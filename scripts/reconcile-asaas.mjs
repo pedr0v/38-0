@@ -5,6 +5,11 @@ import { createHash } from 'node:crypto'
 const projectRef = process.env.SUPABASE_PROJECT_REF
 if (!projectRef || !/^[a-z]{20}$/.test(projectRef)) throw new Error('Set SUPABASE_PROJECT_REF explicitly.')
 const apply = process.argv.includes('--apply')
+// --canceled-charges goes alone or with --apply, refused before the key is loaded.
+const canceledCharges = process.argv.includes('--canceled-charges')
+if (canceledCharges && process.argv.slice(2).some((flag) => !['--canceled-charges', '--apply'].includes(flag))) {
+  throw new Error('Run --canceled-charges alone or with --apply.')
+}
 // --webhook-queue goes alone (with --apply or without): one mode per run, refused before the key is
 // loaded.
 if (process.argv.includes('--webhook-queue')) {
@@ -67,6 +72,8 @@ const DOUBLE_CHARGE_CASES = {
   'bc7f3c37': { remove: ['fcb95b'], refund: ['631b30'] },
   '423c9c3b': { remove: ['50ce88'], refund: ['748192'] },
   '49fc8083': { remove: ['b6c142'], refund: ['c6cecb'] },
+  'bc94a126': { remove: ['fb1e47'], refund: [] },
+  '41f766b9': { remove: ['55df25'], refund: [] },
 }
 if (process.argv.includes('--verify-double-charge')) {
   const md5 = (value, length) => value ? createHash('md5').update(String(value)).digest('hex').slice(0, length) : null
@@ -327,6 +334,70 @@ if (process.argv.includes('--webhook-queue')) {
   }))
   const running = (read) => read?.state === 'ok' && read.webhooks?.[0]?.interrupted === false
   process.exit((apply ? applied?.confirmed === true : running(body)) ? 0 : 1)
+}
+// --canceled-charges: the card subscriptions their owner canceled, as Asaas holds them, and every
+// charge that can still bill the card (PENDING or OVERDUE): status, due date and value in BRL.
+// Without --apply it only reads. With --apply it pauses each subscription whose profile is still
+// canceled, removes its open charges and reads Asaas again. It never touches a paid charge or
+// anyone's access. Accounts print as the first 8 characters of the md5 of their id and
+// subscriptions as the first 6, and only what has the expected shape is printed.
+//
+// Results that end the run with 1: `failed` and `unconfirmed` (run it again, it finishes what is
+// left) and `changed` (the profile changed while this ran: a person checks the subscription).
+if (canceledCharges) {
+  const matches = (value, pattern) => typeof value === 'string' && pattern.test(value)
+  const state = (value) => {
+    if (value === null || value === undefined) return value
+    if (!matches(value.status, /^[A-Z_]{1,20}$/) || !Array.isArray(value.openCharges)) throw new Error('Invalid canceled charges response.')
+    return {
+      status: value.status,
+      openCharges: value.openCharges.map((charge) => {
+        if (!['PENDING', 'OVERDUE'].includes(charge?.status) || !(charge.dueDate === null || matches(charge.dueDate, /^\d{4}-\d{2}-\d{2}$/))
+          || !(charge.value === null || Number.isFinite(charge.value))) throw new Error('Invalid canceled charges response.')
+        return { status: charge.status, dueDate: charge.dueDate, value: charge.value }
+      }),
+    }
+  }
+  // CanceledChargesResult of supabase/functions/_shared/asaasCanceledCharges.ts.
+  const results = ['removed', 'already', 'not-canceled', 'changed', 'unconfirmed', 'failed']
+  const total = { accounts: 0, withOpenCharges: 0, openCharges: 0, notRead: 0 }
+  const counts = {}
+  let after
+  do {
+    const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+      method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+      // A function deployed before this mode refuses the negative offset. Without it, it would run
+      // the default payment importer with apply enabled.
+      body: JSON.stringify({ canceledCharges: true, offset: -1, apply, after }), signal: AbortSignal.timeout(120_000),
+    })
+    const body = await result.json()
+    if (!result.ok || body.canceledCharges !== true || body.apply !== apply || !Array.isArray(body.entries)) {
+      throw new Error(`Canceled charges failed (HTTP ${result.status}). The deployed function may not have this mode yet.`)
+    }
+    const lines = body.entries.map((entry) => {
+      if (!matches(entry?.account, /^[0-9a-f]{8}$/) || !matches(entry.subscription, /^[0-9a-f]{6}$/)
+        || (apply ? !results.includes(entry.result) : entry.result !== undefined)
+        || !(entry.failure === undefined || matches(entry.failure, /^[a-z]+(-[a-z]+)+(-\d{3})?$/))
+        || entry.before === undefined) throw new Error('Invalid canceled charges response.')
+      return {
+        account: entry.account, subscription: entry.subscription, before: state(entry.before),
+        result: entry.result, after: state(entry.after), failure: entry.failure,
+      }
+    })
+    // Each call starts after the last account of the one before, so the run always ends.
+    if (body.next !== null && !(matches(body.next, /^[0-9a-f]{32}$/) && body.next > (after ?? ''))) throw new Error('Invalid canceled charges response.')
+    for (const line of lines) {
+      console.log(JSON.stringify(line))
+      total.accounts++
+      if (line.before === null) total.notRead++
+      if (line.before?.openCharges.length) total.withOpenCharges++
+      total.openCharges += line.before?.openCharges.length ?? 0
+      if (line.result) counts[line.result] = (counts[line.result] ?? 0) + 1
+    }
+    after = body.next
+  } while (after !== null)
+  console.log(JSON.stringify({ apply, ...total, results: apply ? counts : undefined }))
+  process.exit(total.notRead || counts.failed || counts.unconfirmed || counts.changed ? 1 : 0)
 }
 const users = new Map()
 let offset = 0

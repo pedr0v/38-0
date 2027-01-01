@@ -24,7 +24,7 @@ import {
 } from '../src/multiplayerMedals'
 import { multiplayerPublicProfileFromRow } from '../src/multiplayerProfile'
 import { playersWithRoomSessionFrames } from '../supabase/functions/_shared/multiplayerRoomSession'
-import { contrastRatio, createCssResolver } from './css-computed'
+import { contrastRatio, createCssResolver, type CssResolver } from './css-computed'
 
 const read = (path: string) => readFileSync(join(process.cwd(), path), 'utf8')
 const readPatronMigration = () => read('supabase/migrations/0116_patron_frames_and_loadout.sql')
@@ -580,5 +580,75 @@ describe('patron frame with a displayed medal', () => {
     expect(reader).toContain('{ frameKey: patronFrameKey, isPatron, medalKey: medalKey || null }')
     // A medal swap under the same frame must change the snapshot version.
     expect(source).toContain('player.equipped_medal_key ?? null,')
+  })
+})
+
+describe('texts of a room card inside its Patrono frame', () => {
+  const sheets = ['src/index.css', 'src/screens/GameEditorial.css', 'src/screens/MultiplayerRail.css'].map(read)
+
+  /** The seat of another player in the waiting room, with the parts the layout rules name. */
+  function seatOf(slug: string, rail = false): Element {
+    document.body.innerHTML = `<main class="app ${rail ? 'app-shell-rail' : ''}"><div class="room-cols"><section class="room-edition is-waiting">
+      <div class="player-grid"><button class="player-seat is-actionable has-equipped-frame is-patron-frame is-patron-frame-${slug}">
+        <strong class="seat-player-name"><span class="seat-badge-row"><span class="member-badge is-patron">PATRONO</span></span></strong>
+        <small class="seat-status">CONFIRMADO</small>
+      </button></div></section></div></main>`
+    return document.querySelector('.player-seat')!
+  }
+
+  /** The px a side of the box takes, from its shorthand or longhands, whichever wins the cascade. */
+  function side(css: CssResolver, seat: Element, property: 'padding' | 'border', name: 'bottom' | 'left'): number {
+    const all = css.winners(seat)
+    const px = (value: string) => {
+      const parts = value.split(/\s+/).map(parseFloat)
+      return name === 'bottom' ? parts[2] ?? parts[0] : parts[3] ?? parts[1] ?? parts[0]
+    }
+    const names = property === 'border'
+      ? ['border', 'border-width', `border-${name}-width`]
+      : ['padding', `padding-${name}`, ...(name === 'left' ? ['padding-inline'] : [])]
+    const found = names.flatMap((key) => all.get(key) ?? [])
+    const [winner] = found.sort((a, b) => b.specificity[1] - a.specificity[1] || b.order - a.order || b.index - a.index)
+    return winner.property === 'padding-inline' ? parseFloat(winner.value) : px(winner.value)
+  }
+
+  it.each([320, 390, 768, 1440])('keeps the plate in the lowest corner of the seat off the cut of the frame at %ipx', (width) => {
+    const css = createCssResolver(sheets, { width })
+    const PLATE = 3 // How far the shadow of a plate reaches past its text box.
+    const corner = (slug: string) => {
+      const seat = seatOf(slug)
+      const at = (name: 'bottom' | 'left') => side(css, seat, 'border', name) + side(css, seat, 'padding', name) - PLATE
+      return { seat, x: at('left'), y: at('bottom') }
+    }
+    // The waves of Maré are 16px deep. The corners of Prisma and Brasa are cut at 45 degrees.
+    expect(corner('mare').y).toBeGreaterThanOrEqual(16)
+    const prisma = corner('prisma')
+    expect(prisma.x + prisma.y).toBeGreaterThanOrEqual(15)
+    const brasa = corner('brasa')
+    expect(brasa.x + brasa.y).toBeGreaterThanOrEqual(20)
+    const eclipse = corner('eclipse')
+    const radius = parseFloat(css.winners(eclipse.seat).get('border-radius')!.value)
+    const inner = radius - side(css, eclipse.seat, 'border', 'left')
+    expect(Math.hypot(Math.max(0, radius - eclipse.x), Math.max(0, radius - eclipse.y))).toBeLessThanOrEqual(inner)
+  })
+
+  it('leaves the tier badge inside the plate of the name, and the plate clear of the seal in a narrow seat', () => {
+    for (const { slug } of MULTIPLAYER_PATRON_FRAMES) {
+      for (const [width, rail, stacked] of [[320, false, true], [390, false, false], [1440, false, false], [1440, true, true]] as const) {
+        const css = createCssResolver(sheets, { width })
+        const seat = seatOf(slug, rail)
+        const where = `${slug} ${width} ${rail ? 'rail' : 'page'}`
+        expect(parseFloat(css.winners(seat.querySelector('.seat-badge-row')!).get('margin-right')!.value), where).toBe(0)
+        // Beside the crest, the name of a narrow seat has less room than the badge, which cannot wrap.
+        expect(css.winners(seat).get('display')?.value, where).toBe(stacked ? 'flex' : 'grid')
+      }
+    }
+  })
+
+  it('counts the margin of the outer ring in the width of the seat', () => {
+    const css = createCssResolver(sheets, { width: 390 })
+    for (const slug of ['aurora', 'eclipse']) {
+      const all = css.winners(seatOf(slug))
+      expect(all.get('width')?.value, slug).toBe(`calc(100% - ${2 * parseFloat(all.get('margin')!.value)}px)`)
+    }
   })
 })

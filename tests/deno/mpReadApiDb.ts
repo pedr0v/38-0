@@ -203,13 +203,15 @@ Deno.test({
             where n.nspname not in ('pg_catalog', 'information_schema')
               and has_function_privilege('mp_api_reader', p.oid, 'execute')
               and not has_function_privilege('mp_api_reader_probe_nobody', p.oid, 'execute')
-            order by 1`)
+            order by p.oid::regprocedure::text collate "C"`)
           // mp_room_auth_state and mp_room_ticket_claims (0245): the authorization state of accounts and
           // the canonical claims, tests/deno/mpRoomTicketClaimsDb.ts. mp_room_live_rooms (0250):
           // the limits across both runtimes, tests/deno/mpRoomLiveRoomsDb.ts.
           // mp_room_my_rooms and mp_room_public_rooms (0251): the lobby lists of the rooms,
           // tests/deno/mpRoomListsDb.ts. mp_room_account_exists (0255): detect deleted accounts in
-          // periodic authorization checks. Ticket preparation itself is not granted to the reader.
+          // periodic authorization checks. mp_room_writer_volume (0281) and
+          // mp_room_writer_changes (0282, 0283): the counts of the volume alert, tests/deno/mpRoomWriterVolumeDb.ts
+          // and tests/deno/mpRoomWriterChangesDb.ts. Ticket preparation itself is not granted to the reader.
           assertEquals(functions.map((row) => row.name), [
             'mp_api_player_loadout(uuid)',
             'mp_room_account_exists(uuid)',
@@ -218,6 +220,9 @@ Deno.test({
             'mp_room_my_rooms(uuid)',
             'mp_room_public_rooms()',
             'mp_room_ticket_claims(uuid)',
+            'mp_room_writer_changes(integer)',
+            'mp_room_writer_changes(integer,integer)',
+            'mp_room_writer_volume(integer)',
           ])
           // Usage on public (PUBLIC already holds it on this database; the grant keeps it when that
           // changes), create on no schema.

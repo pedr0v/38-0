@@ -1,18 +1,19 @@
 // PAUSE a member's Asaas card subscription (stops future monthly charges) WITHOUT deleting it, so the
 // saved card stays and the member can reactivate in one click — no re-checkout. Called by the client
-// (src/billing.ts) with the user's JWT; looks up asaas_subscription_id and sets its status to INACTIVE.
+// (src/billing.ts) with the user's JWT; looks up asaas_subscription_id, sets its status to INACTIVE and
+// removes the charges Asaas already generated for it, which a pause alone leaves to bill the card.
 // We DON'T revoke access immediately — they keep membership until paid_until, then it lapses on its own.
 // asaas_canceled=true marks it paused so the UI shows "Reativar". A PIX-only member has no subscription.
-// During the 7-day free trial (docs/member-trial.md) the subscription is REMOVED instead: a paused
-// subscription keeps the pending first charge, which would still bill the card on day 7.
+// During the 7-day free trial (docs/member-trial.md) the subscription is REMOVED instead: nothing was
+// paid, so there is nothing to resume.
 // Deploy: `supabase functions deploy asaas-cancel`.
 // Secrets needed: ASAAS_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
+import { AsaasRefusal, asaasFailure, pauseAsaasAgain, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
 import { closeRemovedSubscriptionCharges, removeAsaasSubscription } from '../_shared/memberTrial.ts'
 import { withSentry } from '../_shared/sentry.ts'
 
 const ASAAS_KEY = Deno.env.get('ASAAS_API_KEY')!
-const ASAAS_API = 'https://api.asaas.com/v3'
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -79,17 +80,34 @@ Deno.serve(withSentry('asaas-cancel', async (req) => {
     }
 
     // Pause it (status INACTIVE): stops generating charges, keeps the subscription + card so it can resume.
-    const res = await fetch(`${ASAAS_API}/subscriptions/${subId}`, {
-      method: 'PUT',
-      headers: { access_token: ASAAS_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: 'INACTIVE' }),
-    })
-    const data = await res.json()
-    if (!res.ok) {
-      console.error('[asaas-cancel] error', res.status, JSON.stringify(data))
-      return json({ error: data?.errors?.[0]?.description || 'asaas-error' }, 400)
+    try {
+      await updateAsaasSubscription(ASAAS_KEY, subId, { status: 'INACTIVE' })
+    } catch (error) {
+      console.error('[asaas-cancel] subscription not paused', asaasFailure(error))
+      return json({ error: (error instanceof AsaasRefusal && error.description) || 'asaas-error' }, 400)
     }
-    await admin.from('profiles').update({ asaas_canceled: true }).eq('id', user.id)
+    // From here on a failure never reads as canceled: every step repeats, so trying again finishes it.
+    try {
+      await removeOpenAsaasCharges(ASAAS_KEY, subId)
+    } catch (error) {
+      console.error('[asaas-cancel] open charges not removed', asaasFailure(error))
+      return json({ error: 'asaas-error' }, 503)
+    }
+    const { error: flagError } = await admin.from('profiles')
+      .update({ asaas_canceled: true }).eq('id', user.id).eq('asaas_subscription_id', subId)
+    if (flagError) console.error('[asaas-cancel] cancel not saved', flagError.code ?? 'unknown')
+    // A resume may have made the card active after the pause above and before this write, and the app
+    // would call canceled a card that charges. An error can be a lost answer to a write that was made,
+    // so it goes through here too. Pausing twice changes nothing otherwise.
+    const again = await pauseAsaasAgain(ASAAS_KEY, subId, 'asaas-cancel')
+    if (!again.paused || !again.chargesRemoved) {
+      // While something can still bill the card, the app keeps the cancel button: trying again finishes it.
+      const { error: reopenError } = await admin.from('profiles')
+        .update({ asaas_canceled: false }).eq('id', user.id).eq('asaas_subscription_id', subId)
+      if (reopenError) console.error('[asaas-cancel] subscription may still charge: profile may say canceled', reopenError.code ?? 'unknown')
+      return json({ error: 'asaas-error' }, 503)
+    }
+    if (flagError) return json({ error: 'cancel-not-saved' }, 503)
 
     return json({ ok: true })
   } catch (e) {

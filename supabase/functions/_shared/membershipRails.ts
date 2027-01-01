@@ -985,7 +985,7 @@ export async function renewalPriceStepsReport(
  * The tier a rail bills, as billing recorded it for the subscription: the plan of its newest row
  * that names one (a payment, a checkout claim). Null when no row of this account says.
  */
-async function recordedRailTier(
+export async function recordedRailTier(
   db: BillingDbClient,
   provider: 'asaas' | 'woovi',
   userId: string,

@@ -5,7 +5,7 @@
 // as a button in the actions block, and it never reaches the provider before the alternatives step.
 import './dom-setup'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 
 import { AuthCtx, type AuthValue } from '../src/authContext'
 import { Subscription } from '../src/screens/Subscription'
@@ -49,6 +49,13 @@ vi.mock('../src/native', async (importOriginal) => ({
   isNativeExperience: () => platformMocks.platform !== 'web',
   nativeStoreProvider: () => platformMocks.platform === 'ios' ? 'apple' : platformMocks.platform === 'android' ? 'google' : null,
 }))
+
+// No rail of the website offers the move back to Membro today. The tests of that flow open it here.
+const planSwitch = vi.hoisted(() => ({ open: false }))
+vi.mock('../src/membershipTiers', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../src/membershipTiers')>()
+  return { ...actual, planSwitchOffered: (rail: SubscriptionRail) => planSwitch.open || actual.planSwitchOffered(rail) }
+})
 
 vi.mock('../src/membershipManage', () => ({
   fetchSubscriptionStatus: manageMocks.fetchSubscriptionStatus,
@@ -152,6 +159,7 @@ beforeEach(() => {
   delete (window as unknown as { gtag?: unknown }).gtag
   platformMocks.platform = 'web'
   billingMocks.pixRecurring = false
+  planSwitch.open = false
   manageMocks.status = status()
   manageMocks.fetchSubscriptionStatus.mockImplementation(async () => manageMocks.status)
   manageMocks.scheduleDowngrade.mockResolvedValue({ ok: true, action: 'scheduled', effectiveAt: null, status: null })
@@ -171,6 +179,107 @@ describe('subscription page states', () => {
     expect(onBenefits).toHaveBeenCalledWith()
     expect(screen.queryByRole('button', { name: /Cancelar/ })).toBeNull()
     expect(screen.queryByText('Cancelar assinatura')).toBeNull()
+  })
+
+  describe('the date of an access that is over', () => {
+    // 23:30 of the 26th in Brasília, already the 27th in UTC.
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] })
+      vi.setSystemTime(Date.parse('2026-12-27T02:30:00Z'))
+    })
+    afterEach(() => { vi.useRealTimers() })
+    const line = async (overrides: Partial<SubscriptionStatus>, auth: Partial<AuthValue> = {}) => {
+      manageMocks.status = status({ rail: 'none', subscriptionActive: false, renewsAt: null, ...overrides })
+      const { container } = renderPage({ provider: null, subscriptionActive: false, ...auth })
+      await waitFor(() => expect(container.querySelector('.subscription-when')).toBeTruthy())
+      return container.querySelector('.subscription-when')!.textContent
+    }
+    const free = { tier: 'free' } as const
+
+    it.each([
+      ['pt', 'Terminou em 24 de dezembro de 2026'],
+      ['en', 'Ended on December 24, 2026'],
+      ['es', 'Terminó el 24 de diciembre de 2026'],
+    ] as const)('says in %s that it ended', async (lang, text) => {
+      setLang(lang)
+      expect(await line({ ...free, paidUntil: '2026-12-24T15:00:00Z' }, { paid: false })).toBe(text)
+    })
+
+    it.each([
+      ['earlier today', '2026-12-26T15:00:00Z', 'Vence em 26 de dezembro de 2026'],
+      ['tomorrow', '2026-12-27T15:00:00Z', 'Vence em 27 de dezembro de 2026'],
+      ['next month', '2027-01-20T15:00:00Z', 'Vence em 20 de janeiro de 2027'],
+    ])('keeps the wording of a date %s', async (_case, paidUntil, text) => {
+      expect(await line({ ...free, paidUntil }, { paid: false })).toBe(text)
+    })
+
+    it('says it of a canceled card and of a canceled Stripe renewal', async () => {
+      const canceled = { ...free, subscriptionCanceled: true, paidUntil: '2026-12-24T15:00:00Z' }
+      expect(await line({ ...canceled, rail: 'asaas-card' }, { paid: false })).toBe('Terminou em 24 de dezembro de 2026')
+      cleanup()
+      expect(await line({ ...canceled, rail: 'stripe-card', renewsAt: '2026-12-23T15:00:00Z' }, { paid: false })).toBe('Terminou em 23 de dezembro de 2026')
+    })
+
+    it('leaves the date of a canceled Patrono that still has access as it was', async () => {
+      const canceled = { tier: 'patron', subscriptionCanceled: true, patronUntil: '2027-01-23T15:00:00Z', paidUntil: '2027-01-20T15:00:00Z' } as const
+      expect(await line({ ...canceled, rail: 'asaas-card' })).toBe('Vence em 23 de janeiro de 2027')
+      cleanup()
+      expect(await line({ ...canceled, rail: 'stripe-card' }, { renewsAt: null })).toBe('Vence em 20 de janeiro de 2027')
+    })
+
+    it('does not say ended of a canceled Stripe period that is over while the access goes on', async () => {
+      expect(await line({ tier: 'patron', rail: 'stripe-card', subscriptionCanceled: true, renewsAt: '2026-12-24T15:00:00Z', patronUntil: '2026-12-27T15:00:00Z' }, { patron: true }))
+        .toBe('Vence em 24 de dezembro de 2026')
+    })
+
+    it('names no date when the one of a canceled card cannot be read', async () => {
+      expect(await line({ tier: 'member', rail: 'asaas-card', subscriptionCanceled: true, paidUntil: 'not a date' })).toBe('Sem data de renovação.')
+    })
+
+    it('dates the end of the whole access when both clocks are over', async () => {
+      expect(await line({ ...free, patronUntil: '2026-12-10T15:00:00Z', paidUntil: '2026-12-24T15:00:00Z' }, { paid: false }))
+        .toBe('Terminou em 24 de dezembro de 2026')
+    })
+
+    describe('of the Patrono of a member', () => {
+      const member = { tier: 'member', rail: 'pix-once', patronUntil: '2026-12-24T15:00:00Z', paidUntil: '2027-01-20T15:00:00Z' } as const
+
+      it.each([
+        ['pt', 'Vence em 20 de janeiro de 2027'],
+        ['en', 'Ends on January 20, 2027'],
+        ['es', 'Vence el 20 de enero de 2027'],
+      ] as const)('gives way to the Membro date in %s', async (lang, text) => {
+        setLang(lang)
+        expect(await line(member)).toBe(text)
+      })
+
+      it('gives way to it on a canceled card too', async () => {
+        expect(await line({ ...member, rail: 'asaas-card', subscriptionCanceled: true })).toBe('Vence em 20 de janeiro de 2027')
+      })
+
+      it.each([
+        ['nothing renews', { rail: 'none' }],
+        ['nothing renews and an old renewal date is left', { rail: 'none', renewsAt: '2026-12-21T15:00:00Z' }],
+        ['the renewal is canceled', { rail: 'asaas-card', subscriptionCanceled: true }],
+        ['the renewal is on and has no date', { rail: 'stripe-card', subscriptionActive: true }],
+      ] as [string, Partial<SubscriptionStatus>][])('is not shown when the Membro has no date and %s', async (_case, overrides) => {
+        expect(await line({ ...member, paidUntil: null, ...overrides })).toBe('Sem data de renovação.')
+      })
+
+      it('leaves a renewal that is on, a canceled Stripe renewal and a lifetime Membro as they were', async () => {
+        const renewsAt = '2027-01-05T15:00:00Z'
+        expect(await line({ ...member, rail: 'asaas-card', subscriptionActive: true, renewsAt })).toBe('Renova em 05 de janeiro de 2027')
+        cleanup()
+        expect(await line({ ...member, rail: 'stripe-card', subscriptionCanceled: true, renewsAt })).toBe('Vence em 05 de janeiro de 2027')
+        cleanup()
+        expect(await line({ ...member, rail: 'lifetime', lifetimeMember: true })).toBe('Vitalício — enquanto o 38-0 existir.')
+      })
+    })
+
+    it('leaves a running Patrono dated by its own clock', async () => {
+      expect(await line({ tier: 'patron', rail: 'pix-once', patronUntil: '2027-01-10T15:00:00Z', paidUntil: '2027-02-20T15:00:00Z' }, { patron: true }))
+        .toBe('Vence em 10 de janeiro de 2027')
+    })
   })
 
   // Owner's decision of 18/11: the Member to Patrono upgrade ended. This page sells no Patrono and
@@ -244,6 +353,7 @@ describe('subscription page states', () => {
   })
 
   it('lets a recurring patron schedule the move back to Membro', async () => {
+    planSwitch.open = true
     manageMocks.status = status({ tier: 'patron', rail: 'woovi-pix-recurring', patronUntil: '2026-11-04T00:00:00.000Z', savedMemberDays: 12 })
     renderPage({ patron: true, provider: 'woovi' })
 
@@ -254,6 +364,7 @@ describe('subscription page states', () => {
   })
 
   it('asks a PIX mandate patron to authorize the replacement charge', async () => {
+    planSwitch.open = true
     manageMocks.status = status({ tier: 'patron', rail: 'woovi-pix-recurring', patronUntil: '2026-11-04T00:00:00.000Z' })
     manageMocks.scheduleDowngrade.mockResolvedValue({
       ok: true, action: 'authorize-mandate', effectiveAt: null, brCode: '00020126PIXCODE', status: null,
@@ -265,10 +376,23 @@ describe('subscription page states', () => {
     expect(screen.getByText('00020126PIXCODE')).toBeTruthy()
   })
 
-  it('shows a scheduled downgrade with an undo', async () => {
+  it('says so when the server refuses the move, and leaves the page usable', async () => {
+    planSwitch.open = true
+    manageMocks.status = status({ tier: 'patron', rail: 'asaas-card', patronUntil: '2026-11-04T00:00:00.000Z' })
+    manageMocks.scheduleDowngrade.mockResolvedValue({ ok: false, error: 'rail-not-downgradable' })
+    const { container } = renderPage({ patron: true })
+
+    const button = await screen.findByRole<HTMLButtonElement>('button', { name: 'Voltar para Membro no fim do ciclo' })
+    fireEvent.click(button)
+    expect(await screen.findByText('Não consegui agendar agora.')).toBeTruthy()
+    expect(container.textContent).not.toContain('rail-not-downgradable')
+    expect(button.disabled).toBe(false)
+  })
+
+  it.each(['asaas-card', 'woovi-pix-recurring', 'stripe-card'] as const)('shows a downgrade scheduled on %s with an undo', async (rail) => {
     manageMocks.status = status({
       tier: 'patron',
-      rail: 'asaas-card',
+      rail,
       patronUntil: '2026-11-04T00:00:00.000Z',
       pendingChange: { kind: 'downgrade-member', effectiveAt: '2026-11-04T00:00:00.000Z' },
     })
@@ -357,12 +481,12 @@ describe('cancel is always the last door', () => {
     expect(billingMocks.manageSubscription).not.toHaveBeenCalled()
   })
 
-  it('offers the downgrade as the alternative for a patron, then cancels for real', async () => {
+  it('offers a patron no alternative, then cancels for real', async () => {
     manageMocks.status = status({ tier: 'patron', rail: 'asaas-card', patronUntil: '2026-11-04T00:00:00.000Z' })
     renderPage({ patron: true })
 
     fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
-    expect(screen.getAllByRole('button', { name: /Voltar para Membro no fim do ciclo/ }).length).toBeGreaterThan(0)
+    expect(screen.queryByRole('button', { name: /Voltar para Membro/ })).toBeNull()
     expect(screen.queryByRole('button', { name: /Trocar para PIX avulso/ })).toBeNull()
     // No pause today: no rail supports it, so the option stays off the page.
     expect(screen.queryByRole('button', { name: /Pausar por 30 dias/ })).toBeNull()
@@ -549,18 +673,19 @@ describe('the store builds leave the move back to Membro to the website', () => 
     return status({ tier: 'patron', rail, patronUntil: '2026-11-04T00:00:00.000Z', ...overrides })
   }
 
-  it.each(recurringWebRails)('still moves a %s Patrono back to Membro on the website, from the actions and before cancelling', async (rail, provider) => {
+  it.each(recurringWebRails)('offers a %s Patrono no move back to Membro on the website, neither in the actions nor before cancelling', async (rail, provider) => {
     manageMocks.status = patron(rail)
     const { container } = renderPage({ patron: true, provider })
 
-    expect(await screen.findByRole('button', { name: 'Voltar para Membro no fim do ciclo' })).toBeTruthy()
-    expect(container.querySelector('.subscription-actions')?.textContent).toBe('Voltar para Membro no fim do ciclo')
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar assinatura' }))
-    expect(container.querySelector('.subscription-cancel-alts')?.textContent).toBe('Voltar para Membro no fim do ciclo')
-    expect(screen.queryByText(/fora do app/)).toBeNull()
+    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar assinatura' }))
+    expect(screen.getByRole('heading', { name: 'Antes de cancelar' })).toBeTruthy()
+    expect(container.querySelector('.subscription-actions')?.childNodes).toHaveLength(0)
+    expect(container.querySelector('.subscription-cancel-alts')).toBeNull()
+    expect(container.textContent).not.toMatch(/Voltar para Membro|fora do app/)
   })
 
   it.each(mandateTexts)('still asks a PIX Automático Patrono on the website for the new authorization, with the PIX code (%s)', async (lang, button, request, codeLabel) => {
+    planSwitch.open = true
     setLang(lang)
     manageMocks.status = patron('woovi-pix-recurring')
     manageMocks.scheduleDowngrade.mockResolvedValue(mandateAnswer)
@@ -575,6 +700,7 @@ describe('the store builds leave the move back to Membro to the website', () => 
   // The PIX code has a gate of its own: whatever fills the mandate, a page inside the apps never
   // shows it. Here the website gets the code, then the same page renders inside an app.
   it.each(['ios', 'android'] as const)('never shows a PIX code waiting for authorization inside the %s app', async (platform) => {
+    planSwitch.open = true
     manageMocks.status = patron('woovi-pix-recurring')
     manageMocks.scheduleDowngrade.mockResolvedValue(mandateAnswer)
     const page = () => (
@@ -773,15 +899,22 @@ describe('the step before cancelling only points at alternatives it shows', () =
     ['en', 'One of these may be enough. Either way, your access runs until the date you already paid for.', 'Whether you cancel or not, your access runs until the date you already paid for.'],
     ['es', 'Quizá alguna de estas sirva. De cualquier modo, tu acceso llega hasta la fecha ya pagada.', 'Canceles o no, tu acceso llega hasta la fecha ya pagada.'],
   ] as const
+  // The lead of a Patrono on the website: what cancelling does to Patrono, then the way to Membro.
+  const patronLeads = [
+    ['pt', 'Cancelando, você segue Patrono até a data já paga. Depois, pode assinar Membro.'],
+    ['en', 'If you cancel, you stay Patron until the date you already paid for. After that, you can subscribe to Member.'],
+    ['es', 'Si cancelas, sigues siendo Patrono hasta la fecha ya pagada. Después, puedes suscribirte a Miembro.'],
+  ] as const
+  const webPatronRails = [['asaas-card', 'asaas'], ['woovi-pix-recurring', 'woovi'], ['stripe-card', 'stripe']] as const
   // Every recurring rail of the website, per tier, with the provider the account reports and the
-  // alternative the website offers before cancelling.
+  // alternative the website offers before cancelling, if any.
   const webAccounts = [
     ['member', 'asaas-card', 'asaas', 'Trocar para PIX avulso, sem renovação'],
     ['member', 'woovi-pix-recurring', 'woovi', 'Trocar para PIX avulso, sem renovação'],
     ['member', 'stripe-card', 'stripe', 'Trocar para PIX avulso, sem renovação'],
-    ['patron', 'asaas-card', 'asaas', 'Voltar para Membro no fim do ciclo'],
-    ['patron', 'woovi-pix-recurring', 'woovi', 'Voltar para Membro no fim do ciclo'],
-    ['patron', 'stripe-card', 'stripe', 'Voltar para Membro no fim do ciclo'],
+    ['patron', 'asaas-card', 'asaas', null],
+    ['patron', 'woovi-pix-recurring', 'woovi', null],
+    ['patron', 'stripe-card', 'stripe', null],
   ] as const
 
   function account(tier: 'member' | 'patron', rail: SubscriptionRail, overrides: Partial<SubscriptionStatus> = {}): SubscriptionStatus {
@@ -798,13 +931,13 @@ describe('the step before cancelling only points at alternatives it shows', () =
     }
   }
 
-  it.each(webAccounts)('keeps the lead and the alternative before cancelling for a %s on %s on the website', async (tier, rail, provider, alternative) => {
+  it.each(webAccounts)('matches the lead before cancelling to the alternative of a %s on %s on the website', async (tier, rail, provider, alternative) => {
     manageMocks.status = account(tier, rail)
     const { container } = renderPage({ provider, patron: tier === 'patron' })
 
     const step = await openCancelStep(container)
-    expect(step.lead).toBe(leads[0][1])
-    expect(step.alts?.textContent).toBe(alternative)
+    expect(step.lead).toBe(alternative ? leads[0][1] : patronLeads[0][1])
+    expect(step.alts?.textContent ?? null).toBe(alternative)
   })
 
   it.each(leads)('says only that access runs until the paid date to a store subscription, also on the website (%s)', async (lang, _withAlternatives, lead) => {
@@ -817,14 +950,31 @@ describe('the step before cancelling only points at alternatives it shows', () =
     expect(step.alts).toBeNull()
   })
 
-  it('says only that to a Patrono whose move back to Membro is already scheduled', async () => {
-    manageMocks.status = account('patron', 'asaas-card', { pendingChange: { kind: 'downgrade-member', effectiveAt: '2026-11-04T00:00:00.000Z' } })
-    const { container } = renderPage({ patron: true })
+  it.each(webPatronRails.flatMap(([rail, provider]) => patronLeads.map(([lang, lead]) => [rail, lang, provider, lead] as const)))(
+    'tells a Patrono on %s on the website that Patrono runs until the paid date and Membro comes after (%s)',
+    async (rail, lang, provider, lead) => {
+      setLang(lang)
+      manageMocks.status = account('patron', rail)
+      const { container } = renderPage({ provider, patron: true })
 
-    const step = await openCancelStep(container)
-    expect(step.lead).toBe(leads[0][2])
-    expect(step.alts).toBeNull()
-  })
+      const step = await openCancelStep(container)
+      expect(step.lead).toBe(lead)
+      expect(step.alts).toBeNull()
+    },
+  )
+
+  it.each(webPatronRails.flatMap(([rail, provider]) => leads.map(([lang, , lead]) => [rail, lang, provider, lead] as const)))(
+    'says only that access runs until the paid date to a Patrono on %s whose move back to Membro is already scheduled (%s)',
+    async (rail, lang, provider, lead) => {
+      setLang(lang)
+      manageMocks.status = account('patron', rail, { pendingChange: { kind: 'downgrade-member', effectiveAt: '2026-11-04T00:00:00.000Z' } })
+      const { container } = renderPage({ provider, patron: true })
+
+      const step = await openCancelStep(container)
+      expect(step.lead).toBe(lead)
+      expect(step.alts).toBeNull()
+    },
+  )
 
   describe.each(['ios', 'android'] as const)('%s app', (platform) => {
     beforeEach(() => {

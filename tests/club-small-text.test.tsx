@@ -29,8 +29,6 @@ const SEALS = [
   '.club-controls fieldset>.club-tier-tag',
   '.club-frame-options>button>small',
   '.club-frame-options>button>.club-option-lock',
-  '.club-options .member-badge',
-  '.club-profile-membership .member-badge',
 ]
 
 /** Every font size of a stylesheet, the smallest bound of a clamp() included. A size it cannot read in px fails. */

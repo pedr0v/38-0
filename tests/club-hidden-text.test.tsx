@@ -6,7 +6,7 @@
 import './dom-setup'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BackButton } from '../src/components/BackButton'
 import { ClubCustomizer } from '../src/components/ClubCustomizer'
@@ -15,9 +15,15 @@ import type { ClubProfile } from '../src/clubProfile'
 import { setLang } from '../src/i18n'
 import { MULTIPLAYER_PATRON_FRAMES, type MultiplayerMedalAward } from '../src/multiplayerMedals'
 import { MULTIPLAYER_PROFILE_THEME_META } from '../src/multiplayerProfile'
-import { contrastRatio, createCssResolver, over, type CssResolver, type Rgba } from './css-computed'
+import type { PatronSeasonFrameWindow } from '../src/patronSeasonFrames'
+import { createCssResolver, gradientCentre, over, textContrast as contrast, type Rgba } from './css-computed'
 
 vi.mock('../src/clubProfile', () => ({ saveClubProfile: vi.fn() }))
+const season = vi.hoisted(() => ({ window: null as PatronSeasonFrameWindow | null }))
+vi.mock('../src/patronSeasonFrames', async (original) => ({
+  ...await original<typeof import('../src/patronSeasonFrames')>(),
+  fetchPatronSeasonFrameWindow: async () => season.window,
+}))
 
 const read = (path: string) => readFileSync(resolve(__dirname, path), 'utf8')
 const STYLESHEETS = ['../src/index.css', '../src/components/ClubIdentity.css', '../src/components/ClubProfileIdentity.css', '../src/screens/MultiplayerProfile.css', '../src/components/ClubCustomizer.css'].map(read)
@@ -33,27 +39,11 @@ const member = { isMember: true }
 const patron = { isMember: true, isPatron: true }
 const medals = ['arena_champion_1', 'season_top_10', 'arena_season_5_champion'].map((medalKey, i) => ({ id: `m${i}`, medalKey, awardedAt: '2026-01-01', sourceSeasonNumber: 1 })) as unknown as MultiplayerMedalAward[]
 
-/** The contrast of a text on what shows behind it, dimmed by the opacity of each ancestor. A `surface` is what shows behind `from`. */
-function contrast(css: CssResolver, text: Element, surface?: Rgba, from = text): number {
-  const chain: Element[] = []
-  for (let node: Element | null = text; node; node = node.parentElement) chain.unshift(node)
-  let behind: Rgba = css.discPaint(document.documentElement)
-  let dim = 1
-  for (const node of chain) {
-    dim *= Number(css.winners(node).get('opacity')?.value ?? 1)
-    if (surface && node === from) behind = surface
-    // The paper of a member frame is a gradient layer inside its border.
-    const own = node.matches('.player-actions-profile-frame:not(.is-patron-frame)') ? css.discPaint(node) : css.background(node).color
-    behind = over({ ...own, a: own.a * dim }, behind)
-  }
-  const ink = css.textColor(text)
-  return contrastRatio(over({ ...ink, a: ink.a * dim }, behind), behind)
-}
-
 const open = (profile: ClubProfile) => render(<main className="app"><ClubCustomizer profile={profile} medals={medals} onBack={() => {}} onSaved={() => {}} /></main>).container
 
 afterEach(() => {
   cleanup()
+  season.window = null
   delete document.documentElement.dataset.theme
 })
 
@@ -77,7 +67,13 @@ describe.each(['light', 'dark'] as const)('club editor, %s theme', (theme) => {
     const container = paint(owner({ ...patron, theme: card }))
     const texts = [...container.querySelectorAll('.club-public-preview :is(.club-player-title,h2,p,.club-preview-stats small,.club-preview-stats strong)')]
     expect(texts.length).toBeGreaterThan(8)
-    for (const text of texts) expect(contrast(css, text, card === 'stadium' ? GRASS : undefined), text.textContent!).toBeGreaterThanOrEqual(4.5)
+    const preview = container.querySelector('.club-public-preview')!
+    // The gold wash is see-through: the paper of the page and its dots of 7% ink show behind it. It is
+    // brightest in the middle of its gradient, and it moves: any text can sit there.
+    const dot = over({ ...css.textColor(document.body), a: 0.07 }, css.background(document.body).color)
+    const gold = () => over(gradientCentre(css.background(preview).images[0], css.textColor(preview)), dot)
+    const surface = card === 'stadium' ? GRASS : card === 'gold' ? gold() : undefined
+    for (const text of texts) expect(contrast(css, text, surface), text.textContent!).toBeGreaterThanOrEqual(4.5)
   })
 
   it('shows the READY seal of the room card', () => {
@@ -116,6 +112,31 @@ describe.each(['light', 'dark'] as const)('club editor, %s theme', (theme) => {
     const withIcon = [...container.querySelectorAll('.club-frame-options>button>:has(>.player-actions-frame-medal)')]
     expect(withIcon).toHaveLength(1 + medals.length + MULTIPLAYER_PATRON_FRAMES.length)
     for (const sample of withIcon) expect(css.winners(sample).get('padding-inline')?.value, sample.className).toBe('29px 0')
+  })
+})
+
+describe('frame samples', () => {
+  it.each([320, 390, 768, 901, 1440])('are wide enough for the icon, two wide initials and the corner inlay at %i px', (width) => {
+    setLang('pt')
+    const container = open(owner(patron))
+    const css = createCssResolver(STYLESHEETS, { width })
+    const options = container.querySelector('#club-frame>.club-options')!
+    const columns = css.winners(options).get('grid-template-columns')?.value
+    const floor = Number(/^repeat\(auto-fill,minmax\((\d+)px,1fr\)\)$/.exec(columns ?? '')?.[1])
+    const button = css.winners(options.querySelector(':scope>button')!)
+    const padding = Number.parseFloat(button.get('padding')!.value)
+    const border = Number.parseFloat(button.get('border')!.value)
+    expect(floor - 2 * (padding + border)).toBeGreaterThanOrEqual(74)
+    // The category titles take a row of their own, not a column.
+    for (const title of options.querySelectorAll('.club-option-category')) expect(css.winners(title).get('grid-column')?.value).toBe('1/-1')
+  })
+
+  it.each([320, 390, 768, 901, 1440])('leave the note of the season frames a whole row at %i px', async (width) => {
+    setLang('pt')
+    season.window = { seasonNumber: 7, medalKeys: ['patron_s7_listrada', 'patron_s7_faixa', 'patron_s7_aros'] }
+    const container = open(owner())
+    const note = await waitFor(() => container.querySelector('.club-season-frames>.club-season-frames-note') ?? Promise.reject(new Error('no note')))
+    expect(createCssResolver(STYLESHEETS, { width }).winners(note).get('grid-column')?.value).toBe('1/-1')
   })
 })
 

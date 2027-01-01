@@ -8,6 +8,7 @@ import type { Confirmation } from '../confirmedRequest'
 import { useConfirmedAction } from '../useConfirmedAction'
 import { useLostFocusReturn } from '../useLostFocusReturn'
 import { isNativeExperience, nativeStoreProvider } from '../native'
+import { brasiliaDaysUntil } from '../memberTrialDates'
 import { BackButton } from '../components/BackButton'
 import { MemberTrialBlock } from '../components/MemberTrialBlock'
 import { MembershipBadge } from '../components/MembershipBadge'
@@ -33,6 +34,7 @@ import { AnnualSwitchOffer } from '../components/AnnualSwitchOffer'
 import {
   membershipPlanShortLabel,
   membershipTierLabel,
+  planSwitchOffered,
   type SubscriptionRail,
   type SubscriptionStatus,
 } from '../membershipTiers'
@@ -178,9 +180,21 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // Stripe members carry no paid_until, and Stripe ends the subscription (and the access) on that date,
   // before the grace days of a card Patrono clock.
   const stripeEnds = rail === 'stripe-card' && !!status?.subscriptionCanceled
-  const endDate = stripeEnds
-    ? renewDate ?? fmtDate(status?.paidUntil ?? null)
-    : fmtDate(status?.patronUntil ?? status?.paidUntil ?? auth.paidUntil ?? null)
+  const patronEnd = status?.patronUntil, memberEnd = status?.paidUntil
+  // Only a running Patrono is dated by its own clock. A member's Patrono is over, and an access that is
+  // over ended with its Membro clock, which outlasts the Patrono one.
+  const accessEnd = (stripeEnds
+    ? status?.renewsAt ?? auth.renewsAt ?? memberEnd
+    : (tier === 'patron' ? patronEnd ?? memberEnd : tier === 'member' ? memberEnd : memberEnd ?? patronEnd) ?? auth.paidUntil) ?? null
+  const endDate = fmtDate(accessEnd)
+  const ended = tier === 'free' && !!endDate && brasiliaDaysUntil(Date.parse(accessEnd!), openedAt) < 0
+  const endLine = ended
+    ? L(`Terminou em ${endDate}`, `Ended on ${endDate}`, `Terminó el ${endDate}`)
+    : L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
+  const canceled = !!status?.subscriptionCanceled
+  const renews = !!status?.subscriptionActive && !canceled
+  // The renewal date of a Patrono that is over can stay on the profile of a member with nothing that renews.
+  const staleRenewal = canceled || (!!status && !renews && tier === 'member' && !!patronEnd)
   const pendingDate = fmtDate(status?.pendingChange?.effectiveAt ?? null)
 
   // A member whose time came from a one-off PIX has nothing that renews. The website offers PIX
@@ -401,13 +415,14 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
   // authorization (`authorize-mandate`), a payment outside the store. Inside the apps that change and
   // its undo stay out, and the page says where the plan changes instead (lead's decision, t_ef74ae7d).
   const webPatronRenewal = tier === 'patron' && !lifetime && rail !== 'native' && isRecurringRail(rail)
-  const showDowngradeAlternative = webPatronRenewal && !status?.pendingChange && webBilling
+  const webPatronWithoutChange = webPatronRenewal && !status?.pendingChange && webBilling
+  const showDowngradeAlternative = webPatronWithoutChange && planSwitchOffered(rail)
   // The one-off PIX is a website plan. Inside the apps Benefícios sells store plans only.
   const showOneOffAlternative = tier === 'member' && !lifetime && isRecurringRail(rail) && rail !== 'native' && webBilling
   // No rail exposes a pause today. The option appears here the moment one does.
   const showPauseAlternative = false
-  // With none of them to show, the step says only that access runs until the paid date, so its lead
-  // never points at a list that is not there (t_0607bcca).
+  // With none of them to show, the step's lead never points at a list that is not there (t_0607bcca).
+  // A Patrono on the website reads there the one way to Membro; everyone else, only the paid date.
   const hasCancelAlternative = showDowngradeAlternative || showOneOffAlternative || showPauseAlternative
   // Inside the apps a canceled renewal leaves nothing to cancel, and the apps open no portal to resume
   // it. The website keeps its way to the Stripe portal, where a member can also resume the renewal.
@@ -450,12 +465,12 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
         {!trialBlock && <p className="subscription-when">
           {lifetime
             ? L('Vitalício — enquanto o 38-0 existir.', 'Lifetime — for as long as 38-0 exists.', 'Vitalicio — mientras 38-0 exista.')
-            : status?.subscriptionCanceled || (status && !status.subscriptionActive && endDate)
-              ? L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
-              : renewDate
+            : status && !renews && endDate
+              ? endLine
+              : renewDate && !staleRenewal
                 ? L(`Renova em ${renewDate}`, `Renews on ${renewDate}`, `Se renueva el ${renewDate}`)
                 : endDate
-                  ? L(`Vence em ${endDate}`, `Ends on ${endDate}`, `Vence el ${endDate}`)
+                  ? endLine
                   : L('Sem data de renovação.', 'No renewal date.', 'Sin fecha de renovación.')}
         </p>}
         {tier === 'patron' && (status?.savedMemberDays ?? 0) > 0 && (
@@ -589,11 +604,17 @@ export function Subscription({ onBack, onSignIn, onBenefits, onCheckoutPlan }: P
                     'One of these may be enough. Either way, your access runs until the date you already paid for.',
                     'Quizá alguna de estas sirva. De cualquier modo, tu acceso llega hasta la fecha ya pagada.',
                   )
-                : L(
-                    'Cancelando ou não, seu acesso vai até a data já paga.',
-                    'Whether you cancel or not, your access runs until the date you already paid for.',
-                    'Canceles o no, tu acceso llega hasta la fecha ya pagada.',
-                  )}</p>
+                : webPatronWithoutChange
+                  ? L(
+                      'Cancelando, você segue Patrono até a data já paga. Depois, pode assinar Membro.',
+                      'If you cancel, you stay Patron until the date you already paid for. After that, you can subscribe to Member.',
+                      'Si cancelas, sigues siendo Patrono hasta la fecha ya pagada. Después, puedes suscribirte a Miembro.',
+                    )
+                  : L(
+                      'Cancelando ou não, seu acesso vai até a data já paga.',
+                      'Whether you cancel or not, your access runs until the date you already paid for.',
+                      'Canceles o no, tu acceso llega hasta la fecha ya pagada.',
+                    )}</p>
               {hasCancelAlternative && (
                 <div className="subscription-cancel-alts">
                   {showDowngradeAlternative && (

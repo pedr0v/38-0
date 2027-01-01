@@ -33,6 +33,7 @@ export const SOURCES = {
     'import-cycles': 'dead-code',
     eslint: 'eslint',
   },
+  mutation: { mutation: 'mutation' },
 }
 /** @type {Record<string, string[]>} */
 export const GATES = {
@@ -42,6 +43,7 @@ export const GATES = {
   build: ['build'],
   functions: ['functions-check', 'vitest'],
   db: ['db-verify'],
+  mutation: ['properties', 'mutation'],
 }
 
 const digest = text => createHash('sha256').update(text).digest('hex')
@@ -207,6 +209,7 @@ export function collect({ job, status, steps, raw, cwd }) {
     from('import-cycles', data => add('import-cycles', lintRows(cycleFindings(data.added))))
     from('eslint', data => add('eslint', lintRows(data)))
   }
+  if ('mutation' in expected) from('mutation', data => add('mutation', data.map(row => ({ kind: 'mutation', ...row }))))
   const gates = Object.fromEntries((GATES[job] ?? []).map(id => [id, steps?.[id]?.outcome ?? 'skipped']))
   rows.push({ kind: 'job_snapshot', status, gates, sources, failure_classification: classifyFailure(job, status, gates, rows) })
   return rows

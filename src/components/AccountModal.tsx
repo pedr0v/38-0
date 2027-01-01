@@ -61,7 +61,8 @@ import {
   patronEndsInStore,
   patronNoticeEnd,
 } from '../planExpiry'
-import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
+import { memberOutlivesPatron } from '../profileBilling'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, reactivationRefusal, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
 import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
 import { MembershipGiftForm } from './MembershipGiftForm'
@@ -70,6 +71,9 @@ import {
   checkoutAlreadyOwned, checkoutAlreadyOwnedCopy, checkoutStepTitle, forgetCheckoutForOAuth, rememberCheckoutForOAuth,
   waitingCheckoutAnalytics, waitingCheckoutLabel, waitingCheckoutOf, type WaitingCheckout,
 } from '../checkoutSignIn'
+import {
+  holdSocialSignIn, releaseSocialSignIn, releaseSocialSignInOnReturn, useHeldSocialSignIn, type SocialProvider,
+} from '../socialSignInHold'
 import { pendingReferralCode } from '../referrals'
 import { ReferralCodeEntry } from './ReferralCodeEntry'
 import { ClubPicker } from './ClubPicker'
@@ -115,7 +119,8 @@ type ActiveWooviCheckout = {
 }
 /** A card offer whose Asaas checkout asked for the payer's name and CPF/CNPJ. */
 type PayerCheckout = { plan: CheckoutPlan; userId: string }
-type Notice = { text: string; tone: 'error' | 'info' }
+// `refusal`: the code of a reactivation refusal, worded by the profile on screen.
+type Notice = { text: string; tone: 'error' | 'info'; refusal?: string }
 
 function fmtWait(ms: number): string {
   const totalHours = Math.max(1, Math.ceil(ms / (60 * 60 * 1000)))
@@ -242,7 +247,7 @@ export function AccountModal({
   // `busy` holds every button of the drawer while any action runs; this names the action, so a
   // purchase in flight does not read "Restoring…" or "Opening…" on the other buttons.
   const [otherAction, setRunningAction] = useState<'discord' | null>(null)
-  const [socialProvider, setSocialProvider] = useState<'apple' | 'google' | null>(null)
+  const socialProvider = useHeldSocialSignIn()
   const [captchaToken, setCaptchaToken] = useState<string | null>(null)
   const [captchaBridgeReady, setCaptchaBridgeReady] = useState(false)
   const [captchaBridgeTimedOut, setCaptchaBridgeTimedOut] = useState(false)
@@ -292,7 +297,9 @@ export function AccountModal({
   const [sessionRun, setSessionRun] = useState<{ owner: Confirmation; action: 'manage' | 'reactivate' | 'checkout' | 'restore' } | null>(null)
   const sessionAction = sessionRun?.owner === session ? sessionRun.action : null
   const signingOut = !!auth.signingOut
-  const busy = otherBusy || !!pending || !!sessionAction || signingOut
+  // A sign-in finished in another tab shows the account here: the hold is only for the sign-in buttons.
+  const signingInSocially = !!socialProvider && !auth.isRegistered
+  const busy = otherBusy || signingInSocially || !!pending || !!sessionAction || signingOut
   const runningAction = pending?.surface === 'account_cancel' ? 'manage' : sessionAction ?? otherAction
   // A session that ends leaves a fresh sign-in, here or from another tab. It follows the session and not
   // the end of signOut(): by then the player may have asked for the next code.
@@ -686,10 +693,12 @@ export function AccountModal({
     // On success, onAuthStateChange swaps this modal to the signed-in view automatically.
   }
 
-  const startSocialSignIn = async (provider: 'apple' | 'google') => {
+  const startSocialSignIn = async (provider: SocialProvider) => {
+    if (!holdSocialSignIn(provider)) return
+    let leaving = false
     trackAuthMethod(provider)
     void nativeImpact(ImpactStyle.Light)
-    setBusy(true); setSocialProvider(provider); setMsg(null)
+    setMsg(null)
     // On the website Apple and Google take the page, and this drawer's state goes with it: the
     // purchase of the step waits in the tab, and App opens its payment on the way back.
     if (checkoutStep) rememberCheckoutForOAuth(checkoutStep)
@@ -699,6 +708,8 @@ export function AccountModal({
       : L('Não consegui entrar com o Google.', 'Couldn\'t sign in with Google.', 'No pude entrar con Google.')
     try {
       const r = provider === 'apple' ? await auth.signInWithApple() : await auth.signInWithGoogle()
+      // The app opens the provider in a browser over it and stays.
+      leaving = r.ok && !isNativeExperience()
       if (!r.ok) {
         forgetCheckoutForOAuth()
         void nativeNotify(NotificationType.Error)
@@ -709,8 +720,8 @@ export function AccountModal({
       void nativeNotify(NotificationType.Error)
       setMsg(failureMessage(base, e))
     } finally {
-      setBusy(false)
-      setSocialProvider(null)
+      if (leaving) releaseSocialSignInOnReturn()
+      else releaseSocialSignIn()
     }
   }
 
@@ -943,12 +954,14 @@ export function AccountModal({
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription(session)
+      // Such a refusal means the profile on screen is out of date: read again, it drops the button.
+      const refusal = r.ok ? null : reactivationRefusal(r.error)
       // Closing the drawer unmounts it. The profile still belongs to the session that asked.
-      if (r.ok && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
+      if ((r.ok || refusal) && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
       if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
-        setMsg(failureMessage(base, r.error))
+        setNotice({ tone: 'error', text: refusal ?? failureMessage(base, r.error), refusal: refusal ? r.error : undefined })
         return
       }
       void nativeNotify(NotificationType.Success)
@@ -1341,8 +1354,9 @@ export function AccountModal({
   const tierExtrasOn = !appStoreBilling && wooviPixAvailable()
 
   const statusNotice = notice ?? discordReturnNotice
+  const statusText = (notice?.refusal && reactivationRefusal(notice.refusal, memberOutlivesPatron(auth))) || statusNotice?.text
   const statusLine = statusNotice
-    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
+    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusText}</p>
     : null
   const legalLinks = (
     <p className="account-terms account-auth-terms">
@@ -1354,7 +1368,7 @@ export function AccountModal({
   )
 
   // ─── signed out: sign in, then the email code ───
-  const socialButton = (provider: 'apple' | 'google') => (
+  const socialButton = (provider: SocialProvider) => (
     <button
       key={provider}
       type="button"

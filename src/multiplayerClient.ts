@@ -359,24 +359,31 @@ export function loadMultiplayerSession(code: string, scope?: StorageScope): Mult
   }
 }
 
-export async function multiplayerRequest(action: MultiplayerAction, payload: RequestPayload = {}): Promise<MultiplayerResponse> {
+// timeoutMs applies to each attempt on the legacy function, not to a Durable Object room.
+export async function multiplayerRequest(
+  action: MultiplayerAction,
+  payload: RequestPayload = {},
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
+): Promise<MultiplayerResponse> {
   // A Durable Object room (a 7-character code, with `mp_room_do` on) answers on its socket; the
   // module is loaded only then (src/mpRoomRoute.ts).
   if (mpRoomRoutesRequest(action, payload.code)) return (await import('./mpRoomTransport')).mpRoomRequest(action, payload)
   // The lobby lists also hold the rooms of mp-api with the switch on (src/mpRoomLists.ts).
-  if (mpRoomListsRequest(action)) return (await import('./mpRoomLists')).mpRoomListRequest(action, () => functionRequest(action, payload))
-  return functionRequest(action, payload)
+  if (mpRoomListsRequest(action)) return (await import('./mpRoomLists')).mpRoomListRequest(action, () => functionRequest(action, payload, timeoutMs))
+  return functionRequest(action, payload, timeoutMs)
 }
 
 // A request to the legacy function (multiplayer-room), with its retries.
-async function functionRequest(action: MultiplayerAction, payload: RequestPayload): Promise<MultiplayerResponse> {
+async function functionRequest(action: MultiplayerAction, payload: RequestPayload, timeoutMs: number): Promise<MultiplayerResponse> {
   const supabase = await getSupabase()
   if (!supabase) return { ok: false, error: 'cloud-disabled' }
   const shouldRetry = canRetryAction(action, payload)
   let last: MultiplayerResponse = { ok: false, error: 'function-failed' }
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    const controller = new AbortController()
     let timeout: ReturnType<typeof setTimeout> | null = null
     const startedAt = Date.now()
+    // Raced as well as aborted: the client reads its session before the request, and no signal ends that.
     const reply: InvokeAnswer = await Promise.race([
       supabase.functions.invoke('multiplayer-room', {
         body: {
@@ -398,9 +405,13 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
           // declare (supabase/functions/_shared/competitionLaunch.ts). Absent on the website.
           ...(isNativeApp() && nativeBinaryVersion() ? { clientStoreVersion: nativeBinaryVersion() } : {}),
         },
+        signal: controller.signal,
       }),
       new Promise<{ data: null; error: Error }>((resolve) => {
-        timeout = setTimeout(() => resolve({ data: null, error: new Error('request-timeout') }), REQUEST_TIMEOUT_MS)
+        timeout = setTimeout(() => {
+          resolve({ data: null, error: new Error('request-timeout') })
+          controller.abort()
+        }, timeoutMs)
       }),
     ]).finally(() => {
       if (timeout) clearTimeout(timeout)

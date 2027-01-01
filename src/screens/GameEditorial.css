@@ -307,9 +307,9 @@
 
 .broadcast-edition .broadcast-team-text { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 .broadcast-edition .broadcast-team-label.is-member { color: #f0b313; }
-/* On the narrowest phones the side of a team is about 60px: the crest goes above the name, or the crest and
-   the badge run off the card. */
-@media (max-width: 360px) { .broadcast-team-side .club-broadcast-side { flex-direction: column; align-items: inherit; gap: 4px; } }
+/* Below 375px the side of a team is narrower than the crest and a Patrono badge side by side: the crest
+   goes above the name, or the badge runs into the edge of the card. */
+@media (max-width: 374px) { .broadcast-team-side .club-broadcast-side { flex-direction: column; align-items: inherit; gap: 4px; } }
 .campaign-team { margin-top: 20px; text-align: center; text-transform: uppercase; font: 400 clamp(24px, 4vw, 42px)/1.1 'Anton', sans-serif; overflow-wrap: anywhere; }
 .campaign-edition .campaign-team + .final-headline { margin-top: 8px; }
 .campaign-edition .daily-result { max-width: none; }
@@ -341,7 +341,6 @@
 .room-now-panel > .room-broadcast-grid { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
 .room-now-panel > .room-ready-panel { grid-column: 2; grid-row: 2 / span 2; }
 .room-now-panel > .multiplayer-elimination-note { grid-column: 1; }
-.room-now-panel .room-other-matches .live-ticker { max-height: 200px; overflow-y: auto; }
 .room-now-panel .room-other-matches h3 { margin: 0; font-size: 18px; padding: 8px 12px; }
 .room-ready-panel { min-width: 0; padding: 22px; color: #faf3e3; background: #24241e; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
 .room-ready-panel h2 { font: 400 32px/1.25 'Anton', sans-serif; margin: 8px 0 18px; text-transform: uppercase; }
@@ -457,7 +456,12 @@
 .room-championship-tabs { margin-bottom: 12px; }
 .room-championship-tabs button { padding: 10px; font-size: 18px; }
 .room-edition .room-other-matches h3 { font-size: 16px; padding: 6px 10px; }
-.room-edition .room-other-matches .live-ticker { max-height: 100px; }
+/* Two whole rows. 100px holds two plain ones; a line of badges and the note of a match make a row taller,
+   and below 400px the badges of a member who is an admin take two lines. */
+.room-edition .room-other-matches .live-ticker { --badge-lines: 0px; --note-line: 0px; max-height: calc(100px + 2 * (var(--badge-lines) + var(--note-line))); }
+.room-edition .room-other-matches .live-ticker:has(.member-badge, .admin-badge) { --badge-lines: 25px; }
+.room-edition .room-other-matches .live-ticker:has(small) { --note-line: 17px; }
+@media (max-width: 400px) { .room-edition .room-other-matches .live-ticker:has(.member-badge + .admin-badge) { --badge-lines: 40px; } }
 .room-edition .player-seat { min-height: 108px; padding-top: 12px; padding-bottom: 10px; }
 @media (min-width: 1100px) { .room-edition.is-waiting { gap: 16px; } }
 @media (max-width: 700px) {

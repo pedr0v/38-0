@@ -536,12 +536,8 @@
     },
     "src/multiplayerLiveDraftClient.ts": {
       "exports": {
-        "fetchLiveDraftState": {},
         "sendLiveDraftAct": {},
         "sendLiveDraftList": {}
-      },
-      "types": {
-        "LiveDraftResponse": {}
       }
     },
     "src/multiplayerLiveDraftStars.ts": {
@@ -1151,9 +1147,6 @@
       }
     },
     "supabase/functions/_shared/mpSettlement/writer.ts": {
-      "exports": {
-        "applyStandings": {}
-      },
       "types": {
         "ResultsWriteStatus": {},
         "SettlementDbAccess": {}

@@ -380,8 +380,10 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
   const shouldRetry = canRetryAction(action, payload)
   let last: MultiplayerResponse = { ok: false, error: 'function-failed' }
   for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt++) {
+    const controller = new AbortController()
     let timeout: ReturnType<typeof setTimeout> | null = null
     const startedAt = Date.now()
+    // Raced as well as aborted: the client reads its session before the request, and no signal ends that.
     const reply: InvokeAnswer = await Promise.race([
       supabase.functions.invoke('multiplayer-room', {
         body: {
@@ -403,9 +405,13 @@ async function functionRequest(action: MultiplayerAction, payload: RequestPayloa
           // declare (supabase/functions/_shared/competitionLaunch.ts). Absent on the website.
           ...(isNativeApp() && nativeBinaryVersion() ? { clientStoreVersion: nativeBinaryVersion() } : {}),
         },
+        signal: controller.signal,
       }),
       new Promise<{ data: null; error: Error }>((resolve) => {
-        timeout = setTimeout(() => resolve({ data: null, error: new Error('request-timeout') }), timeoutMs)
+        timeout = setTimeout(() => {
+          resolve({ data: null, error: new Error('request-timeout') })
+          controller.abort()
+        }, timeoutMs)
       }),
     ]).finally(() => {
       if (timeout) clearTimeout(timeout)

@@ -19,18 +19,23 @@
 // the database and Asaas are fakes. The SQL side (no second grant on a replayed payment) is in
 // tests/deno/blackFridayBillingDb.ts.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import * as asaasPause from '../supabase/functions/_shared/asaasPause'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
 import * as discord from '../supabase/functions/_shared/discord'
 import * as doubleCharge from '../supabase/functions/_shared/doubleCharge'
 import * as memberTrial from '../supabase/functions/_shared/memberTrial'
+import * as membership from '../supabase/functions/_shared/membership'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
 import * as patronUpgrade from '../supabase/functions/_shared/patronUpgrade'
 import * as promoCharges from '../supabase/functions/_shared/promoCharges'
 import * as railReplacementRetry from '../supabase/functions/_shared/railReplacementRetry'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
 import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
+import * as trialRestart from '../supabase/functions/_shared/trialRestart'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
@@ -206,6 +211,7 @@ function fakeAsaas(subscriptions: Record<string, { value: number; status?: strin
       if (state.refuse) return Response.json(state.refuse.body, { status: state.refuse.status })
       if (typeof body.value === 'number') subscription.value = body.value
       if (typeof body.status === 'string') subscription.status = body.status
+      if (typeof body.nextDueDate === 'string') subscription.nextDueDate = body.nextDueDate
     }
     return Response.json({
       id, value: subscription.value, status: subscription.status ?? 'ACTIVE', nextDueDate: subscription.nextDueDate,
@@ -1092,7 +1098,10 @@ describe('asaas-reactivate: a subscription the player resumes puts its closed st
     const client = { from, rpc: world.client.rpc, auth: { getUser: async () => ({ data: { user: { id: USER } } }) } }
     return loadEdgeFunction('asaas-reactivate', {
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => client },
+      '../_shared/asaasPause.ts': asaasPause,
       '../_shared/billing.ts': billing,
+      '../_shared/brPlans.ts': brPlans,
+      '../_shared/membership.ts': membership,
       '../_shared/membershipRails.ts': membershipRails,
     }, { ...ENV, SUPABASE_ANON_KEY: 'anon-test' })
   }
@@ -1126,7 +1135,7 @@ describe('asaas-reactivate: a subscription the player resumes puts its closed st
 
     const response = await resumeHandler(world)(resume())
     expect([response.status, await response.json()]).toEqual([200, { ok: true }])
-    expect(asaas.puts).toEqual([{ id: 'sub_first', status: 'ACTIVE' }])
+    expect(asaas.puts).toEqual([{ id: 'sub_first', status: 'ACTIVE', nextDueDate: '2027-11-20' }])
     // Pending again, and its wait starts over: the worker takes it in 5 minutes, not in a day.
     expect(world.attempt(RAIL_KEY)).toMatchObject({
       status: 'error', provider_status: 'RAIL_STEP_FAILED', error: 'asaas-subscription-reactivated',
@@ -1179,14 +1188,14 @@ describe('asaas-reactivate: a subscription the player resumes puts its closed st
     })
     const response = await resumeHandler(world)(resume())
     expect([response.status, await response.json()]).toEqual([200, { ok: true }])
-    expect(asaas.puts).toEqual([{ id: 'sub_first', status: 'ACTIVE' }])
+    expect(asaas.puts).toEqual([{ id: 'sub_first', status: 'ACTIVE', nextDueDate: '2027-11-20' }])
     expect(world.tables.profiles[0].asaas_canceled).toBe(false)
   })
 
   it('never fails the resume when the step cannot be reopened', async () => {
     const { world, asaas } = await pausedAndClosed()
     const from = ((table: string) => table === 'billing_attempts'
-      ? { update: () => { throw new Error('database is down') } }
+      ? { ...world.client.from(table), update: () => { throw new Error('database is down') } }
       : world.client.from(table)) as Client['from']
     const response = await resumeHandler(world, from)(resume())
     expect([response.status, await response.json()]).toEqual([200, { ok: true }])
@@ -1375,12 +1384,15 @@ describe('asaas-admin-reconcile: the maintenance view of the pending steps', () 
     }
     return loadEdgeFunction('asaas-admin-reconcile', {
       'https://esm.sh/@supabase/supabase-js@2.108.2': { createClient: () => client },
+      '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+      '../_shared/errorLabel.ts': errorLabel,
       '../_shared/billing.ts': billing,
       '../_shared/asaasPayments.ts': asaasPayments,
       '../_shared/doubleCharge.ts': doubleCharge,
       '../_shared/membershipRails.ts': membershipRails,
       '../_shared/railReplacementRetry.ts': railReplacementRetry,
       '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+      '../_shared/trialRestart.ts': trialRestart,
       '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
       '../_shared/webhookSecret.ts': webhookSecret,

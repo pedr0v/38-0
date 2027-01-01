@@ -25,7 +25,6 @@ import {
   type MemberTableSortDirection,
   type MemberTableSortKey,
 } from '../admin'
-import { remoteFlag } from '../remoteFlags'
 import { useAuth } from '../authContext'
 import { L } from '../i18n'
 import { MembershipBadge } from '../components/MembershipBadge'
@@ -1441,7 +1440,7 @@ export function AdminDashboard({ onHome, onSignIn }: Props) {
                 <AnalyticsStat label="Método não identificado" value={analytics.headline.activeByMethod.unknown} detail="incluídos no total de ativos" />
               </AnalyticsStats>
 
-              {analytics.checkoutHealth && remoteFlag('admin_checkout_health') && <CheckoutHealth rows={analytics.checkoutHealth} />}
+              {analytics.checkoutHealth && <CheckoutHealth rows={analytics.checkoutHealth} />}
 
               <div className="admin-analytics-filters" aria-label="Filtros da seção de membros">
                 <fieldset>

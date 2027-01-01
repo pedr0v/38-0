@@ -67,6 +67,7 @@
     "tests/mp-api-room-lists.test.ts",
     "tests/mp-api-rooms.test.ts",
     "tests/mp-api-settlement.test.ts",
+    "tests/mp-api-writer-volume.test.ts",
     "tests/mp-api.test.ts",
     "tests/mp-core-room-rounds.test.ts",
     "tests/mp-core-room-store.test.ts",

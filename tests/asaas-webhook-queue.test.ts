@@ -15,6 +15,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
 import * as asaasWebhookQueue from '../supabase/functions/_shared/asaasWebhookQueue'
 import type { AsaasWebhookQueueReport } from '../supabase/functions/_shared/asaasWebhookQueue'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as billingAudit from '../supabase/functions/_shared/billingAudit'
 import * as brPlans from '../supabase/functions/_shared/brPlans'
@@ -29,6 +30,7 @@ import * as railReplacementRetry from '../supabase/functions/_shared/railReplace
 import * as referralBilling from '../supabase/functions/_shared/referralBilling'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
 import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
+import * as trialRestart from '../supabase/functions/_shared/trialRestart'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
@@ -181,12 +183,15 @@ const realSupabase = { 'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseJ
 function admin(db: Db) {
   const call = loadEdgeFunction('asaas-admin-reconcile', {
     ...supabase(db),
+    '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+    '../_shared/errorLabel.ts': errorLabel,
     '../_shared/billing.ts': billing,
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/doubleCharge.ts': doubleCharge,
     '../_shared/membershipRails.ts': membershipRails,
     '../_shared/railReplacementRetry.ts': railReplacementRetry,
     '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+    '../_shared/trialRestart.ts': trialRestart,
     '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
     '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/webhookSecret.ts': webhookSecret,

@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import { NEEDS_DECISION_REASONS } from '../supabase/functions/_shared/trialCheckoutRecovery'
+import { TRIAL_RESTART_REASONS } from '../supabase/functions/_shared/trialRestart'
 
 const root = resolve(__dirname, '..')
 const KEY = 'fake-maintenance-key-0123456789'
@@ -358,6 +359,23 @@ describe('scripts/reconcile-asaas.mjs --verify-double-charge', () => {
     expect(doubleCharge(['--verify-double-charge', other], [{ body: { ...read, userId: USER } }]).asked).toEqual([{ doubleCharge: { userId: USER }, apply: false }])
   })
 
+  it.each([
+    ['bc94a126', 'fb1e47', '55df25'],
+    ['41f766b9', '55df25', 'fb1e47'],
+  ])('takes a case that only removes a subscription (%s): the removal passes the closed list, and no refund or other subscription does', (account, leftover, ofAnotherCase) => {
+    const only = ['--verify-double-charge', account]
+    for (const flags of [['--refund', '4b376c'], ['--remove-subscription', ofAnotherCase], ['--remove-subscription', leftover, '--refund', '4b376c']]) {
+      const { run, sent } = doubleCharge([...only, ...flags, '--apply'], [])
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain(`is not in the closed list of account ${account}: nothing was asked.`)
+      expect(sent).toEqual([])
+    }
+    // Past the list, the script looks for the account among the ones that paid: none here has this digest.
+    const { run, sent, asked } = doubleCharge([...only, '--remove-subscription', leftover], [])
+    expect(run.stderr).toContain(`0 accounts with a payment match ${account}.`)
+    expect([sent.length, asked]).toEqual([1, []])
+  })
+
   it('fails the run when the function refuses, when an action is not confirmed, and when the account is not found', () => {
     const flags = ['--verify-double-charge', '3ade1cec', '--refund', '4b376c', '--apply']
     const refused = doubleCharge(flags, [{ body: read }, { body: { ...read, apply: true, actions: [{ kind: 'refund', id: PAYMENT, result: 'refused', blockers: ['payer-not-the-same'] }] } }])
@@ -466,6 +484,54 @@ describe('scripts/reconcile-asaas.mjs --recover-trial-checkouts', () => {
   })
 })
 
+describe('scripts/reconcile-asaas.mjs --restart-trials', () => {
+  const digest = createHash('md5').update(USER).digest('hex')
+  const entry = {
+    account: digest.slice(0, 8), action: 'restart', reason: null, subscription: 'abc123', duplicate: null,
+    openCharges: 2, nextCharge: '2026-12-22', paused: null,
+  }
+  const restart = (accounts: Record<string, unknown>[], flags: string[]) =>
+    runScript({ restartTrials: true, apply: flags.includes('--apply'), accounts }, ['--restart-trials', ...flags])
+
+  it('only reads by default, sends the accounts named and prints digests only', () => {
+    const { run, sent, lines } = restart([{ ...entry, userId: USER }], [digest.slice(0, 8)])
+    expect(sent.body).toEqual({ restartTrials: true, accounts: [digest.slice(0, 8)], offset: -1, apply: false })
+    expect(lines).toEqual([entry, { apply: false, restart: 1, already: 0, refused: 0, failed: 0 }])
+    expect(run.status).toBe(0)
+    expect(run.stdout + run.stderr).not.toContain(USER)
+  })
+
+  it('fails the run when a named account was refused or did not finish', () => {
+    for (const wrong of [{ action: 'refused', reason: 'paid-charge' }, { action: 'failed', reason: 'date-not-held', paused: true }]) {
+      const { run, lines } = restart([{ ...entry, ...wrong }], [digest, '--apply'])
+      expect(run.status).toBe(1)
+      expect(lines[0]).toEqual({ ...entry, ...wrong })
+    }
+  })
+
+  it('refuses apply without accounts, an id in clear and any other flag before any request', () => {
+    for (const flags of [['--apply'], [USER], [digest.slice(0, 7)], [digest, '--recover-trial-checkouts'], [digest, '--webhook-queue', '--apply'], [digest, '--trial-checkouts']]) {
+      const { run, sent } = restart([], flags)
+      expect(run.status).not.toBe(0)
+      expect(sent).toBeNull()
+    }
+  })
+
+  it('prints nothing of an answer with another shape or about an account not named', () => {
+    for (const wrong of [{ account: USER }, { account: '0123abcd' }, { reason: `paid-charge ${USER}`, action: 'refused' }, { subscription: 'sub_a_live' }, { action: 'failed' }]) {
+      const { run, lines } = restart([{ ...entry, ...wrong }], [digest])
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain('Invalid trial restart response.')
+      expect(lines).toEqual([])
+    }
+  })
+
+  it('knows the same reasons as the function', () => {
+    const list = /const TRIAL_RESTART_REASONS = \[([^\]]*)\]/.exec(readFileSync(join(root, 'scripts/reconcile-asaas.mjs'), 'utf8'))
+    expect([...(list?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map(match => match[1])).toEqual([...TRIAL_RESTART_REASONS])
+  })
+})
+
 describe('scripts/reconcile-asaas.mjs --webhook-queue', () => {
   const interrupted = {
     enabled: true, interrupted: true, penalizedRequests: 15, sendType: 'SEQUENTIALLY', hasAuthToken: true,
@@ -519,5 +585,83 @@ describe('scripts/reconcile-asaas.mjs --webhook-queue', () => {
     expect(lines).toEqual([])
     expect(run.stdout + run.stderr).not.toContain(USER)
     expect(run.stderr).toContain('does not have this mode yet')
+  })
+})
+
+describe('scripts/reconcile-asaas.mjs --canceled-charges', () => {
+  const account = 'a1b2c3d4', subscription = 'a1b2c3'
+  const charge = { status: 'PENDING', dueDate: '2030-01-05', value: 10 }
+  const held = { status: 'INACTIVE', openCharges: [charge] }
+  const clean = { status: 'INACTIVE', openCharges: [] }
+  const answer = (entries: unknown[], apply = false, next: unknown = null) => ({ canceledCharges: true, apply, entries, next })
+
+  it('only reads by default and prints the state and each open charge by digest, and nothing else it was sent', () => {
+    const leaky = { userId: USER, email: 'someone@example.test' }
+    const { run, lines, sent } = runScript(answer([{ account, subscription, before: { ...held, id: 'sub_live', openCharges: [{ ...charge, id: 'pay_live' }] }, ...leaky }]), ['--canceled-charges'])
+    expect(run.status, run.stderr).toBe(0)
+    expect(sent.body).toEqual({ canceledCharges: true, offset: -1, apply: false })
+    expect(lines).toEqual([
+      { account, subscription, before: held },
+      { apply: false, accounts: 1, withOpenCharges: 1, openCharges: 1, notRead: 0 },
+    ])
+    for (const secret of [...Object.values(leaky), 'sub_live', 'pay_live', KEY]) expect(run.stdout + run.stderr).not.toContain(secret)
+  })
+
+  it.each([
+    ['removed', 0], ['already', 0], ['not-canceled', 0], ['changed', 1], ['unconfirmed', 1], ['failed', 1],
+  ])('with --apply prints the result %s and exits %i', (result, status) => {
+    const entry = { account, subscription, before: held, result, after: clean }
+    const { run, lines, sent } = runScript(answer([entry], true), ['--canceled-charges', '--apply'])
+    expect(run.status, run.stderr).toBe(status)
+    expect(sent.body).toEqual({ canceledCharges: true, offset: -1, apply: true })
+    expect(lines).toEqual([entry, { apply: true, accounts: 1, withOpenCharges: 1, openCharges: 1, notRead: 0, results: { [result]: 1 } }])
+  })
+
+  it('fails the run when Asaas could not be read, instead of counting no charges', () => {
+    const { run, lines } = runScript(answer([{ account, subscription, before: null, failure: 'asaas-read-http-500' }]), ['--canceled-charges'])
+    expect(run.status).toBe(1)
+    expect(lines).toEqual([
+      { account, subscription, before: null, failure: 'asaas-read-http-500' },
+      { apply: false, accounts: 1, withOpenCharges: 0, openCharges: 0, notRead: 1 },
+    ])
+  })
+
+  it('prints nothing of an answer without the expected shape', () => {
+    const entry = { account, subscription, before: held }
+    for (const wrong of [
+      { ...entry, account: USER }, { ...entry, subscription: 'sub_live' }, { ...entry, result: USER }, { ...entry, failure: `call to ${USER}` },
+      { account, subscription }, { ...entry, before: { ...held, status: USER } }, { ...entry, before: { ...held, openCharges: [{ ...charge, status: 'RECEIVED' }] } },
+      { ...entry, before: { ...held, openCharges: [{ ...charge, dueDate: USER }] } }, { ...entry, before: { ...held, openCharges: [{ ...charge, value: USER }] } },
+    ]) {
+      const { run } = runScript(answer([entry, wrong]), ['--canceled-charges'])
+      expect(run.status).toBe(1)
+      expect(run.stdout).toBe('')
+      expect(run.stderr).not.toContain(USER)
+    }
+  })
+
+  it('stops when the next page does not move forward', () => {
+    const { run, lines } = runScript(answer([{ account, subscription, before: clean }], false, 'a'.repeat(32)), ['--canceled-charges'])
+    expect(run.status).toBe(1)
+    expect(lines).toHaveLength(1)
+  })
+
+  it('prints nothing of what an older deployed function, or one that did not follow --apply, answers with', () => {
+    for (const wrong of [{ apply: true, results: [{ userId: USER }] }, answer([], false)]) {
+      const { run } = runScript(wrong, ['--canceled-charges', '--apply'])
+      expect(run.status).toBe(1)
+      expect(run.stdout).toBe('')
+      expect(run.stderr).not.toContain(USER)
+    }
+  })
+
+  it('refuses every other flag before any request', () => {
+    for (const other of ['--trial-checkouts', '--recover-trial-checkouts', '--webhook-queue', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription', '--since']) {
+      for (const flags of [['--canceled-charges', other], [other, '--canceled-charges', '--apply']]) {
+        const { run, sent } = runScript({}, flags)
+        expect(run.status).toBe(1)
+        expect(sent).toBeNull()
+      }
+    }
   })
 })

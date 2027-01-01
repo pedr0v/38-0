@@ -30,10 +30,9 @@ function text(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined
 }
 
-// Rails the server can change on its own. A lifetime or one-off account has no next charge.
-const DOWNGRADEABLE: ReadonlySet<string> = new Set([
-  'asaas-card', 'woovi-pix-recurring', 'stripe-card', 'pix-once', 'native',
-])
+// The rails that accept a new move back to Membro. The recurring website rails accept none, but a move
+// already scheduled on them can still be undone. src/membershipTiers.ts keeps the pages in step.
+const DOWNGRADEABLE: ReadonlySet<string> = new Set(['pix-once', 'native'])
 
 const CALLER_ERRORS: ReadonlySet<string> = new Set([
   'missing-attempt-id',
@@ -92,7 +91,10 @@ Deno.serve(withSentry('membership-manage', async (req) => {
       return json({ ...result, status: await readStatus() })
     }
 
-    if (!DOWNGRADEABLE.has(rail)) return json({ error: 'rail-not-downgradable' }, 409)
+    if (!DOWNGRADEABLE.has(rail)) {
+      console.warn('[membership-manage] downgrade refused', JSON.stringify({ reason: 'rail-not-downgradable', rail }))
+      return json({ error: 'rail-not-downgradable' }, 409)
+    }
     if (status.pendingChange === 'downgrade-member') return json({ error: 'already-scheduled' }, 409)
 
     // The downgrade lands at the end of the cycle the player already paid for.

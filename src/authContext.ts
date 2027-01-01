@@ -30,8 +30,8 @@ export interface AuthValue {
   subscriptionActive: boolean // provider says renewal is still active (vs canceled-but-still-paid)
   subscriptionCanceled?: boolean // recurring billing was explicitly canceled; false for one-off purchases
   // A paused Asaas card subscription that asaas-reactivate can resume: no other recurring rail charges
-  // the account and the profile carries no PIX Automático authorization (src/profileBilling.ts). Omitted by
-  // older standalone test providers: no reactivation.
+  // the account, the profile carries no PIX Automático authorization and the paid access ends after today
+  // (src/profileBilling.ts). Omitted by older standalone test providers: no reactivation.
   subscriptionReactivatable?: boolean
   // An App Store / Google Play subscription that may still charge (src/storeSubscription.ts). The site
   // then sells the account no plan of its own: the store would keep charging next to it.

@@ -9,7 +9,6 @@
 .club-profile-header .club-public-identity h1 { font-size:clamp(32px,4.5vw,54px); line-height:1.05; }
 .club-profile-header .club-public-identity .club-crest { width:72px; height:86px; }
 .club-profile-membership { display:flex; flex-direction:column; align-items:flex-end; gap:8px; align-self:center; max-width:200px; text-align:right; }
-.club-profile-membership .member-badge { font-size:10px; }
 .club-profile-membership > :is(span:not(.member-badge),small) { font:11px/1.4 'Courier Prime',monospace; }
 .club-profile-page .club-profile-bio { grid-column:1/-1; margin:0; max-width:680px; font:17px/1.5 'Archivo Narrow',sans-serif; }
 .club-profile-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:36px; }
@@ -37,6 +36,8 @@
 .club-profile-page .profile-head-to-head .ranking-table { min-width:0; }
 .club-profile-page .profile-head-to-head .ranking-table th { padding:6px 3px; font-family:'Archivo Narrow',sans-serif; }
 .club-profile-page .profile-head-to-head .ranking-table td { padding:9px 3px; }
+/* Goals in four digits are wider than what the headings leave: they break after the dash. */
+.club-profile-page .profile-head-to-head .ranking-table td:last-child { white-space:normal; }
 .club-profile-page .multiplayer-medal-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
 @media(max-width:900px) {
   .club-profile-layout { grid-template-columns:minmax(0,1fr) 260px; gap:24px; }

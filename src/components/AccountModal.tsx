@@ -63,7 +63,8 @@ import {
   patronEndsInStore,
   patronNoticeEnd,
 } from '../planExpiry'
-import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
+import { memberOutlivesPatron } from '../profileBilling'
+import { CARD_CHECKOUT_PENDING, CHECKOUT_LEFT, isTrialRefusal, offerErrorMessage, PAYER_REQUIRED, reactivationRefusal, STORE_SUBSCRIPTION_ACTIVE } from '../offerErrors'
 import { startMemberTrialCheckout } from '../memberTrial'
 import { AccountLegalPanel, type AccountLegalPage } from './AccountLegalPanel'
 import { MembershipGiftForm } from './MembershipGiftForm'
@@ -120,7 +121,8 @@ type ActiveWooviCheckout = {
 }
 /** A card offer whose Asaas checkout asked for the payer's name and CPF/CNPJ. */
 type PayerCheckout = { plan: CheckoutPlan; userId: string }
-type Notice = { text: string; tone: 'error' | 'info' }
+// `refusal`: the code of a reactivation refusal, worded by the profile on screen.
+type Notice = { text: string; tone: 'error' | 'info'; refusal?: string }
 
 function fmtWait(ms: number): string {
   const totalHours = Math.max(1, Math.ceil(ms / (60 * 60 * 1000)))
@@ -950,12 +952,14 @@ export function AccountModal({
     const base = L('Não consegui reativar agora.', 'Couldn\'t reactivate right now.', 'No pude reactivar ahora.')
     try {
       const r = await reactivateSubscription(session)
+      // Such a refusal means the profile on screen is out of date: read again, it drops the button.
+      const refusal = r.ok ? null : reactivationRefusal(r.error)
       // Closing the drawer unmounts it. The profile still belongs to the session that asked.
-      if (r.ok && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
+      if ((r.ok || refusal) && (auth.isSessionCurrent?.() ?? session.isCurrent())) await auth.refreshProfile()
       if (!session.isCurrent()) return
       if (!r.ok) {
         void nativeNotify(NotificationType.Error)
-        setMsg(failureMessage(base, r.error))
+        setNotice({ tone: 'error', text: refusal ?? failureMessage(base, r.error), refusal: refusal ? r.error : undefined })
         return
       }
       void nativeNotify(NotificationType.Success)
@@ -1348,8 +1352,9 @@ export function AccountModal({
   const tierExtrasOn = !appStoreBilling && wooviPixAvailable()
 
   const statusNotice = notice ?? discordReturnNotice
+  const statusText = (notice?.refusal && reactivationRefusal(notice.refusal, memberOutlivesPatron(auth))) || statusNotice?.text
   const statusLine = statusNotice
-    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusNotice.text}</p>
+    ? <p ref={statusLineRef} tabIndex={-1} className="account-msg" role="status" aria-live="polite" data-tone={statusNotice.tone}>{statusText}</p>
     : null
   const legalLinks = (
     <p className="account-terms account-auth-terms">

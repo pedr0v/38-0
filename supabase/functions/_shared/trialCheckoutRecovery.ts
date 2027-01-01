@@ -13,7 +13,7 @@ import { outOfTime } from './membershipRails.ts'
 import { dbRows, type PagedSelect } from './trialCheckoutReport.ts'
 
 type Row = Record<string, unknown>
-type Candidate = { checkout: Row; subscription: Row; id: string; session: string }
+export type TrialCandidate = { checkout: Row; subscription: Row; id: string; session: string }
 
 /**
  * Why the recovery leaves an account to a person: one fixed word per `needs-decision`, counted in
@@ -68,19 +68,78 @@ export const NEEDS_DECISION_REASONS = [
 export type NeedsDecisionReason = typeof NEEDS_DECISION_REASONS[number]
 
 /** The first `length` hex characters of the md5 of `value`: how scripts/reconcile-asaas.mjs names an account (8) or a subscription (6). */
-const md5 = (value: string, length: number) => createHash('md5').update(value).digest('hex').slice(0, length)
+export const md5 = (value: string, length: number) => createHash('md5').update(value).digest('hex').slice(0, length)
 
-async function inspect(candidate: Candidate, userId: string, deps: MemberTrialDeps) {
-  const { checkout, subscription, id, session } = candidate
+/** The subscription names another account, or the checkout attempt another subscription. */
+export function isAnotherSubscription({ checkout, subscription, id }: TrialCandidate, userId: string): boolean {
+  return !!(subscription.externalReference && subscription.externalReference !== userId)
+    || !!(checkout.subscription_id && checkout.subscription_id !== id)
+}
+
+/** The charges Asaas holds for the candidate, without the deleted ones; null when one is not its own. */
+export async function candidateCharges({ subscription, id, session }: TrialCandidate, userId: string, deps: MemberTrialDeps) {
+  const charges = (await trialPaymentList(deps, { subscription: id })).filter(p => !p.deleted)
+  return charges.some(p => !asaasText(p.id) || (p.checkoutSession && p.checkoutSession !== session)
+    || (p.externalReference && p.externalReference !== userId)
+    || (p.customer && subscription.customer && p.customer !== subscription.customer)) ? null : charges
+}
+
+/** The candidate's subscription read at Asaas now, or null when it is gone or is not the one listed. */
+export async function rereadSubscription({ id, session, subscription: listed }: TrialCandidate, deps: MemberTrialDeps): Promise<Row | null> {
+  const subscription = await asaasGet({ deps }, `/subscriptions/${encodeURIComponent(id)}`)
+  return !subscription || subscription.id !== id || subscription.deleted || subscription.checkoutSession !== session
+    || subscription.customer !== listed.customer ? null : subscription
+}
+
+/** Another account's profile or trial holds the subscription. */
+export async function ownedByAnotherUser(db: BillingDbClient, subscriptionId: string, userId: string): Promise<boolean> {
+  const owners = await db.from('profiles').select('id').eq('asaas_subscription_id', subscriptionId).limit(2)
+  const trials = await db.from('membership_trials').select('user_id').eq('provider', 'asaas').eq('subscription_id', subscriptionId).limit(2)
+  if (owners.error || trials.error) throw new Error('owner-read-failed')
+  return !!owners.data?.some(row => row.id !== userId) || !!trials.data?.some(row => row.user_id !== userId)
+}
+
+/**
+ * Every subscription at Asaas that came from a trial checkout, by the account of the checkout. A
+ * subscription whose checkout names no account goes to `noUser` instead.
+ */
+export async function trialCandidates(
+  db: BillingDbClient, deps: MemberTrialDeps, noUser: (subscriptionId: string) => void,
+): Promise<Map<string, TrialCandidate[]>> {
+  const attempts = await dbRows(() => (db.from('billing_attempts')
+    .select('attempt_key,checkout_id,user_id,subscription_id,plan,context,created_at') as unknown as PagedSelect)
+    .eq('provider', 'asaas').eq('context->trial->>days', String(TRIAL_DAYS)), 'attempt_key', 'checkouts')
+  const checkouts = new Map<string, Row>()
+  for (const row of attempts) {
+    const id = asaasText(row.checkout_id)
+    if (id && row.attempt_key === `checkout:${id}`) checkouts.set(id, row)
+  }
+  const groups = new Map<string, TrialCandidate[]>()
+  const seen = new Set<string>()
+  for await (const page of subscriptionPages(deps)) {
+    for (const subscription of page) {
+      const session = asaasText(subscription.checkoutSession)
+      const checkout = session && checkouts.get(session)
+      if (!session || !checkout || subscription.deleted) continue
+      const id = asaasText(subscription.id) ?? ''
+      if (seen.has(id)) throw new Error('unstable-subscription-list')
+      seen.add(id)
+      const user = asaasText(checkout.user_id)
+      if (!user) { noUser(id); continue }
+      groups.set(user, [...groups.get(user) ?? [], { checkout, subscription, id, session }])
+    }
+  }
+  return groups
+}
+
+async function inspect(candidate: TrialCandidate, userId: string, deps: MemberTrialDeps) {
+  const { checkout, subscription, id } = candidate
   const trial = trialOf(checkout.context)
   if (!trial || trial.days !== TRIAL_DAYS || checkout.plan !== 'card' || !id) return 'not-a-trial-checkout'
   if (subscription.status !== 'ACTIVE') return 'subscription-not-active'
-  if ((subscription.externalReference && subscription.externalReference !== userId)
-    || (checkout.subscription_id && checkout.subscription_id !== id)) return 'subscription-mismatch'
-  const charges = (await trialPaymentList(deps, { subscription: id })).filter(p => !p.deleted)
-  if (charges.some(p => !asaasText(p.id) || (p.checkoutSession && p.checkoutSession !== session)
-    || (p.externalReference && p.externalReference !== userId)
-    || (p.customer && subscription.customer && p.customer !== subscription.customer))) return 'charge-mismatch'
+  if (isAnotherSubscription(candidate, userId)) return 'subscription-mismatch'
+  const charges = await candidateCharges(candidate, userId, deps)
+  if (!charges) return 'charge-mismatch'
   const first = firstAsaasPayment(charges)
   if (!first) return 'no-charge'
   const paid = charges.filter(asaasPaid)
@@ -108,9 +167,8 @@ async function reread(options: readonly Option[], userId: string, deps: MemberTr
   const fresh: Option[] = []
   for (const option of options) {
     const { checkout, id, session } = option
-    const subscription = await asaasGet({ deps }, `/subscriptions/${encodeURIComponent(id)}`)
-    if (!subscription || subscription.id !== id || subscription.deleted || subscription.checkoutSession !== session
-      || subscription.customer !== option.subscription.customer) return null
+    const subscription = await rereadSubscription(option, deps)
+    if (!subscription) return null
     const now = await inspect({ checkout, subscription, id, session }, userId, deps)
     const ids = (charges: readonly Row[]) => charges.map(charge => String(charge.id)).sort().join()
     if (typeof now === 'string' || now.first.id !== option.first.id || ids(now.paid) !== ids(option.paid)) return null
@@ -134,32 +192,10 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
     result.needsDecisionReasons[reason] = (result.needsDecisionReasons[reason] ?? 0) + 1
     result.needsDecision.push({ account: account && md5(account, 8), subscriptions: subscriptions.map(id => md5(id, 6)), reason })
   }
-  const attempts = await dbRows(() => (db.from('billing_attempts')
-    .select('attempt_key,checkout_id,user_id,subscription_id,plan,context,created_at') as unknown as PagedSelect)
-    .eq('provider', 'asaas').eq('context->trial->>days', String(TRIAL_DAYS)), 'attempt_key', 'checkouts')
-  const checkouts = new Map<string, Row>()
-  for (const row of attempts) {
-    const id = asaasText(row.checkout_id)
-    if (id && row.attempt_key === `checkout:${id}`) checkouts.set(id, row)
-  }
-  const groups = new Map<string, Candidate[]>()
-  const seen = new Set<string>()
-  for await (const page of subscriptionPages(deps)) {
-    for (const subscription of page) {
-      const session = asaasText(subscription.checkoutSession)
-      const checkout = session && checkouts.get(session)
-      if (!session || !checkout || subscription.deleted) continue
-      const id = asaasText(subscription.id) ?? ''
-      if (seen.has(id)) throw new Error('unstable-subscription-list')
-      seen.add(id)
-      const user = asaasText(checkout.user_id)
-      if (!user) { leave('no-user', null, [id]); continue }
-      groups.set(user, [...groups.get(user) ?? [], { checkout, subscription, id, session }])
-    }
-  }
+  const groups = await trialCandidates(db, deps, id => leave('no-user', null, [id]))
 
   type Action = 'activate' | 'grant' | 'already' | 'failed'
-  async function recover(userId: string, group: Candidate[]): Promise<Action | { reason: NeedsDecisionReason }> {
+  async function recover(userId: string, group: TrialCandidate[]): Promise<Action | { reason: NeedsDecisionReason }> {
     if (group.length > 2) return { reason: 'too-many-subscriptions' }
     const { data: profile, error } = await db.from('profiles').select('asaas_subscription_id').eq('id', userId).maybeSingle()
     const { data: trial, error: trialError } = await db.from('membership_trials')
@@ -173,10 +209,7 @@ export async function recoverTrialCheckouts(db: BillingDbClient, deps: MemberTri
 
     const options = []
     for (const candidate of group) {
-      const owners = await db.from('profiles').select('id').eq('asaas_subscription_id', candidate.id).limit(2)
-      const trials = await db.from('membership_trials').select('user_id').eq('provider', 'asaas').eq('subscription_id', candidate.id).limit(2)
-      if (owners.error || trials.error) throw new Error('owner-read-failed')
-      if (owners.data?.some(row => row.id !== userId) || trials.data?.some(row => row.user_id !== userId)) return { reason: 'owned-by-another-user' }
+      if (await ownedByAnotherUser(db, candidate.id, userId)) return { reason: 'owned-by-another-user' }
       const option = await inspect(candidate, userId, deps)
       if (typeof option === 'string') return { reason: option }
       options.push(option)

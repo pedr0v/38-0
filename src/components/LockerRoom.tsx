@@ -3,7 +3,8 @@ import {
   autoPickLineup, isAvailable, ratingInSlot, type RosterPlayer,
 } from '../engine/roster'
 import { FORMATIONS, type Formation } from '../engine/formations'
-import { L, posLabel, posList, nationName } from '../i18n'
+import { draftSlotLabel } from '../draftUi'
+import { L, posList, nationName } from '../i18n'
 import { unavailableReason } from './lockerRoomRules'
 import { useNativeBackHandler } from '../nativeBack'
 import { useAppShell } from '../appShell'
@@ -12,8 +13,6 @@ import { trackSheetOpen } from '../shellEvents'
 import { slotSwapHint, useSlotSwap } from '../slotSwap'
 import { DialogOverlay } from './DialogOverlay'
 import { OverlaySheet } from './OverlaySheet'
-
-const slotLabel = (slot: { pos: string; label: string }) => slot.label.replace(slot.pos, posLabel(slot.pos))
 
 interface Props {
   roster: RosterPlayer[]
@@ -160,7 +159,7 @@ export function LockerRoom({ roster, formation, lineup, encyclopedia, form, onFo
           if (p && reason) {
             return (
               <div key={si} className={`slot-row slot-alert ${swapProps.className}`} data-swap-slot={swapProps['data-swap-slot']}>
-                <span className="slot-pos">{slotLabel(slot)}</span>
+                <span className="slot-pos">{draftSlotLabel(slot)}</span>
                 <span className="slot-name">
                   ⚠ {p.name} <span className="alert-reason">{reason}</span>
                 </span>
@@ -172,7 +171,7 @@ export function LockerRoom({ roster, formation, lineup, encyclopedia, form, onFo
           }
           return (
             <button key={si} className={`slot-row slot-btn ${swapProps.className}`} data-swap-slot={swapProps['data-swap-slot']} onClick={() => setChoosing(si)}>
-              <span className="slot-pos">{slotLabel(slot)}</span>
+              <span className="slot-pos">{draftSlotLabel(slot)}</span>
               {p ? (
                 <>
                   <span className="slot-name">
@@ -225,7 +224,7 @@ export function LockerRoom({ roster, formation, lineup, encyclopedia, form, onFo
           ariaLabel={L('Escolher jogador', 'Choose player', 'Elegir jugador')}
           onClose={() => setChoosing(null)}
         >
-            <h4 id={shell ? 'locker-choose-title' : undefined}>{L(`Quem joga de ${slotLabel(formation.slots[choosing])}?`, `Who plays at ${slotLabel(formation.slots[choosing])}?`, `¿Quién juega de ${slotLabel(formation.slots[choosing])}?`)}</h4>
+            <h4 id={shell ? 'locker-choose-title' : undefined}>{L(`Quem joga de ${draftSlotLabel(formation.slots[choosing])}?`, `Who plays at ${draftSlotLabel(formation.slots[choosing])}?`, `¿Quién juega de ${draftSlotLabel(formation.slots[choosing])}?`)}</h4>
             <div className="choice-list">
               {roster
                 .map((p, i) => ({ p, i }))

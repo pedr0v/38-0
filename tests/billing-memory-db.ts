@@ -29,7 +29,9 @@ const CONFLICT_KEYS: Record<string, string[]> = {
  * clock (`paid` with no `paid_until`, which is a Stripe member) keeps it open through a timed
  * payment, and only the Patrono clock moves. The payment saves where the open clock would end
  * (0273), a gift included (0276). `settle_replaced_stripe_clock` (0274) is the one call that closes the
- * clock, and it counts from that end or the Patrono's. `failing.rpc` makes one RPC answer an error.
+ * clock, and it counts from that end or the Patrono's. A recovered Asaas payment (`p_recovery`, 0277)
+ * counts its period from the payment, fills only the provider ids the profile lacks and leaves
+ * `asaas_canceled`. `failing.rpc` makes one RPC answer an error.
  */
 export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: string; email?: string } = {}) {
   const userId = seed.userId ?? MEMORY_DB_USER
@@ -124,6 +126,19 @@ export function memoryDb(seed: { profile?: Row; attempts?: Row[]; userId?: strin
       timeline.push(`grant ${args.p_payment_id}`)
       const patchOf = (args.p_profile_patch ?? {}) as Row
       const account = profile()
+      if (args.p_recovery === true) {
+        const until = Date.parse(String(args.p_payment_at)) + Number(args.p_access_seconds) * 1000
+        const later = (clock: unknown) => new Date(Math.max(until, Date.parse(String(clock ?? '')) || 0)).toISOString()
+        Object.assign(account, {
+          paid_until: openClock(account) ? null : later(account.paid_until),
+          paid: true,
+          ...(args.p_tier === 'patron' ? { patron_until: later(account.patron_until) } : {}),
+          ...(account.asaas_canceled !== true && until > Date.now() ? { renews_at: args.p_renews_at } : {}),
+          asaas_customer_id: account.asaas_customer_id ?? patchOf.asaas_customer_id ?? null,
+          asaas_subscription_id: account.asaas_subscription_id ?? patchOf.asaas_subscription_id ?? null,
+        })
+        return { data: true, error: null }
+      }
       if (openClock(account)) savedUntil = extend(savedUntil, Number(args.p_access_seconds))
       Object.assign(account, {
         paid: true,

@@ -5,16 +5,21 @@ import { createHash } from 'node:crypto'
 const projectRef = process.env.SUPABASE_PROJECT_REF
 if (!projectRef || !/^[a-z]{20}$/.test(projectRef)) throw new Error('Set SUPABASE_PROJECT_REF explicitly.')
 const apply = process.argv.includes('--apply')
+// --canceled-charges goes alone or with --apply, refused before the key is loaded.
+const canceledCharges = process.argv.includes('--canceled-charges')
+if (canceledCharges && process.argv.slice(2).some((flag) => !['--canceled-charges', '--apply'].includes(flag))) {
+  throw new Error('Run --canceled-charges alone or with --apply.')
+}
 // --webhook-queue goes alone (with --apply or without): one mode per run, refused before the key is
 // loaded.
 if (process.argv.includes('--webhook-queue')) {
-  const others = ['--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--restart-trials', '--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--webhook-queue goes alone: run it without ${others.join(', ')}.`)
 }
 // --trial-checkouts only reads, so it goes alone: refused here, before the key is loaded and before
 // any other mode can run.
 if (process.argv.includes('--trial-checkouts')) {
-  const others = ['--recover-trial-checkouts', '--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--restart-trials', '--recover-trial-checkouts', '--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--trial-checkouts only reads: run it without ${others.join(', ')}.`)
 }
 const since = process.argv.includes('--since') ? process.argv[process.argv.indexOf('--since') + 1] : undefined
@@ -35,6 +40,26 @@ const NEEDS_DECISION_REASONS = [
 ]
 if (recover && process.argv.slice(2).some(flag => !['--recover-trial-checkouts', '--apply'].includes(flag))) {
   throw new Error('Run --recover-trial-checkouts alone or with --apply.')
+}
+// --restart-trials [<account> ...]: the account as the first 8 characters of the md5 of its id, or all 32.
+const restartTrials = process.argv.includes('--restart-trials')
+// TRIAL_RESTART_REASONS of supabase/functions/_shared/trialRestart.ts (tests/reconcile-asaas-script.test.ts keeps them equal).
+const TRIAL_RESTART_REASONS = [
+  'not-found', 'ambiguous-account', 'out-of-time', 'read-failed', 'no-profile',
+  'active-access', 'store-subscription', 'was-member', 'trial-used', 'trial-on-paused-subscription', 'payer-used-trial',
+  'canceled-by-player', 'trial-refused-before', 'too-many-subscriptions', 'linked-elsewhere', 'owned-by-another-user',
+  'not-a-trial-checkout', 'subscription-changed', 'subscription-mismatch', 'subscription-not-active',
+  'charge-mismatch', 'paid-charge', 'charge-not-open', 'no-charge', 'charge-not-card', 'trial-date-mismatch', 'not-past-due',
+  'not-recorded',
+  'paid-meanwhile', 'duplicate-not-removed', 'charges-not-removed', 'date-not-set', 'date-not-held',
+  'new-charge-unread', 'new-charge-mismatch', 'trial-refused', 'trial-not-started',
+]
+const restartAccounts = restartTrials ? process.argv.slice(2).filter((flag) => !['--restart-trials', '--apply'].includes(flag)) : []
+if (restartTrials) {
+  if (restartAccounts.some((name) => !/^([0-9a-f]{8}|[0-9a-f]{32})$/.test(name)) || restartAccounts.length > 20) {
+    throw new Error('Run --restart-trials with up to 20 accounts (md5 of the id, 8 or 32 characters) and --apply only.')
+  }
+  if (apply && !restartAccounts.length) throw new Error('--restart-trials --apply needs the accounts on the command line.')
 }
 const response = spawnSync('supabase', ['projects', 'api-keys', '--project-ref', projectRef, '-o', 'json'], { encoding: 'utf8' })
 if (response.status !== 0) throw new Error('Supabase could not load the maintenance credential.')
@@ -67,6 +92,8 @@ const DOUBLE_CHARGE_CASES = {
   'bc7f3c37': { remove: ['fcb95b'], refund: ['631b30'] },
   '423c9c3b': { remove: ['50ce88'], refund: ['748192'] },
   '49fc8083': { remove: ['b6c142'], refund: ['c6cecb'] },
+  'bc94a126': { remove: ['fb1e47'], refund: [] },
+  '41f766b9': { remove: ['55df25'], refund: [] },
 }
 if (process.argv.includes('--verify-double-charge')) {
   const md5 = (value, length) => value ? createHash('md5').update(String(value)).digest('hex').slice(0, length) : null
@@ -264,6 +291,47 @@ if (recover) {
   console.log(JSON.stringify({ apply, ...counts, needsDecisionReasons: reasons }))
   process.exit(counts.failed || counts['needs-decision'] ? 1 : 0)
 }
+// --restart-trials: accounts that chose the card trial, never got it and whose first charge day passed
+// unpaid. Without --apply it only reads (every such account when none is named) and prints, for each,
+// what it would do or why it would refuse. With --apply, and only for the accounts named, it removes
+// the old open charges and the older of two subscriptions, moves the next charge 7 days ahead and
+// starts the trial. `failed` with `paused: false` and a reason other than paid-meanwhile means the card
+// may still be charged. Running it again never gives a second trial.
+if (restartTrials) {
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ restartTrials: true, accounts: restartAccounts, offset: -1, apply }), signal: AbortSignal.timeout(150_000),
+  })
+  const body = await result.json()
+  if (!result.ok || body.restartTrials !== true || body.apply !== apply || !Array.isArray(body.accounts)) throw new Error('Trial restart failed.')
+  // Only what has exactly this shape is printed, so no id can leave through the answer.
+  const matches = (pattern) => (value) => typeof value === 'string' && pattern.test(value)
+  const orNull = (check) => (value) => value === null || check(value)
+  const shape = {
+    account: matches(/^[0-9a-f]{8}$/),
+    action: (value) => ['restart', 'already', 'refused', 'failed'].includes(value),
+    reason: orNull((value) => TRIAL_RESTART_REASONS.includes(value)),
+    subscription: orNull(matches(/^[0-9a-f]{6}$/)),
+    duplicate: orNull(matches(/^[0-9a-f]{6}$/)),
+    openCharges: orNull((value) => Number.isSafeInteger(value) && value >= 0),
+    nextCharge: orNull(matches(/^\d{4}-\d{2}-\d{2}$/)),
+    paused: orNull((value) => typeof value === 'boolean'),
+  }
+  const entries = body.accounts
+  if (entries.some((entry) => !entry || typeof entry !== 'object'
+    || Object.entries(shape).some(([field, valid]) => !valid(entry[field]))
+    || (['refused', 'failed'].includes(entry.action)) !== (entry.reason !== null)
+    || (restartAccounts.length && !restartAccounts.some((name) => name.startsWith(entry.account))))) {
+    throw new Error('Invalid trial restart response.')
+  }
+  const counts = { restart: 0, already: 0, refused: 0, failed: 0 }
+  for (const entry of entries) {
+    counts[entry.action]++
+    console.log(JSON.stringify(Object.fromEntries(Object.keys(shape).map((field) => [field, entry[field]]))))
+  }
+  console.log(JSON.stringify({ apply, ...counts }))
+  process.exit(counts.failed || (restartAccounts.length && counts.refused) ? 1 : 0)
+}
 // --trial-checkouts --since YYYY-MM-DD: what Asaas holds for the trial checkouts opened since that
 // day. It only reads, and is refused with --apply or another mode (top of the file). Everything it
 // prints is a count, an event name or a digest keyed for that one answer, so the output can go into
@@ -327,6 +395,70 @@ if (process.argv.includes('--webhook-queue')) {
   }))
   const running = (read) => read?.state === 'ok' && read.webhooks?.[0]?.interrupted === false
   process.exit((apply ? applied?.confirmed === true : running(body)) ? 0 : 1)
+}
+// --canceled-charges: the card subscriptions their owner canceled, as Asaas holds them, and every
+// charge that can still bill the card (PENDING or OVERDUE): status, due date and value in BRL.
+// Without --apply it only reads. With --apply it pauses each subscription whose profile is still
+// canceled, removes its open charges and reads Asaas again. It never touches a paid charge or
+// anyone's access. Accounts print as the first 8 characters of the md5 of their id and
+// subscriptions as the first 6, and only what has the expected shape is printed.
+//
+// Results that end the run with 1: `failed` and `unconfirmed` (run it again, it finishes what is
+// left) and `changed` (the profile changed while this ran: a person checks the subscription).
+if (canceledCharges) {
+  const matches = (value, pattern) => typeof value === 'string' && pattern.test(value)
+  const state = (value) => {
+    if (value === null || value === undefined) return value
+    if (!matches(value.status, /^[A-Z_]{1,20}$/) || !Array.isArray(value.openCharges)) throw new Error('Invalid canceled charges response.')
+    return {
+      status: value.status,
+      openCharges: value.openCharges.map((charge) => {
+        if (!['PENDING', 'OVERDUE'].includes(charge?.status) || !(charge.dueDate === null || matches(charge.dueDate, /^\d{4}-\d{2}-\d{2}$/))
+          || !(charge.value === null || Number.isFinite(charge.value))) throw new Error('Invalid canceled charges response.')
+        return { status: charge.status, dueDate: charge.dueDate, value: charge.value }
+      }),
+    }
+  }
+  // CanceledChargesResult of supabase/functions/_shared/asaasCanceledCharges.ts.
+  const results = ['removed', 'already', 'not-canceled', 'changed', 'unconfirmed', 'failed']
+  const total = { accounts: 0, withOpenCharges: 0, openCharges: 0, notRead: 0 }
+  const counts = {}
+  let after
+  do {
+    const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+      method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+      // A function deployed before this mode refuses the negative offset. Without it, it would run
+      // the default payment importer with apply enabled.
+      body: JSON.stringify({ canceledCharges: true, offset: -1, apply, after }), signal: AbortSignal.timeout(120_000),
+    })
+    const body = await result.json()
+    if (!result.ok || body.canceledCharges !== true || body.apply !== apply || !Array.isArray(body.entries)) {
+      throw new Error(`Canceled charges failed (HTTP ${result.status}). The deployed function may not have this mode yet.`)
+    }
+    const lines = body.entries.map((entry) => {
+      if (!matches(entry?.account, /^[0-9a-f]{8}$/) || !matches(entry.subscription, /^[0-9a-f]{6}$/)
+        || (apply ? !results.includes(entry.result) : entry.result !== undefined)
+        || !(entry.failure === undefined || matches(entry.failure, /^[a-z]+(-[a-z]+)+(-\d{3})?$/))
+        || entry.before === undefined) throw new Error('Invalid canceled charges response.')
+      return {
+        account: entry.account, subscription: entry.subscription, before: state(entry.before),
+        result: entry.result, after: state(entry.after), failure: entry.failure,
+      }
+    })
+    // Each call starts after the last account of the one before, so the run always ends.
+    if (body.next !== null && !(matches(body.next, /^[0-9a-f]{32}$/) && body.next > (after ?? ''))) throw new Error('Invalid canceled charges response.')
+    for (const line of lines) {
+      console.log(JSON.stringify(line))
+      total.accounts++
+      if (line.before === null) total.notRead++
+      if (line.before?.openCharges.length) total.withOpenCharges++
+      total.openCharges += line.before?.openCharges.length ?? 0
+      if (line.result) counts[line.result] = (counts[line.result] ?? 0) + 1
+    }
+    after = body.next
+  } while (after !== null)
+  console.log(JSON.stringify({ apply, ...total, results: apply ? counts : undefined }))
+  process.exit(total.notRead || counts.failed || counts.unconfirmed || counts.changed ? 1 : 0)
 }
 const users = new Map()
 let offset = 0

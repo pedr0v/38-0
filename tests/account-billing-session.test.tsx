@@ -108,6 +108,77 @@ it('keeps the running button busy when the drawer hides and shows again', async 
   expect(refreshProfile).toHaveBeenCalledOnce()
 })
 
+// A page open since before the access ended still shows the button; asaas-reactivate answers 409.
+describe('a refusal that no other try can change', () => {
+  const refusal = (error: string) => ({ data: null, error: { message: 'Edge Function returned a non-2xx status code', context: { json: async () => ({ error }) } } })
+
+  it.each([
+    ['access-lapsed', 'pt', 'Reativar assinatura', /já acabou ou acaba hoje.*assine de novo\.$/],
+    ['access-lapsed', 'en', 'Reactivate subscription', /is over or ends today.*subscribe again\.$/],
+    ['access-lapsed', 'es', 'Reactivar suscripción', /ya terminó o termina hoy.*suscríbete de nuevo\.$/],
+    ['access-lifetime', 'pt', 'Reativar assinatura', /^Seu acesso é vitalício/],
+    ['access-lifetime', 'en', 'Reactivate subscription', /^Your access is for life/],
+    ['access-lifetime', 'es', 'Reactivar suscripción', /^Tu acceso es vitalicio/],
+  ] as const)('explains %s in %s without its code, and drops the button', async (code, lang, name, text) => {
+    setLang(lang)
+    server.invoke.mockResolvedValueOnce(refusal(code))
+    const read = vi.fn()
+    function Page() {
+      const [stale, setStale] = useState(true)
+      return drawer({
+        paid: stale, subscriptionReactivatable: stale,
+        refreshProfile: async () => { read(); setStale(false); return false },
+      })
+    }
+    render(<Page />)
+    fireEvent.click(await screen.findByRole('button', { name }))
+    expect(await screen.findByText(text)).toBeTruthy()
+    expect(document.body.textContent).not.toContain(code)
+    expect(read).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('button', { name })).toBeNull()
+  })
+
+  const DAY = 86_400_000
+  const inDays = (days: number) => new Date(Date.now() + days * DAY).toISOString()
+  const askAndReadAgain = async (reread: Partial<AuthValue>, name: string) => {
+    server.invoke.mockResolvedValueOnce(refusal('access-lapsed'))
+    function Page() {
+      const [profile, setProfile] = useState<Partial<AuthValue>>({ patron: true, patronUntil: inDays(5), paidUntil: inDays(20) })
+      return drawer({ ...profile, refreshProfile: async () => { setProfile(reread); return reread.paid ?? true } })
+    }
+    render(<Page />)
+    fireEvent.click(await screen.findByRole('button', { name }))
+    return (await screen.findByText(/reativar essa assinatura|dá para reativar|be reactivated|se puede reactivar/)).textContent
+  }
+
+  it.each([
+    ['pt', 'Reativar assinatura', 'Seu período de Patrono já acabou ou acaba hoje, então não dá para reativar essa assinatura. Seus dias de Membro continuam valendo.'],
+    ['en', 'Reactivate subscription', 'Your Patron period is over or ends today, so this subscription can\'t be reactivated. Your Member days continue.'],
+    ['es', 'Reactivar suscripción', 'Tu período de Patrono ya terminó o termina hoy, así que no se puede reactivar esta suscripción. Tus días de Miembro continúan.'],
+  ] as const)('says in %s that only the Patrono is over while Membro days are left', async (lang, name, text) => {
+    setLang(lang)
+    expect(await askAndReadAgain({ paid: true, patron: false, patronUntil: inDays(-3), paidUntil: inDays(20) }, name)).toBe(text)
+  })
+
+  it.each([
+    ['has no end', null],
+    ['is for life', '2999-12-31T00:00:00Z'],
+  ])('says the same when the Membro access %s', async (_case, paidUntil) => {
+    expect(await askAndReadAgain({ paid: true, patron: false, patronUntil: inDays(-3), paidUntil }, 'Reativar assinatura')).toMatch(/Seus dias de Membro continuam valendo\.$/)
+  })
+
+  it.each([
+    ['no access is left', { paid: false, patron: false, patronUntil: inDays(-3), paidUntil: inDays(-3) }],
+    ['the account is not paid, whatever its dates', { paid: false, patron: false, patronUntil: inDays(-3), paidUntil: inDays(20) }],
+    ['the Membro access ends today too', { paid: true, patron: false, patronUntil: inDays(-3), paidUntil: new Date().toISOString() }],
+    ['the Patrono is for life', { paid: true, patron: true, patronUntil: '2999-12-31T00:00:00Z', paidUntil: inDays(20) }],
+    ['there was no Patrono', { paid: true, patron: false, patronUntil: null, paidUntil: inDays(20) }],
+    ['the profile could not be read again', { paid: true, patron: true, patronUntil: inDays(5), paidUntil: inDays(20) }],
+  ] as [string, Partial<AuthValue>][])('keeps the general sentence when %s', async (_case, reread) => {
+    expect(await askAndReadAgain(reread, 'Reativar assinatura')).toMatch(/^O período pago dessa assinatura já acabou ou acaba hoje.*assine de novo\.$/)
+  })
+})
+
 // App.tsx renders `{accountOpen && <AccountModal … />}`: closing the drawer unmounts it.
 describe('the drawer closed before the answer', () => {
   const ok = { data: { ok: true }, error: null }

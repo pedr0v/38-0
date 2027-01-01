@@ -3,11 +3,14 @@
 // return nothing that names anyone. Asaas and the database are fakes; the function is the real one.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import * as asaasPayments from '../supabase/functions/_shared/asaasPayments'
+import * as asaasCanceledCharges from '../supabase/functions/_shared/asaasCanceledCharges'
+import * as errorLabel from '../supabase/functions/_shared/errorLabel'
 import * as billing from '../supabase/functions/_shared/billing'
 import * as doubleCharge from '../supabase/functions/_shared/doubleCharge'
 import * as membershipRails from '../supabase/functions/_shared/membershipRails'
 import * as railReplacementRetry from '../supabase/functions/_shared/railReplacementRetry'
 import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
+import * as trialRestart from '../supabase/functions/_shared/trialRestart'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import type { TrialCheckoutReport } from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
@@ -89,12 +92,15 @@ function edge(world: ReturnType<typeof database>) {
     'https://esm.sh/@supabase/supabase-js@2.108.2': {
       createClient: () => ({ from: world.from, rpc: world.rpc, auth: { admin: { listUsers: async () => ({ error: { message: 'not allowed' } }) } } }),
     },
+    '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+    '../_shared/errorLabel.ts': errorLabel,
     '../_shared/billing.ts': billing,
     '../_shared/asaasPayments.ts': asaasPayments,
     '../_shared/doubleCharge.ts': doubleCharge,
     '../_shared/membershipRails.ts': membershipRails,
     '../_shared/railReplacementRetry.ts': railReplacementRetry,
     '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+    '../_shared/trialRestart.ts': trialRestart,
     '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
     '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
     '../_shared/webhookSecret.ts': webhookSecret,

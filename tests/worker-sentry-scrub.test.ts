@@ -65,6 +65,35 @@ describe('scrubEvent', () => {
     expect(e.tags).toMatchObject({ surface: 'worker', worker: 'mp-api' })
   })
 
+  it('the volume alert keeps its name and its counts, and nothing else of its context', () => {
+    const counts = {
+      rooms: 3, rooms_inserted: 3, rooms_unreported: 1, reported_seats: 0, results: 0, moderations: 0,
+      changes: 4, changes_irregular: 2, additions: 5, name_resets: 1,
+      limit_rooms: 0, limit_unreported: 0, limit_results: 0, limit_moderations: 0,
+      limit_changes: 6000, limit_changes_irregular: 0, limit_additions: 800, limit_name_resets: 20, window_minutes: 60,
+    }
+    const event = scrubEvent({
+      message: 'mp-room-writer-volume-exceeded',
+      level: 'error',
+      contexts: { writer_volume: { ...counts, room: 'WSA2345', account: UUID, [EMAIL]: 1 }, other: { rooms: 3 } },
+    }, { surface: 'worker', worker: 'mp-api' }) as Record<string, unknown>
+    expectClean(event)
+    expect(event.message).toBe('mp-room-writer-volume-exceeded')
+    expect(event.level).toBe('error')
+    expect(event.contexts).toEqual({ writer_volume: counts })
+
+    // A count is a whole number from 0 on: a text, a fraction or a negative number is not one.
+    const odd = scrubEvent({
+      message: 'mp-room-writer-volume-exceeded',
+      contexts: { writer_volume: { rooms: 'WSA2345', results: 1.5, moderations: -1, limit_rooms: Number.NaN, rooms_inserted: { code: 'WSA2345' }, window_minutes: 60 } },
+    }) as Record<string, unknown>
+    expectClean(odd)
+    expect(odd.contexts).toEqual({ writer_volume: { window_minutes: 60 } })
+    // No other event may carry the context.
+    expect((scrubEvent({ message: 'mp-api-error', contexts: { writer_volume: counts } }) as Record<string, unknown>).contexts).toBeUndefined()
+    expect(scrubText('mp-room-writer-volume-unmeasured')).toBe('mp-room-writer-volume-unmeasured')
+  })
+
   it('scrubs nested request fields, stack URLs and free-form addresses', () => {
     const clean = scrubEvent({
       extra: { headers: { custom: 'super-secret' }, user: { name: 'super-secret' }, websocketMessage: 'super-secret' },

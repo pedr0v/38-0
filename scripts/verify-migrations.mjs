@@ -247,7 +247,9 @@ function checkSettlementWriter(dbPort) {
 // the chat reports and moderations of a room (workers/mp-api/src/roomChat.ts, 0248), the name reset
 // of a moderator in a room (workers/mp-api/src/roomNameReset.ts, 0253), and the gift notices of a room
 // (supabase/functions/_shared/roomGift.ts and mp_room_gifts, 0254), and the deletion queue of the
-// rooms with the account check of a ticket (workers/mp-api/src/roomDeletions.ts, 0255).
+// rooms with the account check of a ticket (workers/mp-api/src/roomDeletions.ts, 0255), and the
+// counts of the volume alert as mp_api_reader (workers/mp-api/src/roomWriterVolume.ts, 0281), and the
+// rows mp_api_writer changes or adds, recorded by the triggers of 0282 and 0283.
 function checkReadApi(dbPort) {
   console.log('Checking the mp-api read API and room ticket claims as mp_api_reader, and the effect sink as mp_api_writer...')
   const test = runCommand('deno', [
@@ -262,6 +264,8 @@ function checkReadApi(dbPort) {
     'tests/deno/mpRoomNameResetDb.ts',
     'tests/deno/mpRoomGiftDb.ts',
     'tests/deno/mpRoomAccountDeletionDb.ts',
+    'tests/deno/mpRoomWriterVolumeDb.ts',
+    'tests/deno/mpRoomWriterChangesDb.ts',
   ], {
     stdio: 'inherit',
     timeout: 600_000,
@@ -607,6 +611,7 @@ try {
   runSql(containerName, 'select db_verify.assert_milestone_upgrade_functions(false);', milestoneUpgradeMigration, 'Milestone upgrades metadata check')
   runSqlFile(containerName, resolve(root, 'supabase/tests/seasonal-milestone-standings.sql'), 'Milestone standings regression')
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/seasonal-milestone-upgrades.sql'), 'Seasonal milestone upgrades test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/club-profile-lookup.sql'), 'Club profile lookup test')
   console.log('Checking standings smoke tests with milestone upgrades (0262) active...')
   checkStandingsSmoke(dbPort)
 
@@ -644,6 +649,7 @@ try {
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/weekend-pix-tiers.sql'), 'Weekend Pix by paid tier test')
   runMigrationReplayTest(containerName, resolve(root, 'supabase/tests/patron-leagues.sql'), 'Patrono leagues test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/profile-cache.sql'), 'Profile cache smoke test')
+  runSqlFile(containerName, resolve(root, 'supabase/tests/season-cache-refresh.sql'), 'Season cache refresh test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/club-entrances.sql'), 'Club entrances test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/club-kits.sql'), 'Club kits test')
   runSqlFile(containerName, resolve(root, 'supabase/tests/series-table-cache.sql'), 'Série table cache test')

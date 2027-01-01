@@ -221,11 +221,11 @@ describe('migration 0242', () => {
     expect(block.split('\n').filter((line) => line.trim() !== '' && !line.trimStart().startsWith('--')).join('\n'))
       .toBe(`  if p_kind = 'display_name' then\n${lock.trimEnd()}\n  end if;`)
     expect(body(cacheLock).replace(block, '')).toBe(body(ceiling))
-    // The reset itself takes the same lock, as its first statement, with the key of the refresh (0148).
+    // The reset itself takes the same lock, as its first statement, with the key of the refresh (0279).
     const reset = cacheLock.slice(cacheLock.indexOf('create or replace function public.admin_reset_display_name('))
     const firstStatement = reset.slice(reset.indexOf('begin\n') + 'begin\n'.length).split('\n').find((line) => !line.trimStart().startsWith('--'))
     expect(`${firstStatement}\n`).toBe(lock.slice(2))
-    const refresh = readFileSync(join(root, 'supabase/migrations/0148_profile_season_cache.sql'), 'utf8')
+    const refresh = readFileSync(join(root, 'supabase/migrations/0279_season_cache_skip_unchanged.sql'), 'utf8')
     expect(refresh).toContain("pg_try_advisory_xact_lock(hashtextextended('multiplayer-profile-season-cache', 0))")
     const signature = 'public.moderation_reset_name(uuid, boolean, text, text, uuid, uuid, uuid)'
     const after = cacheLock.slice(cacheLock.indexOf('public.moderation_reset_name(\n'))

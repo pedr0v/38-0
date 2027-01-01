@@ -20,6 +20,13 @@ export type SubscriptionRail =
   | 'lifetime'
   | 'none'
 
+/** membership-manage refuses a new move back to Membro on these rails, so no page offers it. */
+const RAILS_WITHOUT_PLAN_SWITCH: ReadonlySet<SubscriptionRail> = new Set(['asaas-card', 'stripe-card', 'woovi-pix-recurring'])
+
+export function planSwitchOffered(rail: SubscriptionRail): boolean {
+  return !RAILS_WITHOUT_PLAN_SWITCH.has(rail)
+}
+
 export type SubscriptionChangeKind = 'downgrade-member' | 'upgrade-patron'
 
 export interface SubscriptionPendingChange {

@@ -1,4 +1,6 @@
 import type { BillingProvider } from './billing'
+import { brasiliaDaysUntil } from './memberTrialDates'
+import { isLifetimeUntil } from './membershipTiers'
 
 type BillingProfile = Record<string, unknown>
 
@@ -16,6 +18,22 @@ export function liveRecurringRail(data: BillingProfile): LiveRecurringRail | nul
   if (data.asaas_subscription_id && data.asaas_canceled !== true) return 'asaas'
   if (data.abacatepay_subscription_id && data.abacatepay_canceled !== true) return 'abacatepay'
   return null
+}
+
+/** A paid period a card can resume after: it has an end, on a later Brasília day than today. */
+function endsAfterToday(until: unknown): boolean {
+  const end = typeof until === 'string' ? Date.parse(until) : NaN
+  return Number.isFinite(end) && !isLifetimeUntil(until) && brasiliaDaysUntil(end, Date.now()) > 0
+}
+
+/** The Patrono period is over, or ends today, and the Membro access goes on past today. */
+export function memberOutlivesPatron({ paid, paidUntil, patronUntil }: {
+  paid: boolean
+  paidUntil?: string | null
+  patronUntil?: string | null
+}): boolean {
+  return paid && !!patronUntil && !isLifetimeUntil(patronUntil) && !endsAfterToday(patronUntil)
+    && (!paidUntil || isLifetimeUntil(paidUntil) || endsAfterToday(paidUntil))
 }
 
 export function billingStateFromProfile(
@@ -73,7 +91,11 @@ export function billingStateFromProfile(
     // card subscription it finds, so a mandate id means the card on the profile was removed. A card
     // bought after a canceled mandate and then paused shows "Gerenciar" instead: a worse screen, no
     // failing click.
-    subscriptionReactivatable: provider === 'asaas' && !!data.asaas_subscription_id
+    // The first charge falls on the day the access ends, so asaas-reactivate refuses an access that is
+    // over, ends today or never ends. It reads the clock of the tier the card bills, which the profile
+    // does not always tell: the button goes only when neither clock would do, and a refusal says why.
+    subscriptionReactivatable: isPaid && (endsAfterToday(data.paid_until) || endsAfterToday(data.patron_until))
+      && provider === 'asaas' && !!data.asaas_subscription_id
       && data.asaas_canceled === true && liveRail === null && !data.woovi_subscription_id,
   }
 }

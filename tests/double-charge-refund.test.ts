@@ -778,6 +778,17 @@ describe('double charge: removing the subscription that charges twice', () => {
     expect(provider.changes()).toHaveLength(1)
   })
 
+  it('removes it also when a later subscription took the decision the kept one had made', async () => {
+    const { world, provider, run } = twoCardSubscriptions()
+    world.tables.billing_attempts.push({
+      provider: 'asaas', attempt_key: 'subscription:sub_old:replaced', user_id: USER, status: 'ignored', provider_status: 'RAIL_STEP_CLOSED', event_type: 'CARD_REPLACED',
+      context: { removed: 'sub_old', replacedBy: 'mandate_later', plan: 'pix-recurring', decidedBefore: ['sub_new'] },
+    })
+    const report = await run({ removeSubscription: ['sub_old'], apply: true })
+    expect(report.actions).toMatchObject([{ id: 'sub_old', result: 'done' }])
+    expect(provider.changes()).toEqual(['DELETE /v3/subscriptions/sub_old'])
+  })
+
   it('never removes the subscription of the profile, nor one of another account', async () => {
     const { world, provider, run } = twoCardSubscriptions()
     provider.asaas.subscriptions.set('sub_stranger', { id: 'sub_stranger', status: 'ACTIVE', value: 10 })

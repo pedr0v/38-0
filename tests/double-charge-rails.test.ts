@@ -176,12 +176,13 @@ function memoryDb(seed: { profile?: Row; attempts?: Row[] } = {}) {
         return { data: result.data?.[0] ?? null, error: result.error }
       },
       update: (row: Row) => { patch = row; return query },
-      upsert: async (row: Row) => {
+      upsert: async (row: Row, options?: { ignoreDuplicates?: boolean }) => {
         if (failed('upsert')) return { error: { code: 'XX000', message: 'write failed' } }
         const keys = CONFLICT_KEYS[table] ?? ['id']
         const defined = Object.fromEntries(Object.entries(row).filter(([, value]) => value !== undefined))
         const existing = rowsOf(table).find((item) => keys.every((key) => item[key] === defined[key]))
         const now = new Date().toISOString()
+        if (existing && options?.ignoreDuplicates) return { error: null }
         if (existing) Object.assign(existing, defined)
         else rowsOf(table).push({ created_at: now, updated_at: now, ...defined })
         return { error: null }
@@ -3080,7 +3081,7 @@ describe('the first installment of a Pix Automático mandate removes the card su
     quiet()
     const { db, provider } = switchToPix()
     Object.assign(db.failing, { table: 'billing_attempts', op: 'select' })
-    await expect(cardEndsWithMandate(db as never, { userId, plan: planOf('pix-recurring'), previous: 'sub_card' }, provider.deps)).resolves.toBe(false)
+    await expect(cardEndsWithMandate(db as never, { userId, plan: planOf('pix-recurring'), previous: 'sub_card', current: 'mandate_new' }, provider.deps)).resolves.toBe(false)
     expect(provider.calls).toEqual([])
   })
 
@@ -3089,7 +3090,7 @@ describe('the first installment of a Pix Automático mandate removes the card su
     const { db, provider, pay } = switchToPix()
     await pay()
     const asked = provider.calls.length
-    const ends = () => cardEndsWithMandate(db as never, { userId, plan: planOf('pix-recurring'), previous: 'sub_card' }, provider.deps)
+    const ends = () => cardEndsWithMandate(db as never, { userId, plan: planOf('pix-recurring'), previous: 'sub_card', current: 'mandate_new' }, provider.deps)
     await expect(ends()).resolves.toBe(true)
     Object.assign(replaced(db)!, { status: 'ignored', provider_status: RAIL_STEP_CLOSED })
     await expect(ends()).resolves.toBe(false)
@@ -4506,5 +4507,558 @@ describe('from the checkout to the payment: a Patron who added a member plan and
     expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'sub_member', plan: 'card' } })
     provider.asaas.refuse.remove = false
     await expect(replace()).resolves.toBe('done')
+  })
+})
+
+// ─── 8. A newer subscription of the same tier decides again what an earlier one left charging ───
+
+describe('from the checkout to the payment: a Pix Automático cancelled and signed again ends the card it finds charging', () => {
+  const { RAIL_RETRY_LIMIT, RAIL_STEP_GAVE_UP } = membershipRails
+  const secondAttempt = '00000000-0000-4000-8000-0000000000a2'
+  const secondCorrelation = `${userId}:${secondAttempt}`
+  const later = { now: Date.now() + DAY_MS }
+  const card = (db: MemoryDb) => db.attempt('asaas', cardReplacementKey('sub_card'))
+  type Price = 10 | 30
+  const cardPlanAt = (price: Price) => price === 30 ? 'patron-card' : 'card'
+
+  /** An account on the card (`sub_card`; a paused one ran out of paid days), with both mandate checkouts ready to be opened and paid in turns. */
+  function accountOnCard(options: { price?: Price; paused?: boolean; plans?: [MandatePlan, MandatePlan] } = {}) {
+    const { price = 10, paused = false, plans = ['pix-recurring', 'pix-recurring'] } = options
+    const until = new Date(Date.now() + (paused ? -1 : 12) * DAY_MS).toISOString()
+    const db = memoryDb({
+      profile: {
+        paid: !paused, paid_until: until, patron_until: price === 30 ? until : null, asaas_subscription_id: 'sub_card', asaas_canceled: paused,
+      },
+      attempts: [paidRow('sub_card', 'pay_card_1', cardPlanAt(price))],
+    })
+    const provider = providers(db)
+    provider.subscription('sub_card', { pay_card_1: 'RECEIVED', pay_card_2: 'PENDING' }, { value: price, status: paused ? 'INACTIVE' : 'ACTIVE' })
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    const pay = (mandate: 1 | 2, number = 1, options: { mandateEnded?: boolean } = {}) => processWooviPayment(
+      db as never,
+      installmentPaid(mandate === 1 ? pixCorrelation : secondCorrelation, `mandate_${mandate}`, planOf(plans[mandate - 1]).amount * 100, number),
+      { railDeps: provider.deps, ...options },
+    )
+    const sign = async (mandate: 1 | 2) => {
+      expect((await openPixCheckout(db, plans[mandate - 1], mandate === 1 ? {} : { attemptId: secondAttempt })).status).toBe(200)
+      expect(db.attempt('woovi', `attempt:${mandate === 1 ? pixCorrelation : secondCorrelation}`)?.context).toMatchObject({ replaces: { asaas: 'sub_card' } })
+      await expect(pay(mandate)).resolves.toMatchObject({ state: 'paid' })
+    }
+    /** What woovi-cancel leaves: the mandate ended at Woovi, the profile marked. */
+    const cancelMandate = () => {
+      provider.mandates.set('mandate_1', 'CANCELED')
+      db.profile().woovi_canceled = true
+    }
+    /** What asaas-reactivate leaves: the card subscription charges again. */
+    const resumeCard = () => {
+      provider.asaas.subscriptions.get('sub_card')!.status = 'ACTIVE'
+      db.profile().asaas_canceled = false
+    }
+    const replaysAskNothing = async () => {
+      const calls = provider.calls.length
+      const row = structuredClone(card(db))
+      for (const mandate of [1, 2, 1] as const) await expect(pay(mandate)).resolves.toMatchObject({ state: 'duplicate' })
+      expect(provider.calls.length).toBe(calls)
+      expect(card(db)).toEqual(row)
+    }
+    return { db, provider, pay, sign, cancelMandate, resumeCard, replaysAskNothing }
+  }
+
+  /** Only the second mandate charges, and its month goes after the days already paid. */
+  function onlySecondMandateCharges({ db, provider }: ReturnType<typeof accountOnCard>, paidBefore: number) {
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    expect(provider.asaas.payments.get('pay_card_2')?.deleted).toBe(true)
+    expect(provider.asaas.payments.get('pay_card_1')).toMatchObject({ status: 'RECEIVED', deleted: false })
+    expect(provider.mandates.get('mandate_2')).toBe('ACTIVE')
+    expect(db.profile()).toMatchObject({
+      paid: true, paid_until: new Date(monthAfter(paidBefore)).toISOString(), asaas_canceled: true, woovi_subscription_id: 'mandate_2', woovi_canceled: false,
+    })
+    expect(card(db)).toMatchObject({ status: 'canceled', provider_status: 'DELETED', error: null, context: { removed: 'sub_card', replacedBy: 'mandate_2' } })
+  }
+
+  it('a Patrono card kept under the first mandate and then moved to the member price', async () => {
+    quiet()
+    const account = accountOnCard({ price: 30 })
+    const { db, provider } = account
+    await account.sign(1)
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron', context: { replacedBy: 'mandate_1' } })
+    account.cancelMandate()
+    provider.asaas.subscriptions.get('sub_card')!.value = 10
+
+    const paidBefore = Date.parse(String(db.profile().paid_until))
+    await account.sign(2)
+    onlySecondMandateCharges(account, paidBefore)
+    await account.replaysAskNothing()
+  })
+
+  it('a card paused under the first mandate and then resumed', async () => {
+    quiet()
+    const account = accountOnCard({ paused: true })
+    const { db } = account
+    await account.sign(1)
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_CLOSED, context: { replacedBy: 'mandate_1' } })
+    account.cancelMandate()
+    account.resumeCard()
+
+    const paidBefore = Date.parse(String(db.profile().paid_until))
+    await account.sign(2)
+    onlySecondMandateCharges(account, paidBefore)
+    await account.replaysAskNothing()
+  })
+
+  it('the same when the first mandate was a Patrono one and the second is not: the Patrono replay does not decide again', async () => {
+    quiet()
+    const account = accountOnCard({ paused: true, plans: ['patron-pix-recurring', 'pix-recurring'] })
+    const { db, provider } = account
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    // The card is a Patrono one by now: the member mandate leaves it charging, and so does a replay of the Patrono one.
+    provider.asaas.subscriptions.get('sub_card')!.value = 30
+    await account.sign(2)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron', context: { replacedBy: 'mandate_2' } })
+    await account.replaysAskNothing()
+  })
+
+  it('keeps a card that still bills Patrono, and no replay of either mandate asks Asaas or takes the decision back', async () => {
+    quiet()
+    const account = accountOnCard({ price: 30 })
+    const { db, provider } = account
+    await account.sign(1)
+    account.cancelMandate()
+    await account.sign(2)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron', context: { replacedBy: 'mandate_2' } })
+    await account.replaysAskNothing()
+    // Not even once the card moved to the member price: that decision is a new subscription's to take.
+    provider.asaas.subscriptions.get('sub_card')!.value = 10
+    await account.replaysAskNothing()
+  })
+
+  it('Asaas refuses the removal: a replay of the first mandate leaves the pending row alone, and the worker finishes it', async () => {
+    quiet()
+    const account = accountOnCard({ paused: true })
+    const { db, provider, pay } = account
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    provider.asaas.refuse.remove = true
+    await account.sign(2)
+    for (const state of [RAIL_STEP_FAILED, RAIL_STEP_GAVE_UP]) {
+      card(db)!.provider_status = state
+      const calls = provider.calls.length
+      const row = structuredClone(card(db))
+      await expect(pay(1)).resolves.toMatchObject({ state: 'duplicate' })
+      expect(provider.calls.length).toBe(calls)
+      expect(card(db)).toEqual(row)
+    }
+    card(db)!.provider_status = RAIL_STEP_FAILED
+    // A retry that fails keeps on the row that the first mandate already decided.
+    await expect(retryCardReplacements(db as never, provider.deps, later)).resolves.toEqual({ ran: 1, removed: 0, left: 0 })
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_2', retries: 1 } })
+    const calls = provider.calls.length
+    await expect(pay(1)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(provider.calls.length).toBe(calls)
+
+    provider.asaas.refuse.remove = false
+    await expect(retryCardReplacements(db as never, provider.deps, { now: Date.now() + 3 * DAY_MS })).resolves.toEqual({ ran: 1, removed: 1, left: 0 })
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    await account.replaysAskNothing()
+  })
+
+  it('a removal given up under the first mandate starts its retries over under the second', async () => {
+    quiet()
+    const account = accountOnCard()
+    const { db, provider } = account
+    provider.asaas.refuse.remove = true
+    await account.sign(1)
+    Object.assign(card(db)!, { provider_status: RAIL_STEP_GAVE_UP, context: { ...card(db)!.context as Row, retries: RAIL_RETRY_LIMIT } })
+    account.cancelMandate()
+    await account.sign(2)
+    expect(card(db)).toMatchObject({ status: 'error', provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_2', retries: 0 } })
+    provider.asaas.refuse.remove = false
+    await expect(retryCardReplacements(db as never, provider.deps, later)).resolves.toEqual({ ran: 1, removed: 1, left: 0 })
+  })
+
+  /** What the code before `decidedBefore` left: the row names the first mandate only, and the card charges next to the second one. */
+  async function bothChargeOnAnOldRow(plans?: [MandatePlan, MandatePlan]) {
+    const account = accountOnCard({ paused: true, plans })
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    const old = structuredClone(card(account.db)!)
+    const subscription = account.provider.asaas.subscriptions.get('sub_card')!
+    const running = { ...subscription }
+    await account.sign(2)
+    Object.assign(card(account.db)!, old)
+    Object.assign(subscription, running)
+    account.db.profile().asaas_canceled = false
+    return account
+  }
+  const cancelRow = { provider: 'woovi', attempt_key: 'subscription:mandate_2:cancel', user_id: userId, subscription_id: 'mandate_2', status: 'canceled', provider_status: 'CANCELED' }
+  function cardStays({ db, provider }: ReturnType<typeof accountOnCard>, calls: number, row: Row) {
+    expect(provider.calls.length).toBe(calls)
+    expect(card(db)).toEqual(row)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile().asaas_canceled).toBe(false)
+  }
+
+  it.each<[string, (db: MemoryDb) => void]>([
+    ['on the profile', (db) => { db.profile().woovi_canceled = true }],
+    ['on its cancel row', (db) => { db.tables.billing_attempts.push({ ...cancelRow }) }],
+  ])('a row written before this rule: a replay of the second mandate, cancelled %s, leaves the card the player kept', async (_where, cancel) => {
+    quiet()
+    for (const plans of [undefined, ['pix-recurring', 'patron-pix-recurring']] as const) {
+      const account = await bothChargeOnAnOldRow(plans && [...plans])
+      const { db, provider, pay } = account
+      cancel(db)
+      for (const state of [RAIL_STEP_CLOSED, RAIL_STEP_GAVE_UP]) {
+        card(db)!.provider_status = state
+        const calls = provider.calls.length
+        const row = structuredClone(card(db)!)
+        await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+        cardStays(account, calls, row)
+      }
+    }
+  })
+
+  it('a row written before this rule: a replay of the second mandate, still running, removes the card', async () => {
+    quiet()
+    const account = await bothChargeOnAnOldRow()
+    await expect(account.pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(account.provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    await account.replaysAskNothing()
+  })
+
+  /** The reads `mandateState` makes: the column and the value that tell each one apart. */
+  const mandateReads: [string, string, string, string][] = [
+    ['the profile', 'profiles', 'id', userId],
+    ['its cancel row', 'billing_attempts', 'attempt_key', cancelRow.attempt_key],
+    ['the notice of the bank', 'billing_attempts', 'event_type', 'PIX_AUTOMATIC_REJECTED'],
+  ]
+  function failMandateRead(db: MemoryDb, table: string, column: string, value: string) {
+    const from = db.from
+    const reads = { count: 0 }
+    const spy = vi.spyOn(db, 'from').mockImplementation((name: string) => {
+      const query = from(name)
+      const eq = query.eq
+      query.eq = (by: string, wanted: unknown) => {
+        if (name === table && by === column && wanted === value) {
+          query.maybeSingle = async () => {
+            reads.count++
+            return { data: null, error: { code: 'XX000', message: 'read failed' } } as never
+          }
+        }
+        return eq(by, wanted)
+      }
+      return query
+    })
+    return { reads, restore: () => spy.mockRestore() }
+  }
+
+  it.each(mandateReads)('a mandate that cannot be read (%s) removes nothing, and the next replay decides', async (_what, table, column, value) => {
+    quiet()
+    const account = await bothChargeOnAnOldRow()
+    const { db, provider, pay } = account
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    const failing = failMandateRead(db, table, column, value)
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(failing.reads.count).toBeGreaterThan(0)
+    cardStays(account, calls, row)
+    failing.restore()
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+  })
+
+  /** The first mandate cancelled, the card charging again, and the checkout of the second one open: the profile still names the first. */
+  async function secondMandateOpen() {
+    const account = accountOnCard({ paused: true })
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    expect((await openPixCheckout(account.db, 'pix-recurring', { attemptId: secondAttempt })).status).toBe(200)
+    expect(account.db.profile().woovi_subscription_id).toBe('mandate_1')
+    return account
+  }
+
+  it.each(mandateReads)('a first installment granted while its mandate cannot be read (%s) keeps the card and does not mark the mandate as cancelled', async (_what, table, column, value) => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    const failing = failMandateRead(db, table, column, value)
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(failing.reads.count).toBeGreaterThan(0)
+    failing.restore()
+    cardStays(account, calls, row)
+    expect(db.profile()).toMatchObject({ paid: true, woovi_subscription_id: 'mandate_2', woovi_canceled: false })
+  })
+
+  /** What Woovi sends about the second mandate without a payment in it. */
+  const noticeOf = (event: string, fields: Row): Row => ({ event, correlationID: secondCorrelation, value: 1000, ...fields })
+  /** The notice about the mandate itself: approved, or cancelled at the bank. */
+  const mandateNotice = (event: string): Row => noticeOf(event, {
+    globalID: 'mandate_2',
+    status: event === 'PIX_AUTOMATIC_REJECTED' ? 'INACTIVE' : 'ACTIVE',
+    pixRecurring: { status: event.slice('PIX_AUTOMATIC_'.length) },
+  })
+
+  it('a second mandate cancelled at the bank before its first installment arrives decides nothing, nor does a replay', async () => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    await expect(processWooviPayment(db as never, mandateNotice('PIX_AUTOMATIC_REJECTED'), { railDeps: provider.deps })).resolves.toMatchObject({ state: 'pending' })
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_1' })
+    expect(db.tables.billing_attempts.find((row) => row.attempt_key === cancelRow.attempt_key)).toBeUndefined()
+
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    cardStays(account, calls, row)
+    expect(db.profile()).toMatchObject({ paid: true, woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    cardStays(account, calls, row)
+  })
+
+  // Both are the subscription itself, with the same `globalID`, and Woovi sends them in any order.
+  it.each([
+    ['after', ['PIX_AUTOMATIC_APPROVED', 'PIX_AUTOMATIC_REJECTED']],
+    ['before', ['PIX_AUTOMATIC_REJECTED', 'PIX_AUTOMATIC_APPROVED']],
+  ])('the cancel notice of the bank that comes %s the approval of the same mandate still counts: the card stays, also after a replay', async (_when, events) => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    for (const event of events) await processWooviPayment(db as never, mandateNotice(event), { railDeps: provider.deps })
+    expect(db.attempt('woovi', 'event:mandate_2')).toMatchObject({ status: 'rejected', event_type: 'PIX_AUTOMATIC_REJECTED', subscription_id: 'mandate_2' })
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    cardStays(account, calls, row)
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    cardStays(account, calls, row)
+  })
+
+  it('the approval of the mandate alone does not end it: the card is removed', async () => {
+    quiet()
+    const account = await secondMandateOpen()
+    await processWooviPayment(account.db as never, mandateNotice('PIX_AUTOMATIC_APPROVED'), { railDeps: account.provider.deps })
+    await expect(account.pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(account.provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    expect(account.db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: false })
+  })
+
+  it('the cancel notice of the bank that lands while the first installment is granted counts: the card stays', async () => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    const row = structuredClone(card(db)!)
+    const rpc = db.rpc.getMockImplementation()!
+    db.rpc.mockImplementation(async (name, args) => {
+      if (name === 'grant_billing_entitlement') {
+        await processWooviPayment(db as never, mandateNotice('PIX_AUTOMATIC_REJECTED'), { railDeps: provider.deps })
+      }
+      return rpc(name, args)
+    })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(card(db)).toEqual(row)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+  })
+
+  it('the notice of the bank about another mandate says nothing about this one', async () => {
+    quiet()
+    const account = await secondMandateOpen()
+    await processWooviPayment(account.db as never, noticeOf('PIX_AUTOMATIC_REJECTED', {
+      correlationID: pixCorrelation, globalID: 'mandate_1', status: 'INACTIVE', pixRecurring: { status: 'REJECTED' },
+    }), { railDeps: account.provider.deps })
+    await expect(account.pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(account.provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+  })
+
+  it.each(['PIX_AUTOMATIC_COBR_REJECTED', 'PIX_AUTOMATIC_COBR_TRY_REJECTED'])('an installment refused before it is paid (%s) does not end its mandate: the card is removed', async (event) => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    await processWooviPayment(db as never, noticeOf(event, {
+      globalID: 'inst_refused', paymentSubscriptionGlobalID: 'mandate_2', status: 'REJECTED', installmentNumber: 1, cobr: { status: 'REJECTED', value: 1000 },
+    }), { railDeps: provider.deps })
+    expect(db.attempt('woovi', 'event:inst_refused')).toMatchObject({ status: 'rejected', event_type: event, subscription_id: 'mandate_2' })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: false, asaas_canceled: true })
+  })
+
+  const attemptOf = (db: MemoryDb) => db.attempt('woovi', `attempt:${secondCorrelation}`)!
+  /** What `closeStaleWooviMandate` leaves on the attempt when another plan is asked for. */
+  const closeByCheckout = (db: MemoryDb) => Object.assign(attemptOf(db), { status: 'canceled', provider_status: 'CANCELED', error: 'plan-switched' })
+
+  it.each<[string, { before?: (db: MemoryDb) => void; duringGrant?: (db: MemoryDb) => void; options?: { mandateEnded: boolean } }]>([
+    ['on the profile, which names it since the approval', { before: (db) => { Object.assign(db.profile(), { woovi_subscription_id: 'mandate_2', woovi_canceled: true }) } }],
+    ['on its cancel row', { before: (db) => { db.tables.billing_attempts.push({ ...cancelRow }) } }],
+    ['by a checkout of another plan', { before: closeByCheckout }],
+    ['by a checkout of another plan, while the grant runs', { duringGrant: closeByCheckout }],
+    ['at the bank, as Woovi just answered', { options: { mandateEnded: true } }],
+  ])('a second mandate that ended before its first installment is granted decides nothing, nor does a replay: %s', async (_where, { before, duringGrant, options }) => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    before?.(db)
+    const rpc = db.rpc.getMockImplementation()!
+    db.rpc.mockImplementation(async (name, args) => {
+      const answer = await rpc(name, args)
+      if (name === 'grant_billing_entitlement') duringGrant?.(db)
+      return answer
+    })
+    const row = structuredClone(card(db)!)
+    const calls = provider.calls.length
+    await expect(pay(2, 1, options)).resolves.toMatchObject({ state: 'paid' })
+    // Known before the grant, it does not even read the card.
+    if (!duringGrant) expect(provider.calls.length).toBe(calls)
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+    // The webhook of the same installment again: it carries no answer of Woovi about the mandate.
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(card(db)).toEqual(row)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile().asaas_canceled).toBe(false)
+  })
+
+  it.each<[string, Price, Row]>([
+    ['a member one: it ends', 10, { status: 'canceled', provider_status: 'DELETED' }],
+    ['a Patrono one: it stays, and the row says why', 30, { status: 'ignored', provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron' }],
+  ])('a removal given up under a cancelled Patrono mandate does not hold the row of a member mandate. The card is %s', async (_what, price, outcome) => {
+    quiet()
+    const account = accountOnCard({ price, plans: ['patron-pix-recurring', 'pix-recurring'] })
+    const { db, provider } = account
+    provider.asaas.refuse.remove = true
+    await account.sign(1)
+    Object.assign(card(db)!, { provider_status: RAIL_STEP_GAVE_UP })
+    account.cancelMandate()
+    provider.asaas.refuse.remove = false
+    await account.sign(2)
+    expect(card(db)).toMatchObject({ ...outcome, context: { replacedBy: 'mandate_2', decidedBefore: ['mandate_1'] } })
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(price === 10)
+    await account.replaysAskNothing()
+  })
+
+  it('a removal still being retried under a Patrono mandate holds the row: a member mandate does not decide', async () => {
+    quiet()
+    const account = accountOnCard({ price: 30, plans: ['patron-pix-recurring', 'pix-recurring'] })
+    account.provider.asaas.refuse.remove = true
+    await account.sign(1)
+    account.cancelMandate()
+    const row = structuredClone(card(account.db)!)
+    expect(row).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_1' } })
+    await account.sign(2)
+    expect(card(account.db)).toEqual(row)
+  })
+
+  it('the cancel of a mandate given up under a Patrono card still holds its row against a member card', async () => {
+    quiet()
+    const { db, provider } = accountOnCard()
+    db.tables.billing_attempts.push({
+      provider: 'woovi', attempt_key: mandateReplacementKey('mandate_1'), user_id: userId, status: 'error', provider_status: RAIL_STEP_GAVE_UP,
+      context: { removed: 'mandate_1', replacedBy: 'sub_patron', plan: 'patron-card', retries: RAIL_RETRY_LIMIT },
+    })
+    const row = structuredClone(db.attempt('woovi', mandateReplacementKey('mandate_1'))!)
+    await expect(replacePixMandate(db as never, { userId, plan: planOf('card'), previous: 'mandate_1', current: 'sub_card' }, provider.deps)).resolves.toBe('skipped')
+    expect(db.attempt('woovi', mandateReplacementKey('mandate_1'))).toEqual(row)
+  })
+
+  it('a row that cannot be read keeps the decision it holds and who decided before', async () => {
+    quiet()
+    const account = accountOnCard({ paused: true })
+    const { db, pay } = account
+    await account.sign(1)
+    account.cancelMandate()
+    account.resumeCard()
+    account.provider.asaas.refuse.remove = true
+    await account.sign(2)
+    const row = structuredClone(card(db)!)
+    expect(row).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'mandate_2', decidedBefore: ['mandate_1'] } })
+    const from = db.from
+    let reads = 0
+    const spy = vi.spyOn(db, 'from').mockImplementation((name: string) => {
+      const query = from(name)
+      const eq = query.eq
+      query.eq = (column: string, value: unknown) => {
+        if (value === cardReplacementKey('sub_card')) {
+          reads++
+          query.maybeSingle = async () => ({ data: null, error: { code: 'XX000', message: 'read failed' } }) as never
+        }
+        return eq(column, value)
+      }
+      return query
+    })
+    await expect(pay(1)).resolves.toMatchObject({ state: 'duplicate' })
+    expect(reads).toBeGreaterThan(0)
+    expect(card(db)).toEqual(row)
+    spy.mockRestore()
+  })
+
+  it('a late event of an earlier card subscription does not take the row back, and a removal a person asks for still runs', async () => {
+    quiet()
+    const account = accountOnCard({ price: 30 })
+    const { db, provider } = account
+    const replace = (current: string, plan: string, byHand?: boolean) =>
+      replaceCardSubscription(db as never, { userId, plan: planOf(plan), previous: 'sub_card', current, byHand }, provider.deps)
+    provider.asaas.refuse.remove = true
+    await expect(replace('sub_first', 'card')).resolves.toBe('failed')
+    await expect(replace('sub_second', 'card')).resolves.toBe('failed')
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'sub_second' } })
+    provider.asaas.refuse.remove = false
+    const calls = provider.calls.length
+    await expect(replace('sub_first', 'card')).resolves.toBe('closed')
+    expect(provider.calls.length).toBe(calls)
+    expect(card(db)).toMatchObject({ provider_status: RAIL_STEP_FAILED, context: { replacedBy: 'sub_second' } })
+    await expect(replace('sub_first', 'card', true)).resolves.toBe('done')
+    expect(provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+  })
+})
+
+describe('from the checkout to the payment: the other way round, a second card subscription has nothing new to decide about a mandate', () => {
+  /** A Patron on Pix Automático who added the membership by card (`sub_first`), left it, and opened another one (`chk_2`). */
+  async function twoMemberCards(between: (db: MemoryDb, provider: ReturnType<typeof providers>) => void = () => {}) {
+    const until = new Date(Date.now() + 12 * DAY_MS).toISOString()
+    const db = memoryDb({
+      profile: { paid: true, paid_until: until, patron_until: until, woovi_subscription_id: 'mandate_patron', woovi_canceled: false },
+      attempts: [installmentRow('mandate_patron', 'patron-pix-recurring')],
+    })
+    const provider = providers(db)
+    provider.mandates.set('mandate_patron', 'ACTIVE')
+    vi.stubGlobal('fetch', provider.fetchImpl)
+    expect((await openCheckout(db, 'card')).status).toBe(200)
+    expect((await webhook(db, 'PAYMENT_CONFIRMED', provider.payCheckout('chk_1', 'sub_first', 'pay_first_1'))).status).toBe(200)
+    expect(db.attempt('woovi', mandateReplacementKey('mandate_patron'))).toMatchObject({ provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron' })
+    provider.asaas.subscriptions.get('sub_first')!.status = 'INACTIVE'
+    db.profile().asaas_canceled = true
+    between(db, provider)
+    expect((await openCheckout(db, 'card')).status).toBe(200)
+    expect((await webhook(db, 'PAYMENT_CONFIRMED', provider.payCheckout('chk_2', 'sub_second', 'pay_second_1'))).status).toBe(200)
+    return { db, provider }
+  }
+
+  it('a mandate never changes price: the Patrono one stays, and Woovi is asked nothing', async () => {
+    quiet()
+    const { db, provider } = await twoMemberCards()
+    expect(db.attempt('asaas', 'checkout:chk_2')?.context).toEqual({ replaces: { asaas: 'sub_first', woovi: 'mandate_patron' } })
+    expect(provider.mandates.get('mandate_patron')).toBe('ACTIVE')
+    expect(provider.calls.filter((call) => call.includes('/api/v1/'))).toEqual([])
+    expect(db.attempt('woovi', mandateReplacementKey('mandate_patron'))).toMatchObject({
+      provider_status: RAIL_STEP_CLOSED, error: 'rail-bills-patron', context: { replacedBy: 'sub_first' },
+    })
+  })
+
+  it('a mandate that ended never charges again: the second checkout does not name it', async () => {
+    quiet()
+    const { db, provider } = await twoMemberCards((account, { mandates }) => {
+      mandates.set('mandate_patron', 'CANCELED')
+      account.profile().woovi_canceled = true
+    })
+    expect(db.attempt('asaas', 'checkout:chk_2')?.context).toEqual({ replaces: { asaas: 'sub_first' } })
+    expect(provider.calls.filter((call) => call.includes('/api/v1/'))).toEqual([])
   })
 })

@@ -785,7 +785,7 @@ async function removeSubscription(ctx: Context, subscription: DoubleChargeSubscr
   // The same steps billing runs by itself: a card subscription another one took the place of is
   // removed at Asaas, and a Pix mandate a lifetime purchase covers is cancelled at Woovi.
   action.result = subscription.provider === 'asaas'
-    ? await replaceCardSubscription(ctx.db, { userId: ctx.userId, plan, previous: subscription.subscriptionId, current: current! }, ctx.deps)
+    ? await replaceCardSubscription(ctx.db, { userId: ctx.userId, plan, previous: subscription.subscriptionId, current: current!, byHand: true }, ctx.deps)
     : await replaceRail(ctx.db, 'woovi', { userId: ctx.userId, plan: lifetime!, subscriptionId: subscription.subscriptionId }, ctx.deps)
   action.after = await subscriptionState(ctx, subscription.provider, subscription.subscriptionId)
   if (action.result === 'done') {

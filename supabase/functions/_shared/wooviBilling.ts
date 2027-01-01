@@ -5,12 +5,14 @@ import {
   applyBillingEvent,
   definedRow,
   recordBillingAttempt,
+  recordCreatedAttempt,
   resolveBillingUser,
   type AttemptRow,
 } from './membership.ts'
 import {
   railDepsFromEnv,
   cardEndsWithMandate,
+  mandateState,
   replaceCardSubscription,
   replacedRailsOf,
   replaceMembershipRails,
@@ -110,7 +112,10 @@ async function recordNonGrant(
     : parsed.eventType === 'OPENPIX:CHARGE_COMPLETED' ? 'ignored'
       : wooviAttemptStatus(parsed.eventType, providerStatus)
   const eventId = eventIdOf(payload)
-  await recordBillingAttempt(db, 'woovi', definedRow({
+  // The approval and the cancellation of a mandate share its row (both are the subscription, with the
+  // same `globalID`) and come in any order: a late approval leaves the cancellation on it.
+  const recordEvent = parsed.eventType === 'PIX_AUTOMATIC_APPROVED' ? recordCreatedAttempt : recordBillingAttempt
+  await recordEvent(db, 'woovi', definedRow({
     attempt_key: eventId ? `event:${eventId}` : `event:${parsed.eventType || 'unknown'}:${correlationId ?? 'unmapped'}`,
     status,
     user_id: userId,
@@ -186,6 +191,8 @@ export interface WooviProcessOptions {
    * A failure here never rolls back the grant; the reconcile queue retries it.
    */
   onPatronUpgrade?: (context: WooviUpgradeContext) => Promise<void>
+  /** Woovi just answered that the mandate of this installment is over. Billing may not hold it yet. */
+  mandateEnded?: boolean
   /** Provider access to stop the rails a paid plan replaces. Defaults to the function's secrets. */
   railDeps?: RailDeps
 }
@@ -317,8 +324,14 @@ export async function processWooviPayment(
   const replacedMandate = switched.woovi && plan.tier === 'patron' ? switched.woovi : undefined
   // The card subscription this first installment ends below (`replaceCardSubscription`): the grant
   // then adds its month after the days already paid on the card (0278).
-  const endedCard = !renewal && switched.asaas
-    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas }, options.railDeps ?? railDepsFromEnv())
+  // Read once for both. A checkout that closed the mandate leaves its reason on the attempt only.
+  const knownEnded = options.mandateEnded === true || wooviMandateClosedByCheckout(attempt)
+  const mandate = !renewal && switched.asaas && proof.subscriptionId
+    ? knownEnded ? 'ended' : await mandateState(db, userId, proof.subscriptionId)
+    : undefined
+  let currentRenews = mandate && mandate === 'renews'
+  const endedCard = !renewal && switched.asaas && proof.subscriptionId
+    && await cardEndsWithMandate(db, { userId, plan, previous: switched.asaas, current: proof.subscriptionId, currentRenews }, options.railDeps ?? railDepsFromEnv())
     ? switched.asaas : undefined
 
   // A gift never touches the payer's own clocks or provider identifiers.
@@ -370,7 +383,8 @@ export async function processWooviPayment(
       woovi_charge_id: proof.chargeId,
       // A payment that crossed the close of its mandate is access all the same, but the profile must
       // hold that mandate as canceled: the next one paid takes its place, and the app cancels that one.
-      woovi_canceled: proof.kind === 'recurring' ? String(wooviMandateClosedByCheckout(attempt)) : undefined,
+      // The same for one that ended any other way, or a replay would read it as running.
+      woovi_canceled: proof.kind === 'recurring' ? String(knownEnded || mandate === 'ended') : undefined,
       _membership_renewal: renewal ? 'true' : undefined,
       _woovi_replaces: replacedMandate,
       _asaas_replaces: endedCard,
@@ -420,7 +434,17 @@ export async function processWooviPayment(
       console.error('[woovi] attempt not read again after the grant', errorMessage(error))
       return attempt
     })
-    if (wooviMandateClosedByCheckout(current)) await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+    if (wooviMandateClosedByCheckout(current)) {
+      await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+      currentRenews = false
+    }
+    // The same for a cancel in the bank or by the player: a card is ended only under a mandate that
+    // still renews after the grant.
+    if (currentRenews) {
+      const now = await mandateState(db, userId, proof.subscriptionId)
+      if (now === 'ended') await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+      currentRenews = now === 'renews'
+    }
   }
 
   // Move the recurring rail onto the patron price. The grant already landed, so a provider failure
@@ -479,7 +503,7 @@ export async function processWooviPayment(
     const { asaas: previous } = replacedRailsOf(attempt?.context)
     if (previous && proof.subscriptionId) {
       await replaceCardSubscription(db, {
-        userId, plan, previous, current: proof.subscriptionId,
+        userId, plan, previous, current: proof.subscriptionId, currentRenews,
       }, options.railDeps ?? railDepsFromEnv())
     }
   }

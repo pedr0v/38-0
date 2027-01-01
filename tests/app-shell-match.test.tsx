@@ -677,7 +677,7 @@ describe('a match in the app shell: manager mode', () => {
     expect(document.querySelector('.match-shell')!.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(panel().childElementCount).toBe(0)
     // No unit with it: a match has none.
-    expect(document.querySelector('.ad-season-pause')).toBeNull()
+    expect(document.querySelector('.insert-season-pause')).toBeNull()
 
     // Nothing of the match before the whistle: the player's row is the one before the kick-off, and the
     // block is the panel of Tabela, the same table at the same minute.

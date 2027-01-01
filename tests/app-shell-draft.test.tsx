@@ -438,7 +438,7 @@ describe('DraftShell.css', () => {
   })
 
   it('leaves the ad unit alone and keeps the roster draft out of the tray layout', () => {
-    expect(css).not.toContain('ad-draft')
+    expect(css).not.toContain('insert-draft')
     // The layout rules are the XI draft's: the roster draft keeps its dock and its space for it.
     for (const rule of css.match(/[^{}]*\.draft-layout[^{}]*\{/g) ?? []) {
       for (const selector of rule.replace('{', '').split(',')) expect(selector).toContain('.has-tray')

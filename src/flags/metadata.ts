@@ -43,4 +43,8 @@ export const flagMetadata = {
     description: 'Run friends, multiplayer-room and native-store-sync in the region of the database',
     owner: '@lider-38nil', removeBy: '2027-02-28',
   },
+  paper_insert_estalo: {
+    description: 'Estalo and the member call in the paper inserts of the website, in place of AdSense',
+    owner: '@lider-38nil', removeBy: '2027-03-31',
+  },
 } as const satisfies Record<RemoteFlagKey, FlagMetadata>

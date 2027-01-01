@@ -2970,7 +2970,7 @@ function GameApp({ careerEnabled }: { careerEnabled: boolean }) {
           {/* The explicit allowlist keeps ads off Home, the Benefits paywall and owner-only Admin;
               new screens cannot silently inherit a real unit. */}
           {showFooterAd && (
-            <PaperInsert key={screen} slot={AD_SLOTS.footer} format="horizontal" className="ad-footer" />
+            <PaperInsert key={screen} slot={AD_SLOTS.footer} format="horizontal" className="insert-footer" />
           )}
         </Suspense>
         {siteFooter && <p className="footer-note">

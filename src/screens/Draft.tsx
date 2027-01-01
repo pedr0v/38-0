@@ -238,14 +238,14 @@ export function Draft({
   const litSlots = rail && hovered && squad.players.includes(hovered) ? eligibleSlotsFor(hovered, draft) : NO_SLOTS
   const pitchOpen = trayOpen || rail
 
-  // Keep the double top margin from .ad-draft: it prevents accidental ad clicks next to the
+  // Keep the double top margin from .insert-draft: it prevents accidental ad clicks next to the
   // tappable pick grid, the line-up and the pitch card, and must not be reduced.
   const adInsert = showAd && (
     <PaperInsert
       slot={AD_SLOTS.draft}
       format="rectangle"
       size={AD_SIZES.draft}
-      className="ad-draft"
+      className="insert-draft"
       label={L('Publicidade', 'Advertisement', 'Publicidad')}
     />
   )

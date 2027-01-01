@@ -73,7 +73,7 @@ body .app.has-app-tabbar:has(.home-1a) { padding-bottom: calc(var(--shell-bottom
 }
 
 /* ───────── ad slots ───────── */
-.h1a-ad {
+.h1a-insert {
   display: flex;
   justify-content: center;
 }
@@ -82,20 +82,22 @@ body .app.has-app-tabbar:has(.home-1a) { padding-bottom: calc(var(--shell-bottom
    and the member line, inside the lower column, whose gap spaces it. */
 /* A slot with nothing to show takes no room: the house ad of an empty unit gives way to the member
    line of the Home, the one member call of this screen. */
-.h1a-ad:empty,
-.h1a-rail:has(> .h1a-ad:empty) { display: none; }
+.h1a-insert:empty,
+.h1a-rail:has(> .h1a-insert:empty) { display: none; }
 
-.h1a-ad.is-band { padding-bottom: 32px; }
-.h1a-ad.is-leaderboard { padding-bottom: 36px; }
-.h1a-ad.is-rectangleLower { padding-bottom: 16px; }
+.h1a-insert.is-band { padding-bottom: 32px; }
+.h1a-insert.is-leaderboard { padding-bottom: 36px; }
+.h1a-insert.is-rectangleLower { padding-bottom: 16px; }
 
-.home-1a .ad-home-band { max-width: 970px; }
-.home-1a .ad-home-billboard { max-width: 970px; min-height: 290px; }
-.home-1a .ad-home-billboard > .adsbygoogle { min-height: 250px; }
-.home-1a .ad-home-leaderboard { min-height: 128px; }
-.home-1a .ad-home-rail { min-height: 640px; }
-.home-1a .ad-home-rectangle { min-height: 288px; }
-.home-1a .h1a-ad .ad-home-side { margin: 0 auto; min-height: 288px; }
+.home-1a .insert-home-band { max-width: 970px; }
+.home-1a .insert-home-billboard { max-width: 970px; min-height: 290px; }
+/* A drawn piece has its own height, and on a tablet it is a 728x90. */
+.home-1a .paper-insert.insert-home-billboard:not(.is-waiting) { min-height: 0; }
+.home-1a .insert-home-billboard > .adsbygoogle { min-height: 250px; }
+.home-1a .insert-home-leaderboard { min-height: 128px; }
+.home-1a .insert-home-rail { min-height: 640px; }
+.home-1a .insert-home-rectangle { min-height: 288px; }
+.home-1a .h1a-insert .insert-home-side { margin: 0 auto; min-height: 288px; }
 
 /* ───────── "Jogar": Daily + last solo setup + Multiplayer ───────── */
 .h1a-play { padding: 22px 0 32px; }
@@ -1239,7 +1241,7 @@ body .app.has-app-tabbar:has(.home-1a) { padding-bottom: calc(var(--shell-bottom
   /* Phone: the date only. The edition number is the Daily's number, right below. */
   .h1a-edition span:nth-child(n + 2) { display: none; }
 
-  .h1a-ad.is-band { padding-bottom: 16px; }
+  .h1a-insert.is-band { padding-bottom: 16px; }
 
   .h1a-play { padding: 10px 0 16px; }
   .h1a-play-head { margin-bottom: 10px; padding-bottom: 4px; }

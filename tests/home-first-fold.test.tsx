@@ -96,10 +96,10 @@ describe('Home "Jogar" block', () => {
     expect(follows(daily, solo) && follows(solo, multi)).toBe(true)
 
     // Every ad slot comes after the block; the band right after it.
-    const ads = Array.from(page.querySelectorAll('.h1a-ad'))
+    const ads = Array.from(page.querySelectorAll('.h1a-insert'))
     expect(ads.length).toBeGreaterThan(0)
     for (const ad of ads) expect(follows(play, ad)).toBe(true)
-    expect(play.nextElementSibling?.classList.contains('home-ad-band')).toBe(true)
+    expect(play.nextElementSibling?.classList.contains('is-band')).toBe(true)
 
     // The solo row starts the last setup; the Multiplayer row opens the lobby.
     fireEvent.click(solo)

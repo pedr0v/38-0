@@ -3317,7 +3317,7 @@ describe('multiplayer rules', () => {
     expect(screen).toContain('const roomTableAside = room && (\n    <aside className="multiplayer-live-side multiplayer-room-side">')
     const sidePlacedUnderMatchesIndex = screen.indexOf('{roomTableAside}')
     const sidePlacedInTabIndex = screen.indexOf('{!roomTableUnderMatches && roomTableAside}')
-    const railPanelIndex = screen.indexOf('className="ad-multiplayer-rail"')
+    const railPanelIndex = screen.indexOf('className="insert-multiplayer-rail"')
     const tablesPanelIndex = screen.indexOf('{showLiveTables && revealedLiveState && renderMultiplayerTables')
     const nextRoundPanelIndex = screen.indexOf('{renderMultiplayerNextRoundPanel(')
     const bracketPanelIndex = screen.indexOf('{showLiveBracket && revealedLiveState && renderMultiplayerBracket')

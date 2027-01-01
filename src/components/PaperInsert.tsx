@@ -8,6 +8,7 @@ import { membershipTiersPriceLine, priceLabel } from '../billing'
 import {
   AD_CLIENT,
   AD_SLOTS,
+  adSizeAtMount,
   adSlotKey,
   adsAllowedOnHost,
   loadAdSense,
@@ -20,6 +21,8 @@ import { isNativeExperience } from '../native'
 import { nativeBillingConfigured, nativePatronBillingConfigured } from '../nativeBilling'
 import { memberCallPromise, useMemberCallPrice, type MemberCallPromise } from '../memberCallPrice'
 import { useMemberCallSlot } from '../memberCallSlot'
+import { useInsertSource } from '../paperInsertSource'
+import { DrawnInsert } from './DrawnInsert'
 import './PaperInsert.css'
 
 // Named "PaperInsert" (a newspaper insert) on purpose: adblock filter lists match asset
@@ -30,6 +33,8 @@ interface PaperInsertSharedProps {
   format?: string // AdSense shape hint and ad_slot_visible surface.
   className?: string
   size?: AdUnitSize | ResponsiveAdUnitSize
+  // A slot without `size` that has room for the 250px format of a wide screen (`DrawnInsert`).
+  tall?: boolean
   // A slot with this handler shows its label and a "remove ads" link in one row above the unit.
   // The link replaces the quiet membership line below the unit. The screen routes the click to
   // the member offer, so the membership fallback of an empty unit calls it too, with the price it
@@ -48,18 +53,6 @@ type AdSenseWindow = Window & {
   adsbygoogle?: { push: (request: Record<string, never>) => unknown }
 }
 
-function sizeAtMount(size: PaperInsertProps['size']): AdUnitSize | null {
-  if (!size) return null
-  if (!('desktop' in size)) return size
-  try {
-    return typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
-      ? size.mobile
-      : size.desktop
-  } catch {
-    return size.desktop
-  }
-}
-
 export function PaperInsert(props: PaperInsertProps) {
   const { ready, paid, paidResolved = true, membershipReady, userId } = useAuth()
   // A website domain without AdSense approval (38nil.fun) shows no ad slot at all, not even the
@@ -67,10 +60,29 @@ export function PaperInsert(props: PaperInsertProps) {
   // A native shell without store billing must not fall back to the website's house offer.
   if (isNativeExperience() ? !nativeBillingConfigured() : !adsAllowedOnHost()) return null
   if (!ready || membershipReady === false || paid || (userId && !paidResolved)) return null
-  return <VisiblePaperInsert key={userId ?? 'guest'} {...props} />
+  return <OpenPaperInsert key={userId ?? 'guest'} {...props} />
 }
 
-function VisiblePaperInsert(props: PaperInsertProps) {
+function OpenPaperInsert(props: PaperInsertProps) {
+  const box = useRef<HTMLDivElement | null>(null)
+  const { source, reserved } = useInsertSource(box)
+  if (source === 'adsense') return <AdSenseInsert {...props} reserved={reserved} />
+  return (
+    <DrawnInsert
+      box={box}
+      waiting={source === 'waiting'}
+      slotKey={props.slotKey ?? adSlotKey(props.slot)}
+      className={props.className}
+      size={props.size}
+      tall={props.tall}
+      onRemoveAds={props.onRemoveAds}
+    />
+  )
+}
+
+// `reserved`: the height the insert held while the flag was on its way, kept until the unit has an
+// outcome.
+function AdSenseInsert(props: PaperInsertProps & { reserved?: number }) {
   const {
     format = 'auto',
     className = '',
@@ -85,7 +97,7 @@ function VisiblePaperInsert(props: PaperInsertProps) {
   const slot = props.slot
   // AdSense must see stable dimensions for the lifetime of a requested unit. Responsive bands
   // therefore choose their desktop/mobile footprint once, when this component mounts.
-  const [unitSize] = useState<AdUnitSize | null>(() => sizeAtMount(size))
+  const [unitSize] = useState<AdUnitSize | null>(() => adSizeAtMount(size))
   const [outcome, setOutcome] = useState<InsertOutcome | null>(null)
   const outcomeRef = useRef<InsertOutcome | null>(null)
   const pushedElement = useRef<HTMLElement | null>(null)
@@ -181,7 +193,7 @@ function VisiblePaperInsert(props: PaperInsertProps) {
 
   if (!fallback) {
     return (
-      <div ref={(el) => { slotNode.current = el }} className={`ad-slot ${className}`} style={slotStyle}>
+      <div ref={(el) => { slotNode.current = el }} className={`ad-slot ${className}`} style={{ ...slotStyle, minHeight: props.reserved }}>
         {onRemoveAds ? (
           // The link stays in its own row, with a gap above the creative, so a tap never lands
           // on the unit by accident.

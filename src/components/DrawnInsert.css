@@ -1,0 +1,74 @@
+/* No specificity: the layout class of each slot (.insert-footer, .insert-draft...) sets the margins. */
+:where(.paper-insert) {
+  position: relative;
+  width: 100%;
+  max-width: 970px;
+  margin: 0 auto;
+}
+
+/* The same row as .ad-slot-head: 20px below it keeps the 45px tap area of the link clear of the piece. */
+.paper-insert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font: 11px/1.2 'Courier Prime', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.paper-insert-head > span:only-child { margin: 0 auto; }
+.paper-insert-head:has(> span:only-child) { margin-bottom: 4px; }
+
+.paper-insert-remove {
+  flex: 0 0 auto;
+  padding: 16px 0;
+  margin: -16px 0;
+  border: 0;
+  background: none;
+  color: var(--green);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.paper-insert-remove:hover { color: var(--green-dark); }
+:root[data-theme='dark'] .paper-insert-remove { color: var(--green-dark); }
+
+.paper-insert-piece { width: 100%; }
+
+.paper-insert-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.paper-insert-link img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.paper-insert-line {
+  display: block;
+  margin: 12px auto 0;
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  font: italic 11px/1.35 'Courier Prime', monospace;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.paper-insert-line:hover { color: var(--green-dark); }
+
+.paper-insert :is(a, button):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }

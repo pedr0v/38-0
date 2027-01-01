@@ -148,7 +148,7 @@ describe('the draft rectangle', () => {
     [...(value(DRAFT, selector, 'grid-template-areas', media) ?? '').matchAll(/'([^']+)'/g)].map((match) => match[1])
 
   it('comes after the line-up on a phone and stays under the album on a wide screen', () => {
-    expect(value(DRAFT, '.draft-screen .ad-draft', 'grid-area')).toBe('ad')
+    expect(value(DRAFT, '.draft-screen .insert-draft', 'grid-area')).toBe('ad')
     expect(areas('.draft-screen.draft-layout')).toEqual(['controls controls', 'main lineup', 'ad lineup'])
     expect(areas('.draft-screen.draft-layout', '@media (max-width: 900px)')).toEqual(['controls', 'main', 'lineup', 'ad'])
     // A complete XI: the line-up first, the ad last.

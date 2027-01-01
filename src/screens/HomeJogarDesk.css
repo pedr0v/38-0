@@ -177,7 +177,7 @@
 
 /* ───────────── the band between the two rows, the unit at the end ───────────── */
 
-.app.app-shell-rail .jogar-page > .h1a-ad { margin-top: 28px; padding-bottom: 0; }
+.app.app-shell-rail .jogar-page > .h1a-insert { margin-top: 28px; padding-bottom: 0; }
 
 /* ───────────── "Nova campanha": the competitions as a grid ───────────── */
 
@@ -306,7 +306,7 @@
 
 .app.app-shell-rail .jogar-tail { margin-top: 28px; }
 
-.app.app-shell-rail .jogar-tail > .h1a-ad.is-end { padding-bottom: 28px; }
+.app.app-shell-rail .jogar-tail > .h1a-insert.is-end { padding-bottom: 28px; }
 
 /* Below 1100px the column beside the rail is 896px wide. */
 @media (max-width: 1099px) {

@@ -193,16 +193,16 @@ it('remounts the footer unit when genuine screen navigation changes the screen',
   )
 
   await screen.findByTestId('paper-insert')
-  const first = paperInsertWithClass('ad-footer')
+  const first = paperInsertWithClass('insert-footer')
   const firstInstance = first.getAttribute('data-instance')
   await openTrophiesFromMenu()
 
   await waitFor(() => expect(location.pathname).toBe('/trophies'))
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
 
   fireEvent.click(await screen.findByRole('button', { name: '← back' }))
   await waitFor(() => expect(location.pathname).toBe('/ranking'))
-  await waitFor(() => expect(paperInsertWithClass('ad-footer').getAttribute('data-instance')).not.toBe(firstInstance))
+  await waitFor(() => expect(paperInsertWithClass('insert-footer').getAttribute('data-instance')).not.toBe(firstInstance))
 })
 
 it('does not render the footer unit on season or trophies', async () => {
@@ -223,11 +223,11 @@ it('does not render the footer unit on season or trophies', async () => {
 
   fireEvent.click((await screen.findAllByRole('button', { name: /Continue/i }))[0])
   expect(await screen.findByTestId('season-screen-stub')).toBeTruthy()
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
 
   await openTrophiesFromMenu()
   expect(await screen.findByRole('heading', { name: 'Trophy Room' })).toBeTruthy()
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
 })
 
 it('renders the Draft in-content unit without a footer unit', async () => {
@@ -246,9 +246,9 @@ it('renders the Draft in-content unit without a footer unit', async () => {
     </AuthCtx.Provider>,
   )
 
-  await waitFor(() => expect(queryPaperInsertWithClass('ad-draft')).toBeTruthy())
-  expect(paperInsertWithClass('ad-draft').getAttribute('data-slot')).toBe(AD_SLOTS.draft)
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  await waitFor(() => expect(queryPaperInsertWithClass('insert-draft')).toBeTruthy())
+  expect(paperInsertWithClass('insert-draft').getAttribute('data-slot')).toBe(AD_SLOTS.draft)
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
 })
 
 it('opens the no-ads offer in place from the quiet filled-unit line, and the full page from it', async () => {
@@ -387,13 +387,13 @@ it('keeps the footer unit off Multiplayer, which carries its own lobby and room 
   }
   await openFromMenu('Ranking')
   await waitFor(() => expect(location.pathname).toBe('/ranking'))
-  await waitFor(() => expect(queryPaperInsertWithClass('ad-footer')).toBeTruthy())
+  await waitFor(() => expect(queryPaperInsertWithClass('insert-footer')).toBeTruthy())
   await openFromMenu('Multiplayer')
   await waitFor(() => expect(location.pathname).toBe('/multi'))
   expect(await screen.findByTestId('multiplayer-screen-stub')).toBeTruthy()
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Enter test room' }))
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
   fireEvent.click(screen.getByRole('button', { name: 'Leave test room' }))
-  expect(queryPaperInsertWithClass('ad-footer')).toBeNull()
+  expect(queryPaperInsertWithClass('insert-footer')).toBeNull()
 })

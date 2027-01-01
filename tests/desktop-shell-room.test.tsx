@@ -334,7 +334,7 @@ describe('a running room beside the side rail', () => {
     const tabs = within(screen.getByRole('tablist', { name: 'Room' })).getAllByRole('tab')
     expect(tabs.map((tab) => tab.textContent)).toEqual(['Match', 'Table', 'Squads', 'Goals'])
     expect(main.querySelector('.room-now-panel')).not.toBeNull()
-    expect(main.querySelector('.ad-multiplayer-rail, .multiplayer-room-grid')).not.toBeNull()
+    expect(main.querySelector('.insert-multiplayer-rail, .multiplayer-room-grid')).not.toBeNull()
     const ready = () => within(aside()!).getByRole('button', { name: /Ready for next round|Wait for all players|You are ready/ })
     expect(ready().closest('.app-bottombar.is-docked')).not.toBeNull()
     expect(document.querySelectorAll('.app-bottombar')).toHaveLength(1)
@@ -356,8 +356,8 @@ describe('a running room beside the side rail', () => {
     expect(within(section).getByRole('heading', { level: 2, name: 'Standings and fixtures' })).toBeTruthy()
     expect(within(section).getByRole('heading', { name: 'Next round' })).toBeTruthy()
     // The match, the table, then the unit: the children of the grid keep the order of the site.
-    const order = Array.from(grid.children, (child) => ['multiplayer-room-main', 'room-championship', 'ad-multiplayer-rail'].find((name) => child.classList.contains(name)) ?? child.className)
-    expect(order).toEqual(['multiplayer-room-main', 'room-championship', 'ad-multiplayer-rail'])
+    const order = Array.from(grid.children, (child) => ['multiplayer-room-main', 'room-championship', 'insert-multiplayer-rail'].find((name) => child.classList.contains(name)) ?? child.className)
+    expect(order).toEqual(['multiplayer-room-main', 'room-championship', 'insert-multiplayer-rail'])
     expect(aside()!.querySelector('.room-table-section, .multiplayer-room-side')).toBeNull()
     // The segment "Table" is the same panel, alone; the match takes it back.
     fireEvent.click(screen.getByRole('tab', { name: 'Table' }))
@@ -396,12 +396,12 @@ describe('a room in its draft beside the side rail', () => {
     const draftScreen = view.container.querySelector<HTMLElement>('.room-cols-main .draft-screen')!
     expect(draftScreen.classList.contains('has-side-host')).toBe(true)
     expect(draftScreen.querySelector('.album-page')).not.toBeNull()
-    expect(draftScreen.querySelector('.draft-tray, .ad-draft')).toBeNull()
+    expect(draftScreen.querySelector('.draft-tray, .insert-draft')).toBeNull()
     expect(Array.from(draftSide.querySelector('.draft-side')!.children, (child) => child.classList[0])).toEqual(['draft-side-track', 'ad-slot'])
     expect(draftSide.querySelectorAll('.app-bottombar.is-docked.draft-tray')).toHaveLength(1)
     expect(draftSide.querySelectorAll('.pitch-slot')).toHaveLength(11)
     expect(document.querySelectorAll('.app-bottombar')).toHaveLength(1)
-    expect(document.querySelectorAll('.ad-draft')).toHaveLength(1)
+    expect(document.querySelectorAll('.insert-draft')).toHaveLength(1)
 
     const head = view.container.querySelector<HTMLElement>('.room-rail-head')!
     const code = within(head).getByRole('button', { name: 'Copy the link of room ABC123' })
@@ -455,7 +455,7 @@ describe('MultiplayerRail.css', () => {
           <div class="room-cols${single ? ' is-single' : ''}">
             <div class="room-cols-main"><section class="paper-panel player-list-panel"><div class="player-grid"></div></section></div>
             <aside class="room-aside"><section class="room-aside-card"></section><div class="room-aside-chat"><section class="chat-panel"><div class="chat-messages"></div></section></div></aside>
-            <div class="room-cols-insert"><div class="ad-multiplayer-lobby"></div></div>
+            <div class="room-cols-insert"><div class="insert-multiplayer-lobby"></div></div>
           </div>
           <div class="multiplayer-msg"></div>
           <div class="club-entry"></div>

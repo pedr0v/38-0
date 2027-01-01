@@ -372,7 +372,7 @@ function mountSeason(side: Side, over: boolean, worldCupDraft: DraftState | null
 }
 
 const asked = (name: string) => units.mounted.filter((unit) => unit === name)
-const finalUnit = () => document.querySelector('.final-paper .ad-slot.ad-final')
+const finalUnit = () => document.querySelector('.final-paper .ad-slot.insert-final')
 // The final paper is a sheet in the shell and the dialog of the site outside it.
 const paperIsSheet = () => document.querySelector('.overlay-sheet .final-paper') !== null
 // The run of the QA card: there and back with a stay on each side, then a round trip of 150 ms.
@@ -394,17 +394,17 @@ describe('the unit of the final paper when the shell of the site changes', () =>
       mountSeason(side, true)
       expect(paperIsSheet(), side).toBe(side !== 'site')
       expect(finalUnit(), side).not.toBeNull()
-      expect(asked('ad-final'), side).toHaveLength(1)
+      expect(asked('insert-final'), side).toHaveLength(1)
       wait(60_000)
       expect(finalUnit(), side).not.toBeNull()
-      expect(asked('ad-final'), side).toHaveLength(1)
+      expect(asked('insert-final'), side).toHaveLength(1)
       cleanup()
     }
   })
 
   it('requests it once in the run of the QA card across 1024px', () => {
     const view = mountSeason('rail', true)
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
     view.cross('site')
     // The dialog of the site, with the paper mounted again in it, and no unit at its end.
     expect(paperIsSheet()).toBe(false)
@@ -420,7 +420,7 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     view.cross('rail')
     wait(1500)
     expect(finalUnit()).toBeNull()
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
   })
 
   it('requests it once in the run of the QA card across 640px, from either side', () => {
@@ -428,7 +428,7 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     qaRun(site.cross, 'site', 'phone')
     expect(paperIsSheet()).toBe(false)
     expect(finalUnit()).toBeNull()
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
     cleanup()
 
     units.mounted = []
@@ -436,7 +436,7 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     qaRun(phone.cross, 'phone', 'site')
     expect(paperIsSheet()).toBe(true)
     expect(finalUnit()).toBeNull()
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
   })
 
   it('gets it back after a window that crossed 1024px for a moment, and not after one that crossed 640px', () => {
@@ -448,12 +448,12 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     // The paper of the site is mounted again: its unit is a second request, the one the rule allows.
     expect(finalUnit()).not.toBeNull()
     wait(5000)
-    expect(asked('ad-final')).toHaveLength(2)
+    expect(asked('insert-final')).toHaveLength(2)
     view.cross('phone')
     view.cross('site')
     wait(5000)
     expect(finalUnit()).toBeNull()
-    expect(asked('ad-final')).toHaveLength(2)
+    expect(asked('insert-final')).toHaveLength(2)
   })
 
   it('keeps the unit, the same node, when the window goes from one shell to the other: the sheet stays', () => {
@@ -471,13 +471,13 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     view.cross('rail')
     wait(1500)
     expect(finalUnit()).toBe(unit)
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
     // The way out of the shells is a crossing as any other: the dialog of the site has no unit.
     view.cross('site')
     expect(paperIsSheet()).toBe(false)
     expect(finalUnit()).toBeNull()
     wait(5000)
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
   })
 
   it('starts over when the paper is opened again, at the side the window is on then', () => {
@@ -489,7 +489,7 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     fireEvent.click(screen.getByRole('button', { name: /Reabrir edição extra/ }))
     expect(paperIsSheet()).toBe(true)
     expect(finalUnit()).not.toBeNull()
-    expect(asked('ad-final')).toHaveLength(2)
+    expect(asked('insert-final')).toHaveLength(2)
   })
 
   it('leaves the paper of the site alone while the shell never changes (both flags off, a resize on one side)', () => {
@@ -500,23 +500,23 @@ describe('the unit of the final paper when the shell of the site changes', () =>
     wait(5000)
     view.cross('site')
     expect(finalUnit()).toBe(unit)
-    expect(asked('ad-final')).toHaveLength(1)
+    expect(asked('insert-final')).toHaveLength(1)
   })
 
   it('leaves the unit between rounds where it is: the screen keeps one page at every width', () => {
     const view = mountSeason('site', false)
-    const pause = document.querySelector('.ad-slot.ad-season-pause')
+    const pause = document.querySelector('.ad-slot.insert-season-pause')
     expect(pause).not.toBeNull()
     qaRun(view.cross, 'site', 'phone')
-    expect(document.querySelector('.ad-slot.ad-season-pause')).toBe(pause)
-    expect(asked('ad-season-pause')).toHaveLength(1)
+    expect(document.querySelector('.ad-slot.insert-season-pause')).toBe(pause)
+    expect(asked('insert-season-pause')).toHaveLength(1)
   })
 })
 
 // The call-up is a dialog at every width (DialogOverlay, never the sheet of the shell), and the
 // draft in it is the page of the site (`inDialog`): no crossing mounts its unit again.
 describe('the unit of the draft in the World Cup call-up', () => {
-  const callupUnit = () => document.querySelector('.callup-box .draft-screen > .ad-slot.ad-draft')
+  const callupUnit = () => document.querySelector('.callup-box .draft-screen > .ad-slot.insert-draft')
 
   it('is requested once, and stays the same node across 640px and 1024px', () => {
     const draft = startDraft(POOLS.selecoes(), F433, mulberry32(42), 3, false, potPicksFor('worldcup'))
@@ -532,6 +532,6 @@ describe('the unit of the draft in the World Cup call-up', () => {
     wait(5000)
     expect(document.querySelector('.overlay-sheet .callup-box')).toBeNull()
     expect(callupUnit()).toBe(unit)
-    expect(asked('ad-draft')).toHaveLength(1)
+    expect(asked('insert-draft')).toHaveLength(1)
   })
 })

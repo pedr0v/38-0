@@ -258,7 +258,7 @@ describe('draft → season on a phone', () => {
     const main = play.closest('.season-main')!
     expect(main.querySelector('.ad-slot')).toBeNull()
     expect([...main.children].map((node) => node.className)).toEqual(['match-card', 'match-card', 'season-actions play-stack'])
-    const ad = document.querySelector('.season-layout .ad-season-pause')!
+    const ad = document.querySelector('.season-layout .insert-season-pause')!
     expect(ad.parentElement?.classList.contains('season-side')).toBe(true)
     expect(play.compareDocumentPosition(ad) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   }, 60_000)

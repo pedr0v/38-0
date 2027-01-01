@@ -132,7 +132,7 @@ function width(px: number) {
 }
 
 const hero = () => document.getElementById('home-daily') as HTMLElement
-const ads = () => [...document.querySelectorAll('.h1a-ad')].map((ad) => ad.className.replace(/^h1a-ad /, ''))
+const ads = () => [...document.querySelectorAll('.h1a-insert')].map((ad) => ad.className.replace(/^h1a-insert /, ''))
 const today = () => todaysChallenge(groupForDaily('selecoes', 'worldcup'), Date.now())
 
 beforeEach(() => {
@@ -173,31 +173,31 @@ describe('the Jogar tab beside the side rail', () => {
     // Then "Nova campanha" and the half page.
     expect(lower.classList.contains('jogar-desk-lower')).toBe(true)
     expect(lower.children[0].querySelector('#campeonatos h2')?.textContent).toBe('Nova campanha')
-    expect(lower.children[1].querySelector('.h1a-ad.is-rail')).not.toBeNull()
+    expect(lower.children[1].querySelector('.h1a-insert.is-rail')).not.toBeNull()
     // The band sits between the two rows, and the same band closes the page, before the guides.
-    expect(top.nextElementSibling?.matches('.h1a-ad.is-railBandWide')).toBe(true)
+    expect(top.nextElementSibling?.matches('.h1a-insert.is-railBandWide')).toBe(true)
     expect(lower.nextElementSibling?.matches('.jogar-tail')).toBe(true)
     const tail = lower.nextElementSibling as HTMLElement
-    expect(tail.firstElementChild?.matches('.h1a-ad.is-railBandWide.is-end')).toBe(true)
+    expect(tail.firstElementChild?.matches('.h1a-insert.is-railBandWide.is-end')).toBe(true)
     expect(tail.querySelector('.h1a-footer-site')).not.toBeNull()
   })
 
   it('shows three units to a free player: the band, the half page and the band again, never the leaderboard', () => {
     renderHome('rail')
     expect(ads()).toEqual(['is-railBandWide', 'is-rail', 'is-railBandWide is-end'])
-    expect(units.mounted).toEqual(['ad-home-band:970x90', 'ad-home-rail:300x600', 'ad-home-band:970x90'])
-    expect(document.querySelector('.ad-home-leaderboard, .ad-home-billboard')).toBeNull()
+    expect(units.mounted).toEqual(['insert-home-band:970x90', 'insert-home-rail:300x600', 'insert-home-band:970x90'])
+    expect(document.querySelector('.insert-home-leaderboard, .insert-home-billboard')).toBeNull()
   })
 
   it('asks for the 728px band below a 1240px window, and keeps the sizes of the mount on a resize', () => {
     width(1024)
     const view = renderHome('rail')
     expect(ads()).toEqual(['is-railBand', 'is-rail', 'is-railBand is-end'])
-    expect(units.mounted).toEqual(['ad-home-band:728x90', 'ad-home-rail:300x600', 'ad-home-band:728x90'])
-    const band = document.querySelector('.h1a-ad')
+    expect(units.mounted).toEqual(['insert-home-band:728x90', 'insert-home-rail:300x600', 'insert-home-band:728x90'])
+    const band = document.querySelector('.h1a-insert')
     width(1440)
     view.rerender(tree('rail', authValue(), view.props))
-    expect(document.querySelector('.h1a-ad')).toBe(band)
+    expect(document.querySelector('.h1a-insert')).toBe(band)
     expect(units.mounted).toHaveLength(3)
   })
 
@@ -420,7 +420,7 @@ describe('the Jogar tab off the rail', () => {
     renderHome('off')
     expect(document.querySelector('main.h1a-page')).not.toBeNull()
     expect(document.querySelector('[class*="app-desk"], [class*="jogar-"]')).toBeNull()
-    expect(ads()).toEqual(['is-band home-ad-band', 'is-billboard', 'is-rail', 'is-leaderboard'])
+    expect(ads()).toEqual(['is-band', 'is-billboard', 'is-rail', 'is-leaderboard'])
   })
 })
 

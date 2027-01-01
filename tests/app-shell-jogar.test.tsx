@@ -192,14 +192,14 @@ describe('the Jogar tab in the phone shell', () => {
 
   it('shows one ad slot at the end to a free player, and none to a member', () => {
     renderHome('phone')
-    const ads = document.querySelectorAll('.h1a-ad')
+    const ads = document.querySelectorAll('.h1a-insert')
     expect(ads).toHaveLength(1)
     // After every section of the tab.
     const lastSection = [...document.querySelectorAll('.jogar-page .app-section')].at(-1) as HTMLElement
     expect(lastSection.compareDocumentPosition(ads[0]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     cleanup()
     renderHome('phone', authValue({ paid: true, isRegistered: true, userId: USER }))
-    expect(document.querySelectorAll('.h1a-ad')).toHaveLength(0)
+    expect(document.querySelectorAll('.h1a-insert')).toHaveLength(0)
     expect(document.querySelector('.h1a-member')).toBeNull()
     expect(document.querySelector('.h1a-member-lifetime')).not.toBeNull()
   })
@@ -630,7 +630,7 @@ describe('the Jogar tab in the phone shell', () => {
 // On the site the phone shell follows the width of the window (640px): a phone turned on its side
 // leaves it, and the Home swaps the Jogar tab for the page of the site, and back.
 describe('the ad units when the site swaps the page of the Home under a turned phone', () => {
-  const ads = () => [...document.querySelectorAll('.h1a-ad')].map((ad) => ad.className.replace(/^h1a-ad /, ''))
+  const ads = () => [...document.querySelectorAll('.h1a-insert')].map((ad) => ad.className.replace(/^h1a-insert /, ''))
   const turn = (view: ReturnType<typeof renderHome>, shell: Shell, px: number) => {
     width(px)
     view.rerender(tree(shell, authValue(), view.props))
@@ -640,7 +640,7 @@ describe('the ad units when the site swaps the page of the Home under a turned p
     width(390)
     const view = renderHome('phone')
     expect(ads()).toEqual(['is-rectangleLower'])
-    expect(units.mounted).toEqual(['ad-home-rectangle'])
+    expect(units.mounted).toEqual(['insert-home-rectangle'])
     turn(view, 'off', 844)
     expect(document.querySelector('main.h1a-page')).not.toBeNull()
     expect(ads()).toEqual([])
@@ -648,15 +648,15 @@ describe('the ad units when the site swaps the page of the Home under a turned p
     expect(document.querySelector('.jogar-page')).not.toBeNull()
     expect(ads()).toEqual([])
     // One unit was requested, the one of the mount.
-    expect(units.mounted).toEqual(['ad-home-rectangle'])
+    expect(units.mounted).toEqual(['insert-home-rectangle'])
   })
 
   it('never puts the 728px unit of a wider screen in the tab', () => {
     width(844)
     const view = renderHome('off')
-    expect(ads()).toEqual(['is-band home-ad-band', 'is-billboard', 'is-leaderboard'])
+    expect(ads()).toEqual(['is-band', 'is-billboard', 'is-leaderboard'])
     const atMount = [...units.mounted]
-    expect(atMount).toEqual(['ad-home-band', 'ad-home-billboard', 'ad-home-leaderboard'])
+    expect(atMount).toEqual(['insert-home-band', 'insert-home-billboard', 'insert-home-leaderboard'])
     turn(view, 'phone', 390)
     expect(document.querySelector('.jogar-page')).not.toBeNull()
     expect(ads()).toEqual([])
@@ -668,11 +668,11 @@ describe('the ad units when the site swaps the page of the Home under a turned p
   it('keeps the units of the mount while the page stays the one that mounted', () => {
     width(390)
     const view = renderHome('phone')
-    const unit = document.querySelector('.h1a-ad')
+    const unit = document.querySelector('.h1a-insert')
     // A wider window that is still a phone: nothing is swapped.
     turn(view, 'phone', 600)
-    expect(document.querySelector('.h1a-ad')).toBe(unit)
-    expect(units.mounted).toEqual(['ad-home-rectangle'])
+    expect(document.querySelector('.h1a-insert')).toBe(unit)
+    expect(units.mounted).toEqual(['insert-home-rectangle'])
   })
 
   it('keeps the one slot of the tab in the store app, which decides its shell after the Home is up', () => {

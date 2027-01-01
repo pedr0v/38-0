@@ -2259,7 +2259,7 @@ export function Season({
       slotKey="seasonRoundPause"
       format="rectangle"
       size={AD_SIZES.seasonPause}
-      className={`ad-season-pause${seasonPauseBelowTable ? ' ad-season-pause-below' : ''}`}
+      className={`insert-season-pause${seasonPauseBelowTable ? ' insert-season-pause-below' : ''}`}
     />
   ) : null
 
@@ -4063,7 +4063,7 @@ export function Season({
                 ))}
               </div>
             </details>
-            {finalPaperUnits && <PaperInsert slot={AD_SLOTS.seasonEnd} format="horizontal" className="ad-final" />}
+            {finalPaperUnits && <PaperInsert slot={AD_SLOTS.seasonEnd} format="horizontal" className="insert-final" />}
         </SeasonDialog>
       )}
 

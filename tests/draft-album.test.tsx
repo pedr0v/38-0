@@ -161,7 +161,7 @@ describe('draft album: the member "+1 sorteio"', () => {
     expect(onUpsell).toHaveBeenCalledWith('draft', undefined)
     expect(gtag).toHaveBeenCalledWith('event', 'membership_cta_clicked', expect.objectContaining({ surface: 'draft' }))
     // The free player keeps the draft ad.
-    expect(container.querySelector('.ad-draft')).toBeTruthy()
+    expect(container.querySelector('.insert-draft')).toBeTruthy()
   })
 
   it.each(STORE_APPS)('names no web price in the app store build but keeps the offer clickable ($store)', (native) => {
@@ -220,7 +220,7 @@ describe('draft album: the member "+1 sorteio"', () => {
     // The last pip is the member's extra re-roll.
     const pips = [...container.querySelectorAll('.reroll-pips .pip')]
     expect(pips.map((pip) => pip.classList.contains('member'))).toEqual([false, false, false, true])
-    expect(container.querySelector('.ad-draft')).toBeNull()
+    expect(container.querySelector('.insert-draft')).toBeNull()
     expect(onUpsell).not.toHaveBeenCalled()
   })
 

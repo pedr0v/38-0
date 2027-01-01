@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent } from 'react'
-import { holdFloatingAds } from '../ads'
+import { holdPaymentScreen } from '../ads'
 import { priceLabelParts } from '../billing'
 import { L } from '../i18n'
 import { brasiliaDay } from '../memberTrialDates'
@@ -27,7 +27,7 @@ export function MemberTrialIntro({ view, onContinue, onBack }: MemberTrialIntroP
   const asaasAmount = amount.replace(/^R\$(\d+)$/, 'R$ $1,00')
 
   // No floating AdSense format may cover what the sheet says about the charge.
-  useEffect(() => holdFloatingAds(), [])
+  useEffect(() => holdPaymentScreen(), [])
 
   // One listener for the life of the sheet. The app redraws inside the same `popstate`, and a
   // listener replaced by that redraw would never hear the event.

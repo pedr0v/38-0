@@ -4944,7 +4944,7 @@ table.standings {
 }
 
 .trophy-comps, .trophy-wall { margin-bottom: 18px; }
-.ad-trophies { margin: 24px auto; }
+.insert-trophies { margin: 24px auto; }
 
 /* wall of campaigns */
 .campaign-list { display: flex; flex-direction: column; }
@@ -5067,17 +5067,17 @@ table.standings {
   max-width: 440px;
 }
 /* Reserve the same footprint before either the real unit or its CTA fallback resolves. */
-.ad-footer { min-height: 90px; }
-.ad-final { min-height: 120px; margin-top: 18px; }
-.ad-draft { min-height: 250px; margin: 48px auto 24px; }
-.ad-multiplayer-lobby { min-height: 90px; margin: 24px auto; }
-.ad-season-pause { max-width: 300px; min-height: 250px; }
+.insert-footer { min-height: 90px; }
+.insert-final { min-height: 120px; margin-top: 18px; }
+.insert-draft { min-height: 250px; margin: 48px auto 24px; }
+.insert-multiplayer-lobby { min-height: 90px; margin: 24px auto; }
+.insert-season-pause { max-width: 300px; min-height: 250px; }
 /* One column: the rectangle is its own block below the table, with room on both sides of it. */
-.ad-season-pause-below { margin: 32px auto; }
-.ad-multiplayer-rail { margin: 0 auto 24px; }
+.insert-season-pause-below { margin: 32px auto; }
+.insert-multiplayer-rail { margin: 0 auto 24px; }
 @media (max-width: 640px) {
-  .ad-final { min-height: 100px; }
-  .ad-multiplayer-lobby { max-width: 320px; min-height: 100px; }
+  .insert-final { min-height: 100px; }
+  .insert-multiplayer-lobby { max-width: 320px; min-height: 100px; }
 }
 
 /* ───────────── Home: mobile new-game sheet ───────────── */
@@ -5239,7 +5239,7 @@ table.standings {
   }
   .multiplayer-room-grid,
   .multiplayer-screen > .paper-panel,
-  .multiplayer-screen > .ad-multiplayer-lobby,
+  .multiplayer-screen > .insert-multiplayer-lobby,
   .multiplayer-screen > .multiplayer-draft {
     width: 100%;
     max-width: calc(100% - 24px);
@@ -5563,18 +5563,18 @@ table.standings {
   position: relative;
 }
 
-.ad-home-side {
+.insert-home-side {
   align-self: center;
   margin: 4px auto 0;
 }
 
 /* Let AdSense size this responsive unit from the actual dashboard width, including
    narrow desktop windows. Reserve loading space without clipping a taller creative. */
-.ad-home-band { max-width: 100%; min-height: 136px; }
-.ad-home-band > .adsbygoogle { min-height: 90px; }
+.insert-home-band { max-width: 100%; min-height: 136px; }
+.insert-home-band > .adsbygoogle { min-height: 90px; }
 @media (max-width: 640px) {
-  .ad-home-band { min-height: 146px; }
-  .ad-home-band > .adsbygoogle { min-height: 100px; }
+  .insert-home-band { min-height: 146px; }
+  .insert-home-band > .adsbygoogle { min-height: 100px; }
 }
 
 .home-daily-strip {
@@ -6075,7 +6075,7 @@ table.standings {
 
 @media (max-width: 900px) {
   .home-daily-card { order: 1; }
-  .ad-home-side { order: 5; }
+  .insert-home-side { order: 5; }
 
   .home-config-grid.config-grid {
     grid-template-columns: 1fr;

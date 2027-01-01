@@ -9,7 +9,7 @@ import {
 import type { BillingDbClient, BillingDbResult } from './billing.ts'
 import { writeBillingAttempt } from './membership.ts'
 import {
-  cardCharge, closeRemovedSubscriptionCharges, readTrialPayer, recordTrialStarted, removeAsaasSubscription,
+  cardCharge, closeRemovedSubscriptionCharges, isLaterTrialInvoice, readTrialPayer, recordTrialStarted, removeAsaasSubscription,
   requestTrialStart, trialOf, trialPaymentList, TRIAL_DAYS, TRIAL_REFUSED_EVENT, TRIAL_UNEXPECTED_EVENT,
   type MemberTrialDeps, type TrialStart,
 } from './memberTrial.ts'
@@ -211,10 +211,13 @@ async function restart(db: BillingDbClient, deps: MemberTrialDeps, plan: Plan): 
     dateSent = true
     const held = await step('date-not-set', () => updateAsaasSubscription(key, keep.id, { status: 'ACTIVE', nextDueDate: start.firstDue }))
     if (held !== start.firstDue) throw new RestartFailure('date-not-held')
-    // Asaas may generate the new charge at once or days later, so none is fine and one must be due that day.
+    // Asaas may generate the new charge at once or days later, and with it the invoice of the month after:
+    // none is fine, else exactly one is due on the new date and the others in later months, one a day.
     const created = await step('new-charge-unread', () => unpaidCharges(keep.id))
-    if (created.length > 1 || created.some(c => c.dueDate !== start.firstDue)) throw new RestartFailure('new-charge-mismatch')
-    const ready = { ...start, paymentId: asaasText(created[0]?.id) }
+    const first = created.find(c => c.dueDate === start.firstDue)
+    if (created.length && (!first || new Set(created.map(c => c.dueDate)).size !== created.length
+      || created.some(c => c !== first && !isLaterTrialInvoice(String(c.dueDate), start.firstDue)))) throw new RestartFailure('new-charge-mismatch')
+    const ready = { ...start, paymentId: asaasText(first?.id) }
     // The database answers `already` to a repeat, so a lost answer is asked for once more.
     const answer = await step('trial-not-started', () => requestTrialStart(db, ready).catch(() => requestTrialStart(db, ready)))
     if (answer.status === 'refused') throw new RestartFailure('trial-refused', answer.reason)

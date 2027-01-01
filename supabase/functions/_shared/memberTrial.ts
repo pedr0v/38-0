@@ -81,6 +81,8 @@ const DAY_MS = 86_400_000
 // A charge of the subscription due this long after the trial's first one is a later month's
 // invoice (Asaas generates them up to 40 days ahead): it never starts anything, and it says nothing.
 const LATER_INVOICE_DAYS = 20
+export const isLaterTrialInvoice = (dueDate: string, firstDue: string) =>
+  Date.parse(`${dueDate}T12:00:00-03:00`) >= Date.parse(`${firstDue}T12:00:00-03:00`) + LATER_INVOICE_DAYS * DAY_MS
 
 export interface MemberTrialDeps extends RailDeps {
   /** The project's service-role key: the payer hash key is derived from it. */
@@ -487,7 +489,7 @@ export async function startCardTrial(
       })
     }
     if (chargeStatus !== 'PENDING' || dueDate !== trial.firstDue) {
-      if (dueDate && Date.parse(`${dueDate}T12:00:00-03:00`) >= Date.parse(`${trial.firstDue}T12:00:00-03:00`) + LATER_INVOICE_DAYS * DAY_MS) return null
+      if (dueDate && isLaterTrialInvoice(dueDate, trial.firstDue)) return null
       // Charged already, or due on another day: a charge made is a payment and the usual grant path
       // takes it. The subscription stays as it is.
       console.warn('[member-trial] unexpected first charge', JSON.stringify({ status: chargeStatus ?? null, dueDate: dueDate ?? null, firstDue: trial.firstDue }))

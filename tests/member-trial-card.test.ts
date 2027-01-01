@@ -2323,8 +2323,8 @@ describe('admin trial restart', () => {
   const openCharges = (asaas: AsaasFake, subscription: string) => [...asaas.asaas.payments.values()]
     .filter(charge => charge.subscription === subscription && !charge.deleted && ['PENDING', 'OVERDUE'].includes(String(charge.status)))
   const pay = (asaas: AsaasFake, id: string) => Object.assign(asaas.asaas.payments.get(id)!, { status: 'CONFIRMED', confirmedDate: '2026-12-15' })
-  const newCharge = (asaas: AsaasFake, dueDate: string) => asaas.asaas.payments.set('pay_restart', {
-    id: 'pay_restart', subscription: 'sub_trial', customer: CUSTOMER, checkoutSession: 'chk_1', externalReference: userId,
+  const newCharge = (asaas: AsaasFake, dueDate: string, id = 'pay_restart') => asaas.asaas.payments.set(id, {
+    id, subscription: 'sub_trial', customer: CUSTOMER, checkoutSession: 'chk_1', externalReference: userId,
     billingType: 'CREDIT_CARD', status: 'PENDING', dueDate, value: 9.9, deleted: false,
   })
 
@@ -2373,6 +2373,38 @@ describe('admin trial restart', () => {
     await webhook(db, 'PAYMENT_CREATED', asaas.asaas.payments.get('pay_restart')!)
     expect(db.attempt('trial:sub_trial')).toMatchObject({ event_type: 'TRIAL_STARTED', context: { payment: 'pay_restart', firstDue: NEW_DUE } })
     expect(openCharges(asaas, 'sub_trial').map(charge => charge.id)).toEqual(['pay_restart'])
+  })
+
+  it.each([['pay_restart', 'pay_later'], ['pay_later', 'pay_restart']])('accepts the next month\'s invoice generated with the new charge, listed as %s, %s, and keeps both on a second run', async (...order) => {
+    const { db, asaas } = await pastDue()
+    const due: Row = { pay_restart: NEW_DUE, pay_later: '2027-01-22' }
+    afterCall('PUT /v3/subscriptions/sub_trial', () => { for (const id of order) newCharge(asaas, String(due[id]), id) })
+    expect(await restart(db)).toMatchObject([{ action: 'restart', reason: null, nextCharge: NEW_DUE }])
+    for (const id of order) await webhook(db, 'PAYMENT_CREATED', asaas.asaas.payments.get(id)!, `evt_${id}`)
+    const started = { event_type: 'TRIAL_STARTED', error: null, context: { payment: 'pay_restart', firstDue: NEW_DUE } }
+    expect(db.attempt('trial:sub_trial')).toMatchObject(started)
+
+    asaas.calls.length = 0
+    expect(await restart(db)).toMatchObject([{ action: 'already', reason: null }])
+    expect(providerWrites(asaas)).toEqual([])
+    expect(openCharges(asaas, 'sub_trial').map(charge => charge.id)).toEqual(order)
+    expect(db.attempt('trial:sub_trial')).toMatchObject(started)
+    expect(db.rpcCalls('start_membership_trial')).toHaveLength(1)
+  })
+
+  it.each([
+    ['two charges on the new date', [NEW_DUE, NEW_DUE]],
+    ['two invoices on one later day', [NEW_DUE, '2027-01-22', '2027-01-22']],
+    ['a second charge in the same month', [NEW_DUE, '2026-12-28']],
+    ['only a later invoice', ['2027-01-22']],
+  ])('starts no trial and pauses on %s', async (_what, dates) => {
+    const { db, asaas } = await pastDue()
+    afterCall('PUT /v3/subscriptions/sub_trial', () => {
+      if (asaas.asaas.subscriptions.get('sub_trial')!.status === 'ACTIVE') dates.forEach((date, i) => newCharge(asaas, date, `pay_new_${i}`))
+    })
+    expect(await restart(db)).toMatchObject([{ action: 'failed', reason: 'new-charge-mismatch', paused: true }])
+    expect(openCharges(asaas, 'sub_trial')).toEqual([])
+    expect(db.rpcCalls('start_membership_trial')).toEqual([])
   })
 
   it('keeps the subscription of the newest checkout, whichever the profile links, and removes the other with its charges', async () => {

@@ -13,6 +13,7 @@ import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { afterEach, describe, expect, it } from 'vitest'
 import { NEEDS_DECISION_REASONS } from '../supabase/functions/_shared/trialCheckoutRecovery'
+import { TRIAL_RESTART_REASONS } from '../supabase/functions/_shared/trialRestart'
 
 const root = resolve(__dirname, '..')
 const KEY = 'fake-maintenance-key-0123456789'
@@ -480,6 +481,54 @@ describe('scripts/reconcile-asaas.mjs --recover-trial-checkouts', () => {
       expect(run.status).not.toBe(0)
       expect(sent).toBeNull()
     }
+  })
+})
+
+describe('scripts/reconcile-asaas.mjs --restart-trials', () => {
+  const digest = createHash('md5').update(USER).digest('hex')
+  const entry = {
+    account: digest.slice(0, 8), action: 'restart', reason: null, subscription: 'abc123', duplicate: null,
+    openCharges: 2, nextCharge: '2026-12-22', paused: null,
+  }
+  const restart = (accounts: Record<string, unknown>[], flags: string[]) =>
+    runScript({ restartTrials: true, apply: flags.includes('--apply'), accounts }, ['--restart-trials', ...flags])
+
+  it('only reads by default, sends the accounts named and prints digests only', () => {
+    const { run, sent, lines } = restart([{ ...entry, userId: USER }], [digest.slice(0, 8)])
+    expect(sent.body).toEqual({ restartTrials: true, accounts: [digest.slice(0, 8)], offset: -1, apply: false })
+    expect(lines).toEqual([entry, { apply: false, restart: 1, already: 0, refused: 0, failed: 0 }])
+    expect(run.status).toBe(0)
+    expect(run.stdout + run.stderr).not.toContain(USER)
+  })
+
+  it('fails the run when a named account was refused or did not finish', () => {
+    for (const wrong of [{ action: 'refused', reason: 'paid-charge' }, { action: 'failed', reason: 'date-not-held', paused: true }]) {
+      const { run, lines } = restart([{ ...entry, ...wrong }], [digest, '--apply'])
+      expect(run.status).toBe(1)
+      expect(lines[0]).toEqual({ ...entry, ...wrong })
+    }
+  })
+
+  it('refuses apply without accounts, an id in clear and any other flag before any request', () => {
+    for (const flags of [['--apply'], [USER], [digest.slice(0, 7)], [digest, '--recover-trial-checkouts'], [digest, '--webhook-queue', '--apply'], [digest, '--trial-checkouts']]) {
+      const { run, sent } = restart([], flags)
+      expect(run.status).not.toBe(0)
+      expect(sent).toBeNull()
+    }
+  })
+
+  it('prints nothing of an answer with another shape or about an account not named', () => {
+    for (const wrong of [{ account: USER }, { account: '0123abcd' }, { reason: `paid-charge ${USER}`, action: 'refused' }, { subscription: 'sub_a_live' }, { action: 'failed' }]) {
+      const { run, lines } = restart([{ ...entry, ...wrong }], [digest])
+      expect(run.status).not.toBe(0)
+      expect(run.stderr).toContain('Invalid trial restart response.')
+      expect(lines).toEqual([])
+    }
+  })
+
+  it('knows the same reasons as the function', () => {
+    const list = /const TRIAL_RESTART_REASONS = \[([^\]]*)\]/.exec(readFileSync(join(root, 'scripts/reconcile-asaas.mjs'), 'utf8'))
+    expect([...(list?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map(match => match[1])).toEqual([...TRIAL_RESTART_REASONS])
   })
 })
 

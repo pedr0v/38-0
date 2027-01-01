@@ -40,6 +40,11 @@ export async function updateAsaasSubscription(
   return asaasText(body?.nextDueDate)
 }
 
+/** The day of a moment in the calendar Asaas bills by, `YYYY-MM-DD`. */
+export const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(at)
+
 /** A charge nobody paid yet that can still bill the card. */
 export function isOpenAsaasCharge(charge: AsaasPayment): boolean {
   return charge.deleted !== true && OPEN_STATUSES.has(String(charge.status))
@@ -75,7 +80,7 @@ export async function removeOpenAsaasCharges(
 export async function pauseAsaasAgain(
   apiKey: string,
   subscriptionId: string,
-  caller: 'asaas-cancel' | 'asaas-reactivate',
+  caller: 'asaas-cancel' | 'asaas-reactivate' | 'trial-restart',
 ): Promise<{ paused: boolean; chargesRemoved: boolean }> {
   try {
     await updateAsaasSubscription(apiKey, subscriptionId, { status: 'INACTIVE' })

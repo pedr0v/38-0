@@ -35,6 +35,7 @@ import * as promoCharges from '../supabase/functions/_shared/promoCharges'
 import * as railReplacementRetry from '../supabase/functions/_shared/railReplacementRetry'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
 import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
+import * as trialRestart from '../supabase/functions/_shared/trialRestart'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
@@ -1391,6 +1392,7 @@ describe('asaas-admin-reconcile: the maintenance view of the pending steps', () 
       '../_shared/membershipRails.ts': membershipRails,
       '../_shared/railReplacementRetry.ts': railReplacementRetry,
       '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+      '../_shared/trialRestart.ts': trialRestart,
       '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
       '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
       '../_shared/webhookSecret.ts': webhookSecret,

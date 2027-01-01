@@ -81,6 +81,8 @@ const DAY_MS = 86_400_000
 // A charge of the subscription due this long after the trial's first one is a later month's
 // invoice (Asaas generates them up to 40 days ahead): it never starts anything, and it says nothing.
 const LATER_INVOICE_DAYS = 20
+export const isLaterTrialInvoice = (dueDate: string, firstDue: string) =>
+  Date.parse(`${dueDate}T12:00:00-03:00`) >= Date.parse(`${firstDue}T12:00:00-03:00`) + LATER_INVOICE_DAYS * DAY_MS
 
 export interface MemberTrialDeps extends RailDeps {
   /** The project's service-role key: the payer hash key is derived from it. */
@@ -332,6 +334,92 @@ function trialIds(ids: Record<string, string | undefined>): Record<string, strin
     .map(([key, value]) => [key, value.slice(0, 64)]))
 }
 
+export interface TrialPayer {
+  docHash: string | null
+  cardHash: string | null
+}
+
+/** Who pays, read at Asaas. A read that fails leaves its hash null: the trial still starts. */
+export async function readTrialPayer(
+  ids: { customerId: string | undefined; subscriptionId: string },
+  deps: MemberTrialDeps,
+): Promise<TrialPayer> {
+  const payer: TrialPayer = { docHash: null, cardHash: null }
+  try {
+    const customer = ids.customerId ? await asaasRead(`/customers/${encodeURIComponent(ids.customerId)}`, deps) : null
+    payer.docHash = await trialPayerHash(deps.serviceRoleKey, 'doc', customer?.cpfCnpj)
+  } catch (error) {
+    console.warn('[member-trial] payer not read', errorName(error))
+  }
+  try {
+    const subscription = await asaasRead(`/subscriptions/${encodeURIComponent(ids.subscriptionId)}`, deps)
+    payer.cardHash = await trialPayerHash(deps.serviceRoleKey, 'card', record(subscription?.creditCard).creditCardToken)
+  } catch (error) {
+    console.warn('[member-trial] card not read', errorName(error))
+  }
+  return payer
+}
+
+export interface TrialStart {
+  userId: string
+  plan: string
+  checkoutId: string
+  subscriptionId: string
+  paymentId?: string
+  customerId: string | undefined
+  /** The day Asaas first charges the card, `YYYY-MM-DD` in Brasília. */
+  firstDue: string
+  payer: TrialPayer
+}
+
+export type TrialStartAnswer =
+  | { status: 'started' | 'already'; firstChargeAt: string; accessUntil: string }
+  | { status: 'refused'; reason: string }
+
+/** Asks the database for the trial. Throws when it gives no usable answer; asking again is safe. */
+export async function requestTrialStart(db: BillingDbClient, start: TrialStart): Promise<TrialStartAnswer> {
+  const firstChargeAt = trialFirstChargeAt(start.firstDue)
+  const { data, error } = await db.rpc('start_membership_trial', {
+    p_user_id: start.userId,
+    p_provider: 'asaas',
+    p_plan: start.plan,
+    p_subscription_id: start.subscriptionId,
+    p_first_charge_at: firstChargeAt,
+    p_payer_hash: start.payer.docHash,
+    p_card_hash: start.payer.cardHash,
+    p_profile_patch: { asaas_customer_id: start.customerId, asaas_subscription_id: start.subscriptionId, asaas_canceled: false },
+  })
+  // A refusal raised instead of answered is still a refusal: the trial does not exist, so the
+  // subscription must not charge on day 7.
+  const raised = text(error?.message)
+  if (error && !(raised && TRIAL_REFUSAL_CODES.has(raised))) {
+    throw new Error(`start-trial-failed:${error.code ?? 'unknown'}:${(raised ?? '').slice(0, 80)}`)
+  }
+  const answer: Record<string, unknown> = error ? { status: 'refused', reason: raised } : record(data)
+  const status = text(answer.status)
+  if (status === 'refused') return { status, reason: text(answer.reason) ?? 'billing-trial-refused' }
+  if (status !== 'started' && status !== 'already') throw new Error(`start-trial-unknown-answer:${String(status).slice(0, 40)}`)
+  return {
+    status,
+    firstChargeAt: text(answer.firstChargeAt) ?? firstChargeAt,
+    accessUntil: text(answer.accessUntil) ?? firstChargeAt,
+  }
+}
+
+/** The `trial:<subscription>` row of a trial that runs. `checked`: this caller knows whether the payer was. */
+export async function recordTrialStarted(db: BillingDbClient, start: TrialStart, checked: boolean): Promise<void> {
+  await recordBillingAttempt(db, 'asaas', {
+    attempt_key: `trial:${start.subscriptionId}`,
+    status: 'ignored',
+    user_id: start.userId,
+    checkout_id: start.checkoutId,
+    provider_status: 'TRIAL',
+    event_type: TRIAL_STARTED_EVENT,
+    ...(checked ? { error: start.payer.docHash ? null : PAYER_UNCHECKED } : {}),
+    context: { ...trialIds({ subscription: start.subscriptionId, payment: start.paymentId, customer: start.customerId }), firstDue: start.firstDue },
+  })
+}
+
 /**
  * Starts the trial of a trial checkout from the first charge of its subscription. `payment` is the
  * Asaas payment object, `checkoutId` its hosted Checkout. The account is the one the server wrote
@@ -401,7 +489,7 @@ export async function startCardTrial(
       })
     }
     if (chargeStatus !== 'PENDING' || dueDate !== trial.firstDue) {
-      if (dueDate && Date.parse(`${dueDate}T12:00:00-03:00`) >= Date.parse(`${trial.firstDue}T12:00:00-03:00`) + LATER_INVOICE_DAYS * DAY_MS) return null
+      if (dueDate && isLaterTrialInvoice(dueDate, trial.firstDue)) return null
       // Charged already, or due on another day: a charge made is a payment and the usual grant path
       // takes it. The subscription stays as it is.
       console.warn('[member-trial] unexpected first charge', JSON.stringify({ status: chargeStatus ?? null, dueDate: dueDate ?? null, firstDue: trial.firstDue }))
@@ -409,94 +497,43 @@ export async function startCardTrial(
       return null
     }
 
-    // Who pays, read at Asaas. A read that fails leaves its hash null: the trial still starts.
-    let docHash: string | null = null
-    let cardHash: string | null = null
-    try {
-      const customer = customerId ? await asaasRead(`/customers/${encodeURIComponent(customerId)}`, deps) : null
-      docHash = await trialPayerHash(deps.serviceRoleKey, 'doc', customer?.cpfCnpj)
-    } catch (error) {
-      console.warn('[member-trial] payer not read', errorName(error))
+    const payer = await readTrialPayer({ customerId, subscriptionId }, deps)
+    const start = { userId, plan, checkoutId, subscriptionId, paymentId, customerId, firstDue: trial.firstDue, payer }
+    const answer = await requestTrialStart(db, start)
+    if (answer.status !== 'refused') {
+      // Only the run that started the trial knows which checks it ran.
+      await recordTrialStarted(db, start, answer.status === 'started')
+      if (!input.recoveryUserId) console.log('[member-trial] started', JSON.stringify({ subscriptionId, status: answer.status, payer: payer.docHash ? 'checked' : 'unchecked' }))
+      return { state: 'started', firstChargeAt: answer.firstChargeAt, accessUntil: answer.accessUntil }
     }
-    try {
-      const subscription = await asaasRead(`/subscriptions/${encodeURIComponent(subscriptionId)}`, deps)
-      cardHash = await trialPayerHash(deps.serviceRoleKey, 'card', record(subscription?.creditCard).creditCardToken)
-    } catch (error) {
-      console.warn('[member-trial] card not read', errorName(error))
+    const { reason } = answer
+    // Manual recovery may only delete the reviewed duplicate. A refusal needs a decision.
+    if (input.recoveryUserId) return { state: 'refused', reason }
+    // Nobody is charged for a trial they did not get: the pending charge goes with the subscription.
+    const removal = await removeRefusedSubscription(db, { subscriptionId, paymentId, userId }, deps)
+    if (removal === 'paid') {
+      // An old PAYMENT_CREATED that came after the payment: the purchase stands as it is.
+      console.warn('[member-trial] refused, but already paid: subscription kept', JSON.stringify({ subscriptionId, reason }))
+      await recordUnexpected(`already-paid | ${reason}`)
+      return null
     }
-
-    const firstChargeAt = trialFirstChargeAt(trial.firstDue)
-    const { data, error } = await db.rpc('start_membership_trial', {
-      p_user_id: userId,
-      p_provider: 'asaas',
-      p_plan: plan,
-      p_subscription_id: subscriptionId,
-      p_first_charge_at: firstChargeAt,
-      p_payer_hash: docHash,
-      p_card_hash: cardHash,
-      p_profile_patch: { asaas_customer_id: customerId, asaas_subscription_id: subscriptionId, asaas_canceled: false },
+    if (!removal.removed) {
+      console.error('[member-trial] refused trial: subscription NOT removed', JSON.stringify({ subscriptionId, reason, removal: removal.reason, detail: removal.detail }))
+    } else {
+      console.warn('[member-trial] refused', JSON.stringify({ subscriptionId, reason }))
+      await closeRemovedSubscriptionCharges(db, subscriptionId)
+    }
+    await recordBillingAttempt(db, 'asaas', {
+      attempt_key: `trial:${subscriptionId}`,
+      status: 'ignored',
+      user_id: userId,
+      checkout_id: checkoutId,
+      provider_status: 'TRIAL',
+      event_type: TRIAL_REFUSED_EVENT,
+      error: (removal.removed ? reason : `${reason} | ${removal.reason}${removal.detail ? ` | ${removal.detail}` : ''}`).slice(0, 300),
+      context: { ...trialIds({ subscription: subscriptionId, payment: paymentId, customer: customerId }), removed: removal.removed },
     })
-    // A refusal raised instead of answered is still a refusal: the trial does not exist, so the
-    // subscription must not charge on day 7.
-    const raised = text(error?.message)
-    if (error && !(raised && TRIAL_REFUSAL_CODES.has(raised))) {
-      throw new Error(`start-trial-failed:${error.code ?? 'unknown'}:${(raised ?? '').slice(0, 80)}`)
-    }
-    const answer: Record<string, unknown> = error ? { status: 'refused', reason: raised } : record(data)
-    const status = text(answer.status)
-    const ids = trialIds({ subscription: subscriptionId, payment: paymentId, customer: customerId })
-    const attemptKey = `trial:${subscriptionId}`
-
-    if (status === 'started' || status === 'already') {
-      await recordBillingAttempt(db, 'asaas', {
-        attempt_key: attemptKey,
-        status: 'ignored',
-        user_id: userId,
-        checkout_id: checkoutId,
-        provider_status: 'TRIAL',
-        event_type: TRIAL_STARTED_EVENT,
-        // Only the run that started the trial knows which checks it ran.
-        ...(status === 'started' ? { error: docHash ? null : PAYER_UNCHECKED } : {}),
-        context: { ...ids, firstDue: trial.firstDue },
-      })
-      if (!input.recoveryUserId) console.log('[member-trial] started', JSON.stringify({ subscriptionId, status, payer: docHash ? 'checked' : 'unchecked' }))
-      return {
-        state: 'started',
-        firstChargeAt: text(answer.firstChargeAt) ?? firstChargeAt,
-        accessUntil: text(answer.accessUntil) ?? firstChargeAt,
-      }
-    }
-    if (status === 'refused') {
-      const reason = text(answer.reason) ?? 'billing-trial-refused'
-      // Manual recovery may only delete the reviewed duplicate. A refusal needs a decision.
-      if (input.recoveryUserId) return { state: 'refused', reason }
-      // Nobody is charged for a trial they did not get: the pending charge goes with the subscription.
-      const removal = await removeRefusedSubscription(db, { subscriptionId, paymentId, userId }, deps)
-      if (removal === 'paid') {
-        // An old PAYMENT_CREATED that came after the payment: the purchase stands as it is.
-        console.warn('[member-trial] refused, but already paid: subscription kept', JSON.stringify({ subscriptionId, reason }))
-        await recordUnexpected(`already-paid | ${reason}`)
-        return null
-      }
-      if (!removal.removed) {
-        console.error('[member-trial] refused trial: subscription NOT removed', JSON.stringify({ subscriptionId, reason, removal: removal.reason, detail: removal.detail }))
-      } else {
-        console.warn('[member-trial] refused', JSON.stringify({ subscriptionId, reason }))
-        await closeRemovedSubscriptionCharges(db, subscriptionId)
-      }
-      await recordBillingAttempt(db, 'asaas', {
-        attempt_key: attemptKey,
-        status: 'ignored',
-        user_id: userId,
-        checkout_id: checkoutId,
-        provider_status: 'TRIAL',
-        event_type: TRIAL_REFUSED_EVENT,
-        error: (removal.removed ? reason : `${reason} | ${removal.reason}${removal.detail ? ` | ${removal.detail}` : ''}`).slice(0, 300),
-        context: { ...ids, removed: removal.removed },
-      })
-      return { state: 'refused', reason }
-    }
-    throw new Error(`start-trial-unknown-answer:${String(status).slice(0, 40)}`)
+    return { state: 'refused', reason }
   } catch (error) {
     if (input.recoveryUserId) console.error('[member-trial] recovery start failed')
     else console.error('[member-trial] trial not started', JSON.stringify({

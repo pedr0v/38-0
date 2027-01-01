@@ -6,6 +6,7 @@ import { doubleCharge } from '../_shared/doubleCharge.ts'
 import { railDepsFromEnv, renewalPriceStepsReport } from '../_shared/membershipRails.ts'
 import { railReplacementsReport } from '../_shared/railReplacementRetry.ts'
 import { recoverTrialCheckouts } from '../_shared/trialCheckoutRecovery.ts'
+import { restartTrials } from '../_shared/trialRestart.ts'
 import { sinceDay, trialCheckoutReport } from '../_shared/trialCheckoutReport.ts'
 import { asaasWebhookQueueReport } from '../_shared/asaasWebhookQueue.ts'
 import { errorName } from '../_shared/errorLabel.ts'
@@ -54,6 +55,27 @@ Deno.serve(withSentry('asaas-admin-reconcile', async (req) => {
       } catch (error) {
         console.error('[asaas-admin-reconcile] canceled charges failed', errorName(error))
         return Response.json({ error: 'canceled-charges-failed' }, { status: 500 })
+      }
+    }
+    // `restartTrials`: the trial of accounts whose first charge day passed unpaid, alone
+    // (`_shared/trialRestart.ts`). `accounts` are md5 digests of account ids; `apply` needs them.
+    if (body.restartTrials !== undefined) {
+      const names = body.accounts ?? []
+      if (body.restartTrials !== true || (body.apply !== undefined && typeof body.apply !== 'boolean')
+        || Object.keys(body).some((key) => !['restartTrials', 'accounts', 'apply', 'offset'].includes(key))
+        || (body.offset !== undefined && body.offset !== -1)
+        || !Array.isArray(names) || names.length > 20
+        || names.some((name) => typeof name !== 'string' || !/^([0-9a-f]{8}|[0-9a-f]{32})$/.test(name))
+        || (body.apply === true && !names.length)) {
+        return Response.json({ error: 'invalid-trial-restart-request' }, { status: 400 })
+      }
+      try {
+        const db = asBillingDbClient(createClient(Deno.env.get('SUPABASE_URL')!, serviceKey))
+        const deps = { ...railDepsFromEnv(), serviceRoleKey: serviceKey, deadline: Date.now() + RAIL_STEPS_BUDGET_MS }
+        return Response.json(await restartTrials(db, deps, { names, apply: body.apply === true }))
+      } catch (error) {
+        console.error('[asaas-admin-reconcile] trial restart failed', errorName(error))
+        return Response.json({ error: 'trial-restart-failed' }, { status: 500 })
       }
     }
     // `webhookQueue`: the queue of the Asaas webhook that sends to asaas-webhook, alone; with `apply`

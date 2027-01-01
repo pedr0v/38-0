@@ -6,7 +6,7 @@
 // Deploy: `supabase functions deploy asaas-reactivate`.
 // Secrets needed: ASAAS_API_KEY.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2'
-import { AsaasRefusal, asaasFailure, pauseAsaasAgain, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
+import { AsaasRefusal, asaasFailure, billingDay, pauseAsaasAgain, removeOpenAsaasCharges, updateAsaasSubscription } from '../_shared/asaasPause.ts'
 import { asBillingDbClient } from '../_shared/billing.ts'
 import { brPlanFromKey } from '../_shared/brPlans.ts'
 import { isLifetimeUntil } from '../_shared/membership.ts'
@@ -21,11 +21,6 @@ const cors = {
 }
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } })
-
-/** The day of a moment in the calendar Asaas bills by, `YYYY-MM-DD`. */
-const billingDay = (at: Date) => new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit',
-}).format(at)
 
 Deno.serve(withSentry('asaas-reactivate', async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors })

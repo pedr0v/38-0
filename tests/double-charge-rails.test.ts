@@ -4825,16 +4825,19 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
   it.each([
     ['after', ['PIX_AUTOMATIC_APPROVED', 'PIX_AUTOMATIC_REJECTED']],
     ['before', ['PIX_AUTOMATIC_REJECTED', 'PIX_AUTOMATIC_APPROVED']],
-  ])('the cancel notice of the bank that comes %s the approval of the same mandate still counts: the card stays', async (_when, events) => {
+  ])('the cancel notice of the bank that comes %s the approval of the same mandate still counts: the card stays, also after a replay', async (_when, events) => {
     quiet()
     const account = await secondMandateOpen()
     const { db, provider, pay } = account
     for (const event of events) await processWooviPayment(db as never, mandateNotice(event), { railDeps: provider.deps })
+    expect(db.attempt('woovi', 'event:mandate_2')).toMatchObject({ status: 'rejected', event_type: 'PIX_AUTOMATIC_REJECTED', subscription_id: 'mandate_2' })
     const calls = provider.calls.length
     const row = structuredClone(card(db)!)
     await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
     cardStays(account, calls, row)
     expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
+    cardStays(account, calls, row)
   })
 
   it('the approval of the mandate alone does not end it: the card is removed', async () => {

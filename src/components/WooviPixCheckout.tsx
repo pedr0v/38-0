@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from 'react'
-import { holdFloatingAds } from '../ads'
+import { holdPaymentScreen } from '../ads'
 import { trackPosthogEvent } from '../analytics'
 import { pixRecurringAvailable, type CheckoutContext } from '../billing'
 import type { Confirmation } from '../confirmedRequest'
@@ -355,7 +355,7 @@ export function WooviPixCheckout({
   const reportedFieldErrors = useRef<Set<string>>(new Set())
 
   // No floating AdSense format may cover the payment form, the QR code or the bank code.
-  useEffect(() => holdFloatingAds(), [])
+  useEffect(() => holdPaymentScreen(), [])
 
   /**
    * Every change of view goes through here. A new view removes the controls of the old one, and a

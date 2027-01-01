@@ -1189,12 +1189,12 @@ describe('Multiplayer screen', () => {
     })
 
     const view = renderMultiplayer(authValue(), { onRoomViewActiveChange })
-    expect(view.container.querySelector('.ad-multiplayer-lobby')).toBeNull()
+    expect(view.container.querySelector('.insert-multiplayer-lobby')).toBeNull()
     fireEvent.change(screen.getByLabelText(/Room code/i), { target: { value: 'ABC123' } })
     fireEvent.click(screen.getByRole('button', { name: /Join room/i }))
 
     const lobbyBand = await waitFor(() => {
-      const band = view.container.querySelector<HTMLElement>('.ad-multiplayer-lobby')
+      const band = view.container.querySelector<HTMLElement>('.insert-multiplayer-lobby')
       expect(band).toBeTruthy()
       return band!
     })
@@ -1202,16 +1202,16 @@ describe('Multiplayer screen', () => {
     expect(lobbyBand.closest('.paper-panel')).toBeNull()
     expect(lobbyBand.querySelector('ins')?.getAttribute('data-ad-slot')).toBe(AD_SLOTS.multiplayerLobby)
     expect(lobbyBand.querySelector('ins')?.getAttribute('data-ad-format')).toBe('horizontal')
-    expect(view.container.querySelector('.ad-multiplayer-rail')).toBeNull()
+    expect(view.container.querySelector('.insert-multiplayer-rail')).toBeNull()
     // The room-view report comes from an effect, so under load the last call can still be the initial
     // false when asserted synchronously. Wait for it to settle instead of sampling once.
     await waitFor(() => expect(onRoomViewActiveChange).toHaveBeenLastCalledWith(true))
     await waitFor(() => expect(pushSnapshot).toBeTypeOf('function'))
 
     act(() => { pushSnapshot?.(base) })
-    await waitFor(() => expect(view.container.querySelector('.ad-multiplayer-lobby')).toBeNull())
+    await waitFor(() => expect(view.container.querySelector('.insert-multiplayer-lobby')).toBeNull())
     const rail = await waitFor(() => {
-      const node = view.container.querySelector<HTMLElement>('.ad-multiplayer-rail')
+      const node = view.container.querySelector<HTMLElement>('.insert-multiplayer-rail')
       expect(node).toBeTruthy()
       return node!
     })
@@ -1414,13 +1414,13 @@ describe('Multiplayer screen', () => {
     fireEvent.change(screen.getByLabelText(/Room code/i), { target: { value: 'ABC123' } })
     fireEvent.click(screen.getByRole('button', { name: /Join room/i }))
     expect(await screen.findByRole('heading', { name: /World Cup · Classic/ })).toBeTruthy()
-    expect(member.container.querySelector('.ad-multiplayer-lobby')).toBeNull()
+    expect(member.container.querySelector('.insert-multiplayer-lobby')).toBeNull()
     expect(member.container.querySelector('.ad-support')).toBeNull()
     expect(member.container.querySelector('.ad-membership-line')).toBeNull()
     await waitFor(() => expect(pushSnapshot).toBeTypeOf('function'))
     act(() => { pushSnapshot?.(base) })
     await waitFor(() => expect(member.container.querySelector('.multiplayer-room-side')).toBeTruthy())
-    expect(member.container.querySelector('.ad-multiplayer-rail')).toBeNull()
+    expect(member.container.querySelector('.insert-multiplayer-rail')).toBeNull()
     member.unmount()
 
     const nativeExperience = vi.spyOn(nativeRuntime, 'isNativeExperience').mockReturnValue(true)
@@ -1431,7 +1431,7 @@ describe('Multiplayer screen', () => {
       fireEvent.change(screen.getByLabelText(/Room code/i), { target: { value: 'ABC123' } })
       fireEvent.click(screen.getByRole('button', { name: /Join room/i }))
       const fallback = await waitFor(() => {
-        const node = native.container.querySelector<HTMLButtonElement>('button.ad-multiplayer-lobby.ad-support')
+        const node = native.container.querySelector<HTMLButtonElement>('button.insert-multiplayer-lobby.ad-support')
         expect(node).toBeTruthy()
         return node!
       })

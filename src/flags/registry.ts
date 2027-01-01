@@ -20,6 +20,7 @@ export const flagRegistry = {
   career_mode: { defaultOn: false, surface: 'any', release: 'boot' },
   match_3d: { defaultOn: false, surface: 'web', release: 'navigation' },
   functions_near_database: { defaultOn: false, surface: 'any', release: 'navigation' },
+  paper_insert_estalo: { defaultOn: false, surface: 'web', release: 'boot' },
 } as const satisfies Record<string, FlagDefinition>
 
 export type RemoteFlagKey = keyof typeof flagRegistry

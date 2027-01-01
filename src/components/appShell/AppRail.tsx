@@ -4,6 +4,7 @@ import { appTabLabel } from '../../appShell'
 import { shellTabRootUrl } from '../../appShellNav'
 import { useAuth } from '../../authContext'
 import { fmtNum, L } from '../../i18n'
+import { useInsertSource } from '../../paperInsertSource'
 import { appTabs, type AppTab } from '../../shellEvents'
 import { MembershipBadge } from '../MembershipBadge'
 import { AppBellIcon, AppTabIcon } from './AppNavIcon'
@@ -51,11 +52,13 @@ export function AppRail({ tab, careerEnabled = false, onSelect, badges = {}, onH
   const initial = (name.charAt(0) || '?').toUpperCase()
   const member = auth.paid || auth.patron
   const showAccount = auth.cloudEnabled && auth.ready
+  // With `paper_insert_estalo` on the page loads no AdSense, so no anchor comes.
+  const { source } = useInsertSource(undefined, anchorZone)
   const noticesLabel = L('Avisos', 'Alerts', 'Avisos')
 
   return (
     <nav
-      className={`app-rail${anchorZone ? ' has-anchor-zone' : ''}`}
+      className={`app-rail${anchorZone && source !== 'drawn' ? ' has-anchor-zone' : ''}`}
       aria-label={L('Navegação principal', 'Main navigation', 'Navegación principal')}
     >
       {/* The first stop of the keyboard: past the rail, to the page. */}

@@ -113,7 +113,7 @@ const stylesheets = [
   'src/index.css', 'src/components/DraftAlbum.css', 'src/components/appShell/AppShell.css', 'src/screens/DraftShell.css',
 ].map((file) => readFileSync(resolve(__dirname, '..', file), 'utf8'))
 const side = () => document.querySelector<HTMLElement>('.draft-side')!
-const ad = () => document.querySelector<HTMLElement>('.ad-draft')!
+const ad = () => document.querySelector<HTMLElement>('.insert-draft')!
 // The blocks of a node, by their first class.
 const blocks = (node: Element) => Array.from(node.children, (child) => child.classList[0])
 
@@ -202,7 +202,7 @@ describe('XI draft beside the side rail', () => {
     render(<Host initial={draftWith(picks)} />)
     const screen = document.querySelector('.draft-screen')!
     // One ad, in the side column: the track of the tray, then the ad. Nothing of it is left in the album column.
-    expect(document.querySelectorAll('.ad-draft')).toHaveLength(1)
+    expect(document.querySelectorAll('.insert-draft')).toHaveLength(1)
     expect(blocks(side())).toEqual(['draft-side-track', 'ad-slot'])
     expect(side().lastElementChild).toBe(ad())
     expect(tray().parentElement?.className).toBe('draft-side-track')
@@ -248,11 +248,11 @@ describe('XI draft under the head of another screen, beside the side rail', () =
     const screen = document.querySelector('.draft-screen')!
     const host = document.querySelector('.host-side')!
     expect(screen.classList.contains('has-side-host')).toBe(true)
-    expect(screen.querySelector('.draft-side, .draft-tray, .ad-draft')).toBeNull()
+    expect(screen.querySelector('.draft-side, .draft-tray, .insert-draft')).toBeNull()
     expect(blocks(host)).toEqual(['draft-side'])
     expect(blocks(side())).toEqual(['draft-side-track', 'ad-slot'])
     expect(document.querySelectorAll('.app-bottombar')).toHaveLength(1)
-    expect(document.querySelectorAll('.ad-draft')).toHaveLength(1)
+    expect(document.querySelectorAll('.insert-draft')).toHaveLength(1)
 
     const resolver = createCssResolver(stylesheets, { width: 1280 })
     const declared = (element: Element, property: string) => resolver.winners(element).get(property)?.value
@@ -277,7 +277,7 @@ describe('XI draft under the head of another screen, beside the side rail', () =
     render(<HostWithSide initial={draftWith(2)} hosted={false} />)
     const screen = document.querySelector('.draft-screen')!
     expect(screen.classList.contains('has-side-host')).toBe(true)
-    expect(document.querySelector('.draft-side, .draft-tray, .ad-draft')).toBeNull()
+    expect(document.querySelector('.draft-side, .draft-tray, .insert-draft')).toBeNull()
     expect(screen.querySelector('.album-page')).not.toBeNull()
   })
 

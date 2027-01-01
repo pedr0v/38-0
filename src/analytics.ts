@@ -1105,6 +1105,9 @@ function reportError(type: string, source: string, fatal = false, error?: unknow
   trackEvent('app_error', { error_type: safeType, error_source: source, fatal }, { error })
 }
 
+/** On a link whose click has an event of its own: the page sends no `outbound_clicked` for it. */
+export const OWN_CLICK_ATTRIBUTE = 'data-own-click'
+
 // Install browser-wide signals once. Called after installGa4(), but still before React renders or
 // any route cleanup runs.
 export function initializeAnalytics(recoverRuntimeError?: (error: unknown) => unknown): void {
@@ -1139,6 +1142,8 @@ export function initializeAnalytics(recoverRuntimeError?: (error: unknown) => un
   const onClick = (event: MouseEvent) => {
     const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
     if (!target || !target.href) return
+    // A link that reports its own click. The store link of another app would count as a download of 38-0.
+    if (target.hasAttribute(OWN_CLICK_ATTRIBUTE)) return
     try {
       const url = new URL(target.href, location.href)
       if (!/^https?:$/.test(url.protocol) || url.origin === location.origin) return

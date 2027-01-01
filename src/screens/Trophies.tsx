@@ -299,7 +299,7 @@ export function Trophies({ onBack, onUpsell }: Props) {
         slot={AD_SLOTS.trophies}
         slotKey="trophies"
         format="horizontal"
-        className="ad-trophies"
+        className="insert-trophies"
         size={AD_SIZES.band}
       />
 

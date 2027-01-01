@@ -372,7 +372,7 @@ it('places the Draft rectangle after the XI table, never between the pick grid a
     }),
   ))
   const album = view.container.querySelector<HTMLElement>('.album-page')
-  const insertWrapper = view.container.querySelector<HTMLElement>('.ad-draft')
+  const insertWrapper = view.container.querySelector<HTMLElement>('.insert-draft')
   const lineup = view.container.querySelector<HTMLElement>('.lineup-panel')
   const insert = insertWrapper?.querySelector<HTMLElement>('ins.adsbygoogle')
 
@@ -380,7 +380,7 @@ it('places the Draft rectangle after the XI table, never between the pick grid a
   expect(insertWrapper).toBeTruthy()
   expect(lineup).toBeTruthy()
   expect(album?.parentElement?.classList.contains('draft-main')).toBe(true)
-  expect(album?.parentElement?.querySelector('.ad-draft')).toBeNull()
+  expect(album?.parentElement?.querySelector('.insert-draft')).toBeNull()
   expect(lineup?.nextElementSibling).toBe(insertWrapper)
   expect(insertWrapper?.parentElement?.classList.contains('draft-screen')).toBe(true)
   expect(insert?.getAttribute('data-ad-slot')).toBe(AD_SLOTS.draft)
@@ -564,7 +564,7 @@ it('renders a real season-end unit for a non-member and nothing for a member', (
 
   const free = render(tree(false))
   const freeDialog = free.getByRole('dialog', { name: /Final campaign headline/i })
-  const insertWrapper = freeDialog.querySelector<HTMLElement>('.ad-final')
+  const insertWrapper = freeDialog.querySelector<HTMLElement>('.insert-final')
   const insert = insertWrapper?.querySelector<HTMLElement>('ins.adsbygoogle')
   expect(within(freeDialog).getByRole('button', { name: /See member benefits/i })).toBeTruthy()
   expect(insertWrapper?.classList.contains('ad-support')).toBe(false)
@@ -575,7 +575,7 @@ it('renders a real season-end unit for a non-member and nothing for a member', (
 
   const member = render(tree(true))
   const memberDialog = member.getByRole('dialog', { name: /Final campaign headline/i })
-  expect(memberDialog.querySelector('.ad-final')).toBeNull()
+  expect(memberDialog.querySelector('.insert-final')).toBeNull()
   expect(memberDialog.querySelector('ins.adsbygoogle')).toBeNull()
   expect(memberDialog.querySelector('.ad-support')).toBeNull()
   expect(memberDialog.querySelector('.ad-membership-line')).toBeNull()
@@ -599,7 +599,7 @@ it('shows the between-rounds unit and remounts it only when the five-round bucke
   )
 
   const view = render(tree(0))
-  const first = view.container.querySelector<HTMLElement>('.season-side > .ad-season-pause')
+  const first = view.container.querySelector<HTMLElement>('.season-side > .insert-season-pause')
   expect(first).toBeTruthy()
   expect(first?.querySelector('ins')?.getAttribute('data-ad-slot')).toBe(AD_SLOTS.seasonRoundPause)
   expect(first?.querySelector('ins')?.getAttribute('data-ad-format')).toBe('rectangle')
@@ -607,19 +607,19 @@ it('shows the between-rounds unit and remounts it only when the five-round bucke
   expect(first?.querySelector('ins')?.getAttribute('style')).toContain('height: 250px')
 
   view.rerender(tree(4))
-  expect(view.container.querySelector('.ad-season-pause')).toBe(first)
+  expect(view.container.querySelector('.insert-season-pause')).toBe(first)
 
   view.rerender(tree(5))
-  const second = view.container.querySelector('.ad-season-pause')
+  const second = view.container.querySelector('.insert-season-pause')
   expect(second).toBeTruthy()
   expect(second).not.toBe(first)
 
   fireEvent.click(view.container.querySelector<HTMLButtonElement>('.play-primary')!)
-  expect(view.container.querySelector('.ad-season-pause')).toBeNull()
+  expect(view.container.querySelector('.insert-season-pause')).toBeNull()
   view.unmount()
 
   const member = render(tree(0, true))
-  expect(member.container.querySelector('.ad-season-pause')).toBeNull()
+  expect(member.container.querySelector('.insert-season-pause')).toBeNull()
 })
 
 // One column (a phone): the rectangle used to sit between the result and the next-match card, above
@@ -646,9 +646,9 @@ it('places the between-rounds rectangle below the table on a phone, never betwee
       rng: built.rng, onChange: noop, onHome: noop, onRematch: noop,
     })))
 
-    const insert = view.container.querySelector<HTMLElement>('.season-side > .ad-season-pause-below')
+    const insert = view.container.querySelector<HTMLElement>('.season-side > .insert-season-pause-below')
     expect(insert).toBeTruthy()
-    expect(view.container.querySelectorAll('.ad-season-pause')).toHaveLength(1)
+    expect(view.container.querySelectorAll('.insert-season-pause')).toHaveLength(1)
     // Nothing but the match cards and the play buttons in the match column.
     expect(view.container.querySelector('.season-main .ad-slot')).toBeNull()
     const play = view.container.querySelector<HTMLElement>('.season-main .play-primary')
@@ -682,7 +682,7 @@ it.each(STORE_APPS)('renders the Season pause of a store app as the membership f
   try {
     const view = nativeSeasonPause(807)
 
-    const fallback = view.container.querySelector<HTMLButtonElement>('button.ad-season-pause.ad-support')
+    const fallback = view.container.querySelector<HTMLButtonElement>('button.insert-season-pause.ad-support')
     expect(fallback).toBeTruthy()
     expect(fallback?.querySelector('.ad-tag')?.textContent).toBe('member')
     expect(fallback?.textContent).toContain('Become a 38-0 member')
@@ -704,7 +704,7 @@ it.each(STORELESS_NATIVE.map((native) => [nativeStoreName(native), native] as co
     try {
       const view = nativeSeasonPause(807)
 
-      expect(view.container.querySelector('.ad-season-pause')).toBeNull()
+      expect(view.container.querySelector('.insert-season-pause')).toBeNull()
       expect(view.container.querySelector('.ad-slot')).toBeNull()
       expect(view.container.querySelector('ins.adsbygoogle')).toBeNull()
       expect(view.container.textContent).not.toMatch(PURCHASE_COPY)
@@ -1417,13 +1417,13 @@ describe('Standalone screens mount', () => {
     }
     const free = render(createElement(AuthCtx.Provider, { value: authValue(false) }, createElement(Home, props)))
     const daily = free.container.querySelector<HTMLElement>('.home-daily-card')
-    const bandSection = free.container.querySelector<HTMLElement>('.home-ad-band')
-    const band = free.container.querySelector<HTMLElement>('.ad-home-band')
+    const bandSection = free.container.querySelector<HTMLElement>('.h1a-insert.is-band')
+    const band = free.container.querySelector<HTMLElement>('.insert-home-band')
     const bandInsert = band?.querySelector<HTMLElement>('ins.adsbygoogle')
-    const billboard = free.container.querySelector<HTMLElement>('.ad-home-billboard')
-    const rail = free.container.querySelector<HTMLElement>('.h1a-rail .ad-home-rail')
+    const billboard = free.container.querySelector<HTMLElement>('.insert-home-billboard')
+    const rail = free.container.querySelector<HTMLElement>('.h1a-rail .insert-home-rail')
     const railInsert = rail?.querySelector<HTMLElement>('ins.adsbygoogle')
-    const leaderboard = free.container.querySelector<HTMLElement>('.ad-home-leaderboard')
+    const leaderboard = free.container.querySelector<HTMLElement>('.insert-home-leaderboard')
     const leaderboardInsert = leaderboard?.querySelector<HTMLElement>('ins.adsbygoogle')
     const solo = free.container.querySelector<HTMLElement>('#campeonatos')
     const memberLine = free.container.querySelector<HTMLElement>('.h1a-member')
@@ -1454,7 +1454,7 @@ describe('Standalone screens mount', () => {
     expect(leaderboard!.compareDocumentPosition(footer!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 
     // Every slot names itself and offers the way out of ads, routed to the member offer.
-    const slots = [...free.container.querySelectorAll<HTMLElement>('.h1a-ad .ad-slot')]
+    const slots = [...free.container.querySelectorAll<HTMLElement>('.h1a-insert .ad-slot')]
     expect(slots).toHaveLength(4)
     for (const slot of slots) {
       expect(slot.querySelector('.ad-tag')?.textContent).toBe('publicidade')
@@ -1466,7 +1466,7 @@ describe('Standalone screens mount', () => {
     free.unmount()
 
     const member = render(createElement(AuthCtx.Provider, { value: authValue(true) }, createElement(Home, props)))
-    expect(member.container.querySelector('.h1a-ad')).toBeNull()
+    expect(member.container.querySelector('.h1a-insert')).toBeNull()
     expect(member.container.querySelector('.ad-slot')).toBeNull()
     expect(member.container.querySelector('ins.adsbygoogle')).toBeNull()
     expect(member.container.querySelector('.h1a-rail')).toBeNull()
@@ -1493,14 +1493,14 @@ describe('Standalone screens mount', () => {
       )
       const mobile = render(mobileTree())
       // Phone: the band on top, then two rectangles below the fold. No rail, billboard or leaderboard.
-      expect(mobile.container.querySelector('.home-ad-band')).toBeTruthy()
-      expect(mobile.container.querySelector('.ad-home-rail')).toBeNull()
-      expect(mobile.container.querySelector('.ad-home-billboard')).toBeNull()
-      expect(mobile.container.querySelector('.ad-home-leaderboard')).toBeNull()
-      const rectangle = mobile.container.querySelector<HTMLElement>('.ad-home-side')
+      expect(mobile.container.querySelector('.h1a-insert.is-band')).toBeTruthy()
+      expect(mobile.container.querySelector('.insert-home-rail')).toBeNull()
+      expect(mobile.container.querySelector('.insert-home-billboard')).toBeNull()
+      expect(mobile.container.querySelector('.insert-home-leaderboard')).toBeNull()
+      const rectangle = mobile.container.querySelector<HTMLElement>('.insert-home-side')
       expect(rectangle?.querySelector('ins')?.getAttribute('data-ad-slot')).toBe(AD_SLOTS.homeSide)
       expect(rectangle?.style.width).toBe('300px')
-      const lower = mobile.container.querySelector<HTMLElement>('.ad-home-rectangle')
+      const lower = mobile.container.querySelector<HTMLElement>('.insert-home-rectangle')
       expect(lower?.querySelector('ins')?.getAttribute('data-ad-slot')).toBe(AD_SLOTS.footer)
       expect(lower?.querySelector('ins')?.style.height).toBe('250px')
       const mobileBand = mobile.container.querySelector<HTMLElement>(`ins[data-ad-slot="${AD_SLOTS.homeBand}"]`)
@@ -1511,7 +1511,7 @@ describe('Standalone screens mount', () => {
       mobileMatches = false
       mobile.rerender(mobileTree())
       expect(mobile.container.querySelector(`ins[data-ad-slot="${AD_SLOTS.homeBand}"]`)).toBe(mobileBand)
-      expect(mobile.container.querySelector('.ad-home-rail')).toBeNull()
+      expect(mobile.container.querySelector('.insert-home-rail')).toBeNull()
       mobile.unmount()
     } finally {
       matchMedia.mockRestore()
@@ -1527,7 +1527,7 @@ describe('Standalone screens mount', () => {
           { value: authValue(false) },
           createElement(Home, props),
         ))
-        const fallbackRail = fallback.container.querySelector<HTMLButtonElement>('button.ad-home-rail.ad-support')
+        const fallbackRail = fallback.container.querySelector<HTMLButtonElement>('button.insert-home-rail.ad-support')
 
         expect(fallbackRail?.style.width).toBe('300px')
         expect(fallbackRail?.querySelector('.ad-tag')?.textContent).toBe(L('membro', 'member', 'miembro'))
@@ -1553,7 +1553,7 @@ describe('Standalone screens mount', () => {
     }
 
     // A native bundle without a recognized store sells nothing, so no unit turns into a card. Each
-    // placement keeps its empty box, which `.h1a-ad:empty` of Home.css takes out of the page (as it
+    // placement keeps its empty box, which `.h1a-insert:empty` of Home.css takes out of the page (as it
     // does on the website for a unit with no ad), and the page itself is whole.
     for (const native of STORELESS_NATIVE) {
       const restoreRuntime = nativeRuntimeOf(native)
@@ -1567,11 +1567,11 @@ describe('Standalone screens mount', () => {
         expect(storeless.container.querySelector('.ad-slot')).toBeNull()
         expect(storeless.container.querySelector('.ad-support')).toBeNull()
         expect(storeless.container.querySelector('ins.adsbygoogle')).toBeNull()
-        const boxes = [...storeless.container.querySelectorAll<HTMLElement>('.h1a-ad')]
+        const boxes = [...storeless.container.querySelectorAll<HTMLElement>('.h1a-insert')]
         expect(boxes.length).toBeGreaterThan(0)
-        expect(boxes.every((box) => box.matches('.h1a-ad:empty'))).toBe(true)
+        expect(boxes.every((box) => box.matches('.h1a-insert:empty'))).toBe(true)
         // The rail column holds nothing but its empty box, the other selector of that rule.
-        expect(storeless.container.querySelector('.h1a-rail')?.matches('.h1a-rail:has(> .h1a-ad:empty)')).toBe(true)
+        expect(storeless.container.querySelector('.h1a-rail')?.matches('.h1a-rail:has(> .h1a-insert:empty)')).toBe(true)
         expect(storeless.container.textContent).not.toMatch(/publicidade|Remover anúncios|Vire membro do 38-0|R\$|US\$|preço da loja/i)
         // Nor a member line: no pitch, no button, no price, no payment method, no trial. The line is
         // not in the page at all, so the column of the solo grid closes over it (its children are
@@ -1579,7 +1579,7 @@ describe('Standalone screens mount', () => {
         expect(storeless.container.querySelector('.h1a-member, .h1a-member-cta, .h1a-member-price, .h1a-member-lifetime')).toBeNull()
         expect(storeless.container.textContent).not.toMatch(/Assinar|Membro 38-0|Seja membro|Vire membro|grátis|PIX|cartão/i)
         const lowerColumn = [...storeless.container.querySelector('.h1a-lower-main')!.children]
-        expect(lowerColumn.filter((child) => !child.matches('.h1a-ad:empty')).map((child) => child.id)).toEqual(['campeonatos'])
+        expect(lowerColumn.filter((child) => !child.matches('.h1a-insert:empty')).map((child) => child.id)).toEqual(['campeonatos'])
         expect(storeless.container.querySelector('.home-daily-card')).toBeTruthy()
         expect(storeless.container.querySelector('.h1a-multi')).toBeTruthy()
         expect(storeless.container.querySelector('#campeonatos')).toBeTruthy()
@@ -1623,7 +1623,7 @@ describe('Standalone screens mount', () => {
       // The page itself is there: only the ad slots are missing.
       expect(blocked.container.querySelector('.home-daily-card')).toBeTruthy()
       expect(blocked.container.querySelector('.h1a-lower')).toBeTruthy()
-      expect(blocked.container.querySelector('.h1a-ad')).toBeNull()
+      expect(blocked.container.querySelector('.h1a-insert')).toBeNull()
       expect(blocked.container.querySelector('.h1a-rail')).toBeNull()
       expect(blocked.container.querySelector('.has-rail')).toBeNull()
       expect(blocked.container.querySelector('.ad-slot')).toBeNull()
@@ -1633,12 +1633,12 @@ describe('Standalone screens mount', () => {
     }
 
     const allowed = homeOn('38zero.com.br')
-    const placements = [...allowed.container.querySelectorAll<HTMLElement>('.h1a-ad')]
-      .map((slot) => slot.className.replace('h1a-ad ', ''))
+    const placements = [...allowed.container.querySelectorAll<HTMLElement>('.h1a-insert')]
+      .map((slot) => slot.className.replace('h1a-insert ', ''))
     expect(placements).toEqual(phone
-      ? ['is-band home-ad-band', 'is-rectangle', 'is-rectangleLower']
-      : ['is-band home-ad-band', 'is-billboard', 'is-rail', 'is-leaderboard'])
-    expect(allowed.container.querySelectorAll('.h1a-ad ins.adsbygoogle')).toHaveLength(placements.length)
+      ? ['is-band', 'is-rectangle', 'is-rectangleLower']
+      : ['is-band', 'is-billboard', 'is-rail', 'is-leaderboard'])
+    expect(allowed.container.querySelectorAll('.h1a-insert ins.adsbygoogle')).toHaveLength(placements.length)
     expect(Boolean(allowed.container.querySelector('.h1a-rail'))).toBe(!phone)
     expect(Boolean(allowed.container.querySelector('.h1a-lower.has-rail'))).toBe(!phone)
     allowed.unmount()
@@ -1799,7 +1799,7 @@ describe('Standalone screens mount', () => {
   it('places the Trophies band immediately after the lifetime tiles and hides it for members', () => {
     const free = render(createElement(AuthCtx.Provider, { value: authValue(false) }, createElement(Trophies, { onBack: noop })))
     const tiles = free.container.querySelector<HTMLElement>('.trophy-tiles')
-    const band = free.container.querySelector<HTMLElement>('.ad-trophies')
+    const band = free.container.querySelector<HTMLElement>('.insert-trophies')
     const insert = band?.querySelector<HTMLElement>('ins.adsbygoogle')
 
     expect(tiles?.nextElementSibling).toBe(band)
@@ -1810,7 +1810,7 @@ describe('Standalone screens mount', () => {
     free.unmount()
 
     const member = render(createElement(AuthCtx.Provider, { value: authValue(true) }, createElement(Trophies, { onBack: noop })))
-    expect(member.container.querySelector('.ad-trophies')).toBeNull()
+    expect(member.container.querySelector('.insert-trophies')).toBeNull()
   })
 
   it('Home exposes localized campaign shortcuts in the redesigned panels', () => {

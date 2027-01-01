@@ -53,6 +53,19 @@ export const AD_SIZES = {
   homeBandNarrow: { width: 728, height: 90 },
 } as const satisfies Record<string, AdUnitSize | ResponsiveAdUnitSize>
 
+/** The size of a slot, chosen once when it mounts: a resize never changes a unit that is on the page. */
+export function adSizeAtMount(size: AdUnitSize | ResponsiveAdUnitSize | undefined): AdUnitSize | null {
+  if (!size) return null
+  if (!('desktop' in size)) return size
+  try {
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches
+      ? size.mobile
+      : size.desktop
+  } catch {
+    return size.desktop
+  }
+}
+
 const ADSENSE_SCRIPT_URL = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`
 const SCRIPT_STATE_ATTRIBUTE = 'data-paper-insert-state'
 
@@ -195,9 +208,9 @@ function releaseFloatingAdNodes() {
 
 /**
  * Keeps the floating AdSense formats off the screen until the returned function runs. A payment
- * screen calls it: no ad may cover a QR code, a bank code or a payment form. Holds nest, and the
- * formats come back as AdSense left them when the last hold ends. The units inside the pages are
- * not affected.
+ * screen calls it through `holdPaymentScreen`: no ad may cover a QR code, a bank code or a payment
+ * form. Holds nest, and the formats come back as AdSense left them when the last hold ends. The
+ * units inside the pages are not affected.
  *
  * Keep this code in this module, which is part of the entry chunk. A chunk of its own would get
  * a name that adblock lists match, and the payment screen that imports it would fail to load.
@@ -220,6 +233,41 @@ export function holdFloatingAds(): () => void {
     floatingAdHolds -= 1
     if (floatingAdHolds === 0) releaseFloatingAdNodes()
   }
+}
+
+// The payment screens that are open now. `holdFloatingAds` cannot answer that: the site with the tab
+// bar holds the floating formats on every page.
+let paymentScreens = 0
+const paymentScreenListeners = new Set<() => void>()
+
+function countPaymentScreen(change: 1 | -1) {
+  paymentScreens += change
+  for (const listener of paymentScreenListeners) listener()
+}
+
+/**
+ * The hold of a payment screen: it keeps the floating formats away (`holdFloatingAds`) and tells
+ * the page that a payment is open, until the returned function runs. Holds nest.
+ */
+export function holdPaymentScreen(): () => void {
+  const releaseFloating = holdFloatingAds()
+  let released = false
+  countPaymentScreen(1)
+  return () => {
+    if (released) return
+    released = true
+    releaseFloating()
+    countPaymentScreen(-1)
+  }
+}
+
+export function paymentScreenOpen(): boolean {
+  return paymentScreens > 0
+}
+
+export function subscribePaymentScreen(listener: () => void): () => void {
+  paymentScreenListeners.add(listener)
+  return () => { paymentScreenListeners.delete(listener) }
 }
 
 // AdSense's own switch for a link: a vignette never opens when a link that carries it is followed.

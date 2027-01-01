@@ -10,7 +10,8 @@ import { useLayoutEffect, useState, useSyncExternalStore } from 'react'
 //   3. `house`: the house ad ("Vire membro do 38-0") of an ad slot that got no ad.
 // A call asks for the slot while it is on the page, and only the first of the highest priority
 // shows. So a page with a line or a header button shows no house ad, and a page with neither shows
-// one house ad, never three.
+// one house ad, never three. With `paper_insert_estalo` on there is no house ad: the inserts draw the
+// member call or Estalo on their own and ask for no slot here (DrawnInsert, Pedro, 01/01).
 //
 // What opens over the page (the menu, the sign-in sheet, the account drawer, the in-place offer, the
 // Black Friday notice) is a screen of its own and holds its own single call. The lock of a

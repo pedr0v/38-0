@@ -27,7 +27,7 @@
 .draft-screen .draft-controls { grid-area: controls; }
 .draft-screen .draft-main { grid-area: main; min-width: 0; }
 .draft-screen .lineup-panel { grid-area: lineup; }
-.draft-screen .ad-draft { grid-area: ad; }
+.draft-screen .insert-draft { grid-area: ad; }
 
 /* A complete XI: the line-up comes first, so the ad never sits next to the start button. */
 .draft-screen.is-done.draft-layout {
@@ -293,11 +293,11 @@
 }
 
 /* The design asks for a double margin above the draft rectangle: more than the 48px floor. */
-.draft-screen .ad-draft { margin: 56px auto 24px; }
+.draft-screen .insert-draft { margin: 56px auto 24px; }
 
 /* The same margins in the side column of the desktop shell (`draft-side` in Draft.tsx), which a
    room draws in a column of its own, outside the draft screen. */
-.draft-side .ad-draft { margin: 56px auto 24px; }
+.draft-side .insert-draft { margin: 56px auto 24px; }
 
 /* ───────── line-up ───────── */
 
@@ -516,7 +516,7 @@
 
   /* The draft rectangle scrolls under the fixed dock. The larger bottom margin keeps it clear of
      the dock buttons at the end of the scroll (AdSense rule on accidental clicks). */
-  .draft-screen .ad-draft { margin-bottom: 48px; }
+  .draft-screen .insert-draft { margin-bottom: 48px; }
 
   .draft-screen .lineup-panel {
     position: static;

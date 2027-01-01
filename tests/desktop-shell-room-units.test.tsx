@@ -212,8 +212,8 @@ afterEach(() => {
 describe('the unit of a room when the window crosses 1024px', () => {
   it('requests the unit of the waiting room once in the run of the QA card', async () => {
     const view = await enterRoom(roomSnapshot('lobby'))
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-lobby']))
-    expect(document.querySelector('.room-cols > .room-cols-insert > .ad-multiplayer-lobby')).not.toBeNull()
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-lobby']))
+    expect(document.querySelector('.room-cols > .room-cols-insert > .insert-multiplayer-lobby')).not.toBeNull()
     clock()
     view.cross('site')
     // The room of the site, mounted again, and no unit in it.
@@ -232,7 +232,7 @@ describe('the unit of a room when the window crosses 1024px', () => {
     view.cross('rail')
     stay(1500)
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-multiplayer-lobby'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby'])
   })
 
   it('gives the unit back after a window that crossed for a moment, and counts no stay from it', async () => {
@@ -244,15 +244,15 @@ describe('the unit of a room when the window crosses 1024px', () => {
     stay(RAIL_SWAP_SETTLE_MS - 1)
     view.cross('rail')
     // The room beside the rail is mounted again: its unit is a second request, the one this rule allows.
-    expect(onView()).toEqual(['ad-multiplayer-lobby'])
+    expect(onView()).toEqual(['insert-multiplayer-lobby'])
     stay(5000)
-    expect(onView()).toEqual(['ad-multiplayer-lobby'])
-    expect(asked()).toEqual(['ad-multiplayer-lobby', 'ad-multiplayer-lobby'])
+    expect(onView()).toEqual(['insert-multiplayer-lobby'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby', 'insert-multiplayer-lobby'])
   })
 
   it('keeps the unit to the room of the site when that is the one that mounted it', async () => {
     const view = await enterRoom(roomSnapshot('lobby'), 'site')
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-lobby']))
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-lobby']))
     expect(inColumns()).toBe(false)
     clock()
     qaRun(view.cross, 'site')
@@ -263,8 +263,8 @@ describe('the unit of a room when the window crosses 1024px', () => {
 
   it('requests the unit of the room draft once, in the side column the draft fills', async () => {
     const view = await enterRoom(roomSnapshot('drafting', { hostDrafting: true }))
-    await waitFor(() => expect(document.querySelector('.room-draft-side .draft-side > .ad-draft')).not.toBeNull(), { timeout: 10_000 })
-    await waitFor(() => expect(asked()).toEqual(['ad-draft']))
+    await waitFor(() => expect(document.querySelector('.room-draft-side .draft-side > .insert-draft')).not.toBeNull(), { timeout: 10_000 })
+    await waitFor(() => expect(asked()).toEqual(['insert-draft']))
     clock()
     view.cross('site')
     // The draft of the site, mounted again with the room: the album and the line-up, and no unit.
@@ -282,25 +282,25 @@ describe('the unit of a room when the window crosses 1024px', () => {
     view.cross('rail')
     stay(1500)
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-draft'])
+    expect(asked()).toEqual(['insert-draft'])
   }, 20_000)
 
   it('requests the unit of a running room once', async () => {
     const view = await enterRoom(roomSnapshot('live'))
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-rail']))
-    expect(document.querySelector('.room-cols-main .multiplayer-room-grid > .ad-multiplayer-rail')).not.toBeNull()
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-rail']))
+    expect(document.querySelector('.room-cols-main .multiplayer-room-grid > .insert-multiplayer-rail')).not.toBeNull()
     // The table under the matches comes before the unit, and mounts no unit of its own.
     expect(document.querySelector('.room-cols-main .multiplayer-room-grid > .room-championship > .room-table-section')).not.toBeNull()
     clock()
     qaRun(view.cross)
     expect(document.querySelector('.room-cols-main .multiplayer-room-grid')).not.toBeNull()
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-multiplayer-rail'])
+    expect(asked()).toEqual(['insert-multiplayer-rail'])
   })
 
   it('starts over at the next stage of the room, at the side the window is on then', async () => {
     const view = await enterRoom(roomSnapshot('lobby'))
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-lobby']))
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-lobby']))
     clock()
     view.cross('site')
     stay(RAIL_SWAP_SETTLE_MS)
@@ -308,22 +308,22 @@ describe('the unit of a room when the window crosses 1024px', () => {
     // The tournament starts under 1024px: the room of the rounds is a new page, with its own unit.
     act(() => { room.handlers!.onSnapshot(roomSnapshot('live')) })
     expect(document.querySelector('.multiplayer-screen.room-edition.is-playing')).not.toBeNull()
-    expect(onView()).toEqual(['ad-multiplayer-rail'])
+    expect(onView()).toEqual(['insert-multiplayer-rail'])
     stay(5000)
-    expect(onView()).toEqual(['ad-multiplayer-rail'])
-    expect(asked()).toEqual(['ad-multiplayer-lobby', 'ad-multiplayer-rail'])
+    expect(onView()).toEqual(['insert-multiplayer-rail'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby', 'insert-multiplayer-rail'])
   })
 
   it('leaves the room of the site alone while the window never has the rail', async () => {
     const view = await enterRoom(roomSnapshot('lobby'), 'site')
     await waitFor(() => expect(asked()).toHaveLength(1))
-    const unit = document.querySelector('.ad-multiplayer-lobby')
+    const unit = document.querySelector('.insert-multiplayer-lobby')
     clock()
     // `desktop_shell` off: every width is the site.
     view.cross('site')
     stay(5000)
     view.cross('site')
-    expect(document.querySelector('.ad-multiplayer-lobby')).toBe(unit)
+    expect(document.querySelector('.insert-multiplayer-lobby')).toBe(unit)
     expect(asked()).toHaveLength(1)
   })
 })
@@ -334,7 +334,7 @@ describe('the unit of a room when the window crosses 640px', () => {
 
   it('requests the unit of the waiting room once in the run of the QA card, from either side', async () => {
     const view = await enterRoom(roomSnapshot('lobby'), 'site')
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-lobby']))
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-lobby']))
     clock()
     view.cross('phone')
     // The waiting room of a phone, mounted again in its segment, and no unit in it.
@@ -351,20 +351,20 @@ describe('the unit of a room when the window crosses 640px', () => {
     view.cross('site')
     stay(1500)
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-multiplayer-lobby'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby'])
     cleanup()
 
     units.mounted = []
     room.handlers = null
     vi.useRealTimers()
     const phone = await enterRoom(roomSnapshot('lobby'), 'phone')
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-lobby']))
-    expect(document.querySelector('.room-seg-panel .ad-multiplayer-lobby')).not.toBeNull()
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-lobby']))
+    expect(document.querySelector('.room-seg-panel .insert-multiplayer-lobby')).not.toBeNull()
     clock()
     qaRun(phone.cross, 'phone', 'site')
     expect(inSegment()).toBe(true)
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-multiplayer-lobby'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby'])
   })
 
   it('gives no unit back after a round trip of a moment: 640px waits for nothing', async () => {
@@ -375,13 +375,13 @@ describe('the unit of a room when the window crosses 640px', () => {
     view.cross('site')
     stay(5000)
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-multiplayer-lobby'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby'])
   })
 
   it('requests the unit of the room draft once', async () => {
     const view = await enterRoom(roomSnapshot('drafting', { hostDrafting: true }), 'site')
-    await waitFor(() => expect(document.querySelector('.multiplayer-draft .draft-screen > .ad-draft')).not.toBeNull(), { timeout: 10_000 })
-    await waitFor(() => expect(asked()).toEqual(['ad-draft']))
+    await waitFor(() => expect(document.querySelector('.multiplayer-draft .draft-screen > .insert-draft')).not.toBeNull(), { timeout: 10_000 })
+    await waitFor(() => expect(asked()).toEqual(['insert-draft']))
     clock()
     view.cross('phone')
     // The draft of the shell, mounted again with its segment: the tray with the pitch, and no unit.
@@ -398,25 +398,25 @@ describe('the unit of a room when the window crosses 640px', () => {
     view.cross('site')
     stay(1500)
     expect(onView()).toEqual([])
-    expect(asked()).toEqual(['ad-draft'])
+    expect(asked()).toEqual(['insert-draft'])
   }, 20_000)
 
   it('leaves the unit of a running room where it is: the phone shell keeps the tree of the site there', async () => {
     const view = await enterRoom(roomSnapshot('live'), 'site')
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-rail']))
-    const unit = document.querySelector('.ad-multiplayer-rail')
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-rail']))
+    const unit = document.querySelector('.insert-multiplayer-rail')
     clock()
     qaRun(view.cross, 'site', 'phone')
     view.cross('phone')
     stay(5000)
-    expect(document.querySelector('.ad-multiplayer-rail')).toBe(unit)
-    expect(asked()).toEqual(['ad-multiplayer-rail'])
+    expect(document.querySelector('.insert-multiplayer-rail')).toBe(unit)
+    expect(asked()).toEqual(['insert-multiplayer-rail'])
   })
 
   it('keeps that unit where it is with the table under the matches of the phone: the same node, one request', async () => {
     const view = await enterRoom(roomSnapshot('live'), 'phone')
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-rail']))
-    const unit = document.querySelector('.ad-multiplayer-rail')
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-rail']))
+    const unit = document.querySelector('.insert-multiplayer-rail')
     const table = () => document.querySelector('.multiplayer-room-grid > .room-championship > .room-table-section')
     // The table sits under the matches, and the unit after it.
     expect(table()).not.toBeNull()
@@ -426,29 +426,29 @@ describe('the unit of a room when the window crosses 640px', () => {
     // The site keeps the table in the first tab of the tournament.
     expect(table()).toBeNull()
     expect(document.getElementById('room-panel-table')!.hidden).toBe(false)
-    expect(document.querySelector('.ad-multiplayer-rail')).toBe(unit)
+    expect(document.querySelector('.insert-multiplayer-rail')).toBe(unit)
     qaRun(view.cross, 'site', 'phone')
-    expect(document.querySelector('.ad-multiplayer-rail')).toBe(unit)
+    expect(document.querySelector('.insert-multiplayer-rail')).toBe(unit)
     view.cross('phone')
     stay(5000)
     expect(table()).not.toBeNull()
-    expect(document.querySelector('.ad-multiplayer-rail')).toBe(unit)
-    expect(onView()).toEqual(['ad-multiplayer-rail'])
-    expect(asked()).toEqual(['ad-multiplayer-rail'])
+    expect(document.querySelector('.insert-multiplayer-rail')).toBe(unit)
+    expect(onView()).toEqual(['insert-multiplayer-rail'])
+    expect(asked()).toEqual(['insert-multiplayer-rail'])
   })
 
   it('starts over at the next stage of the room', async () => {
     const view = await enterRoom(roomSnapshot('lobby'), 'site')
-    await waitFor(() => expect(asked()).toEqual(['ad-multiplayer-lobby']))
+    await waitFor(() => expect(asked()).toEqual(['insert-multiplayer-lobby']))
     clock()
     view.cross('phone')
     expect(onView()).toEqual([])
     // The tournament starts in the phone shell: the room of the rounds is a new page, with its own unit.
     act(() => { room.handlers!.onSnapshot(roomSnapshot('live')) })
     expect(document.querySelector('.multiplayer-screen.room-edition.is-playing')).not.toBeNull()
-    expect(onView()).toEqual(['ad-multiplayer-rail'])
+    expect(onView()).toEqual(['insert-multiplayer-rail'])
     stay(5000)
-    expect(asked()).toEqual(['ad-multiplayer-lobby', 'ad-multiplayer-rail'])
+    expect(asked()).toEqual(['insert-multiplayer-lobby', 'insert-multiplayer-rail'])
   })
 })
 
@@ -489,8 +489,8 @@ describe('the unit of the XI draft when the window crosses 1024px', () => {
   it('requests its unit once in the run of the QA card, and keeps the pitch card and the picks', () => {
     clock()
     const view = renderDraft('rail')
-    expect(document.querySelector('.draft-side > .ad-draft')).not.toBeNull()
-    expect(units.mounted).toEqual(['ad-draft'])
+    expect(document.querySelector('.draft-side > .insert-draft')).not.toBeNull()
+    expect(units.mounted).toEqual(['insert-draft'])
     view.cross('site')
     // The page of the site: the line-up with the three signings, the dock, and no unit after them.
     expect(document.querySelector('.draft-side')).toBeNull()
@@ -505,7 +505,7 @@ describe('the unit of the XI draft when the window crosses 1024px', () => {
     view.cross('rail')
     stay(1500)
     expect(onView()).toEqual([])
-    expect(units.mounted).toEqual(['ad-draft'])
+    expect(units.mounted).toEqual(['insert-draft'])
   })
 
   it('gives the unit back after a window that crossed for a moment', () => {
@@ -515,17 +515,17 @@ describe('the unit of the XI draft when the window crosses 1024px', () => {
     stay(RAIL_SWAP_SETTLE_MS - 1)
     view.cross('rail')
     stay(5000)
-    expect(document.querySelector('.draft-side > .ad-draft')).not.toBeNull()
-    expect(units.mounted).toEqual(['ad-draft', 'ad-draft'])
+    expect(document.querySelector('.draft-side > .insert-draft')).not.toBeNull()
+    expect(units.mounted).toEqual(['insert-draft', 'insert-draft'])
   })
 
   it('keeps the unit to the page of the site when the draft mounted there', () => {
     clock()
     const view = renderDraft('site')
-    expect(document.querySelector('.draft-screen > .ad-draft')).not.toBeNull()
+    expect(document.querySelector('.draft-screen > .insert-draft')).not.toBeNull()
     qaRun(view.cross, 'site')
     expect(onView()).toEqual([])
-    expect(units.mounted).toEqual(['ad-draft'])
+    expect(units.mounted).toEqual(['insert-draft'])
   })
 
   it('takes the answer of a host that keeps the rule itself', () => {
@@ -538,33 +538,33 @@ describe('the unit of the XI draft when the window crosses 1024px', () => {
     // The host says yes after the window stayed away: the draft starts no rule of its own.
     stay(RAIL_SWAP_SETTLE_MS)
     view.cross('site', { adUnits: true })
-    expect(onView()).toEqual(['ad-draft'])
+    expect(onView()).toEqual(['insert-draft'])
     view.cross('rail', { adUnits: true })
-    expect(document.querySelector('.draft-side > .ad-draft')).not.toBeNull()
+    expect(document.querySelector('.draft-side > .insert-draft')).not.toBeNull()
   })
 
   it('leaves its unit where it is across 640px: the phone shell keeps it after the album, as the site does', () => {
     clock()
     const view = renderDraft('site')
-    const unit = document.querySelector('.draft-screen > .ad-draft')
+    const unit = document.querySelector('.draft-screen > .insert-draft')
     expect(unit).not.toBeNull()
     qaRun(view.cross, 'site', 'phone')
     view.cross('phone')
     stay(5000)
     expect(document.querySelector('.draft-screen.has-tray')).not.toBeNull()
-    expect(document.querySelector('.draft-screen > .ad-draft')).toBe(unit)
-    expect(units.mounted).toEqual(['ad-draft'])
+    expect(document.querySelector('.draft-screen > .insert-draft')).toBe(unit)
+    expect(units.mounted).toEqual(['insert-draft'])
   })
 
   it('leaves the draft of a dialog alone: its unit has one place at every width', () => {
     clock()
     const view = renderDraft('rail', { inDialog: true })
-    const unit = document.querySelector('.draft-screen > .ad-draft')
+    const unit = document.querySelector('.draft-screen > .insert-draft')
     expect(unit).not.toBeNull()
     view.cross('site')
     stay(RAIL_SWAP_SETTLE_MS)
     view.cross('rail')
-    expect(document.querySelector('.draft-screen > .ad-draft')).toBe(unit)
-    expect(units.mounted).toEqual(['ad-draft'])
+    expect(document.querySelector('.draft-screen > .insert-draft')).toBe(unit)
+    expect(units.mounted).toEqual(['insert-draft'])
   })
 })

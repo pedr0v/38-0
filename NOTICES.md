@@ -29,8 +29,9 @@ file and the entry.
 
 ## Name and artwork of the project
 
-The name 38–0, the logo, the app icons and the share images identify the
-official game. They are in this repository so that the source builds as
+The name 38–0, the logo, the app icons, the share images and the artwork in
+`public/paper-insert/` identify the official game and Estalo, the app that
+artwork presents. They are in this repository so that the source builds as
 published. The license above does not let a fork present itself as the official
 game or as endorsed by it.
 

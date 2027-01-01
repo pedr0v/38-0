@@ -157,7 +157,7 @@ html.app-shell-rail:has(.app-rail.has-anchor-zone) .overlay-sheet--drawer > .mul
 
 .app.app-shell-rail .multi-desk-end { margin-top: 36px; }
 
-.app.app-shell-rail .multi-desk-end > .ad-slot { margin-inline: auto; }
+.app.app-shell-rail .multi-desk-end > :is(.ad-slot, .paper-insert) { margin-inline: auto; }
 
 /* ───────────── a new room: the competitions as a grid of cards ───────────── */
 

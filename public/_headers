@@ -4,6 +4,9 @@
 /fonts/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/paper-insert/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /qa/*
   Cache-Control: no-cache, max-age=0, must-revalidate
 

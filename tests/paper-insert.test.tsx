@@ -50,7 +50,7 @@ function renderInsert(slot: (typeof AD_SLOTS)[keyof typeof AD_SLOTS], paid = fal
   return render(createElement(
     AuthCtx.Provider,
     { value: authValue(paid) },
-    createElement(PaperInsert, { slot, className: 'ad-footer', format: 'horizontal' }),
+    createElement(PaperInsert, { slot, className: 'insert-footer', format: 'horizontal' }),
   ))
 }
 

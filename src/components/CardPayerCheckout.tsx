@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { holdFloatingAds } from '../ads'
+import { holdPaymentScreen } from '../ads'
 import { startCheckout, type CheckoutPlan } from '../billing'
 import type { Confirmation } from '../confirmedRequest'
 import { L } from '../i18n'
@@ -39,7 +39,7 @@ export function CardPayerCheckout({ plan, onBack, initialName = '', owner }: Car
   const mounted = useRef(true)
 
   // No floating AdSense format may cover the payment form.
-  useEffect(() => holdFloatingAds(), [])
+  useEffect(() => holdPaymentScreen(), [])
   useEffect(() => {
     mounted.current = true
     return () => { mounted.current = false }

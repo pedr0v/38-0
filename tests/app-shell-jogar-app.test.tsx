@@ -161,12 +161,12 @@ describe('the ad slot of the Jogar tab', () => {
     expect(document.querySelector('.app-tabbar')).toBeNull()
     await act(async () => { answer() })
     await jogarHero()
-    expect([...document.querySelectorAll('.jogar-page .h1a-ad')].map((ad) => ad.className)).toEqual(['h1a-ad is-rectangleLower'])
+    expect([...document.querySelectorAll('.jogar-page .h1a-insert')].map((ad) => ad.className)).toEqual(['h1a-insert is-rectangleLower'])
   })
 
   it('is there on the site, on a phone that opens the Home upright', async () => {
     await renderApp('/')
     await jogarHero()
-    expect([...document.querySelectorAll('.jogar-page .h1a-ad')].map((ad) => ad.className)).toEqual(['h1a-ad is-rectangleLower'])
+    expect([...document.querySelectorAll('.jogar-page .h1a-insert')].map((ad) => ad.className)).toEqual(['h1a-insert is-rectangleLower'])
   })
 })

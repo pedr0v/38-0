@@ -470,6 +470,19 @@ export function remoteFlagUnexposed(key: RemoteFlagKey): boolean {
   }
 }
 
+/**
+ * Whether a read of the flag now is final for this page load: this device has an answer (kept or
+ * new), already read the flag, or asks nothing. While it is false, `remoteFlagsReady` is the wait.
+ */
+export function remoteFlagResolved(key: RemoteFlagKey): boolean {
+  try {
+    load()
+    return settled || cachedAt > 0 || pinned.has(key) || key in overrides || !posthogKey() || analyticsOptedOut()
+  } catch {
+    return true
+  }
+}
+
 function defaultOn(key: RemoteFlagKey): boolean {
   return flagRegistry[key].defaultOn && surfaceAllows(key)
 }

@@ -7796,7 +7796,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
             <PaperInsert
               slot={AD_SLOTS.multiplayerLobby}
               format="horizontal"
-              className="ad-multiplayer-lobby"
+              className="insert-multiplayer-lobby"
             />
   )
   const headlinePaper = room && headlineOutcome && (
@@ -8644,7 +8644,7 @@ export function Multiplayer({ initialCode, onBack, onSignIn, onOpenProfile, myUs
                   <MultiplayerRoomRanking liveState={revealedLiveState} players={players} meId={me?.id} clock={liveSideClock} />
                 </div>
               </section>
-              {roomMagazineUnits && <PaperInsert slot={AD_SLOTS.multiplayerRail} slotKey="multiplayerRail" format="rectangle" className="ad-multiplayer-rail" size={AD_SIZES.multiplayerRail} />}
+              {roomMagazineUnits && <PaperInsert slot={AD_SLOTS.multiplayerRail} slotKey="multiplayerRail" format="rectangle" className="insert-multiplayer-rail" size={AD_SIZES.multiplayerRail} />}
             </div>
           )}
 

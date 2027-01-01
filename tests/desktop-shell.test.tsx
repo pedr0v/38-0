@@ -207,7 +207,7 @@ describe('with desktop_shell off nothing changes', () => {
     expect(document.querySelector('.app')?.hasAttribute('tabindex')).toBe(false)
     expect(htmlClasses()).toBe('')
     for (const unit of ['band', 'billboard', 'rail', 'leaderboard']) {
-      expect(document.querySelector(`.ad-home-${unit}`), unit).not.toBeNull()
+      expect(document.querySelector(`.insert-home-${unit}`), unit).not.toBeNull()
     }
     expect(harness.adHolds).toBe(0)
   })
@@ -284,17 +284,23 @@ describe('the site from 1024px with desktop_shell', () => {
     expect(nav.classList.contains('has-anchor-zone')).toBe(true)
   }, 30_000)
 
+  it('has no strip for the anchor ad with paper_insert_estalo on: the page loads no AdSense', async () => {
+    await renderApp('/', { desktop_shell: true, paper_insert_estalo: true })
+    await homeIsUp()
+    expect(document.querySelector('.app-rail')!.classList.contains('has-anchor-zone')).toBe(false)
+  }, 30_000)
+
   it('shows three ad units on the Home: the band, the half page and the band again at the end', async () => {
     // The half page shows from 1024px beside the rail (the site starts it at 1100px); the leaderboard
     // and the billboard leave (desktop rework, D3).
     width = 1024
     await renderApp('/', { desktop_shell: true })
     await homeIsUp()
-    expect([...document.querySelectorAll('.home-dashboard-screen .h1a-ad')].map((slot) => slot.className))
-      .toEqual(['h1a-ad is-railBand', 'h1a-ad is-rail', 'h1a-ad is-railBand is-end'])
-    expect(document.querySelectorAll('.ad-home-band')).toHaveLength(2)
-    expect(document.querySelectorAll('.ad-home-rail')).toHaveLength(1)
-    expect(document.querySelector('.ad-home-leaderboard, .ad-home-billboard')).toBeNull()
+    expect([...document.querySelectorAll('.home-dashboard-screen .h1a-insert')].map((slot) => slot.className))
+      .toEqual(['h1a-insert is-railBand', 'h1a-insert is-rail', 'h1a-insert is-railBand is-end'])
+    expect(document.querySelectorAll('.insert-home-band')).toHaveLength(2)
+    expect(document.querySelectorAll('.insert-home-rail')).toHaveLength(1)
+    expect(document.querySelector('.insert-home-leaderboard, .insert-home-billboard')).toBeNull()
     expect(document.querySelectorAll('.home-dashboard-screen .ad-slot')).toHaveLength(3)
   }, 30_000)
 

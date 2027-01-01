@@ -222,7 +222,7 @@ describe('a match beside the side rail: chairman mode', () => {
   it('keeps the side column of the season between rounds, with its ad on top, and the next match in one bar', () => {
     mount(chairmanSeason(11))
     const side = document.querySelector<HTMLElement>('.season-layout > .season-side')!
-    expect(side.firstElementChild?.className).toBe('ad-slot ad-season-pause')
+    expect(side.firstElementChild?.className).toBe('ad-slot insert-season-pause')
     expect(side.querySelectorAll('.ad-slot')).toHaveLength(1)
     // The fixture and its odds, then the play button and the shortcuts, in one bar.
     const next = document.querySelector<HTMLElement>('.season-main > .season-next')!
@@ -241,7 +241,7 @@ describe('a match beside the side rail: chairman mode', () => {
     click(/Pular pro fim/)
     tick(5_000)
     expect(document.querySelector('.match-shell')).toBeNull()
-    expect(document.querySelector('.season-side')!.firstElementChild?.className).toBe('ad-slot ad-season-pause')
+    expect(document.querySelector('.season-side')!.firstElementChild?.className).toBe('ad-slot insert-season-pause')
     expect(screen.getByRole('button', { name: 'Jogar rodada 2' }).closest('.season-next')).toBeTruthy()
   })
 })

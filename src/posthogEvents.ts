@@ -47,6 +47,10 @@ export type PosthogOnlyEventName =
   // the phase of the room and the way out (`exit`): per room and seat, at most one that kept the
   // seat and one that gave it up.
   | 'multiplayer_room_left'
+  // What a paper insert of the website drew (src/components/DrawnInsert.tsx), Estalo or the member
+  // call: half of it was on screen, once per mount, and it was followed. `slot_key`, `creative`,
+  // `destination`.
+  | 'paper_insert_viewed' | 'paper_insert_clicked'
 
 export type AdapterEventName = AnalyticsEventName | PosthogOnlyEventName
 
@@ -238,6 +242,8 @@ const RULES: Record<AdapterEventName, Rule> = {
   tab_switch: same,
   sheet_open: same,
   first_room_created_d0: same,
+  paper_insert_viewed: same,
+  paper_insert_clicked: same,
 }
 
 export function posthogRule(name: AdapterEventName): Rule['kind'] | undefined {

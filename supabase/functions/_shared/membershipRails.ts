@@ -1498,11 +1498,12 @@ function takeoverOnRecord(
 }
 
 /**
- * Whether a Pix Automático mandate still renews, by what billing holds: the profile, and the cancel
- * row of the mandate, which stays after a grant writes the profile again. A mandate cancelled in the
- * bank is on neither when the profile does not name it yet: woovi-reconcile and woovi-status say so
- * to `processWooviPayment`. `unread` is a read that failed: it must not end a card subscription,
- * which cannot be undone, and the installment is read again in a few hours. Never throws.
+ * Whether a Pix Automático mandate still renews, by what billing holds: the profile, the cancel row
+ * of the mandate, which stays after a grant writes the profile again, and the notice of a cancel in
+ * the bank, which is all there is when it arrives before the profile names the mandate. The notice is
+ * told by its event: a refused installment leaves the same `rejected` status while the mandate goes on
+ * charging. `unread` is a read that failed: it must not end a card subscription, which cannot be
+ * undone, and the installment is read again in a few hours. Never throws.
  */
 export async function mandateState(db: BillingDbClient, userId: string, mandate: string): Promise<'renews' | 'ended' | 'unread'> {
   try {
@@ -1518,7 +1519,17 @@ export async function mandateState(db: BillingDbClient, userId: string, mandate:
       .eq('attempt_key', mandateCancelKey(mandate))
       .maybeSingle()
     if (canceledError && canceledError.code !== 'PGRST116') throw new Error(`woovi-cancel-read-failed:${canceledError.code ?? 'unknown'}`)
-    return canceled ? 'ended' : 'renews'
+    if (canceled) return 'ended'
+    const { data: notice, error: noticeError } = await db.from('billing_attempts')
+      .select('attempt_key')
+      .eq('provider', 'woovi')
+      .eq('user_id', userId)
+      .eq('subscription_id', mandate)
+      .eq('event_type', 'PIX_AUTOMATIC_REJECTED')
+      .limit(1)
+      .maybeSingle()
+    if (noticeError && noticeError.code !== 'PGRST116') throw new Error(`woovi-notice-read-failed:${noticeError.code ?? 'unknown'}`)
+    return notice ? 'ended' : 'renews'
   } catch (error) {
     console.warn('[membership-rails] mandate not read: it takes over no earlier decision', errorName(error))
     return 'unread'

@@ -51,6 +51,7 @@ import * as referralBilling from '../supabase/functions/_shared/referralBilling'
 import * as roomGift from '../supabase/functions/_shared/roomGift'
 import * as stripeMemberRail from '../supabase/functions/_shared/stripeMemberRail'
 import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
+import * as trialRestart from '../supabase/functions/_shared/trialRestart'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as webhookSecret from '../supabase/functions/_shared/webhookSecret'
 import * as woovi from '../supabase/functions/_shared/woovi'
@@ -2250,6 +2251,7 @@ describe('a rail a paid plan could not stop is stopped by the billing workers', 
         '../_shared/membershipRails.ts': membershipRails,
         '../_shared/railReplacementRetry.ts': railReplacementRetry,
         '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+        '../_shared/trialRestart.ts': trialRestart,
         '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
         '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
         '../_shared/webhookSecret.ts': webhookSecret,

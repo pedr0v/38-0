@@ -13,13 +13,13 @@ if (canceledCharges && process.argv.slice(2).some((flag) => !['--canceled-charge
 // --webhook-queue goes alone (with --apply or without): one mode per run, refused before the key is
 // loaded.
 if (process.argv.includes('--webhook-queue')) {
-  const others = ['--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--restart-trials', '--trial-checkouts', '--recover-trial-checkouts', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--webhook-queue goes alone: run it without ${others.join(', ')}.`)
 }
 // --trial-checkouts only reads, so it goes alone: refused here, before the key is loaded and before
 // any other mode can run.
 if (process.argv.includes('--trial-checkouts')) {
-  const others = ['--recover-trial-checkouts', '--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
+  const others = ['--restart-trials', '--recover-trial-checkouts', '--apply', '--rail-steps', '--verify-double-charge', '--refund', '--remove-subscription'].filter((flag) => process.argv.includes(flag))
   if (others.length) throw new Error(`--trial-checkouts only reads: run it without ${others.join(', ')}.`)
 }
 const since = process.argv.includes('--since') ? process.argv[process.argv.indexOf('--since') + 1] : undefined
@@ -40,6 +40,26 @@ const NEEDS_DECISION_REASONS = [
 ]
 if (recover && process.argv.slice(2).some(flag => !['--recover-trial-checkouts', '--apply'].includes(flag))) {
   throw new Error('Run --recover-trial-checkouts alone or with --apply.')
+}
+// --restart-trials [<account> ...]: the account as the first 8 characters of the md5 of its id, or all 32.
+const restartTrials = process.argv.includes('--restart-trials')
+// TRIAL_RESTART_REASONS of supabase/functions/_shared/trialRestart.ts (tests/reconcile-asaas-script.test.ts keeps them equal).
+const TRIAL_RESTART_REASONS = [
+  'not-found', 'ambiguous-account', 'out-of-time', 'read-failed', 'no-profile',
+  'active-access', 'store-subscription', 'was-member', 'trial-used', 'trial-on-paused-subscription', 'payer-used-trial',
+  'canceled-by-player', 'trial-refused-before', 'too-many-subscriptions', 'linked-elsewhere', 'owned-by-another-user',
+  'not-a-trial-checkout', 'subscription-changed', 'subscription-mismatch', 'subscription-not-active',
+  'charge-mismatch', 'paid-charge', 'charge-not-open', 'no-charge', 'charge-not-card', 'trial-date-mismatch', 'not-past-due',
+  'not-recorded',
+  'paid-meanwhile', 'duplicate-not-removed', 'charges-not-removed', 'date-not-set', 'date-not-held',
+  'new-charge-unread', 'new-charge-mismatch', 'trial-refused', 'trial-not-started',
+]
+const restartAccounts = restartTrials ? process.argv.slice(2).filter((flag) => !['--restart-trials', '--apply'].includes(flag)) : []
+if (restartTrials) {
+  if (restartAccounts.some((name) => !/^([0-9a-f]{8}|[0-9a-f]{32})$/.test(name)) || restartAccounts.length > 20) {
+    throw new Error('Run --restart-trials with up to 20 accounts (md5 of the id, 8 or 32 characters) and --apply only.')
+  }
+  if (apply && !restartAccounts.length) throw new Error('--restart-trials --apply needs the accounts on the command line.')
 }
 const response = spawnSync('supabase', ['projects', 'api-keys', '--project-ref', projectRef, '-o', 'json'], { encoding: 'utf8' })
 if (response.status !== 0) throw new Error('Supabase could not load the maintenance credential.')
@@ -270,6 +290,47 @@ if (recover) {
   }
   console.log(JSON.stringify({ apply, ...counts, needsDecisionReasons: reasons }))
   process.exit(counts.failed || counts['needs-decision'] ? 1 : 0)
+}
+// --restart-trials: accounts that chose the card trial, never got it and whose first charge day passed
+// unpaid. Without --apply it only reads (every such account when none is named) and prints, for each,
+// what it would do or why it would refuse. With --apply, and only for the accounts named, it removes
+// the old open charges and the older of two subscriptions, moves the next charge 7 days ahead and
+// starts the trial. `failed` with `paused: false` and a reason other than paid-meanwhile means the card
+// may still be charged. Running it again never gives a second trial.
+if (restartTrials) {
+  const result = await fetch(`https://${projectRef}.supabase.co/functions/v1/asaas-admin-reconcile`, {
+    method: 'POST', headers: { Authorization: `Bearer ${key}`, apikey: key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ restartTrials: true, accounts: restartAccounts, offset: -1, apply }), signal: AbortSignal.timeout(150_000),
+  })
+  const body = await result.json()
+  if (!result.ok || body.restartTrials !== true || body.apply !== apply || !Array.isArray(body.accounts)) throw new Error('Trial restart failed.')
+  // Only what has exactly this shape is printed, so no id can leave through the answer.
+  const matches = (pattern) => (value) => typeof value === 'string' && pattern.test(value)
+  const orNull = (check) => (value) => value === null || check(value)
+  const shape = {
+    account: matches(/^[0-9a-f]{8}$/),
+    action: (value) => ['restart', 'already', 'refused', 'failed'].includes(value),
+    reason: orNull((value) => TRIAL_RESTART_REASONS.includes(value)),
+    subscription: orNull(matches(/^[0-9a-f]{6}$/)),
+    duplicate: orNull(matches(/^[0-9a-f]{6}$/)),
+    openCharges: orNull((value) => Number.isSafeInteger(value) && value >= 0),
+    nextCharge: orNull(matches(/^\d{4}-\d{2}-\d{2}$/)),
+    paused: orNull((value) => typeof value === 'boolean'),
+  }
+  const entries = body.accounts
+  if (entries.some((entry) => !entry || typeof entry !== 'object'
+    || Object.entries(shape).some(([field, valid]) => !valid(entry[field]))
+    || (['refused', 'failed'].includes(entry.action)) !== (entry.reason !== null)
+    || (restartAccounts.length && !restartAccounts.some((name) => name.startsWith(entry.account))))) {
+    throw new Error('Invalid trial restart response.')
+  }
+  const counts = { restart: 0, already: 0, refused: 0, failed: 0 }
+  for (const entry of entries) {
+    counts[entry.action]++
+    console.log(JSON.stringify(Object.fromEntries(Object.keys(shape).map((field) => [field, entry[field]]))))
+  }
+  console.log(JSON.stringify({ apply, ...counts }))
+  process.exit(counts.failed || (restartAccounts.length && counts.refused) ? 1 : 0)
 }
 // --trial-checkouts --since YYYY-MM-DD: what Asaas holds for the trial checkouts opened since that
 // day. It only reads, and is refused with --apply or another mode (top of the file). Everything it

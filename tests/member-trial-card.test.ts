@@ -18,6 +18,7 @@ import * as cardCheckouts from '../supabase/functions/_shared/cardCheckouts'
 import * as checkoutEligibility from '../supabase/functions/_shared/checkoutEligibility'
 import * as doubleCharge from '../supabase/functions/_shared/doubleCharge'
 import * as trialCheckoutRecovery from '../supabase/functions/_shared/trialCheckoutRecovery'
+import * as trialRestart from '../supabase/functions/_shared/trialRestart'
 import * as trialCheckoutReport from '../supabase/functions/_shared/trialCheckoutReport'
 import * as discord from '../supabase/functions/_shared/discord'
 import * as memberTrial from '../supabase/functions/_shared/memberTrial'
@@ -1878,29 +1879,30 @@ describe('PostHog: the first payment after the trial is the activation', () => {
   })
 })
 
-describe('admin trial recovery', () => {
-  async function ask(db: MemoryDb, body: Row): Promise<Response> {
-    const handler = loadEdgeFunction('asaas-admin-reconcile', {
-      'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
-      '../_shared/asaasPayments.ts': asaasPayments,
-      '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
-      '../_shared/errorLabel.ts': errorLabel,
-      '../_shared/billing.ts': billing,
-      '../_shared/doubleCharge.ts': doubleCharge,
-      '../_shared/membershipRails.ts': membershipRails,
-      '../_shared/railReplacementRetry.ts': railReplacementRetry,
-      '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
-      '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
-      '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
-      '../_shared/webhookSecret.ts': webhookSecret,
-    }, env)
-    return await handler(new Request('https://functions.example.invalid', {
-      method: 'POST', headers: { Authorization: 'Bearer service-test' }, body: JSON.stringify(body),
-    }))
-  }
+async function askAdmin(db: MemoryDb, body: Row): Promise<Response> {
+  const handler = loadEdgeFunction('asaas-admin-reconcile', {
+    'https://esm.sh/@supabase/supabase-js@2.108.2': supabaseModule(db),
+    '../_shared/asaasPayments.ts': asaasPayments,
+    '../_shared/asaasCanceledCharges.ts': asaasCanceledCharges,
+    '../_shared/errorLabel.ts': errorLabel,
+    '../_shared/billing.ts': billing,
+    '../_shared/doubleCharge.ts': doubleCharge,
+    '../_shared/membershipRails.ts': membershipRails,
+    '../_shared/railReplacementRetry.ts': railReplacementRetry,
+    '../_shared/trialCheckoutReport.ts': trialCheckoutReport,
+    '../_shared/trialCheckoutRecovery.ts': trialCheckoutRecovery,
+    '../_shared/trialRestart.ts': trialRestart,
+    '../_shared/asaasWebhookQueue.ts': asaasWebhookQueue,
+    '../_shared/webhookSecret.ts': webhookSecret,
+  }, env)
+  return await handler(new Request('https://functions.example.invalid', {
+    method: 'POST', headers: { Authorization: 'Bearer service-test' }, body: JSON.stringify(body),
+  }))
+}
 
+describe('admin trial recovery', () => {
   async function recover(db: MemoryDb, apply?: boolean) {
-    const response = await ask(db, { recoverTrialCheckouts: true, apply })
+    const response = await askAdmin(db, { recoverTrialCheckouts: true, apply })
     expect(response.status).toBe(200)
     const body = await response.json()
     for (const secret of [userId, 'sub_trial', 'pay_trial', 'chk_1', CUSTOMER, email, CPF, CARD_TOKEN]) {
@@ -1981,7 +1983,7 @@ describe('admin trial recovery', () => {
   it('refuses the webhook queue mode and the recovery together, before anything is read', async () => {
     const { db, asaas } = await sale()
     for (const extra of [{}, { apply: true }]) {
-      const response = await ask(db, { webhookQueue: true, recoverTrialCheckouts: true, ...extra })
+      const response = await askAdmin(db, { webhookQueue: true, recoverTrialCheckouts: true, ...extra })
       expect([response.status, await response.json()]).toEqual([400, { error: 'invalid-webhook-queue-request' }])
     }
     expect([asaas.calls, db.writes, db.rpc.mock.calls]).toEqual([[], [], []])
@@ -1997,7 +1999,7 @@ describe('admin trial recovery', () => {
       asaas.subscription('sub_other_101', {}, { checkoutSession: 'another' })
     }
     const before = structuredClone(db.tables)
-    const response = await ask(db, { recoverTrialCheckouts: true, apply: true })
+    const response = await askAdmin(db, { recoverTrialCheckouts: true, apply: true })
     expect([response.status, await response.json()]).toEqual([500, { error: 'trial-recovery-failed' }])
     expect(db.tables).toEqual(before)
     expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
@@ -2266,6 +2268,277 @@ describe('admin trial recovery', () => {
     })
     await webhook(db, 'PAYMENT_CREATED', { ...payment, status: 'PENDING' })
     expect(db.attempt('payment:pay_trial')).toMatchObject({ status })
+  })
+})
+
+describe('admin trial restart', () => {
+  const account = createHash('md5').update(userId).digest('hex')
+  const sub = (id: string) => createHash('md5').update(id).digest('hex').slice(0, 6)
+  const NEW_DUE = '2026-12-22'
+  const day = (date: string) => new Date(`${date}T12:00:00-03:00`)
+
+  /** A trial checkout of 21 November whose first charge (28 November) is still unpaid on 15 December. */
+  async function pastDue(pair = false) {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(day('2026-11-21'))
+    const logs = quiet()
+    const fixture = await trialSale()
+    const { db, asaas, firstDue } = fixture
+    const row = db.attempt('checkout:chk_1')!
+    if (pair) {
+      db.tables.billing_attempts.push({ ...row, attempt_key: 'checkout:chk_2', checkout_id: 'chk_2', created_at: later(String(row.created_at), 1) })
+      asaas.acceptCard('chk_2', 'sub_new', 'pay_new', firstDue)
+      asaas.asaas.payments.get('pay_new')!.status = 'OVERDUE'
+    }
+    asaas.asaas.payments.get('pay_trial')!.status = 'OVERDUE'
+    asaas.asaas.payments.set('pay_second', { ...asaas.asaas.payments.get('pay_trial')!, id: 'pay_second', status: 'PENDING', dueDate: '2026-12-28' })
+    vi.setSystemTime(day('2026-12-15'))
+    db.tables.billing_webhook_events ??= []
+    db.rpc.mockClear()
+    db.writes.length = 0
+    asaas.calls.length = 0
+    return { ...fixture, logs }
+  }
+
+  /** Runs `change` after Asaas answered `call`, each time; what it answers replaces the answer. */
+  function afterCall(call: string, change: () => Response | void) {
+    const inner = globalThis.fetch
+    vi.stubGlobal('fetch', (async (input: RequestInfo | URL, init?: RequestInit) => {
+      const request = input instanceof Request ? input : new Request(input, init)
+      const answer = await inner(request)
+      return `${request.method} ${new URL(request.url).pathname}` === call ? change() ?? answer : answer
+    }) as typeof fetch)
+  }
+
+  async function restart(db: MemoryDb, body: Row = { accounts: [account.slice(0, 8)], apply: true }) {
+    const response = await askAdmin(db, { restartTrials: true, offset: -1, ...body })
+    expect(response.status).toBe(200)
+    const answer = await response.json()
+    for (const secret of [userId, 'sub_trial', 'sub_new', 'pay_trial', 'chk_1', CUSTOMER, email, CPF, CARD_TOKEN]) {
+      expect(JSON.stringify(answer)).not.toContain(secret)
+    }
+    return answer.accounts as trialRestart.TrialRestartEntry[]
+  }
+
+  const openCharges = (asaas: AsaasFake, subscription: string) => [...asaas.asaas.payments.values()]
+    .filter(charge => charge.subscription === subscription && !charge.deleted && ['PENDING', 'OVERDUE'].includes(String(charge.status)))
+  const pay = (asaas: AsaasFake, id: string) => Object.assign(asaas.asaas.payments.get(id)!, { status: 'CONFIRMED', confirmedDate: '2026-12-15' })
+  const newCharge = (asaas: AsaasFake, dueDate: string) => asaas.asaas.payments.set('pay_restart', {
+    id: 'pay_restart', subscription: 'sub_trial', customer: CUSTOMER, checkoutSession: 'chk_1', externalReference: userId,
+    billingType: 'CREDIT_CARD', status: 'PENDING', dueDate, value: 9.9, deleted: false,
+  })
+
+  it('only reads without apply, for the accounts named or for all of them', async () => {
+    const { db, asaas } = await pastDue()
+    const before = structuredClone(db.tables)
+    const planned = [{
+      account: account.slice(0, 8), action: 'restart', reason: null, subscription: sub('sub_trial'), duplicate: null,
+      openCharges: 2, nextCharge: NEW_DUE, paused: null,
+    }]
+    expect(await restart(db, {})).toEqual(planned)
+    expect(await restart(db, { accounts: [account] })).toEqual(planned)
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  it('removes the old charges, moves the next one 7 days ahead and then starts the trial', async () => {
+    const { db, asaas, logs } = await pastDue()
+    expect(await restart(db)).toMatchObject([{ action: 'restart', reason: null, nextCharge: NEW_DUE }])
+    expect(providerWrites(asaas)).toEqual(['DELETE /v3/payments/pay_trial', 'DELETE /v3/payments/pay_second', 'PUT /v3/subscriptions/sub_trial'])
+    expect(asaas.asaas.subscriptions.get('sub_trial')).toMatchObject({ status: 'ACTIVE', nextDueDate: NEW_DUE })
+    expect(db.tables.membership_trials).toMatchObject([{ user_id: userId, subscription_id: 'sub_trial', first_charge_at: day(NEW_DUE).toISOString() }])
+    expect(db.profile()).toMatchObject({ paid: true, asaas_subscription_id: 'sub_trial', asaas_customer_id: CUSTOMER, asaas_canceled: false })
+    expect(db.attempt('trial:sub_trial')).toMatchObject({
+      event_type: 'TRIAL_STARTED', status: 'ignored', provider_status: 'TRIAL', error: null, context: { firstDue: NEW_DUE },
+    })
+    const printed = JSON.stringify([logs.log, logs.warn, logs.error].map(spy => spy.mock.calls))
+    for (const id of [userId, 'sub_trial', 'pay_trial', CUSTOMER]) expect(printed).not.toContain(id)
+  })
+
+  it('gives no second trial and keeps the new charge when run again', async () => {
+    const { db, asaas } = await pastDue()
+    await restart(db)
+    newCharge(asaas, NEW_DUE)
+    asaas.calls.length = 0
+    expect(await restart(db)).toMatchObject([{ action: 'already', reason: null }])
+    expect(providerWrites(asaas)).toEqual([])
+    expect(openCharges(asaas, 'sub_trial').map(charge => charge.id)).toEqual(['pay_restart'])
+    expect(db.rpcCalls('start_membership_trial')).toHaveLength(1)
+  })
+
+  it('accepts the charge Asaas generates at once, and its webhook does not undo the record', async () => {
+    const { db, asaas } = await pastDue()
+    afterCall('PUT /v3/subscriptions/sub_trial', () => { newCharge(asaas, NEW_DUE) })
+    expect(await restart(db)).toMatchObject([{ action: 'restart', reason: null }])
+    await webhook(db, 'PAYMENT_CREATED', asaas.asaas.payments.get('pay_restart')!)
+    expect(db.attempt('trial:sub_trial')).toMatchObject({ event_type: 'TRIAL_STARTED', context: { payment: 'pay_restart', firstDue: NEW_DUE } })
+    expect(openCharges(asaas, 'sub_trial').map(charge => charge.id)).toEqual(['pay_restart'])
+  })
+
+  it('keeps the subscription of the newest checkout, whichever the profile links, and removes the other with its charges', async () => {
+    const { db, asaas } = await pastDue(true)
+    db.profile().asaas_subscription_id = 'sub_trial'
+    expect(await restart(db)).toMatchObject([{ action: 'restart', subscription: sub('sub_new'), duplicate: sub('sub_trial'), openCharges: 3 }])
+    expect(openCharges(asaas, 'sub_trial')).toEqual([])
+    expect(asaas.calls).toContain('DELETE /v3/subscriptions/sub_trial')
+    expect(asaas.asaas.subscriptions.get('sub_new')).toMatchObject({ status: 'ACTIVE', nextDueDate: NEW_DUE })
+    expect(db.profile()).toMatchObject({ paid: true, asaas_subscription_id: 'sub_new' })
+  })
+
+  const overdueOther = (db: MemoryDb, asaas: AsaasFake) => {
+    db.tables.billing_attempts.push({ ...db.attempt('checkout:chk_1')!, attempt_key: 'checkout:chk_3', checkout_id: 'chk_3' })
+    asaas.acceptCard('chk_3', 'sub_third', 'pay_third', '2026-11-28')
+  }
+  it.each([
+    ['active-access', db => { db.profile().paid = true }],
+    ['was-member', db => { db.profile().paid_until = '2026-01-01T00:00:00Z' }],
+    ['was-member', db => { db.tables.billing_webhook_events = [{ user_id: userId, grant_key: 'payment:old' }] }],
+    ['store-subscription', db => { Object.assign(db.profile(), { paid: true, native_subscription_expires_at: '2027-01-01T00:00:00Z' }) }],
+    ['trial-used', db => { db.tables.membership_trials.push({ provider: 'woovi', user_id: userId, subscription_id: 'other' }) }],
+    ['trial-on-paused-subscription', (db, asaas) => {
+      db.tables.membership_trials.push({ provider: 'asaas', user_id: userId, subscription_id: 'sub_trial' })
+      asaas.asaas.subscriptions.get('sub_trial')!.status = 'INACTIVE'
+    }],
+    ['canceled-by-player', db => { db.profile().asaas_canceled = true }],
+    ['linked-elsewhere', db => { db.profile().asaas_subscription_id = 'sub_elsewhere' }],
+    ['owned-by-another-user', db => { db.tables.profiles.push({ id: otherUser, asaas_subscription_id: 'sub_trial' }) }],
+    ['no-profile', db => { db.tables.profiles.length = 0 }],
+    ['trial-refused-before', db => { db.tables.billing_attempts.push({ provider: 'asaas', attempt_key: 'trial:sub_trial', event_type: 'TRIAL_REFUSED' }) }],
+    ['too-many-subscriptions', (db, asaas) => { overdueOther(db, asaas) }, true],
+    ['subscription-not-active', (_db, asaas) => { asaas.asaas.subscriptions.get('sub_trial')!.status = 'INACTIVE' }],
+    ['subscription-mismatch', (_db, asaas) => { asaas.asaas.subscriptions.get('sub_trial')!.externalReference = otherUser }],
+    ['charge-mismatch', (_db, asaas) => { asaas.asaas.payments.get('pay_trial')!.externalReference = otherUser }],
+    ['paid-charge', (_db, asaas) => { pay(asaas, 'pay_second') }],
+    ['paid-charge', (_db, asaas) => { pay(asaas, 'pay_trial') }, true],
+    ['charge-not-open', (_db, asaas) => { asaas.asaas.payments.get('pay_trial')!.status = 'REFUNDED' }],
+    ['no-charge', (_db, asaas) => { for (const id of ['pay_trial', 'pay_second']) asaas.asaas.payments.get(id)!.deleted = true }],
+    ['charge-not-card', (_db, asaas) => { asaas.asaas.payments.get('pay_trial')!.billingType = 'PIX' }],
+    ['trial-date-mismatch', (_db, asaas) => { asaas.asaas.payments.get('pay_trial')!.dueDate = '2026-11-27' }],
+    ['not-past-due', () => { vi.setSystemTime(day('2026-11-28')) }],
+  ] as [trialRestart.TrialRestartReason, (db: MemoryDb, asaas: AsaasFake) => void, boolean?][])('refuses %s and changes nothing (%#)', async (reason, change, pair) => {
+    const { db, asaas } = await pastDue(pair)
+    change(db, asaas)
+    const before = structuredClone(db.tables)
+    expect(await restart(db)).toMatchObject([{ action: 'refused', reason, paused: null }])
+    expect(db.tables).toEqual(before)
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  it('refuses a payer who already had a trial on another account before touching Asaas', async () => {
+    const { db, asaas } = await pastDue()
+    db.tables.membership_trials.push({
+      provider: 'asaas', user_id: otherUser, subscription_id: 'sub_else', payer_hash: await trialPayerHash(env.SUPABASE_SERVICE_ROLE_KEY, 'doc', CPF),
+    })
+    expect(await restart(db)).toMatchObject([{ action: 'refused', reason: 'payer-used-trial' }])
+    expect(providerWrites(asaas)).toEqual([])
+  })
+
+  it.each([
+    ['before the old charges go', 'GET /v3/customers/cus_trial_000001', 'pay_trial', false],
+    ['after the new date was sent', 'PUT /v3/subscriptions/sub_trial', 'pay_restart', true],
+  ])('starts no trial when a payment lands %s', async (_when, call, paid, paused) => {
+    const { db, asaas } = await pastDue()
+    afterCall(call, () => {
+      if (paid === 'pay_restart' && !asaas.asaas.payments.has(paid)) newCharge(asaas, NEW_DUE)
+      pay(asaas, paid)
+    })
+    expect(await restart(db)).toMatchObject([{ action: 'failed', reason: 'paid-meanwhile', paused }])
+    expect(asaas.asaas.payments.get(paid)).toMatchObject({ status: 'CONFIRMED' })
+    expect(asaas.asaas.payments.get(paid)!.deleted).not.toBe(true)
+    expect(asaas.asaas.subscriptions.get('sub_trial')!.status).toBe(paused ? 'INACTIVE' : 'ACTIVE')
+    expect(db.rpcCalls('start_membership_trial')).toEqual([])
+    expect(db.attempt('trial:sub_trial')).toMatchObject({ event_type: 'TRIAL_UNEXPECTED', error: 'trial-restart | paid-meanwhile' })
+  })
+
+  it('does not remove a duplicate that was paid meanwhile, and pauses the other so nobody pays twice', async () => {
+    const { db, asaas } = await pastDue(true)
+    afterCall('GET /v3/customers/cus_trial_000001', () => { pay(asaas, 'pay_trial') })
+    expect(await restart(db)).toMatchObject([{ action: 'failed', reason: 'paid-meanwhile', paused: true }])
+    expect(asaas.calls).not.toContain('DELETE /v3/subscriptions/sub_trial')
+    expect(asaas.asaas.subscriptions.get('sub_trial')!.status).toBe('ACTIVE')
+    expect(asaas.asaas.subscriptions.get('sub_new')!.status).toBe('INACTIVE')
+  })
+
+  const refusal = () => new Response('{}', { status: 500 })
+  it.each([
+    ['date-not-held', asaas => { asaas.asaas.quirks.dueDateIgnored = true }],
+    ['new-charge-mismatch', asaas => { afterCall('PUT /v3/subscriptions/sub_trial', () => { newCharge(asaas, '2026-12-28') }) }],
+    ['charges-not-removed', () => { afterCall('DELETE /v3/payments/pay_second', refusal) }],
+    ['date-not-set', () => {
+      let first = true
+      afterCall('PUT /v3/subscriptions/sub_trial', () => { if (first) { first = false; return refusal() } })
+    }],
+    ['trial-refused', (_asaas, db) => { db.answers.start = () => ({ data: { status: 'refused', reason: 'billing-trial-not-new' }, error: null }) }],
+    ['trial-not-started', (_asaas, db) => { db.answers.start = () => ({ data: null, error: { code: 'XX000', message: 'down' } }) }],
+  ] as [trialRestart.TrialRestartReason, (asaas: AsaasFake, db: MemoryDb) => void][])('on %s starts no trial, leaves the card paused with the reason recorded, and a later run finishes it', async (reason, breakIt) => {
+    const { db, asaas } = await pastDue()
+    breakIt(asaas, db)
+    expect(await restart(db)).toMatchObject([{ action: 'failed', reason, paused: true }])
+    expect(db.tables.membership_trials).toEqual([])
+    expect(db.profile().paid).toBe(false)
+    expect(asaas.asaas.subscriptions.get('sub_trial')!.status).toBe('INACTIVE')
+    expect(openCharges(asaas, 'sub_trial')).toEqual([])
+    expect(String(db.attempt('trial:sub_trial')!.error)).toMatch(new RegExp(`^trial-restart \\| ${reason}`))
+
+    vi.stubGlobal('fetch', asaas.fetchImpl)
+    asaas.asaas.quirks.dueDateIgnored = false
+    db.answers.start = undefined
+    expect(await restart(db)).toMatchObject([{ action: 'restart', reason: null }])
+    expect(asaas.asaas.subscriptions.get('sub_trial')).toMatchObject({ status: 'ACTIVE', nextDueDate: NEW_DUE })
+    expect(db.attempt('trial:sub_trial')).toMatchObject({ event_type: 'TRIAL_STARTED', error: null })
+  })
+
+  it('says the card may still charge when it could not be paused', async () => {
+    const { db } = await pastDue()
+    afterCall('PUT /v3/subscriptions/sub_trial', refusal)
+    expect(await restart(db)).toMatchObject([{ action: 'failed', reason: 'date-not-set', paused: false }])
+    expect(db.rpcCalls('start_membership_trial')).toEqual([])
+  })
+
+  it('stops when the other subscription is not removed, and a later run finishes it', async () => {
+    const { db, asaas } = await pastDue(true)
+    afterCall('DELETE /v3/payments/pay_second', refusal)
+    expect(await restart(db)).toMatchObject([{ action: 'failed', reason: 'duplicate-not-removed', paused: true }])
+    expect(asaas.calls).not.toContain('DELETE /v3/subscriptions/sub_trial')
+    vi.stubGlobal('fetch', asaas.fetchImpl)
+    expect(await restart(db)).toMatchObject([{ action: 'restart', subscription: sub('sub_new'), duplicate: sub('sub_trial') }])
+    expect(db.profile().asaas_subscription_id).toBe('sub_new')
+  })
+
+  it('takes a trial whose answer was lost as started', async () => {
+    const { db, asaas } = await pastDue()
+    const rpc = db.rpc.getMockImplementation()!
+    db.rpc.mockImplementationOnce(async (name, args) => {
+      await rpc(name, args)
+      return { data: null, error: { code: '', message: 'TypeError: fetch failed' } }
+    })
+    expect(await restart(db)).toMatchObject([{ action: 'restart', reason: null }])
+    expect(db.tables.membership_trials).toHaveLength(1)
+    expect(asaas.asaas.subscriptions.get('sub_trial')!.status).toBe('ACTIVE')
+  })
+
+  it('changes nothing when the start of the work cannot be recorded', async () => {
+    const { db, asaas } = await pastDue()
+    const from = db.from
+    db.from = (table: string) => Object.assign(from(table), table === 'billing_attempts' ? { upsert: async () => ({ error: { code: 'XX000' } }) } : {}) as never
+    expect(await restart(db)).toMatchObject([{ action: 'refused', reason: 'not-recorded', paused: null }])
+    expect(providerWrites(asaas)).toEqual([])
+  })
+
+  it('never acts on an account that was not named', async () => {
+    const { db, asaas } = await pastDue()
+    expect(await restart(db, { accounts: ['0123abcd'], apply: true })).toMatchObject([{ account: '0123abcd', action: 'refused', reason: 'not-found' }])
+    expect([db.rpc.mock.calls, db.writes, providerWrites(asaas)]).toEqual([[], [], []])
+  })
+
+  it.each([
+    { apply: true }, { apply: true, accounts: [] }, { accounts: [userId] }, { accounts: 'all' }, { apply: 'yes', accounts: ['0123abcd'] },
+    { accounts: ['0123abcd'], recoverTrialCheckouts: true }, { accounts: ['0123abcd'], offset: 0 }, { restartTrials: 'yes' },
+  ])('refuses the request %j before anything is read', async body => {
+    const { db, asaas } = await pastDue()
+    const response = await askAdmin(db, { restartTrials: true, ...body })
+    expect([response.status, await response.json()]).toEqual([400, { error: 'invalid-trial-restart-request' }])
+    expect([asaas.calls, db.writes, db.rpc.mock.calls]).toEqual([[], [], []])
   })
 })
 

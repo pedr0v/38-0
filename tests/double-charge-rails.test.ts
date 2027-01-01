@@ -4797,14 +4797,18 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
 
   /** What Woovi sends about the second mandate without a payment in it. */
   const noticeOf = (event: string, fields: Row): Row => ({ event, correlationID: secondCorrelation, value: 1000, ...fields })
+  /** The notice about the mandate itself: approved, or cancelled at the bank. */
+  const mandateNotice = (event: string): Row => noticeOf(event, {
+    globalID: 'mandate_2',
+    status: event === 'PIX_AUTOMATIC_REJECTED' ? 'INACTIVE' : 'ACTIVE',
+    pixRecurring: { status: event.slice('PIX_AUTOMATIC_'.length) },
+  })
 
   it('a second mandate cancelled at the bank before its first installment arrives decides nothing, nor does a replay', async () => {
     quiet()
     const account = await secondMandateOpen()
     const { db, provider, pay } = account
-    await expect(processWooviPayment(db as never, noticeOf('PIX_AUTOMATIC_REJECTED', {
-      globalID: 'mandate_2', status: 'INACTIVE', pixRecurring: { status: 'REJECTED' },
-    }), { railDeps: provider.deps })).resolves.toMatchObject({ state: 'pending' })
+    await expect(processWooviPayment(db as never, mandateNotice('PIX_AUTOMATIC_REJECTED'), { railDeps: provider.deps })).resolves.toMatchObject({ state: 'pending' })
     expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_1' })
     expect(db.tables.billing_attempts.find((row) => row.attempt_key === cancelRow.attempt_key)).toBeUndefined()
 
@@ -4815,6 +4819,49 @@ describe('from the checkout to the payment: a Pix Automático cancelled and sign
     expect(db.profile()).toMatchObject({ paid: true, woovi_subscription_id: 'mandate_2', woovi_canceled: true })
     await expect(pay(2)).resolves.toMatchObject({ state: 'duplicate' })
     cardStays(account, calls, row)
+  })
+
+  // Both are the subscription itself, with the same `globalID`, and Woovi sends them in any order.
+  it.each([
+    ['after', ['PIX_AUTOMATIC_APPROVED', 'PIX_AUTOMATIC_REJECTED']],
+    ['before', ['PIX_AUTOMATIC_REJECTED', 'PIX_AUTOMATIC_APPROVED']],
+  ])('the cancel notice of the bank that comes %s the approval of the same mandate still counts: the card stays', async (_when, events) => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    for (const event of events) await processWooviPayment(db as never, mandateNotice(event), { railDeps: provider.deps })
+    const calls = provider.calls.length
+    const row = structuredClone(card(db)!)
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    cardStays(account, calls, row)
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
+  })
+
+  it('the approval of the mandate alone does not end it: the card is removed', async () => {
+    quiet()
+    const account = await secondMandateOpen()
+    await processWooviPayment(account.db as never, mandateNotice('PIX_AUTOMATIC_APPROVED'), { railDeps: account.provider.deps })
+    await expect(account.pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(account.provider.asaas.subscriptions.get('sub_card')?.deleted).toBe(true)
+    expect(account.db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: false })
+  })
+
+  it('the cancel notice of the bank that lands while the first installment is granted counts: the card stays', async () => {
+    quiet()
+    const account = await secondMandateOpen()
+    const { db, provider, pay } = account
+    const row = structuredClone(card(db)!)
+    const rpc = db.rpc.getMockImplementation()!
+    db.rpc.mockImplementation(async (name, args) => {
+      if (name === 'grant_billing_entitlement') {
+        await processWooviPayment(db as never, mandateNotice('PIX_AUTOMATIC_REJECTED'), { railDeps: provider.deps })
+      }
+      return rpc(name, args)
+    })
+    await expect(pay(2)).resolves.toMatchObject({ state: 'paid' })
+    expect(card(db)).toEqual(row)
+    expect(provider.asaas.subscriptions.get('sub_card')).toMatchObject({ status: 'ACTIVE', deleted: false })
+    expect(db.profile()).toMatchObject({ woovi_subscription_id: 'mandate_2', woovi_canceled: true })
   })
 
   it('the notice of the bank about another mandate says nothing about this one', async () => {

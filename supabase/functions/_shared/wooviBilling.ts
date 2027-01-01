@@ -5,6 +5,7 @@ import {
   applyBillingEvent,
   definedRow,
   recordBillingAttempt,
+  recordCreatedAttempt,
   resolveBillingUser,
   type AttemptRow,
 } from './membership.ts'
@@ -111,7 +112,10 @@ async function recordNonGrant(
     : parsed.eventType === 'OPENPIX:CHARGE_COMPLETED' ? 'ignored'
       : wooviAttemptStatus(parsed.eventType, providerStatus)
   const eventId = eventIdOf(payload)
-  await recordBillingAttempt(db, 'woovi', definedRow({
+  // The approval and the cancellation of a mandate share its row (both are the subscription, with the
+  // same `globalID`) and come in any order: a late approval leaves the cancellation on it.
+  const recordEvent = parsed.eventType === 'PIX_AUTOMATIC_APPROVED' ? recordCreatedAttempt : recordBillingAttempt
+  await recordEvent(db, 'woovi', definedRow({
     attempt_key: eventId ? `event:${eventId}` : `event:${parsed.eventType || 'unknown'}:${correlationId ?? 'unmapped'}`,
     status,
     user_id: userId,
@@ -433,6 +437,13 @@ export async function processWooviPayment(
     if (wooviMandateClosedByCheckout(current)) {
       await markWooviMandateCanceled(db, userId, proof.subscriptionId)
       currentRenews = false
+    }
+    // The same for a cancel in the bank or by the player: a card is ended only under a mandate that
+    // still renews after the grant.
+    if (currentRenews) {
+      const now = await mandateState(db, userId, proof.subscriptionId)
+      if (now === 'ended') await markWooviMandateCanceled(db, userId, proof.subscriptionId)
+      currentRenews = now === 'renews'
     }
   }
 
